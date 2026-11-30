@@ -3,7 +3,7 @@
 Método: skill `engenharia-de-loop` (objetivo e critério de sucesso verificáveis, ciclo ReAct de uma mudança por vez, estado em arquivo, teto de 5 tentativas com escalação) combinada com TDD (teste vermelho → mínimo para ficar verde → refatorar).
 Este documento é o **plano**; nada aqui foi implementado ainda.
 
-## 0. O que entendi do pedido (confirme)
+## 0. O que entendi do pedido (confirmado em 2026-11-30)
 Cada cenário do original tem: **avatares** (NPCs), um **celular**, um **seletor de diálogos/comportamento dos avatares**, **itens/objetos interativos** (tocar, arrastar, soltar) e um **tema musical**. Mapeei assim no código original:
 | Você disse | No original (`cpp2il`) |
 |---|---|
