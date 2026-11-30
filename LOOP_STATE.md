@@ -1,10 +1,361 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
-## Política — testes e validação no aparelho virão como backlog final (2026-11-07)
-- Decisão do usuário: parar de gatear cada ciclo com testes EditMode/build/aparelho. Esses passos agora são um ÚNICO backlog a rodar no final de tudo (todas as categorias/ciclos implementados), não a cada etapa.
-- Isso desbloqueia os ciclos atuais (ex.: C3–C7 da etapa "Avatar completo e funcional") mesmo sem device ADB disponível nesta sessão (ver pendência em "Retomada do ciclo 4 — 2026-11-07"). CORREÇÃO: a licença Unity NÃO está ausente — o usuário usa a licença Personal/free, normalmente válida. A falha de build do ciclo 4 ("Editor encerrou... falha de conexão com LicenseClient-c1c3ru") foi uma falha transitória de conexão do LicenseClient, não falta de licença; confirmado em sessão seguinte com outro worktree rodando testes Unity com sucesso usando a mesma licença no mesmo host.
-- Itens represados para o backlog final: rodar EditMode completo e corrigir as 5 falhas atuais de `AvatarSlotsTests` (categoria `Hat`), build Android, e toda validação tátil/visual no Xiaomi (cabelo frente/trás do ciclo 4, e cada categoria nova adicionada depois).
-- Isso NÃO elimina os critérios de conclusão (ex.: C7 "0 erros no logcat, testes verdes") — só muda QUANDO são verificados: no fechamento geral, não ciclo a ciclo.
+## Drops de roupa (ClothesDropGiftsWidget / GiftsWidget) — 2026-11-23
+O `ClothesDropDataMap` **nao estava bloqueado**: ja existia decodificado em `out/mb/PWC.Level.ClothesDropDataMap.jsonl.gz` (e os
+conjuntos em `PDTextBulkData`). Nao precisou de UnityPy nem de memoria.
+- Dados: 6 lojas (`ClothesDropMap_<Loja>_L<nivel>`: Fashionshop, Kawaiishop, KPopStore, ShoeShopBrand, EveningStore,
+  ShoesAndBags_Store), 71 drops datados de 2024-06 a 2025-09 (temas Daizy, Kawaii_Collection, Baller_Y2K, Kpop, Evening, LotusShoes;
+  "Empty" = sem drop), 378 pecas distintas (skin `Shirt_Special/643` -> id do editor `shirt_special_643`). `tools/export_clothes_drops.py`
+  gera `Resources/ClothesDrops/drops.json` so com as pecas do esqueleto adulto (`spineType 1`).
+- Original (lido no Capstone): `HomeNewClothesDropBadge.Init` -> `ClothesDropUtils.CheckIsAnyNewDropExist` compara
+  `ClothesDropDataMap.GetDropDataForTime` com `GetLastDropNameSeen`; as pecas viram uma sacola de tempo limitado (`LevelLimitedTimeClothesDrop`,
+  6 fases). O corpo de `GetDropDataForTime` e a regra exata de data nao foram lidos.
+- Cliente: `Core/Avatar/ClothesDrops.cs` (vigente = mais recente com data <= hoje e com pecas; "novo" = diferente do ultimo visto),
+  `ClothesDropStore` (JSON + preferencia `home.drops.seen.<loja>`). `ClothesDropGiftsWidget` abre "Novidades de roupas": uma linha por
+  loja e o botao **Vestir**, que aplica ao avatar ativo as pecas que existem no editor (uma por categoria) e grava. `GiftsWidget` virou a
+  bolinha de "novo" (some depois de ver). A agenda do APK acaba em 2025, entao offline o vigente e o ultimo conjunto de cada loja.
+- **Regra de data lida no binario (T025)**: `ClothesDropDataMap.GetDropDataForTime(long time, out dropEnd, out dropStart)` devolve o `data` da
+  ULTIMA entrada com `unixTime <= time` (lista em ordem crescente; null se todas sao futuras) e preenche `dropEnd` = inicio da proxima (0 se nao ha)
+  e `dropStart` = inicio da atual. `TimeToClothesDropData.GetUnixTimeFromDate` monta `new DateTime(ano, mes, dia, 14, 0, 0, Utc)`: cada
+  drop comeca as **14:00 UTC**. O cliente passou a usar isso (`ClothesDrop.StartHourUtc`, `Current(store, nowUtc)`). O original tambem devolve
+  conjuntos "Empty"; o cliente pula os vazios (decisao nossa).
+- Limites: ~metade das pecas dos drops (189 de 378) existe no editor; bolsas, piercings, chapeus (`Hat_A`) e vestidos (`Onepiece_Special`)
+  dos drops nao tem textura/manifesto aqui. A sacola em jogo, o icone do widget por loja e a entrada na loja do original nao foram feitos;
+  `GiftsWidget (2)` (variante inativa) segue pendente. Interpretacao de `GiftsWidget` como bolinha vem de `HomeNewClothesDropBadge._view`
+  apontar para ele no `level3`.
+- Testes: EditMode 388/388, PlayMode 25/25.
+
+## Modo feriado (HolidayButton) com dados lidos do binario — 2026-11-23
+Capstone voltou a funcionar (`tools/recon_disasm.py`) e leu `Game.World.HolidayGameModeButton`:
+- `OnButtonPress` -> `SetHolidayWeatherOnWorlds` grava `WeatherManager.SaveWeatherForWorld(mundo, 8)` para cada mundo de
+  `_holidayWeatherWorlds`, liga caçadas de evento (`HuntsAchievementData.TryEnableEventHunt`) e chama `WorldResetManager.ResetStorePack`.
+- Lista de mundos: o `.cctor` cria um array de 4 `LevelWorldType` inicializado por `InitializeArray`; o blob esta no
+  `global-metadata.dat` (fieldRef 15 de `<PrivateImplementationDetails>` -> fieldDefaultValues) e vale **[1, 3, 4, 6]** =
+  World, StarDustCity, Countryside, College (Vacation e SnowyMountain ficam de fora).
+- Enum `WeatherType` lido do metadata (inteiros comprimidos): Clear 0, Rain 1, Snow 6, Snow_Xmas 7, **Halloween 8**.
+  O ceu do clima 8 e o `BackgroundSkyConfig` 721801, ja decodificado em `out/mb`; `tools/export_sky.py` passou a exporta-lo.
+- Cliente: `Core/World/HolidayMode.cs` (regras), `HolidayModeStore` (preferencia `home.holiday`), `WorldMapRuntime` usa o clima
+  efetivo por mapa (`MapWorlds`) e o `HolidayButton` da Home alterna o modo. Halloween virou clima suportado (atualiza o teste que o
+  tratava como evento fora do mapa); Snow_Xmas segue fora.
+- **Nao reproduzido**: caçadas de evento, reset de pacote da loja, o botao so aparecer quando ha feriado ativo (config remota) e o
+  caminho de "desligar" do `OnButtonPress` (nao lido: aqui desligar so devolve o clima salvo). Decoracao de Halloween nos mapas
+  nao foi extraida: o mundo em Halloween mostra o ceu laranja/roxo e some com neve/chuva/nuvens, sem abobora.
+- Testes: EditMode 381/381, PlayMode 25/25.
+
+## Passe de Avatar offline (compra unica com moedas) — 2026-11-23
+Decisao do usuario: o jogo e offline e o jogador ganha moedas acertando desafios, entao o passe vira pacote comprado com elas.
+- No original o passe e uma assinatura (`game55.subscription.avatarpass`) que da os combos marcados `isIncludedInAvatarPass` e uma
+  recompensa periodica; combos e valores vem do servidor. O desenho abaixo e **do cliente**, nao recuperado.
+- `Core/Economy/AvatarPass.cs`: compra unica de 1500 moedas (acima de qualquer combo, 300-1400) que concede 4 combos de moda
+  (PB13 Ricos e Famosos, PB20 Pop Star, PB23 Show ao vivo, PB24 Ferias de Primavera; juntos valem mais que o passe). Sem renovacao,
+  sem recompensa periodica. Combo ja comprado continua com 1 resgate. Categoria propria "Passe de Avatar" na loja, fora de Combos/Destaque.
+- Botoes `AvatarPassButton`/`AvatarPassButton_Small` da Home abrem a loja nessa categoria (`HomeBootstrap.OpenStore(category:)`).
+  `AvatarPassChangeWidget` (troca de plano/assinatura) segue pendente de proposito.
+- **Arte provisoria**: o cartao reaproveita a arte do PB13; o APK nao traz arte propria do passe extraida.
+- Testes: EditMode 374/374 (+ `AvatarPassTests`).
+
+## Fila viva: pre-revisao das 3 tarefas em `review` — 2026-11-23
+Leitura dos artefatos, sem reexecutar analise e **sem alterar a fila** (a revisao formal pede revisor independente; esta e so um parecer).
+- `T020/CLASS/InventoryBuildData` e `InventorySkinsBuildData`: hashes de evidencia conferem; `recount.json` fecha a conta (1/1 e 2/2
+  instancias, 0 desconhecidas, `check_read` ok), causa raiz unica com as outras T020. Atende o criterio de aceite no papel; o fix foi
+  feito antes (PR #64) e as saidas foram preenchidas depois (`reconciliation_note`). Nao reexecutei a decodificacao (UnityPy sem RAM).
+- `T025/METHOD/HomePlayButton.LoadPlayScene`: **nao passa**. 3 dos 4 arquivos de evidencia (`method-contract.json`, `control-flow.json`,
+  `unknowns.jsonl`) tem hash diferente do registrado na fila (foram regerados depois do `evidence_ready`), e `result.json` diz
+  `status: partial`, `semantic_completion: false` com 6 desconhecidos (despacho indireto em 0x2058174 so inferido). O proprio
+  aceite diz que corpo/caminho indireto nao resolvido impede conclusao semantica. Precisa ser reenviada (hashes novos) e fica
+  presa no mesmo bloqueio de ferramentas (Hopper/Ghidra) para fechar os desconhecidos.
+
+## Idioma: editor de avatar/pet, navegador de itens, mapa e quadra — 2026-11-23
+- `Loc` cobre agora tambem `AvatarEditorScreen` (abas Frente/Atras/Camisa/Jaqueta/Acessorio/Chapeu, "Na loja", avisos),
+  `PetEditorScreen` (todas as abas, Variante, avisos), `ItemBrowserScreen`, avisos do `WorldMapRuntime` e textos da
+  `BasketballCourtRuntime` (a mensagem guarda a chave e e traduzida a cada quadro).
+- Fica em portugues de proposito: o banco de perguntas dos desafios (`LiteracyChallengeScreen` e `ChallengeBank`: o conteudo
+  e de portugues/matematica, traduzir o enunciado mudaria o exercicio), nomes dos itens de roupa/catalogo (`item.DisplayName`),
+  categorias do navegador de itens (ids como `character`/`food`) e nomes dos mundos do seletor (nao sao exibidos).
+- Testes: EditMode 366/366, PlayMode 25/25.
+
+## Idioma na loja, slots e vaga de veiculo; cinema fechado como "em obras" — 2026-11-23
+- `Loc` ganhou os textos de `StoreScreen`, `AvatarSlotsScreen` e `VehicleSlotPurchaseScreen` (pt/en/es/id), mais nomes de
+  avatar (`AvatarKinds.DisplayName`) e pet (`PetCatalog.DisplayName`). Categorias, subgrupos e titulos de oferta continuam em
+  portugues como **identificador** (logica, testes, saves); a tela mostra `Loc.Name("cat."|"sub."|"offer.", id)`, que sem
+  traducao devolve o proprio valor. Teste garante traducao para toda categoria/subgrupo/oferta do catalogo.
+- Ainda em portugues: editor de avatar/pet, mapa, quadra, desafios (banco de perguntas), carregamento, nomes dos itens de roupa.
+- `FG_Cinema_UC_T1S3` / `_Back`: nao e lacuna. `UC` = "under construction": `defaultLevel 0`, sem cena no original, igual aos outros
+  4 `*_UC_T1` (ja documentado em `PRD_WORLD_INTERIORS_2026-11-05.md`). O aviso "em obras" atual esta correto; nada a exportar.
+- Botoes da Home sem acao (presentes, feriado, passe, `World_ShopButton`) seguem aguardando recuperar a logica no binario.
+- Testes: EditMode 365/365, PlayMode 25/25.
+
+## Home: WorldResetButton + seletor de idioma da interface — 2026-11-23
+Pedido: fazer os dois botoes offline da Home; o resto so depois de recuperar a logica do original no binario.
+- **WorldResetButton**: no original (`PWC.WorldReset.WorldResetManager`, so assinaturas) entra num "modo reset" que zera os dados
+  de cada cena (itens, avatares, pacote de loja). Aqui os interiores nao persistem nada, entao o equivalente e reiniciar o save
+  local: aviso -> "Tem certeza?" -> apaga. Guarda copia em `player_state.json.before-reset` (`SaveStore.ResetToNew`) e zera o
+  `PlayerState` em memoria mantendo a instancia (`SaveStore.ResetInPlace`). O fluxo de duas telas e do cliente, nao do original.
+- **ChatLanguageButton/en/id/es/pt**: no original e o idioma do **chat multiplayer**, nao da interface. Decisao do usuario:
+  usar o mesmo seletor para o idioma da interface. `Core/Localization/Loc.cs` (pt/en/es/id, chave ausente cai no pt e depois
+  na propria chave), preferencia em PlayerPrefs `home.language`, bandeira do botao acompanha a escolha. Funcionalidade nossa.
+- **Cobertura**: so os textos do HomeActions (Configuracoes, Perfil, Progresso, Armazenamento, Voltar, reset) estao traduzidos.
+  Loja, editor, mapa, minijogos e desafios seguem em portugues; basta mover as strings para `Loc` conforme for preciso.
+- Botoes da Home: 12 ligados (eram 6), 27 pendentes (eram 33). Testes: EditMode 363/363, PlayMode 25/25.
+
+## Sincronia com main + extras de NPC nos interiores + EditMode 352/352 — 2026-11-23
+- Repo local levado ao `origin/main` (36ee9c818); trabalho local em `npc-extras-tests-sync`.
+- `InteriorRuntime` passou a ler `look.extras` (`{Id, Tint}`, caixa igual ao JSON) e desenhar bochechas/meias/etc. nos NPCs;
+  `AvatarGpuRuntime` ignora extra nulo/sem Id. Armadilha: `JsonUtility` diferencia maiusculas — tipo com `id/tint` nao le nada.
+- 5 testes EditMode desatualizados corrigidos (nenhum era bug de codigo): loja (32 ofertas apos veiculos), animal anda com
+  `Track_Animations/Forced_To_Walk`, meias/bochechas viraram categorias do editor (C3) e podem coincidir com extras de NPC,
+  e a saneacao de slots devolve `OtherAvatars` vazio quando o slot ativo e invalido.
+- Unity EditMode: 352 passam, 0 falham (a 1a rodada morreu por SIGKILL/memoria; repetir com RAM livre resolveu).
+- Pendencias de RE (T020/T025) seguem bloqueadas por ferramenta (Hopper/Ghidra/UnityPy OOM), sem mudanca.
+
+## T002: dominio Street tambem resolvido (achado novo, nao so reaproveitamento) — 2026-11-22
+Usuário perguntou se ainda faltava algo no T002. Sim: `Street` (o outro domínio `UNKNOWN`) —
+diferente de `StoreBundle`, não era reaproveitamento de trabalho já feito, foi achado agora:
+sessões anteriores só tinham sintetizado docs existentes e nenhum doc menciona "Street" (o
+código vive no namespace `PWC.Street`, não citado em nenhum lugar). Grep direto no
+`out/cpp2il` decompilado achou um namespace inteiro (`StreetManager` + ~10 classes): um bairro
+lateral de casas construídas pelo jogador, visual (veículos passando, nuvens), entrado pelo
+mapa `World` via `PWC.World.WorldStreetEntry` (mesma classe-base dos prédios do mapa).
+- `scope.json`: Street passa de `UNKNOWN_not_scoped_yet` pra
+  `STATIC_EVIDENCE_RECOVERED_no_local_implementation` (mesma maturidade de CarMaker/StoreBundle).
+- `features.jsonl`: +F022.
+- **As 13 entradas de `SceneType.cs` agora têm status+política atribuídos — nenhuma `UNKNOWN`
+  restante.** Checkpointada de volta como `ready` (3 tentativas registradas na fila).
+
+## T002: dominio StoreBundle resolvido com trabalho de outra sessao — 2026-11-22
+Pedido do usuário pra pegar T002 (igual T004: só doc, zero RAM). A tentativa anterior tinha
+deixado `StoreBundle` como `UNKNOWN_not_scoped_yet` ("nenhuma evidência encontrada nesta
+sessão") — exatamente o domínio que a minha investigação da loja (2026-11-07) resolveu depois.
+Reconfigurei as referências obsoletas e atualizei `scope.json`/`features.jsonl`/`divergences.jsonl`:
+- `StoreBundle` passa pra `STATIC_EVIDENCE_RECOVERED_no_local_implementation`: os 224 pacotes de
+  `InventoryBuildData` categorizados, 7 temas de Casas resolvidos (2 confirmados contra print do
+  jogo original) — mas nenhuma tela/gate do cliente consome isso ainda (mesma maturidade do
+  `CarMaker`, que já estava assim).
+- Novo F021 (feature) e D007 (divergência: associação cartão→pacote é inferência por nome, não
+  prova — mesma ressalva já aceita pro pipeline de Moda).
+- `Street` continua `UNKNOWN` — nenhuma evidência encontrada em nenhuma sessão, não inventei nada.
+- Checkpointada de volta como `ready` (2 tentativas registradas); gerar tarefas-filhas continua
+  decisão de coordenador.
+
+## T004: matriz de capacidade de ferramentas atualizada com os achados de hoje — 2026-11-22
+Pedido do usuário pra pegar outra tarefa ainda não concluída. `T004` ("Inventário de ferramentas e
+capacidade real") já tinha uma tentativa parcial anterior (`out/recon/tasks/T004/tool_capability_matrix.json`),
+bloqueada só por referência obsoleta (`LOOP_STATE.md` mudou muito desde então) — reconfigurei as
+referências e atualizei a matriz com tudo que descobri hoje:
+- Entrada da REA passa de "não avaliada" pra "avaliada, bloqueada": Hopper preso em diálogo de GUI
+  (`QDialog::WaitDialog`), Ghidra reanalisa o binário inteiro a cada chamada (sempre estoura timeout
+  de 330s+, mesmo numa leitura de 1 endereço só, sem cache entre chamadas).
+- Nova capacidade documentada: geração de type-tree isolada (`TypeTreeGenerator` sem carregar o
+  datapack) — zero risco de OOM, foi exatamente a técnica que usei pra triar as 124 classes de T020.
+- Entrada do UnityPy/datapack enriquecida: mais 5 tentativas de OOM confirmadas hoje, RSS variando
+  3,66–5,78 GB (confirma que não é teto fixo, é pressão de memória do host no momento).
+- Checkpointada de volta como `ready` (fila: 2 tentativas registradas) — decisão de gerar
+  tarefas-filhas a partir desta matriz continua em aberto, não é minha pra tomar sozinho.
+
+## T025/HANDLER: Hopper e Ghidra reconfirmados inviáveis hoje (REA) — 2026-11-22
+Tentei retomar `T025/HANDLER/000032a8` (resolver alvo 0x24f0700, único gap documentado do
+callback `DestroyCurrentItems`) via REA, já que `binary_session` reportava Hopper e Ghidra como
+"available". `open_binary` funcionou nos dois (hash do `libil2cpp.so` conferido:
+`b63661fa60c2...`), mas qualquer operação de análise travou:
+- **Hopper**: `analyze_function` → `provider_timeout`, preso em `QDialog::WaitDialog` (mesmo
+  diálogo de licença/loader já documentado antes, sem GUI pra dispensar neste sandbox).
+- **Ghidra**: `analyze_function` e depois `inspect_native_instruction` (uma operação bem mais leve,
+  um endereço só) **ambas** estouraram timeout de 330s+ — confirma que qualquer chamada nesta
+  sessão dispara uma análise completa do binário de 75 MB do zero (sem cache entre chamadas), não
+  uma análise pontual do endereço pedido. RAM chegou a 132 MB de swap livre numa hora, mas o
+  processo java (heap limitado a `-Xmx2G`) nunca estourou OOM — só timeout.
+- Nenhum dado novo recuperado. `000032a8` segue exatamente como estava (208 bytes do handler e os
+  3 callees diretos já resolvidos via Capstone estático; alvo `0x24f0700` e o callee de 1512 bytes
+  `DestroyLevelItem` seguem abertos).
+- **Conclusão**: REA/Hopper/Ghidra não são viáveis agora neste ambiente pra T025, por motivos
+  diferentes do RAM do UnityPy (T020) — é diálogo de GUI preso (Hopper) e análise completa
+  obrigatória por chamada (Ghidra), não falta de memória pura. Mudando pra T015/SCENE.
+
+## T020: os 3 outliers também fechados — causa raiz 100% unificada e todas as 124 classes resolvidas/prontas — 2026-11-22
+Continuando a sessão anterior: os 3 outliers (`GameExtraSettings`, `LocalizationManager`,
+`WindowManager`) deixados abertos por não terem a string "SerializableDictionaryBase" no próprio
+arquivo decompilado. Achado: eles referenciam **subclasses nomeadas** desse genérico
+(`Name_Back_Scene`, `Country_SupportedLanguages`, `Name_Audio`, `Name_AudioEvent`) — mesmo mecanismo
+de quebra, só que indireto (um grep ingênuo pela string literal não pega). Fechadas as 3 tarefas
+restantes na fila como `blocked_external` (`out/recon/tasks/T020/close_nullref_final3_2026-11-22.py`).
+- Fila: `blocked_external` de 48 para 51, `pending` de 844 para 841.
+- **As 124 classes T020 agora têm causa raiz 100% identificada**: 65 `same_bug_likely_fixed`
+  (precisam só de RAM pra confirmar), 30 `typetreegeneratorapi_nullref_*` (fechadas, limitação de
+  ferramenta), 20 `type_stripped_*` (fechadas, binário shipado sem o tipo), 9
+  `serialize_reference_*` (precisam só de RAM pra confirmar). Nenhuma categoria "causa desconhecida"
+  restante. Detalhe: `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`.
+
+## T020: mais 27 classes fechadas na fila; 3 outliers deixados em aberto por rigor — 2026-11-22
+Continuação do fechamento das 20 `type_stripped_*`. Para as 30 `typetreegeneratorapi_nullref_*`,
+verifiquei **individualmente** (não por amostra) cada uma contra `out/cpp2il` decompilado antes de
+fechar qualquer uma — achei que 3 (`PazuCore.GameExtraSettings`, `PazuCore.LocalizationManager`,
+`PazuCore.WindowManager`) têm a mesma mensagem nativa mas **não têm** o campo
+`SerializableDictionaryBase<K,V>` confirmado nas outras 27 — causa real delas ainda desconhecida.
+- Fechei só as 27 confirmadas (campo e tipo exatos lidos do fonte decompilado de cada uma) na fila
+  formal como `blocked_external` (`out/recon/tasks/T020/close_nullref_confirmed_tasks_2026-11-22.py`).
+  As 3 outliers ficam `pending`/`ready`, sem causa raiz registrada — não fechei sem prova.
+- Fila: `blocked_external` de 21 para 48, `pending` de 871 para 844.
+- Detalhe: `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`.
+
+## T020: 20 classes PWC.EditorApp.* fechadas na fila como blocked_external — 2026-11-22
+Confirmado sistematicamente (não amostra) que nenhuma das 20 classes `type_stripped_*` existe em
+`out/cpp2il/DiffableCs` — nem a string "EditorApp" aparece em lugar nenhum da árvore decompilada.
+Fechei as 20 tarefas `T020/CLASS/<hash>` correspondentes na fila formal via `claim`→`start`→
+`checkpoint(blocked_external)` (script `out/recon/tasks/T020/close_type_stripped_tasks_2026-11-22.py`),
+gerando `class-contract.json`/`recount.json`/`result.json` em `out/recon/tasks/T020/CLASS/<hash>/`
+pra cada uma.
+- **Por que `blocked_external` e não `evidence_ready`**: o critério de aceite exige "identificar
+  cada objeto afetado" (path_id/arquivo exato) — isso só dá pra saber abrindo o `datapack.unity3d`,
+  bloqueado por RAM. Só a contagem agregada (`out/mb/_stats.json`) é conhecida, não a identidade de
+  cada objeto. Marcar como resolvido sem isso seria inventar evidência.
+- Fila: `blocked_external` subiu de 1 para 21, `pending` caiu de 891 para 871.
+
+## T020: as 124 classes 100% categorizadas por causa raiz — 2026-11-22
+Fechando a triagem (`docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`): as 18 classes que tinham
+falha de geração de árvore sem correlação automática da mensagem nativa foram checadas uma a uma
+(sem tocar no datapack). Resultado final das 124: **65** `same_bug_likely_fixed` (mesmo fix já
+mergeado, falta só confirmar com dado real), **30** `typetreegeneratorapi_nullref_*` (limitação da
+lib nativa em campo de dicionário genérico cru — inclui agora **todas as 14** classes
+`AvatarMaker*ColorsConfig`/`*SubcategoriesConfig`, uma por espécie do editor de avatar), **20**
+`type_stripped_*` (todas `PWC.EditorApp.*`, provável code stripping, provavelmente irresolúvel de
+verdade), **9** `serialize_reference_ref_types_resolution` (já diagnosticadas antes).
+Nenhuma classe restante sem causa raiz identificada.
+
+## T020: as 9 classes de "causa desconhecida" diagnosticadas (SerializeReference) — 2026-11-22
+Continuação da triagem (`docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`). As 9 classes que tinham
+árvore de tipos gerada com sucesso mas nenhum campo `List<String>` mal rotulado agora têm causa raiz
+identificada: todas usam `[SerializeReference]` do Unity (confirmado: todas têm nós
+`ManagedReferencesRegistry`/`ReferencedObject`). O tipo concreto de cada instância só resolve contra
+`SerializedFile.ref_types`, que é metadado por arquivo serializado — precisa do datapack carregado pra
+confirmar se está ausente ou se é mismatch de nome na comparação exata. Confirmado que `assetsfile` já
+é passado certinho pro `read_typetree` (não é bug de parâmetro faltando).
+- Inclui `BWYW.DailyTasksData` (`T020/CLASS/4cc86bcb4a623c07`, ready) e `BWYW.BWYWGiftData`
+  (`T020/CLASS/d723b7b66951bef8`, `blocked_external` numa tentativa anterior que travou só carregando
+  o IL2CPP, antes de gerar a árvore — confirmado agora que a geração funciona, o bloqueio foi memória).
+- **Parado por decisão do usuário, após 1 tentativa adicional autorizada**: usuário pediu pra conferir
+  a memória e tentar mesmo assim (2,6 GiB disponível, 1,6 GiB swap livre no momento do disparo — melhor
+  que antes). `journalctl -k` confirma OOM de novo, **5ª vez seguida, sempre no mesmo ponto** (carregando
+  `datapack.unity3d`, antes de processar qualquer objeto): desta vez matado com só **3,75 GB de RSS**
+  (`anon-rss:3745384kB`), bem abaixo do pico de ~5,8 GB da tentativa anterior — confirma que não é um
+  teto fixo do processo, é pressão do sistema todo variando em tempo real (provavelmente o Chrome,
+  maior consumidor de RAM observado, crescendo durante os poucos segundos do carregamento). "RAM
+  disponível" no instante do disparo não prediz o resultado de forma confiável nesta máquina. Decisão
+  final do usuário: parar de tentar por conta própria aqui; diagnóstico (SerializeReference) documentado
+  é considerado avanço suficiente por ora. Retomar no PC do trabalho (`tools/mb_retry_failed_classes.py`)
+  ou depois de fechar o Chrome manualmente.
+
+## T020: fila formal descoberta e usada; 124 classes restantes triadas sem RAM — 2026-11-22
+- Descoberta: já existe uma fila formal de tarefas (`tools/recon_queue.py`, `reports/recon/tasks.json`,
+  908 tarefas) coordenando o trabalho entre as sessões/worktrees — família `T020/CLASS/<hash>`, uma por
+  classe de MonoBehaviour que falha na extração. Reconciliei `InventoryBuildData`/`InventorySkinsBuildData`
+  nela (PR #65): `claim` → `start` → `checkpoint evidence_ready`, ambas em estado `review` aguardando
+  revisor independente (não autoaceitei, a fila proíbe).
+- Achado: `TypeTreeGenerator.get_nodes_as_json()` só precisa de `il2cpp_in/` + `data.unity3d` (não o
+  `datapack.unity3d` de 1,3 GB que sempre dá OOM) — dá pra testar a hipótese "mesmo bug de
+  `fix_mislabeled_vectors`" pras 124 classes restantes sem risco de travar a máquina. Resultado: 65
+  provavelmente já resolvidas pelo fix existente (falta só confirmar com o datapack), ~19+ são limitação
+  da própria biblioteca `TypeTreeGeneratorAPI` (null ref em campo de dicionário genérico cru, ex.
+  `SerializableDictionaryBase<TKey,TValue>` — afeta 12 classes `AvatarMaker*ColorsConfig`/`*SubcategoriesConfig`,
+  relevante pro trabalho paralelo do editor de avatar), ~13+ são tipos removidos do binário shipado
+  (`PWC.EditorApp.*`, ferramental de editor/dev, confirmado ausente também no `out/cpp2il` decompilado),
+  9 têm causa raiz ainda não diagnosticada. Detalhe completo: `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`.
+- Nada disso foi marcado `done` na fila — é triagem/hipótese, não resolução (acceptance de cada tarefa
+  exige ler objetos reais com `check_read=True`, que precisa do datapack).
+
+## Loja: Mansão e mais temas de Casas confirmados irresolúveis; Modern House confirmado — 2026-11-22
+Continuando os pendentes de `docs/RECON_STORE_HOUSE_BUNDLES_2026-11-07.md` (PR #64, aberta).
+- `ModernHousePB9Box_Pack` passou de "incerto" pra **confirmado**: busca por "modern" em todo `store_catalog.json`
+  (37230 itens) retorna exatamente a capa + os 2 cômodos já linkados, nenhum outro — não é mais inferência fraca.
+- `MansionBundlePB2Box_Pack` confirmado **irresolúvel**, não só "não achei ainda": `store_catalog.json` tem 351
+  prefabs `*Pack` em `resources.assets`, só 224 linkados em `InventoryBuildData.packToItems` (única instância do
+  objeto no jogo). Os outros 127 "órfãos" não têm item-list em lugar nenhum do APK — inclui Mansão, mais um tema
+  "Apartamento" (`ApartmentHMP82/89/95`, 3 variantes), mais 6 cômodos órfãos de Bubble Glam e uma 2ª variante de
+  Kawaii House. Mesma ausência de dado já documentada pra Moda (`StoreData.Item`/`bundleItems` não estão no APK).
+- Categorização dos 224 pacotes refinada separadamente: ver `docs/RECON_STORE_ALL_PACKS_OVERVIEW_2026-11-07.md`.
+- Nada implementado no cliente ainda (não há editor de casas); decisão de produto pendente do autor sobre o que
+  fazer com temas irresolúveis (excluir da loja offline ou inventar conteúdo próprio, deixando claro que não é
+  dado original).
+
+## Loja: reextração das ~124 classes de MonoBehaviour restantes — bloqueada por RAM, não por contenção — 2026-11-21
+Continuação de `docs/RECON_STORE_HOUSE_BUNDLES_2026-11-07.md` (PR #42, já mergeada: fix do bug de type-tree
+`List<String>` rotulado como `string`, 7 temas de Casas decodificados). Faltava reextrair as outras ~124
+classes de MonoBehaviour que tinham o mesmo bug (`out/mb/_stats.json`), achando que era só falta de RAM
+momentânea por sessões concorrentes.
+- 4 tentativas seguidas (2 em 07/11, 2 em 21/11, já com swap livre e sem outras sessões Unity rodando)
+  falharam idênticas, sempre no mesmo ponto (carregando `x/base/assets/bin/Data/datapack.unity3d`, 1,3 GB).
+- **Causa real confirmada por `journalctl -k`**: `Out of memory: Killed process ... anon-rss:5778888kB` — o
+  processo passa de **5,8 GB de RAM residente** só pra carregar o datapack (Unity comprime os blocos com
+  LZMA/LZ4HC; descomprimido fica bem maior que o 1,3 GB no disco), e ainda estava crescendo. Não é contenção
+  de outra sessão: é que esta máquina (7,1 GB RAM) não comporta essa carga de trabalho sozinha.
+- Decisão do usuário (2026-11-21): rodar no PC do trabalho (mais RAM) em vez de insistir aqui.
+- Script pronto e documentado, dentro do repo agora (antes só existia fora, em `/tmp` de um job que seria
+  limpo): `tools/mb_retry_failed_classes.py` — docstring tem o passo a passo completo pra extrair
+  `il2cpp_in/`+`x/` do APK (ambos gitignored) e instalar `TypeTreeGeneratorAPI` (faltava no ambiente, não vem
+  com UnityPy). Só reprocessa as classes que ainda estão em `out/mb/_stats.json["erros"]`, mescla o resultado
+  de volta no mesmo arquivo sem apagar o que já está ok.
+- **Próximo passo:** rodar `python3 tools/mb_retry_failed_classes.py` numa máquina com mais RAM livre (o
+  PC do trabalho). Se passar, dá pra reaproveitar `docs/RECON_STORE_ALL_PACKS_OVERVIEW_2026-11-07.md` como
+  base pra refinar a categorização dos 224 pacotes com dados reais em vez de heurística.
+
+## Hipótese revisada: sufixo `_st` em skins = sticker, não sombra/template — 2026-11-14
+- Hipótese anterior ("camada auxiliar de sombra/template, não visível") era só inferência pelo
+  nome; nunca tinha sido checada contra o atlas original nem contra o código. Escopo real é
+  pequeno: só 2 skins em todo o catálogo capturado têm sufixo `_st` (`hat_3_st` em
+  `hat_a_207_color`, `j_arm_r_2_st` em `jacket_91_color`; 4 `path_id` no total).
+- Checado diretamente no `resources.assets` ORIGINAL (extraído de `apk/base.apk`, via
+  UnityPy): as 4 entradas `_st` existem como Texture2D+Sprite reais, mesmo tamanho de canvas
+  da versão sem `_st` — a extração do clone não pulou nenhuma página do atlas.
+- Pixels decodificados mostram que `_st` NÃO é sombra/silhueta do item base: `Hat_3_ST` é um
+  rosto de urso de pelúcia pequeno (3,9% opaco), `J_Arm_R_2_ST` é um emblema circular pequeno —
+  ambos sem relação de forma com `Hat_3`/`J_Arm_R_2`. Uma sombra real replicaria a silhueta;
+  aqui não replica.
+- Strings do binário/metadata IL2CPP originais (`il2cpp_in/`) confirmam um sistema de
+  "sticker" ativo e não trivial: `LevelCAStickerItemHandler`, `CarStickerDecal`/
+  `CarStickerMapping`/`CarStickerSlotExclusion`, `TryGetStickerForTarget`, mensagens de
+  validação de runtime ("sticker area has no size", "a part can only wear one [sticker]"),
+  e dezenas de assets de sticker nomeados alhures no catálogo. `_st` muito provavelmente
+  abrevia "sticker": um decalque pequeno associado à skin, não uma camada invisível.
+- **Pendência não fechada (3 rodadas, 2 providers, mesma causa de fundo):** decompilação do
+  call-path real (`LevelSkinCATargetHandler.TryAddCAHandlerFromSkinName`/`OnPutClothing`,
+  `LevelCAStickerItemHandler.OnAddedToTarget`/`GetFolderName`,
+  `LevelClothingItemHandler.GetSkinName`) via REA em `il2cpp_in/libil2cpp.so`: (1) Hopper
+  morto por OOM com um teste Unity EditMode concorrente saturando a máquina; (2) Hopper, já
+  com memória livre, travado 2x em `provider_timeout`/`QDialog::WaitDialog` (sem banco de
+  análise `.hop` pré-existente); (3) depois de instalar Ghidra 12.1.4 e configurar
+  `GHIDRA_INSTALL_DIR` (exigiu reiniciar o job para o MCP server `rea` pegar a env var nova),
+  `open_binary` com Ghidra funcionou, mas `procedure_pseudo_code` matou o processo Java por
+  **OOM de novo** (`journalctl -k` confirma `Killed process 97231 (java)
+  anon-rss:1759520kB`) assim que o Ghidra headless entrou na análise completa do binário.
+  Conclusão: é limitação estrutural da máquina (7,1 GiB RAM + 4 GiB swap insuficientes para
+  analisar um IL2CPP de ~75MB com qualquer um dos dois providers enquanto as sessões/apps
+  normais estão abertas), não do binário nem da abordagem. Retomar exige mais memória
+  disponível no momento (fechar outras sessões/apps, aumentar swap — decisão do usuário) ou
+  rodar numa máquina com mais RAM. Vaddrs exatos seguem anotados em
+  `out/recon/tasks/T034/ST_SUFFIX_FINDINGS.md`. Classificação:
+  `static_candidate_not_runtime_validated` até essa etapa fechar.
+- Evidência completa: `out/recon/tasks/T034/ST_SUFFIX_FINDINGS.md`. Sem alteração do cliente,
+  sem execução/emulação, sem aparelho.
+
+## Loja "Criador de Avatar" vira atalho de navegacao — 2026-11-07
+- Commit `87148a4f8` (branch `worktree-loja-criador-avatar`, pushado): `StoreScreen.SelectCategory` trata
+  `StoreCatalog.CategoryAvatarMaker` como atalho (fecha a loja, abre `AvatarSlotsScreen` via
+  `HomeBootstrap.OpenAvatarSlots`) em vez de listar cartoes - evidencia em
+  `docs/STORE_ORIGINAL_REFERENCE_2026-11-07.md` e `docs/STORE_WORLD_UI_SPEC.md` (cena AvatarMakerLobby,
+  separada da Store). Removida do `ComingSoon`; teste novo `AvatarMaker_IsNavigationShortcutNotProductCategory`
+  em `StoreCatalogTests.cs`.
+- **Validacao automatizada PENDENTE.** Tres tentativas de `unity test --mode EditMode` nesta sessao foram
+  mortas pelo OOM killer do kernel (confirmado via `journalctl`, nao erro do codigo): a maquina (7,1 GB RAM)
+  tem varios jobs Claude Code em background concorrentes consumindo memoria ao mesmo tempo; em uma das
+  tentativas o OOM matou um processo Python de outro job, nao o Unity. Copiar `Library/` do checkout
+  principal (45 GB) para o worktree eliminou a reimportacao completa, mas nao foi suficiente para evitar o
+  OOM na ultima tentativa. Decisao do usuario: seguir sem validacao automatizada por ora.
+- Revisao manual feita com cuidado: mudanca pequena (4 arquivos), navegacao nova espelha padrao ja existente
+  no codigo (botao de carrinho de `AvatarSlotsScreen` ja abre a loja no sentido inverso). Um artefato do
+  processo Unity morto no meio (zerou `m_RuntimeSettings.m_List` em
+  `UniversalRenderPipelineGlobalSettings.asset`) foi descartado com `git checkout --`, nao commitado.
+- **Proximo passo:** rodar `unity test client/AvatarWorldClient --mode EditMode` neste worktree (Library ja
+  copiada, deve ser rapido) assim que a maquina tiver folga de memoria, e confirmar
+  `AvatarMaker_IsNavigationShortcutNotProductCategory` + suite completa verde antes de dar como fechado.
 
 ## Retomada em 2026-11-03
 - Checkout sincronizado com `origin/main` (`33d592e`); avanços de 02/11 estavam publicados.
@@ -289,6 +640,8 @@
 - 2026-11-03: 3 deep links sem cena explicados: 7 LevelTypes não distribuídos na 1.227 (inclui Burger/GasStation/CarWash, vistos em obras no mapa). Estáticos concluídos; resta runtime (celular) e revisão independente.
 - 2026-11-03: contrato estático de `GameSceneManager.LoadScene`/`LoadSceneImplement` (T029) com verificador `tools/recon_load_scene.py`, 5 testes de mutação (91 OK) e `docs/RECON_LOAD_SCENE_CONTRACT.md`. LoadScene não chama IsSceneAvailable; ordem: guard in-progress → limpa caches → estáticos → Stage1-3 → StartSceneTransition. Próximo: quem zera IsSceneChangingInProgress (OnActiveSceneChanged 0x2072644), depois WorldBuilding.ClickOnLevel.
 - 2026-11-03: OnActiveSceneChanged e CancelCurrentSceneChangingProgress decodificados (zeram in-progress, MP loading name e CurrentlyLoadingSceneName); 18 âncoras, 92 testes OK. Falta achar assinante/chamador. Próximo: WorldBuilding.ClickOnLevel.
+- 2026-11-07: assinantes dos eventos Stage1-3 decodificados (`tools/recon_scene_subscribers.py`, `docs/RECON_SCENE_SUBSCRIBERS.md`): 5 ligações registro→handler verificadas (`BackgroundPlanetSoundHandler`/Stage1, `PersistentDataManager` e `LevelManager`/Stage2, `LevelManager`/Stage3, mais `GameSceneManager..cctor`→`activeSceneChanged`). 9 testes OK. Revalidado em T025/METHOD/8e708ca7d06e0b52 no mesmo dia.
+- 2026-11-08: decodificado o próprio despacho `blr` dos 3 Stage1-3 dentro de `LoadScene` (`tools/recon_stage_dispatch.py`, `docs/RECON_STAGE_DELEGATE_INVOKE.md`), fechando o unknown `T025/complete_body_and_cfg` até o limite estático: os três `blr x9` (antes só marcados como alvo indireto opaco) carregam o alvo e os dois primeiros argumentos de offsets fixos (`+0x18`/`+0x40`/`+0x28`) do próprio objeto delegate em runtime, nunca de um branch fixo a handler — e essa sequência exata de 4 instruções recorre 467 vezes em classes não relacionadas no mesmo `.so` (idioma genérico do IL2CPP para invocar delegate direto, não algo específico destes 3 eventos). 8 testes OK. Rótulos `invoke_impl`/`m_target`/`method` para esses offsets são candidatos pela forma pública do ABI Il2CppDelegate, não confirmados contra esta build. Não fecha: quem de fato executa em runtime (propriedade do delegate construído pelos `add_*`, não do call site), nem o fade de `StartSceneTransition`. Nenhum alvo REA ativo, nenhuma execução do jogo, fila (`reports/recon/tasks.json`) não tocada nesta rodada.
 - 2026-11-03: contrato estático do toque em prédio (`WorldBuilding.OnPointerClickInternal`/`ClickOnLevel`/`WorldEnterableEntity.LoadScene`/`SaveBuildingData`) com verificador `tools/recon_world_click.py` (17 chamadas, 20 âncoras, 6 testes de mutação) e `docs/RECON_WORLD_CLICK_CONTRACT.md`. Achado: `GAME_CURRENT_WORLD` é gravado em `WorldEnterableEntity.LoadScene` com a cena ativa; gate de entrada usa `ExtraSettings.useTimeLock`/IsCurrentlyFree/IsGameUnlocked, senão popup de preview. Próximo: gates de UGC/ponteiro, `IsCurrentlyFree`/`IsGameUnlocked`, `TryLoadBuildingData` parse.
 - 2026-11-03: gate de acesso decodificado: `PWCConstants..cctor` seta `IsAllWorldFree=true` → `IsCurrentlyFree()` sempre verdadeiro na 1.227; 115 prédios `_isFree=0`; `useTimeLock=0` (parse manual). Verificador `tools/recon_access_gate.py` (10 chamadas, 17 âncoras, 5 testes). Próximo: parse de TryLoadBuildingData, gates de UGC/ponteiro, slot virtual 0x298.
 - 2026-11-03: toque em prédio completo: OnPointerClick ignora drag/reset; OnPointerClickInternal ignora em UGC edit mode; TryLoadBuildingData = string vazia→false, senão Enum.TryParse. recon_world_click.py agora 20 chamadas/37 âncoras, 8 testes.
@@ -301,11 +654,14 @@
 - 2026-11-04 — extração T030: `tools/recon_save_static.py` recuperou 58 janelas ARM64, sem métodos-alvo ausentes, com hashes e arestas de chamadas em `out/recon/tasks/T030/persistence-asm/report.json`. Evidência do fluxo: `SaveProgressInAllScenes` percorre cenas; `SaveDataInternal` cria `PDScene`, atualiza `LevelUserData`, serializa MiniJSON e chama `FileManager.SaveTextFile`; load lê arquivo ou default, desserializa, limpa/spawna objetos e aplica handlers. Janelas extensas agora chegam a 16 KiB quando necessário; limite e inícios de metadata não provam corpos completos. Despachos indiretos continuam pendentes.
 - 2026-11-04 — pilotos T030: `tools/recon_save_scene.py level4` gerou `scene-pilot.json` (41 `PDSceneObject`, GUIDs únicos: 6 UUID e 35 nomes; 13 handlers persistentes). A quadra original `level8` foi extraída em bloco isolado do APK e reportada em `level8-inspect.json`/`level8-scene-pilot.json`: 81 `PDSceneObject` com UUIDs únicos, 22 `PDPrefab`, 34 handlers persistentes, incluindo placar, itens, orientação, bolsa e item preenchível. Cpp2IL + ARM64 confirmam os schemas de score, parent/posição/attachment/flip, orientação, aberto/fechado e cheio/vazio; valores dinâmicos de uma sessão salva não vieram na cena base. T030 segue aberto para CFG/indirect dispatch e comparação com um save real ou captura runtime equivalente.
 - 2026-11-04 — T031 avançou por análise estática: 72 janelas ARM64 mapeadas sem alvos ausentes; relatórios com hashes e 2 cenas piloto em `out/recon/tasks/T031/`. `level4`: EventSystem padrão, 68 `LevelScrollCameraOnDrag`, 162 `CShape`, 107 polígonos; `level8`: EventSystem padrão, 14 `LevelItem`, handlers/aros da cesta e 18 polígonos. Contrato, cadeia pointer→drag→drop e limites em `docs/RECON_INPUT_CONTRACT.md`. Dispatches indiretos, competição de hitboxes, cancelamento, limiar de arraste, física/pontuação completa e execução dinâmica seguem pendentes; T031 continua parcial. Testes de aparelho adiados conforme combinado.
+- 2026-11-08 — T031 avançou: os dispatches indiretos de `DragDropItemBase.OnBeginDrag`/`OnEndDrag` (os "quatro dispatches indiretos" de cada, citados em 2026-11-04) estão totalmente identificados e provados por campo/slot re-derivado da metadata (não por cache): `TryOverridePreBeginDragAction`/`TryOverridePreEndDragAction` (campos `0xE8`/`0xF0`) cancelam o fluxo padrão quando retornam `true`; `this+0x39` (antes "significado não determinado") é `<IsDragging>k__BackingField`. Em `LevelItem.OnBeginDragInternal`/`OnEndDragInternal`, 4/5 e 2/3 dispatches resolvidos; achado principal: `OverrideOnDropBehaviorAction` (campo `0x328`) é o gancho que substitui todo o pipeline padrão de queda/pouso/escala/som ao soltar — ponto de extensão para itens de drop customizado (ex. pontuação). `SortDropAreas`/`GetMostRelevantDropAreaUnderPosition` não têm `blr` (confirmado por varredura negativa): prioridade entre hitboxes sobrepostas = ordem fixa de `SortDropAreas`, primeira área aceita pelo predicado (`IsDroppableUnderItem`) vence; o comparador e o predicado em si não foram abertos. Ferramenta `tools/recon_t031_dispatch.py`, relatório `out/recon/tasks/T031/dispatch-resolution.json`, 7 testes de mutação em `tools/test_recon_t031_dispatch.py` (7/7 OK), detalhes em `docs/RECON_INPUT_CONTRACT.md` (recorte 2026-11-08). Sem Hopper/Ghidra/IDA utilizável neste sandbox (Hopper expirou de novo por diálogo de licença/loader; `objdump` local não tem suporte AArch64) — leitura continua sendo ELF+metadata byte a byte. Em aberto: identidade dos dois delegates estáticos de `LevelItem`, comparador de `SortDropAreas`, critérios de `IsDroppableUnderItem`, e física/pontuação completa da quadra (`LevelBSBasketballItemHandler.ScoreInternal`/`MissInternal`/`Shoot`, `LevelBSHoop`) — não abertas nesta passagem por falta de disassembler AArch64 funcional. T031 continua parcial. Testes de aparelho adiados conforme combinado.
 - 2026-11-04 — T032 avançou estaticamente: classificação hashada dos 896 presets (827 Character, 45 Toddler, 11 Baby, 7 Dog, 3 Cat, 3 Horse), 21 classes de cena relacionadas e 87 janelas ARM64 em `out/recon/tasks/T032/`. Contratos de spawn, drag/movimento, interfaces e lacunas em `docs/RECON_CHARACTER_CONTRACT.md`. T032 permanece parcial: dispatch de callbacks, posição/autonomia de NPC, movimento entre famílias e execução pendentes. `recon_queue.py prepare T032` confirma dependências canônicas T018, T025–T027 e T031 pendentes; não promover estado da fila.
 - 2026-11-04 — T033: o catálogo do cliente foi ampliado de 400 para 2.174 opções nas quatro categorias principais. Foram integradas 1.774 peças adicionais, preservando as 400 IDs existentes e usando alocação proporcional provisória (564/525/634/451). `tools/recon_clothing_gates.py` recuperou `ExpansionPacksBuildData` (48 flags/1.763 associações) e `InventorySkinsBuildData` (3 flags premium/11 associações) dos objetos serializados em `resources.assets`. O cruzamento identificou 64 IDs do catálogo explicitamente associados a flags de expansão (2 camisas, 2 partes de baixo, 52 sapatos, 8 acessórios); os outros 2.110 não aparecem nesses mapas e não podem ser presumidos gratuitos. O cliente ainda não reproduz esses gates; distribuição original, variantes de cor e renderização seguem sem evidência. Relatório: `out/recon/tasks/T033/clothing-gates-crosswalk.json`; detalhes em `docs/RECON_CLOTHING_GAP.md`. T033 continua parcial.
 - 2026-11-04 — T042: inventário automatizado de `ResourceManager` (154.446 referências/92.603 caminhos), 176 grupos de recursos de cena, World map level4 (59 edifícios, 770 renderers/484 sprites), acessórios SUT (263 IDs Character cruzam explicitamente com flags), veículos CarMaker (4 IDs de breed; peças com sufixos p232/p235/p246 coincidem com flags de produto) e pets (35 presets Dog/Cat/Horse, além dos caminhos de skins). Relatórios `out/recon/tasks/T042/world-vehicles-accessories-pets.json` + índice comprimido e resumo `docs/RECON_WORLD_ASSET_MAP.md`. Associação de veículos/pets por nome segue candidata; entitlement e fluxos runtime não estão fechados. T042 continua parcial e com dependências pendentes.
 - 2026-11-04 — T035: inventário de todas as fontes locais de animação: 587/587 esqueletos Spine parseados, 7.206 entradas arquivo/animação e 5.067 nomes únicos; 23 AnimationClips, 5 AnimatorControllers, 10 Animator e 55 componentes Animation Unity; 821 classes `LevelCA*`, sendo 577 com 24.983 instâncias nos dumps por cena. Hashes, crosswalks e CSV em `out/recon/tasks/T035/`; resumo em `docs/RECON_ANIMATION_INVENTORY.md`. Nomes estáticos cobertos para fontes extraídas; handlers não revelam por si sós transições e efeitos completos. T035 continua parcial.
 - 2026-11-05 — T035: `recon_contextual_links.py` varreu 878.040 registros e resolveu 5.704 referências por `(arquivo,path_id)` de 5.678 componentes. Ligou 894/974 assets de configuração e 66/71 de reação; 3.150 nomes-base presentes nos rigs correspondentes. Cache por hash reutiliza 239 tabelas externas sem descompressão; verificador reconstrói as identidades de todas as referências. Recuperadas 13 regras de sufixo (9 por PostureType, 3 `_Standing`, 1 `_Sitting` condicional) e comparação/seleção de nomes de reação em 33 janelas ARM64. Duas fontes de reação têm quatro entradas com diferenças de pasta/prefixo; alternativas registradas, dados originais preservados. Dossiê `docs/RECON_CONTEXTUAL_LINKS.md`, relatório completo em `out/recon/tasks/T035/contextual-links.json`. Próximo: ciclo add/remove/cancel/complete dos handlers básicos, nomes de reação e carregamentos indiretos. T035 permanece parcial; testes de aparelho continuam adiados.
+- 2026-11-08 — T033: grafo de chamadas do pipeline de thumbs do editor recuperado por varredura determinística de `bl`/`b` em todo o binário (`tools/recon_callers.py`/`recon_call_targets.py`): a corrotina `AvatarMakerThumbsManager.AfterThumbsScaleDownAnimation` (`MoveNext`, `0x21ce8d4`) é a única chamadora de `AddItemSpritesOutsideAnyPack`, `FillSections`, `AddOwnedExpansionPacksThumbs`, `FilterByClaimedInventoryFlags` e `GetRelevantInventorySkins`. Duas descobertas novas: `AvatarSpineSkinsRestrictionsManager.IsSkinAllowed` (gate de compatibilidade por tamanho de avatar, não de compra) e `AvatarSpineDataManager`'s `MakerIncludedSkinsJson` (caminho confirmado no `global-metadata.dat`, mas sem `TextAsset`/JSON correspondente em `resources.assets` — 0 objetos `TextAsset` no arquivo —, `avatar-datapack.unity3d` nem nos JSONs de índice de recursos). A hipótese inicial de que `AddItemSpritesOutsideAnyPack` seria o mecanismo universal para itens "fora de pacote = grátis" **não se confirmou**: ela só roda num dos 4 ramos de um switch cujo valor despachado não foi determinado, e os valores 1/2/3 só coincidem com categorias de forma corporal específicas por `SpineType`, não com Camisa/Calça/Sapato/Acessório gerais. Onde a lista-base dessas categorias comuns é montada não foi localizado. `FilterByClaimedInventoryFlags` traçado parcialmente (confiança média): remove da lista exibida os itens premium (3 flags/11 skins) cuja flag não está reivindicada. Nenhum dos ~2.110 itens sem correspondência foi reclassificado. Evidências em `out/recon/tasks/T033/thumbs-pipeline-findings.json` e `pipeline-asm/`; dossiê atualizado em `docs/RECON_CLOTHING_GAP.md`. T033 continua parcial.
+- 2026-11-08 — T035: ciclo adicionar/remover/cancelar/concluir recuperado via `CATargetExtensionMethods` (`AddCAHandlerAndUpdateGame`/`RemoveCAHandlerAndUpdateGame`/`PlayContextualAnimation`). Confirmado por chamadas de interface resolvidas + leitura manual das chamadas virtuais na vtable do próprio handler (identificações por posição/assinatura, não resolvidas por nome): adicionar faz gate de validade → `Contains` (evita duplicata) → `CAHandlers.Add` → setup de lock/animação → só então `OnAddedToTarget` (inferido, por último) → gate final que pode disparar uma corrotina `<MakeFishEatFood>d__16`. Remover é o inverso: `CAHandlers.Remove` (aborta se ausente) → `OnRemovedFromTarget` (inferido, chamado primeiro) → limpeza do lado do alvo. Cancelar (`OnInterruptOrEnd`) e concluir (`OnCompleteFullCycle`/`OnCompleteNotLooped`) são guardados por um contador de geração (`ContexualAnimationCounter`) que descarta callbacks obsoletos quando uma animação mais nova já começou; conclusão sem loop pode rechamar `PlayContextualAnimation` (repetição). Reconciliação das duas discrepâncias de reação: ambas são o mesmo padrão (dado de reação grava o nome já com prefixo `CA/` embutido; rig lista sem o prefixo), elevando a alternativa já encontrada de candidata para interpretação mais sustentada, sem alterar o verificador. Carregamento indireto: checagem negativa em `LevelCAItemHandlerWithData.GetData()` (referência serializada direta, sem busca por nome); os 85 assets órfãos continuam sem mecanismo identificado. Evidências em `out/recon/tasks/T035/ca-handler-lifecycle.json` e `lifecycle-asm/`; dossiê atualizado em `docs/RECON_CONTEXTUAL_LINKS.md`. T035 continua parcial; testes de aparelho continuam adiados.
 
 ## ETAPA "Avatar completo e funcional" — loop (iniciada 2026-11-04)
 
@@ -316,13 +672,13 @@
 **Estado verificado no aparelho (2026-11-04):** editor com layout do original (CharacterMenu), 400 itens reais (100 camisas/calças/sapatos/acessórios; `tools/avatar_catalog_build.py`), texturas carregadas sob demanda, miniaturas geradas do próprio avatar (~27 ms cada), atlas 2172/2172 sem avisos, 109 testes EditMode. Bug resolvido: texturas novas sem Read/Write (`ClothingTextureImporter`).
 
 **Critério de conclusão (todos verificados no aparelho):**
-- [~] C1 Cores: pele (62), olhos (33) e itens `_color` por tinta Multiply com a paleta General (115) + coluna de cores no menu — OK no aparelho para sobrancelhas (ciclos 1 e 3). Falta: roupas `_color` e cabelo usarem a mesma coluna (estender o catálogo para esses itens).
+- [~] C1 Cores: pele (62), olhos (33) e itens `_color` por tinta Multiply com a paleta General (115) + coluna de cores no menu — OK no aparelho para sobrancelhas (ciclos 1 e 3) e cabelo (ciclo 4). Camisa/calça/sapato/acessório já tinham itens `_color` de uma expansão por seleção explícita anterior (T033); ciclo 6 e sua continuação resolveram **todos** os demais itens `_color` dessas categorias (correção do `resolve()`, ver histórico). Falta validar no aparelho.
 - [~] C2 Rosto/cabelo: olhos com cor, tom de pele (ciclo 1) e boca (100 opções, ciclo 2) OK no aparelho. Sobrancelhas (74, `_color` com tinta) OK no aparelho (ciclo 3). Cabelo frente (100 de 276 skins) + trás (99 de 188 itens) implementado no ciclo 4, AINDA NÃO verificado no aparelho.
-- [ ] C3 Categorias restantes: chapéu, jaqueta, vestido, meias (modelo de save estendido, migração do save antigo).
-- [ ] C4 Slots: vários avatares persistidos (adicionar/trocar/apagar).
-- [ ] C5 Menu: subcategorias e marcas; miniaturas sem artefatos.
-- [ ] C6 Referência visual: um preset reproduz o look do print do original (imagem13: chapéu de bombeiro, cabelo branco, jaqueta vermelha, saia rosa).
-- [ ] C7 Qualidade: 0 erros no logcat, testes verdes, tempo de abertura medido.
+- [~] C3 Categorias restantes: chapéu, jaqueta (outra sessão) + vestido, meias, acessório de costas, bochechas (ciclo 5) com save/renderização ligados. Falta validar no aparelho.
+- [~] C4 Slots: vários avatares persistidos (adicionar/trocar/apagar). Adicionar/trocar já estavam prontos (`PlayerState.SwitchHumanSlot`, `AvatarSlotsScreen`, de sessão paralela); apagar era um botão central (lixeira, bate com o print `AvatarMakerLobby` 16.07.17/16.07.35) que só mostrava "nada para remover". Falta validar no aparelho.
+- [~] C5 Menu: subcategorias (bug de duplicação corrigido, ver histórico) e miniaturas sem artefatos (não confirmado, sem aparelho). "Marcas" sem lastro encontrado para o editor de avatar (só achei "Brand" em handlers de loja/fotobooth de outras telas); não implementado por falta de evidência.
+- [~] C6 Referência visual: `AvatarAppearance.CreateReferenceImagem13Preset()` reproduz chapéu de bombeiro, jaqueta vermelha e saia rosa com itens reais do catálogo; cabelo branco via tinta (índice 114 da paleta General). Falta validar visualmente no aparelho.
+- [ ] C7 Qualidade: 0 erros no logcat, testes verdes, tempo de abertura medido. Licença do Unity conectou nesta sessão (diferente de tentativas anteriores) e achou um erro real de compilação (ver ciclo 10); processo de testes foi morto por pouca memória do sistema antes de rodar de verdade. Retomar quando pedido, não sozinho.
 **Fora desta etapa (documentado):** tipos criança/bebê/animais, CarMaker, avatar andando no mundo, persistência de cena (T030–T032).
 **Decisão pendente do usuário:** como o jogador obtém cada roupa (grátis no editor ou comprada com moedas).
 
@@ -334,4 +690,73 @@
   - Próximo (ciclo 3): sobrancelhas e cabelo (`_color`) → exige tint por item (config `AvatarSpineSkinsDefaultColors_*` + paleta General) e coluna de cores.
 - (ciclo 3) Sobrancelhas + cor por item: `AvatarAppearance.EyebrowsId` e `ItemColors` (lista Categoria/Índice, padrão = marrom escuro da paleta General), tinta Multiply por item `_color`, coluna de cores (visível só quando o item aceita tinta). Tentativa 1 falhou no aparelho (avatar desbotado): `SetAttachment("Eyebrows_L",...)` lançava `Attachment not found` em itens de um só lado e abortava a tinta; tentativa 2: ligar só os anexos do skin do próprio item → OK (sobrancelhas vermelhas visíveis sem os óculos levantados, que as cobrem). Capture de miniatura agora restaura o item anterior em `finally` (a falha deixava o estado preso e salvo). EditMode 115/115.
 - (ciclo 4) Cabelo: `Hair` vira categoria de itens (100 skins `Hair_Front/N_Color`, manifesto com campo `skin`) + categoria `HairBack` (99 itens `_color` + `hair_back_none`), cor única de cabelo (`AvatarCatalog.ColorKey`), abas Frente/Atrás no menu; `tools/avatar_catalog_build.py` lê `out/avatar-spine-inventory.json` (gerado por `AvatarAssetProbe.Inspect`). EditMode 116/116. **Pendente:** instalar e verificar no aparelho (grade de cabelos, aba Atrás, tinta pela coluna, miniaturas do cabelo traseiro, tempo de abertura). Sessão encerrada a pedido do usuário antes dessa verificação.
-**Próximos ciclos (backlog):** roupas `_color` com a mesma coluna; chapéu/jaqueta/vestido/meias (save); slots múltiplos (C4); subcategorias e marcas do menu (C5); preset do print imagem13 (C6); medir abertura e 0 erros no logcat (C7).
+- (ciclo 5) Categorias restantes do CharacterCategoryType (C3): chapéu e jaqueta já tinham entrado por outra sessão em paralelo (upstream, 98 e 78 itens reais); este ciclo fecha o resto com Onepiece (vestido, 100 itens), Legs (meias, 100 itens) e, como bônus do mesmo enum original, BackA (acessório de costas, 28 itens — toda a pasta `back_c` do SUT) e FaceCheeks (bochechas, 100 itens). `tools/avatar_catalog_build.py` ganhou os 4 novos prefixos SUT; PNGs+.meta em Resources/AvatarSpine/Clothing, IDs em AvatarCatalogData.cs e manifesto por extração scoped local (fora do dump completo de 121k texturas da Fase 4a).
+  - As categorias apareciam no menu (AvatarCatalog/AvatarEditorScreen) mas sem onde persistir ou renderizar: `AvatarAppearance` ganhou os 4 campos (Id, Clone, SameAs, Get/SetRaw, IsFullyValid, SanitizeInPlace) e `AvatarGpuRuntime` ganhou as 4 entradas em `CategoryLabels` (aplica anexo no esqueleto + botão de depuração) e na cópia bruta do snapshot de miniatura — mesmo padrão exato do chapéu/jaqueta. Criança/bebê recebem só o placeholder "sem peça" (`OnepieceNone`/`LegsNone`/`BackANone`/`FaceCheeksNone`) e a aba fica oculta, como chapéu/jaqueta.
+  - Testes novos em `AvatarCatalogDataTests.cs` (contagem/unicidade das 4 categorias, placeholder oculto em criança/bebê); `EveryCatalogIdHasAManifestItemWhoseTexturesExist` já cobre as novas categorias por iterar `OptionsByCategory.Keys` genericamente. Testes não executados nesta sessão (backlog final combinado com o usuário). Sem aparelho: validação visual/tátil, preset do print (C6) e tempo de abertura/logcat (C7) continuam pendentes.
+- (ciclo 6) Roupas `_color` com a mesma coluna: `COLOR_CATEGORIES` em `tools/avatar_catalog_build.py` ganhou Shirt/Bottom/Shoes/Accessory. Extração dedicada (`resources.assets`+`resources.assets.resS`, já presentes localmente, via UnityPy) de todos os itens `_color` dessas 4 categorias no SUT: 1.286 path_ids candidatos, 643 texturas realmente existentes no asset (a outra metade são path_ids "fantasma" do par duplo por template, já documentado). Dessas, só 5 itens tiveram TODAS as peças resolvidas com textura e dimensão corretas: `shirt_special_1177_color`, `bottom_special_1077/1078/1079_color` e `accessories_body_neck_515_color`; nenhum sapato resolveu. Adicionados manualmente ao catálogo/manifesto preservando byte a byte as outras categorias (a reexecução direta do gerador com cota alta inflava Chapéu/Jaqueta/Vestido/Meia/Boca/CabeloAtrás para além do já curado e commitado, e zerava Cabelo de novo pela mesma razão do ciclo 5 — descartado, não promovido).
+  - A baixa taxa de resolução (5 de ~1.286 candidatos) sugere que a maioria dos itens `_color` dessas categorias tem peças faltando na extração atual ou dimensões de atlas incompatíveis; não investigado a fundo. Coluna de cores do editor já é genérica (decide só por `IsColorItem` do item selecionado), então os 5 itens já funcionam sem mudança de UI.
+  - Testes novos em `AvatarColorTests.cs` (os 5 ids são itens de cor, aparecem nas categorias certas, tingem via `TrySelectItemColor`). Não executados nesta sessão (backlog final). Sem aparelho.
+- (ciclo 6, continuação — investigação da baixa taxa de resolução) Causa raiz encontrada: toda peça com sufixo `_st` (788 ocorrências, só dentro de pastas `_color`, nunca fora) não tem página correspondente no `Avatar_Spine.atlas.txt` — **para item nenhum**, com ou sem cor. Não é falta de textura nem incompatibilidade de extração: é um tipo de peça auxiliar do jogo original (provável camada de sombra/template) que nunca foi assada no atlas deste cliente. `resolve()` tratava toda peça do item como obrigatória, então um único `_st` bastava para rejeitar o item inteiro.
+  - Corrigido ignorando peças `_st` em `resolve()` (não bloqueiam, não entram no manifesto). Verificação isolada confirmou: dos 155 itens `_color` candidatos nas 4 categorias, **100% resolvem** sem a peça `_st` (antes: 77/155, dos quais 72 já existiam da expansão T033 e 5 vieram da primeira passada deste ciclo). Reexecução do gerador com a correção + mesma extração já feita adicionou os **78 itens `_color` restantes** (28 camisa, 21 calça, 21 sapato, 8 acessório), preservando as demais categorias byte a byte pelo mesmo motivo do ciclo 5/6 anterior (cota alta expõe itens já extraídos mas não curados em Chapéu/Jaqueta/Vestido/Meia/etc. e zera Cabelo).
+  - Camisa/Calça/Sapato/Acessório agora têm, respectivamente, 1077/1000/1198/842 itens, todos os `_color` candidatos do SUT dessas 4 categorias resolvidos. Teste novo cobre a correção. Sem aparelho; sem investigar se as peças `_st` deveriam ser renderizadas de algum outro jeito (sombra?) — ficou documentado, não implementado.
+- (ciclo 7) C4 (apagar slot): `AvatarMakerLobby` do original tem uma lixeira central (print 16.07.17/16.07.35, `docs/STORE_WORLD_UI_SPEC.md:40`), não uma por slot; `AvatarSlotsScreen.DeleteButton` já existia mas era um stub (só mostrava "Não há nada para remover."). Sem print/decompilação que prove a interação exata de seleção, escolhida uma regra própria autorizada pelo padrão já usado no próprio arquivo (`ShowKindPicker`): tocar na lixeira abre um seletor com os slots ocupados da aba atual (humano ou pet); tocar num remove na hora, cancelar fecha sem apagar.
+  - `PlayerState.DeleteHumanSlot`/`HumanAvatarCount` novos: nunca deixa o jogador sem nenhum avatar (bloqueia apagar o último); apagar o slot ativo troca para outro restante antes (reaproveita `SwitchHumanSlot`). Pet não tem essa restrição (`RemovePet` já existia, só faltava UI). Aba de veículo mantém o aviso antigo (vaga comprada não é reembolsável aqui).
+  - Teste novo cobre apagar slot não ativo, apagar o ativo (troca antes) e o bloqueio do último avatar. Não executado nesta sessão; sem aparelho.
+- (ciclo 8) C5: `AvatarCatalog.CategoryHairBack` já era corretamente excluída de `AllMenuCategories` (ícone próprio da coluna) por ser só-aba de Cabelo (`TabGroups`); `CategoryHat`/`CategoryJacket` (adicionadas por outra sessão) não seguiram o mesmo padrão e ficavam **duplicadas**: ícone próprio na coluna (abrindo a categoria direto) + aba "Chapéu"/"Jaqueta" dentro de Acessório/Camisa (o mesmo item, dois caminhos). Removidas de `AllMenuCategories`, mesma correção que já valia para Cabelo-atrás; a coluna cai de 15 para 13 categorias.
+  - Procurei por um sistema de "marcas" de roupa no código decompilado; só achei `Brand` em handlers de loja/fotobooth (`LevelCAKawaiiShopBrandPhotoBoothDropAreaHandler`, `...ShoeShopBrand...`), sem relação com o editor de avatar. Sem evidência de que o `CharacterMenu` original tenha algo assim; não implementado.
+  - "Miniaturas sem artefatos": revisão estática de `Capture()`/`ThumbnailWorker()` não achou bug óbvio (restaura o item anterior em `finally`, limpa a RenderTexture); sem aparelho para confirmar visualmente. Fica aberto.
+- (ciclo 9) C6: IDs do catálogo não têm metadado de cor/estilo, então a única forma de achar o chapéu/jaqueta/saia certos foi inspeção visual. Gerei folhas de contato (grade de miniaturas com rótulo do ID, `tools/venv` + Pillow, script descartável) para Chapéu (98), Jaqueta (78 primeiros) e Calça/Saia (80 primeiros) e comparei contra `assets/exemplo_jogo_original/imagem13.jpeg`: achei `hat_a_7` (capacete vermelho com emblema dourado) na primeira folha, `jacket_formal_6` (jaqueta vermelha sólida) conferido pela peça de torso, `bottom_formal_9` (saia rosa pregueada) na primeira folha.
+  - Cabelo não tem essa inspeção: toda a categoria é um template cinza neutro tingido pela paleta General (mesmo mecanismo de sobrancelha). "Cabelo branco" = qualquer `Hair_Front/N_Color` + índice 114 da paleta (0.9647 RGB, mais próximo do branco puro; não há 1,1,1 exato nas 115 cores). Usei o estilo padrão (`Hair_Front/1_Color`) já que o chapéu cobre a maior parte da cabeça no print.
+  - `AvatarAppearance.CreateReferenceImagem13Preset()` novo, `IsFullyValid()` confirmado. Teste cobre os 4 IDs e a cor. Não validado visualmente no aparelho (sem dispositivo nesta sessão) nem comparado lado a lado com o print renderizado de verdade — a inspeção foi por peça solta (textura recortada), não pelo boneco montado.
+- (ciclo 10) C7, primeira tentativa real de testes: pela primeira vez nesta sessão a licença do Unity Editor (6000.6.6f1, Unity Personal) conectou com sucesso (`LicenseClient-c1c3ru`), diferente das falhas registradas em sessões/ciclos anteriores. `unity -batchmode -runTests -testPlatform EditMode` rodou de verdade (import completo da Library, ~2 min de compilação).
+  - Achado real (não ambiente): `CharacterDragControllerTests.cs` falhava a compilação (CS0200) porque três testes atribuíam `_c.HasRunningAnimations = true/false`, mas o ciclo T032 (commit anterior desta mesma sessão) tornou a propriedade somente leitura (sempre `false`, pela evidência de que `LevelAnimal.HasRunningAnimations` nunca é `true` em nenhuma família recuperada). Erro meu: mudei a API sem atualizar o teste, e só agora consegui compilar de verdade para descobrir.
+  - Corrigido: removidas as atribuições; `AnimalRunsOnlyWithRunningAnimations` (testava um comportamento que não existe mais via o componente público) foi substituído por `AnimalNeverRunsEvenAtHugeSpeed` — o ramo genérico de Run continua coberto direto em `LocomotionStateMachineTests.cs` (chamando `LocomotionStateMachine.Next` com `hasRunningAnimations=true` sem passar pelo componente), exatamente como o comentário do ciclo T032 já previa.
+  - O processo de testes foi morto pelo próprio sistema (`CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP`) por pouca memória enquanto a sessão estava ociosa aguardando notificação — não é falha do Unity nem do projeto. Não tentei de novo sem pedir (instrução explícita do sistema). C7 segue aberto: não sabemos ainda se a suíte toda compila/passa, não há build nem aparelho nesta sessão.
+**Próximos ciclos (backlog):** retomar os testes EditMode (C7), medir abertura e checar logcat quando houver aparelho.
+
+### Retomada do ciclo 4 — 2026-11-07
+- `adb devices -l` não retornou um dispositivo utilizável (consulta inicial vazia; nova tentativa bloqueada ao iniciar o daemon ADB por `Operation not permitted` no sandbox). A validação tátil e de renderização no Xiaomi não pôde ser feita nesta sessão.
+- EditMode atualizado: XML `out/test-results-avatar-cycle4-resume.xml`, **313 total / 308 passed / 5 failed / 0 skipped**. As cinco falhas são de `AvatarSlotsTests`: quatro `KeyNotFoundException` para a categoria `Hat` ausente e uma expectativa de um slot, que recebeu zero. A suíte completa não está verde; não atribuo essas falhas ao cabelo sem investigação.
+- O build Android foi tentado para `out/avatar-cycle4-resume.apk`, mas o Editor encerrou antes da compilação por falha de conexão com `LicenseClient-c1c3ru` (`out/unity-avatar-cycle4-resume-build.log`). O APK não foi produzido nesta tentativa.
+- `git diff --check` passou. **Ciclo 4 continua aberto** até executar build e verificar no aparelho: grade Frente/Atrás, tintura, miniaturas traseiras e tempo de abertura.
+
+### T025/T029 — efeitos dos cinco handlers já identificados (2026-11-08)
+- Recuperados, por desassemblagem LLVM fixada por opcode e revalidação do índice metadata/codegen, os efeitos concretos dos cinco handlers de `RECON_SCENE_SUBSCRIBERS.md`: `BackgroundPlanetSoundHandler.OnBeforeSceneLoadStage1` cancela um LeanTween pendente (`_tweenId`, offset 0x58) e zera o campo; `PersistentDataManager.OnBeforeSceneLoadStage2` é um tail-jump de 4 bytes para `SaveProgressInAllScenes` (laço `SceneManager.GetSceneAt` + `SaveProgress(Scene)` por cena); `LevelManager.OnBeforeSceneLoadStage2` grava `IsAboutToLoadScene=true` (offset 0x3A); `LevelManager.OnBeforeSceneLoadStage3` zera o campo estático `GameSceneManager.CurrentSceneSuffix` (offset 0x18, via slot de uso de metadata/literal vazio); `GameSceneManager.OnActiveSceneChanged` zera `IsSceneChangingInProgress` (offset 0x30), `Multiplayer_LoadingSceneNameInProgress` (0x40) e `CurrentlyLoadingSceneName` (0x28).
+- Fecha a pendência histórica "quem zera `IsSceneChangingInProgress`" de `RECON_NAVIGATION_CONTRACT.md` (2026-11-04): é `OnActiveSceneChanged`, confirmado por opcode e nome de campo do stub extraído.
+- Evidência: `docs/RECON_STAGE_HANDLER_EFFECTS.md`, `reports/recon/stage_handler_effects_2026-11-08.json`, cinco filhos `out/recon/tasks/T025/HANDLER/<rid>/` (method-contract/control-flow/unknowns/result), produtor `tools/recon_stage_handler_effects.py`. Sete testes focados passaram (cinco mutações negativas + verificação dos cinco analisadores contra o par real + checagem dos arquivos de saída).
+- Sem alteração do cliente, sem execução/emulação e sem aparelho. Os corpos dos callees nomeados (`LeanTween.cancel`, `PersistentDataManager.SaveProgress`, APIs Unity de cena) e os outros sete handlers do universo de doze MethodDefs únicos (do escaneamento de 13 registros Stage1-3) continuam sem efeitos recuperados. Tudo rotulado `static_candidate_not_runtime_validated`; nenhuma tarefa promovida a `done`.
+- Trabalho feito em worktree isolado (`worktree-recon-stage-handler-effects`), a partir do commit `498a97809`. Não inclui/duplica alterações não commitadas que já existiam no checkout principal (ex.: `tools/recon_stage_handlers.py`/planejamento dos doze handlers, ou os pilotos `GetCurrentWorldSceneName`/`LoadSceneImplement`/`LoadPlayScene` em retomada) — essas permanecem como estavam, fora do escopo deste branch.
+### Continuação RE — lifetime de eventos (2026-11-07)
+- Quatro pares estáticos de inscrição/remoção confirmados em três OnDestroy: BackgroundPlanetSoundHandler Stage1, PersistentDataManager Stage2 e LevelManager Stage2/3. Mesmo MethodDef e alvo this; novo delegate construído na remoção.
+- Evidência: docs/RECON_SCENE_LIFETIME_2026-11-07.md e reports/recon/scene_unsubscribers.json; reprodução com tools/recon_scene_unsubscribers.py.
+- Sem alteração do cliente/fila e sem execução Android. Remoção efetiva, exceções, lifetime Unity estático e nove candidatos restantes seguem abertos. Próximo: efeitos dos handlers e semântica interna de remove/delegates.
+- Verificação do recorte: 5 testes passaram em 16,317 s, sem falhas; produtor retornou zero (quatro pares / três janelas).
+
+### T025 — auditoria e dois pilotos (2026-11-07)
+- T025 permanece aberta: dependências T022–T024 pendentes, universo de 36.421 MethodDefs ainda não reconciliado em filhos (cinco existentes).
+- Registros IL2CPP e joins genéricos recuperados: HashSet<string> ctor/Add/Contains, Dictionary.Clear de MPOwnership, campo MP estático 0 e cache 0x48. Evidência em reports/recon/t025_generic_bindings_investigation.json e revisão independente correspondente.
+- GetCurrentWorldSceneName: 53 instruções no CFG normal local; errata fully_bounded=true corrigida para false no produtor. LoadSceneImplement: 47 instruções, guarda MP e overloads comprovados; efeitos transitivos e exceções abertos. Ambos com contratos reproduzíveis e checkpoint, sem done.
+- 25 testes focados passaram em 10,588 s. Hopper falhou na bridge após 120 s, sessão fechada; sem decompilação/runtime. Próximo: recuperar corpos/erros/helpers dependentes, resolver pipeline de decompilação e expandir universo obrigatório sem reduzir aceite. Detalhes: docs/RECON_T025_COMPLETION_2026-11-07.md.
+- Checkpoint final da rodada: fila revisão36; getter e implement ready, sem lease ativo; T025 pai pending. Auditoria final: reports/recon/t025_readiness.json. Revisões independentes finais em t025_getter_review.json e t025_implement_review.json; nenhuma semântica integral aprovada.
+
+### T026 — máquina next-frame e sceneLoaded (2026-11-07)
+- Filho T026/STATE_MACHINE/execute-next-frame importado e checkpoint ready (fila revisão43, próprio lease liberado). Pai T026 continua pending por T024/T025; nenhuma aprovação global.
+- Oito métodos/offsets originais e oito entradas na tabela de transições: state0 yield null/1; state1 grava -1 antes de Action; outros retornam false. Dispose é no-op local, Reset constrói NotSupportedException e passa ao helper (throw inferido). Tempo/cancelamento Unity continuam externos.
+- Hook LoadingScreenManager Awake/OnDestroy tem add/remove sceneLoaded por slot4 condicional, com ctor canônico registrado; sem provar runtime ou remoção efetiva.
+- 16 testes passaram em19,580s, revisões estáticas independentes e git diff --check OK. Evidências/pendências em docs/RECON_T026_NEXT_FRAME.md e reports/recon/t026_checkpoint.json. Outra frente possui filho T025 em execução; seu lease foi preservado.
+- Próximo recorte T026: contrato de StopCoroutine/host destruction ou outra máquina gameplay com wait/cancelamento, antes de fechar toda a tarefa.
+
+### T026 — universo 449 e censo amplo (2026-11-08)
+- Interfaces corrigem o histórico: 449 máquinas = 387 IEnumerator + 62 async; 12 tipos adicionais, 458 eventos e 1.147 candidatas a closure. Os 169 são apenas um subconjunto por prefixes; exclusões QA/lobby e demais escopos pendentes continuam explícitos.
+- Fila: 449 filhos T026, com next-frame ready e 448 pending importados por coordenador concorrente na revisão 50. Reconciliação exata, sem duplicação ou remoção de dependências.
+- Censo: 445 MoveNext, 411.168 bytes e 86.204 instruções. Quatro slots nulos preservados, com seis alternativas genéricas registradas em evidências separadas. Nenhum contrato semântico fabricado.
+- Condition/timeout recuperado; oito wrappers do scheduler/11 icalls conferidos; docs Unity 2022.3 externas separadas. Passaram 43 testes novos em rodadas focadas. Evidências e revisões em reports/recon/t026_*.json.
+- ADB confirmou versão instalada 1.228/code229; análise estática é 1.227/code228. Sem execução, reinstalação ou modificação de dados. A bridge Hopper não foi observada pronta após o último timeout; confirmação de licença/importação permanece pendente.
+- T026 continua aberta: pai depende de T024/T025; novos filhos dependem de T022–T025. Faltam contratos completos, descoberta complementar e efeitos externos/exceções. Retomada: docs/RECON_T026_PROGRESS_2026-11-08.md e reports/recon/t026_acceptance.json. Atividade concorrente T025 preservada.
+
+### T032 — dispatch, NPC e famílias (2026-11-08)
+- Recuperados 21 virtuais, nove chamadas ILevelAvatar, duas IHasPersistentData e três closures de passo completas; Baby/Cat/Dog/Horse respeitam override de aterrissagem. Campo/assinatura dos callbacks Baby recuperados; atribuição CATargetEvents inferida por layout, com usage não canônico preservado.
+- NPC caller reposiciona diretamente ou faz spawn. Managers de fundo animam sem navegação nos corpos examinados; walkway transporta itens por tween. Todos os 1.170 registros de 229 SceneAvatarMaps têm isOnPhone=true; position serve ownerPosition na restauração de roupas, não prova NPC já no mundo.
+- Corrigidas inferências históricas: Animal HasRunningAnimations=false; Walk usa Forced_To_Walk na faixa0 sem lock e faixa1 com lock; cinco techs sem caminhada animada; Baby herda sync físico. Time.deltaTime confirmado para a velocidade animal.
+- Evidências e revisões locais em out/recon/tasks/T032/{callbacks,npc,families}; contrato integrado em docs/RECON_T032_PROGRESS.md. tools/recon_t032_acceptance.py executa sete probes e revalida hashes/censos/estado, sem promover fila nem implementação.
+- T032 permanece pending, dependências T018/T025/T026/T027/T031 pendentes. Runtime 1.227 não validado: Android instalado é 1.228/code229, apenas consultas de metadados. Sem alteração de cliente, instalação/downgrade ou dados. Integração T049 precisa reconciliar caminhada/overlay, capabilities e roteamento Baby/techs; ordem/cardinalidade/cancelamento de callbacks e receptores dinâmicos permanecem abertos.

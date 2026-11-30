@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE))
 import recon_il2cpp as r  # noqa: E402
 from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM  # noqa: E402
 
-DEFAULT_DATA = Path("/home/deppi/avatarworld-re/out/recon/il2cpp")
+DEFAULT_DATA = HERE.parent / "out" / "recon" / "il2cpp"
 
 
 def main():
@@ -88,6 +88,10 @@ def main():
                             note = '  ; "' + meta.data[so + di:so + di + ln].decode("utf-8", "replace") + '"'
                     except Exception:
                         pass
+                # dst no longer holds a page base after this load (even when it was not
+                # itself the GOT-chase base above): drop any stale adrp page recorded for
+                # it so a later unrelated `ldr x9,[x8,#off]` is not misread as a GOT chase.
+                pages.pop(dst, None)
             print("%x  %-6s %s%s" % (ins.address, ins.mnemonic, ins.op_str, note))
 
 

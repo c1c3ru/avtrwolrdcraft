@@ -1,3 +1,4 @@
+using AvatarWorld.Core.Localization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,8 +11,10 @@ namespace AvatarWorld.Runtime
 {
     /// <summary>
     /// Loja por item: os GUIDs de store_catalog.json por categoria, 12 por pagina, com preco de ItemPricing
-    /// (3 faixas, invencao local) e compra unica via LocalStoreService. Aberta pelo botao "Itens" da loja.
-    /// Sem arte por item (as imagens dos itens ainda nao foram exportadas): cartoes de texto.
+    /// (3 faixas, decidido 2026-11-05) e compra unica via LocalStoreService. Aberta pelo botao "Itens" da loja.
+    /// Sem arte por item (as imagens dos itens ainda nao foram exportadas): cartoes de texto com uma faixa de
+    /// cor por categoria (CategoryColor) para dar alguma distincao visual sem inventar arte. Categorias de 1
+    /// caractere ("c", "x") eram artefato do extrator e foram corrigidas na origem (tools/build_item_catalog.py).
     /// </summary>
     public sealed class ItemBrowserScreen : MonoBehaviour
     {
@@ -92,14 +95,14 @@ namespace AvatarWorld.Runtime
 
             var title = Txt("Title", _root, 56, TextAnchor.MiddleCenter, Color.white);
             Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0f, -70f), new Vector2(900f, 90f));
-            title.text = "Itens (" + _index.Count + ")";
+            title.text = Loc.Get("store.items") + " (" + _index.Count + ")";
 
             _chips = _index.Categories(ChipCount);
             float x = 330f;
             foreach (var category in _chips)
             {
                 string c = category;
-                var chip = Img("Chip_" + c, _root, null, Color.white);
+                var chip = Img("Chip_" + c, _root, null, CategoryColor(c));
                 Place(chip.rectTransform, new Vector2(0, 1), new Vector2(x, -190f), new Vector2(200f, 70f));
                 var label = Txt("Label", chip.transform, 34, TextAnchor.MiddleCenter, TextDark);
                 Stretch(label.rectTransform);
@@ -145,7 +148,11 @@ namespace AvatarWorld.Runtime
             _category = category;
             _page = page;
             foreach (var pair in _chipImages)
-                pair.Value.color = pair.Key == category ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            {
+                var color = CategoryColor(pair.Key);
+                color.a = pair.Key == category ? 1f : 0.45f;
+                pair.Value.color = color;
+            }
             for (int i = _grid.childCount - 1; i >= 0; i--)
             {
                 var child = _grid.GetChild(i).gameObject;
@@ -157,11 +164,24 @@ namespace AvatarWorld.Runtime
             _pageLabel.text = (page + 1) + " / " + Math.Max(1, _index.PageCount(category, PageSize));
         }
 
+        /// <summary>
+        /// Cor determinística por categoria (hash do nome -> matiz), sem arte nova: da variedade visual aos
+        /// cartoes (hoje so texto, sem imagem por item - ver Begin()) para nao parecerem todos identicos.
+        /// </summary>
+        static Color CategoryColor(string category)
+        {
+            int hash = (category ?? "").GetHashCode();
+            float hue = (hash & 0xFFFF) / (float)0xFFFF;
+            return Color.HSVToRGB(hue, 0.45f, 0.95f);
+        }
+
         void BuildCard(CatalogItem item, int slot)
         {
             int col = slot % Cols, row = slot / Cols;
             var card = Img("Card_" + item.Guid, _grid, null, Card);
             Place(card.rectTransform, new Vector2(0, 1), new Vector2(430f + col * 415f, -380f - row * 190f), new Vector2(395f, 170f));
+            var accent = Img("Accent", card.transform, null, CategoryColor(item.Category));
+            Place(accent.rectTransform, new Vector2(0.5f, 1), new Vector2(0f, -5f), new Vector2(395f, 10f));
             var name = Txt("Name", card.transform, 32, TextAnchor.UpperCenter, TextDark);
             Place(name.rectTransform, new Vector2(0.5f, 1), new Vector2(0f, -50f), new Vector2(370f, 90f));
             name.text = item.DisplayName;
@@ -169,14 +189,14 @@ namespace AvatarWorld.Runtime
             bool owned = _state.GetClaimCount(item.Guid) >= 1;
             var price = Txt("Price", card.transform, 40, TextAnchor.MiddleCenter, owned ? new Color(0.1f, 0.5f, 0.2f) : TextDark);
             Place(price.rectTransform, new Vector2(0.5f, 0), new Vector2(0f, 32f), new Vector2(370f, 56f));
-            price.text = owned ? "Adquirido" : item.Price + " moedas";
+            price.text = owned ? Loc.Get("store.owned") : Loc.Format("item.price", item.Price);
             var captured = item;
             Click(card.gameObject, () => { UiSound.PlayClick(); OnTapped(captured); });
         }
 
         void OnTapped(CatalogItem item)
         {
-            if (_state.GetClaimCount(item.Guid) >= 1) { ShowToast("Você já tem este item."); return; }
+            if (_state.GetClaimCount(item.Guid) >= 1) { ShowToast(Loc.Get("item.have")); return; }
             OpenModal(item);
         }
 
@@ -196,10 +216,10 @@ namespace AvatarWorld.Runtime
             var msg = Txt("Message", panel.transform, 44, TextAnchor.MiddleCenter, TextDark);
             Place(msg.rectTransform, new Vector2(0.5f, 1), new Vector2(0f, -170f), new Vector2(1000f, 220f));
             msg.text = canPay
-                ? "Comprar \"" + item.DisplayName + "\" por " + item.Price + " moedas?"
-                : "Faltam " + (item.Price - _state.PazuCurrency) + " moedas para \"" + item.DisplayName + "\".";
-            if (canPay) Button(panel.transform, "Comprar", new Vector2(-250f, 80f), () => Purchase(item));
-            Button(panel.transform, canPay ? "Cancelar" : "Fechar", new Vector2(canPay ? 250f : 0f, 80f), CloseModal);
+                ? Loc.Format("store.confirm", item.DisplayName, item.Price)
+                : Loc.Format("store.missing", item.Price - _state.PazuCurrency, item.DisplayName);
+            if (canPay) Button(panel.transform, Loc.Get("store.buy"), new Vector2(-250f, 80f), () => Purchase(item));
+            Button(panel.transform, Loc.Get(canPay ? "store.cancel" : "item.close"), new Vector2(canPay ? 250f : 0f, 80f), CloseModal);
         }
 
         void Button(Transform parent, string label, Vector2 pos, Action action)
@@ -219,7 +239,7 @@ namespace AvatarWorld.Runtime
             if (!result.Success)
             {
                 CloseModal();
-                ShowToast(result.Error == ClaimError.InsufficientFunds ? "Moedas insuficientes." : "Não foi possível comprar agora.");
+                ShowToast(Loc.Get(result.Error == ClaimError.InsufficientFunds ? "store.insufficient" : "store.fail"));
                 return;
             }
             try { _saves?.Save(_state); }
@@ -227,13 +247,13 @@ namespace AvatarWorld.Runtime
             {
                 JsonUtility.FromJsonOverwrite(snapshot, _state);
                 CloseModal();
-                ShowToast("Não foi possível salvar. A compra foi desfeita.");
+                ShowToast(Loc.Get("store.savefail"));
                 return;
             }
             CloseModal();
             RefreshCoins();
             Select(_category, _page);
-            ShowToast("Item adquirido!");
+            ShowToast(Loc.Get("item.bought"));
         }
 
         void CloseModal() { if (_modal != null) Destroy(_modal); _modal = null; }

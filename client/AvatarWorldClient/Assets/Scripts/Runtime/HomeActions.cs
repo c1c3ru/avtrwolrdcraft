@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using AvatarWorld.Core.Avatar;
 using AvatarWorld.Core.Economy;
+using AvatarWorld.Core.Localization;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +15,7 @@ namespace AvatarWorld.Runtime
         const string SoundKey = "home.sound.enabled";
         const string SfxKey = "home.sfx.enabled";
         const string MusicKey = "home.music.enabled";
+        const string LanguageKey = "home.language";
         readonly List<Button> boundButtons = new List<Button>();
         GameObject panel;
         RectTransform content;
@@ -21,6 +24,8 @@ namespace AvatarWorld.Runtime
         Font font;
         readonly List<Canvas> homeCanvases = new List<Canvas>();
         GameObject settingsMenu;
+        GameObject languagesPanel;
+        Text backLabel;
         bool inGameplay;
         public string CurrentPage { get; private set; }
         public int BoundButtonCount => boundButtons.Count;
@@ -28,13 +33,17 @@ namespace AvatarWorld.Runtime
         Action play;
         Action<int> starterPack;
         Action openStore;
+        Action openAvatarPass;
+        /// <summary>Instante (UTC) usado para decidir o drop vigente (injetavel em teste).</summary>
+        public Func<DateTime> Today = () => DateTime.UtcNow;
         public readonly List<string> PendingButtons = new List<string>();
 
         public void Initialize(IReadOnlyList<GameObject> objects, SaveStore saveStore,
             PlayerState sharedState, Action openPlay, Action<int> openStarterPack = null,
-            Action openStoreScreen = null)
+            Action openStoreScreen = null, Action openAvatarPassScreen = null)
         {
             openStore = openStoreScreen;
+            openAvatarPass = openAvatarPassScreen;
             starterPack = openStarterPack;
             saves = saveStore ?? throw new ArgumentNullException(nameof(saveStore));
             state = sharedState ?? throw new ArgumentNullException(nameof(sharedState));
@@ -52,6 +61,7 @@ namespace AvatarWorld.Runtime
                 PlayerPrefs.SetInt(MusicKey, legacyEnabled);
                 PlayerPrefs.Save();
             }
+            if (Loc.TryParse(PlayerPrefs.GetString(LanguageKey, ""), out var savedLanguage)) Loc.Current = savedLanguage;
             UiSound.SetMuted(PlayerPrefs.GetInt(SfxKey, 1) == 0);
             BackgroundMusic.SetMuted(PlayerPrefs.GetInt(MusicKey, 1) == 0);
             BuildPanel();
@@ -61,6 +71,7 @@ namespace AvatarWorld.Runtime
                     go.name == "SignedUserButton " || go.name == "NotSignedUserButton" ||
                     go.name == "SettingsMenu" || go.name == "UserMenu") go.SetActive(false);
                 if (go.name == "SettingsMenu") settingsMenu = go;
+                if (go.name == "ChatLanguagesPanel") languagesPanel = go;
                 var button = go.GetComponent<Button>();
                 if (button == null) continue;
                 string action = go.name.Trim();
@@ -87,6 +98,44 @@ namespace AvatarWorld.Runtime
                         button.onClick.AddListener(() => ToggleSound(isSfx));
                         boundButtons.Add(button);
                         break;
+                    case "AvatarPassButton":
+                    case "AvatarPassButton_Small":
+                        // No original abre a compra da assinatura (IAP); aqui abre a loja no Passe de Avatar, pago com moedas dos desafios.
+                        if (openAvatarPass == null) goto default;
+                        button.onClick.AddListener(() => Open(action));
+                        boundButtons.Add(button);
+                        break;
+                    case "GiftsWidget":
+                    case "ClothesDropGiftsWidget":
+                        // No original e a bolinha de "novo drop de roupas" (HomeNewClothesDropBadge) e o atalho para o drop da loja.
+                        if (ClothesDropStore.Load().stores.Length == 0) goto default;
+                        button.onClick.AddListener(() => Open("ClothesDropGiftsWidget"));
+                        boundButtons.Add(button);
+                        break;
+                    case "HolidayButton":
+                        // No original liga o clima Halloween em 4 mundos (HolidayGameModeButton); aqui e uma chave local sempre disponivel.
+                        button.onClick.AddListener(() => Open(action));
+                        boundButtons.Add(button);
+                        break;
+                    case "WorldResetButton":
+                        // No original entra no "modo reset" e zera os dados de cada cena (WorldResetManager); aqui o unico estado
+                        // persistente e o save local, entao reinicia o progresso (com confirmacao dupla e copia de seguranca).
+                        button.onClick.AddListener(() => Open(action));
+                        boundButtons.Add(button);
+                        break;
+                    case "ChatLanguageButton":
+                        // No original e o idioma do CHAT (multiplayer). Aqui o mesmo seletor troca o idioma da interface.
+                        button.onClick.AddListener(() => Open(action));
+                        boundButtons.Add(button);
+                        break;
+                    case "enButton":
+                    case "idButton":
+                    case "esButton":
+                    case "ptButton":
+                        Loc.TryParse(action.Substring(0, 2), out var chosen);
+                        button.onClick.AddListener(() => SetLanguage(chosen));
+                        boundButtons.Add(button);
+                        break;
                     case "World_ShopButton StarterPack":
                         // No original abre a compra (dinheiro real); aqui abre desafios que pagam moedas.
                         if (starterPack == null) goto default;
@@ -100,6 +149,8 @@ namespace AvatarWorld.Runtime
                         break;
                 }
             }
+            ShowLanguageFlag(Loc.Current);
+            RefreshDropBadge();
         }
 
         public void Open(string action)
@@ -127,6 +178,20 @@ namespace AvatarWorld.Runtime
                 case "SettingsButton": ShowSettings(); break;
                 case "AccountButton": ShowProfile(); break;
                 case "AchievementsAppWidget": ShowProgress(); break;
+                case "AvatarPassButton":
+                case "AvatarPassButton_Small":
+                    if (openAvatarPass == null) break;
+                    Close();
+                    inGameplay = true;
+                    SetHomeVisible(false);
+                    openAvatarPass();
+                    break;
+                case "HolidayButton": ToggleHoliday(); break;
+                case "ClothesDropGiftsWidget": ShowClothesDrops(); break;
+                case "WorldResetButton": ShowResetWarning(); break;
+                case "ChatLanguageButton":
+                    if (languagesPanel != null) languagesPanel.SetActive(!languagesPanel.activeSelf);
+                    break;
             }
         }
 
@@ -151,7 +216,7 @@ namespace AvatarWorld.Runtime
 
         void ShowProgress()
         {
-            Show("Progresso", $"Desafios concluídos: {state.CompletedChallenges.Count}\nMoedas: {state.PazuCurrency}\nPontos: {state.LoyaltyPoints}");
+            Show(Loc.Get("progress.title"), Loc.Format("progress.body", state.CompletedChallenges.Count, state.PazuCurrency, state.LoyaltyPoints));
             foreach (var id in state.CompletedChallenges) AddText(id, 24);
         }
 
@@ -166,7 +231,7 @@ namespace AvatarWorld.Runtime
         void ShowSettings()
         {
             if (settingsMenu == null) return;
-            CurrentPage = "Configurações";
+            CurrentPage = Loc.Get("settings");
             settingsMenu.transform.SetAsLastSibling();
             settingsMenu.SetActive(true);
             var background = settingsMenu.transform.Find("Background");
@@ -207,15 +272,120 @@ namespace AvatarWorld.Runtime
             }
         }
 
+        /// <summary>Troca o idioma da interface, grava a preferencia e atualiza o que ja esta na tela.</summary>
+        public void SetLanguage(Language language)
+        {
+            Loc.Current = language;
+            PlayerPrefs.SetString(LanguageKey, Loc.Code(language));
+            PlayerPrefs.Save();
+            if (backLabel != null) { backLabel.text = Loc.Get("back"); backLabel.transform.parent.name = backLabel.text; }
+            ShowLanguageFlag(language);
+            if (languagesPanel != null) languagesPanel.SetActive(false);
+        }
+
+        // O botao do seletor mostra a bandeira do idioma atual (mesmo sprite do botao daquele idioma).
+        void ShowLanguageFlag(Language language)
+        {
+            if (settingsMenu == null) return;
+            var chat = Array.Find(settingsMenu.GetComponentsInChildren<Button>(true), b => b.name.Trim() == "ChatLanguageButton");
+            var chosen = Array.Find(settingsMenu.GetComponentsInChildren<Button>(true), b => b.name.Trim() == Loc.Code(language) + "Button");
+            var target = chat != null ? chat.transform.Find("Image")?.GetComponent<Image>() : null;
+            var source = chosen != null ? chosen.transform.Find("Image")?.GetComponent<Image>() : null;
+            if (target != null && source != null) target.sprite = source.sprite;
+        }
+
+        // Bolinha de "novo": o GiftsWidget so aparece enquanto ha drop vigente nao visto (como HomeNewClothesDropBadge).
+        void RefreshDropBadge()
+        {
+            bool anyNew = ClothesDropStore.AnyNew(Today());
+            foreach (var button in boundButtons)
+                if (button != null && button.name.Trim() == "GiftsWidget") button.gameObject.SetActive(anyNew);
+        }
+
+        void ShowClothesDrops()
+        {
+            var today = Today();
+            Show(Loc.Get("drops.title"), "");
+            bool any = false;
+            foreach (var store in ClothesDropStore.Load().stores)
+            {
+                var drop = ClothesDrops.Current(store, today);
+                if (drop == null) continue;
+                any = true;
+                var available = ClothesDrops.Available(drop, id => CategoryOf(id) != null);
+                string theme = drop.name.Replace('_', ' ');
+                AddText(Loc.Format("drops.line", theme, drop.date, available.Count, drop.items.Length), 24);
+                var captured = drop;
+                AddButton(Loc.Format("drops.wear", theme), () => WearDrop(captured));
+            }
+            if (!any) AddText(Loc.Get("drops.none"), 26);
+            ClothesDropStore.MarkAllSeen(today);
+            RefreshDropBadge();
+        }
+
+        // Categoria do editor (para o tipo do avatar ativo) que contem a peca, ou null.
+        string CategoryOf(string itemId)
+        {
+            var kind = state.Appearance.Kind;
+            foreach (var pair in AvatarCatalog.OptionsByCategory)
+                if (AvatarCatalog.IsValidOption(kind, pair.Key, itemId)) return pair.Key;
+            return null;
+        }
+
+        void WearDrop(ClothesDrop drop)
+        {
+            var used = new HashSet<string>();
+            int worn = 0;
+            foreach (var id in drop.items)
+            {
+                var category = CategoryOf(id);
+                if (category == null || used.Contains(category)) continue;
+                if (state.Appearance.TrySelect(category, id)) { used.Add(category); worn++; }
+            }
+            if (worn == 0) { Show(Loc.Get("drops.title"), Loc.Get("drops.noneavail")); return; }
+            TryStorage(() => { saves.Save(state); Show(Loc.Get("drops.title"), Loc.Format("drops.worn", worn)); });
+        }
+
+        void ToggleHoliday()
+        {
+            HolidayModeStore.IsOn = !HolidayModeStore.IsOn;
+            Show(Loc.Get("holiday.title"), Loc.Get(HolidayModeStore.IsOn ? "holiday.on" : "holiday.off"));
+        }
+
+        // Reiniciar progresso: dois passos (aviso -> "Tem certeza?") antes de apagar.
+        void ShowResetWarning()
+        {
+            if (settingsMenu != null) settingsMenu.SetActive(false);
+            Show(Loc.Get("reset.title"), Loc.Get("reset.warn"));
+            AddButton(Loc.Get("reset.continue"), ShowResetConfirm);
+        }
+
+        void ShowResetConfirm()
+        {
+            Show(Loc.Get("reset.confirm.title"), Loc.Get("reset.confirm.body"));
+            AddButton(Loc.Get("reset.confirm.do"), ConfirmReset);
+        }
+
+        void ConfirmReset()
+        {
+            TryStorage(() =>
+            {
+                saves.ResetToNew();
+                SaveStore.ResetInPlace(state, HomeBootstrap.StartingPazuCurrency);
+                saves.Save(state);
+                Show(Loc.Get("reset.title"), Loc.Get("reset.done"));
+            });
+        }
+
         void ShowProfile()
         {
-            Show("Perfil local", $"Progresso salvo neste aparelho.\nMoedas: {state.PazuCurrency}\nPontos: {state.LoyaltyPoints}");
-            AddButton("Salvar progresso", SaveProgress);
+            Show(Loc.Get("profile.title"), Loc.Format("profile.body", state.PazuCurrency, state.LoyaltyPoints));
+            AddButton(Loc.Get("profile.save"), SaveProgress);
         }
 
         void SaveProgress()
         {
-            TryStorage(() => { saves.Save(state); Show("Perfil local", "Progresso salvo neste aparelho."); });
+            TryStorage(() => { saves.Save(state); Show(Loc.Get("profile.title"), Loc.Get("profile.saved")); });
         }
 
         void TryStorage(Action action)
@@ -224,7 +394,7 @@ namespace AvatarWorld.Runtime
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
             {
                 Debug.LogWarning("Home: falha no armazenamento local: " + e.GetType().Name);
-                Show("Armazenamento", "Não foi possível acessar o salvamento. Confira o espaço livre e tente novamente.");
+                Show(Loc.Get("storage.title"), Loc.Get("storage.error"));
             }
         }
 
@@ -273,7 +443,8 @@ namespace AvatarWorld.Runtime
             scroll.content = content;
             scroll.horizontal = false;
             scroll.movementType = ScrollRect.MovementType.Clamped;
-            var close = MakeButton(card.transform, "Voltar", Close);
+            var close = MakeButton(card.transform, Loc.Get("back"), Close);
+            backLabel = close.GetComponentInChildren<Text>();
             Stretch((RectTransform)close.transform, new Vector2(0.1f, 0.025f), new Vector2(0.9f, 0.13f));
             // O ScrollRect ocupa quase todo o Card. Garante que o botão permaneça no topo
             // da ordem de raycast depois de criar a máscara/viewport.

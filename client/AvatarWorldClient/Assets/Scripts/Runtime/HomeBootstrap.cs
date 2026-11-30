@@ -17,7 +17,7 @@ namespace AvatarWorld.Runtime
     {
         const string SceneJson = "HomeSlice/level3";
         const string SpriteDir = "HomeSlice/sprites/";
-        const int StartingPazuCurrency = 50;
+        public const int StartingPazuCurrency = 50;
 
         SaveStore _save;
         PlayerState _state;
@@ -65,7 +65,8 @@ namespace AvatarWorld.Runtime
 
             HomeLayout.Apply(objs);
             _homeActions = gameObject.AddComponent<HomeActions>();
-            _homeActions.Initialize(objs, _save, _state, OpenWorldMap, OpenStarterPackChallenges, () => OpenStore());
+            _homeActions.Initialize(objs, _save, _state, OpenWorldMap, OpenStarterPackChallenges, () => OpenStore(),
+                () => OpenStore(category: StoreCatalog.CategoryAvatarPass));
 
             BackgroundMusic.Play("Audio/home_music");
             yield return new WaitForSecondsRealtime(.65f);
@@ -83,7 +84,7 @@ namespace AvatarWorld.Runtime
         }
 
         /// <summary>Loja com a moldura do original. Sem moedas, os desafios (preco -> dificuldade) pagam moedas.</summary>
-        void OpenStore(Action afterClose = null)
+        void OpenStore(Action afterClose = null, string category = null)
         {
             if (FindFirstObjectByType<StoreScreen>() != null) return;
             var host = new GameObject("Store");
@@ -112,7 +113,16 @@ namespace AvatarWorld.Runtime
                     store.RefreshCoins();
                     store.SelectCategory(store.Category);
                 });
+            }, () =>
+            {
+                // "Criador de Avatar" no trilho: fecha a loja e abre os slots (AvatarMakerLobby). Se a loja foi
+                // aberta pelo carrinho dos proprios slots, eles continuam vivos por baixo (sort order menor) e
+                // reaparecem sozinhos; senao, OpenAvatarSlots cria uma tela nova.
+                Destroy(host);
+                _save.Save(_state);
+                OpenAvatarSlots();
             });
+            if (!string.IsNullOrEmpty(category)) store.SelectCategory(category);
         }
 
         /// <summary>Play abre o mapa World do original; a quadra de basquete e um predio dele.</summary>
@@ -129,6 +139,7 @@ namespace AvatarWorld.Runtime
         void OpenAvatarSlots()
         {
             if (FindFirstObjectByType<AvatarSlotsScreen>() != null) return;
+            LoadingScreen.Show();
             if (_worldMap != null) _worldMap.gameObject.SetActive(false);
             var host = new GameObject("AvatarSlots");
             var slots = host.AddComponent<AvatarSlotsScreen>();
@@ -136,8 +147,11 @@ namespace AvatarWorld.Runtime
             {
                 _save.Save(_state);
                 Destroy(host);
+                LoadingScreen.Show();
                 if (_worldMap != null) _worldMap.gameObject.SetActive(true);
+                LoadingScreen.Hide(0.5f);
             }, () => OpenStore(() => { }));
+            LoadingScreen.Hide(0.7f);
         }
 
         void CloseWorldMap()

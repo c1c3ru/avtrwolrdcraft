@@ -1,3 +1,4 @@
+using AvatarWorld.Core.Localization;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,6 +37,13 @@ namespace AvatarWorld.Runtime
             (AvatarCatalog.CategoryShoes, "shoes"), (AvatarCatalog.CategoryAccessory, "accessory"), (AvatarCatalog.CategoryMouth, "mouth"),
             (AvatarCatalog.CategoryEyebrows, "eyebrows"),
             (AvatarCatalog.CategorySkin, "skin"), (AvatarCatalog.CategoryEyes, "eyes"),
+            // Confirmadas no CharacterCategoryType do original, adicionadas nesta rodada; ainda sem
+            // icone proprio extraido (AvatarMaker/cat_<art>.png ausente) - usam rotulo de texto no
+            // lugar do icone ate a arte original ser localizada/extraida. Chapeu e Jaqueta NAO entram
+            // aqui (mesmo motivo de CategoryHairBack acima): sao so-abas de Acessorio/Camisa
+            // (TabGroups abaixo), nao icones proprios - senao apareceriam duplicados na coluna.
+            (AvatarCatalog.CategoryOnepiece, "onepiece"),
+            (AvatarCatalog.CategoryLegs, "legs"), (AvatarCatalog.CategoryBackA, "back_a"), (AvatarCatalog.CategoryFaceCheeks, "face_cheeks"),
         };
 
         static readonly CategoryView[] Views =
@@ -48,6 +56,15 @@ namespace AvatarWorld.Runtime
             new CategoryView { key = AvatarCatalog.CategoryMouth,     art = "mouth",     centerY = 2.75f, half = 0.70f },
             new CategoryView { key = AvatarCatalog.CategoryHairBack,  art = "hair",      centerY = 3.30f, half = 1.60f },
             new CategoryView { key = AvatarCatalog.CategoryEyebrows,  art = "eyebrows",  centerY = 3.50f, half = 0.70f },
+            // Enquadramentos estimados por semelhanca com a categoria de corpo mais proxima (sem
+            // print do original para medir): Hat ~ Hair, Jacket/Onepiece ~ Shirt/Bottom, Legs ~ Shoes,
+            // BackA ~ Accessory, FaceCheeks ~ Mouth/Eyebrows.
+            new CategoryView { key = AvatarCatalog.CategoryHat,       art = "hat",       centerY = 3.60f, half = 1.50f },
+            new CategoryView { key = AvatarCatalog.CategoryJacket,    art = "jacket",    centerY = 1.65f, half = 1.00f },
+            new CategoryView { key = AvatarCatalog.CategoryOnepiece,  art = "onepiece",  centerY = 1.10f, half = 1.30f },
+            new CategoryView { key = AvatarCatalog.CategoryLegs,      art = "legs",      centerY = 0.45f, half = 0.65f },
+            new CategoryView { key = AvatarCatalog.CategoryBackA,     art = "back_a",    centerY = 3.00f, half = 1.35f },
+            new CategoryView { key = AvatarCatalog.CategoryFaceCheeks,art = "face_cheeks",centerY = 2.80f, half = 0.65f },
         };
 
         // Categorias do menu do tipo de avatar em edicao (crianca/bebe nao tem todas).
@@ -78,8 +95,8 @@ namespace AvatarWorld.Runtime
         ScrollRect _scroll;
         GridLayoutGroup _gridLayout;
         RectTransform _colorsColumn;
-        GameObject _hairTabs;
-        readonly Dictionary<string, Image> _hairTabButtons = new Dictionary<string, Image>();
+        readonly Dictionary<string, GameObject> _tabBars = new Dictionary<string, GameObject>();
+        readonly Dictionary<string, Image> _tabButtons = new Dictionary<string, Image>();
         readonly Dictionary<int, Image> _itemColorRings = new Dictionary<int, Image>();
 
         /// <summary>True se a sessao terminou em Concluir (gravou); Voltar descarta e deixa false.</summary>
@@ -188,19 +205,48 @@ namespace AvatarWorld.Runtime
             _undo = Button(_frontCanvas.transform, "UndoButton", Art("AvatarMaker/undo"), new Vector2(0, 0), new Vector2(271f, 94f), new Vector2(151f, 149f), Undo);
             _redo = Button(_frontCanvas.transform, "RedoButton", Art("AvatarMaker/redo"), new Vector2(0, 0), new Vector2(447f, 94f), new Vector2(151f, 149f), Redo);
 
-            // Categorias (icones do original; so as suportadas).
-            float y = -110f;
+            // Categorias (icones do original; so as suportadas). Coluna com rolagem vertical: a
+            // versao com so 9 categorias cabia sem rolar, 13 nao cabe mais na altura fixa do painel.
+            var catViewportGo = new GameObject("CategoryViewport", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect), typeof(Image));
+            catViewportGo.transform.SetParent(_panel, false);
+            var catViewport = (RectTransform)catViewportGo.transform;
+            catViewport.anchorMin = new Vector2(0, 0); catViewport.anchorMax = new Vector2(0, 1);
+            catViewport.pivot = new Vector2(0, 1f);
+            catViewport.offsetMin = new Vector2(0f, 20f); catViewport.offsetMax = new Vector2(127f, -20f);
+            catViewportGo.GetComponent<Image>().color = new Color(0, 0, 0, 0);
+            var catContentGo = new GameObject("Content", typeof(RectTransform));
+            var catContent = (RectTransform)catContentGo.transform;
+            catContent.SetParent(catViewport, false);
+            catContent.anchorMin = new Vector2(0, 1); catContent.anchorMax = new Vector2(1, 1);
+            catContent.pivot = new Vector2(0.5f, 1f);
+            catContent.sizeDelta = new Vector2(0f, MenuCategories.Length * 100f + 20f);
+            catContent.anchoredPosition = Vector2.zero;
+            float y = -10f;
             foreach (var entry in MenuCategories)
             {
                 string key = entry.key;
-                var backdrop = NewImage("Indicator_" + key, _panel, Art("AvatarMaker/indicator"), Color.white);
+                var backdrop = NewImage("Indicator_" + key, catContent, Art("AvatarMaker/indicator"), Color.white);
                 Place(backdrop.rectTransform, new Vector2(0, 1), new Vector2(64f, y), new Vector2(105f, 107f));
-                var icon = Button(_panel, "Category_" + key, Art("AvatarMaker/cat_" + entry.art), new Vector2(0, 1), new Vector2(64f, y), new Vector2(105f, 107f),
+                var icon = Button(catContent, "Category_" + key, Art("AvatarMaker/cat_" + entry.art), new Vector2(0, 1), new Vector2(64f, y), new Vector2(105f, 107f),
                     () => { UiSound.PlayClick(); SelectCategory(key); });
                 icon.preserveAspect = true;
                 _categoryButtons[key] = icon;
+                if (icon.sprite == null)
+                {
+                    // Sem icone original extraido ainda: rotulo de texto no lugar (mesmo recurso usado
+                    // para categorias sem arte propria na loja, StoreScreen.BuildRail).
+                    var label = NewText("Label_" + key, icon.transform, 20, new Color(0.25f, 0.1f, 0.2f));
+                    Stretch(label.rectTransform);
+                    label.text = entry.art;
+                    label.horizontalOverflow = HorizontalWrapMode.Wrap;
+                }
                 y -= 100f;
             }
+            var catScroll = catViewportGo.GetComponent<ScrollRect>();
+            catScroll.viewport = catViewport; catScroll.content = catContent;
+            catScroll.horizontal = false; catScroll.vertical = true;
+            catScroll.movementType = ScrollRect.MovementType.Clamped;
+            catScroll.scrollSensitivity = 40f;
 
             // Grade de miniaturas com rolagem vertical (centenas de itens): 3 colunas de celas 217x207.
             var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D), typeof(ScrollRect), typeof(Image));
@@ -221,7 +267,7 @@ namespace AvatarWorld.Runtime
             layout.padding = new RectOffset(4, 4, 8, 24);
             _grid.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
             BuildColorsColumn();
-            if (AvatarCatalog.IsEditable(_kind, AvatarCatalog.CategoryHairBack)) BuildHairTabs();
+            BuildTabs();
             _scroll = viewport.GetComponent<ScrollRect>();
             _scroll.viewport = vr; _scroll.content = _grid;
             _scroll.horizontal = false; _scroll.vertical = true;
@@ -240,13 +286,29 @@ namespace AvatarWorld.Runtime
 
         // ---------- categorias e grade ----------
 
-        static string MenuKeyOf(string category) => category == AvatarCatalog.CategoryHairBack ? AvatarCatalog.CategoryHair : category;
+        // Sub-abas por categoria do menu (Subcategories do CharacterMenu): Cabelo = frente/atras, Camisa = camisa/jaqueta,
+        // Acessorio = acessorio/chapeu. A chave do menu e a categoria cujo icone fica selecionado. A barra so existe se a
+        // segunda categoria for editavel no tipo do avatar (crianca/bebe nao tem jaqueta nem chapeu).
+        static readonly (string menuKey, (string category, string label)[] tabs)[] TabGroups =
+        {
+            (AvatarCatalog.CategoryHair, new[] { (AvatarCatalog.CategoryHair, "editor.front"), (AvatarCatalog.CategoryHairBack, "editor.back") }),
+            (AvatarCatalog.CategoryShirt, new[] { (AvatarCatalog.CategoryShirt, "editor.shirt"), (AvatarCatalog.CategoryJacket, "editor.jacket") }),
+            (AvatarCatalog.CategoryAccessory, new[] { (AvatarCatalog.CategoryAccessory, "editor.accessory"), (AvatarCatalog.CategoryHat, "editor.hat") }),
+        };
+
+        static string MenuKeyOf(string category)
+        {
+            foreach (var group in TabGroups)
+                foreach (var tab in group.tabs)
+                    if (tab.category == category) return group.menuKey;
+            return category;
+        }
 
         public void SelectCategory(string category)
         {
             _category = category;
-            if (_hairTabs != null) _hairTabs.SetActive(MenuKeyOf(category) == AvatarCatalog.CategoryHair);
-            RefreshHairTabs();
+            foreach (var pair in _tabBars) pair.Value.SetActive(pair.Key == MenuKeyOf(category));
+            RefreshTabs();
             foreach (var entry in MenuCategories)
             {
                 bool selected = entry.key == MenuKeyOf(category);
@@ -256,38 +318,41 @@ namespace AvatarWorld.Runtime
             RebuildGrid();
         }
 
-        // Subcategorias de Cabelo (Subcategories do CharacterMenu): frente (skins Hair_Front) e atras (coques, rabos).
-        void BuildHairTabs()
+        void BuildTabs()
         {
-            _hairTabs = new GameObject("HairTabs", typeof(RectTransform));
-            _hairTabs.transform.SetParent(_panel, false);
-            var rect = (RectTransform)_hairTabs.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
-            rect.pivot = new Vector2(0, 1);
-            rect.anchoredPosition = new Vector2(146f, -14f);
-            rect.sizeDelta = new Vector2(520f, 84f);
-            var tabs = new[] { (AvatarCatalog.CategoryHair, "Frente"), (AvatarCatalog.CategoryHairBack, "Atrás") };
-            for (int i = 0; i < tabs.Length; i++)
+            foreach (var group in TabGroups)
             {
-                string key = tabs[i].Item1;
-                var tab = NewImage("Tab_" + key, _hairTabs.transform, Art("AvatarMaker/indicator"), Color.white);
-                tab.type = Image.Type.Sliced;
-                tab.raycastTarget = true;
-                Place(tab.rectTransform, new Vector2(0, 0.5f), new Vector2(120f + i * 250f, 0f), new Vector2(230f, 76f));
-                var button = tab.gameObject.AddComponent<Button>();
-                button.targetGraphic = tab;
-                button.onClick.AddListener(() => { UiSound.PlayClick(); SelectCategory(key); });
-                var label = NewText("Label", tab.transform, 34, new Color(0.35f, 0.12f, 0.45f));
-                Stretch(label.rectTransform);
-                label.text = tabs[i].Item2;
-                _hairTabButtons[key] = tab;
+                if (!AvatarCatalog.IsEditable(_kind, group.tabs[1].category)) continue;
+                var bar = new GameObject("Tabs_" + group.menuKey, typeof(RectTransform));
+                bar.transform.SetParent(_panel, false);
+                var rect = (RectTransform)bar.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0, 1);
+                rect.pivot = new Vector2(0, 1);
+                rect.anchoredPosition = new Vector2(146f, -14f);
+                rect.sizeDelta = new Vector2(520f, 84f);
+                for (int i = 0; i < group.tabs.Length; i++)
+                {
+                    string key = group.tabs[i].category;
+                    var tab = NewImage("Tab_" + key, bar.transform, Art("AvatarMaker/indicator"), Color.white);
+                    tab.type = Image.Type.Sliced;
+                    tab.raycastTarget = true;
+                    Place(tab.rectTransform, new Vector2(0, 0.5f), new Vector2(120f + i * 250f, 0f), new Vector2(230f, 76f));
+                    var button = tab.gameObject.AddComponent<Button>();
+                    button.targetGraphic = tab;
+                    button.onClick.AddListener(() => { UiSound.PlayClick(); SelectCategory(key); });
+                    var label = NewText("Label", tab.transform, 34, new Color(0.35f, 0.12f, 0.45f));
+                    Stretch(label.rectTransform);
+                    label.text = Loc.Get(group.tabs[i].label); // o campo guarda a chave de Loc
+                    _tabButtons[key] = tab;
+                }
+                bar.SetActive(false);
+                _tabBars[group.menuKey] = bar;
             }
-            _hairTabs.SetActive(false);
         }
 
-        void RefreshHairTabs()
+        void RefreshTabs()
         {
-            foreach (var pair in _hairTabButtons)
+            foreach (var pair in _tabButtons)
                 pair.Value.color = pair.Key == _category ? new Color(1f, 0.58f, 0.82f) : new Color(1f, 0.9f, 0.95f);
         }
 
@@ -410,7 +475,7 @@ namespace AvatarWorld.Runtime
                     Place(tag.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(200f, 44f));
                     tag.font = _font; tag.fontSize = 30; tag.alignment = TextAnchor.MiddleCenter;
                     tag.color = new Color(0.45f, 0.2f, 0.6f); tag.raycastTarget = false;
-                    tag.text = "Na loja";
+                    tag.text = Loc.Get("editor.inshop");
                 }
             }
             RefreshSelection();
@@ -470,7 +535,7 @@ namespace AvatarWorld.Runtime
             if (_avatar == null || !_avatar.IsReady) return;
             if (PackGate.IsLocked(_state, itemId))
             {
-                ShowToast("Peça do combo \"" + PackGate.OfferTitleFor(itemId) + "\" da loja.");
+                ShowToast(Loc.Format("editor.packpiece", PackGate.OfferTitleFor(itemId)));
                 return;
             }
             _avatar.SelectOption(_category, itemId);
@@ -515,7 +580,7 @@ namespace AvatarWorld.Runtime
             {
                 _avatar.ApplyAppearance(before); // falha de escrita: volta ao que estava salvo
                 RefreshSelection();
-                ShowToast("Não foi possível salvar. Nada foi alterado.");
+                ShowToast(Loc.Get("editor.savefail"));
                 return;
             }
             Saved = true;
