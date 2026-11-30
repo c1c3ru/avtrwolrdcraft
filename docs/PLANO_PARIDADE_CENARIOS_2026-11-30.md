@@ -1,0 +1,82 @@
+# Plano de ação — paridade por cenário (original 1.230 × nosso cliente), em loop + TDD — 2026-11-30
+
+Método: skill `engenharia-de-loop` (objetivo e critério de sucesso verificáveis, ciclo ReAct de uma mudança por vez, estado em arquivo, teto de 5 tentativas com escalação) combinada com TDD (teste vermelho → mínimo para ficar verde → refatorar).
+Este documento é o **plano**; nada aqui foi implementado ainda.
+
+## 0. O que entendi do pedido (confirme)
+Cada cenário do original tem: **avatares** (NPCs), um **celular**, um **seletor de diálogos/comportamento dos avatares**, **itens/objetos interativos** (tocar, arrastar, soltar) e um **tema musical**. Mapeei assim no código original:
+| Você disse | No original (`cpp2il`) |
+|---|---|
+| celular | `PWC.LevelPhone.*` (41 entradas: `Phone`, `PhoneApplications`, `ContactsContent`, `DeliveryApp`, `AchievementsApp`...) |
+| seletor de diálogos | `PWC.AvatarSpeech.*` (`AvatarSpeechUIMenu`, `...UICategoryItem`, `...UITextItem`, `...UITextBubble`, `...UIToggleMenuButton`, `...DataLoader`, `...AvatarHandler`) |
+| seletor de comportamento | `PWC.LevelContextualAnimation.LevelContextualAnimationMenu` + o sistema de animações contextuais (`Game.Level.ContextualAnimation`, 735 entradas) |
+| itens interativos | `PWC.Level.LevelItem` e os handlers de drag/tap/drop/CA |
+| tema musical | `PazuCore.BackgroundMusic`/`BackgroundMusicConfig`, toque por **nome** via `GameSoundPlayer`, e itens musicais (`LevelMusicRecordPlayer`, `LevelMusicalInstrument`) |
+Se "seletor de diálogos/comportamento" for uma coisa só na sua cabeça (um menu único), diga: muda a Fase 1.
+
+## 1. Ponto de partida (medido; fonte entre parênteses)
+- Cenários: 254 cenas no BuildSettings; 65 prédios no mapa (59 com cena); **58 interiores já exportados** para o cliente, 57 com NPCs (`tools/parity_report.py`, 2026-11-23).
+- **Celular e menu de comportamento são universais**: `Phone` e `LevelContextualAnimationMenu` aparecem em **225 de 225** cenas de nível (um por cena) nos dumps de MonoBehaviour. Logo é um componente compartilhado, não por cenário.
+- **Itens**: nos 58 interiores exportados o original tem **2.925** `LevelItem`; o cliente expõe **2.159** como arrastáveis (**73,8%**). Maiores lacunas: padaria 352 × 238, loja de móveis 264 × 130, supermercado 239 × 183, farmácia 160 × 140, pet shop 158 × 125, cabana 135 × 90.
+- **Cliente hoje**: não tem celular nem seletor de fala (nenhum código sobre `Phone`/`Speech` no `Scripts/`); animações contextuais parciais (`CACatalog`, `ContextualAnimationRules`, `CharacterDragController`); **o `InteriorRuntime` não toca áudio** (sem `AudioSource`/`BackgroundMusic`/`GameSoundLibrary`), embora `Resources/Sound` já tenha 174 músicas, 80 ambiências e 2.399 SFX.
+- **Áudio no original**: som é tocado por nome (`GameSoundPlayer`, 5.496 instâncias); a regra de **música por cena não foi decodificada** (`RECON_AUDIO_ANIMATION_COVERAGE.md`). O mapa cena→música provavelmente está em `GameExtraSettings.backgroundMusics` (um `SerializableDictionary`, dos 30 casos `nullref` do T020): **hipótese**, não verificada. A técnica de leitura manual desses dicionários já funcionou (`tools/recon_deeplink_map.py`).
+- Testes: 391 métodos EditMode (23/11) e 25 PlayMode.
+
+## 2. Critério de sucesso (global, verificável)
+Um cenário está **verde** quando as 6 dimensões abaixo passam seus testes **e** a conferência visual no aparelho não aponta divergência aberta:
+| # | Dimensão | O teste compara |
+|---|---|---|
+| D1 | Avatares | NPCs do contrato (look, posição, animação inicial) × cena do cliente |
+| D2 | Celular | abre, apps presentes e navegação × contrato do `Phone` |
+| D3 | Diálogos e comportamento | seletor de fala (categorias, textos, balão) e menu de comportamento (animações disponíveis por avatar/item) × contrato |
+| D4 | Itens | cada `LevelItem` do contrato existe e responde ao gesto certo (tocar/arrastar/soltar/animar) |
+| D5 | Música e som | tema da cena, ambiência e sons de item tocam com o **nome** esperado |
+| D6 | Fluxo | entrada/saída da cena e retorno ao mapa |
+Meta do programa: os 58 interiores verdes; depois os 196 restantes (nem todos são prédios) entram como backlog priorizado.
+
+## 3. O "Contrato de Cenário" (a fonte da verdade dos testes)
+Um JSON por cenário em `reports/parity/scenarios/<chave>.json`, **gerado do original** (estático) por exportadores, nunca escrito à mão. Cada campo leva um `status`: `sourced` (lido do dado), `inferred` (deduzido do código), `unknown` (não decodificado).
+Campos: `avatars[]`, `phone{apps[]}`, `speech{categories[]}`, `behavior{animations[]}`, `items[]{id, tipo, handlers, posicao}`, `music{theme, ambience, itemSounds[]}`, `transitions[]`.
+Reaproveita o que já existe: `tools/export_interior.py`, `interior_npcs.json`, `recon_contextual_links.py`, `tools/recon_contract.py` (vocabulário `sourced|estimated|invented`). **Regra**: um campo `unknown` **não vira teste verde nem vermelho**; vira pendência de recon explícita.
+
+## 4. Pirâmide de testes (TDD)
+- **L1 Dados** (EditMode, rápido): contrato × arquivos do cliente (contagens, nomes, ids). Falha hoje, por exemplo: `cabin` espera 135 itens interativos, cliente 90.
+- **L2 Comportamento** (EditMode/PlayMode): regras decodificadas (drag/drop, seleção de animação, máquina de estados do seletor, navegação do celular) como vetores de teste (`contracts/*.contract.json`).
+- **L3 Execução** (PlayMode): carrega o cenário e afirma avatares presentes, item responde ao toque, `AudioSource` tocando o clip esperado, celular abre.
+- **L4 Visual/aparelho** (manual assistido): captura por `adb` no original e no cliente, lado a lado, por cenário; **só observação** (sem compras, sem "Reset Mode"). Limite honesto: uma captura é um estado de uma conta num dia.
+
+## 5. O loop (engenharia de loop)
+**Estado**: `reports/parity/scenario_state.json` — por (cenário, dimensão): `red|green|unknown`, `attempts`, `last_failure`, `evidence`. Resumo narrativo em `LOOP_STATE.md`.
+**Um ciclo = um (cenário, dimensão)**, na ordem:
+1. *Pensar*: escolher o vermelho de menor custo/maior ganho; reler a última falha.
+2. *Testar primeiro*: escrever o teste que falha (vermelho) contra o contrato.
+3. *Agir*: o mínimo para ficar verde.
+4. *Observar*: rodar EditMode e PlayMode (`tools/unity_locked.sh`, um Unity por vez; ~4–5 min).
+5. *Decidir*: verde → refatorar, atualizar o estado, commitar; vermelho → registrar o porquê e **mudar a abordagem** (não repetir o mesmo).
+**Guardrails**: no máximo **5 tentativas** por (cenário, dimensão); depois **para e escala** com (1) o que tentou, (2) o erro exato, (3) duas hipóteses de ajuda. Um erro por ciclo, nunca três. Commit só dos arquivos do ciclo (nunca `-a`; `ProjectSettings.asset` fora). Um PR por lote de cenários, não um por teste.
+**Condição de parada global**: todos os cenários do lote verdes **e** suítes completas verdes **e** sem divergência visual aberta.
+
+## 6. Fases (ordenadas por alavancagem)
+- **Fase 0 — Fundação (1–2 ciclos)**: esquema do contrato; exportador para **1 cenário piloto**; harness L1 que lê contratos; `scenario_state.json`; relatório `tools/parity_scenarios.py` (como o `parity_report.py`, por cenário × dimensão). **Piloto sugerido: `cabin`** (nível 15; 135 itens no original × 90 no cliente; tem NPCs; tamanho médio).
+- **Fase 1 — Universais (maior alavancagem: valem para as 225 cenas)**: celular (casco + apps `Contacts`/`Delivery`/`Achievements` conforme decisão da seção 9), seletor de fala, menu de comportamento. Implementados **uma vez**, com testes sobre o contrato do componente; cada cenário só fornece dados.
+- **Fase 2 — Música e som**: decodificar cena→música (começando por `GameExtraSettings.backgroundMusics` com a leitura manual de `SerializableDictionary`), `GameSoundPlayer` por nome (volume, loop, distância, mute), ligar tema, ambiência e sons de item aos interiores.
+- **Fase 3 — Itens**: fechar 2.925 × 2.159 classificando os ~766 ausentes (não arrastáveis por design, ocultos, handlers não decodificados) e implementando os tipos de interação que faltam; ordem por tamanho da lacuna (padaria, móveis, supermercado, ...).
+- **Fase 4 — Avatares e comportamento por cenário**: idle/animações dos NPCs e animações contextuais por item (o corpus é grande: 735 entradas de CA).
+- **Fase 5 — Aparelho e regressão**: captura lado a lado dos 58, apontamentos, e congelar o que ficou verde como regressão. Depois os 196 restantes.
+
+## 7. Entregáveis por lote (os "apontamentos")
+Para cada cenário: linha na tabela cenário × dimensão (verde/vermelho/desconhecido), lista de divergências com evidência (captura, contrato, teste), e **o que não pôde ser verificado** e por quê. Nada de "paridade" sem o teste que a prova.
+
+## 8. Riscos e limites (honestos)
+1. **Decodificação incompleta**: 30 classes `nullref` e 20 de tipo removido do T020 seguem fora; parte dos handlers pode estar nelas. Cada campo nessa situação fica `unknown`.
+2. **Escopo do celular**: apps com compra/servidor (`Delivery`, conta) são online ou IAP: seguem fora (`NOT_REPRODUCED.md`) ou viram versão offline com moedas dos desafios (decisão sua, como no Passe de Avatar).
+3. **Sem leitura de memória do original** (sem root/PairIP): expectativas vêm do dado estático + observação visual.
+4. **Custo**: cada rodada de Unity é lenta e exclusiva (RAM); o loop agrupa testes e roda a suíte completa só no fim do ciclo.
+5. **Divergência intencional**: há decisões nossas que já diferem do original (reset, idioma da interface, passe offline). O contrato precisa de um campo `intentionalDeviation` para não virar "bug".
+6. Outras sessões editam este repositório ao mesmo tempo: o loop usa branch própria e commit com lista explícita de arquivos.
+
+## 9. Decisões de que preciso de você antes da Fase 0
+1. **Celular**: quais apps entram (só casco + Conquistas? Contatos? Delivery offline?)
+2. **Piloto**: `cabin` ok, ou prefere outro cenário (ex.: um prédio do mapa que você mais usa)?
+3. **Limiar visual**: aceito comparação manual assistida (eu monto lado a lado, você aprova) ou quer métrica automática (diferença de pixels) com limite?
+4. **Ritmo**: um PR por lote de ~5 cenários? E posso mergear por conta própria quando os testes passarem, ou você revisa cada PR?
