@@ -17,6 +17,17 @@ DEST = ROOT / "client/AvatarWorldClient/Assets/Resources/ClothesDrops/drops.json
 MB = ROOT / "out/mb"
 
 
+def level_type_values():
+    """Valores do enum PWC.Game.LevelType (nome -> numero) lidos do cpp2il; o sufixo `_L<n>` dos mapas faz parte do NOME, nao e o valor
+    (EnsureData carrega `ClothesDropMap_` + LevelType.ToString())."""
+    f = ROOT / "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Game/LevelType.cs"
+    vals = {}
+    if f.is_file():
+        for m in re.finditer(r"^\s*([A-Za-z0-9_]+) = (\d+),", f.read_text(), re.M):
+            vals[m.group(1)] = int(m.group(2))
+    return vals
+
+
 def rows(name):
     for l in gzip.open(MB / f"{name}.jsonl.gz", "rt"):
         r = json.loads(l)
@@ -33,8 +44,10 @@ def main():
     MB = a.mb
     bulk = {r["_path_id"]: r for r in rows("PWC.PersistentData.PDTextBulkData") if r["m_Name"].startswith("ClothesDrop")}
     stores = []
+    levels = level_type_values()
     for m in sorted(rows("PWC.Level.ClothesDropDataMap"), key=lambda r: r["m_Name"]):
         match = re.match(r"ClothesDropMap_(.+?)_L(\d+)$", m["m_Name"])
+        level_name = m["m_Name"][len("ClothesDropMap_"):]
         drops = []
         for d in m["_timeToClothesData"]:
             b = bulk[d["data"]["m_PathID"]]
@@ -50,7 +63,8 @@ def main():
             drops.append({"date": "%04d-%02d-%02d" % (d["year"], d["month"], d["day"]),
                           "name": n.group(1) if n else b["m_Name"], "items": items})
         drops.sort(key=lambda x: x["date"])
-        stores.append({"key": match.group(1), "levelType": int(match.group(2)), "drops": drops})
+        stores.append({"key": match.group(1), "levelTypeName": level_name,
+                       "levelType": levels.get(level_name, -1), "drops": drops})
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({"stores": stores}, ensure_ascii=False))
     print(len(stores), "lojas,", sum(len(s["drops"]) for s in stores), "drops ->", a.out)
