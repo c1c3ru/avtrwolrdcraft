@@ -666,7 +666,8 @@ momentânea por sessões concorrentes.
 ## ETAPA "Avatar completo e funcional" — loop (iniciada 2026-11-04)
 
 **Objetivo:** o avatar aparece e é editado de forma completa e funcional como no jogo original.
-**Regras do loop:** um erro por ciclo; máximo 5 tentativas por erro (depois parar e escalar com: o que tentei, erro exato, 2 hipóteses); cada ciclo = Pensar → Agir → Observar (testes EditMode + build + aparelho/logcat) → Decidir. Instalação no aparelho exige o usuário tocar em "Instalar" (MIUI): só pedir quando houver algo novo a verificar.
+**Regras do loop:** um erro por ciclo; máximo 5 tentativas por erro (depois parar e escalar com: o que tentei, erro exato, 2 hipóteses); cada ciclo = Pensar → Agir → Decidir (sem gate de testes/build/aparelho por ciclo). Instalação no aparelho exige o usuário tocar em "Instalar" (MIUI).
+**Mudança 2026-11-07:** testes EditMode, build Android e validação no aparelho/logcat saem do loop por ciclo e vão para um backlog único no final de tudo (ver "Política" no topo do arquivo). Cada ciclo deste histórico a partir de agora registra o que foi implementado estaticamente/por código; "OK no aparelho" só volta a aparecer quando o backlog final for executado.
 
 **Estado verificado no aparelho (2026-11-04):** editor com layout do original (CharacterMenu), 400 itens reais (100 camisas/calças/sapatos/acessórios; `tools/avatar_catalog_build.py`), texturas carregadas sob demanda, miniaturas geradas do próprio avatar (~27 ms cada), atlas 2172/2172 sem avisos, 109 testes EditMode. Bug resolvido: texturas novas sem Read/Write (`ClothingTextureImporter`).
 
