@@ -32,7 +32,7 @@ Um cenário está **verde** quando as 6 dimensões abaixo passam seus testes **e
 | D4 | Itens | cada `LevelItem` do contrato existe e responde ao gesto certo (tocar/arrastar/soltar/animar) |
 | D5 | Música e som | tema da cena, ambiência e sons de item tocam com o **nome** esperado |
 | D6 | Fluxo | entrada/saída da cena e retorno ao mapa |
-Meta do programa: os 58 interiores verdes; depois os 196 restantes (nem todos são prédios) entram como backlog priorizado.
+Meta do programa (decidido): os 58 interiores verdes; depois os 196 restantes (nem todos são prédios) entram como backlog priorizado.
 
 ## 3. O "Contrato de Cenário" (a fonte da verdade dos testes)
 Um JSON por cenário em `reports/parity/scenarios/<chave>.json`, **gerado do original** (estático) por exportadores, nunca escrito à mão. Cada campo leva um `status`: `sourced` (lido do dado), `inferred` (deduzido do código), `unknown` (não decodificado).
@@ -43,7 +43,10 @@ Reaproveita o que já existe: `tools/export_interior.py`, `interior_npcs.json`, 
 - **L1 Dados** (EditMode, rápido): contrato × arquivos do cliente (contagens, nomes, ids). Falha hoje, por exemplo: `cabin` espera 135 itens interativos, cliente 90.
 - **L2 Comportamento** (EditMode/PlayMode): regras decodificadas (drag/drop, seleção de animação, máquina de estados do seletor, navegação do celular) como vetores de teste (`contracts/*.contract.json`).
 - **L3 Execução** (PlayMode): carrega o cenário e afirma avatares presentes, item responde ao toque, `AudioSource` tocando o clip esperado, celular abre.
-- **L4 Visual/aparelho** (manual assistido): captura por `adb` no original e no cliente, lado a lado, por cenário; **só observação** (sem compras, sem "Reset Mode"). Limite honesto: uma captura é um estado de uma conta num dia.
+- **L4 Visual/aparelho (automatico, feito por mim com capturas)**: `adb` captura o original (1.230, aparelho do usuario) e o nosso cliente **no mesmo aparelho** (build de teste, branch `dev-test-build`: outro pacote, instala ao lado) para cada cenario; um script compara as duas imagens e grava a metrica por cenario em `reports/parity/visual/`.
+  Metrica proposta: alinhar por resolucao fixa, **mascarar o que muda sozinho** (avatares em movimento, ceu/hora do dia, relogio, balao de dica), e calcular SSIM por regiao + diferenca de pixels, mais um hash perceptual do quadro inteiro. O **limiar e calibrado no piloto** (original x original em dois momentos mede o ruido natural; nao chuto um numero antes).
+  Regras de seguranca: so toques numa lista branca de alvos; **nunca** loja, compra, "Reset Mode", conta ou multiplayer; nada que altere o save. Uma captura e um estado de uma conta num dia: limite declarado em cada relatorio.
+  **Como chegar a cada cenario sem eu navegar por toques (hipotese a verificar na Fase 0)**: o original tem o mapa de 149 deep links -> cena (`reports/recon/deeplink_map_1.230.json`) e o manifesto declara um filtro `VIEW`/`BROWSABLE`, mas **o esquema/host nao foi identificado** (uma busca simples de strings no manifesto nao o mostrou) e nao sei se o app abre a cena a partir de um link externo. Se funcionar, a captura vira reproduzivel; se nao, uso toques com lista branca.
 
 ## 5. O loop (engenharia de loop)
 **Estado**: `reports/parity/scenario_state.json` — por (cenário, dimensão): `red|green|unknown`, `attempts`, `last_failure`, `evidence`. Resumo narrativo em `LOOP_STATE.md`.
@@ -75,8 +78,10 @@ Para cada cenário: linha na tabela cenário × dimensão (verde/vermelho/descon
 5. **Divergência intencional**: há decisões nossas que já diferem do original (reset, idioma da interface, passe offline). O contrato precisa de um campo `intentionalDeviation` para não virar "bug".
 6. Outras sessões editam este repositório ao mesmo tempo: o loop usa branch própria e commit com lista explícita de arquivos.
 
-## 9. Decisões de que preciso de você antes da Fase 0
-1. **Celular**: quais apps entram (só casco + Conquistas? Contatos? Delivery offline?)
-2. **Piloto**: `cabin` ok, ou prefere outro cenário (ex.: um prédio do mapa que você mais usa)?
-3. **Limiar visual**: aceito comparação manual assistida (eu monto lado a lado, você aprova) ou quer métrica automática (diferença de pixels) com limite?
-4. **Ritmo**: um PR por lote de ~5 cenários? E posso mergear por conta própria quando os testes passarem, ou você revisa cada PR?
+## 9. Decisões tomadas (2026-11-30)
+1. **Plano e publicação**: aprovados; mergear por conta própria quando os testes passarem, avisando o que entrou.
+2. **Interpretação**: confirmada. São **dois sistemas**: seletor de diálogos (`PWC.AvatarSpeech`) e seletor de comportamento (`LevelContextualAnimationMenu` + animações contextuais).
+3. **Celular**: **só os apps que podem rodar offline**. Entram o casco do celular e os apps cujo conteúdo é local (o `AchievementsApp` e os contatos, se o conteúdo for local); **ficam fora** os que dependem de servidor, conta ou compra (por exemplo o `DeliveryApp`, a confirmar na Fase 1 lendo o que ele busca).
+   Cada app recebe uma linha no contrato com `offline: sim|não|desconhecido`; `desconhecido` não vira teste.
+4. **Piloto**: `cabin` (nível 15).
+5. **Visual**: **automático, feito por mim** com capturas pelo aparelho, como antes (ver L4); limiar calibrado no piloto.
