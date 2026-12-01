@@ -45,6 +45,14 @@ def _resolve_renderer_indexes(scene_items: list[dict], client_renderers: list[di
     return out
 
 
+def _human_avatars(entry: dict) -> list[dict]:
+    """LevelSceneAvatarMap original lista pets junto com avatares humanos (ex.: family_house_t1s1 tem o
+    id 900005 em avatars E em pets, nome Cat_A_1); o cliente só modela humanos em <chave>_npcs.json, então
+    comparar a lista crua contra ele conta pet como "avatar humano faltando" - falso vermelho."""
+    pet_ids = {p["id"] for p in entry.get("pets", [])}
+    return [a for a in entry.get("avatars", []) if a["id"] not in pet_ids]
+
+
 def build(key: str, level: str) -> dict:
     npcs_all = json.loads((ROOT / "out/recon/interior_npcs.json").read_text())
     items_all = json.loads((ROOT / "tools/data/scene_items.json").read_text())
@@ -58,7 +66,7 @@ def build(key: str, level: str) -> dict:
     avatars = [
         {"id": a["id"], "x": a["x"], "y": a["y"], "onPhone": a["onPhone"], "status": "sourced",
          "source": "out/recon/interior_npcs.json"}
-        for a in entry.get("avatars", [])
+        for a in _human_avatars(entry)
     ]
 
     scene_items = items_all.get(level, {}).get("items", [])
