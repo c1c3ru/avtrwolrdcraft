@@ -1,5 +1,17 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## Por que "começar" a implementar CA não é tarefa leve — bloqueio real encontrado (2026-12-01)
+Usuário pediu pra começar a implementar animação contextual nas cenas. Investiguei até achar o bloqueio exato antes de escrever qualquer código.
+
+**O que já está pronto:** catálogo de 974 handlers/3.150 configs (`CACatalog`/`ca-catalog.json`, carregado no cliente) + mecanismo de UI (`BehaviorMenuScreen`/`CharacterDragController.PlayContextualAnimation`, Fase 1). **O que falta para ligar isso a uma cena**: saber, pra cada instância de handler numa cena específica (das 26.810), qual entrada do catálogo (nome+spineType) ela usa.
+
+**Achado técnico (leitura de código decompilado, `out/cpp2il`)**: a família "ItemHandler" (317 das 585 classes) herda de `LevelCAItemHandlerBase` → `LevelCAHandlerBase`, que declara `GetHandlerName()`/`GetFolderName()`/`GetSpineType()` como métodos **abstratos/virtuais** (não campos serializados) — cada subclasse concreta (`LevelCARestaurantMenuOrderFoodItemHandler`, etc.) tem sua própria implementação, com o corpo **stripped pelo IL2CPP** (Cpp2IL não recupera lógica, só assinatura). Pra saber que nome do catálogo cada classe usa, precisa de desmontagem ARM64 do `libil2cpp.so` método a método — não dá pra ler isso de um dump JSON.
+- `LevelCAItemHandlerBase._levelItem` conecta ao mesmo `LevelItem` que a Fase 0 já rastreia (`tools/data/scene_items.json`) — ponte real entre os dois sistemas, mas não resolve o nome do handler.
+- A família "DropAreaHandler" (130 classes, ex. `LevelCACashierDropAreaHandler`) é ainda menos data-driven: as instâncias em `out/mb` têm quase nenhum campo serializado — a lógica inteira está no código compilado, mesmo problema.
+- **Isso já é uma tarefa formal conhecida, não esquecida**: `T035 — Animações contextuais e interações especializadas` existe na fila (`reports/recon/tasks.json`), `pending`, com 7 dependências (`T018, T025, T026, T027, T032, T033, T034`) — é reconhecido como trabalho grande de RE, não uma lacuna de implementação simples.
+- **Bloqueio real nesta máquina**: `out/recon/il2cpp/` (onde `libil2cpp.so` viveria, necessário pra desmontagem ARM64) **não existe nesta worktree** — é o mesmo arquivo que já causa os 29 erros pré-existentes nos testes `test_recon_*`. Sem ele, não dá pra avançar a ligação cena→catálogo além do que já li no C# decompilado.
+- **Conclusão honesta pro usuário**: "começar" de verdade exige (a) o binário `libil2cpp.so` (está no checkout principal/Drive, não aqui) e (b) desmontagem ARM64 método a método de centenas de overrides — é trabalho pesado de RE (T035+dependências), não uma tarefa de notebook leve nem algo que eu deva tentar advinhar sem o binário. Não escrevi nenhum código de cliente pra isso ainda — seria arriscar errar a ligação handler→catálogo sem conseguir verificar.
+
 ## Correção de escopo: animação contextual (CA) é universal, não 4 casos isolados (2026-12-01)
 Usuário apontou corretamente que a nota anterior ("4 interiores com CA explica D4 unknown") subestimava demais o tamanho real do sistema. Medi de novo, em todos os 58 interiores e nas 291 cenas do jogo (não só os 4 que tinham D4 unknown):
 - **Todos os 58 interiores atuais têm instâncias de `LevelCA*Handler`** (`out/mb`, escaneado por `_file`) — de 8 (`office_build_t1s3`) a 164 (`pet_store_t1s3`), nenhum com zero. `jellybean_street`/`garage`/`dentist`/`toystore` (os 4 investigados antes) não são um caso especial: estão na faixa baixa/média (97/44/15/13), não no topo.
