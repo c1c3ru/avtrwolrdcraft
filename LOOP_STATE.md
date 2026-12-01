@@ -1,5 +1,10 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## Investigação da roupa Toddler/Baby — não implementado (2026-12-01)
+Tentativa de resolver Shirt/Bottom/Shoes/Accessory dos 15 NPCs Toddler/Baby (deixados "none"). `out/recon/tasks/T034/other-skins.json`/`Toddler.skins.json`/`Baby.skins.json` (committed, pequenos) dão o caminho SUT real (`sutsystem/skins/toddler/bottom/bottom_18/...`), e confirmei por `path_id` que bate exatamente com os arquivos do manifesto já comitado (`tdl_bottom_18` tem as mesmas 5 peças/path_ids de `toddler/bottom/bottom_18`) — então o id do manifesto parece preservar o índice original (`Bottom_18` → `tdl_bottom_18`) nesse caso.
+- **Achado que me fez parar**: nem todo SkinName segue o padrão `Categoria/Categoria_N`. Preset `100872` (Toddler) tem `CategoryType 13` (slot Shirt) com `SkinName` literalmente `"Shirt_19"` — sem barra, sem segunda parte — ao lado de outro preset com `"Shirt/Shirt_12"` (com barra) no mesmo slot. Duas convenções pro mesmo CategoryType; não sei ainda o que distingue uma da outra nem como resolver a sem-barra.
+- Risco real: roupa ERRADA (cor/estilo trocado) é pior que roupa ausente, e não tenho como verificar visualmente aqui (sem Unity/aparelho). Não implementei. Próximo passo, se alguém quiser continuar: achar o que `CategoryType`+padrão sem-barra significa no código decompilado antes de tentar mapear.
+
 ## Fase 0 do plano de paridade por cenário — fundação + piloto cabin (2026-12-01)
 Primeiro incremento sobre `docs/PLANO_PARIDADE_CENARIOS_2026-11-30.md` (aprovado 2026-11-30), rodado em worktree isolado sincronizado com `origin/main` (`27e00394c`).
 - Esquema de contrato de cenário (`tools/scenario_contract.py`, 13 testes) e harness L1 Dados (`tools/parity_scenarios.py`, 9 testes), ambos TDD (vermelho confirmado antes de implementar). Vocabulário `sourced|inferred|unknown` por entrada; dimensão (D1..D6) só é testável com ao menos uma entrada não-`unknown`.
