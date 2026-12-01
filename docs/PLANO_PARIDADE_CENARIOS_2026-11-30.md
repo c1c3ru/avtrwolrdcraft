@@ -85,3 +85,21 @@ Para cada cenário: linha na tabela cenário × dimensão (verde/vermelho/descon
    Cada app recebe uma linha no contrato com `offline: sim|não|desconhecido`; `desconhecido` não vira teste.
 4. **Piloto**: `cabin` (nível 15).
 5. **Visual**: **automático, feito por mim** com capturas pelo aparelho, como antes (ver L4); limiar calibrado no piloto.
+
+## 10. Backlog — renderizar NPCs Toddler/Baby de cena (aberto em 2026-12-01)
+Usuário confirmou (2026-12-01): esses NPCs são parte importante, não um "nice to have" — atividade real a fazer, parte da Fase 4.
+
+**Estado:** dado pronto e comitado (`merge_kind_npcs.py`, `avatar_kind_look.py`); 15 NPCs (Baby/Toddler, 7 interiores) têm `kind` + look real de Hair/Mouth/Eyebrows em `<chave>_npcs.json`. **Render ainda não existe** — o cliente lê o JSON mas não desenha esses NPCs.
+
+**O que falta (precisa de Unity pra verificar, por isso ainda não feito):**
+1. `AvatarGpuRuntime.CaptureLook` (linha ~304) tem um guard explícito `_kind != AvatarKind.Adult: return null` — tirar esse guard (é decisão de produto registrada em comentário, não limitação técnica: o resto da classe já é genérico por `AvatarKinds.ResourceFolder(_kind)`, usado no editor pra Toddler/Baby).
+2. `InteriorRuntime` hoje usa **um** `AvatarGpuRuntime` (`_avatar`, kind do jogador) pra capturar o sprite de **todo** NPC da cena. Precisa de um segundo (e terceiro, se a cena tiver os dois) `AvatarGpuRuntime`, carregado com `AvatarKind.Toddler`/`Baby`, só quando a cena tiver NPC desse kind — carregar esqueleto/atlas dos 2 kinds em toda cena seria desperdício.
+3. `SpawnNpcs()`/`ToAppearance()` precisam ler o campo `"kind"` do JSON (hoje ignorado, `NpcEntry` não declara esse campo) e escolher o `AvatarGpuRuntime` certo por NPC.
+4. Rodar EditMode + conferir no aparelho que os 7 interiores (`daycare_t1z2`, `toddlerbaby_t1s3`, `toddler_baby_skater_t1z3`, `res_street_t1s1`, `school_street_t1s2`, `shopboulevard_l59`, `metro_build_t1z3`) mostram os NPCs sem quebrar os adultos já existentes.
+
+**Fora de escopo por ora (decisão explícita, não esquecimento):**
+- `airport_t1s6`/`airportmetro_t1s6` (NPC tipo **Cat**, SpineType 3): precisa de `PetGpuRuntime` ligado a NPC de cena, mecanismo diferente, nada construído ainda.
+- 4 ids sem fonte local (`101234`, `101249`, `101250`, `900017` em `jellybean_street`/`toystore`/`airport_t1s6`): não estão nos 896 presets de `PremadeCharactersJson_109356.txt`; sem dado pra resolver.
+- Roupa (Shirt/Bottom/Shoes/Accessory) de Toddler/Baby: a fonte (`out/recon/tasks/T034/other-skins.json`) não foi investigada; os 15 NPCs vão aparecer só com cabelo/boca/sobrancelha, sem roupa.
+
+Detalhes completos da investigação: `LOOP_STATE.md`, entrada de 2026-12-01 "NPCs: add real Toddler/Baby look data".
