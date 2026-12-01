@@ -45,5 +45,30 @@ class ResolvedInstancesForLevel(unittest.TestCase):
         self.assertEqual(names, [{"catalogName": "LevelCAHatItemHandler", "spineType": 1, "count": 1}])
 
 
+ANIMATIONS = ["CA/Cashier/Greet_Customer", "CA/Cashier/Typing_Expert", "CA/Drinking_Fountain/Drink"]
+
+
+class InferredFoldersForLevel(unittest.TestCase):
+    def test_matches_a_class_to_its_real_folder_with_real_animations(self):
+        folder_index = eca.cfm.build_folder_index(ANIMATIONS)
+        counts = {"Game.Level.ContextualAnimation.LevelCACashierDropAreaHandler": 2}
+        out = eca.inferred_folders_for_level(counts, folder_index, ANIMATIONS)
+        self.assertEqual(out, [{
+            "className": "Game.Level.ContextualAnimation.LevelCACashierDropAreaHandler",
+            "folderName": "Cashier",
+            "animations": ["Greet_Customer", "Typing_Expert"],
+            "count": 2,
+        }])
+
+    def test_unmatched_class_is_skipped_not_guessed(self):
+        folder_index = eca.cfm.build_folder_index(ANIMATIONS)
+        counts = {"Game.Level.ContextualAnimation.LevelCATotallyUnknownDropAreaHandler": 1}
+        self.assertEqual(eca.inferred_folders_for_level(counts, folder_index, ANIMATIONS), [])
+
+    def test_empty_counts_returns_empty(self):
+        folder_index = eca.cfm.build_folder_index(ANIMATIONS)
+        self.assertEqual(eca.inferred_folders_for_level({}, folder_index, ANIMATIONS), [])
+
+
 if __name__ == "__main__":
     unittest.main()
