@@ -1,5 +1,33 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
+pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
+`PWC.LevelPhone.ContactsContent._contactSpinePrefabBySpineType` (ambos também bloqueados em
+`out/recon/tasks/T020`) - **sem sucesso**: nenhum dos dois tem instância nos arquivos pequenos já
+disponíveis (`sharedassets1.assets`, `globalgamemanagers.assets`, `resources.assets`) - só a
+referência de `MonoScript` (nome da classe), não o objeto de verdade. Provavelmente vivem dentro do
+`datapack.unity3d` (1,3GB) como parte do prefab persistente de UI - não tentei abrir esse arquivo
+(risco de OOM já confirmado duas vezes, memória desta sessão já estava apertada no momento). Essa
+pista fica registrada, não é um fato resolvido.
+
+Pivotei pra issue #106 ("classificar as outras 196 cenas e registrar backlog priorizado"). O enum
+real `PWC.Game.LevelType` (`out/cpp2il`) tem **229 cenas nomeadas** (sem `None`); meu catálogo de
+58 interiores cobre 54 delas (as outras 4 scene-keys do catálogo não bateram 1:1 pelo número do
+nível, não investigado o motivo - pequena divergência, não travou o resto). `tools/classify_uncovered_scenes.py`
+(10 testes) agrupa as **175 restantes** por nome-base (tirando sufixo de andar/zona/nível) e separa:
+- **16 cenas são andar/variante de um prédio JÁ parcialmente coberto** (ex. `Mall_F2` falta, mas
+  `Mall_F1`/`Mall_F3` já estão; `Airport` tem só 1 de 4+ andares coberto; `LuxuryHouse`,
+  `Island_HM`, `DormRoom`, `HotelCoupleRoom`) - prioridade alta, já tem infra parcial pronta.
+- **159 cenas são prédio totalmente novo**, categorizadas por palavra-chave real do nome:
+  **125 prédio genérico** (categoria padrão, sem palavra-chave reconhecida - maioria), **14
+  transporte/conector** (Street/Bus/Train/Airplane/Metro/Dock), **14 vacation/island** (zona de
+  praia/resort, parece um "mundo" separado do mapa principal), **6 inventário/showroom**
+  (telas de navegar mobília tipo `LivingRoomInventory`/`FurnitureStoreShowRoom` - podem não ser
+  "interior jogável" no sentido usual, precisa confirmar).
+- Saída: `out/recon/uncovered_scenes_classification.json`. Não resolve qual chave de catálogo cada
+  cena usaria nem prioriza implementação - só agrupa e rotula, conforme pedido da issue.
+
 ## Localização: catálogo "core" (48 chaves) + mapa real país→idioma decodificado (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Issue #97 pede catalogar localização. Dois achados:
 - **`localizedText_en_108849.txt`** (único arquivo de localização encontrado em `assets/`, só
