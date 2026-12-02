@@ -1,5 +1,32 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## Localização: catálogo "core" (48 chaves) + mapa real país→idioma decodificado (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Issue #97 pede catalogar localização. Dois achados:
+- **`localizedText_en_108849.txt`** (único arquivo de localização encontrado em `assets/`, só
+  inglês) - 48 chaves, todas strings de FRAMEWORK genérico (loja/IAP, GDPR, diálogo de saída, "rate
+  us"), nenhuma específica do Avatar World - confirma que o conteúdo de jogo (nomes de prédio, etc.)
+  não vive aqui. `ValidateGameEnglish()`/`ValidateGameLanguages()` em `LocalizationManager.cs`
+  sugerem que existiria um catálogo "Game" separado, mas não encontrei esse arquivo em `assets/` -
+  ou não foi extraído, ou essa build não usa texto de jogo localizado fora do `AvatarSpeech` (ver
+  entrada anterior, 2026-12-02 "D3").
+- **`LocalizationManager.supportedCountries` (`Country_SupportedLanguages`) decodificado por
+  bytes crus**, mesma técnica já validada pra `GameExtraSettings`/`DeepLinkManager`: estava
+  bloqueado na fila formal pela mesma limitação `SerializableDictionaryBase`/`TypeTreeGeneratorAPI`
+  (`out/recon/tasks/T020`, 3 casos indiretos, `LocalizationManager`→`Country_SupportedLanguages` é
+  um deles). `tools/parse_localization_dict.py` (5 testes) lê o objeto real (path_id 233,
+  `sharedassets1.assets`, 4528 bytes - **consumidos exatamente, zero sobra**, forte prova de
+  correção). **26 países, 19 idiomas únicos**: Bélgica=holandês+francês+alemão,
+  Suíça=francês+alemão+italiano, Finlândia=finlandês+sueco, Canadá=inglês+francês,
+  Israel=hebraico+árabe+russo - todos batendo com a realidade (confirmado contra os 3 idiomas
+  oficiais reais da Bélgica, por exemplo). Códigos de país incluem tanto ISO 3166-1 alpha (US, CA)
+  quanto numérico (840, 124) - verificados contra os códigos reais (840=EUA, 124=Canadá, 826=Reino
+  Unido). Saída: `out/recon/localization/country_supported_languages.json`.
+- **Achado notável, não investigado**: Indonésia/indonésio NÃO aparece nos 26 países/19 idiomas
+  deste catálogo, mas `AvatarSpeech_Character_109775.txt` tem "id-Indonesian" como um dos 4 idiomas
+  da fala. Esse catálogo de país parece ser pra outra finalidade (talvez só moeda/preço/mercado
+  "oficial"), não a lista completa de idiomas que o jogo suporta de fato - não confundir um com o
+  outro.
+
 ## D4: classificação dos 678 itens "missing" - duplicado-numerado vs único (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Issue #104 pede classificar os ~766 `LevelItem` de diferença
 por causa. Comecei pelo piloto `cabin` (44 missing) e generalizei.
