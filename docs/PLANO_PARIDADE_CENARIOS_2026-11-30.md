@@ -192,3 +192,20 @@ Classificação dos 8 apps reais de `PWC.LevelPhone.ApplicationType` quanto a fu
 4. Validar isolamento de save por cenário (ainda não tentado).
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D2 (celular)".
+
+## 15. Backlog — D4, classificar os 678 itens "missing" (issue #104, aberto em 2026-12-02)
+Fato confirmado por código (`tools/export_scene_items.py`): todo item "missing" já estava **ativo**
+na hierarquia original - não é `GameObject.active=false`. `tools/classify_missing_items.py` (6
+testes) separa por nome: **259/678 (38%) são duplicados numerados** (`Nome (1)`..`(N)`, posições
+quase idênticas, sem sprite individual - padrão clutter tipo talheres numa gaveta) e **419/678
+(62%) são instâncias únicas**, várias com sprite próprio já extraído mas sem uso (ex.
+`Torch_Z2B5L1__Off.png`, sufixo de estado).
+
+**O que falta:**
+1. Achar o exportador exato de `<chave>.json` (renderers) do cliente e confirmar se ele checa
+   `SpriteRenderer.m_Enabled` - sem isso, "oculto/condicional" continua hipótese, não fato.
+2. Classificar os 419 itens únicos individualmente (essa rodada só separou por padrão de nome, não
+   confirmou causa de cada um).
+3. Implementar handlers reais pros itens que forem confirmados "deveria arrastar" (nenhum feito).
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D4 (classificação missing)".

@@ -1,5 +1,36 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## D4: classificação dos 678 itens "missing" - duplicado-numerado vs único (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Issue #104 pede classificar os ~766 `LevelItem` de diferença
+por causa. Comecei pelo piloto `cabin` (44 missing) e generalizei.
+
+**Fato confirmado por leitura de código** (`tools/export_scene_items.py`, linha ~146): a lista
+original (`tools/data/scene_items.json`) **já filtra por `chain_active(gid)`** - ou seja, todo item
+"missing" aqui **já estava ativo** na hierarquia original no momento da extração; não é
+`GameObject.active=false` trivial. A causa real de não aparecer no `<chave>.json` (renderers) do
+cliente não foi confirmada (não achei o exportador exato desse arquivo específico nesta sessão) -
+seguem duas pistas reais, não um fato:
+- Em `cabin`, 23 dos 44 missing são `Fork_Z2B5L1 (1)`..`(9)`, `Spoon_Z2B5L1 (1)`..`(9)`,
+  `Knife_Z2B5L1 (1)`..`(9)`, `Food_Carrot (1)`..`(3)`, `Food_Cucumber (1)`..`(3)` - **posições quase
+  idênticas/sobrepostas** (ex. os 9 garfos todos em x≈30.3-30.6, y=2.17) e **nenhuma instância
+  individual tem sprite próprio** - só existe o sprite BASE sem sufixo (`Fork_Z2B5L1.png`, sem o
+  "(N)"). Plausível: clutter tipo talheres numa gaveta, cada GameObject existe mas o
+  SpriteRenderer de cada um pode estar desabilitado por padrão.
+- Os outros 11 (`Torch_Z2B5L1`, `Toothpaste_02_Z2B5L1`, `Shampoo_01/03`, `Brush`, `Backpack_01`,
+  `Toothbrush_01/02`, `Mop_Z2B5L1`, `Food_Spaghetti_Box`, `Food_Snackbar_01_Box`) são instâncias
+  únicas, cada um com sprite próprio **já extraído e sentado sem uso** em `sprites/` (ex.
+  `Torch_Z2B5L1__Off.png` - o sufixo "__Off" sugere estado, reforça a hipótese de SpriteRenderer
+  condicional, não falha de exportação de asset).
+- `tools/classify_missing_items.py` (6 testes) generaliza o critério "nome termina em ' (N)'" pra
+  todos os 44 interiores red: **678 itens missing no total, 259 (38%) com sufixo numerado
+  (padrão clutter), 419 (62%) únicos**. Zero "extra" (nada sobre-relatado). Saída:
+  `out/recon/missing_items_classification.json`.
+- **Não confirmado**: qual exportador gera exatamente `<chave>.json`'s renderers (não achei o script
+  nesta sessão, `tools/build_interior_slice.py` é outra coisa - mundo, não interior) nem se ele
+  checa `SpriteRenderer.m_Enabled`. Sem isso, a separação "duplicado-numerado" vs "único" é uma
+  classificação REAL (por nome, confirmada) mas a CAUSA exata (oculto/condicional vs outra coisa)
+  continua hipótese, não fato - não promovida a "resolvido" nos critérios de aceite da #104.
+
 ## D2 (celular): classificação real dos 8 apps offline sim/não/parcial/desconhecido (2026-12-02)
 Terceira e última frente do pedido D2/D3/D5 (D3 e D5 feitos antes). `PWC.LevelPhone.ApplicationType`
 tem 8 apps reais (além de `None`): Contacts, Camera, Delivery, Apps, Vehicles, BWYW, StoreWidget,
