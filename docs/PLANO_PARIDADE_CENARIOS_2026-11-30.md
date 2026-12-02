@@ -103,3 +103,19 @@ Usuário confirmou (2026-12-01): esses NPCs são parte importante, não um "nice
 - Roupa (Shirt/Bottom/Shoes/Accessory) de Toddler/Baby: a fonte (`out/recon/tasks/T034/other-skins.json`) não foi investigada; os 15 NPCs vão aparecer só com cabelo/boca/sobrancelha, sem roupa.
 
 Detalhes completos da investigação: `LOOP_STATE.md`, entrada de 2026-12-01 "NPCs: add real Toddler/Baby look data".
+
+## 11. Backlog — ligar animação contextual (CA) às cenas (fechado por ora em 2026-12-01)
+Investigação iniciada a pedido do usuário (ver seção 6, Fase 4). Sem desmontar `libil2cpp.so` (duas tentativas sofreram OOM nesta máquina), cheguei ao limite do que casamento de nome resolve.
+
+**Estado real, medido nos 58 interiores atuais:**
+- **443 de 3.801 instâncias de CA com resolução real** (334 por referência direta ao catálogo `LevelCAItemHandlerData` via T035, `status sourced`; 109 por casar o nome da classe com uma pasta real de animação do esqueleto certo, `status inferred`) — exportado em `<chave>_ca.json` (`handlers`/`inferredFolders`), mecanismo de catálogo em `Core/Avatar/SceneCAInstances.cs`, UI em `Runtime/SceneInteractionsScreen.cs` (piloto informativo, não liga a animação de verdade ainda — ver limite abaixo).
+- Essa contagem só tentou resolver duas famílias (`ItemHandler`/`WithData`, via T035, e `DropAreaHandler`, por nome) — outras famílias CA que existem nos mesmos interiores (`SitAreaHandler`, `SleepAreaHandler`, `GrassAreaHandler` e afins, ~138 classes "outras" no levantamento de escopo) ainda nem foram tentadas.
+- **13 classes "`DropAreaHandler`" não são handler de CA nenhum** (herdam `MonoBehaviour` puro: destruir objeto, impedir segurar item, etc.) — identificadas e excluídas, não contam como pendência.
+- **28 handlers "hardcoded" (`DropAreaHandler`) continuam sem pasta resolvida**, mesmo depois de rodar os **14 esqueletos Spine reais** (adulto + Toddler/Baby/Cat/Dog/pássaro/peixe/hamster/lagarto/tartaruga/coelho/cobra/cavalo/vaca/galinha via `tools/skel_dump`, ~2.700 animações reais no total) com casamento exato E relaxado (1 palavra). Achado: pelo menos uma delas (`PointUpTalkingDropAreaHandler`) nomeia uma **animação**, não uma **pasta** — o próprio modelo "nome da classe = nome da pasta" não vale pra toda a família. Lista completa dos 28 e das pistas não confirmadas: `LOOP_STATE.md`, entradas de 2026-12-01 sobre CA.
+
+**O que falta pra esses 28 (e pra ligar a animação de verdade, não só mostrar a lista):**
+1. Desmontar `GetFolderName()`/`GetHandlerName()`/`GetSpineType()` de cada uma das 28 classes (ARM64, `libil2cpp.so`) — precisa de ambiente com mais memória livre do que esta máquina tem hoje, ou rodar fora de hora de pico.
+2. `SceneInteractionsScreen` hoje só informa; ligar de verdade precisa reconciliar `AvatarGpuRuntime` (usado no `InteriorRuntime`) com `CharacterDragController`/`PlayContextualAnimation` (de quem o mecanismo depende) - mesma pendência já registrada pra Fase 1.
+3. Posição exata de cada instância na cena ainda não está disponível (precisaria do datapack original extraído de novo).
+
+Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-01 sobre animação contextual (6 entradas, da descoberta do T035 até os 14 esqueletos).
