@@ -166,3 +166,29 @@ por código (`AvatarSpeechUIMenu.TryGetCustomTextItems`), não por este catálog
    existem no jogo original ou se não foram extraídas ainda.
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D3 (fala)".
+
+## 14. Backlog — D2 (celular), aberto em 2026-12-02
+Classificação dos 8 apps reais de `PWC.LevelPhone.ApplicationType` quanto a funcionar offline
+(issue #100), por evidência real de código, não suposição: `out/recon/phone_apps_classification.json`.
+
+| App | Offline? | Por quê |
+| --- | --- | --- |
+| Contacts | sim | mostra avatares da própria cena, já confirmado 100% local (D1) |
+| Apps | sim | é o próprio grid/launcher de apps, navegação pura |
+| Vehicles | parcial | só os veículos com `requiresPurchase=false` (os demais exigem pacote de IAP real) |
+| Achievements | parcial | só `"Achievements/BuildHunts"` (local) - `SeverDependentHunts` tem dependência de servidor explícita no código (`SERVER_HUNT_DATA_KEY`, `EnsureServerHuntsLoaded`) |
+| Delivery | não | fluxo de pedido/produto, decisão já registrada |
+| StoreWidget | não | loja/moeda real, decisão já registrada |
+| Camera | desconhecido | grava vídeo local, sem evidência de upload, mas método stripado - precisa teste no aparelho |
+| BWYW | desconhecido | tarefas diárias com temporizador, pode depender de hora de servidor, não confirmado |
+
+**O que falta:**
+1. Implementar o componente `Phone`/`PhoneApplications` compartilhado no cliente - nada construído
+   ainda nesta rodada (existe um `PhoneScreen.cs` inicial numa branch separada e não mesclada,
+   `parity-fase1-phone-dialogue-behavior`, aguardando o usuário verificar a compilação Unity).
+2. Implementar de verdade só os apps "sim" e a parte grátis dos "parcial" (Contacts, Apps, Vehicles
+   grátis, Achievements/BuildHunts).
+3. Testar no aparelho se Camera/BWYW realmente funcionam sem rede antes de decidir o escopo deles.
+4. Validar isolamento de save por cenário (ainda não tentado).
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D2 (celular)".

@@ -1,5 +1,30 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## D2 (celular): classificação real dos 8 apps offline sim/não/parcial/desconhecido (2026-12-02)
+Terceira e última frente do pedido D2/D3/D5 (D3 e D5 feitos antes). `PWC.LevelPhone.ApplicationType`
+tem 8 apps reais (além de `None`): Contacts, Camera, Delivery, Apps, Vehicles, BWYW, StoreWidget,
+Achievements. A decisão já aprovada (issue #95/#100) é: só apps que funcionem offline entram no
+escopo. Classifiquei cada um lendo os campos/constantes reais do `.cs` decompilado (não suposição
+pelo nome) - `out/recon/phone_apps_classification.json` (validado contra o enum real):
+- **Contacts: sim** - mostra os avatares da própria cena, já confirmado 100% local (D1).
+- **Apps: sim** - é o próprio grid/launcher de apps (`AppsContent` implementa `IApplicationsOwner`
+  igual a `PhoneApplications`), navegação pura.
+- **Vehicles: parcial** - `VehicleData.requiresPurchase` (bool) separa veículos grátis
+  (`levelDefaultData`) dos que exigem `requiredFlagType` (`InventoryFlagType`, enum real de ~150
+  pacotes de IAP, ex. `StarterPack`/`PetsPack`). Só os grátis entram no escopo.
+- **Achievements: parcial** - achado explícito em `HuntsAchievementData`: 3 fontes por path de
+  Resources, `"Achievements/BuildHunts"` (estático local) vs `"Achievements/SeverDependentHunts"`
+  (**literalmente** uma constante `SERVER_HUNT_DATA_KEY` + método `EnsureServerHuntsLoaded()` +
+  evento `OnNewServerHuntRequiresReloadAction` - dependência de servidor explícita no próprio código)
+  vs `"Achievements/EventHunts"`. Só `BuildHunts` entra no escopo.
+- **Delivery, StoreWidget: não** - fluxo de pedido/produto e loja/moeda, decisão já registrada
+  (compra/conta de servidor fora do escopo offline).
+- **Camera, BWYW: desconhecido** - `Camera` grava vídeo local (`OnStartRecording`/`OnStopRecording`),
+  sem evidência de upload nos nomes de campo, mas corpo dos métodos stripado (IL2CPP) - precisa
+  teste no aparelho. `BWYW` (tarefas diárias/skill tree, `BWYWTimerPanel`) tem temporizador que PODE
+  depender de hora de servidor pra evitar trapaça, mas não achei nenhuma referência a
+  `Server`/`Cloud` nessa pasta especificamente (diferente de Achievements, onde achei explicitamente).
+
 ## D3 (fala): catálogo real de PWC.AvatarSpeech decodificado, sem binário (2026-12-02)
 Continuação do pedido D2/D3/D5 (D5 feito antes, ver entrada anterior). `PWC.AvatarSpeech` (issue
 #101) já tinha as classes de UI decompiladas (`AvatarSpeechUIMenu`, `AvatarSpeechDataLoader` com

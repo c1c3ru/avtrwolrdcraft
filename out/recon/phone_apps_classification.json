@@ -1,0 +1,53 @@
+{
+ "source": "PWC.LevelPhone.ApplicationType (out/cpp2il), decisao aprovada na issue #95/#100: so apps que funcionem offline",
+ "apps": [
+  {
+   "type": "Contacts",
+   "enumValue": 1,
+   "offline": "sim",
+   "evidence": "ContactsContent mostra os avatares da cena atual (ja confirmado em D1: todos os avatares extraidos tem onPhone=true, sem avatar misto); nenhum campo de rede/servidor na classe."
+  },
+  {
+   "type": "Camera",
+   "enumValue": 2,
+   "offline": "desconhecido",
+   "evidence": "PhoneApplications.OnStartRecording/OnStopRecording/OnCancelRecording sugerem gravacao de video local; corpo dos metodos stripado (IL2CPP), sem evidencia de upload nem de dependencia online nos nomes de campo - precisa teste no aparelho pra confirmar."
+  },
+  {
+   "type": "Delivery",
+   "enumValue": 3,
+   "offline": "nao",
+   "evidence": "DeliveryContent/DeliveryOrderNowButton/ProductData/DeliveryBusinessesManager - fluxo de pedido e produto, fora do escopo offline por decisao ja registrada (compra/conta de servidor)."
+  },
+  {
+   "type": "Apps",
+   "enumValue": 4,
+   "offline": "sim",
+   "evidence": "AppsContent implementa IApplicationsOwner igual a PhoneApplications - e o proprio grid/launcher de apps, navegacao pura, sem conteudo preso a servidor."
+  },
+  {
+   "type": "Vehicles",
+   "enumValue": 5,
+   "offline": "parcial",
+   "evidence": "VehicleData.requiresPurchase (bool) separa veiculos gratis (usam levelDefaultData) dos que exigem requiredFlagType (InventoryFlagType, enum de ~150 pacotes de IAP reais, ex. StarterPack/PetsPack). So os veiculos com requiresPurchase=false entram no escopo offline."
+  },
+  {
+   "type": "BWYW",
+   "enumValue": 6,
+   "offline": "desconhecido",
+   "evidence": "Sistema de tarefas diarias/skill tree (BWYW/DailyTaskBase, BWYWTimerPanel, BWYWRewardsMenuProgressBarSegment) - tem temporizador, pode depender de hora do servidor pra evitar trapaca; nao confirmado nos nomes de campo (nenhuma referencia a Server/Cloud encontrada nessa pasta especificamente, diferente de Achievements)."
+  },
+  {
+   "type": "StoreWidget",
+   "enumValue": 7,
+   "offline": "nao",
+   "evidence": "Widget de loja/moeda - decisao ja registrada: pagamentos reais fora do escopo offline."
+  },
+  {
+   "type": "Achievements",
+   "enumValue": 8,
+   "offline": "parcial",
+   "evidence": "HuntsAchievementData separa 3 fontes por path de Resources: 'Achievements/BuildHunts' (estatico local), 'Achievements/SeverDependentHunts' (chave SERVER_HUNT_DATA_KEY, metodo EnsureServerHuntsLoaded, evento OnNewServerHuntRequiresReloadAction - explicitamente dependente de servidor) e 'Achievements/EventHunts' (eventos, provavelmente tambem dependente de tempo/servidor). So BuildHunts entra no escopo offline."
+  }
+ ]
+}
