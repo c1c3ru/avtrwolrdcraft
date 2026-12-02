@@ -1,5 +1,43 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## D5 (música): GameExtraSettings.backgroundMusics está vazio nesta build; achada a fonte real (2026-12-02)
+Pedido do usuário pra investigar D2/D3/D5. Comecei por D5 (música de fundo) pela trilha mais nova no plano:
+`GameExtraSettings.backgroundMusics` (campo `Name_Audio : SerializableDictionaryBase<String,
+BackgroundMusicConfig>`) já estava marcado em `out/recon/tasks/T020/CLASS/eb247b7ee7bc0692/` como
+bloqueado (mesma limitação do `TypeTreeGeneratorAPI` que afeta 30 classes - "blocked_external",
+"Resolvabilidade: bloqueado em ferramenta, não em dado ou esforço de análise").
+
+- **Achei que o próprio APK local já tem os bytes** (não precisa de device/ADB, que não está
+  conectado nesta sessão): `assets/apk/base.apk` tem `sharedassets1.assets` (726KB) - o MESMO arquivo
+  já citado no precedente do `DeepLinkManager._mapLinkToLevel` (`out/recon/tasks/T025/`). Confirmei
+  isso de verdade: o SHA256 do path_id 265 que extraí aqui (`c52cb80e...`) bate byte a byte com o
+  `raw_sha256` já registrado naquele JSON antigo, extraído de um DEVICE numa sessão anterior.
+- Instalei `UnityPy==1.25.4` num venv isolado (`tools/requirements-avatar.txt` já citava a versão,
+  só não estava instalado aqui). `o.read()` do UnityPy falha pra MonoBehaviour de script próprio do
+  jogo (mesma causa: sem typetree embutido, build IL2CPP stripado) - mas `o.get_raw_data()` dá os
+  bytes crus, que é tudo que o método manual (igual o do `_mapLinkToLevel`) precisa.
+- Achei `GameExtraSettings` (path_id 214, 544 bytes) procurando a string literal do nome no arquivo
+  bruto. **Parsing manual byte a byte, campo por campo** (confirmado contra os `.cs` decompilados,
+  não suposição): `m_Name="GameExtraSettings"`, `defaultCloseWindowSound="Library_ButtonClick"`, e as
+  três `SerializableDictionaryBase` (`nameBackScene`, `backgroundMusics`, `audioEvents`) com
+  `_keyValues`/`_keys`/`_values` = **0/0/0 nas três** - vazias de verdade nesta build, não é suposição
+  pelo tamanho pequeno do objeto.
+- **Fonte real encontrada**: `out/mb/PazuCore.AudioClipPaths.jsonl.gz` (já extraído, sem problema de
+  tipo nenhum) tem 2.781 nomes reais de áudio, 174 na categoria `"Music/"` (`Garage_Loop`,
+  `Bakery_Loop`, `Daycare_Loop`, etc.) com `.wav` real correspondente em `assets/audio_wav/AudioClip/`.
+  Os nomes batem, por palavra, com o nome de exibição do prédio no `InteriorCatalog.cs` - mesma
+  disciplina de match exato e sem ambiguidade do `ca_folder_match.py` (agora `tools/scene_music_match.py`
+  + `tools/export_scene_music.py`, 13 testes, todos verdes).
+- **17 de 58 interiores com trilha resolvida com certeza** (`<chave>_music.json`): a maioria dos
+  prédios "icônicos" batem direto (`Garage`→`Garage_Loop`, `Bank_T1S4`→`Bank_Loop`, `Ballet`→
+  `Ballet_Loop`); `Bakery_Build_T1S3`→`Bakery_Loop` só depois de tirar a palavra genérica de tipo de
+  prédio ("Build", que nunca aparece no nome da trilha).
+- **41 sem match nenhum** - não é falta de dado nem bug do matcher: pelo visto, prédios menos
+  "icônicos" (lojas genéricas, escolas, hospital, aeroporto) OU não têm trilha própria OU ela não é
+  nomeada igual ao prédio - não investigado além disso (pode ser por zona/distrito, não por prédio
+  individual; não tentei isso ainda). `Daycare`/`Barbershop` têm DUAS variantes reais (`_Loop`,
+  `_Loop_2`) - ambíguo de propósito, não escolhido um dos dois.
+
 ## D6 (transições) investigado: não é um caso de "contrato por cenário" (2026-12-01)
 Única dimensão da Fase 0 ainda nunca tentada. Olhei `InteriorRuntime`/`WorldMapRuntime`: entrar/sair de um interior é **um mecanismo genérico só** (`InteriorRuntime.Begin`/`_onBack`, o mesmo código pra qualquer `<chave>`) - não achei nenhum dado específico por cenário envolvido (tocar no prédio chama o mesmo caminho de código pra todos, voltar também). Isso é diferente de D1/D4: lá cada cenário tem avatares/itens DIFERENTES pra comparar; aqui o comportamento é o MESMO pra todos os 58, então não existe "dado por cenário" pra exportar e comparar num `_ca.json`-style.
 - **Não construí um `<chave>_transitions.json` nem nada parecido**: seria inventar estrutura sem necessidade, só pra preencher a dimensão. O jeito certo de testar D6 é um teste único (PlayMode ou no aparelho) que confirma o mecanismo genérico funciona, não uma comparação por cenário.

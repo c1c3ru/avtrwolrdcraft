@@ -119,3 +119,25 @@ Investigação iniciada a pedido do usuário (ver seção 6, Fase 4). Sem desmon
 3. Posição exata de cada instância na cena ainda não está disponível (precisaria do datapack original extraído de novo).
 
 Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-01 sobre animação contextual (6 entradas, da descoberta do T035 até os 14 esqueletos).
+
+## 12. Backlog — D5 (música de fundo por cena), aberto em 2026-12-02
+Investigação iniciada a pedido do usuário (D2/D3/D5). `GameExtraSettings.backgroundMusics` (a fonte
+"óbvia" pelo nome) está **confirmada vazia** nesta build (parsing manual byte a byte, não suposição -
+ver `LOOP_STATE.md`). A fonte real é `PazuCore.AudioClipPaths` (já extraído, `out/mb/`), casada por
+nome com o prédio via `tools/scene_music_match.py`/`tools/export_scene_music.py` (13 testes).
+
+**Estado:** `<chave>_music.json` gerado pros 58 interiores (`{"track": "<nome>"}` ou `{"track": null}`).
+**17 de 58 com trilha resolvida** com certeza (nome do prédio bate, sem ambiguidade, com uma trilha
+real da categoria `Music/`). **41 sem match** - causa não investigada (pode ser por zona/distrito em
+vez de por prédio, pode ser que não tenham trilha própria).
+
+**O que falta:**
+1. Investigar se os 41 sem match compartilham trilha por ZONA/distrito (ex. todos os prédios de
+   `T1S4` usam uma trilha "downtown" genérica) - não tentado.
+2. `Daycare`/`Barbershop` têm 2 variantes reais cada (`_Loop`, `_Loop_2`) - ambíguo de propósito,
+   decidir critério de escolha (ciclar? fixo na primeira?) é decisão de produto, não técnica.
+3. Tocar a música de verdade no cliente (`InteriorRuntime` ainda não lê `<chave>_music.json` nem
+   toca nada) - nada construído no lado Unity ainda, pendência igual às outras seções deste plano.
+4. D2 (celular) e D3 (fala/comportamento) ainda não investigados nesta rodada.
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D5 (música)".
