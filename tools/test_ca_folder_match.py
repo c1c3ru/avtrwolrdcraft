@@ -32,7 +32,30 @@ class StripHandlerClass(unittest.TestCase):
         self.assertEqual(cfm.strip_handler_class("LevelAirportSecurityConveyorDropAreaHandler"), "AirportSecurityConveyor")
 
 
+class FolderOf(unittest.TestCase):
+    def test_ca_prefixed_name_uses_second_segment(self):
+        self.assertEqual(cfm.folder_of("CA/Cashier/Greet_Customer"), "Cashier")
+
+    def test_pet_style_name_without_ca_prefix_uses_first_segment(self):
+        self.assertEqual(cfm.folder_of("Yoga_Mat/Yoga_Trick_1"), "Yoga_Mat")
+
+    def test_flat_name_with_no_slash_is_not_a_folder(self):
+        self.assertIsNone(cfm.folder_of("Idle_Stand_1"))
+
+    def test_bare_ca_with_nothing_after_is_not_a_folder(self):
+        self.assertIsNone(cfm.folder_of("CA/Something"))
+
+
 class FolderIndex(unittest.TestCase):
+    def test_indexes_pet_style_folders_without_ca_prefix(self):
+        idx = cfm.build_folder_index(["Yoga_Mat/Yoga_Trick_1", "Yoga_Mat/Yoga_Trick_2"])
+        self.assertEqual(cfm.match_folder("YogaMat", idx), "Yoga_Mat")
+
+    def test_animations_for_pet_style_folder(self):
+        anims = ["Yoga_Mat/Yoga_Trick_1", "Yoga_Mat/Yoga_Trick_2"]
+        self.assertEqual(sorted(cfm.animations_for_folder("Yoga_Mat", anims)), ["Yoga_Trick_1", "Yoga_Trick_2"])
+
+
     def test_groups_ca_animations_by_folder_ignoring_non_ca(self):
         idx = cfm.build_folder_index(ANIMATIONS)
         all_folders = {f for folders in idx.values() for f in folders}

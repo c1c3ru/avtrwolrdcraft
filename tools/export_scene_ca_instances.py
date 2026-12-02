@@ -30,7 +30,32 @@ import ca_folder_match as cfm  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 LINKS_PATH = ROOT / "out/recon/tasks/T035/contextual-links.json"
 INVENTORY_PATH = ROOT / "out/avatar-spine-inventory.json"
+SPECIES_SPINE_PATH = ROOT / "out/recon/species_spine/animations.json"
 HARDCODED_SUFFIXES = ("DropAreaHandler",)
+# *DropAreaHandler que herdam MonoBehaviour direto, não LevelCAHandlerBase: modificadores de
+# comportamento genéricos de área de soltar, sem pasta/animação nenhuma (confirmado lendo o .cs,
+# ver LOOP_STATE.md 2026-12-01). Nunca são candidatos a resolução por nome.
+NOT_CA_HANDLER_CLASSES = {
+    "LevelAirportSecurityConveyorDropAreaHandler", "LevelCAReleaseOnAnimationBeginDropAreaHandler",
+    "LevelCustomItemWidthForXPositionDropAreaHandler", "LevelDestoyObjectsOnDropAreaHandler",
+    "LevelDisallowPairInteractionsOnDropAreaHandler", "LevelEndKillConveyorDropAreaHandler",
+    "LevelHideSnowEffectDropAreaHandler", "LevelPositionPerSpineTypeSingleItemDropAreaHandler",
+    "LevelPreventHoldingItemsOnDropAreaHandler", "LevelProcessorDropAreaHandler",
+    "LevelReleaseItemsOnBeginDragDropAreaHandler", "LevelReleaseItemsOnDoorToggleDropAreaHandler",
+    "LevelSetAvatarMaskedDropAreaHandler",
+}
+
+
+def load_all_known_animations() -> list[str]:
+    """Junta as animações reais já extraídas de todos os esqueletos: adulto
+    (out/avatar-spine-inventory.json) + Toddler/Baby/Cat/Dog (out/recon/species_spine/animations.json,
+    gerado por tools/skel_dump - precisa do runtime .NET, não do libil2cpp.so)."""
+    animations = list(json.loads(INVENTORY_PATH.read_text()).get("animations", []))
+    if SPECIES_SPINE_PATH.exists():
+        species = json.loads(SPECIES_SPINE_PATH.read_text())
+        for entry in species.values():
+            animations.extend(entry.get("animations", []))
+    return animations
 
 
 def resolved_names_for_level(links: dict, level: str) -> list[dict]:
@@ -64,6 +89,8 @@ def _hardcoded_counts_for_level(level: str, resolved_keys: set) -> dict[str, int
         cls = Path(f).name[: -len(".jsonl.gz")]
         if not cls.endswith(HARDCODED_SUFFIXES):
             continue
+        if cls.split(".")[-1] in NOT_CA_HANDLER_CLASSES:
+            continue
         for line in gzip.open(f, "rt"):
             d = json.loads(line)
             if d.get("_file") != level:
@@ -86,8 +113,7 @@ def main(argv=None) -> int:
     resolved_keys = {(u["class"], u["file"], u["path_id"])
                      for asset in links.get("assets", []) if asset.get("kind") == "data"
                      for u in asset.get("users", [])}
-    inventory = json.loads(INVENTORY_PATH.read_text())
-    animations = inventory.get("animations", [])
+    animations = load_all_known_animations()
     folder_index = cfm.build_folder_index(animations)
     hardcoded_counts = _hardcoded_counts_for_level(a.level, resolved_keys)
     inferred = inferred_folders_for_level(hardcoded_counts, folder_index, animations)

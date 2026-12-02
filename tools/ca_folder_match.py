@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Casa classe de handler "hardcoded" (sem registro no CACatalog, ex. a família DropAreaHandler) com a
-pasta real de animação CA do próprio esqueleto do avatar (out/avatar-spine-inventory.json), sem
-desmontar nada: compara o conjunto de palavras do nome da classe com o conjunto de palavras de cada
-pasta "CA/<pasta>/..." já catalogada nas animações reais.
+pasta real de animação do esqueleto real (Spine, via tools/skel_dump para espécie/Toddler/Baby, ou
+out/avatar-spine-inventory.json pro adulto), sem desmontar o binário: compara o conjunto de palavras do
+nome da classe com o conjunto de palavras de cada pasta já catalogada nas animações reais.
+
+Dois formatos de nome convivem nos esqueletos reais: "CA/<pasta>/<anim>" (adulto/Toddler/Baby) e
+"<pasta>/<anim>" direto, sem o prefixo "CA" (Cat/Dog) - `folder_of()` entende os dois.
 
 Só aceita um match quando o conjunto de palavras é IDÊNTICO e pertence a uma ÚNICA pasta — nunca
 "a mais parecida". Ambíguo ou sem match nenhum = None, não é um palpite. Ver LOOP_STATE.md 2026-12-01.
@@ -37,16 +40,21 @@ def strip_handler_class(class_name: str) -> str:
     return n
 
 
+def folder_of(animation_name: str) -> str | None:
+    """"CA/<pasta>/<resto>" -> pasta; "<pasta>/<resto>" (Cat/Dog, sem prefixo CA) -> pasta; sem
+    barra nenhuma (categoria rasa, ex. "Idle_Stand_1") -> None, não é uma pasta de item/drop area."""
+    parts = animation_name.split("/")
+    if parts[0] == "CA":
+        return parts[1] if len(parts) >= 3 else None
+    return parts[0] if len(parts) >= 2 else None
+
+
 def build_folder_index(animations: list[str]) -> dict[frozenset[str], list[str]]:
     by_words: dict[frozenset[str], set[str]] = defaultdict(set)
     for a in animations:
-        if not a.startswith("CA/"):
-            continue
-        parts = a.split("/")
-        if len(parts) < 3:
-            continue
-        folder = parts[1]
-        by_words[words(folder)].add(folder)
+        folder = folder_of(a)
+        if folder:
+            by_words[words(folder)].add(folder)
     return {k: sorted(v) for k, v in by_words.items()}
 
 
@@ -56,5 +64,8 @@ def match_folder(stripped_class_name: str, folder_index: dict[frozenset[str], li
 
 
 def animations_for_folder(folder: str, animations: list[str]) -> list[str]:
-    prefix = f"CA/{folder}/"
-    return [a[len(prefix):] for a in animations if a.startswith(prefix)]
+    for prefix in (f"CA/{folder}/", f"{folder}/"):
+        hits = [a[len(prefix):] for a in animations if a.startswith(prefix)]
+        if hits:
+            return hits
+    return []
