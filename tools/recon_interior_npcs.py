@@ -24,7 +24,9 @@ def rows(name):
 
 def main():
     catalog = (ROOT / 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs').read_text(encoding='utf-8')
-    keys = re.findall(r'"(\w+)" \}, // (\S+) -> (level\d+)', catalog)
+    # (.*?) nao \S+: alguns comentarios tem espaco no nome do predio, ex. "Office_Build_T1S3 (1) -> level59"
+    # (\S+) perdia esses casos silenciosamente (visto em office_build_t1s3_1, faltante no out antigo).
+    keys = re.findall(r'"(\w+)" \}, // (.*?) -> (level\d+)', catalog)
     scenes = {b['file']: b for b in json.loads((ROOT / 'out/recon/building_scenes.json').read_text())['buildings']}
     avatar_maps = {r['m_Name']: r for r in rows('PWC.Level.LevelSceneAvatarMap')}
     callers = rows('PWC.Level.LevelCharacterCallerConfig')

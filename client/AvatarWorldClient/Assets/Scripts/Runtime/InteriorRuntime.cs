@@ -56,6 +56,7 @@ namespace AvatarWorld.Runtime
         [Serializable] class NpcFile { public List<NpcEntry> npcs = new List<NpcEntry>(); }
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
+        SceneCAInstancesFile _caFile;
 
         public WorldMapData Data => _data;
 
@@ -73,8 +74,22 @@ namespace AvatarWorld.Runtime
             BuildSprites("Interiors/" + key + "/sprites/", itemIndices);
             var npcText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_npcs");
             if (npcText != null) _npcs = JsonUtility.FromJson<NpcFile>(npcText.text).npcs;
+            var caText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_ca");
+            _caFile = caText != null ? JsonUtility.FromJson<SceneCAInstancesFile>(caText.text) : null;
             BuildAvatar();
             BuildBackButton();
+        }
+
+        /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já
+        /// resolvido (sem desmontagem - ver tools/export_scene_ca_instances.py). Só informativo: o avatar
+        /// aqui usa AvatarGpuRuntime, não CharacterDragController, então ainda não reproduz a animação.</summary>
+        void OpenSceneInteractions()
+        {
+            var catalog = CACatalogLoader.Load();
+            var resolved = SceneCAInstances.ResolveAgainst(_caFile, catalog);
+            var go = new GameObject("SceneInteractions");
+            go.transform.SetParent(transform, false);
+            go.AddComponent<SceneInteractionsScreen>().Begin(resolved, null);
         }
 
         void BuildCamera()
@@ -214,6 +229,21 @@ namespace AvatarWorld.Runtime
             if (tex != null) image.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
             back.GetComponent<Button>().targetGraphic = image;
             back.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); _onBack?.Invoke(); });
+
+            if (_caFile != null && _caFile.handlers != null && _caFile.handlers.Count > 0)
+            {
+                var caBtn = new GameObject("InteractionsButton", typeof(RectTransform), typeof(Image), typeof(Button));
+                caBtn.transform.SetParent(root.transform, false);
+                var caRect = (RectTransform)caBtn.transform;
+                caRect.anchorMin = caRect.anchorMax = new Vector2(1f, 1f);
+                caRect.pivot = new Vector2(0.5f, 0.5f);
+                caRect.anchoredPosition = new Vector2(-92.5f, -91f);
+                caRect.sizeDelta = new Vector2(100f, 100f);
+                var caImage = caBtn.GetComponent<Image>();
+                caImage.color = new Color(0.5f, 0.3f, 0.2f);
+                caBtn.GetComponent<Button>().targetGraphic = caImage;
+                caBtn.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); OpenSceneInteractions(); });
+            }
         }
 
         void Update()
