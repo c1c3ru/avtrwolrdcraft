@@ -141,3 +141,28 @@ vez de por prédio, pode ser que não tenham trilha própria).
 4. D2 (celular) e D3 (fala/comportamento) ainda não investigados nesta rodada.
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D5 (música)".
+
+## 13. Backlog — D3 (seletor de fala), aberto em 2026-12-02
+Investigação do seletor de fala (`PWC.AvatarSpeech`, issue #101). O catálogo estático existe como
+texto legível já extraído (`assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt`,
+só a variante Character/Adult, 37KB) - parser novo (`tools/parse_avatar_speech.py`, 6 testes) lê
+category→subcategory→lista de frases exatamente como `AvatarSpeechDataLoader.Data` espera.
+
+**Estado:** `out/recon/avatar_speech/character.json` - **274 frases reais, 4 idiomas (en/id/pt/es),
+8 categorias de emoção** (`Statement`: Greeting/General/Happy/Loving/Angry/Sad/Tired/Confused) +
+`Navigation` (General + 75 frases de `Locations`, cada uma referenciando um prédio real do mapa,
+ex. "Let's visit the Natural Chic House"). As 8 animações usadas (`Track_Emojis_Talking/*`)
+**confirmadas existentes no inventário real de Spine** (`out/avatar-spine-inventory.json`, 0 faltando).
+`Meta` (Recent/Favorites/Search) e `Item`/`Scene` ficam vazios de propósito - preenchidos em runtime
+por código (`AvatarSpeechUIMenu.TryGetCustomTextItems`), não por este catálogo estático.
+
+**O que falta:**
+1. `AvatarSpeechUIMenu`/`AvatarSpeechUICategoryItem`/`AvatarSpeechUITextItem`/`AvatarSpeechUITextBubble`
+   não implementados no cliente - nada construído ainda, precisa de Unity.
+2. "Recent"/"Favorites"/"Search" (Meta) precisam de um `UserData` persistido por avatar
+   (`AW_AvatarSpeech_UserData_<id>`) - mecanismo de save, não de dado.
+3. Variantes Toddler/Baby/pet do catálogo (`AvatarSpeech_<Kind>_*.txt`) não existem no checkout
+   principal - só a de Character/Adult foi encontrada; não investigado se elas simplesmente não
+   existem no jogo original ou se não foram extraídas ainda.
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D3 (fala)".

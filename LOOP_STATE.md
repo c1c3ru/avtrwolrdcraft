@@ -1,5 +1,29 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## D3 (fala): catálogo real de PWC.AvatarSpeech decodificado, sem binário (2026-12-02)
+Continuação do pedido D2/D3/D5 (D5 feito antes, ver entrada anterior). `PWC.AvatarSpeech` (issue
+#101) já tinha as classes de UI decompiladas (`AvatarSpeechUIMenu`, `AvatarSpeechDataLoader` com
+`Data`/`Item` - `categories: Dict<categoria, Dict<subcategoria, List<Item>>>`) mas sem saber de onde
+vem o dado real.
+- Achei `assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt` (37KB, só a variante
+  Character/Adult - não achei Toddler/Baby/pet, procurei por `AvatarSpeech*` em todo `assets/` e só
+  apareceu essa) - **texto legível, CSV simples**, não precisa de UnityPy nem desmontagem nenhuma:
+  cabeçalho `,#Texts-Start,en-English,id-Indonesian,pt-Portuguese,es-Spanish,#Texts-End,Animations`,
+  categoria marcada com "-" na primeira coluna, subcategoria na primeira linha do bloco, frase por
+  linha seguinte (coluna 1 vazia = continua a mesma subcategoria).
+- `tools/parse_avatar_speech.py` (6 testes) lê isso pro formato exato que `AvatarSpeechDataLoader.Data`
+  espera. Rodado contra o arquivo real: **274 frases, 4 idiomas, 8 categorias de emoção**
+  (`Statement`: Greeting/General/Happy/Loving/Angry/Sad/Tired/Confused) + `Navigation`
+  (General + 75 frases de `Locations`, cada uma citando um prédio real, ex. "Let's visit the Natural
+  Chic House"). `Meta`/`Item`/`Scene` ficam vazios de propósito (preenchidos em runtime, não por este
+  catálogo - confirmado pelos nomes de ícone reais em `textures_png` que batem exatamente com as
+  categorias/subcategorias parseadas: `AvatarSpeechIcon_Meta_Recent`, `_Statement_Happy`, etc).
+- **As 8 animações usadas (`Track_Emojis_Talking/*`) confirmadas reais** contra
+  `out/avatar-spine-inventory.json` - 0 faltando, não é suposição.
+- Saída: `out/recon/avatar_speech/character.json` (78KB, comitado).
+- **Não feito**: nenhuma UI implementada no cliente (`AvatarSpeechUIMenu` e as outras 5 classes de
+  UI de `PWC.AvatarSpeech`) - essa investigação só resolveu a camada de DADO, não o componente Unity.
+
 ## D5 (música): GameExtraSettings.backgroundMusics está vazio nesta build; achada a fonte real (2026-12-02)
 Pedido do usuário pra investigar D2/D3/D5. Comecei por D5 (música de fundo) pela trilha mais nova no plano:
 `GameExtraSettings.backgroundMusics` (campo `Name_Audio : SerializableDictionaryBase<String,
