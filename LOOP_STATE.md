@@ -1,5 +1,10 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## D6 (transições) investigado: não é um caso de "contrato por cenário" (2026-12-01)
+Única dimensão da Fase 0 ainda nunca tentada. Olhei `InteriorRuntime`/`WorldMapRuntime`: entrar/sair de um interior é **um mecanismo genérico só** (`InteriorRuntime.Begin`/`_onBack`, o mesmo código pra qualquer `<chave>`) - não achei nenhum dado específico por cenário envolvido (tocar no prédio chama o mesmo caminho de código pra todos, voltar também). Isso é diferente de D1/D4: lá cada cenário tem avatares/itens DIFERENTES pra comparar; aqui o comportamento é o MESMO pra todos os 58, então não existe "dado por cenário" pra exportar e comparar num `_ca.json`-style.
+- **Não construí um `<chave>_transitions.json` nem nada parecido**: seria inventar estrutura sem necessidade, só pra preencher a dimensão. O jeito certo de testar D6 é um teste único (PlayMode ou no aparelho) que confirma o mecanismo genérico funciona, não uma comparação por cenário.
+- D6 continua `unknown` nos 58, de propósito - não é uma lacuna de dado, é que a dimensão como descrita no plano não se encaixa no harness L1 (Dados) que fiz pra D1/D4. Registrando pra não tentar de novo a mesma coisa.
+
 ## Os 10 esqueletos de pet restantes, rodados — e por que isso não bastou (2026-12-01)
 Usuário pediu pra copiar e rodar os esqueletos que faltavam (pássaro, peixe, hamster, lagarto, tartaruga, coelho, cobra, cavalo, vaca, galinha). Copiados do checkout principal (3,8 MB total) e rodados com o mesmo `tools/skel_dump` já instalado — **1.657 animações reais a mais**, cache atualizado (`out/recon/species_spine/animations.json`, agora 14 esqueletos). `python3 -m unittest` continua 24/24 verde.
 - **Resultado: zero match novo** nos 28 que ainda faltavam. Nenhuma das 10 espécies novas tem pasta com nome batendo (`CatPuddle`, `DJTable`, `Podium`, etc. continuam sem candidato).
