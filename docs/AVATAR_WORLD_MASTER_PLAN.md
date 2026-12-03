@@ -28,7 +28,7 @@ Não contornar PairIP/licença, não sondar endpoints, não fazer compras/login 
 | Cenas | 254 paths em BuildSettings, lidos do APK | Lista concluída para a base; hierarquias/comportamentos completos ainda parciais |
 | Navegação estática | 115 edifícios, 101 entradas, joins únicos com cenas; 115 vínculos de GameObject revalidados | Reutilizar `tools/map_world_navigation.py`; faltam corpos, condições, retornos e zonas |
 | Mapas | Seis mapas candidatos e duas bases de editor com WorldManager | Componentes catalogados; nome ↔ arquivo serializado ainda precisa vínculo independente |
-| MonoBehaviours | `_stats.json`: 2.418 classes e 126 classes com erro; README relata 879.085/881.898 objetos decodificados | Recalcular as contagens diretamente antes de usá-las; fechar erros por classe e objeto |
+| MonoBehaviours | `_stats.json`: 2.418 classes, **124** classes com erro (recontado em 2026-12-02 direto no `_stats.json` atual - eram 126 nesta versão do plano; T020 já triou as 124 uma a uma, `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`); README relata 879.085/881.898 objetos decodificados | Recalcular as contagens diretamente antes de usá-las; fechar erros por classe e objeto |
 | IL2CPP | `out/cpp2il/DiffableCs` contém tipos, campos, enums e assinaturas | Corpos consultados de navegação estão vazios; falta recuperar código real e endereços |
 | Assets/Spine/SUT | Extração, probes, pipeline, empacotador e editor parcial | Reusar tudo; resolver ambiguidades e completar catálogo, animações e comportamento |
 | Cliente Unity | Home, avatar, quiz, quadra, som, save e testes já implementados em parte | Validar revisão atual; protótipo não equivale ao jogo inteiro |
@@ -157,7 +157,7 @@ Maturidade: `partial` = existe trabalho aproveitável; `unverified` = existe ind
 #### T005 — Proveniência dos dumps e falhas de decodificação
 
 - **Papel / dependências / maturidade:** artefatos; T001, T003; partial.
-- **Entradas e execução:** `_stats.json`, gzip, metadata e scripts do dump; recalcular objetos/classes/sucessos/erros, conferir schema e campos alinhados, identificar as 126 classes com erro e inputs originais.
+- **Entradas e execução:** `_stats.json`, gzip, metadata e scripts do dump; recalcular objetos/classes/sucessos/erros, conferir schema e campos alinhados, identificar as **124** classes com erro (não 126 - ver nota na seção 1) e inputs originais.
 - **Saída:** cobertura por classe/objeto e fila de correção com exemplos mínimos.
 - **Aceite:** toda linha reaproveitada tem identidade/proveniência ou rótulo de não verificada; totais reconciliados sem duplicar objetos.
 
@@ -266,7 +266,7 @@ Maturidade: `partial` = existe trabalho aproveitável; `unverified` = existe ind
 #### T020 — Fechar falhas e reconciliar a cobertura estática
 
 - **Papel / dependências / maturidade:** validação; T005, T015–T019; partial.
-- **Entradas e execução:** fila das 126 classes e novos erros; corrigir typetrees/alinhamento/campos com exemplos mínimos, reprocessar só objetos afetados, reconciliar total e arquivos com formatos ainda desconhecidos.
+- **Entradas e execução:** fila das **124** classes (não 126 - ver nota na seção 1) e novos erros; corrigir typetrees/alinhamento/campos com exemplos mínimos, reprocessar só objetos afetados, reconciliar total e arquivos com formatos ainda desconhecidos.
 - **Saída:** cobertura por objeto, erro resolvido e desconhecido remanescente.
 - **Aceite:** nenhum erro desaparece por ignorar classe ou trocar denominador; marco V só passa após classificação de todo o universo ampliado.
 

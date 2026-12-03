@@ -1,5 +1,31 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #96: 2 números desatualizados no plano mestre corrigidos (126→124 classes com erro); 2 checados e confirmados corretos (2026-12-02)
+Pedido do usuário: `/loop` autônomo. Delegado ao `inventario` uma varredura mais ampla (todos os
+`docs/*.md`, excluindo tudo já feito hoje) por números que dessem pra recomputar contra dado local
+- deu 5 candidatos. Confirmei cada um antes de tocar em qualquer arquivo:
+
+- **"57 com NPCs" dos 58 interiores** (`docs/PLANO_PARIDADE_CENARIOS_2026-11-30.md`) - o subagente
+  achou 53 comparando contra `out/recon/interior_npcs.json["avatars"]`, mas essa não é a métrica
+  certa: `tools/parity_report.py` conta `interiors_with_npcs` por **arquivo `<chave>_npcs.json`
+  existir no cliente**, não por avatar. Rodei o script de verdade (`python3
+  tools/parity_report.py --no-history`, só lê arquivo local, sem Unity): **57, ainda certo**. Não
+  mudei nada - o número do doc estava certo, a comparação do subagente usava a fonte errada.
+- **"2.418 classes e 126 com erro"** (`docs/AVATAR_WORLD_MASTER_PLAN.md`, 3 ocorrências) - checado
+  direto em `out/mb/_stats.json`: 2.418 classes bate exato; `erros` tem **124** chaves, não 126 (a
+  mesma contagem já fechada 100% por `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`, que meu
+  ciclo anterior desta sessão também corrigiu em outro ponto). Corrigido inline nas 3 ocorrências
+  (seção 1, T005, T020), com nota curta em vez de reescrever o parágrafo.
+- **"2.925 LevelItem original / 2.159 arrastáveis (73,8%)"** - tentei verificar contra
+  `tools/data/scene_items.json` somado nos 58 interiores: dá **2.837**, não 2.925 - perto mas não
+  bate, e não achei a fonte exata de "2.159" (não é simplesmente 2.925 menos os 678 "missing" de
+  D4: 2925-678=2247, também não bate). **Não corrigi** - ambíguo demais pra essa sessão, fica como
+  pendência registrada, não um palpite.
+- Candidatos 1.324=896+428 (RECON_CHARACTER_CONTRACT) não checado (aritmética já confere, fonte
+  não localizada, baixa prioridade).
+
+Nada de código mudou, só dois números em doc; sem testes novos (não há comportamento pra testar).
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
