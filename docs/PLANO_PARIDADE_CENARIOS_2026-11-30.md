@@ -141,3 +141,71 @@ vez de por prédio, pode ser que não tenham trilha própria).
 4. D2 (celular) e D3 (fala/comportamento) ainda não investigados nesta rodada.
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D5 (música)".
+
+## 13. Backlog — D3 (seletor de fala), aberto em 2026-12-02
+Investigação do seletor de fala (`PWC.AvatarSpeech`, issue #101). O catálogo estático existe como
+texto legível já extraído (`assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt`,
+só a variante Character/Adult, 37KB) - parser novo (`tools/parse_avatar_speech.py`, 6 testes) lê
+category→subcategory→lista de frases exatamente como `AvatarSpeechDataLoader.Data` espera.
+
+**Estado:** `out/recon/avatar_speech/character.json` - **274 frases reais, 4 idiomas (en/id/pt/es),
+8 categorias de emoção** (`Statement`: Greeting/General/Happy/Loving/Angry/Sad/Tired/Confused) +
+`Navigation` (General + 75 frases de `Locations`, cada uma referenciando um prédio real do mapa,
+ex. "Let's visit the Natural Chic House"). As 8 animações usadas (`Track_Emojis_Talking/*`)
+**confirmadas existentes no inventário real de Spine** (`out/avatar-spine-inventory.json`, 0 faltando).
+`Meta` (Recent/Favorites/Search) e `Item`/`Scene` ficam vazios de propósito - preenchidos em runtime
+por código (`AvatarSpeechUIMenu.TryGetCustomTextItems`), não por este catálogo estático.
+
+**O que falta:**
+1. `AvatarSpeechUIMenu`/`AvatarSpeechUICategoryItem`/`AvatarSpeechUITextItem`/`AvatarSpeechUITextBubble`
+   não implementados no cliente - nada construído ainda, precisa de Unity.
+2. "Recent"/"Favorites"/"Search" (Meta) precisam de um `UserData` persistido por avatar
+   (`AW_AvatarSpeech_UserData_<id>`) - mecanismo de save, não de dado.
+3. Variantes Toddler/Baby/pet do catálogo (`AvatarSpeech_<Kind>_*.txt`) não existem no checkout
+   principal - só a de Character/Adult foi encontrada; não investigado se elas simplesmente não
+   existem no jogo original ou se não foram extraídas ainda.
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D3 (fala)".
+
+## 14. Backlog — D2 (celular), aberto em 2026-12-02
+Classificação dos 8 apps reais de `PWC.LevelPhone.ApplicationType` quanto a funcionar offline
+(issue #100), por evidência real de código, não suposição: `out/recon/phone_apps_classification.json`.
+
+| App | Offline? | Por quê |
+| --- | --- | --- |
+| Contacts | sim | mostra avatares da própria cena, já confirmado 100% local (D1) |
+| Apps | sim | é o próprio grid/launcher de apps, navegação pura |
+| Vehicles | parcial | só os veículos com `requiresPurchase=false` (os demais exigem pacote de IAP real) |
+| Achievements | parcial | só `"Achievements/BuildHunts"` (local) - `SeverDependentHunts` tem dependência de servidor explícita no código (`SERVER_HUNT_DATA_KEY`, `EnsureServerHuntsLoaded`) |
+| Delivery | não | fluxo de pedido/produto, decisão já registrada |
+| StoreWidget | não | loja/moeda real, decisão já registrada |
+| Camera | desconhecido | grava vídeo local, sem evidência de upload, mas método stripado - precisa teste no aparelho |
+| BWYW | desconhecido | tarefas diárias com temporizador, pode depender de hora de servidor, não confirmado |
+
+**O que falta:**
+1. Implementar o componente `Phone`/`PhoneApplications` compartilhado no cliente - nada construído
+   ainda nesta rodada (existe um `PhoneScreen.cs` inicial numa branch separada e não mesclada,
+   `parity-fase1-phone-dialogue-behavior`, aguardando o usuário verificar a compilação Unity).
+2. Implementar de verdade só os apps "sim" e a parte grátis dos "parcial" (Contacts, Apps, Vehicles
+   grátis, Achievements/BuildHunts).
+3. Testar no aparelho se Camera/BWYW realmente funcionam sem rede antes de decidir o escopo deles.
+4. Validar isolamento de save por cenário (ainda não tentado).
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D2 (celular)".
+
+## 15. Backlog — D4, classificar os 678 itens "missing" (issue #104, aberto em 2026-12-02)
+Fato confirmado por código (`tools/export_scene_items.py`): todo item "missing" já estava **ativo**
+na hierarquia original - não é `GameObject.active=false`. `tools/classify_missing_items.py` (6
+testes) separa por nome: **259/678 (38%) são duplicados numerados** (`Nome (1)`..`(N)`, posições
+quase idênticas, sem sprite individual - padrão clutter tipo talheres numa gaveta) e **419/678
+(62%) são instâncias únicas**, várias com sprite próprio já extraído mas sem uso (ex.
+`Torch_Z2B5L1__Off.png`, sufixo de estado).
+
+**O que falta:**
+1. Achar o exportador exato de `<chave>.json` (renderers) do cliente e confirmar se ele checa
+   `SpriteRenderer.m_Enabled` - sem isso, "oculto/condicional" continua hipótese, não fato.
+2. Classificar os 419 itens únicos individualmente (essa rodada só separou por padrão de nome, não
+   confirmou causa de cada um).
+3. Implementar handlers reais pros itens que forem confirmados "deveria arrastar" (nenhum feito).
+
+Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D4 (classificação missing)".

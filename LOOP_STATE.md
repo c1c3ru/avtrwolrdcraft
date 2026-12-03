@@ -1,5 +1,140 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
+pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
+`PWC.LevelPhone.ContactsContent._contactSpinePrefabBySpineType` (ambos também bloqueados em
+`out/recon/tasks/T020`) - **sem sucesso**: nenhum dos dois tem instância nos arquivos pequenos já
+disponíveis (`sharedassets1.assets`, `globalgamemanagers.assets`, `resources.assets`) - só a
+referência de `MonoScript` (nome da classe), não o objeto de verdade. Provavelmente vivem dentro do
+`datapack.unity3d` (1,3GB) como parte do prefab persistente de UI - não tentei abrir esse arquivo
+(risco de OOM já confirmado duas vezes, memória desta sessão já estava apertada no momento). Essa
+pista fica registrada, não é um fato resolvido.
+
+Pivotei pra issue #106 ("classificar as outras 196 cenas e registrar backlog priorizado"). O enum
+real `PWC.Game.LevelType` (`out/cpp2il`) tem **229 cenas nomeadas** (sem `None`); meu catálogo de
+58 interiores cobre 54 delas (as outras 4 scene-keys do catálogo não bateram 1:1 pelo número do
+nível, não investigado o motivo - pequena divergência, não travou o resto). `tools/classify_uncovered_scenes.py`
+(10 testes) agrupa as **175 restantes** por nome-base (tirando sufixo de andar/zona/nível) e separa:
+- **16 cenas são andar/variante de um prédio JÁ parcialmente coberto** (ex. `Mall_F2` falta, mas
+  `Mall_F1`/`Mall_F3` já estão; `Airport` tem só 1 de 4+ andares coberto; `LuxuryHouse`,
+  `Island_HM`, `DormRoom`, `HotelCoupleRoom`) - prioridade alta, já tem infra parcial pronta.
+- **159 cenas são prédio totalmente novo**, categorizadas por palavra-chave real do nome:
+  **125 prédio genérico** (categoria padrão, sem palavra-chave reconhecida - maioria), **14
+  transporte/conector** (Street/Bus/Train/Airplane/Metro/Dock), **14 vacation/island** (zona de
+  praia/resort, parece um "mundo" separado do mapa principal), **6 inventário/showroom**
+  (telas de navegar mobília tipo `LivingRoomInventory`/`FurnitureStoreShowRoom` - podem não ser
+  "interior jogável" no sentido usual, precisa confirmar).
+- Saída: `out/recon/uncovered_scenes_classification.json`. Não resolve qual chave de catálogo cada
+  cena usaria nem prioriza implementação - só agrupa e rotula, conforme pedido da issue.
+
+## Localização: catálogo "core" (48 chaves) + mapa real país→idioma decodificado (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Issue #97 pede catalogar localização. Dois achados:
+- **`localizedText_en_108849.txt`** (único arquivo de localização encontrado em `assets/`, só
+  inglês) - 48 chaves, todas strings de FRAMEWORK genérico (loja/IAP, GDPR, diálogo de saída, "rate
+  us"), nenhuma específica do Avatar World - confirma que o conteúdo de jogo (nomes de prédio, etc.)
+  não vive aqui. `ValidateGameEnglish()`/`ValidateGameLanguages()` em `LocalizationManager.cs`
+  sugerem que existiria um catálogo "Game" separado, mas não encontrei esse arquivo em `assets/` -
+  ou não foi extraído, ou essa build não usa texto de jogo localizado fora do `AvatarSpeech` (ver
+  entrada anterior, 2026-12-02 "D3").
+- **`LocalizationManager.supportedCountries` (`Country_SupportedLanguages`) decodificado por
+  bytes crus**, mesma técnica já validada pra `GameExtraSettings`/`DeepLinkManager`: estava
+  bloqueado na fila formal pela mesma limitação `SerializableDictionaryBase`/`TypeTreeGeneratorAPI`
+  (`out/recon/tasks/T020`, 3 casos indiretos, `LocalizationManager`→`Country_SupportedLanguages` é
+  um deles). `tools/parse_localization_dict.py` (5 testes) lê o objeto real (path_id 233,
+  `sharedassets1.assets`, 4528 bytes - **consumidos exatamente, zero sobra**, forte prova de
+  correção). **26 países, 19 idiomas únicos**: Bélgica=holandês+francês+alemão,
+  Suíça=francês+alemão+italiano, Finlândia=finlandês+sueco, Canadá=inglês+francês,
+  Israel=hebraico+árabe+russo - todos batendo com a realidade (confirmado contra os 3 idiomas
+  oficiais reais da Bélgica, por exemplo). Códigos de país incluem tanto ISO 3166-1 alpha (US, CA)
+  quanto numérico (840, 124) - verificados contra os códigos reais (840=EUA, 124=Canadá, 826=Reino
+  Unido). Saída: `out/recon/localization/country_supported_languages.json`.
+- **Achado notável, não investigado**: Indonésia/indonésio NÃO aparece nos 26 países/19 idiomas
+  deste catálogo, mas `AvatarSpeech_Character_109775.txt` tem "id-Indonesian" como um dos 4 idiomas
+  da fala. Esse catálogo de país parece ser pra outra finalidade (talvez só moeda/preço/mercado
+  "oficial"), não a lista completa de idiomas que o jogo suporta de fato - não confundir um com o
+  outro.
+
+## D4: classificação dos 678 itens "missing" - duplicado-numerado vs único (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Issue #104 pede classificar os ~766 `LevelItem` de diferença
+por causa. Comecei pelo piloto `cabin` (44 missing) e generalizei.
+
+**Fato confirmado por leitura de código** (`tools/export_scene_items.py`, linha ~146): a lista
+original (`tools/data/scene_items.json`) **já filtra por `chain_active(gid)`** - ou seja, todo item
+"missing" aqui **já estava ativo** na hierarquia original no momento da extração; não é
+`GameObject.active=false` trivial. A causa real de não aparecer no `<chave>.json` (renderers) do
+cliente não foi confirmada (não achei o exportador exato desse arquivo específico nesta sessão) -
+seguem duas pistas reais, não um fato:
+- Em `cabin`, 23 dos 44 missing são `Fork_Z2B5L1 (1)`..`(9)`, `Spoon_Z2B5L1 (1)`..`(9)`,
+  `Knife_Z2B5L1 (1)`..`(9)`, `Food_Carrot (1)`..`(3)`, `Food_Cucumber (1)`..`(3)` - **posições quase
+  idênticas/sobrepostas** (ex. os 9 garfos todos em x≈30.3-30.6, y=2.17) e **nenhuma instância
+  individual tem sprite próprio** - só existe o sprite BASE sem sufixo (`Fork_Z2B5L1.png`, sem o
+  "(N)"). Plausível: clutter tipo talheres numa gaveta, cada GameObject existe mas o
+  SpriteRenderer de cada um pode estar desabilitado por padrão.
+- Os outros 11 (`Torch_Z2B5L1`, `Toothpaste_02_Z2B5L1`, `Shampoo_01/03`, `Brush`, `Backpack_01`,
+  `Toothbrush_01/02`, `Mop_Z2B5L1`, `Food_Spaghetti_Box`, `Food_Snackbar_01_Box`) são instâncias
+  únicas, cada um com sprite próprio **já extraído e sentado sem uso** em `sprites/` (ex.
+  `Torch_Z2B5L1__Off.png` - o sufixo "__Off" sugere estado, reforça a hipótese de SpriteRenderer
+  condicional, não falha de exportação de asset).
+- `tools/classify_missing_items.py` (6 testes) generaliza o critério "nome termina em ' (N)'" pra
+  todos os 44 interiores red: **678 itens missing no total, 259 (38%) com sufixo numerado
+  (padrão clutter), 419 (62%) únicos**. Zero "extra" (nada sobre-relatado). Saída:
+  `out/recon/missing_items_classification.json`.
+- **Não confirmado**: qual exportador gera exatamente `<chave>.json`'s renderers (não achei o script
+  nesta sessão, `tools/build_interior_slice.py` é outra coisa - mundo, não interior) nem se ele
+  checa `SpriteRenderer.m_Enabled`. Sem isso, a separação "duplicado-numerado" vs "único" é uma
+  classificação REAL (por nome, confirmada) mas a CAUSA exata (oculto/condicional vs outra coisa)
+  continua hipótese, não fato - não promovida a "resolvido" nos critérios de aceite da #104.
+
+## D2 (celular): classificação real dos 8 apps offline sim/não/parcial/desconhecido (2026-12-02)
+Terceira e última frente do pedido D2/D3/D5 (D3 e D5 feitos antes). `PWC.LevelPhone.ApplicationType`
+tem 8 apps reais (além de `None`): Contacts, Camera, Delivery, Apps, Vehicles, BWYW, StoreWidget,
+Achievements. A decisão já aprovada (issue #95/#100) é: só apps que funcionem offline entram no
+escopo. Classifiquei cada um lendo os campos/constantes reais do `.cs` decompilado (não suposição
+pelo nome) - `out/recon/phone_apps_classification.json` (validado contra o enum real):
+- **Contacts: sim** - mostra os avatares da própria cena, já confirmado 100% local (D1).
+- **Apps: sim** - é o próprio grid/launcher de apps (`AppsContent` implementa `IApplicationsOwner`
+  igual a `PhoneApplications`), navegação pura.
+- **Vehicles: parcial** - `VehicleData.requiresPurchase` (bool) separa veículos grátis
+  (`levelDefaultData`) dos que exigem `requiredFlagType` (`InventoryFlagType`, enum real de ~150
+  pacotes de IAP, ex. `StarterPack`/`PetsPack`). Só os grátis entram no escopo.
+- **Achievements: parcial** - achado explícito em `HuntsAchievementData`: 3 fontes por path de
+  Resources, `"Achievements/BuildHunts"` (estático local) vs `"Achievements/SeverDependentHunts"`
+  (**literalmente** uma constante `SERVER_HUNT_DATA_KEY` + método `EnsureServerHuntsLoaded()` +
+  evento `OnNewServerHuntRequiresReloadAction` - dependência de servidor explícita no próprio código)
+  vs `"Achievements/EventHunts"`. Só `BuildHunts` entra no escopo.
+- **Delivery, StoreWidget: não** - fluxo de pedido/produto e loja/moeda, decisão já registrada
+  (compra/conta de servidor fora do escopo offline).
+- **Camera, BWYW: desconhecido** - `Camera` grava vídeo local (`OnStartRecording`/`OnStopRecording`),
+  sem evidência de upload nos nomes de campo, mas corpo dos métodos stripado (IL2CPP) - precisa
+  teste no aparelho. `BWYW` (tarefas diárias/skill tree, `BWYWTimerPanel`) tem temporizador que PODE
+  depender de hora de servidor pra evitar trapaça, mas não achei nenhuma referência a
+  `Server`/`Cloud` nessa pasta especificamente (diferente de Achievements, onde achei explicitamente).
+
+## D3 (fala): catálogo real de PWC.AvatarSpeech decodificado, sem binário (2026-12-02)
+Continuação do pedido D2/D3/D5 (D5 feito antes, ver entrada anterior). `PWC.AvatarSpeech` (issue
+#101) já tinha as classes de UI decompiladas (`AvatarSpeechUIMenu`, `AvatarSpeechDataLoader` com
+`Data`/`Item` - `categories: Dict<categoria, Dict<subcategoria, List<Item>>>`) mas sem saber de onde
+vem o dado real.
+- Achei `assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt` (37KB, só a variante
+  Character/Adult - não achei Toddler/Baby/pet, procurei por `AvatarSpeech*` em todo `assets/` e só
+  apareceu essa) - **texto legível, CSV simples**, não precisa de UnityPy nem desmontagem nenhuma:
+  cabeçalho `,#Texts-Start,en-English,id-Indonesian,pt-Portuguese,es-Spanish,#Texts-End,Animations`,
+  categoria marcada com "-" na primeira coluna, subcategoria na primeira linha do bloco, frase por
+  linha seguinte (coluna 1 vazia = continua a mesma subcategoria).
+- `tools/parse_avatar_speech.py` (6 testes) lê isso pro formato exato que `AvatarSpeechDataLoader.Data`
+  espera. Rodado contra o arquivo real: **274 frases, 4 idiomas, 8 categorias de emoção**
+  (`Statement`: Greeting/General/Happy/Loving/Angry/Sad/Tired/Confused) + `Navigation`
+  (General + 75 frases de `Locations`, cada uma citando um prédio real, ex. "Let's visit the Natural
+  Chic House"). `Meta`/`Item`/`Scene` ficam vazios de propósito (preenchidos em runtime, não por este
+  catálogo - confirmado pelos nomes de ícone reais em `textures_png` que batem exatamente com as
+  categorias/subcategorias parseadas: `AvatarSpeechIcon_Meta_Recent`, `_Statement_Happy`, etc).
+- **As 8 animações usadas (`Track_Emojis_Talking/*`) confirmadas reais** contra
+  `out/avatar-spine-inventory.json` - 0 faltando, não é suposição.
+- Saída: `out/recon/avatar_speech/character.json` (78KB, comitado).
+- **Não feito**: nenhuma UI implementada no cliente (`AvatarSpeechUIMenu` e as outras 5 classes de
+  UI de `PWC.AvatarSpeech`) - essa investigação só resolveu a camada de DADO, não o componente Unity.
+
 ## D5 (música): GameExtraSettings.backgroundMusics está vazio nesta build; achada a fonte real (2026-12-02)
 Pedido do usuário pra investigar D2/D3/D5. Comecei por D5 (música de fundo) pela trilha mais nova no plano:
 `GameExtraSettings.backgroundMusics` (campo `Name_Audio : SerializableDictionaryBase<String,
