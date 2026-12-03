@@ -1,5 +1,32 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #99/#104: as duas fontes de "missing" de D4 discordam em 20 itens, sempre na mesma direção (2026-12-03)
+Pedido do usuário: `/loop` autônomo. Continuação direta da pendência registrada no ciclo anterior
+("2.925/2.159 não reconcilia") - tentei achar a causa em vez de só registrar a ambiguidade.
+
+Existem DUAS fontes independentes pra "item missing" de D4, que eu sempre tratei como a mesma
+coisa: `reports/parity/scenario_state.json["D4"]["last_note"]` (`missing=[...]`, a fonte usada em
+TODO o trabalho de D4 desta sessão - bare-duplicate, agrupamento por palavra-chave, teste da
+hipótese de toggle) e `reports/parity/scenarios/<chave>.json["items"][].client_renderer_index`
+(casamento por nome+posição em `export_scenario_contract.py`). Cruzando as duas nos 44 cenários
+red: **9 cenários divergem, sempre na mesma direção** - 20 ids que o `scenario_state` chama de
+"missing" têm `client_renderer_index` resolvido no contrato (nunca o contrário). Exemplo
+verificado à mão: `Chair_04_L20` (id 624, `bakery_build_t1s3`) é instância única no original (sem
+duplicata de nome+posição que explicasse um "pop" arbitrário) mas tem `client_renderer_index: 405`
+no contrato, enquanto o `scenario_state` diz que está faltando.
+
+Não decido qual fonte está certa - fica como pista, não fato: o casamento por nome+posição
+arredondada pode estar dando falso positivo (dois itens originais diferentes coincidindo), ou o
+`scenario_state` pode estar desatualizado em relação ao renderer atual do cliente. Isso também
+explica em parte por que "2.925/2.159" do plano mestre não reconcilia - nem 2.837 (soma real dos
+58 contratos) nem 2.159/2.179/~2.247 (dependendo de qual fonte de missing se usa) batem com os
+números do plano, que provavelmente vêm de uma medição anterior não reproduzida aqui.
+`tools/check_d4_missing_consistency.py` (6 testes) formaliza a checagem; saída em
+`out/recon/d4_missing_source_divergence.json`. **Nota de rigor**: os 678 usados em todo o trabalho
+de D4 desta sessão (duplicado-numerado/bare/único/palavra-chave/toggle) vêm do `scenario_state` -
+se ele estiver desatualizado, até 20 desses 678 podem não ser "missing" de verdade. Não refaço
+esse trabalho sem saber qual fonte é a certa.
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
