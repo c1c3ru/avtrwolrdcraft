@@ -1,5 +1,43 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## Processo: PR mesclada antes de eu parar de empurrar commits na mesma branch - de novo (2026-12-02)
+Pedido do usuário: acelerar/automatizar (delegar ao `inventario`, `/loop` autônomo, corrigir a fila
+formal). Ao tentar o `relocate` da fila descobri que **a PR #113 foi mesclada no commit
+`fa735cf88`** - mas eu já tinha empurrado **6 commits depois disso** pra `parity-d2-d3-d5`
+(avatares das 175 cenas, papéis nomeados, refino do D4, agrupamento por palavra-chave, teste da
+hipótese de sprite condicional, varredura ampla). Mesmo problema da PR #112→#113, de novo. Abri a
+**PR #114** com esses 6 commits. **Mudança de processo a partir de agora**: cada ciclo leve do
+`/loop` abre sua PRÓPRIA branch+PR curta (ex. `t020-doc-staleness`), em vez de acumular commits
+numa branch de vida longa que pode ser mesclada no meio - elimina essa corrida de vez.
+
+Tentei também resolver o `root` desatualizado da fila (`/home/deppi/avtrwolrdcraft`, bloqueia
+`claim`/`configure` neste host desde pelo menos 01/12). `tools/recon_queue.py relocate` recusou
+porque 222/249 arquivos de evidência referenciados não existem no checkout principal
+(`/home/c1c3ru/avtrwolrdcraft`) - ele está parado no commit de 14/11, 129 commits atrás do
+`origin/main` atual. Pedi pro usuário rodar `git pull` lá; o `git pull` **abortou sozinho,
+corretamente**, porque **outra sessão tem trabalho real não commitado nesse checkout** (T020/CLASS
+evidência nova, T026 máquinas genéricas, T032 famílias/NPC, T042 crosswalk de entitlement -
+arquivos modificados e não rastreados, não lixo). **Relocação da fila fica pausada** até essa outra
+sessão commitar ou o usuário decidir - não é uma mudança de estado compartilhado pra forçar.
+
+## #98: doc de triagem T020 corrigido - 2 tarefas citadas como ready/blocked_external já estão done (2026-12-02)
+Delegado ao subagente `inventario` (leitura only, 97s): inventariou as 10 tarefas `ready`, a 1
+`review` e os motivos das 50 `blocked_external` da fila, cruzando contra
+`docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`. Achado real: o doc cita
+`T020/CLASS/4cc86bcb4a623c07` como `ready` e `T020/CLASS/d723b7b66951bef8` como
+`blocked_external` - a fila (`reports/recon/tasks.json`, revisão 543) mostra **as duas como
+`done`**, com evidência completa (`class-contract.json`/`recount.json`/`result.json`). Confirmei
+lendo a fila diretamente antes de corrigir (não só confiei no subagente). Adicionei nota datada no
+doc (não reescrevi o parágrafo original) e registrei, separadamente, que o `failure_cause` das 20
+`type_stripped_*` na fila ("Expected to read N bytes...") é um texto diferente do citado no doc
+("Type not found in IL2CPP metadata") - não é contradição (duas etapas de erro diferentes), só
+uma nota pra quem comparar os dois não estranhar.
+
+As 10 `ready` e a 1 `review` são todas tarefas de disassembly/IL2CPP profundo (T025/T026,
+dependem de T022 e de outra sessão em andamento) - nenhuma é "tarefa leve" deste ciclo; a tarefa
+`review` já foi rejeitada uma vez por certificação semântica parcial e provavelmente seria
+rejeitada de novo sem mais evidência. Não tentei revisar/decidir nenhuma delas.
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
