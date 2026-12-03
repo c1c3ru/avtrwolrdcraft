@@ -39,6 +39,20 @@ class TagLevels(unittest.TestCase):
         self.assertEqual(tagged["zero_avatars"], [2])
         self.assertEqual(tagged["no_avatar_map"], [3])
 
+    def test_attaches_named_roles_when_an_avatar_id_matches_a_caller_config(self):
+        all_levels = {1: "Airplane_L51"}
+        maps = {"Level_Airplane_L51": {"avatars": [{"id": 100477}, {"id": 999}]}}
+        roles = {100477: "Airplane_L51_FlightAttendentCallerConfig"}
+        tagged = cusa.tag_levels([1], all_levels, maps, roles)
+        self.assertEqual(tagged["with_avatars"],
+                          [{"level": 1, "avatars": 2, "roles": ["Airplane_L51_FlightAttendentCallerConfig"]}])
+
+    def test_no_roles_key_when_nothing_matches(self):
+        all_levels = {1: "A_L1"}
+        maps = {"Level_A_L1": {"avatars": [{"id": 1}]}}
+        tagged = cusa.tag_levels([1], all_levels, maps, {999: "Unrelated"})
+        self.assertNotIn("roles", tagged["with_avatars"][0])
+
 
 class Classify(unittest.TestCase):
     def test_tags_both_floor_variants_and_new_building_groups(self):

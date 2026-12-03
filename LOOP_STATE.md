@@ -33,6 +33,28 @@ as 6 cenas `inventario_showroom` (telas de navegar mobília, que a entrada anter
 não-interior. Saída: `out/recon/uncovered_scenes_avatar_classification.json`. Não decide prioridade
 de implementação nem resolve chave de catálogo - só mede, igual à entrada anterior.
 
+**Adendo no mesmo dia**: cruzei os `avatars[].id` dessas 123 cenas contra
+`PWC.Level.LevelCharacterCallerConfig.id` (só **7 papéis nomeados em todo o jogo**, mesmo
+cruzamento que `tools/recon_interior_npcs.py` já faz pras 58 cobertas) - **3 cenas bateram**:
+`Airplane_L51` (2 papéis, `FlightAttendentVIPCallerConfig`/`FlightAttendentCallerConfig` -
+evidência forte de NPC com função real, não ponto vazio), `Hospital_F3_L159`
+(`CharacterCallerConfig` genérico) e `Suite_L211` (bate com `Steak_P219` - nome de prefab de
+comida, não de papel; parece dado barulhento/id reciclado, registrado sem reinterpretar).
+`tools/classify_uncovered_scene_avatars.py` ganhou `load_caller_roles()` e o campo opcional
+`roles` em `with_avatars` (2 testes novos, 9/9 no arquivo).
+
+Antes disso, tentei achar os **27 casos diretos** bloqueados em T020 por
+`typetreegeneratorapi_nullref_confirmed_serializabledict_field` (que incluem as 14 classes
+`AvatarMaker{Espécie}{Colors,Subcategories}Config` do editor de avatar) nos dois arquivos pequenos
+já disponíveis (`sharedassets1.assets`, `globalgamemanagers.assets`, via `UnityPy` - instalei o
+pacote no `tools/venv` desta sessão, que estava vazio, e funcionou) - **só achei 1 das 27**
+(`PazuCore.DeepLink.DeepLinkManager`, já decodificado antes). As outras 26, incluindo as 14 de
+AvatarMaker, não estão nesses dois arquivos; provavelmente vivem em `resources.assets` (327 MB) ou
+`datapack.unity3d` (1,3 GB) - **não tentei abrir nenhum dos dois**: `free -h` nesta sessão mostrou
+só ~400 MiB livres e o swap de 4 GB quase todo ocupado (~3 MiB livre), o mesmo risco de OOM já
+documentado antes pra esses arquivos. Registrado pra não repetir a mesma tentativa sem mais
+memória disponível.
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
