@@ -1,6 +1,29 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
-## #99/#104: as duas fontes de "missing" de D4 discordam em 20 itens, sempre na mesma direção (2026-12-03)
+## CORREÇÃO da entrada abaixo: não havia divergência nenhuma - bug no meu script, não no dado (2026-12-03)
+Pedido do usuário: `/loop` autônomo, continuação direta. Fui investigar a CAUSA da "divergência de
+20 itens" registrada abaixo em vez de deixar como pista, e achei que **a entrada abaixo está
+errada**: não existe inconsistência de dado real, existia um bug no MEU script
+(`tools/check_d4_missing_consistency.py` v1).
+
+Lendo `tools/parity_scenarios.py::grade_items` (o produtor real de `scenario_state.json`) de
+verdade: um item com `client_renderer_index` resolvido (o sprite existe no array de renderers do
+cliente) AINDA conta como "missing" se esse índice não estiver na lista separada
+`<chave>_items.json["items"]` (quais renderers o cliente ligou como `LevelItem` arrastável de
+verdade) - esse segundo passo é exatamente o que minha v1 tinha esquecido de replicar. Confirmado
+pro caso citado: `Chair_04_L20` (id 624) tem `client_renderer_index: 405`, mas **405 não está em
+`bakery_build_t1s3_items.json["items"]`** - o sprite existe, só não foi ligado como item
+arrastável. Refiz o script com a lógica completa de `grade_items` (não só a metade que eu tinha
+copiado) e **as duas fontes concordam 100%** nos 9 cenários que antes pareciam divergir - 0
+divergências, confirmado rodando de novo. `tools/check_d4_missing_consistency.py` corrigido (9
+testes, 4 novos) e `out/recon/d4_missing_source_divergence.json` regravado (agora vazio).
+
+**O que isso NÃO muda**: os 678 "missing" usados em todo o trabalho de D4 desta sessão continuam
+corretos - a "nota de rigor" da entrada abaixo (que os 678 podiam ter até 20 falsos positivos)
+está **retirada**, não havia problema nenhum nos 678. A pendência real de "2.925/2.159" do plano
+mestre continua aberta - isso não decorria da (falsa) divergência, segue sem explicação.
+
+## #99/#104 (ENTRADA CORRIGIDA ACIMA - achado era bug meu, não inconsistência real): as duas fontes de "missing" de D4 discordam em 20 itens, sempre na mesma direção (2026-12-03)
 Pedido do usuário: `/loop` autônomo. Continuação direta da pendência registrada no ciclo anterior
 ("2.925/2.159 não reconcilia") - tentei achar a causa em vez de só registrar a ambiguidade.
 
