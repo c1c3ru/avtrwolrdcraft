@@ -1,5 +1,31 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## CORREÇÃO + DECISÃO: CA já ligado ao cliente (L577 desatualizada) e modelo de aquisição de roupa decidido (2026-12-03)
+Continuação da varredura do LOOP_STATE pedida pelo usuário, confirmando cada candidato antes de
+corrigir.
+
+1. **"Zero disso está ligado no cliente hoje: `InteriorRuntime.cs` não tem nenhuma referência a
+   `CACatalog`"** (entrada "Correção de escopo: animação contextual (CA) é universal", 2026-12-01):
+   contradita pela própria entrada mais nova do mesmo dia ("Piloto real de CA ligado, sem desmontar
+   nada"), que já tinha ligado isso. Confirmei lendo `InteriorRuntime.cs` agora: linhas 59-92 usam
+   `SceneCAInstancesFile`/`CACatalogLoader.Load()`/`SceneCAInstances.ResolveAgainst`/
+   `SceneInteractionsScreen` de verdade. A afirmação "zero ligado" não vale mais desde aquele mesmo
+   dia.
+
+2. **Decisão pendente do usuário** ("como o jogador obtém cada roupa", seção "Avatar completo e
+   funcional"): perguntei agora - **decisão: compra com moedas, replicando o sistema de gates do
+   jogo original** (`ExpansionPacksBuildData`/`InventorySkinsBuildData`, já mapeado em
+   `out/recon/tasks/T033/clothing-gates-crosswalk.json`/`docs/RECON_CLOTHING_GAP.md`). **Não
+   implementado aqui** - é mudança de produto (loja/preços/gate no editor), fora do escopo de
+   atualizar o log; só registro a decisão pra não ficar pendente indefinidamente. Fica pra uma
+   tarefa própria.
+
+Demais candidatos do levantamento do `inventario` não verificados ainda por depender de Unity
+Editor/ADB/aparelho físico (C1-C7, testes `AvatarSlotsTests` 313/308/5, retest de toque/botão,
+rebuild de APK, versão do app) nesta sessão - não tenho como confirmar nem contestar sem esses
+acessos, então ficam como estão, sem marcar como resolvidos.
+
+
 ## CORREÇÃO/DECISÃO: pendência de visibilidade do repo (ACHADO de 2026-10-31) decidida (2026-12-03)
 A entrada de 2026-10-31 ("ACHADO (não resolvido, usuario pediu para nao agir agora): repo GitHub
 c1c3ru/avtrwolrdcraft esta PUBLICO; README diz 'privado'") ficou mais de um mês sem decisão. Perguntei
