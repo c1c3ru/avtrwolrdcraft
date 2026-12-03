@@ -1,5 +1,31 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #105/#107: as 187 peças de drop sem catálogo, por categoria exata (não palpite) (2026-12-02)
+Pedido do usuário: `/loop` autônomo. Dos 3 candidatos restantes do `inventario` (ciclo anterior):
+candidato 5 (itens de cor) **já estava resolvido** pela própria entrada seguinte no histórico (o
+subagente não viu, ao ler só até onde parou); candidato 4 (28 handlers de CA sem pasta) já está
+marcado como "precisa de desmontagem de verdade" - não é tarefa leve. Testei o candidato 3 (trilha
+de música por zona/distrito): cruzei os 58 interiores catalogados contra `out/recon/building_scenes.json`
+(town `SummerCamp` vs `SunriseHills`, via `Towns/<nome>/` no caminho da cena) - **não prova nada
+útil**: `SummerCamp` tem 100% sem trilha (5/5) e `SunriseHills` 68% (36/53), então mesmo os 5 de
+`SummerCamp` (que teoricamente teriam `Countryside_Theme_Loop`/similar como fallback de zona) não
+batem por nome de prédio - testar por fallback de zona precisaria do corpo real de
+`BackgroundMusic.AddAudio`/`LoadBackgroundMusic(Scene)`, que não existe decompilado (mesmo
+callsite vazio já encontrado antes). Descartado, registrado pra não repetir.
+
+Em vez disso, achei uma tarefa nova e melhor nas próprias issues (#105, #107 citam "189 de 378" e
+uma lista solta - "bolsas, piercings, chapéus, vestidos" - sem contagem exata): o id de cada peça
+de drop (`tools/export_clothes_drops.py`, `Shirt_Special/643` -> `shirt_special_643`) já embute a
+categoria no próprio nome, então classificar não é palpite por palavra-chave, é tirar o sufixo
+numérico. `tools/classify_missing_drop_pieces.py` (5 testes): das **378 peças**, **191 já existem**
+no catálogo do editor (`clothing-manifest.json` - número ligeiramente diferente do "189" antigo,
+provavelmente o catálogo cresceu desde aquela nota), **187 não** - por categoria: **legs_socks 48**
+e **jacket_special 35** são as maiores (nenhuma das duas estava na lista antiga!), depois `hat_a`
+41, `accessories_body_bags` 18, `onepiece_special` 17, `accessories_face_piercing` 15,
+`accessories_body_bracelets` 5, `accessories_body_gloves` 4, `back_b` 2, `accessories_body_rings`
+1 e um id estranho (`body_mannequin_body_mannequin_7`, registrado como ruído, não interpretado).
+Saída: `out/recon/missing_drop_pieces_classification.json`. Não resolve as peças individualmente
+nem decide prioridade - só substitui a lista vaga por uma contagem exata e completa.
 ## #97: resolvido o "achado notável" da Indonésia - diálogo e framework são escopos independentes de verdade (2026-12-02)
 Pedido do usuário: `/loop` autônomo, ciclo auto-pausado. Delegado ao subagente `inventario` um
 levantamento de candidatos pra próxima tarefa leve (ele não tem Bash/`gh`, só Read/Grep/Glob - deu
