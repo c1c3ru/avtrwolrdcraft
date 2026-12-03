@@ -1,0 +1,113 @@
+2027ab8  str    x30, [sp, #-0x30]!
+2027abc  stp    x22, x21, [sp, #0x10]
+2027ac0  stp    x20, x19, [sp, #0x20]
+2027ac4  adrp   x22, #0x44fc000
+2027ac8  ldrb   w8, [x22, #0x392]
+2027acc  mov    x21, x2
+2027ad0  mov    x20, x1
+2027ad4  mov    x19, x0
+2027ad8  tbnz   w8, #0, #0x2027b2c
+2027adc  adrp   x0, #0x41ba000
+2027ae0  ldr    x0, [x0, #0xa90]  ; type Game.Level.LevelHorse
+2027ae4  bl     #0x1b886e8
+2027ae8  adrp   x0, #0x41ac000
+2027aec  ldr    x0, [x0, #0xb88]  ; type PazuCore.SoundManager
+2027af0  bl     #0x1b886e8
+2027af4  adrp   x0, #0x41c6000
+2027af8  ldr    x0, [x0, #0xb00]  ; "Horse_Walk_In_Snow_1"
+2027afc  bl     #0x1b886e8
+2027b00  adrp   x0, #0x41c6000
+2027b04  ldr    x0, [x0, #0xb08]  ; "Particle_Snowy_Single_Footprint_04"
+2027b08  bl     #0x1b886e8
+2027b0c  adrp   x0, #0x41ad000
+2027b10  ldr    x0, [x0, #0xc00]  ; "_"
+2027b14  bl     #0x1b886e8
+2027b18  adrp   x0, #0x41c6000
+2027b1c  ldr    x0, [x0, #0xb10]  ; "Horse_Walk_In_Snow_2"
+2027b20  bl     #0x1b886e8
+2027b24  mov    w8, #1
+2027b28  strb   w8, [x22, #0x392]
+2027b2c  cbz    x21, #0x2027c78
+2027b30  ldr    x8, [x21, #0x10]
+2027b34  cbz    x8, #0x2027c78
+2027b38  ldr    x0, [x8, #0x10]
+2027b3c  cbz    x0, #0x2027c78
+2027b40  adrp   x8, #0x41ad000
+2027b44  ldr    x8, [x8, #0xc00]  ; "_"
+2027b48  mov    x2, xzr
+2027b4c  ldr    x1, [x8]
+2027b50  bl     #0x31e41b0
+2027b54  tbnz   w0, #0, #0x2027bf0
+2027b58  cbz    x20, #0x2027bf0
+2027b5c  adrp   x8, #0x41ba000
+2027b60  ldr    x8, [x8, #0xa90]  ; type Game.Level.LevelHorse
+2027b64  ldr    x9, [x20]
+2027b68  ldr    x8, [x8]
+2027b6c  ldrb   w11, [x9, #0x130]
+2027b70  ldrb   w10, [x8, #0x130]
+2027b74  cmp    w11, w10
+2027b78  b.lo   #0x2027bf0
+2027b7c  ldr    x9, [x9, #0xc8]
+2027b80  add    x9, x9, x10, lsl #3
+2027b84  ldur   x9, [x9, #-8]
+2027b88  cmp    x9, x8
+2027b8c  csel   x20, x20, xzr, eq
+2027b90  cbz    x20, #0x2027bf0
+2027b94  ldr    x8, [x19]
+2027b98  mov    x0, x19
+2027b9c  mov    x1, x20
+2027ba0  ldr    x9, [x8, #0x3a8]
+2027ba4  ldr    x2, [x8, #0x3b0]
+2027ba8  blr    x9
+2027bac  tbz    w0, #0, #0x2027bf0
+2027bb0  ldr    w8, [x19, #0x84]
+2027bb4  cmp    w8, #1
+2027bb8  b.gt   #0x2027c00
+2027bbc  adrp   x9, #0x41ac000
+2027bc0  ldr    x9, [x9, #0xb88]  ; type PazuCore.SoundManager
+2027bc4  ldr    x9, [x9]
+2027bc8  ldr    x9, [x9, #0xb8]
+2027bcc  ldr    x0, [x9]
+2027bd0  cbz    x0, #0x2027c78
+2027bd4  adrp   x9, #0x41c6000
+2027bd8  adrp   x10, #0x41c6000
+2027bdc  ldr    x9, [x9, #0xb10]  ; "Horse_Walk_In_Snow_2"
+2027be0  ldr    x10, [x10, #0xb00]  ; "Horse_Walk_In_Snow_1"
+2027be4  cmp    w8, #0
+2027be8  csel   x8, x10, x9, eq
+2027bec  b      #0x2027c24
+2027bf0  ldp    x20, x19, [sp, #0x20]
+2027bf4  ldp    x22, x21, [sp, #0x10]
+2027bf8  ldr    x30, [sp], #0x30
+2027bfc  ret    
+2027c00  str    wzr, [x19, #0x84]
+2027c04  adrp   x8, #0x41ac000
+2027c08  ldr    x8, [x8, #0xb88]  ; type PazuCore.SoundManager
+2027c0c  ldr    x8, [x8]
+2027c10  ldr    x8, [x8, #0xb8]
+2027c14  ldr    x0, [x8]
+2027c18  cbz    x0, #0x2027c78
+2027c1c  adrp   x8, #0x41c6000
+2027c20  ldr    x8, [x8, #0xb00]  ; "Horse_Walk_In_Snow_1"
+2027c24  ldr    x1, [x8]
+2027c28  fmov   s0, #1.00000000
+2027c2c  fmov   s1, #1.00000000
+2027c30  mov    w2, wzr
+2027c34  mov    w3, wzr
+2027c38  mov    w4, wzr
+2027c3c  mov    w5, wzr
+2027c40  mov    x6, xzr
+2027c44  bl     #0x1caea7c  ; -> SoundManager.Play
+2027c48  ldr    w8, [x19, #0x84]
+2027c4c  mov    x0, x19
+2027c50  mov    x1, x20
+2027c54  add    w8, w8, #1
+2027c58  str    w8, [x19, #0x84]
+2027c5c  adrp   x8, #0x41c6000
+2027c60  ldr    x8, [x8, #0xb08]  ; "Particle_Snowy_Single_Footprint_04"
+2027c64  ldp    x20, x19, [sp, #0x20]
+2027c68  ldp    x22, x21, [sp, #0x10]
+2027c6c  ldr    x2, [x8]
+2027c70  ldr    x30, [sp], #0x30
+2027c74  b      #0x2027c7c  ; -> LevelCASnowSurfaceHorseHandler.AddFootPrint
+2027c78  bl     #0x1b88980

@@ -1,0 +1,39 @@
+22a5cbc  sub    sp, sp, #0x30
+22a5cc0  stp    x30, x21, [sp, #0x10]
+22a5cc4  stp    x20, x19, [sp, #0x20]
+22a5cc8  adrp   x21, #0x44fd000
+22a5ccc  ldrb   w8, [x21, #0xbe3]
+22a5cd0  mov    w19, w1
+22a5cd4  mov    x20, x0
+22a5cd8  tbnz   w8, #0, #0x22a5cf0
+22a5cdc  adrp   x0, #0x41d7000
+22a5ce0  ldr    x0, [x0, #0xe18]
+22a5ce4  bl     #0x1b886e8
+22a5ce8  mov    w8, #1
+22a5cec  strb   w8, [x21, #0xbe3]
+22a5cf0  stp    xzr, xzr, [sp]
+22a5cf4  ldr    x8, [x20, #0x18]
+22a5cf8  cbz    x8, #0x22a5d54
+22a5cfc  ldr    x0, [x8, #0x388]
+22a5d00  cbz    x0, #0x22a5d54
+22a5d04  add    x2, sp, #8
+22a5d08  mov    w1, w19
+22a5d0c  bl     #0x22a435c  ; -> LevelCharacterInteractionHandler.TryGetHandItem
+22a5d10  tbz    w0, #0, #0x22a5d40
+22a5d14  ldr    x0, [sp, #8]
+22a5d18  cbz    x0, #0x22a5d54
+22a5d1c  adrp   x8, #0x41d7000
+22a5d20  ldr    x8, [x8, #0xe18]
+22a5d24  mov    x1, sp
+22a5d28  ldr    x2, [x8]
+22a5d2c  bl     #0x24f17fc
+22a5d30  ldr    x8, [sp]
+22a5d34  tst    w0, #1
+22a5d38  csel   x0, x8, xzr, ne
+22a5d3c  b      #0x22a5d44
+22a5d40  mov    x0, xzr
+22a5d44  ldp    x20, x19, [sp, #0x20]
+22a5d48  ldp    x30, x21, [sp, #0x10]
+22a5d4c  add    sp, sp, #0x30
+22a5d50  ret    
+22a5d54  bl     #0x1b88980

@@ -1,0 +1,272 @@
+21aff78  sub    sp, sp, #0x50
+21aff7c  str    x30, [sp, #0x10]
+21aff80  stp    x24, x23, [sp, #0x20]
+21aff84  stp    x22, x21, [sp, #0x30]
+21aff88  stp    x20, x19, [sp, #0x40]
+21aff8c  adrp   x21, #0x44fd000
+21aff90  ldrb   w8, [x21, #0x319]
+21aff94  mov    x20, x1
+21aff98  mov    x19, x0
+21aff9c  tbnz   w8, #0, #0x21b0020
+21affa0  adrp   x0, #0x41ae000
+21affa4  ldr    x0, [x0, #0x6d8]
+21affa8  bl     #0x1b886e8
+21affac  adrp   x0, #0x41d1000
+21affb0  ldr    x0, [x0, #0x588]
+21affb4  bl     #0x1b886e8
+21affb8  adrp   x0, #0x41d1000
+21affbc  ldr    x0, [x0, #0x500]
+21affc0  bl     #0x1b886e8
+21affc4  adrp   x0, #0x41d1000
+21affc8  ldr    x0, [x0, #0x468]
+21affcc  bl     #0x1b886e8
+21affd0  adrp   x0, #0x41d1000
+21affd4  ldr    x0, [x0, #0x470]
+21affd8  bl     #0x1b886e8
+21affdc  adrp   x0, #0x41ad000
+21affe0  ldr    x0, [x0, #0xab0]
+21affe4  bl     #0x1b886e8
+21affe8  adrp   x0, #0x41ac000
+21affec  ldr    x0, [x0, #0xae8]
+21afff0  bl     #0x1b886e8
+21afff4  adrp   x0, #0x41d1000
+21afff8  ldr    x0, [x0, #0x478]  ; "SizeType property was not found!"
+21afffc  bl     #0x1b886e8
+21b0000  adrp   x0, #0x41d1000
+21b0004  ldr    x0, [x0, #0x480]  ; "SpineType property was not found!"
+21b0008  bl     #0x1b886e8
+21b000c  adrp   x0, #0x41d1000
+21b0010  ldr    x0, [x0, #0x508]  ; "breedProperty property was not found!"
+21b0014  bl     #0x1b886e8
+21b0018  mov    w8, #1
+21b001c  strb   w8, [x21, #0x319]
+21b0020  str    xzr, [sp, #0x18]
+21b0024  stp    xzr, xzr, [sp]
+21b0028  cbz    x20, #0x21b03b0
+21b002c  ldr    w21, [x20, #0x38]
+21b0030  cmp    w21, #0x11
+21b0034  b.gt   #0x21b00c0
+21b0038  cmp    w21, #9
+21b003c  b.eq   #0x21b0218
+21b0040  cmp    w21, #0xa
+21b0044  b.ne   #0x21b0158
+21b0048  mov    w1, #0xa
+21b004c  mov    x0, x19
+21b0050  bl     #0x21ab330  ; -> AvatarMakerAvatarManagerBase.RecordTemplateColorChangeForHistory
+21b0054  adrp   x8, #0x41ad000
+21b0058  ldr    x21, [x19, #0x20]
+21b005c  ldr    x8, [x8, #0xab0]
+21b0060  mov    w1, #2
+21b0064  ldr    x0, [x8]
+21b0068  bl     #0x1b887cc
+21b006c  ldr    x8, [x20, #0x40]
+21b0070  cbz    x8, #0x21b03b0
+21b0074  mov    x2, x0
+21b0078  cbz    x0, #0x21b03b0
+21b007c  ldr    w9, [x2, #0x18]
+21b0080  cbz    w9, #0x21b03b4
+21b0084  ldr    q0, [x8, #0x10]
+21b0088  str    q0, [x2, #0x20]
+21b008c  ldr    x8, [x20, #0x40]
+21b0090  cbz    x8, #0x21b03b0
+21b0094  cmp    w9, #1
+21b0098  b.ls   #0x21b03b4
+21b009c  ldr    q0, [x8, #0x10]
+21b00a0  str    q0, [x2, #0x30]
+21b00a4  cbz    x21, #0x21b03b0
+21b00a8  ldr    x8, [x21]
+21b00ac  mov    w1, #0xa
+21b00b0  mov    x0, x21
+21b00b4  ldp    x9, x3, [x8, #0x1a8]
+21b00b8  blr    x9
+21b00bc  b      #0x21b0268
+21b00c0  cmp    w21, #0x12
+21b00c4  b.eq   #0x21b0278
+21b00c8  mov    w8, #0x2718
+21b00cc  cmp    w21, w8
+21b00d0  b.ne   #0x21b0158
+21b00d4  adrp   x8, #0x41d1000
+21b00d8  ldr    x8, [x8, #0x470]
+21b00dc  add    x1, sp, #0x18
+21b00e0  mov    x0, x20
+21b00e4  ldr    x2, [x8]
+21b00e8  bl     #0x24e8128
+21b00ec  tbz    w0, #0, #0x21b02e4
+21b00f0  ldr    x8, [sp, #0x18]
+21b00f4  cbz    x8, #0x21b03b0
+21b00f8  ldr    x9, [x19, #0x20]
+21b00fc  cbz    x9, #0x21b03b0
+21b0100  ldr    w21, [x8, #0x10]
+21b0104  ldr    w8, [x9, #0xa0]
+21b0108  cmp    w8, w21
+21b010c  b.eq   #0x21b0268
+21b0110  adrp   x19, #0x44fc000
+21b0114  ldrb   w8, [x19, #0xa90]
+21b0118  cbnz   w8, #0x21b0130
+21b011c  adrp   x0, #0x41ca000
+21b0120  ldr    x0, [x0, #0x578]
+21b0124  bl     #0x1b886e8
+21b0128  mov    w8, #1
+21b012c  strb   w8, [x19, #0xa90]
+21b0130  adrp   x8, #0x41ca000
+21b0134  ldr    x8, [x8, #0x578]
+21b0138  ldr    x8, [x8]
+21b013c  ldr    x8, [x8, #0xb8]
+21b0140  ldr    x0, [x8, #0x10]
+21b0144  cbz    x0, #0x21b03b0
+21b0148  mov    w2, #1
+21b014c  mov    w1, w21
+21b0150  bl     #0x21a84f4  ; -> AvatarMakerManager.ChangeSpineType
+21b0154  b      #0x21b0398
+21b0158  mov    x0, x19
+21b015c  mov    w1, w21
+21b0160  mov    x2, xzr
+21b0164  bl     #0x21aaf74  ; -> AvatarMakerAvatarManagerBase.RecordSkinChangeForHistory
+21b0168  adrp   x8, #0x41ae000
+21b016c  ldr    x23, [x19, #0x20]
+21b0170  ldr    x22, [x20, #0x28]
+21b0174  ldr    x8, [x8, #0x6d8]
+21b0178  ldr    x0, [x8]
+21b017c  bl     #0x1b88970
+21b0180  adrp   x8, #0x41d1000
+21b0184  ldr    x8, [x8, #0x588]
+21b0188  mov    x1, x19
+21b018c  mov    x3, xzr
+21b0190  mov    x24, x0
+21b0194  ldr    x2, [x8]
+21b0198  bl     #0x28802a0
+21b019c  cbz    x23, #0x21b03b0
+21b01a0  ldr    x8, [x23]
+21b01a4  mov    x0, x23
+21b01a8  mov    w1, w21
+21b01ac  mov    x2, x22
+21b01b0  ldp    x9, x5, [x8, #0x178]
+21b01b4  mov    x3, x24
+21b01b8  mov    w4, wzr
+21b01bc  blr    x9
+21b01c0  adrp   x22, #0x44fc000
+21b01c4  ldrb   w8, [x22, #0xa90]
+21b01c8  cbnz   w8, #0x21b01e0
+21b01cc  adrp   x0, #0x41ca000
+21b01d0  ldr    x0, [x0, #0x578]
+21b01d4  bl     #0x1b886e8
+21b01d8  mov    w8, #1
+21b01dc  strb   w8, [x22, #0xa90]
+21b01e0  adrp   x8, #0x41ca000
+21b01e4  ldr    x8, [x8, #0x578]
+21b01e8  ldr    x8, [x8]
+21b01ec  ldr    x8, [x8, #0xb8]
+21b01f0  ldr    x8, [x8, #0x10]
+21b01f4  cbz    x8, #0x21b03b0
+21b01f8  ldr    x8, [x8, #0x50]
+21b01fc  cbz    x8, #0x21b03b0
+21b0200  ldr    x0, [x8, #0x30]  ; type <>c__DisplayClass32_0
+21b0204  cbz    x0, #0x21b03b0
+21b0208  mov    w1, w21
+21b020c  mov    x2, xzr
+21b0210  bl     #0x21bcefc  ; -> AvatarMakerColorsManager.AnimateColorsInIfNeeded
+21b0214  b      #0x21b0268
+21b0218  adrp   x8, #0x41d1000
+21b021c  ldr    x8, [x8, #0x468]
+21b0220  add    x1, sp, #8
+21b0224  mov    x0, x20
+21b0228  ldr    x2, [x8]
+21b022c  bl     #0x24e8128
+21b0230  tbz    w0, #0, #0x21b031c
+21b0234  ldr    x8, [sp, #8]
+21b0238  cbz    x8, #0x21b03b0
+21b023c  ldr    w21, [x8, #0x10]
+21b0240  mov    x0, x19
+21b0244  bl     #0x21a8394  ; -> AvatarMakerAvatarManagerBase.RecordAvatarRebuildForHistory
+21b0248  ldr    x0, [x19, #0x20]
+21b024c  cbz    x0, #0x21b03b0
+21b0250  mov    w1, w21
+21b0254  mov    x2, xzr
+21b0258  bl     #0x218c550  ; -> AvatarSpineSkinsManagerBase.SetSizeType
+21b025c  mov    x0, x19
+21b0260  mov    w1, w21
+21b0264  bl     #0x21ab7d8  ; -> AvatarMakerAvatarManagerBase.ScaleToSizeType
+21b0268  mov    x0, x19
+21b026c  mov    x1, x20
+21b0270  bl     #0x21aaa58  ; -> AvatarMakerAvatarManagerBase.OnThumbClick
+21b0274  b      #0x21b0398
+21b0278  adrp   x8, #0x41d1000
+21b027c  ldr    x8, [x8, #0x500]
+21b0280  mov    x1, sp
+21b0284  mov    x0, x20
+21b0288  ldr    x2, [x8]
+21b028c  bl     #0x24e8128
+21b0290  tbz    w0, #0, #0x21b0354
+21b0294  ldr    x8, [sp]
+21b0298  cbz    x8, #0x21b03b0
+21b029c  adrp   x20, #0x44fc000
+21b02a0  ldrb   w9, [x20, #0xa90]
+21b02a4  ldr    x19, [x8, #0x10]
+21b02a8  cbnz   w9, #0x21b02c0
+21b02ac  adrp   x0, #0x41ca000
+21b02b0  ldr    x0, [x0, #0x578]
+21b02b4  bl     #0x1b886e8
+21b02b8  mov    w8, #1
+21b02bc  strb   w8, [x20, #0xa90]
+21b02c0  adrp   x8, #0x41ca000
+21b02c4  ldr    x8, [x8, #0x578]
+21b02c8  ldr    x8, [x8]
+21b02cc  ldr    x8, [x8, #0xb8]
+21b02d0  ldr    x0, [x8, #0x10]
+21b02d4  cbz    x0, #0x21b03b0
+21b02d8  mov    x1, x19
+21b02dc  bl     #0x21a8b1c  ; -> AvatarMakerManager.ChangeBreedType
+21b02e0  b      #0x21b0398
+21b02e4  mov    x0, x19
+21b02e8  mov    x1, xzr
+21b02ec  bl     #0x3cc84e4
+21b02f0  adrp   x8, #0x41ac000
+21b02f4  ldr    x8, [x8, #0xae8]
+21b02f8  mov    x19, x0
+21b02fc  ldr    x8, [x8]
+21b0300  ldr    w9, [x8, #0xe0]
+21b0304  cbnz   w9, #0x21b0310
+21b0308  mov    x0, x8
+21b030c  bl     #0x1b8885c
+21b0310  adrp   x8, #0x41d1000
+21b0314  ldr    x8, [x8, #0x480]  ; "SpineType property was not found!"
+21b0318  b      #0x21b0388
+21b031c  mov    x0, x19
+21b0320  mov    x1, xzr
+21b0324  bl     #0x3cc84e4
+21b0328  adrp   x8, #0x41ac000
+21b032c  ldr    x8, [x8, #0xae8]
+21b0330  mov    x19, x0
+21b0334  ldr    x8, [x8]
+21b0338  ldr    w9, [x8, #0xe0]
+21b033c  cbnz   w9, #0x21b0348
+21b0340  mov    x0, x8
+21b0344  bl     #0x1b8885c
+21b0348  adrp   x8, #0x41d1000
+21b034c  ldr    x8, [x8, #0x478]  ; "SizeType property was not found!"
+21b0350  b      #0x21b0388
+21b0354  mov    x0, x19
+21b0358  mov    x1, xzr
+21b035c  bl     #0x3cc84e4
+21b0360  adrp   x8, #0x41ac000
+21b0364  ldr    x8, [x8, #0xae8]
+21b0368  mov    x19, x0
+21b036c  ldr    x8, [x8]
+21b0370  ldr    w9, [x8, #0xe0]
+21b0374  cbnz   w9, #0x21b0380
+21b0378  mov    x0, x8
+21b037c  bl     #0x1b8885c
+21b0380  adrp   x8, #0x41d1000
+21b0384  ldr    x8, [x8, #0x508]  ; "breedProperty property was not found!"
+21b0388  ldr    x0, [x8]
+21b038c  mov    x1, x19
+21b0390  mov    x2, xzr
+21b0394  bl     #0x3ca5c90
+21b0398  ldp    x20, x19, [sp, #0x40]
+21b039c  ldp    x22, x21, [sp, #0x30]
+21b03a0  ldp    x24, x23, [sp, #0x20]
+21b03a4  ldr    x30, [sp, #0x10]
+21b03a8  add    sp, sp, #0x50
+21b03ac  ret    
+21b03b0  bl     #0x1b88980
+21b03b4  bl     #0x1b88988
