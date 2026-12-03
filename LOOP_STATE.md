@@ -1,5 +1,19 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #104: os 378 itens "unique" de D4 agrupados por palavra-chave do nome (2026-12-02)
+Pedido do usuário: documentar a entrada anterior e seguir pra próxima tarefa leve. Era exatamente o
+que a entrada anterior deixou registrado como próximo passo ("categorização por palavra-chave ...
+não foi feita aqui pra não misturar duas análises num commit só").
+
+`tools/classify_unique_missing_items.py` (10 testes) agrupa os 378 nomes únicos de verdade (depois
+do refino anterior) em 7 categorias por palavra-chave (mesma técnica/limite honesto de
+`tools/classify_uncovered_scenes.py` pra #106 - agrupa pra priorizar, não decide mecanismo):
+**cozinha/comida 145** (38%, dominante - talheres, tempero, utensílio de padaria/cozinha/bar),
+**outros 66** (18%, sem palavra-chave reconhecida), **brinquedo/lazer 51**, **higiene 50**,
+**bolsa/mochila 22**, **pet shop 21**, **oficina/documento 17**, **médico 6**. Saída:
+`out/recon/unique_missing_items_classification.json` (cada item com cenário/id/nome, pra rastrear
+de volta). Não resolve causa nem decide prioridade de implementação - só mede.
+
 ## #104: 41 dos 419 itens "single" de D4 também são clutter repetido, só sem o sufixo "(N)" (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Memória baixa nesta sessão (swap quase cheio) bloqueia
 qualquer coisa com UnityPy/binário de novo (ver entrada anterior) - voltei pro JSON já extraído.
