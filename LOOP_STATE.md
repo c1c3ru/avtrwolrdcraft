@@ -1,5 +1,25 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## CORREÇÃO da entrada "Processo: PR mesclada antes de eu parar de empurrar commits" (2026-12-02): o bloqueio de root/relocate já foi resolvido (2026-12-03)
+Pedido do usuário: checar se o LOOP_STATE atual precisa de atualização. A entrada abaixo registrava
+dois pendentes que **já não são verdade**:
+
+1. **`root` desatualizado da fila** (`/home/deppi/avtrwolrdcraft`, bloqueava `claim`/`configure`
+   neste host): resolvido pela PR #122 (`recon-queue-relocate-c1c3ru`, mesclada 2026-12-03 10:39
+   UTC) - `tools/recon_queue.py relocate` rodou depois de hash-verificar os 249 refs únicos dos 79
+   `done`/1 `review` contra os arquivos reais desta máquina (todos bateram, incluindo
+   `T025/METHOD/5fe1bb4a25183678`). `reports/recon/tasks.json["root"]` hoje é
+   `/home/c1c3ru/avtrwolrdcraft`, confirmado lendo o arquivo direto.
+2. **"Outra sessão tem trabalho real não commitado"** (T020/CLASS, T026, T032, T042): também não
+   existe mais - `git status` hoje não mostra nenhum desses arquivos como modificado/untracked
+   (só 2 arquivos de clothing e 3 pastas `__pycache__` pré-existentes, sem relação). Foi commitado
+   em algum momento entre 2026-12-02 e agora - não fui eu quem fez esse commit específico nesta
+   sessão, só confirmei que a pendência está fechada.
+
+Não apago a entrada original (mantém o histórico de como o bloqueio foi diagnosticado), só fecho a
+pendência com esta nota, igual ao padrão já usado nas correções acima (#99/#104).
+
+
 ## #99: resolvida a pendência "2.925/2.159 não reconcilia" - os dois números do plano estavam certos NA ÉPOCA, só desatualizados (2026-12-03)
 Pedido do usuário: `/loop` autônomo. Fechando a pendência deixada aberta há 2 ciclos (e que a
 entrada de retração de ontem ainda citava como "continua aberta, não decorre disso").
