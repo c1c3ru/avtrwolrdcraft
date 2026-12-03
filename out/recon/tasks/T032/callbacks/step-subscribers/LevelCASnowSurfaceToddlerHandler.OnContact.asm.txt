@@ -1,0 +1,108 @@
+2043318  str    x30, [sp, #-0x30]!
+204331c  stp    x22, x21, [sp, #0x10]
+2043320  stp    x20, x19, [sp, #0x20]
+2043324  adrp   x22, #0x44fc000
+2043328  ldrb   w8, [x22, #0x4f6]
+204332c  mov    x21, x2
+2043330  mov    x19, x1
+2043334  mov    x20, x0
+2043338  tbnz   w8, #0, #0x20433a4
+204333c  adrp   x0, #0x41ac000
+2043340  ldr    x0, [x0, #0xb88]  ; type PazuCore.SoundManager
+2043344  bl     #0x1b886e8
+2043348  adrp   x0, #0x41c7000
+204334c  ldr    x0, [x0, #0x3f0]  ; "Toddler_Walk_In_Snow_1"
+2043350  bl     #0x1b886e8
+2043354  adrp   x0, #0x41c5000
+2043358  ldr    x0, [x0, #0x8d0]  ; "Particle_Snowy_Single_Footprint_02"
+204335c  bl     #0x1b886e8
+2043360  adrp   x0, #0x41c7000
+2043364  ldr    x0, [x0, #0x3f8]  ; "Toddler_Crawl_In_Snow_1"
+2043368  bl     #0x1b886e8
+204336c  adrp   x0, #0x41c7000
+2043370  ldr    x0, [x0, #0x400]  ; "Particle_Snowy_Footprints_06"
+2043374  bl     #0x1b886e8
+2043378  adrp   x0, #0x41ad000
+204337c  ldr    x0, [x0, #0xc00]  ; "_"
+2043380  bl     #0x1b886e8
+2043384  adrp   x0, #0x41c7000
+2043388  ldr    x0, [x0, #0x408]  ; "Toddler_Crawl_In_Snow_2"
+204338c  bl     #0x1b886e8
+2043390  adrp   x0, #0x41c7000
+2043394  ldr    x0, [x0, #0x410]  ; "Toddler_Walk_In_Snow_2"
+2043398  bl     #0x1b886e8
+204339c  mov    w8, #1
+20433a0  strb   w8, [x22, #0x4f6]
+20433a4  cbz    x21, #0x20434c4
+20433a8  ldr    x8, [x21, #0x10]
+20433ac  cbz    x8, #0x20434c4
+20433b0  ldr    x0, [x8, #0x10]
+20433b4  cbz    x0, #0x20434c4
+20433b8  adrp   x8, #0x41ad000
+20433bc  ldr    x8, [x8, #0xc00]  ; "_"
+20433c0  mov    x2, xzr
+20433c4  ldr    x1, [x8]
+20433c8  bl     #0x31e41b0
+20433cc  tbnz   w0, #0, #0x20434b4
+20433d0  ldr    x8, [x20]
+20433d4  mov    x0, x20
+20433d8  mov    x1, x19
+20433dc  ldr    x9, [x8, #0x3a8]
+20433e0  ldr    x2, [x8, #0x3b0]
+20433e4  blr    x9
+20433e8  tbz    w0, #0, #0x20434b4
+20433ec  ldr    w8, [x20, #0x84]
+20433f0  cmp    w8, #2
+20433f4  b.lt   #0x2043400
+20433f8  mov    w8, wzr
+20433fc  str    wzr, [x20, #0x84]
+2043400  cbz    x19, #0x20434c4
+2043404  adrp   x9, #0x41ac000
+2043408  ldr    x9, [x9, #0xb88]  ; type PazuCore.SoundManager
+204340c  ldr    x9, [x9]
+2043410  ldr    x9, [x9, #0xb8]
+2043414  ldr    x0, [x9]
+2043418  cbz    x0, #0x20434c4
+204341c  ldr    w9, [x19, #0x440]
+2043420  adrp   x10, #0x41c7000
+2043424  adrp   x11, #0x41c7000
+2043428  adrp   x12, #0x41c7000
+204342c  adrp   x13, #0x41c7000
+2043430  ldr    x10, [x10, #0x3f8]  ; "Toddler_Crawl_In_Snow_1"
+2043434  ldr    x11, [x11, #0x3f0]  ; "Toddler_Walk_In_Snow_1"
+2043438  ldr    x12, [x12, #0x408]  ; "Toddler_Crawl_In_Snow_2"
+204343c  ldr    x13, [x13, #0x410]  ; "Toddler_Walk_In_Snow_2"
+2043440  cmp    w9, #1
+2043444  csel   x9, x11, x10, eq
+2043448  fmov   s0, #1.00000000
+204344c  csel   x10, x13, x12, eq
+2043450  cmp    w8, #0
+2043454  csel   x8, x9, x10, eq
+2043458  ldr    x1, [x8]
+204345c  fmov   s1, #1.00000000
+2043460  mov    w2, wzr
+2043464  mov    w3, wzr
+2043468  mov    w4, wzr
+204346c  mov    w5, wzr
+2043470  mov    x6, xzr
+2043474  bl     #0x1caea7c  ; -> SoundManager.Play
+2043478  ldr    w8, [x20, #0x84]
+204347c  adrp   x9, #0x41c5000
+2043480  adrp   x10, #0x41c7000
+2043484  ldr    x9, [x9, #0x8d0]  ; "Particle_Snowy_Single_Footprint_02"
+2043488  ldr    x10, [x10, #0x400]  ; "Particle_Snowy_Footprints_06"
+204348c  add    w8, w8, #1
+2043490  str    w8, [x20, #0x84]
+2043494  ldr    x2, [x9]
+2043498  ldr    x3, [x10]
+204349c  mov    x0, x20
+20434a0  mov    x1, x19
+20434a4  ldp    x20, x19, [sp, #0x20]
+20434a8  ldp    x22, x21, [sp, #0x10]
+20434ac  ldr    x30, [sp], #0x30
+20434b0  b      #0x20434c8  ; -> LevelCASnowSurfaceToddlerHandler.AddFootPrint
+20434b4  ldp    x20, x19, [sp, #0x20]
+20434b8  ldp    x22, x21, [sp, #0x10]
+20434bc  ldr    x30, [sp], #0x30
+20434c0  ret    
+20434c4  bl     #0x1b88980

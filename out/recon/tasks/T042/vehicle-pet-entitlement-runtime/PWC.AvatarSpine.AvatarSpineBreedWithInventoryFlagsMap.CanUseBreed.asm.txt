@@ -1,0 +1,85 @@
+216b8b0  sub    sp, sp, #0x40
+216b8b4  str    x30, [sp, #0x10]
+216b8b8  stp    x22, x21, [sp, #0x20]
+216b8bc  stp    x20, x19, [sp, #0x30]
+216b8c0  adrp   x22, #0x44fd000
+216b8c4  adrp   x21, #0x41ce000
+216b8c8  ldrb   w8, [x22, #0xf6]
+216b8cc  ldr    x21, [x21, #0x2b0]
+216b8d0  mov    x19, x1
+216b8d4  mov    w20, w0
+216b8d8  tbnz   w8, #0, #0x216b914
+216b8dc  adrp   x0, #0x41ce000
+216b8e0  ldr    x0, [x0, #0x2b0]
+216b8e4  bl     #0x1b886e8
+216b8e8  adrp   x0, #0x41cf000
+216b8ec  ldr    x0, [x0, #0x9a8]
+216b8f0  bl     #0x1b886e8
+216b8f4  adrp   x0, #0x41cf000
+216b8f8  ldr    x0, [x0, #0x9b0]
+216b8fc  bl     #0x1b886e8
+216b900  adrp   x0, #0x41ad000
+216b904  ldr    x0, [x0, #0x7b8]  ; type PWC.Inventory.InventoryManager
+216b908  bl     #0x1b886e8
+216b90c  mov    w8, #1
+216b910  strb   w8, [x22, #0xf6]
+216b914  ldr    x0, [x21]
+216b918  str    xzr, [sp, #0x18]
+216b91c  str    wzr, [sp, #0xc]
+216b920  ldr    w8, [x0, #0xe0]
+216b924  cbnz   w8, #0x216b930
+216b928  bl     #0x1b8885c
+216b92c  ldr    x0, [x21]
+216b930  ldr    x8, [x0, #0xb8]  ; "Hat"
+216b934  ldr    x0, [x8]
+216b938  cbz    x0, #0x216ba00
+216b93c  adrp   x8, #0x41cf000
+216b940  ldr    x8, [x8, #0x9a8]
+216b944  add    x2, sp, #0x18
+216b948  mov    w1, w20
+216b94c  ldr    x3, [x8]
+216b950  bl     #0x28b33a4
+216b954  tbz    w0, #0, #0x216b9e4
+216b958  ldr    x0, [sp, #0x18]
+216b95c  cbz    x0, #0x216ba00
+216b960  adrp   x8, #0x41cf000
+216b964  ldr    x8, [x8, #0x9b0]
+216b968  add    x2, sp, #0xc
+216b96c  mov    x1, x19
+216b970  ldr    x3, [x8]
+216b974  bl     #0x28f81f8
+216b978  tbz    w0, #0, #0x216b9e4
+216b97c  adrp   x19, #0x41ad000
+216b980  ldr    x19, [x19, #0x7b8]  ; type PWC.Inventory.InventoryManager
+216b984  ldr    x0, [x19]
+216b988  ldr    w8, [x0, #0xe0]
+216b98c  cbnz   w8, #0x216b994
+216b990  bl     #0x1b8885c
+216b994  adrp   x20, #0x44f9000
+216b998  ldrb   w8, [x20, #0xbbd]
+216b99c  cbnz   w8, #0x216b9b4
+216b9a0  adrp   x0, #0x41ad000
+216b9a4  ldr    x0, [x0, #0x7b8]  ; type PWC.Inventory.InventoryManager
+216b9a8  bl     #0x1b886e8
+216b9ac  mov    w8, #1
+216b9b0  strb   w8, [x20, #0xbbd]
+216b9b4  ldr    x0, [x19]
+216b9b8  ldr    w8, [x0, #0xe0]
+216b9bc  cbnz   w8, #0x216b9c8
+216b9c0  bl     #0x1b8885c
+216b9c4  ldr    x0, [x19]
+216b9c8  ldr    x8, [x0, #0xb8]  ; "Hat"
+216b9cc  ldr    x0, [x8, #8]
+216b9d0  cbz    x0, #0x216ba00
+216b9d4  ldr    w1, [sp, #0xc]
+216b9d8  mov    x2, xzr
+216b9dc  bl     #0x2139ff0  ; -> InventoryManager.ContainsFlagType
+216b9e0  b      #0x216b9e8
+216b9e4  mov    w0, #1
+216b9e8  ldp    x20, x19, [sp, #0x30]
+216b9ec  ldp    x22, x21, [sp, #0x20]
+216b9f0  ldr    x30, [sp, #0x10]
+216b9f4  and    w0, w0, #1
+216b9f8  add    sp, sp, #0x40
+216b9fc  ret    
+216ba00  bl     #0x1b88980

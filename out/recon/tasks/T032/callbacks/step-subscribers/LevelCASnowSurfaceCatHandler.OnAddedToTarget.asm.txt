@@ -1,0 +1,84 @@
+1f3b52c  stp    x30, x21, [sp, #-0x20]!
+1f3b530  stp    x20, x19, [sp, #0x10]
+1f3b534  adrp   x21, #0x44fb000
+1f3b538  ldrb   w8, [x21, #0x983]
+1f3b53c  mov    x20, x1
+1f3b540  mov    x19, x0
+1f3b544  tbnz   w8, #0, #0x1f3b58c
+1f3b548  adrp   x0, #0x41c1000
+1f3b54c  ldr    x0, [x0, #0x90]
+1f3b550  bl     #0x1b886e8
+1f3b554  adrp   x0, #0x41b8000
+1f3b558  ldr    x0, [x0, #0xda0]
+1f3b55c  bl     #0x1b886e8
+1f3b560  adrp   x0, #0x41c1000
+1f3b564  ldr    x0, [x0, #0x98]
+1f3b568  bl     #0x1b886e8
+1f3b56c  adrp   x0, #0x41c1000
+1f3b570  ldr    x0, [x0, #0xa0]
+1f3b574  bl     #0x1b886e8
+1f3b578  adrp   x0, #0x41ad000
+1f3b57c  ldr    x0, [x0, #0x870]  ; type Game.Level.LevelCat
+1f3b580  bl     #0x1b886e8
+1f3b584  mov    w8, #1
+1f3b588  strb   w8, [x21, #0x983]
+1f3b58c  mov    x0, x19
+1f3b590  mov    x1, x20
+1f3b594  mov    x2, xzr
+1f3b598  bl     #0x239a798  ; -> LevelCAHandlerBase.OnAddedToTarget
+1f3b59c  cbz    x20, #0x1f3b5d8
+1f3b5a0  adrp   x8, #0x41ad000
+1f3b5a4  ldr    x8, [x8, #0x870]  ; type Game.Level.LevelCat
+1f3b5a8  ldr    x9, [x20]
+1f3b5ac  ldr    x8, [x8]
+1f3b5b0  ldrb   w11, [x9, #0x130]
+1f3b5b4  ldrb   w10, [x8, #0x130]
+1f3b5b8  cmp    w11, w10
+1f3b5bc  b.lo   #0x1f3b5d8
+1f3b5c0  ldr    x9, [x9, #0xc8]
+1f3b5c4  add    x9, x9, x10, lsl #3
+1f3b5c8  ldur   x9, [x9, #-8]
+1f3b5cc  cmp    x9, x8
+1f3b5d0  csel   x20, x20, xzr, eq
+1f3b5d4  b.eq   #0x1f3b5e4
+1f3b5d8  ldp    x20, x19, [sp, #0x10]
+1f3b5dc  ldp    x30, x21, [sp], #0x20
+1f3b5e0  ret    
+1f3b5e4  mov    x0, x19
+1f3b5e8  str    x20, [x0, #0x88]!
+1f3b5ec  mov    x1, x20
+1f3b5f0  bl     #0x1b88694
+1f3b5f4  adrp   x8, #0x41b8000
+1f3b5f8  ldr    x8, [x8, #0xda0]
+1f3b5fc  ldr    x0, [x8]
+1f3b600  bl     #0x1b88970
+1f3b604  adrp   x8, #0x41c1000
+1f3b608  ldr    x8, [x8, #0xa0]
+1f3b60c  mov    x1, x19
+1f3b610  mov    x3, xzr
+1f3b614  mov    x21, x0
+1f3b618  ldr    x2, [x8]
+1f3b61c  bl     #0x2889574
+1f3b620  cbz    x20, #0x1f3b678
+1f3b624  mov    x0, x20
+1f3b628  mov    x1, x21
+1f3b62c  mov    x2, xzr
+1f3b630  bl     #0x206aa5c  ; -> DragDropItemBase.add_OnBeginDragAction
+1f3b634  adrp   x8, #0x41c1000
+1f3b638  ldr    x8, [x8, #0x90]
+1f3b63c  ldr    x0, [x8]
+1f3b640  bl     #0x1b88970
+1f3b644  adrp   x8, #0x41c1000
+1f3b648  ldr    x8, [x8, #0x98]
+1f3b64c  mov    x1, x19
+1f3b650  mov    x3, xzr
+1f3b654  mov    x21, x0
+1f3b658  ldr    x2, [x8]
+1f3b65c  bl     #0x2889574
+1f3b660  mov    x0, x20
+1f3b664  ldp    x20, x19, [sp, #0x10]
+1f3b668  mov    x1, x21
+1f3b66c  mov    x2, xzr
+1f3b670  ldp    x30, x21, [sp], #0x20
+1f3b674  b      #0x2264678  ; -> LevelAnimal.add_OnStepContact
+1f3b678  bl     #0x1b88980

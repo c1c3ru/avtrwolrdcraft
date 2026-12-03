@@ -22,9 +22,14 @@ namespace AvatarWorld.Core.Avatar
         public static readonly LocomotionConfig Toddler = new LocomotionConfig
             { StartWalkSpeed = 0.06f, StopSpeed = 0.006f, RunEnterSpeed = float.PositiveInfinity, RunExitSpeed = 6f, CanEnterRun = false };
 
-        /// <summary>LevelAnimal.OnMovement (0x2265194): 0.06 / 0.006 / 18.0 / 6.0; Run exige HasRunningAnimations.</summary>
+        /// <summary>LevelAnimal.OnMovement: o ramo Run existe, mas HasRunningAnimations retorna false nas famílias recuperadas.</summary>
         public static readonly LocomotionConfig Animal = new LocomotionConfig
-            { StartWalkSpeed = 0.06f, StopSpeed = 0.006f, RunEnterSpeed = 18f, RunExitSpeed = 6f, CanEnterRun = true };
+            { StartWalkSpeed = 0.06f, StopSpeed = 0.006f, RunEnterSpeed = 18f, RunExitSpeed = 6f, CanEnterRun = false };
+
+        /// <summary>Baby e tipos sem ciclos animados são arrastados pela base física e mantêm a animação de repouso.</summary>
+        public static readonly LocomotionConfig NonLocomoting = new LocomotionConfig
+            { StartWalkSpeed = float.PositiveInfinity, StopSpeed = 0f, RunEnterSpeed = float.PositiveInfinity,
+              RunExitSpeed = float.PositiveInfinity, CanEnterRun = false };
 
         /// <summary>
         /// LevelCharacterAnimator.OnMovement (0x22a1570): mesmos 0.06 / 0.006 / 6.0 do Toddler. Dentro de OnMovement nao ha

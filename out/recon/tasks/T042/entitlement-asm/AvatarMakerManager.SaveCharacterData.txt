@@ -1,0 +1,37 @@
+21a7c94  stp    x30, x21, [sp, #-0x20]!
+21a7c98  stp    x20, x19, [sp, #0x10]
+21a7c9c  adrp   x21, #0x44fd000
+21a7ca0  adrp   x20, #0x41ac000
+21a7ca4  ldrb   w8, [x21, #0x2c2]
+21a7ca8  ldr    x20, [x20, #0xbb8]  ; type UnityEngine.Object
+21a7cac  mov    x19, x0
+21a7cb0  tbnz   w8, #0, #0x21a7cc8
+21a7cb4  adrp   x0, #0x41ac000
+21a7cb8  ldr    x0, [x0, #0xbb8]  ; type UnityEngine.Object
+21a7cbc  bl     #0x1b886e8
+21a7cc0  mov    w8, #1
+21a7cc4  strb   w8, [x21, #0x2c2]
+21a7cc8  ldr    x0, [x20]
+21a7ccc  ldr    x20, [x19, #0x58]
+21a7cd0  ldr    w8, [x0, #0xe0]
+21a7cd4  cbnz   w8, #0x21a7cdc
+21a7cd8  bl     #0x1b8885c
+21a7cdc  mov    x0, x20
+21a7ce0  mov    x1, xzr
+21a7ce4  mov    x2, xzr
+21a7ce8  bl     #0x3ccb8d8
+21a7cec  tbz    w0, #0, #0x21a7cfc
+21a7cf0  ldp    x20, x19, [sp, #0x10]
+21a7cf4  ldp    x30, x21, [sp], #0x20
+21a7cf8  ret    
+21a7cfc  ldr    x8, [x19, #0x58]
+21a7d00  cbz    x8, #0x21a7d24
+21a7d04  ldr    x0, [x8, #0x20]
+21a7d08  cbz    x0, #0x21a7d24
+21a7d0c  ldr    x8, [x0]
+21a7d10  ldp    x20, x19, [sp, #0x10]
+21a7d14  ldr    x2, [x8, #0x318]
+21a7d18  ldr    x1, [x8, #0x320]
+21a7d1c  ldp    x30, x21, [sp], #0x20
+21a7d20  br     x2
+21a7d24  bl     #0x1b88980

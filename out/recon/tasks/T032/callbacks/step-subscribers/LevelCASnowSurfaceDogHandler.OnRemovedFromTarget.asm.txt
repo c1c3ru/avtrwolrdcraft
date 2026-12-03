@@ -1,0 +1,84 @@
+2020c94  stp    x30, x21, [sp, #-0x20]!
+2020c98  stp    x20, x19, [sp, #0x10]
+2020c9c  adrp   x21, #0x44fc000
+2020ca0  ldrb   w8, [x21, #0x341]
+2020ca4  mov    x20, x1
+2020ca8  mov    x19, x0
+2020cac  tbnz   w8, #0, #0x2020cf4
+2020cb0  adrp   x0, #0x41c1000
+2020cb4  ldr    x0, [x0, #0x90]
+2020cb8  bl     #0x1b886e8
+2020cbc  adrp   x0, #0x41b8000
+2020cc0  ldr    x0, [x0, #0xda0]
+2020cc4  bl     #0x1b886e8
+2020cc8  adrp   x0, #0x41c6000
+2020ccc  ldr    x0, [x0, #0x9a8]
+2020cd0  bl     #0x1b886e8
+2020cd4  adrp   x0, #0x41c6000
+2020cd8  ldr    x0, [x0, #0x9b0]
+2020cdc  bl     #0x1b886e8
+2020ce0  adrp   x0, #0x41ac000
+2020ce4  ldr    x0, [x0, #0xe68]  ; type Game.Level.LevelDog
+2020ce8  bl     #0x1b886e8
+2020cec  mov    w8, #1
+2020cf0  strb   w8, [x21, #0x341]
+2020cf4  mov    x0, x19
+2020cf8  mov    x1, x20
+2020cfc  mov    x2, xzr
+2020d00  bl     #0x239cc14  ; -> LevelCAHandlerBase.OnRemovedFromTarget
+2020d04  cbz    x20, #0x2020d40
+2020d08  adrp   x8, #0x41ac000
+2020d0c  ldr    x8, [x8, #0xe68]  ; type Game.Level.LevelDog
+2020d10  ldr    x9, [x20]
+2020d14  ldr    x8, [x8]
+2020d18  ldrb   w11, [x9, #0x130]
+2020d1c  ldrb   w10, [x8, #0x130]
+2020d20  cmp    w11, w10
+2020d24  b.lo   #0x2020d40
+2020d28  ldr    x9, [x9, #0xc8]
+2020d2c  add    x9, x9, x10, lsl #3
+2020d30  ldur   x9, [x9, #-8]
+2020d34  cmp    x9, x8
+2020d38  csel   x20, x20, xzr, eq
+2020d3c  b.eq   #0x2020d4c
+2020d40  ldp    x20, x19, [sp, #0x10]
+2020d44  ldp    x30, x21, [sp], #0x20
+2020d48  ret    
+2020d4c  adrp   x8, #0x41b8000
+2020d50  ldr    x8, [x8, #0xda0]
+2020d54  ldr    x0, [x8]
+2020d58  bl     #0x1b88970
+2020d5c  adrp   x8, #0x41c6000
+2020d60  ldr    x8, [x8, #0x9b0]
+2020d64  mov    x1, x19
+2020d68  mov    x3, xzr
+2020d6c  mov    x21, x0
+2020d70  ldr    x2, [x8]
+2020d74  bl     #0x2889574
+2020d78  cbz    x20, #0x2020de0
+2020d7c  mov    x0, x20
+2020d80  mov    x1, x21
+2020d84  mov    x2, xzr
+2020d88  bl     #0x206ab0c  ; -> DragDropItemBase.remove_OnBeginDragAction
+2020d8c  adrp   x8, #0x41c1000
+2020d90  ldr    x8, [x8, #0x90]
+2020d94  ldr    x0, [x8]
+2020d98  bl     #0x1b88970
+2020d9c  adrp   x8, #0x41c6000
+2020da0  ldr    x8, [x8, #0x9a8]
+2020da4  mov    x1, x19
+2020da8  mov    x3, xzr
+2020dac  mov    x21, x0
+2020db0  ldr    x2, [x8]
+2020db4  bl     #0x2889574
+2020db8  mov    x0, x20
+2020dbc  mov    x1, x21
+2020dc0  mov    x2, xzr
+2020dc4  bl     #0x226472c  ; -> LevelAnimal.remove_OnStepContact
+2020dc8  str    xzr, [x19, #0x88]!
+2020dcc  mov    x0, x19
+2020dd0  ldp    x20, x19, [sp, #0x10]
+2020dd4  mov    x1, xzr
+2020dd8  ldp    x30, x21, [sp], #0x20
+2020ddc  b      #0x1b88694
+2020de0  bl     #0x1b88980

@@ -31,6 +31,15 @@ Script: `out/recon/tasks/T020/node_tree_triage_2026-11-22.py`. Saída:
 | `type_stripped_from_release_il2cpp_metadata` | 20 | `Type "X" was not found in the IL2CPP metadata` — **confirmado (2026-11-22) que nenhuma das 20 existe no `out/cpp2il` decompilado**, e nem a própria string `"EditorApp"` aparece em lugar nenhum da árvore inteira (checagem sistemática, não amostra). Code stripping do Unity: classe nunca referenciada estaticamente, removida do binário shipado, mas o `MonoScript` serializado ficou apontando pro nome. **Todas as 20** são `PWC.EditorApp.*` — ferramental de editor/dev interno (painéis de login, busca, hierarquia, editor de nível), não parte do jogo jogável. **Irresolúvel de verdade** — não é "ainda não achei", é confirmado ausente do binário. |
 | `serialize_reference_ref_types_resolution` | 9 | **Diagnosticado em 2026-11-22.** Árvore de tipos gerada com sucesso, mas todas as 9 têm nós `ManagedReferencesRegistry`/`ReferencedObject` — usam `[SerializeReference]` do Unity (referência polimórfica). O tipo concreto de cada instância só é resolvido lendo o objeto de verdade contra `SerializedFile.ref_types` (metadado por arquivo serializado, comparação exata de classe/namespace/assembly em `get_ref_type_node`/equivalente nativo), não pela árvore estática do IL2CPP sozinha. Confirmado que `assetsfile` já é passado certinho pro `read_typetree` (`UnityPy.files.ObjectReader.read_typetree` já faz isso) — não é bug de parâmetro faltando. Tentativa de leitura real bloqueada 2x por OOM (ver `LOOP_STATE.md`, `out/recon/tasks/T020/serializeref_attempt1-oom.log`). Lista completa e notes: `out/recon/tasks/T020/node_tree_triage_2026-11-22.json`. |
 
+**Nota 2026-12-02:** o campo `scope.failure_cause` das 20 tarefas `type_stripped_*` em
+`reports/recon/tasks.json` (revisão 543) guarda `ValueError: Expected to read N bytes, but only
+read M bytes` - uma mensagem diferente da citada na linha acima (`Type "X" was not found in the
+IL2CPP metadata`). Checado contra 10 das 20 (todas `PWC.EditorApp.*`), não é inconsistência: são
+dois erros de etapas diferentes (geração da árvore de tipos vs. leitura do objeto de verdade), não
+revalidado qual vem primeiro nem se as duas sempre coexistem pra toda classe stripped. Não muda a
+conclusão da linha acima (classe ausente do binário, irresolúvel) - só registra a diferença pra
+quem for comparar os dois textos e achar contradição.
+
 Nenhuma categoria "não categorizada" restante — as 18 que antes tinham falha de geração de nó sem
 correlação automática foram checadas uma a uma (`out/recon/tasks/T020/node_tree_triage_2026-11-22.json`,
 rodada de 2026-11-22): 7 caíram em `type_stripped_*` (todas `PWC.EditorApp.*`) e 11 em
@@ -44,6 +53,12 @@ Essas duas já têm tarefas próprias na fila (`T020/CLASS/4cc86bcb4a623c07`, `r
 sessão só pra *carregar* o IL2CPP, antes de sequer gerar a árvore de tipos). Confirmado agora que a
 geração de árvore funciona para as duas (o bloqueio daquela sessão foi memória, não um problema
 estrutural da classe); a causa real de leitura é a mesma `[SerializeReference]` das outras 7.
+
+> **Nota 2026-12-02 (desatualizado, não corrigido retroativamente):** as duas tarefas acima mudaram
+> de estado desde então - `reports/recon/tasks.json` mostra **as duas como `done`** agora (uma
+> segunda tentativa decodificou `BWYWGiftData` de verdade; `DailyTasksData` já tinha evidência
+> pronta). Deixo o parágrafo original intacto, só registro que não reflete mais a fila atual -
+> confira `reports/recon/tasks.json` pelo estado vivo, não este doc, pra essas duas.
 
 ## Tentativa de capturar a mensagem nativa automaticamente (não funcionou)
 Tentei redirecionar o fd 1 (stdout) ao redor da chamada nativa pra capturar a mensagem de erro real
