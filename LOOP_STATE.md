@@ -1,5 +1,24 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #97: resolvido o "achado notável" da Indonésia - diálogo e framework são escopos independentes de verdade (2026-12-02)
+Pedido do usuário: `/loop` autônomo, ciclo auto-pausado. Delegado ao subagente `inventario` um
+levantamento de candidatos pra próxima tarefa leve (ele não tem Bash/`gh`, só Read/Grep/Glob - deu
+5 candidatos a partir de `LOOP_STATE.md`; o candidato 1 já estava resolvido pelas entradas mais
+recentes, que ele não viu). Peguei o candidato 2: a entrada de Localização (2026-12-02) deixou em
+aberto por que Indonésia/indonésio não aparece nos 26 países/19 idiomas de
+`LocalizationManager.supportedCountries`, mesmo com `AvatarSpeech` tendo `id-Indonesian` como 1 dos
+4 idiomas de diálogo.
+
+Confirmado por dados, não suposição: dos 4 idiomas do diálogo (`en`/`id`/`pt`/`es`,
+`out/recon/avatar_speech/character.json`), **3 têm contraparte exata no catálogo de framework**
+(`localizedText_en`/`_pt`/`_es` em `country_supported_languages.json`) - só `id` não tem nenhuma, e
+nenhum dos 26 países tem código de Indonésia (nem `ID` nem `360`, em país nenhum, checado um a um).
+Como os outros 3 idiomas do diálogo todos batem, a ausência de `id` é a exceção real, não um
+problema de leitura - evidência de que Indonésia é mercado só-diálogo (sem localização de
+UI/loja ainda), confirmando a cautela "não confundir um catálogo com o outro" da entrada anterior,
+em vez de deixar como pergunta aberta. `tools/compare_speech_and_framework_languages.py` (5
+testes) formaliza a checagem; saída em
+`out/recon/localization/speech_vs_framework_languages.json`.
 ## Processo: PR mesclada antes de eu parar de empurrar commits na mesma branch - de novo (2026-12-02)
 Pedido do usuário: acelerar/automatizar (delegar ao `inventario`, `/loop` autônomo, corrigir a fila
 formal). Ao tentar o `relocate` da fila descobri que **a PR #113 foi mesclada no commit
