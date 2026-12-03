@@ -1,0 +1,127 @@
+2139594  sub    sp, sp, #0x60
+2139598  str    x30, [sp, #0x20]
+213959c  stp    x24, x23, [sp, #0x30]
+21395a0  stp    x22, x21, [sp, #0x40]
+21395a4  stp    x20, x19, [sp, #0x50]
+21395a8  adrp   x21, #0x44fc000
+21395ac  ldrb   w8, [x21, #0xef3]
+21395b0  mov    x19, x1
+21395b4  mov    w20, w0
+21395b8  tbnz   w8, #0, #0x213960c
+21395bc  adrp   x0, #0x41bf000
+21395c0  ldr    x0, [x0, #0x658]
+21395c4  bl     #0x1b886e8
+21395c8  adrp   x0, #0x41ca000
+21395cc  ldr    x0, [x0, #0x578]
+21395d0  bl     #0x1b886e8
+21395d4  adrp   x0, #0x41ce000
+21395d8  ldr    x0, [x0, #0x2b0]
+21395dc  bl     #0x1b886e8
+21395e0  adrp   x0, #0x41b5000
+21395e4  ldr    x0, [x0, #0x488]
+21395e8  bl     #0x1b886e8
+21395ec  adrp   x0, #0x41c8000
+21395f0  ldr    x0, [x0, #0x5d0]
+21395f4  bl     #0x1b886e8
+21395f8  adrp   x0, #0x41b5000
+21395fc  ldr    x0, [x0, #0x440]  ; type PWC.Inventory.InventoryFlagType
+2139600  bl     #0x1b886e8
+2139604  mov    w8, #1
+2139608  strb   w8, [x21, #0xef3]
+213960c  adrp   x24, #0x44fc000
+2139610  adrp   x21, #0x41ca000
+2139614  adrp   x23, #0x41b5000
+2139618  adrp   x22, #0x41ce000
+213961c  ldrb   w8, [x24, #0xa8f]
+2139620  ldr    x21, [x21, #0x578]
+2139624  ldr    x23, [x23, #0x440]  ; type PWC.Inventory.InventoryFlagType
+2139628  ldr    x22, [x22, #0x2b0]
+213962c  str    xzr, [sp, #0x28]
+2139630  cbnz   w8, #0x2139648
+2139634  adrp   x0, #0x41ca000
+2139638  ldr    x0, [x0, #0x578]
+213963c  bl     #0x1b886e8
+2139640  mov    w8, #1
+2139644  strb   w8, [x24, #0xa8f]
+2139648  ldr    x8, [x21]
+213964c  mov    w9, #3
+2139650  add    x0, sp, #8
+2139654  mov    x1, xzr
+2139658  ldr    x8, [x8, #0xb8]
+213965c  str    w9, [x8, #0xc]
+2139660  ldr    x8, [x23]
+2139664  mov    x9, #-1
+2139668  str    w20, [sp, #0x18]
+213966c  stp    x8, x9, [sp, #8]
+2139670  bl     #0x338d9a0
+2139674  ldr    x8, [x21]
+2139678  mov    x1, x0
+213967c  ldr    x8, [x8, #0xb8]
+2139680  str    x0, [x8, #0x18]!
+2139684  mov    x0, x8
+2139688  bl     #0x1b88694
+213968c  ldr    x0, [x22]
+2139690  ldr    w8, [x0, #0xe0]
+2139694  cbnz   w8, #0x213969c
+2139698  bl     #0x1b8885c
+213969c  adrp   x22, #0x41b5000
+21396a0  ldr    x22, [x22, #0x488]
+21396a4  add    x2, sp, #0x28
+21396a8  mov    w0, #0x11
+21396ac  mov    w1, w20
+21396b0  mov    x3, xzr
+21396b4  bl     #0x216ba04  ; -> AvatarSpineBreedWithInventoryFlagsMap.TryGetBreedForFlag
+21396b8  tbz    w0, #0, #0x2139724
+21396bc  adrp   x23, #0x41c8000
+21396c0  ldr    x23, [x23, #0x5d0]
+21396c4  ldr    x20, [sp, #0x28]
+21396c8  ldr    x0, [x23]
+21396cc  ldr    w8, [x0, #0xe0]
+21396d0  cbnz   w8, #0x21396d8
+21396d4  bl     #0x1b8885c
+21396d8  adrp   x24, #0x44fc000
+21396dc  ldrb   w8, [x24, #0xf9e]
+21396e0  cbnz   w8, #0x21396f8
+21396e4  adrp   x0, #0x41c8000
+21396e8  ldr    x0, [x0, #0x5d0]
+21396ec  bl     #0x1b886e8
+21396f0  mov    w8, #1
+21396f4  strb   w8, [x24, #0xf9e]
+21396f8  ldr    x0, [x23]
+21396fc  ldr    w8, [x0, #0xe0]
+2139700  cbnz   w8, #0x213970c
+2139704  bl     #0x1b8885c
+2139708  ldr    x0, [x23]
+213970c  ldr    x8, [x0, #0xb8]
+2139710  mov    x1, x20
+2139714  str    x20, [x8]
+2139718  ldr    x8, [x23]
+213971c  ldr    x0, [x8, #0xb8]
+2139720  bl     #0x1b88694
+2139724  ldr    x0, [x22]
+2139728  adrp   x20, #0x41bf000
+213972c  ldr    w8, [x0, #0xe0]
+2139730  ldr    x20, [x20, #0x658]
+2139734  cbnz   w8, #0x213973c
+2139738  bl     #0x1b8885c
+213973c  mov    x0, xzr
+2139740  bl     #0x2170384  ; -> AvatarSpineDataManager.GetNewMakerID
+2139744  ldr    x8, [x21]
+2139748  ldr    x8, [x8, #0xb8]
+213974c  str    w0, [x8]
+2139750  ldr    x0, [x20]
+2139754  ldr    w8, [x0, #0xe0]
+2139758  cbnz   w8, #0x2139760
+213975c  bl     #0x1b8885c
+2139760  mov    x0, xzr
+2139764  bl     #0x219a5d4  ; -> AvatarMakerLobbyManager.GetMakerSceneName
+2139768  mov    x1, x0
+213976c  str    x0, [x19]
+2139770  mov    x0, x19
+2139774  bl     #0x1b88694
+2139778  ldp    x20, x19, [sp, #0x50]
+213977c  ldp    x22, x21, [sp, #0x40]
+2139780  ldp    x24, x23, [sp, #0x30]
+2139784  ldr    x30, [sp, #0x20]
+2139788  add    sp, sp, #0x60
+213978c  ret    

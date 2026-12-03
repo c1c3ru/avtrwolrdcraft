@@ -1,0 +1,113 @@
+2020de4  str    x30, [sp, #-0x30]!
+2020de8  stp    x22, x21, [sp, #0x10]
+2020dec  stp    x20, x19, [sp, #0x20]
+2020df0  adrp   x22, #0x44fc000
+2020df4  ldrb   w8, [x22, #0x342]
+2020df8  mov    x21, x2
+2020dfc  mov    x20, x1
+2020e00  mov    x19, x0
+2020e04  tbnz   w8, #0, #0x2020e58
+2020e08  adrp   x0, #0x41ac000
+2020e0c  ldr    x0, [x0, #0xe68]  ; type Game.Level.LevelDog
+2020e10  bl     #0x1b886e8
+2020e14  adrp   x0, #0x41ac000
+2020e18  ldr    x0, [x0, #0xb88]  ; type PazuCore.SoundManager
+2020e1c  bl     #0x1b886e8
+2020e20  adrp   x0, #0x41ad000
+2020e24  ldr    x0, [x0, #0xc00]  ; "_"
+2020e28  bl     #0x1b886e8
+2020e2c  adrp   x0, #0x41c1000
+2020e30  ldr    x0, [x0, #0xa8]  ; "Cat_Dog_Walk_In_Snow_1"
+2020e34  bl     #0x1b886e8
+2020e38  adrp   x0, #0x41c1000
+2020e3c  ldr    x0, [x0, #0xb0]  ; "Cat_Dog_Walk_In_Snow_2"
+2020e40  bl     #0x1b886e8
+2020e44  adrp   x0, #0x41c1000
+2020e48  ldr    x0, [x0, #0xb8]  ; "Particle_Snowy_Footprints_03"
+2020e4c  bl     #0x1b886e8
+2020e50  mov    w8, #1
+2020e54  strb   w8, [x22, #0x342]
+2020e58  cbz    x21, #0x2020fa4
+2020e5c  ldr    x8, [x21, #0x10]
+2020e60  cbz    x8, #0x2020fa4
+2020e64  ldr    x0, [x8, #0x10]
+2020e68  cbz    x0, #0x2020fa4
+2020e6c  adrp   x8, #0x41ad000
+2020e70  ldr    x8, [x8, #0xc00]  ; "_"
+2020e74  mov    x2, xzr
+2020e78  ldr    x1, [x8]
+2020e7c  bl     #0x31e41b0
+2020e80  tbnz   w0, #0, #0x2020f1c
+2020e84  cbz    x20, #0x2020f1c
+2020e88  adrp   x8, #0x41ac000
+2020e8c  ldr    x8, [x8, #0xe68]  ; type Game.Level.LevelDog
+2020e90  ldr    x9, [x20]
+2020e94  ldr    x8, [x8]
+2020e98  ldrb   w11, [x9, #0x130]
+2020e9c  ldrb   w10, [x8, #0x130]
+2020ea0  cmp    w11, w10
+2020ea4  b.lo   #0x2020f1c
+2020ea8  ldr    x9, [x9, #0xc8]
+2020eac  add    x9, x9, x10, lsl #3
+2020eb0  ldur   x9, [x9, #-8]
+2020eb4  cmp    x9, x8
+2020eb8  csel   x20, x20, xzr, eq
+2020ebc  cbz    x20, #0x2020f1c
+2020ec0  ldr    x8, [x19]
+2020ec4  mov    x0, x19
+2020ec8  mov    x1, x20
+2020ecc  ldr    x9, [x8, #0x3a8]
+2020ed0  ldr    x2, [x8, #0x3b0]
+2020ed4  blr    x9
+2020ed8  tbz    w0, #0, #0x2020f1c
+2020edc  ldr    w8, [x19, #0x84]
+2020ee0  cmp    w8, #1
+2020ee4  b.gt   #0x2020f2c
+2020ee8  adrp   x9, #0x41ac000
+2020eec  ldr    x9, [x9, #0xb88]  ; type PazuCore.SoundManager
+2020ef0  ldr    x9, [x9]
+2020ef4  ldr    x9, [x9, #0xb8]
+2020ef8  ldr    x0, [x9]
+2020efc  cbz    x0, #0x2020fa4
+2020f00  adrp   x9, #0x41c1000
+2020f04  adrp   x10, #0x41c1000
+2020f08  ldr    x9, [x9, #0xb0]  ; "Cat_Dog_Walk_In_Snow_2"
+2020f0c  ldr    x10, [x10, #0xa8]  ; "Cat_Dog_Walk_In_Snow_1"
+2020f10  cmp    w8, #0
+2020f14  csel   x8, x10, x9, eq
+2020f18  b      #0x2020f50
+2020f1c  ldp    x20, x19, [sp, #0x20]
+2020f20  ldp    x22, x21, [sp, #0x10]
+2020f24  ldr    x30, [sp], #0x30
+2020f28  ret    
+2020f2c  str    wzr, [x19, #0x84]
+2020f30  adrp   x8, #0x41ac000
+2020f34  ldr    x8, [x8, #0xb88]  ; type PazuCore.SoundManager
+2020f38  ldr    x8, [x8]
+2020f3c  ldr    x8, [x8, #0xb8]
+2020f40  ldr    x0, [x8]
+2020f44  cbz    x0, #0x2020fa4
+2020f48  adrp   x8, #0x41c1000
+2020f4c  ldr    x8, [x8, #0xa8]  ; "Cat_Dog_Walk_In_Snow_1"
+2020f50  ldr    x1, [x8]
+2020f54  fmov   s0, #1.00000000
+2020f58  fmov   s1, #1.00000000
+2020f5c  mov    w2, wzr
+2020f60  mov    w3, wzr
+2020f64  mov    w4, wzr
+2020f68  mov    w5, wzr
+2020f6c  mov    x6, xzr
+2020f70  bl     #0x1caea7c  ; -> SoundManager.Play
+2020f74  ldr    w8, [x19, #0x84]
+2020f78  mov    x0, x19
+2020f7c  mov    x1, x20
+2020f80  add    w8, w8, #1
+2020f84  str    w8, [x19, #0x84]
+2020f88  adrp   x8, #0x41c1000
+2020f8c  ldr    x8, [x8, #0xb8]  ; "Particle_Snowy_Footprints_03"
+2020f90  ldp    x20, x19, [sp, #0x20]
+2020f94  ldp    x22, x21, [sp, #0x10]
+2020f98  ldr    x2, [x8]
+2020f9c  ldr    x30, [sp], #0x30
+2020fa0  b      #0x2020fa8  ; -> LevelCASnowSurfaceDogHandler.AddFootPrint
+2020fa4  bl     #0x1b88980

@@ -1,0 +1,86 @@
+1ff489c  stp    x30, x21, [sp, #-0x20]!
+1ff48a0  stp    x20, x19, [sp, #0x10]
+1ff48a4  adrp   x21, #0x44fc000
+1ff48a8  ldrb   w8, [x21, #0x158]
+1ff48ac  mov    x20, x1
+1ff48b0  mov    x19, x0
+1ff48b4  tbnz   w8, #0, #0x1ff48fc
+1ff48b8  adrp   x0, #0x41c5000
+1ff48bc  ldr    x0, [x0, #0x8b8]
+1ff48c0  bl     #0x1b886e8
+1ff48c4  adrp   x0, #0x41b8000
+1ff48c8  ldr    x0, [x0, #0xda0]
+1ff48cc  bl     #0x1b886e8
+1ff48d0  adrp   x0, #0x41c5000
+1ff48d4  ldr    x0, [x0, #0x8c0]
+1ff48d8  bl     #0x1b886e8
+1ff48dc  adrp   x0, #0x41c5000
+1ff48e0  ldr    x0, [x0, #0x8c8]
+1ff48e4  bl     #0x1b886e8
+1ff48e8  adrp   x0, #0x41ac000
+1ff48ec  ldr    x0, [x0, #0xe48]  ; type PWC.Level.LevelCharacter
+1ff48f0  bl     #0x1b886e8
+1ff48f4  mov    w8, #1
+1ff48f8  strb   w8, [x21, #0x158]
+1ff48fc  mov    x0, x19
+1ff4900  mov    x1, x20
+1ff4904  mov    x2, xzr
+1ff4908  bl     #0x239cc14  ; -> LevelCAHandlerBase.OnRemovedFromTarget
+1ff490c  cbz    x20, #0x1ff4948
+1ff4910  adrp   x8, #0x41ac000
+1ff4914  ldr    x8, [x8, #0xe48]  ; type PWC.Level.LevelCharacter
+1ff4918  ldr    x9, [x20]
+1ff491c  ldr    x8, [x8]
+1ff4920  ldrb   w11, [x9, #0x130]
+1ff4924  ldrb   w10, [x8, #0x130]
+1ff4928  cmp    w11, w10
+1ff492c  b.lo   #0x1ff4948
+1ff4930  ldr    x9, [x9, #0xc8]
+1ff4934  add    x9, x9, x10, lsl #3
+1ff4938  ldur   x9, [x9, #-8]
+1ff493c  cmp    x9, x8
+1ff4940  csel   x20, x20, xzr, eq
+1ff4944  b.eq   #0x1ff4954
+1ff4948  ldp    x20, x19, [sp, #0x10]
+1ff494c  ldp    x30, x21, [sp], #0x20
+1ff4950  ret    
+1ff4954  adrp   x8, #0x41b8000
+1ff4958  ldr    x8, [x8, #0xda0]
+1ff495c  ldr    x0, [x8]
+1ff4960  bl     #0x1b88970
+1ff4964  adrp   x8, #0x41c5000
+1ff4968  ldr    x8, [x8, #0x8c8]
+1ff496c  mov    x1, x19
+1ff4970  mov    x3, xzr
+1ff4974  mov    x21, x0
+1ff4978  ldr    x2, [x8]
+1ff497c  bl     #0x2889574
+1ff4980  cbz    x20, #0x1ff49f0
+1ff4984  mov    x0, x20
+1ff4988  mov    x1, x21
+1ff498c  mov    x2, xzr
+1ff4990  bl     #0x206ab0c  ; -> DragDropItemBase.remove_OnBeginDragAction
+1ff4994  adrp   x8, #0x41c5000
+1ff4998  ldr    x20, [x20, #0x390]
+1ff499c  ldr    x8, [x8, #0x8b8]
+1ff49a0  ldr    x0, [x8]
+1ff49a4  bl     #0x1b88970
+1ff49a8  adrp   x8, #0x41c5000
+1ff49ac  ldr    x8, [x8, #0x8c0]
+1ff49b0  mov    x1, x19
+1ff49b4  mov    x3, xzr
+1ff49b8  mov    x21, x0
+1ff49bc  ldr    x2, [x8]
+1ff49c0  bl     #0x2889574
+1ff49c4  cbz    x20, #0x1ff49f0
+1ff49c8  mov    x0, x20
+1ff49cc  mov    x1, x21
+1ff49d0  mov    x2, xzr
+1ff49d4  bl     #0x22a5ad8  ; -> LevelCharacterAnimator.remove_OnStepContact
+1ff49d8  str    xzr, [x19, #0x88]!
+1ff49dc  mov    x0, x19
+1ff49e0  ldp    x20, x19, [sp, #0x10]
+1ff49e4  mov    x1, xzr
+1ff49e8  ldp    x30, x21, [sp], #0x20
+1ff49ec  b      #0x1b88694
+1ff49f0  bl     #0x1b88980
