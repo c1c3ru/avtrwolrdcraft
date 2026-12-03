@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "kind": "child_planning_specs",
+  "scope": "Decomposição de T032 após reconciliar evidência estática. O recorte classifica dispatch, espécies LevelAnimal, posição, 253 payloads de cena e movers não-NPC; permanecem abertos receivers concretos/dinâmicos, spawn/reuso em runtime, autonomia de NPC e dependências da fila. Planejamento não é execução nem aceite.",
+  "source_reports": [
+    {
+      "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+      "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f"
+    },
+    {
+      "path": "out/recon/tasks/T032/callbacks/REPORT.md",
+      "sha256": "523baabb2a959437db849f1f75ea728aafba011df6cc8daeaeef429c8265892e"
+    },
+    {
+      "path": "out/recon/tasks/T032/callbacks/step-subscribers/callers.json",
+      "sha256": "6ae81044248bc0a8c758d1745593f9accf96586154c720dfb745a1161e5bf5ea"
+    },
+    {
+      "path": "out/recon/tasks/T032/callbacks/step-subscribers/check.py",
+      "sha256": "0b2ce063b3ec0f2c1747fd2667d3b08491ede1ad772ecb0d4088c7ee8f3e858f"
+    },
+    {
+      "path": "out/recon/tasks/T032/callbacks/step-subscribers/step-callback-joins.json",
+      "sha256": "c3604e3967293c7b5943389432bcdcf89b395eb9380f11cddc774498f020deaa"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/REPORT.md",
+      "sha256": "1d8f80572a390f6ec2022a7a99ce6b095d4e43412919a79bfac88f99335ab604"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/animal-matrix.json",
+      "sha256": "556a369dfab60327643d2adfe24f6d03f4fe2872d033ff5f5179e52dfb78da22"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/input-bridge.md",
+      "sha256": "284f6be22654e96f5184b7eb1e4f0ad221e05586f828873dd33ebdff90957778"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/position-delegate-callers.json",
+      "sha256": "a78bfe166884961a740ec302a94200e6dbfbeb2f930a37bd184094ce7495a4b2"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/walk-override-callers.json",
+      "sha256": "1c9e8920a7274d787006a500575bce5bd8acb5b6bcfe7d226f534eedb4de5a37"
+    },
+    {
+      "path": "out/recon/tasks/T032/families/walk-overrides.json",
+      "sha256": "dd6838618b6f5f5d96525888aa36262af7bd9ab30e9686480aaf646388936e8b"
+    },
+    {
+      "path": "out/recon/tasks/T032/npc/REPORT.md",
+      "sha256": "c1c7b8f54515b4ee618945e9faaf1b5f47045191b11036d7bd04e73bf2c2739f"
+    },
+    {
+      "path": "out/recon/tasks/T032/npc/scene-avatar-crosswalk.json",
+      "sha256": "a790d480618b2187ca08fcce77dfce6ce7b815205da2eb274922e1014a5026c4"
+    },
+    {
+      "path": "out/recon/tasks/T032/npc/ui-movers.json",
+      "sha256": "48c839babfbeb6571d76e547d9239d295b5d82467dff2b4f70f290a2a58416e9"
+    },
+    {
+      "path": "out/recon/tasks/T032/runtime-access-2026-11-14.json",
+      "sha256": "92eb3f3b0be55d6526daa066402dcb143da2d3fb2b653a17fda38f6e659d639b"
+    },
+    {
+      "path": "out/recon/tasks/T032/runtime-access-2026-11-17-refresh.json",
+      "sha256": "ba120784062e33300c4690db5788ce930f723b4989f9905fa5d8de523ceda90a"
+    },
+    {
+      "path": "out/recon/tasks/T032/runtime-access-2026-11-17.json",
+      "sha256": "d54c6fb470e6d7585d28b105f963d09ddb1df2109cb2c1ff60147f1535a43f3e"
+    },
+    {
+      "path": "reports/recon/tasks.json",
+      "sha256": "31c83cef4c3c51f7e040519fd5d4df8c771afe00acb9a4096a6f8d11f99cc551"
+    }
+  ],
+  "parent_snapshot": {
+    "id": "T032",
+    "state": "pending",
+    "dependencies": [
+      "T018",
+      "T025",
+      "T026",
+      "T027",
+      "T031"
+    ],
+    "dependency_states": {
+      "T018": "pending",
+      "T025": "pending",
+      "T026": "pending",
+      "T027": "pending",
+      "T031": "pending"
+    }
+  },
+  "tasks": [
+    {
+      "id": "T032/POSITION_CHAIN",
+      "parent_id": "T032",
+      "title": "Mapear overrides e listeners restantes do ciclo de posição",
+      "role": "recon",
+      "state": "pending",
+      "planning_seed": false,
+      "dependencies": [
+        "T018",
+        "T025",
+        "T026",
+        "T027",
+        "T031"
+      ],
+      "evidence_refs": [],
+      "attempts": [],
+      "owner": null,
+      "lease": null,
+      "review": null,
+      "unknown_ids": [
+        "T032/override_sync_position_subscribers",
+        "T032/drag_position_concrete_receiver",
+        "T032/physical_sync_runtime"
+      ],
+      "scope": "Completar o inventário dos subscribers de posição: a base LevelItemDragPositionHandlerBase registra um delegate virtual no Awake e o remove em OnDestroy; a busca direta não achou registration de OverrideSyncPositionAction nem subclasses concretas da base. Resolver receivers concretos/cena e validar cardinalidade runtime sem reabrir o writer de Transform.position já provado.",
+      "input_refs": [
+        {
+          "path": "out/recon/il2cpp/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+        },
+        {
+          "path": "out/recon/tasks/T031/dispatch-resolution-2026-11-08.json",
+          "sha256": "db7672ac92d7500305c6ad61c7f30f61c00dec2c3274ddf96e6715713670a2e1"
+        },
+        {
+          "path": "out/recon/tasks/T031/drag-callers.json",
+          "sha256": "e1d39b05885e0c9719d6801a274ec6aae71e784d576ae7bba9c3fcc57866a4ae"
+        },
+        {
+          "path": "out/recon/tasks/T031/input-asm/OnBeginDrag_000000000206b864.asm.txt",
+          "sha256": "00a7beb85c77f790b57f6e608ccb741d8088209fcfcd00d72145c15e671a7ea6"
+        },
+        {
+          "path": "out/recon/tasks/T031/input-asm/OnEndDrag_000000000206bb40.asm.txt",
+          "sha256": "39398998814c90803213c160076b4549b84f98b23b8d3f2ed52c1913ec351607"
+        },
+        {
+          "path": "out/recon/tasks/T031/input-asm/OnSyncPosition_000000000206be24.asm.txt",
+          "sha256": "4626c55a415b67b0f40f6bcd7f6b5a3c38113c2524247ad5700735b38aec411f"
+        },
+        {
+          "path": "out/recon/tasks/T031/input-asm/StartSyncPosition_000000000206baec.asm.txt",
+          "sha256": "b41e93b28433b733298091028930767214f9baccce9b166177276190dc82f7b7"
+        },
+        {
+          "path": "out/recon/tasks/T031/input-asm/StopSyncPosition_000000000206c2d8.asm.txt",
+          "sha256": "48874165baeaf5671d6ade22eafbbb2a34f59dc4147707563a06e161d9738a94"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/input-bridge.md",
+          "sha256": "284f6be22654e96f5184b7eb1e4f0ad221e05586f828873dd33ebdff90957778"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/dispatch.json",
+          "sha256": "587ae2669548983031df5d9644edd84b252a26d9169dbf375b135e143051e335"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/<SyncPosition>d__75.MoveNext.asm.txt",
+          "sha256": "67cf75bbf04be03879b48b9066d995689fe0ce12f0f07e30c31827d9e8309c08"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/DragDropItemBase.SyncPosition.asm.txt",
+          "sha256": "358a6b0a9c3d1203a30dd42bcfb576020aff35130d1126844bb1e1b0e0192a0f"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelMakerItem.StartSyncPosition.asm.txt",
+          "sha256": "670375189493bca6eddf21cf9fe683b911a8c8b73646f5aa5329c79de77f1cb4"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelMakerItem.OnBeginDragInternal.asm.txt",
+          "sha256": "912ef2c27cb7764e09f49dce2ebd200df275f7dac25888bdc10fec22f6e3931e"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/DragDropItemBase.GetDragPositionForThisFramePreModifications.asm.txt",
+          "sha256": "79ad7cdddb08cd69bc72b3150b4ba66f58e0f7614156694c3cf963617a9bd3ee"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/DragDropItemBase.GetDragPositionForThisFramePostModifications.asm.txt",
+          "sha256": "501934beb78a13308597f4df8149de613ffee5d1ffef533b844cc0e02fe5d57b"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelItem.GetDragPositionForThisFramePostModifications.asm.txt",
+          "sha256": "54f7c08de4760a2021bb725a67a9edd546d558ef97de040550fc71d845e68500"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelMakerFloorPanel.GetDragPositionForThisFramePostModifications.asm.txt",
+          "sha256": "ec81c5d4e09fa80d7d4de8fd08a3983b236c8d66ce2f3eba914f3c62f8353ce6"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelItemDragPositionHandlerBase.Awake.asm.txt",
+          "sha256": "87d8b790e6a532682fc7853e4bd625956b2bfdd2a94eb846ddd992a3e2525d19"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelItemDragPositionHandlerBase.OnDestroy.asm.txt",
+          "sha256": "ffd4bea46e45e84f17c11021566ba0bd95db4ab0a56ef3859a6a55e3cda1caf8"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelItem.add_OverrideDragPositionAciton.asm.txt",
+          "sha256": "ee5ac28baee3b2a90ec85bd7b512a7c7daf7957b6a9d1787692ccb50279485b8"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/LevelItem.remove_OverrideDragPositionAciton.asm.txt",
+          "sha256": "d982e6e658e89a8db818fcf8adafcafb1c6bad0649d604aa615262bf73bfa59f"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/DragDropItemBase.add_OverrideSyncPositionAction.asm.txt",
+          "sha256": "3cc84fc85c98785eb89ae94b41d81c750f5a97396ff579ca985f0c5d5af8ad4b"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/DragDropItemBase.remove_OverrideSyncPositionAction.asm.txt",
+          "sha256": "480142ac945098ec5f4fb0c7c629f445892e23c5d36e18e4336faeeefd2fef82"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/position-delegate-callers.json",
+          "sha256": "a78bfe166884961a740ec302a94200e6dbfbeb2f930a37bd184094ce7495a4b2"
+        }
+      ],
+      "allowed_paths": [
+        "out/recon/tasks/T032/children/POSITION_CHAIN/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T032/children/POSITION_CHAIN/callgraph.json",
+        "out/recon/tasks/T032/children/POSITION_CHAIN/position-contract.md",
+        "out/recon/tasks/T032/children/POSITION_CHAIN/unknowns.json"
+      ],
+      "input_and_steps": "Conferir os dumps de Awake/OnDestroy, accessors e position-delegate-callers.json contra o binário/metadata hash-matched. Buscar receivers concretos e registros em hierarquias serializadas; manter desconhecidas as chamadas que dependem de despacho indireto ou runtime. Preservar a separação entre Transform.position, callback OnSyncPosition e envio multiplayer.",
+      "acceptance": "Todos os subscribers concretos recuperáveis e overrides do hook têm caller/dispatch e bytes/metadata apontados; ausência permanece limitada ao universo indexado; ordem/cardinalidade runtime fica explícita como unknown se não houver pacote/dispositivo correspondente.",
+      "resource_locks": []
+    },
+    {
+      "id": "T032/NPC_AUTONOMY",
+      "parent_id": "T032",
+      "title": "Concluir crosswalk de NPC, spawn e movimento automático",
+      "role": "recon",
+      "state": "pending",
+      "planning_seed": false,
+      "dependencies": [
+        "T018",
+        "T025",
+        "T026",
+        "T027",
+        "T031"
+      ],
+      "evidence_refs": [],
+      "attempts": [],
+      "owner": null,
+      "lease": null,
+      "review": null,
+      "unknown_ids": [
+        "T032/runtime_loaded_scene_instances",
+        "T032/runtime_spawn_reuse_position",
+        "T032/autonomous_avatar_owner"
+      ],
+      "scope": "Completar a ligação de instâncias avatar para seus fluxos de spawn/reuso/teleporte e avaliar se algum owner implementa navegação autônoma. O crosswalk estático já cobre 253 payloads T042 e distingue Character, Cat/Dog ILevelAvatar e demais descendentes LevelAnimal; manter explicitamente os limites de BuildSettings→levelN e dos payloads sem aceitação runtime.",
+      "input_refs": [
+        {
+          "path": "out/recon/il2cpp/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/REPORT.md",
+          "sha256": "c1c7b8f54515b4ee618945e9faaf1b5f47045191b11036d7bd04e73bf2c2739f"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/census.json",
+          "sha256": "fa548ea0d0f8af1d6ad0a08621fa7124306d0b0121c1d00be7dfd652d54975b3"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/autonomy-name-scan.json",
+          "sha256": "6818e571e99535bc00d0f3c482d331d9f62a2cdd67a320dbad4fdef53b31bc8e"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/adjacent-movers.json",
+          "sha256": "ff6b3591711b3699110c1cfbeb1355e222f974ab543de97ef3567a1915d0fb9f"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/ui-movers.json",
+          "sha256": "48c839babfbeb6571d76e547d9239d295b5d82467dff2b4f70f290a2a58416e9"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/animal-matrix.json",
+          "sha256": "556a369dfab60327643d2adfe24f6d03f4fe2872d033ff5f5179e52dfb78da22"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-child-index.json",
+          "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level26/objects.jsonl",
+          "sha256": "615dd61d697e4a0e5c5c50187642724f48026bee1f84870ea72869ad76a537e6"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level59/objects.jsonl",
+          "sha256": "ada3551b48001d1ca83771a1fd374fcfc8037b574b02b519fd1b6e9fc0ba74f1"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/scene-avatar-crosswalk.json",
+          "sha256": "a790d480618b2187ca08fcce77dfce6ce7b815205da2eb274922e1014a5026c4"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/extract_scene_avatars.py",
+          "sha256": "e6a0c0e019efccef850f8fd5da119fe878b4e132979a7526b235c0f8d9ba189b"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level16/objects.jsonl",
+          "sha256": "3ca887c42f0f7d4bb48f9bea4efdbf998ae0ba7cff37434129942043d9090681"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level35/objects.jsonl",
+          "sha256": "21f9a611aad76fea7aaf9875f1313ef4c34c28cccaee36620310b270bb99b59b"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level40/objects.jsonl",
+          "sha256": "3dd96540795f961d227c8fbc784cf5a4707641b27b1b725324c1906f05232416"
+        },
+        {
+          "path": "out/recon/tasks/T042/scene-contracts/level5/objects.jsonl",
+          "sha256": "dcfff61fc703735040832a7677bb3695045ad899467fb67391676fb63274a63b"
+        },
+        {
+          "path": "out/recon/tasks/T032/runtime-access-2026-11-17.json",
+          "sha256": "d54c6fb470e6d7585d28b105f963d09ddb1df2109cb2c1ff60147f1535a43f3e"
+        }
+      ],
+      "allowed_paths": [
+        "out/recon/tasks/T032/children/NPC_AUTONOMY/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T032/children/NPC_AUTONOMY/instance-crosswalk.json",
+        "out/recon/tasks/T032/children/NPC_AUTONOMY/autonomy-contract.md",
+        "out/recon/tasks/T032/children/NPC_AUTONOMY/unknowns.json"
+      ],
+      "input_and_steps": "Usar scene-avatar-crosswalk.json e hashes individuais dos objects.jsonl para as instâncias estáticas; juntar CallCharacter/SpawnAvatar e dados de LevelSceneAvatarMap com as posições serializadas sem tratar localPosition como trajetória. Separar componentes ILevelAvatar de peixes/animais sem interface, props, UI e handlers de área; registrar runtime/owners genéricos que não sejam fecháveis como unknown.",
+      "acceptance": "Cada ocorrência tipada do crosswalk tem payload, GameObject, componente, GUID/posição local e classification por interface, ou unknown explícito. Fluxos estáticos de caller/spawn/teleporte têm efeito e campos apontados. Nenhum active_self serializado ou payload levelN é reportado como runtime/autonomia comprovada.",
+      "resource_locks": []
+    },
+    {
+      "id": "T032/CALLBACK_RUNTIME",
+      "parent_id": "T032",
+      "title": "Aceitar callback e gates dinâmicos em versão correspondente",
+      "role": "recon",
+      "state": "pending",
+      "planning_seed": false,
+      "dependencies": [
+        "T018",
+        "T025",
+        "T026",
+        "T027",
+        "T031"
+      ],
+      "evidence_refs": [],
+      "attempts": [],
+      "owner": null,
+      "lease": null,
+      "review": null,
+      "unknown_ids": [
+        "T032/runtime_hash_match",
+        "T032/callback_order",
+        "T032/callback_cardinality",
+        "T032/cancellation_effects",
+        "T032/baby_delegate_runtime"
+      ],
+      "scope": "Validar em runtime a ordem/cardinalidade e os efeitos de callbacks em 1.227/code 228. A evidência estática já resolve as cinco closures OnStepContact e seus pares diretos de registro/remoção em handlers de neve; a subtarefa deve testar esses cinco vínculos, drag callbacks, CA delegates (incluindo Baby) e spawn/reuso de Character no aparelho hash-matched.",
+      "input_refs": [
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+        },
+        {
+          "path": "out/recon/il2cpp/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/REPORT.md",
+          "sha256": "523baabb2a959437db849f1f75ea728aafba011df6cc8daeaeef429c8265892e"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/dispatch.json",
+          "sha256": "587ae2669548983031df5d9644edd84b252a26d9169dbf375b135e143051e335"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/step-subscribers/callers.json",
+          "sha256": "6ae81044248bc0a8c758d1745593f9accf96586154c720dfb745a1161e5bf5ea"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/step-subscribers/check.py",
+          "sha256": "0b2ce063b3ec0f2c1747fd2667d3b08491ede1ad772ecb0d4088c7ee8f3e858f"
+        },
+        {
+          "path": "out/recon/tasks/T032/callbacks/step-subscribers/step-callback-joins.json",
+          "sha256": "c3604e3967293c7b5943389432bcdcf89b395eb9380f11cddc774498f020deaa"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/delegates.json",
+          "sha256": "51e99bb89799b447f8e24355f69efc86b8b5bb1b583f1e7297ad76a83643601a"
+        },
+        {
+          "path": "out/recon/tasks/T032/families/input-bridge.md",
+          "sha256": "284f6be22654e96f5184b7eb1e4f0ad221e05586f828873dd33ebdff90957778"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/LevelAvatarExtensionMethods.<AvatarAwake>g__TryOverrideGuidCreation|3_0.asm.txt",
+          "sha256": "079dd693885de96870f54e39853f1e19edc429638c37750b792c85942a1cbb90"
+        },
+        {
+          "path": "out/recon/tasks/T032/npc/LevelCharacterCaller.CallCharacter.asm.txt",
+          "sha256": "a1f1b791bd8c072173dc9dad5d758dbc70470952055e3f8df87f3ec23cf7581b"
+        },
+        {
+          "path": "out/recon/tasks/T032/runtime-access-2026-11-14.json",
+          "sha256": "92eb3f3b0be55d6526daa066402dcb143da2d3fb2b653a17fda38f6e659d639b"
+        },
+        {
+          "path": "out/recon/tasks/T032/runtime-access-2026-11-17-refresh.json",
+          "sha256": "ba120784062e33300c4690db5788ce930f723b4989f9905fa5d8de523ceda90a"
+        },
+        {
+          "path": "out/recon/tasks/T032/runtime-access-2026-11-17.json",
+          "sha256": "d54c6fb470e6d7585d28b105f963d09ddb1df2109cb2c1ff60147f1535a43f3e"
+        },
+        {
+          "path": "reports/recon/t032_device_version_check.json",
+          "sha256": "d16cb09766175feb4f230246929765a3fa579d2f002e6eedd9258768df19f6f6"
+        }
+      ],
+      "allowed_paths": [
+        "out/recon/tasks/T032/children/CALLBACK_RUNTIME/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T032/children/CALLBACK_RUNTIME/runtime-matrix.json",
+        "out/recon/tasks/T032/children/CALLBACK_RUNTIME/raw-observations/",
+        "out/recon/tasks/T032/children/CALLBACK_RUNTIME/result.md"
+      ],
+      "input_and_steps": "No aparelho já preparado e hash-matched a 1.227/code 228, capture ordem/cardinalidade, inscrição/remoção, execução/cancelamento e efeitos de OnStepContact -> OnContact nos cinco handlers de neve, drag callbacks, CA delegates (incluindo Baby) e spawn/reuso de Character. Use step-callback-joins.json como mapa estático de handlers e entradas; não instale nem mute app/dispositivo.",
+      "acceptance": "Observações brutas rastreáveis no runtime 1.227/code 228 para cada caso, com ordem/cardinalidade/cancelamento/efeitos registrados; discrepâncias com o join estático explicitadas. Ausência de aparelho compatível deixa a subtarefa não executada.",
+      "resource_locks": [
+        "android_device:exclusive_preinstalled_1.227_code228"
+      ]
+    }
+  ],
+  "handoff": {
+    "consumer_task_id": "T049",
+    "contract_inputs": [
+      "out/recon/tasks/T032/families/animal-matrix.json",
+      "out/recon/tasks/T032/families/REPORT.md",
+      "out/recon/tasks/T032/families/input-bridge.md"
+    ],
+    "implementation_changes_authorized": false,
+    "note": "Use as implementation input after coordinator assigns exact client paths/checkout; current T032 scope authorizes artifacts under out/recon/tasks/T032/** only."
+  },
+  "limits": [
+    "Child specs are not inserted into reports/recon/tasks.json and are not claimed/leased.",
+    "Runtime acceptance requires an already provisioned matching target; do not alter the device to satisfy the lock.",
+    "T018/T025/T026/T027/T031 remain canonical blockers before parent T032 may be accepted."
+  ]
+}

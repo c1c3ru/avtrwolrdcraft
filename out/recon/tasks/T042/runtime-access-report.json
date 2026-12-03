@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "task": "T042",
+  "status": "not_observed_app_runtime_latest_guest_exit_137_before_boot_complete",
+  "target": {
+    "apk": "assets/base.apk",
+    "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
+    "package": "com.pazugames.avatarworld",
+    "version_name": "1.227",
+    "version_code": 228,
+    "package_source_set": [
+      {
+        "path": "assets/base.apk",
+        "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07"
+      },
+      {
+        "path": "assets/split_config.arm64_v8a.apk",
+        "sha256": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5"
+      },
+      {
+        "path": "assets/split_UnityDataAssetPack.apk",
+        "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+      }
+    ],
+    "native_abi": "arm64-v8a"
+  },
+  "initial_device_inventory": {
+    "provider": "REA ADB",
+    "evidence_id": "ev_d271bcd7bd54a9dc8c6887e5f5f4e0ad35bcadda309ed541a34eb4e2469ac402",
+    "result": "zero attached devices"
+  },
+  "emulator_environment": {
+    "sdk_emulator": "/home/c1c3ru/Android/Sdk/emulator/emulator",
+    "version": "36.1.9.0",
+    "installed_system_image": [
+      "android-36/google_apis_playstore/x86_64",
+      "android-36/google_apis/x86_64"
+    ],
+    "avd_profiles_seen": [
+      "FFT_test_api21",
+      "FFT_test_api23",
+      "Medium_Phone_API_36",
+      "T042_lowmem",
+      "T042_googleapis",
+      "T042_googleapis_1cpu"
+    ],
+    "kvm_device_present": false,
+    "cpu_mode": "TCG/software CPU emulation; /dev/kvm absent; SwiftShader; no-window on Google APIs image.",
+    "native_bridge": "Both API36 x86_64 images declare arm64-v8a and libndk_translation.so; translation presence does not prove app launch.",
+    "resource_observation_at_failure": {
+      "host_memory_total": "7.1 GiB",
+      "swap_used": "3.9 GiB of 4.0 GiB",
+      "kvm_present": false,
+      "causal_link_to_guest_hang": "not established; observations are contemporaneous only",
+      "later_observations": {
+        "google_apis_2g_host_memory": "7.1 GiB total; available fell to about 1.0 GiB while emulator was active, then returned to about 2.2 GiB after process exit 137",
+        "google_apis_1g_requested": "emulator raised guest memory to 2048 MiB; host available memory fell below 1 GiB before process exit 137",
+        "causal_link_to_exit_137": "not established; QEMU also reported a hanging CPU0 thread"
+      }
+    }
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "target_avd": "existing Medium_Phone_API_36",
+      "mode": "read only temp datadir/no snapshot",
+      "outcome": "failed before guest boot: existing AVD snapshot operation pending; original AVD markers could not be modified by sandbox; no app installed or started"
+    },
+    {
+      "attempt": 2,
+      "target_avd": "manually cloned API36 AVD",
+      "mode": "workspace isolated guest",
+      "outcome": "emulator process started; emulator-5554 stayed offline; read-only ADB getprop sys.boot_completed failed with device offline; no app installed or started"
+    },
+    {
+      "attempt": 3,
+      "target_avd": "avdmanager-created T042_clean API36 AVD",
+      "mode": "workspace isolated full boot; local ADB restarted once",
+      "outcome": "emulator process started; emulator-5554 stayed offline through >80 seconds; read-only ADB getprop sys.boot_completed failed with device offline; no app installed or started",
+      "device_inventory_evidence_id": "ev_d69c35142c7510cf7f0439375f13e7143b3c4993ba5c0db27469554bf6c6e1b7"
+    },
+    {
+      "attempt": 4,
+      "target_avd": "avdmanager-created T042_runtime API36 x86_64; 10G data partition; workspace-only state",
+      "process": "detached QEMU PID 107028; no snapshots; TCG/software CPU emulation; SwiftShader",
+      "adb_observations": [
+        {
+          "evidence_id": "ev_50f93be4cab4deaece6d5139ce254be4cc17c57a63b73476b481336cdcf33934",
+          "state": "offline",
+          "transport_id": 3
+        },
+        {
+          "evidence_id": "ev_d271bcd7bd54a9dc8c6887e5f5f4e0ad35bcadda309ed541a34eb4e2469ac402",
+          "state": "no devices after process terminated"
+        }
+      ],
+      "outcome": "QEMU remained active near one host CPU for about five minutes. ADB stayed offline; the emulator log reported a hanging QEMU2 main loop and CPU threads. The process then disappeared. No APK was installed or started.",
+      "diagnostic_log_lines": [
+        "detected a hanging thread QEMU2 main loop. No response for 15733 ms",
+        "detected a hanging thread QEMU2 CPU0 thread. No response for 17529 ms",
+        "detected a hanging thread QEMU2 CPU1 thread. No response for 19129 ms"
+      ],
+      "package_identity_discovery": "assets/base.apk SHA256 matches apk/base.apk; native libraries are in config.arm64_v8a split; Unity data is in the separately packaged 1.5 GB UnityDataAssetPack split."
+    },
+    {
+      "attempt": 5,
+      "target_avd": "avdmanager-created T042_lowmem API36 x86_64; 10G data partition; 1 GiB guest RAM; workspace-only state",
+      "process": "detached QEMU PID 120541; TCG/software CPU emulation; SwiftShader; no snapshots",
+      "adb_observations": [
+        {
+          "evidence_id": "ev_cc6c2f2ddb6eb6a3dfd7f582bb26e7186fda703e86d90ae6b917bc2ff48bc2d7",
+          "state": "offline after ADB reconnect, transport_id 5"
+        },
+        {
+          "evidence_id": "ev_17a88b0d7f01f5b88cabb82fd8a456a18a614074add9dde6d85cf1a3d5d99851",
+          "state": "device; API36 x86_64; transport_id 5; later package/settings/connectivity services became available"
+        }
+      ],
+      "outcome": "ADB reached device and Android started system_server; PackageManager scanned system packages, but first-boot processing repeatedly stalled and Watchdog killed system_server. ADB install-multiple failed with Broken pipe while installing the arm64 split. Base and arm64 files later verified on guest by SHA256; the 1.5 GB Unity asset split was copied (exact byte count) but not hash-verified. No APK installation succeeded and the app was not started.",
+      "diagnostic_log_lines": [
+        "PackageManager scanned system apps; keystore2 repeatedly reported await_boot_completed pending.",
+        "Watchdog killed system_server while blocked in GNSS HAL initialization and, on a later restart, while loading an APEX service class.",
+        "adb install-multiple: failed to write split_config.arm64_v8a.apk; cmd package service returned Broken pipe (32)."
+      ],
+      "guest_network_state": "airplane_mode_on=1; dumpsys connectivity reported Active default network: none before install attempt.",
+      "package_staging": {
+        "directory": "/data/local/tmp/t042 (disposable guest)",
+        "files_pushed": 3,
+        "unity_asset_pack_bytes": 1537516203,
+        "base_sha256_verified_on_guest": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
+        "arm64_split_sha256_verified_on_guest": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5",
+        "install_result": "failed before APK install; no launch"
+      }
+    },
+    {
+      "attempt": 6,
+      "target_avd": "avdmanager-created T042_runtime API36 x86_64; 10G data partition; workspace-only overlay",
+      "process": "detached QEMU PID 107028; no-snapshot/no-snapstorage/no-accel/SwiftShader",
+      "adb_observations": [
+        {
+          "evidence_id": "ev_50f93be4cab4deaece6d5139ce254be4cc17c57a63b73476b481336cdcf33934",
+          "state": "offline",
+          "transport_id": 3
+        },
+        {
+          "evidence_id": "ev_d271bcd7bd54a9dc8c6887e5f5f4e0ad35bcadda309ed541a34eb4e2469ac402",
+          "state": "no devices after process termination"
+        }
+      ],
+      "outcome": "QEMU remained active and near one CPU for about five minutes; adb stayed offline; emulator log reported QEMU2 main-loop and CPU threads unresponsive for 15–19 seconds; process later terminated. No APK installed or launched.",
+      "diagnostic_log_lines": [
+        "detected a hanging thread QEMU2 main loop. No response for 15733 ms",
+        "detected a hanging thread QEMU2 CPU0 thread. No response for 17529 ms",
+        "detected a hanging thread QEMU2 CPU1 thread. No response for 19129 ms"
+      ],
+      "package_identity_discovery": "assets/base.apk SHA256 matches apk/base.apk; native libraries are in config.arm64_v8a split; the 1.5 GB UnityDataAssetPack split is separately required to restore packaged Unity content."
+    },
+    {
+      "attempt": 7,
+      "target_avd": "T042_googleapis API36 x86_64 Google APIs image; 2 GiB RAM; 4 vCPU; 12 GiB userdata; workspace-only state",
+      "mode": "TCG/software emulation; SwiftShader; no-window; no snapshots; launched outside sandbox",
+      "adb_observations": [
+        {
+          "state": "offline, transport_id 7; guest never reached ADB online"
+        }
+      ],
+      "outcome": "QEMU process exited with code 137. Host available memory was about 1.0 GiB near the end and recovered after process exit; resource causality is not proven. No app was installed or started."
+    },
+    {
+      "attempt": 8,
+      "target_avd": "T042_googleapis API36 x86_64 Google APIs image; requested 1 GiB but emulator enforced 2 GiB; 2 vCPU; 10 GiB userdata",
+      "mode": "TCG/software emulation; SwiftShader; 320x640 display; GPS disabled; fresh userdata",
+      "adb_observations": [
+        {
+          "state": "offline, transport_id 8; later zero devices after QEMU exit"
+        }
+      ],
+      "outcome": "QEMU exited with code 137 after reporting QEMU2 CPU0 thread unresponsive for about 15 seconds. Host memory was under 1 GiB available shortly before exit; causal link is unproven. No app was installed or started.",
+      "diagnostic_log_lines": [
+        "detected a hanging thread QEMU2 CPU0 thread. No response for 15164 ms",
+        "detected a hanging thread QEMU2 CPU0 thread. No response for 15283 ms",
+        "detected a hanging thread QEMU2 CPU0 thread. No response for 15270 ms"
+      ]
+    },
+    {
+      "attempt": 9,
+      "target_avd": "T042_googleapis_1cpu; Android 36 Google APIs x86_64; 2 GiB enforced RAM; 1 vCPU; 10 GiB data; 320x640; GPS disabled; workspace-only state",
+      "mode": "TCG/software CPU emulation; no /dev/kvm; SwiftShader; no-window; no snapshots; Google APIs image without Play Store",
+      "adb_observations": [
+        {
+          "state": "offline, transport_id 9 during first startup"
+        },
+        {
+          "evidence_id": "ev_eb3eb4c09ceeb6692beb0c981aa6e7290712041aed0abea89a8039570dfbb2db",
+          "state": "ADB device; system_server PID 831 started; first-boot PackageManager scan and dexopt observed"
+        },
+        {
+          "evidence_id": "ev_d271bcd7bd54a9dc8c6887e5f5f4e0ad35bcadda309ed541a34eb4e2469ac402",
+          "state": "zero devices after emulator process exited with code 137"
+        }
+      ],
+      "outcome": "Guest reached ADB device and started system_server; PackageManager, Settings and Connectivity were published and third-party package inventory was empty. system_server then restarted while first-boot dexopt was still active; emulator process exited with code 137 before sys.boot_completed=1. No APK install was attempted on this guest and no app was started.",
+      "offline_state": {
+        "airplane_mode_on": "1",
+        "wifi_state": "0",
+        "active_default_network": "none",
+        "evidence_basis": "guest Settings/Wi-Fi/Connectivity reads before first-boot service restart"
+      },
+      "package_staging": {
+        "directory": "/data/local/tmp/t042 (disposable guest)",
+        "files_pushed": 3,
+        "unity_asset_pack_bytes": 1537516203,
+        "base_sha256_verified_on_guest": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
+        "arm64_split_sha256_verified_on_guest": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5",
+        "install_result": "not attempted; waiting for boot completion and stable package services"
+      },
+      "diagnostic_log_evidence_ids": [
+        "ev_b8c3083f37284afe25ef4e0a38cdff120ab77a1dace8c402a78000be4cd4d39f",
+        "ev_7ca0365fba57daad5e8d1bbaf754f2f41abdb5d97656c5b9b26d547b66f88034",
+        "ev_de4e91f34eb8bbbf5cc4cc0b062aa711063e6e95c14bfb447111b94c7915c96a"
+      ]
+    }
+  ],
+  "device_state_after_cleanup": "No emulator process remains; workspace-only .runtime-avd scratch data was removed after exit 137. Android API36 Google APIs image remains installed in the SDK. APK files were staged on two disposable guests but no app installation succeeded and no app was started.",
+  "unobserved_required_scenarios": [
+    "CarMaker: owned/unowned pack visibility and denial/allow state",
+    "PetMaker: mapped breed and dictionary-miss Breed_A/B gate outcome",
+    "select → change breed/appearance → Done/leave/pause → save and relaunch persistence",
+    "vehicle and pet appearance/use in a world scene",
+    "backend/inventory error, stale inventory and retry paths"
+  ],
+  "next_required_environment": "A physical Android device or hardware-accelerated (KVM) emulator that reaches sys.boot_completed=1 and keeps PackageManager alive. Use disposable state, disable network, install the exact base + arm64 config + UnityDataAssetPack set, then observe maker gates, persistence and in-world use.",
+  "evidence_class": "environmental access observation; no app-runtime behavior inferred",
+  "evidence_ids": [
+    "ev_d271bcd7bd54a9dc8c6887e5f5f4e0ad35bcadda309ed541a34eb4e2469ac402",
+    "ev_50f93be4cab4deaece6d5139ce254be4cc17c57a63b73476b481336cdcf33934",
+    "ev_17a88b0d7f01f5b88cabb82fd8a456a18a614074add9dde6d85cf1a3d5d99851",
+    "ev_9cf477a250d2e874e8d7b3efda4f84de0b51d61ba300ad5d4ed230f8d7dd81b6",
+    "ev_41f62a74a9757d52ce50ffb9811d0eff4956465bc27127d3a2ad85851bf67363",
+    "ev_db91122fb2be0c1c66fe771d65064657fe479550e7ab644cf556f3dd90c353a5",
+    "ev_6e38d5ddfdb6a1355e0f0dbed4f212e3b3cb191011fc7630123d069db14b1263",
+    "ev_eb3eb4c09ceeb6692beb0c981aa6e7290712041aed0abea89a8039570dfbb2db",
+    "ev_b8c3083f37284afe25ef4e0a38cdff120ab77a1dace8c402a78000be4cd4d39f",
+    "ev_7ca0365fba57daad5e8d1bbaf754f2f41abdb5d97656c5b9b26d547b66f88034",
+    "ev_de4e91f34eb8bbbf5cc4cc0b062aa711063e6e95c14bfb447111b94c7915c96a"
+  ],
+  "installation_observation": {
+    "attempted": true,
+    "successful": false,
+    "commands": [
+      "adb install-multiple -r (failed with Broken pipe during service death)",
+      "pm install-multiple on guest (unsupported command; no install)"
+    ],
+    "app_started": false,
+    "network_disabled_before_attempt": true,
+    "latest_guest_install_attempted": false
+  }
+}
