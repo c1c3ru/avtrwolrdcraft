@@ -1,4 +1,36 @@
-# LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
+# LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
+
+## CORREÇÃO/DECISÃO: pendência de visibilidade do repo (ACHADO de 2026-10-31) decidida (2026-12-03)
+A entrada de 2026-10-31 ("ACHADO (não resolvido, usuario pediu para nao agir agora): repo GitHub
+c1c3ru/avtrwolrdcraft esta PUBLICO; README diz 'privado'") ficou mais de um mês sem decisão. Perguntei
+ao usuário agora: decisão é **manter o repo público** e só corrigir o texto — não mudar a
+visibilidade. `README.md` e o título deste arquivo atualizados pra dizer "PÚBLICO" em vez de "privado". `store_catalog.json` e os PNGs extraídos em
+`Assets/Resources/HomeSlice/sprites/` (citados na entrada original) continuam versionados, agora
+sem a contradição entre o texto e o estado real.
+
+
+## CORREÇÃO: mais 2 pendências antigas já resolvidas - libil2cpp.so presente e PR #113 mesclada (2026-12-03)
+Pedido do usuário: varrer o resto do arquivo por entradas desatualizadas (continuação da correção
+anterior sobre root/relocate). Delegado ao `inventario` um levantamento amplo de candidatos;
+confirmei estes dois contra o estado real antes de corrigir (os outros candidatos do levantamento
+são, na maioria, pendências antigas de Out/Nov já superadas implicitamente por dezenas de entradas
+posteriores no próprio arquivo - não vale anotar uma por uma num log histórico).
+
+1. **`libil2cpp.so` ausente** - várias entradas de 2026-12-01 ("Piloto real de CA ligado",
+   "Por que começar a implementar CA não é tarefa leve", seção Fase 0) afirmam que
+   `out/recon/il2cpp/libil2cpp.so` **não existe nesta worktree**, causando "29 erros pré-existentes"
+   nos testes `test_recon_*` que dependem dele, e usam essa ausência como base pra concluir que
+   desmontagem ARM64 está bloqueada. **Hoje o arquivo existe** (`out/recon/il2cpp/libil2cpp.so`,
+   74.680.624 bytes, 1 nov) e os testes que dependiam dele passam limpo (ex.
+   `test_recon_access_gate.py`: 5/5 ok, sem erro). Não investiguei quando/por quem foi copiado pra
+   este checkout - só confirmo que a premissa dessas conclusões já não vale; quem retomar a
+   desmontagem ARM64 do T035 não está mais bloqueado por isso (as outras partes do bloqueio -
+   volume de trabalho, falta de ligação cena→catálogo - continuam valendo).
+2. **PR #113** ("Abri a PR #113 ... pedir pro usuário mesclar quando quiser", entrada de
+   2026-12-02): já foi mesclada (`gh pr view 113`: `MERGED`, 2026-12-03 00:18 UTC).
+
+Não apago as entradas originais, só fecho as duas pendências com esta nota.
+
 
 ## CORREÇÃO da entrada "Processo: PR mesclada antes de eu parar de empurrar commits" (2026-12-02): o bloqueio de root/relocate já foi resolvido (2026-12-03)
 Pedido do usuário: checar se o LOOP_STATE atual precisa de atualização. A entrada abaixo registrava
