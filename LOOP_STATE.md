@@ -1,5 +1,27 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #104: varredura ampla achou mais 6 itens explicados (GameObject inteiro, não só sprite) (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Continuação direta da entrada anterior: em vez de escolher
+mais classes por palpite, rodei uma varredura ampla de verdade - os mesmos candidatos (item + seus
+descendentes, menos os já explicados) contra as **2308 classes** de `out/mb/` (não só as 7 já
+testadas), contando quantas vezes cada classe aparece como dona de um GameObject candidato. A
+maioria dos ~179 hits são rotina (`CShapes.CShape`, `PDSceneObject`, `LitSpriteRenderer` - todo
+item tem isso, não explica nada) - mas duas se destacaram por nome E por conteúdo real:
+`PWC.Level.LevelToggleableGameObject` (alterna o GameObject INTEIRO, não só o sprite - 8 hits) e
+`PWC.Level.LevelUnlockableObject` (puzzle de desbloqueio - 10 hits, muitos do mesmo item com vários
+`OnUnlockedAction` targets). Confirmei por conteúdo, não só nome: `Blood_Pressure_Monitor` tem
+`_onClickSoundName: "Blood_Pressure_Beep"`, `Police_Badge_L145` tem `"Police_Badge_Open_Close"`,
+`Stamp_Album_L146` tem `"Book_Open_Close"` - todos objetos interativos reais que abrem/fecham,
+sentido temático genuíno, não coincidência de palavra-chave.
+
+Adicionei as 2 classes em `tools/check_toggle_component_overlap.py` (9 classes agora). Resultado
+atualizado: **8/678 (1,2%) confirmados** - `Secret_Box`, `Locked_Box_L51`, `Blood_Pressure_Monitor`
+(×2 cenários), `Police_Badge_L145`, `Stamp_Album_L146` (bate em 2 classes), `Secateurs_L187`. Ainda
+**refutada como explicação geral** (670/678 continuam sem causa), mas o conjunto confirmado
+quadruplicou (2→8) e agora cobre um padrão real reconhecível: "objeto interativo com som de
+abrir/fechar" - um indício melhor do que "nenhum". Docstring de `classify_missing_items.py`
+atualizado com o número certo. 5 testes (sem mudança, já cobrem qualquer classe por parâmetro).
+
 ## #104: testada de verdade (não só especulada) a hipótese de "SpriteRenderer condicional" - REFUTADA como explicação geral (2026-12-02)
 Pedido do usuário: próxima tarefa leve. `tools/classify_missing_items.py` repetia, desde a versão
 original, uma hipótese nunca testada: "SpriteRenderer desabilitado por padrão, estado dependente de

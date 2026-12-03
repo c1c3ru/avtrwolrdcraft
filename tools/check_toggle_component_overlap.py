@@ -3,14 +3,21 @@
 ("SpriteRenderer desabilitado por padrão, estado dependente de interação") pros 678 itens
 "missing" de D4 - contribuição pra issue #104.
 
-Sete classes MonoBehaviour do jogo controlam visibilidade condicional de sprite por código
-(`PWC.Level.LevelToggleableSprite[OverTime]`, `...LevelEventByIndexToggleableSpriteHandler`,
+Nove classes MonoBehaviour do jogo controlam visibilidade condicional por código: sete de
+sprite (`PWC.Level.LevelToggleableSprite[OverTime]`, `...LevelEventByIndexToggleableSpriteHandler`,
 `Game.Level.LevelSpriteRendererVisibleByWeather`, `...LevelSafePermutationSprite`,
-`PWC.LevelToggleViewSpriteRendererForInventoryFlag`, `Game.Level.LevelToggleableSpriteForDuration`) -
-todas já extraídas em `out/mb/*.jsonl.gz`, com `_file` (nome do arquivo de cena, ex. "level33") e
-`m_GameObject.m_PathID` (o GameObject dono do componente, na MESMA cena). Cada `LevelItem` original
-em `tools/data/scene_items.json` já lista seus `descendants` (ids de GameObject filhos, extraídos
-antes por `export_scene_items.py`, sem precisar abrir nenhum `.unity` de novo aqui).
+`PWC.LevelToggleViewSpriteRendererForInventoryFlag`, `Game.Level.LevelToggleableSpriteForDuration`)
+e duas de GameObject inteiro (`PWC.Level.LevelToggleableGameObject`,
+`PWC.Level.LevelUnlockableObject` - achadas num segundo passo, 2026-12-02, por uma varredura ampla
+contra TODAS as classes de `out/mb/` nos itens que as 7 primeiras não explicavam; confirmadas por
+inspeção manual do JSON, não só por bater o nome: `Blood_Pressure_Monitor` tem
+`_onClickSoundName: "Blood_Pressure_Beep"`, `Police_Badge` tem `"Police_Badge_Open_Close"`,
+`Stamp_Album` tem `"Book_Open_Close"` - objeto interativo que abre/fecha, sentido temático real,
+não coincidência de palavra-chave). Todas já extraídas em `out/mb/*.jsonl.gz`, com `_file` (nome do
+arquivo de cena, ex. "level33") e `m_GameObject.m_PathID` (o GameObject dono do componente, na
+MESMA cena). Cada `LevelItem` original em `tools/data/scene_items.json` já lista seus
+`descendants` (ids de GameObject filhos, extraídos antes por `export_scene_items.py`, sem precisar
+abrir nenhum `.unity` de novo aqui).
 
 Não precisa resolver nenhum SpriteRenderer: basta checar, por arquivo de cena, se o
 `m_GameObject.m_PathID` de algum desses componentes está no próprio id do item missing ou nos seus
@@ -37,6 +44,8 @@ TOGGLE_CLASSES = [
     "Game.Level.LevelSafePermutationSprite",
     "PWC.LevelToggleViewSpriteRendererForInventoryFlag",
     "Game.Level.LevelToggleableSpriteForDuration",
+    "PWC.Level.LevelToggleableGameObject",
+    "PWC.Level.LevelUnlockableObject",
 ]
 
 
@@ -84,10 +93,10 @@ def main(argv=None) -> int:
             if classes:
                 matches.append({"scenario": key, "id": gid, "go": item["go"], "classes": classes})
 
-    print(f"{checked} itens missing checados contra 7 classes de visibilidade condicional: "
+    print(f"{checked} itens missing checados contra 9 classes de visibilidade condicional: "
           f"{len(matches)} confirmados por link estrutural direto ({len(matches)}/{checked} = "
           f"{100 * len(matches) / checked:.1f}% - a hipótese de 'SpriteRenderer condicional por "
-          f"código' NÃO explica a maioria dos itens, pelo menos não por essas 7 classes)")
+          f"código' NÃO explica a maioria dos itens, pelo menos não por essas 9 classes)")
     for m in matches:
         print(" ", m["scenario"], m["go"], "->", ", ".join(m["classes"]))
 

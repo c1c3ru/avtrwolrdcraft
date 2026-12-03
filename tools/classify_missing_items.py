@@ -18,10 +18,11 @@ Confirmado por leitura de tools/export_scene_items.py (linha ~146): a lista orig
 (tools/data/scene_items.json) já filtra por `chain_active(gid)` - ou seja, os itens "missing" aqui
 JÁ ESTAVAM ativos na hierarquia original (não é GameObject.active=false). A causa real de estarem
 fora do renderer do cliente não foi confirmada (precisaria achar e ler o exportador exato de
-<chave>.json, não localizado nesta investigação). A hipótese de "SpriteRenderer condicional por
-código" foi TESTADA de verdade em `tools/check_toggle_component_overlap.py` (2026-12-02) contra as
-7 classes reais que fazem isso no jogo - só 2/678 batem, então está REFUTADA como explicação geral
-(só explica casos pontuais, não a maioria). A causa dos outros 676 continua desconhecida.
+<chave>.json, não localizado nesta investigação). A hipótese de "visibilidade/estado condicional por código" foi TESTADA de verdade em
+`tools/check_toggle_component_overlap.py` (2026-12-02) contra 9 classes reais que fazem isso no
+jogo - só 8/678 (1,2%) batem, então está REFUTADA como explicação geral (só explica casos pontuais
+e temáticos - cofre, crachá de polícia, álbum de selo, medidor de pressão -, não a maioria). A
+causa dos outros 670 continua desconhecida.
 """
 from __future__ import annotations
 
