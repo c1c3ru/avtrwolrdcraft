@@ -32,6 +32,14 @@ Cada closure lê `OnStepContact`, retorna quando nulo e despacha o delegate com 
 
 Campos que ligam os opcodes às declarações: Animal.OnStepContact +0x3e8; CharacterAnimator.OnStepContact +0x68 e `_character` +0x18; Toddler.OnStepContact +0x448.
 
+### Subscribers estáticos de `OnStepContact`
+
+O caller scan completo de `BL`/`B` encontrou os seis accessors de inscrição/remoção em cinco handlers de neve, com pares simétricos: Cat, Dog e Horse usam `LevelAnimal`; Character usa `LevelCharacterAnimator`; Toddler usa `LevelToddler`. Os dez corpos estão preservados em [step-subscribers](step-subscribers/), com callers e hashes de fonte. Em cada par, `OnAddedToTarget` chama a inscrição depois do `LevelCAHandlerBase.OnAddedToTarget` e da checagem do tipo de alvo; `OnRemovedFromTarget` remove o mesmo evento depois do base e da checagem correspondente. Character obtém o animator pelo campo `+0x390`; os demais registram no próprio avatar. O caminho de remoção também limpa o alvo guardado em `+0x88`.
+
+Os slots de metadata usage passados à construção do delegate resolvem, para as cinco classes, `OnStepContact` → `OnContact` e `OnBeginDragAction` → `OnPickup`. [step-callback-joins.json](step-subscribers/step-callback-joins.json) registra os GOTs, índices/tokens de método, instruções que carregam os MethodInfo e branches de add/remove; `check.py` redecodifica esses usos a partir do par binário/metadata. Os corpos `OnContact` estão preservados junto dos handlers: cada um seleciona o efeito de neve, chama `SoundManager.Play` e `AddFootPrint`; Toddler contém variantes de caminhada/engatinhar. Isso identifica o callback de contato e seu efeito de áudio/pegada, sem provar frequência de eventos ou instâncias em runtime.
+
+Isso fecha quem registra diretamente esses eventos no binário examinado e demonstra a remoção pareada nesses cinco handlers. Não determina quantas instâncias são criadas/ativadas por cena, chamadas repetidas do lifecycle, ordem de invocação do multicast nem listeners ligados indiretamente ou em runtime; esses pontos ainda precisam de inventário serializado mais amplo ou execução.
+
 ## CB03 — aterrissagem
 
 Cat.OnEndLand (call0x1dc4c20), Dog.OnEndLand (0x1dc60fc), Horse.OnEndLand (0x1dc9150) e Baby.OnEndLand (0x229b960) chamam `LevelDropArea.OverrideAvatarEndDropAnimation(this)` pelo slot30/offset0x318. O retorno verdadeiro desvia do fallback de animação, preservando o override da área. A classe concreta da área pode substituir o virtual.

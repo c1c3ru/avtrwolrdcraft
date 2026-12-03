@@ -1,0 +1,101 @@
+1ff49f4  str    x30, [sp, #-0x30]!
+1ff49f8  stp    x22, x21, [sp, #0x10]
+1ff49fc  stp    x20, x19, [sp, #0x20]
+1ff4a00  adrp   x22, #0x44fc000
+1ff4a04  ldrb   w8, [x22, #0x159]
+1ff4a08  mov    x21, x2
+1ff4a0c  mov    x19, x1
+1ff4a10  mov    x20, x0
+1ff4a14  tbnz   w8, #0, #0x1ff4a68
+1ff4a18  adrp   x0, #0x41ac000
+1ff4a1c  ldr    x0, [x0, #0xb88]  ; type PazuCore.SoundManager
+1ff4a20  bl     #0x1b886e8
+1ff4a24  adrp   x0, #0x41c5000
+1ff4a28  ldr    x0, [x0, #0x8d0]  ; "Particle_Snowy_Single_Footprint_02"
+1ff4a2c  bl     #0x1b886e8
+1ff4a30  adrp   x0, #0x41ad000
+1ff4a34  ldr    x0, [x0, #0xc00]  ; "_"
+1ff4a38  bl     #0x1b886e8
+1ff4a3c  adrp   x0, #0x41c5000
+1ff4a40  ldr    x0, [x0, #0x8d8]  ; "Avatar_Walk_In_Snow_2"
+1ff4a44  bl     #0x1b886e8
+1ff4a48  adrp   x0, #0x41c5000
+1ff4a4c  ldr    x0, [x0, #0x8e0]  ; "Avatar_Walk_In_Snow_1"
+1ff4a50  bl     #0x1b886e8
+1ff4a54  adrp   x0, #0x41c5000
+1ff4a58  ldr    x0, [x0, #0x8e8]  ; "Particle_Snowy_Single_Footprint_01"
+1ff4a5c  bl     #0x1b886e8
+1ff4a60  mov    w8, #1
+1ff4a64  strb   w8, [x22, #0x159]
+1ff4a68  cbz    x21, #0x1ff4b84
+1ff4a6c  ldr    x8, [x21, #0x10]
+1ff4a70  cbz    x8, #0x1ff4b84
+1ff4a74  ldr    x0, [x8, #0x10]
+1ff4a78  cbz    x0, #0x1ff4b84
+1ff4a7c  adrp   x8, #0x41ad000
+1ff4a80  ldr    x8, [x8, #0xc00]  ; "_"
+1ff4a84  mov    x2, xzr
+1ff4a88  ldr    x1, [x8]
+1ff4a8c  bl     #0x31e41b0
+1ff4a90  tbnz   w0, #0, #0x1ff4af0
+1ff4a94  ldr    x8, [x20]
+1ff4a98  mov    x0, x20
+1ff4a9c  mov    x1, x19
+1ff4aa0  ldr    x9, [x8, #0x3a8]
+1ff4aa4  ldr    x2, [x8, #0x3b0]
+1ff4aa8  blr    x9
+1ff4aac  tbz    w0, #0, #0x1ff4af0
+1ff4ab0  ldr    w8, [x20, #0x84]
+1ff4ab4  cmp    w8, #1
+1ff4ab8  b.gt   #0x1ff4b00
+1ff4abc  adrp   x9, #0x41ac000
+1ff4ac0  ldr    x9, [x9, #0xb88]  ; type PazuCore.SoundManager
+1ff4ac4  ldr    x9, [x9]
+1ff4ac8  ldr    x9, [x9, #0xb8]
+1ff4acc  ldr    x0, [x9]
+1ff4ad0  cbz    x0, #0x1ff4b84
+1ff4ad4  adrp   x9, #0x41c5000
+1ff4ad8  adrp   x10, #0x41c5000
+1ff4adc  ldr    x9, [x9, #0x8d8]  ; "Avatar_Walk_In_Snow_2"
+1ff4ae0  ldr    x10, [x10, #0x8e0]  ; "Avatar_Walk_In_Snow_1"
+1ff4ae4  cmp    w8, #0
+1ff4ae8  csel   x8, x10, x9, eq
+1ff4aec  b      #0x1ff4b24
+1ff4af0  ldp    x20, x19, [sp, #0x20]
+1ff4af4  ldp    x22, x21, [sp, #0x10]
+1ff4af8  ldr    x30, [sp], #0x30
+1ff4afc  ret    
+1ff4b00  str    wzr, [x20, #0x84]
+1ff4b04  adrp   x8, #0x41ac000
+1ff4b08  ldr    x8, [x8, #0xb88]  ; type PazuCore.SoundManager
+1ff4b0c  ldr    x8, [x8]
+1ff4b10  ldr    x8, [x8, #0xb8]
+1ff4b14  ldr    x0, [x8]
+1ff4b18  cbz    x0, #0x1ff4b84
+1ff4b1c  adrp   x8, #0x41c5000
+1ff4b20  ldr    x8, [x8, #0x8e0]  ; "Avatar_Walk_In_Snow_1"
+1ff4b24  ldr    x1, [x8]
+1ff4b28  fmov   s0, #1.00000000
+1ff4b2c  fmov   s1, #1.00000000
+1ff4b30  mov    w2, wzr
+1ff4b34  mov    w3, wzr
+1ff4b38  mov    w4, wzr
+1ff4b3c  mov    w5, wzr
+1ff4b40  mov    x6, xzr
+1ff4b44  bl     #0x1caea7c  ; -> SoundManager.Play
+1ff4b48  ldr    w8, [x20, #0x84]
+1ff4b4c  adrp   x9, #0x41c5000
+1ff4b50  adrp   x10, #0x41c5000
+1ff4b54  ldr    x9, [x9, #0x8e8]  ; "Particle_Snowy_Single_Footprint_01"
+1ff4b58  ldr    x10, [x10, #0x8d0]  ; "Particle_Snowy_Single_Footprint_02"
+1ff4b5c  add    w8, w8, #1
+1ff4b60  str    w8, [x20, #0x84]
+1ff4b64  ldr    x2, [x9]
+1ff4b68  ldr    x3, [x10]
+1ff4b6c  mov    x0, x20
+1ff4b70  mov    x1, x19
+1ff4b74  ldp    x20, x19, [sp, #0x20]
+1ff4b78  ldp    x22, x21, [sp, #0x10]
+1ff4b7c  ldr    x30, [sp], #0x30
+1ff4b80  b      #0x1ff4b88  ; -> LevelCASnowSurfaceCharacterHandler.AddFootPrint
+1ff4b84  bl     #0x1b88980

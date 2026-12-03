@@ -1,0 +1,130 @@
+21a9308  sub    sp, sp, #0x30
+21a930c  stp    x30, x21, [sp, #0x10]
+21a9310  stp    x20, x19, [sp, #0x20]
+21a9314  adrp   x21, #0x44fd000
+21a9318  adrp   x20, #0x41ac000
+21a931c  ldrb   w8, [x21, #0x2d2]
+21a9320  ldr    x20, [x20, #0xb88]  ; type PazuCore.SoundManager
+21a9324  mov    x19, x0
+21a9328  tbnz   w8, #0, #0x21a937c
+21a932c  adrp   x0, #0x41ca000
+21a9330  ldr    x0, [x0, #0x578]
+21a9334  bl     #0x1b886e8
+21a9338  adrp   x0, #0x41b4000
+21a933c  ldr    x0, [x0, #0xe60]
+21a9340  bl     #0x1b886e8
+21a9344  adrp   x0, #0x41ba000
+21a9348  ldr    x0, [x0, #0x948]  ; type PWC.Level.LevelAvatarData
+21a934c  bl     #0x1b886e8
+21a9350  adrp   x0, #0x41d1000
+21a9354  ldr    x0, [x0, #0x368]  ; type PWC.Level.LevelNewAvatarManager
+21a9358  bl     #0x1b886e8
+21a935c  adrp   x0, #0x41ac000
+21a9360  ldr    x0, [x0, #0xb88]  ; type PazuCore.SoundManager
+21a9364  bl     #0x1b886e8
+21a9368  adrp   x0, #0x41b3000
+21a936c  ldr    x0, [x0, #0xd38]  ; "rateus_aw_character_created_count"
+21a9370  bl     #0x1b886e8
+21a9374  mov    w8, #1
+21a9378  strb   w8, [x21, #0x2d2]
+21a937c  ldr    x8, [x20]
+21a9380  strb   wzr, [sp, #0xc]
+21a9384  str    xzr, [sp]
+21a9388  ldr    x8, [x8, #0xb8]
+21a938c  ldr    x0, [x8]
+21a9390  cbz    x0, #0x21a950c
+21a9394  adrp   x20, #0x41d1000
+21a9398  ldr    x20, [x20, #0x368]  ; type PWC.Level.LevelNewAvatarManager
+21a939c  mov    w1, #0x3e9
+21a93a0  mov    x2, xzr
+21a93a4  bl     #0x1caf0e0  ; -> SoundManager.Stop
+21a93a8  ldr    x8, [x19]
+21a93ac  mov    x0, x19
+21a93b0  ldp    x9, x1, [x8, #0x1d8]
+21a93b4  blr    x9
+21a93b8  mov    x0, x19
+21a93bc  bl     #0x21a7c94  ; -> AvatarMakerManager.SaveCharacterData
+21a93c0  ldrb   w8, [x19, #0x40]
+21a93c4  cbz    w8, #0x21a93dc
+21a93c8  adrp   x8, #0x41b3000
+21a93cc  ldr    x8, [x8, #0xd38]  ; "rateus_aw_character_created_count"
+21a93d0  mov    x1, xzr
+21a93d4  ldr    x0, [x8]
+21a93d8  bl     #0x1cb9adc  ; -> Utils.IncrementPlayerPrefsInt
+21a93dc  ldr    x8, [x20]
+21a93e0  mov    w9, #1
+21a93e4  add    x1, sp, #0xc
+21a93e8  mov    x2, xzr
+21a93ec  ldr    x8, [x8, #0xb8]
+21a93f0  strb   w9, [x8]
+21a93f4  ldr    w0, [x19, #0xa8]
+21a93f8  str    w0, [x8, #4]
+21a93fc  bl     #0x223d27c  ; -> GameLevelInfo.GetSceneNameForNewAvatar
+21a9400  mov    x1, xzr
+21a9404  mov    x19, x0
+21a9408  bl     #0x31dffdc
+21a940c  tbnz   w0, #0, #0x21a94fc
+21a9410  ldrb   w8, [sp, #0xc]
+21a9414  cbz    w8, #0x21a94d0
+21a9418  adrp   x8, #0x41ca000
+21a941c  ldr    x8, [x8, #0x578]
+21a9420  adrp   x9, #0x41ba000
+21a9424  ldr    x8, [x8]
+21a9428  ldr    x9, [x9, #0x948]  ; type PWC.Level.LevelAvatarData
+21a942c  ldr    x8, [x8, #0xb8]
+21a9430  ldr    x0, [x9]
+21a9434  ldr    w20, [x8]
+21a9438  ldr    w9, [x0, #0xe0]
+21a943c  cbnz   w9, #0x21a9444
+21a9440  bl     #0x1b8885c
+21a9444  mov    x1, sp
+21a9448  mov    w0, w20
+21a944c  mov    x2, xzr
+21a9450  bl     #0x2295380  ; -> LevelAvatarData.TryGetData
+21a9454  tbz    w0, #0, #0x21a94a4
+21a9458  adrp   x8, #0x41b4000
+21a945c  ldr    x8, [x8, #0xe60]
+21a9460  ldr    x20, [sp]
+21a9464  ldr    x0, [x8]
+21a9468  ldr    w8, [x0, #0xe0]
+21a946c  cbnz   w8, #0x21a9474
+21a9470  bl     #0x1b8885c
+21a9474  mov    x0, x19
+21a9478  mov    x1, xzr
+21a947c  bl     #0x2072dd4  ; -> GameSceneManager.GetSceneIdFromSceneName
+21a9480  cbz    x20, #0x21a950c
+21a9484  str    x0, [x20, #0x20]!
+21a9488  mov    x1, x0
+21a948c  mov    x0, x20
+21a9490  bl     #0x1b88694
+21a9494  ldr    x0, [sp]
+21a9498  cbz    x0, #0x21a950c
+21a949c  mov    x1, xzr
+21a94a0  bl     #0x2295074  ; -> LevelAvatarData.Save
+21a94a4  adrp   x8, #0x41b4000
+21a94a8  ldr    x8, [x8, #0xe60]
+21a94ac  ldr    x0, [x8]
+21a94b0  ldr    w8, [x0, #0xe0]
+21a94b4  cbnz   w8, #0x21a94bc
+21a94b8  bl     #0x1b8885c
+21a94bc  mov    w1, #1
+21a94c0  mov    x0, x19
+21a94c4  mov    x2, xzr
+21a94c8  bl     #0x207271c  ; -> GameSceneManager.LoadSceneAndUpdateZoneScene
+21a94cc  b      #0x21a94fc
+21a94d0  adrp   x8, #0x41b4000
+21a94d4  ldr    x8, [x8, #0xe60]
+21a94d8  ldr    x0, [x8]
+21a94dc  ldr    w8, [x0, #0xe0]
+21a94e0  cbnz   w8, #0x21a94e8
+21a94e4  bl     #0x1b8885c
+21a94e8  mov    w1, #1
+21a94ec  mov    x0, x19
+21a94f0  mov    x2, xzr
+21a94f4  mov    x3, xzr
+21a94f8  bl     #0x20728d4  ; -> GameSceneManager.LoadScene
+21a94fc  ldp    x20, x19, [sp, #0x20]
+21a9500  ldp    x30, x21, [sp, #0x10]
+21a9504  add    sp, sp, #0x30
+21a9508  ret    
+21a950c  bl     #0x1b88980

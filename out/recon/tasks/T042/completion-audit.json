@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "task": "T042",
+  "state": "incomplete_external_runtime_and_child_execution_pending",
+  "source_of_requirements": "docs/AVATAR_WORLD_MASTER_PLAN.md#T042; reports/recon/tasks.json T042 seed",
+  "requirements": [
+    {
+      "requirement": "Classificar todos os 254 BuildSettings paths, inclusive auxiliares",
+      "status": "static_path_classification_complete; semantics_not_proven",
+      "evidence": "out/recon/tasks/T042/scene-child-index.json",
+      "counts": {
+        "paths": 254,
+        "categories": 12
+      }
+    },
+    {
+      "requirement": "Gerar um filho de dossiê por path/cena",
+      "status": "planning_specs_prepared_not_imported_or_executed",
+      "evidence": "out/recon/tasks/T042/child-planning-specs.json",
+      "counts": {
+        "scene_children": 254,
+        "specialized_domain_children": 5,
+        "parent_registry_children_currently": 0
+      }
+    },
+    {
+      "requirement": "Cada componente obrigatório tem contrato funcional ou blocker rastreado",
+      "status": "blocker_tracked_per_serialized_component; functional_contracts_not_accepted",
+      "evidence": [
+        "out/recon/tasks/T042/component-acceptance-summary.json",
+        "out/recon/tasks/T042/component-acceptance-ledger.jsonl.gz"
+      ],
+      "counts": {
+        "scene_paths": 254,
+        "serialized_payload_candidates": 253,
+        "payload_missing": 1,
+        "component_instance_rows": 782694,
+        "custom_script_instances": 399395,
+        "behavior_contracts_accepted": 0
+      },
+      "reason": "Existing scene JSONs are static inventories; external references, behavior, spawn/default semantics, scene binding and runtime use are unresolved."
+    },
+    {
+      "requirement": "UGC/construção/decoração, layout selection, transporte/veículos e CarMaker têm filhos próprios",
+      "status": "planning_specs_prepared_not_executed",
+      "evidence": "out/recon/tasks/T042/child-planning-specs.json",
+      "child_ids": [
+        "T042/DOMAIN/UGC_BUILD_DECOR",
+        "T042/DOMAIN/LAYOUT_SELECTION",
+        "T042/DOMAIN/TRANSPORT_VEHICLES",
+        "T042/DOMAIN/CARMAKER_ENTITLEMENT_RUNTIME",
+        "T042/DOMAIN/PETMAKER_ENTITLEMENT_RUNTIME"
+      ]
+    },
+    {
+      "requirement": "Veículo/pet identificado e entitlement não baseado apenas em nome",
+      "status": "stronger_static_serialized_links; runtime_identity_and_entitlement_unproven; lexical candidates_are_not_proof",
+      "evidence": [
+        "out/recon/tasks/T042/world-vehicle-pet-root-name-candidates.json",
+        "out/recon/tasks/T042/car-entitlement-asset-crosswalk.json",
+        "out/recon/tasks/T042/pet-entitlement-scene-crosswalk.json",
+        "out/recon/tasks/T042/vehicle-pet-entitlement-runtime/report.json",
+        "out/recon/tasks/T042/world-vehicle-pet-serialized-crosswalk.jsonl.gz",
+        "out/recon/tasks/T042/world-vehicle-pet-serialized-crosswalk-summary.json",
+        "out/recon/tasks/T042/world-vehicle-direct-path-review.json",
+        "out/recon/tasks/T042/world-pet-direct-path-review.json"
+      ],
+      "findings": {
+        "lexical_root_candidates": 180,
+        "car_appearance_to_carview_exact_path_id_joins": 5,
+        "pet_prefab_to_preset_exact_joins": 6,
+        "native_breed_flag_pairs": 27,
+        "car_flags_matched_to_expansion_rows": 3,
+        "world_root_exact_serialized_joins": 128,
+        "world_root_direct_resource_path_token_hits": {
+          "car_vehicle": 12,
+          "cat": 31,
+          "dog": 39,
+          "horse": 0,
+          "pet": 46
+        },
+        "direct_car_vehicle_path_review": {
+          "direct_hits": 12,
+          "toy_car_scene_items": 8,
+          "toddler_car_scene_items_identity_unresolved": 4,
+          "confirmed_drivable_world_vehicle_assets": 0,
+          "interpretation": "All 12 direct token hits are Toy_Car or Toddler_Car resources in daycare/infant or baby/toddler shop scene candidates; serialized component types support toy/contextual-animation or toddler-car/skateboard interaction classification. Drivable-world use and entitlement remain unproven."
+        },
+        "pet_direct_path_review": {
+          "pet_token_direct_resource_path_references": 116,
+          "pet_shop_scene_item_prop_or_supply": 90,
+          "cross_scene_item_food_sign_or_craft_resource": 24,
+          "plushie_prop_not_animal_prefab": 2,
+          "exact_animal_prefab_instances": 6,
+          "exact_animal_families": {
+            "Cat": 4,
+            "Dog": 2
+          },
+          "exact_animal_native_gate_branch": "dictionary_miss_returns_true for all 6 static joins",
+          "runtime_gate_outcome_proven": false,
+          "interpretation": "Name-token paths mostly identify pet-shop goods and other props; actual animal association is independently supported for six Level/Animals instances joined to exact presets and native breed keys. Runtime entitlement and access remain unproven."
+        }
+      }
+    },
+    {
+      "requirement": "CarMaker/PetMaker gate, seleção, persistência e uso no mundo confirmados em runtime",
+      "status": "not_observed_latest_googleapis_guest_exit_137_before_boot_complete",
+      "evidence": "out/recon/tasks/T042/runtime-access-report.json",
+      "required_scenarios_remain": [
+        "CarMaker: owned/unowned pack visibility and denial/allow state",
+        "PetMaker: mapped breed and dictionary-miss Breed_A/B gate outcome",
+        "select → change breed/appearance → Done/leave/pause → save and relaunch persistence",
+        "vehicle and pet appearance/use in a world scene",
+        "backend/inventory error, stale inventory and retry paths"
+      ]
+    },
+    {
+      "requirement": "T042 parent aceite com dependências satisfeitas",
+      "status": "pending",
+      "evidence": "reports/recon/tasks.json",
+      "reason": "Dependencies T015,T029,T030,T031,T032,T033,T034,T035,T036,T037 remain pending; shared queue cannot be changed within T042 allowed_paths."
+    }
+  ],
+  "source_hashes": {
+    "scene_child_index_sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5",
+    "child_planning_specs_sha256": "ce26c25c8415a57d226a89166965e2c0bbfe3036d272fc7252b5395bc99511db",
+    "scene_acceptance_ledger_sha256": "0354d0912e55a2f00a140fe9493cb18f87182cec0431f66b4908f293bd9cc7b9",
+    "runtime_access_report_sha256": "75e0563655fbf15b9fac64d54a1ba0a2b76c1ec72922de7d6b0c65166e658bb7",
+    "apk_base_sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
+    "component_acceptance_ledger_sha256": "d57dfc2ad62b89f896e65ec1e797b059c244f99c927deb3391046a4ca5032cf7",
+    "component_acceptance_summary_sha256": "48aa00c1ce0d8fc32a55c816acf82b76c267a295cafef5059d4bf0669fea30bb",
+    "apk_arm64_config_sha256": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5",
+    "apk_unity_asset_pack_sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
+    "world_vehicle_pet_serialized_crosswalk_sha256": "87537ac3b6712aed4c72b2bacad11d9efb0cd9d95f12ccccc5a18e716362fd98",
+    "world_vehicle_pet_serialized_crosswalk_summary_sha256": "4c1c1449d09f5844c162714e240c0e252a0b0d37e81b2987fc136e91b9b7003a",
+    "vehicle_pet_entitlement_runtime_report_sha256": "01cc0cca644e9939f62b53d475d03beb8f87d9353285dadd25e5b2d1966dc74d",
+    "world_vehicle_direct_path_review_sha256": "ae1c41bf9139ef8ad6be13939b9ce123168764db1c0e056d5352ff681fc6d9bf",
+    "world_pet_direct_path_review_sha256": "4a413122b5fffe2a12892134b79becd19bbe0bf48a8b813d52d4a38da7391e36"
+  },
+  "decision": "T042 remains incomplete: static scene inventories, component blockers, 128 exact serialized root-prefab GUID/resource-path joins, entitlement code flow and child specs are prepared. The latest offline one-vCPU Google APIs guest reached PackageManager/Settings/Connectivity and staged the exact splits, but exited with code 137 before boot_completed; no app was installed or launched. Maker gates, persistence and in-world use remain unobserved; child specs/dependencies remain pending.",
+  "runtime_package_set": {
+    "package": "com.pazugames.avatarworld",
+    "version": "1.227",
+    "base_sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
+    "arm64_config_sha256": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5",
+    "unity_data_pack_sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
+    "install_attempted": true
+  }
+}
