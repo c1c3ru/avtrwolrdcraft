@@ -49,6 +49,252 @@ números do plano, que provavelmente vêm de uma medição anterior não reprodu
 de D4 desta sessão (duplicado-numerado/bare/único/palavra-chave/toggle) vêm do `scenario_state` -
 se ele estiver desatualizado, até 20 desses 678 podem não ser "missing" de verdade. Não refaço
 esse trabalho sem saber qual fonte é a certa.
+## #96: 2 números desatualizados no plano mestre corrigidos (126→124 classes com erro); 2 checados e confirmados corretos (2026-12-02)
+Pedido do usuário: `/loop` autônomo. Delegado ao `inventario` uma varredura mais ampla (todos os
+`docs/*.md`, excluindo tudo já feito hoje) por números que dessem pra recomputar contra dado local
+- deu 5 candidatos. Confirmei cada um antes de tocar em qualquer arquivo:
+
+- **"57 com NPCs" dos 58 interiores** (`docs/PLANO_PARIDADE_CENARIOS_2026-11-30.md`) - o subagente
+  achou 53 comparando contra `out/recon/interior_npcs.json["avatars"]`, mas essa não é a métrica
+  certa: `tools/parity_report.py` conta `interiors_with_npcs` por **arquivo `<chave>_npcs.json`
+  existir no cliente**, não por avatar. Rodei o script de verdade (`python3
+  tools/parity_report.py --no-history`, só lê arquivo local, sem Unity): **57, ainda certo**. Não
+  mudei nada - o número do doc estava certo, a comparação do subagente usava a fonte errada.
+- **"2.418 classes e 126 com erro"** (`docs/AVATAR_WORLD_MASTER_PLAN.md`, 3 ocorrências) - checado
+  direto em `out/mb/_stats.json`: 2.418 classes bate exato; `erros` tem **124** chaves, não 126 (a
+  mesma contagem já fechada 100% por `docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`, que meu
+  ciclo anterior desta sessão também corrigiu em outro ponto). Corrigido inline nas 3 ocorrências
+  (seção 1, T005, T020), com nota curta em vez de reescrever o parágrafo.
+- **"2.925 LevelItem original / 2.159 arrastáveis (73,8%)"** - tentei verificar contra
+  `tools/data/scene_items.json` somado nos 58 interiores: dá **2.837**, não 2.925 - perto mas não
+  bate, e não achei a fonte exata de "2.159" (não é simplesmente 2.925 menos os 678 "missing" de
+  D4: 2925-678=2247, também não bate). **Não corrigi** - ambíguo demais pra essa sessão, fica como
+  pendência registrada, não um palpite.
+- Candidatos 1.324=896+428 (RECON_CHARACTER_CONTRACT) não checado (aritmética já confere, fonte
+  não localizada, baixa prioridade).
+
+Nada de código mudou, só dois números em doc; sem testes novos (não há comportamento pra testar).
+## #105/#107: as 187 peças de drop sem catálogo, por categoria exata (não palpite) (2026-12-02)
+Pedido do usuário: `/loop` autônomo. Dos 3 candidatos restantes do `inventario` (ciclo anterior):
+candidato 5 (itens de cor) **já estava resolvido** pela própria entrada seguinte no histórico (o
+subagente não viu, ao ler só até onde parou); candidato 4 (28 handlers de CA sem pasta) já está
+marcado como "precisa de desmontagem de verdade" - não é tarefa leve. Testei o candidato 3 (trilha
+de música por zona/distrito): cruzei os 58 interiores catalogados contra `out/recon/building_scenes.json`
+(town `SummerCamp` vs `SunriseHills`, via `Towns/<nome>/` no caminho da cena) - **não prova nada
+útil**: `SummerCamp` tem 100% sem trilha (5/5) e `SunriseHills` 68% (36/53), então mesmo os 5 de
+`SummerCamp` (que teoricamente teriam `Countryside_Theme_Loop`/similar como fallback de zona) não
+batem por nome de prédio - testar por fallback de zona precisaria do corpo real de
+`BackgroundMusic.AddAudio`/`LoadBackgroundMusic(Scene)`, que não existe decompilado (mesmo
+callsite vazio já encontrado antes). Descartado, registrado pra não repetir.
+
+Em vez disso, achei uma tarefa nova e melhor nas próprias issues (#105, #107 citam "189 de 378" e
+uma lista solta - "bolsas, piercings, chapéus, vestidos" - sem contagem exata): o id de cada peça
+de drop (`tools/export_clothes_drops.py`, `Shirt_Special/643` -> `shirt_special_643`) já embute a
+categoria no próprio nome, então classificar não é palpite por palavra-chave, é tirar o sufixo
+numérico. `tools/classify_missing_drop_pieces.py` (5 testes): das **378 peças**, **191 já existem**
+no catálogo do editor (`clothing-manifest.json` - número ligeiramente diferente do "189" antigo,
+provavelmente o catálogo cresceu desde aquela nota), **187 não** - por categoria: **legs_socks 48**
+e **jacket_special 35** são as maiores (nenhuma das duas estava na lista antiga!), depois `hat_a`
+41, `accessories_body_bags` 18, `onepiece_special` 17, `accessories_face_piercing` 15,
+`accessories_body_bracelets` 5, `accessories_body_gloves` 4, `back_b` 2, `accessories_body_rings`
+1 e um id estranho (`body_mannequin_body_mannequin_7`, registrado como ruído, não interpretado).
+Saída: `out/recon/missing_drop_pieces_classification.json`. Não resolve as peças individualmente
+nem decide prioridade - só substitui a lista vaga por uma contagem exata e completa.
+## #97: resolvido o "achado notável" da Indonésia - diálogo e framework são escopos independentes de verdade (2026-12-02)
+Pedido do usuário: `/loop` autônomo, ciclo auto-pausado. Delegado ao subagente `inventario` um
+levantamento de candidatos pra próxima tarefa leve (ele não tem Bash/`gh`, só Read/Grep/Glob - deu
+5 candidatos a partir de `LOOP_STATE.md`; o candidato 1 já estava resolvido pelas entradas mais
+recentes, que ele não viu). Peguei o candidato 2: a entrada de Localização (2026-12-02) deixou em
+aberto por que Indonésia/indonésio não aparece nos 26 países/19 idiomas de
+`LocalizationManager.supportedCountries`, mesmo com `AvatarSpeech` tendo `id-Indonesian` como 1 dos
+4 idiomas de diálogo.
+
+Confirmado por dados, não suposição: dos 4 idiomas do diálogo (`en`/`id`/`pt`/`es`,
+`out/recon/avatar_speech/character.json`), **3 têm contraparte exata no catálogo de framework**
+(`localizedText_en`/`_pt`/`_es` em `country_supported_languages.json`) - só `id` não tem nenhuma, e
+nenhum dos 26 países tem código de Indonésia (nem `ID` nem `360`, em país nenhum, checado um a um).
+Como os outros 3 idiomas do diálogo todos batem, a ausência de `id` é a exceção real, não um
+problema de leitura - evidência de que Indonésia é mercado só-diálogo (sem localização de
+UI/loja ainda), confirmando a cautela "não confundir um catálogo com o outro" da entrada anterior,
+em vez de deixar como pergunta aberta. `tools/compare_speech_and_framework_languages.py` (5
+testes) formaliza a checagem; saída em
+`out/recon/localization/speech_vs_framework_languages.json`.
+## Processo: PR mesclada antes de eu parar de empurrar commits na mesma branch - de novo (2026-12-02)
+Pedido do usuário: acelerar/automatizar (delegar ao `inventario`, `/loop` autônomo, corrigir a fila
+formal). Ao tentar o `relocate` da fila descobri que **a PR #113 foi mesclada no commit
+`fa735cf88`** - mas eu já tinha empurrado **6 commits depois disso** pra `parity-d2-d3-d5`
+(avatares das 175 cenas, papéis nomeados, refino do D4, agrupamento por palavra-chave, teste da
+hipótese de sprite condicional, varredura ampla). Mesmo problema da PR #112→#113, de novo. Abri a
+**PR #114** com esses 6 commits. **Mudança de processo a partir de agora**: cada ciclo leve do
+`/loop` abre sua PRÓPRIA branch+PR curta (ex. `t020-doc-staleness`), em vez de acumular commits
+numa branch de vida longa que pode ser mesclada no meio - elimina essa corrida de vez.
+
+Tentei também resolver o `root` desatualizado da fila (`/home/deppi/avtrwolrdcraft`, bloqueia
+`claim`/`configure` neste host desde pelo menos 01/12). `tools/recon_queue.py relocate` recusou
+porque 222/249 arquivos de evidência referenciados não existem no checkout principal
+(`/home/c1c3ru/avtrwolrdcraft`) - ele está parado no commit de 14/11, 129 commits atrás do
+`origin/main` atual. Pedi pro usuário rodar `git pull` lá; o `git pull` **abortou sozinho,
+corretamente**, porque **outra sessão tem trabalho real não commitado nesse checkout** (T020/CLASS
+evidência nova, T026 máquinas genéricas, T032 famílias/NPC, T042 crosswalk de entitlement -
+arquivos modificados e não rastreados, não lixo). **Relocação da fila fica pausada** até essa outra
+sessão commitar ou o usuário decidir - não é uma mudança de estado compartilhado pra forçar.
+
+## #98: doc de triagem T020 corrigido - 2 tarefas citadas como ready/blocked_external já estão done (2026-12-02)
+Delegado ao subagente `inventario` (leitura only, 97s): inventariou as 10 tarefas `ready`, a 1
+`review` e os motivos das 50 `blocked_external` da fila, cruzando contra
+`docs/RECON_T020_NODE_TREE_TRIAGE_2026-11-22.md`. Achado real: o doc cita
+`T020/CLASS/4cc86bcb4a623c07` como `ready` e `T020/CLASS/d723b7b66951bef8` como
+`blocked_external` - a fila (`reports/recon/tasks.json`, revisão 543) mostra **as duas como
+`done`**, com evidência completa (`class-contract.json`/`recount.json`/`result.json`). Confirmei
+lendo a fila diretamente antes de corrigir (não só confiei no subagente). Adicionei nota datada no
+doc (não reescrevi o parágrafo original) e registrei, separadamente, que o `failure_cause` das 20
+`type_stripped_*` na fila ("Expected to read N bytes...") é um texto diferente do citado no doc
+("Type not found in IL2CPP metadata") - não é contradição (duas etapas de erro diferentes), só
+uma nota pra quem comparar os dois não estranhar.
+
+As 10 `ready` e a 1 `review` são todas tarefas de disassembly/IL2CPP profundo (T025/T026,
+dependem de T022 e de outra sessão em andamento) - nenhuma é "tarefa leve" deste ciclo; a tarefa
+`review` já foi rejeitada uma vez por certificação semântica parcial e provavelmente seria
+rejeitada de novo sem mais evidência. Não tentei revisar/decidir nenhuma delas.
+## #104: varredura ampla achou mais 6 itens explicados (GameObject inteiro, não só sprite) (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Continuação direta da entrada anterior: em vez de escolher
+mais classes por palpite, rodei uma varredura ampla de verdade - os mesmos candidatos (item + seus
+descendentes, menos os já explicados) contra as **2308 classes** de `out/mb/` (não só as 7 já
+testadas), contando quantas vezes cada classe aparece como dona de um GameObject candidato. A
+maioria dos ~179 hits são rotina (`CShapes.CShape`, `PDSceneObject`, `LitSpriteRenderer` - todo
+item tem isso, não explica nada) - mas duas se destacaram por nome E por conteúdo real:
+`PWC.Level.LevelToggleableGameObject` (alterna o GameObject INTEIRO, não só o sprite - 8 hits) e
+`PWC.Level.LevelUnlockableObject` (puzzle de desbloqueio - 10 hits, muitos do mesmo item com vários
+`OnUnlockedAction` targets). Confirmei por conteúdo, não só nome: `Blood_Pressure_Monitor` tem
+`_onClickSoundName: "Blood_Pressure_Beep"`, `Police_Badge_L145` tem `"Police_Badge_Open_Close"`,
+`Stamp_Album_L146` tem `"Book_Open_Close"` - todos objetos interativos reais que abrem/fecham,
+sentido temático genuíno, não coincidência de palavra-chave.
+
+Adicionei as 2 classes em `tools/check_toggle_component_overlap.py` (9 classes agora). Resultado
+atualizado: **8/678 (1,2%) confirmados** - `Secret_Box`, `Locked_Box_L51`, `Blood_Pressure_Monitor`
+(×2 cenários), `Police_Badge_L145`, `Stamp_Album_L146` (bate em 2 classes), `Secateurs_L187`. Ainda
+**refutada como explicação geral** (670/678 continuam sem causa), mas o conjunto confirmado
+quadruplicou (2→8) e agora cobre um padrão real reconhecível: "objeto interativo com som de
+abrir/fechar" - um indício melhor do que "nenhum". Docstring de `classify_missing_items.py`
+atualizado com o número certo. 5 testes (sem mudança, já cobrem qualquer classe por parâmetro).
+
+## #104: testada de verdade (não só especulada) a hipótese de "SpriteRenderer condicional" - REFUTADA como explicação geral (2026-12-02)
+Pedido do usuário: próxima tarefa leve. `tools/classify_missing_items.py` repetia, desde a versão
+original, uma hipótese nunca testada: "SpriteRenderer desabilitado por padrão, estado dependente de
+interação". Sete classes MonoBehaviour controlam visibilidade condicional de sprite por código de
+verdade (`LevelToggleableSprite[OverTime]`, `LevelEventByIndexToggleableSpriteHandler`,
+`LevelSpriteRendererVisibleByWeather`, `LevelSafePermutationSprite`,
+`LevelToggleViewSpriteRendererForInventoryFlag`, `LevelToggleableSpriteForDuration`) - todas já
+extraídas em `out/mb/`, com `_file` (cena) e `m_GameObject.m_PathID`. `tools/data/scene_items.json`
+já lista os `descendants` de cada `LevelItem` original - então dá pra checar o link estrutural
+direto (item ou algum descendente seu é o dono do componente) sem abrir nenhum `.unity` de novo.
+
+`tools/check_toggle_component_overlap.py` (5 testes) rodou isso nos 678 itens missing (numerado +
+single, as duas categorias de D4). **Resultado: só 2/678 (0,3%) batem** - `Secret_Box` (padaria,
+`level33`) com `LevelSafePermutationSprite` (faz sentido: caixa-forte com sprite por combinação) e
+`Secateurs_L187` (`level165`) com `LevelToggleableSprite`. **A hipótese está REFUTADA como
+explicação geral** pros outros 676/678 - pelo menos essas 7 classes não são a causa. Os 2 acertos
+têm sentido temático (não é ruído/bug na checagem). Saída: `out/recon/missing_items_toggle_overlap.json`.
+Continua sem achar o exportador exato de `<chave>.json` - essa frente fecha aqui sem resposta nova
+pra "por que a maioria está faltando", mas pelo menos elimina uma hipótese específica com evidência
+real, em vez de deixá-la em aberto pra sempre como "forte".
+
+## #104: os 378 itens "unique" de D4 agrupados por palavra-chave do nome (2026-12-02)
+Pedido do usuário: documentar a entrada anterior e seguir pra próxima tarefa leve. Era exatamente o
+que a entrada anterior deixou registrado como próximo passo ("categorização por palavra-chave ...
+não foi feita aqui pra não misturar duas análises num commit só").
+
+`tools/classify_unique_missing_items.py` (10 testes) agrupa os 378 nomes únicos de verdade (depois
+do refino anterior) em 7 categorias por palavra-chave (mesma técnica/limite honesto de
+`tools/classify_uncovered_scenes.py` pra #106 - agrupa pra priorizar, não decide mecanismo):
+**cozinha/comida 145** (38%, dominante - talheres, tempero, utensílio de padaria/cozinha/bar),
+**outros 66** (18%, sem palavra-chave reconhecida), **brinquedo/lazer 51**, **higiene 50**,
+**bolsa/mochila 22**, **pet shop 21**, **oficina/documento 17**, **médico 6**. Saída:
+`out/recon/unique_missing_items_classification.json` (cada item com cenário/id/nome, pra rastrear
+de volta). Não resolve causa nem decide prioridade de implementação - só mede.
+
+## #104: 41 dos 419 itens "single" de D4 também são clutter repetido, só sem o sufixo "(N)" (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Memória baixa nesta sessão (swap quase cheio) bloqueia
+qualquer coisa com UnityPy/binário de novo (ver entrada anterior) - voltei pro JSON já extraído.
+
+Reli os nomes reais dos 419 itens "single" de `out/recon/missing_items_classification.json`
+(`tools/data/scene_items.json`, já local) pra desenhar uma categorização por padrão - e achei algo
+mais importante primeiro: **41 deles repetem o MESMO nome dentro do mesmo cenário, sem o sufixo
+" (N)"** que `is_numbered_duplicate()` já detectava (ex. 10× `Sugar_Pack_L20` na padaria, 3×
+`Glass_05_L48` e 2× mais 5 outros nomes na loja de móveis, 4× `Phone_Receiver_02_L53` no
+escritório, 3× `Toothbrush_Z1B1L1` na casa de família). É o mesmo padrão de clutter já confirmado
+pro `numbered_duplicate` (grupo de instâncias repetidas), só sem a convenção de nome numerada -
+contar isso como "único" escondia que boa parte do "single" original também não é prop distinto.
+
+`tools/classify_missing_items.py` ganhou `split_bare_name_duplicates()`: separa, dentro de cada
+lista "single" já filtrada por cenário, `unique` de `bare_duplicate` por contagem de nome repetido.
+Resultado final dos 678 missing: **259 duplicado-numerado + 41 repetido-sem-sufixo = 300 clutter
+(44%)**, **378 único de verdade (56%)**, 0 id não encontrado. 10 testes (6 novos) em
+`tools/test_classify_missing_items.py`, todos verdes. Saída atualizada em
+`out/recon/missing_items_classification.json` (campos novos `unique`/`bare_duplicate` dentro de
+cada cenário, `single`/`numbered_duplicate`/`unknown_id` sem mudança de formato).
+
+Não investiga a causa raiz (segue hipótese, não fato, igual à entrada anterior) nem resolve os 378
+único-de-verdade individualmente - só refina a métrica. Olhei a lista completa dos 378 nomes:
+abrange praticamente todos os 44 cenários (higiene, cozinha/padaria, pet shop, hospital,
+crachás/documentos de escritório, grafite, brinquedos) sem um padrão único dominante - uma
+categorização por palavra-chave desses é possível, mas não foi feita aqui pra não misturar duas
+análises num commit só.
+
+## Correção: PR #112 mesclou só o commit D5 - os outros 4 (D3/D2/D4/Localização/#106) ficaram sem PR (2026-12-02)
+Achado ao checar "próxima tarefa": `gh pr view 112` mostra **1 commit** (`188cc3126`, D5), mesclado em
+`2026-12-02T14:45:38Z`. Os outros quatro commits desta branch (`4528f2296` D3, `88de3ef7c` D2,
+`8b1245165` D4, `a8ec2641e` Localização, `fa735cf88` #106) foram todos comitados **depois** desse
+horário (13:09–11:40 -03:00 = 14:40–16:09 UTC, o último quase 1h30 depois do merge) e empurrados pra
+`origin/parity-d2-d3-d5` sem nunca abrir PR novo - a #112 já estava fechada/mesclada, então eles
+ficaram presos na branch, fora do `main`. Os comentários que citam "PR #112" nas issues #97, #100,
+#101, #104 e #106 estão certos no conteúdo técnico, mas errados na referência: essas quatro
+contribuições nunca chegaram ao `main`. Abri a PR #113 pra isso (mesma branch, base `main`); pedir
+pro usuário mesclar quando quiser - não mesclo PR eu mesmo.
+
+## #106 (continuação): avatares reais nas 175 cenas sem interior, sem abrir nenhum binário de cena (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Continuação direta do #106 anterior (classificação por nome):
+agora mede, pra cada uma das 175 cenas sem interior exportado, se ela já tem avatar de verdade -
+sem precisar do `.unity` de nenhuma delas (bloqueio já registrado na entrada anterior).
+
+`PWC.Level.LevelSceneAvatarMap` vive inteiro em `resources.assets` (229 objetos, um arquivo só, já
+dumpado em `out/mb/`) - diferente de `LevelItem`/`scene_items.json`, que precisa do binário por cena.
+`m_Name` de cada objeto é literalmente `"Level_" + <chave do enum PWC.Game.LevelType>` (o `_L35` já é
+parte do NOME do enum, não é o número de build da cena - confirmado lendo `LevelType.cs`: `Bakery_L20
+= 35`), então basta casar por nome, sem mapear `levelN`. `tools/classify_uncovered_scene_avatars.py`
+(7 testes) faz esse cruzamento e separa cada cena em três baldes: `with_avatars` (mapa existe, tem
+avatar - candidata real), `zero_avatars` (mapa existe, vazio) e `no_avatar_map` (nenhum objeto
+`LevelSceneAvatarMap` com esse nome - mesma situação já vista em algumas das 58 cobertas).
+
+Resultado das 175: **123 com avatar real, 45 com mapa vazio, 7 sem objeto mapa**. Por grupo:
+`extra_floor_of_covered_building` (as 16 de prioridade alta) é 7 com avatar / 9 vazio / 0 sem mapa -
+menos "rico" do que a prioridade sugeria, quase a maioria é andar sem personagem. Achado notável:
+as 6 cenas `inventario_showroom` (telas de navegar mobília, que a entrada anterior marcou como
+"pode não ser interior jogável") **todas têm avatar real** - evidência contra tratá-las como
+não-interior. Saída: `out/recon/uncovered_scenes_avatar_classification.json`. Não decide prioridade
+de implementação nem resolve chave de catálogo - só mede, igual à entrada anterior.
+
+**Adendo no mesmo dia**: cruzei os `avatars[].id` dessas 123 cenas contra
+`PWC.Level.LevelCharacterCallerConfig.id` (só **7 papéis nomeados em todo o jogo**, mesmo
+cruzamento que `tools/recon_interior_npcs.py` já faz pras 58 cobertas) - **3 cenas bateram**:
+`Airplane_L51` (2 papéis, `FlightAttendentVIPCallerConfig`/`FlightAttendentCallerConfig` -
+evidência forte de NPC com função real, não ponto vazio), `Hospital_F3_L159`
+(`CharacterCallerConfig` genérico) e `Suite_L211` (bate com `Steak_P219` - nome de prefab de
+comida, não de papel; parece dado barulhento/id reciclado, registrado sem reinterpretar).
+`tools/classify_uncovered_scene_avatars.py` ganhou `load_caller_roles()` e o campo opcional
+`roles` em `with_avatars` (2 testes novos, 9/9 no arquivo).
+
+Antes disso, tentei achar os **27 casos diretos** bloqueados em T020 por
+`typetreegeneratorapi_nullref_confirmed_serializabledict_field` (que incluem as 14 classes
+`AvatarMaker{Espécie}{Colors,Subcategories}Config` do editor de avatar) nos dois arquivos pequenos
+já disponíveis (`sharedassets1.assets`, `globalgamemanagers.assets`, via `UnityPy` - instalei o
+pacote no `tools/venv` desta sessão, que estava vazio, e funcionou) - **só achei 1 das 27**
+(`PazuCore.DeepLink.DeepLinkManager`, já decodificado antes). As outras 26, incluindo as 14 de
+AvatarMaker, não estão nesses dois arquivos; provavelmente vivem em `resources.assets` (327 MB) ou
+`datapack.unity3d` (1,3 GB) - **não tentei abrir nenhum dos dois**: `free -h` nesta sessão mostrou
+só ~400 MiB livres e o swap de 4 GB quase todo ocupado (~3 MiB livre), o mesmo risco de OOM já
+documentado antes pra esses arquivos. Registrado pra não repetir a mesma tentativa sem mais
+memória disponível.
 
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
@@ -1093,3 +1339,10 @@ momentânea por sessões concorrentes.
 - Corrigidas inferências históricas: Animal HasRunningAnimations=false; Walk usa Forced_To_Walk na faixa0 sem lock e faixa1 com lock; cinco techs sem caminhada animada; Baby herda sync físico. Time.deltaTime confirmado para a velocidade animal.
 - Evidências e revisões locais em out/recon/tasks/T032/{callbacks,npc,families}; contrato integrado em docs/RECON_T032_PROGRESS.md. tools/recon_t032_acceptance.py executa sete probes e revalida hashes/censos/estado, sem promover fila nem implementação.
 - T032 permanece pending, dependências T018/T025/T026/T027/T031 pendentes. Runtime 1.227 não validado: Android instalado é 1.228/code229, apenas consultas de metadados. Sem alteração de cliente, instalação/downgrade ou dados. Integração T049 precisa reconciliar caminhada/overlay, capabilities e roteamento Baby/techs; ordem/cardinalidade/cancelamento de callbacks e receptores dinâmicos permanecem abertos.
+
+### Recuperação do checkout principal — trabalho não commitado desde 2026-11-14
+- O checkout `/home/c1c3ru/avtrwolrdcraft` ficou 129 commits atrás de `origin/main` e com arquivos não commitados desde 2026-11-14: `git pull` abortou sozinho ao detectar que o merge sobrescreveria mudanças locais (comportamento correto, nada foi perdido).
+- Diagnóstico: a maioria dos arquivos modificados (`LOOP_STATE.md`, `AvatarAppearance.cs`, `AvatarCatalog.cs`, `AvatarCatalogData.cs`, `AvatarEditorScreen.cs`, `AvatarGpuRuntime.cs`, `WorldMapMotion.cs`, `AvatarCatalogDataTests.cs`, `tools/avatar_catalog_build.py`, docs/manifesto/T025-METHOD) batia byte a byte com o commit `8defcd32f` (pai do commit do ciclo5, `57d86fb88`) — eram cópias obsoletas já totalmente superadas pelo histórico, sem conteúdo próprio; descartadas sem perda.
+- Trabalho local genuíno e não commitado identificado e preservado: a correção de locomoção por `SpineType` (`LocomotionAnimations.TryFamilyForSpineType`/`HasLocomotionAnimation`, `LocomotionFamily.Baby`/`PhysicalOnly`, `Animal.CanEnterRun=false`) em `LocomotionAnimations.cs`/`LocomotionStateMachine.cs`/`CharacterDragController.cs` e seus testes, mais ~90 arquivos novos de evidência T032 (families/npc/callbacks, incluindo `scene-avatar-crosswalk.json`, `ui-movers.json`, `child-planning-specs.json`, duas rodadas de aceite 11-14/11-17) e 2.447 arquivos não rastreados (T025 generics, T026 condition/flow-census/navigation/scene-unsubscribers, screenshots de referência). 156 arquivos de `out/recon/tasks/T020/CLASS/*` já estavam idênticos em `origin/main` (outra sessão também havia fechado esse recorte) — não duplicados.
+- Mesclagem feita com `git diff <base> -- <arquivos>` + `git apply --3way` sobre um branch partindo de `origin/main` (129 commits adiante do checkout original), resolvendo 3 conflitos triviais (mesma correção já estava upstream com texto levemente diferente) a favor da versão já commitada. Sem alteração de cliente/execução/emulação além da revisão textual dos arquivos já existentes.
+- Pendente: o checkout principal continua com a cópia de trabalho antiga (`/home/c1c3ru/avtrwolrdcraft`, branch `main`); ao fazer merge/pull dessa recuperação, limpar esse checkout (ele pode ser descartado sem perda, pois este registro cobre tudo que havia de novo nele).

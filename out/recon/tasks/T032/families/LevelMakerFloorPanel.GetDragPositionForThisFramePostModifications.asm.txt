@@ -1,0 +1,39 @@
+236068c  str    d8, [sp, #-0x20]!
+2360690  str    x30, [sp, #8]
+2360694  stp    x20, x19, [sp, #0x10]
+2360698  adrp   x20, #0x44fe000
+236069c  ldrb   w8, [x20, #0x37b]
+23606a0  mov    v8.16b, v0.16b
+23606a4  mov    x19, x0
+23606a8  tbnz   w8, #0, #0x23606cc
+23606ac  adrp   x0, #0x41db000
+23606b0  ldr    x0, [x0, #0x1d8]
+23606b4  bl     #0x1b886e8
+23606b8  adrp   x0, #0x41db000
+23606bc  ldr    x0, [x0, #0x1e0]
+23606c0  bl     #0x1b886e8
+23606c4  mov    w8, #1
+23606c8  strb   w8, [x20, #0x37b]
+23606cc  mov    x0, x19
+23606d0  bl     #0x2360728  ; -> LevelMakerItemWithArea.GetTouchingFloorMeshes
+23606d4  cbz    x0, #0x2360724
+23606d8  ldr    w8, [x0, #0x18]
+23606dc  cmp    w8, #1
+23606e0  b.ne   #0x236070c
+23606e4  adrp   x8, #0x41db000
+23606e8  ldr    x8, [x8, #0x1e0]
+23606ec  mov    w1, wzr
+23606f0  ldr    x2, [x8]
+23606f4  bl     #0x2cf044c
+23606f8  mov    x1, x0
+23606fc  bl     #0x2360b7c  ; -> LevelMakerFloorPanel.GetMiddleHeightOfFloor
+2360700  mov    v1.16b, v0.16b
+2360704  str    s0, [x19, #0x1e4]
+2360708  b      #0x2360710
+236070c  ldr    s1, [x19, #0x1e4]
+2360710  ldp    x20, x19, [sp, #0x10]
+2360714  ldr    x30, [sp, #8]
+2360718  mov    v0.16b, v8.16b
+236071c  ldr    d8, [sp], #0x20
+2360720  ret    
+2360724  bl     #0x1b88980

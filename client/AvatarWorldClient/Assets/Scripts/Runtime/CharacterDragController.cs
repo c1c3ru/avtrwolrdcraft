@@ -63,12 +63,18 @@ namespace AvatarWorld.Runtime
 
         void Awake()
         {
+            LocomotionFamily resolved;
+            LocomotionAnimations.TryFamilyForSpineType(SpineType, out resolved);
+            Family = resolved;
             CurrentAnimation = LocomotionAnimations.NameFor(Family, Movement, Posture);
         }
 
         void Start()
         {
             // Family/Posture costumam ser configurados depois do AddComponent: recalcula com a configuracao final.
+            LocomotionFamily resolved;
+            LocomotionAnimations.TryFamilyForSpineType(SpineType, out resolved);
+            Family = resolved;
             CurrentAnimation = LocomotionAnimations.NameFor(Family, Movement, Posture);
             PlayOnSkeleton(CurrentAnimation);
         }
@@ -107,8 +113,11 @@ namespace AvatarWorld.Runtime
                 if (result == PointerReleaseResult.Click) { if (Clicked != null) Clicked(); }
                 else if (result == PointerReleaseResult.EndDrag)
                 {
-                    SetMovement(MovementKind.None);       // OnEndMovement grava 0
-                    SetMovement(MovementKind.Stand);      // e o idle volta no quadro seguinte
+                    if (LocomotionAnimations.HasLocomotionAnimation(Family))
+                    {
+                        SetMovement(MovementKind.None);    // OnEndMovement grava 0
+                        SetMovement(MovementKind.Stand);   // idle retorna depois do arraste
+                    }
                     if (DragEnded != null) DragEnded();
                 }
                 return;
@@ -127,7 +136,8 @@ namespace AvatarWorld.Runtime
 
             float speed = deltaTime > 0f ? Vector2.Distance(target, _lastPosition) / deltaTime : 0f;
             _lastPosition = target;
-            SetMovement(LocomotionStateMachine.Next(LocomotionAnimations.ConfigFor(Family), Movement, speed, HasRunningAnimations));
+            if (LocomotionAnimations.HasLocomotionAnimation(Family))
+                SetMovement(LocomotionStateMachine.Next(LocomotionAnimations.ConfigFor(Family), Movement, speed, HasRunningAnimations));
         }
 
         Vector2 ToWorld(Vector2 screen)
@@ -223,7 +233,7 @@ namespace AvatarWorld.Runtime
         /// <summary>Toca a animacao no esqueleto (faixa 0, em loop). Nome ausente no esqueleto vira erro de log, como no original.</summary>
         public void PlayOnSkeleton(string animationName)
         {
-            if (Skeleton == null || !Skeleton.valid) return;
+            if (string.IsNullOrEmpty(animationName) || Skeleton == null || !Skeleton.valid) return;
             if (Skeleton.Skeleton.Data.FindAnimation(animationName) == null)
             {
                 Debug.LogError("CharacterDragController: No animation found for animationName[" + animationName + "]");

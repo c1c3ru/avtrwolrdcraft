@@ -1,0 +1,100 @@
+21a8b1c  str    x30, [sp, #-0x30]!
+21a8b20  stp    x22, x21, [sp, #0x10]
+21a8b24  stp    x20, x19, [sp, #0x20]
+21a8b28  adrp   x21, #0x44fd000
+21a8b2c  ldrb   w8, [x21, #0x2cb]
+21a8b30  mov    x20, x1
+21a8b34  mov    x19, x0
+21a8b38  tbnz   w8, #0, #0x21a8b68
+21a8b3c  adrp   x0, #0x41ac000
+21a8b40  ldr    x0, [x0, #0xeb0]
+21a8b44  bl     #0x1b886e8
+21a8b48  adrp   x0, #0x41d1000
+21a8b4c  ldr    x0, [x0, #0x348]
+21a8b50  bl     #0x1b886e8
+21a8b54  adrp   x0, #0x41ca000
+21a8b58  ldr    x0, [x0, #0x578]
+21a8b5c  bl     #0x1b886e8
+21a8b60  mov    w8, #1
+21a8b64  strb   w8, [x21, #0x2cb]
+21a8b68  str    xzr, [sp, #8]
+21a8b6c  mov    x21, x19
+21a8b70  ldr    x0, [x21, #0x68]!
+21a8b74  mov    x1, x20
+21a8b78  mov    x2, xzr
+21a8b7c  bl     #0x31d39e4
+21a8b80  tbnz   w0, #0, #0x21a8c98
+21a8b84  mov    x0, x19
+21a8b88  bl     #0x21a8144  ; -> AvatarMakerManager.RememberCurrentSpineData
+21a8b8c  ldr    w1, [x19, #0xa8]
+21a8b90  mov    w2, #1
+21a8b94  mov    x3, x20
+21a8b98  bl     #0x21a801c  ; -> AvatarMakerManager.GetVariantSessionKey
+21a8b9c  ldr    w8, [x19, #0xa8]
+21a8ba0  mov    x22, x0
+21a8ba4  mov    x1, xzr
+21a8ba8  mov    w0, w8
+21a8bac  bl     #0x2181360  ; -> CategoryTypeUtils.GetCategoryTypeBreed
+21a8bb0  mov    x3, x0
+21a8bb4  mov    w2, #1
+21a8bb8  mov    x0, x19
+21a8bbc  mov    x1, x22
+21a8bc0  bl     #0x21a8278  ; -> AvatarMakerManager.TryRestoreSessionSpineData
+21a8bc4  tbnz   w0, #0, #0x21a8c98
+21a8bc8  ldr    x0, [x19, #0x58]
+21a8bcc  cbz    x0, #0x21a8ca8
+21a8bd0  bl     #0x21a8394  ; -> AvatarMakerAvatarManagerBase.RecordAvatarRebuildForHistory
+21a8bd4  ldr    w1, [x19, #0xa8]
+21a8bd8  mov    w2, #1
+21a8bdc  mov    w22, #1
+21a8be0  bl     #0x21a7e24  ; -> AvatarMakerManager.ResetSpineData
+21a8be4  mov    x0, x21
+21a8be8  mov    x1, x20
+21a8bec  str    x20, [x19, #0x68]
+21a8bf0  bl     #0x1b88694
+21a8bf4  ldr    w0, [x19, #0xa8]
+21a8bf8  mov    x1, xzr
+21a8bfc  bl     #0x2181360  ; -> CategoryTypeUtils.GetCategoryTypeBreed
+21a8c00  adrp   x8, #0x41ca000
+21a8c04  ldr    x8, [x8, #0x578]
+21a8c08  ldr    x8, [x8]
+21a8c0c  ldr    x8, [x8, #0xb8]
+21a8c10  stur   x0, [x8, #4]
+21a8c14  ldr    x8, [x19]
+21a8c18  mov    x0, x19
+21a8c1c  ldp    x9, x1, [x8, #0x1a8]
+21a8c20  blr    x9
+21a8c24  ldr    w0, [x19, #0xa8]
+21a8c28  ldr    x1, [x19, #0x68]
+21a8c2c  add    x2, sp, #8
+21a8c30  mov    x3, xzr
+21a8c34  bl     #0x217d9d0  ; -> SpineDefaultBreedDataUtils.TryGetDefaultData
+21a8c38  tbz    w0, #0, #0x21a8c58
+21a8c3c  ldr    x8, [x19, #0x58]
+21a8c40  cbz    x8, #0x21a8ca8
+21a8c44  ldr    w0, [x19, #0xa8]
+21a8c48  ldr    x1, [x8, #0x20]
+21a8c4c  ldr    x2, [sp, #8]
+21a8c50  mov    x3, xzr
+21a8c54  bl     #0x217dc50  ; -> SpineDefaultBreedDataUtils.TryApplyData
+21a8c58  strb   w22, [x19, #0x40]
+21a8c5c  adrp   x8, #0x41ac000
+21a8c60  ldr    x8, [x8, #0xeb0]
+21a8c64  ldr    x0, [x8]
+21a8c68  bl     #0x1b88970
+21a8c6c  adrp   x8, #0x41d1000
+21a8c70  ldr    x8, [x8, #0x348]
+21a8c74  mov    x1, x19
+21a8c78  mov    x3, xzr
+21a8c7c  mov    x20, x0
+21a8c80  ldr    x2, [x8]
+21a8c84  bl     #0x32cd13c
+21a8c88  mov    x0, x19
+21a8c8c  mov    x1, x20
+21a8c90  mov    x2, xzr
+21a8c94  bl     #0x1cb3a60  ; -> Utils.ExecuteNextFrame
+21a8c98  ldp    x20, x19, [sp, #0x20]
+21a8c9c  ldp    x22, x21, [sp, #0x10]
+21a8ca0  ldr    x30, [sp], #0x30
+21a8ca4  ret    
+21a8ca8  bl     #0x1b88980

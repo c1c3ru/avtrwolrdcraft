@@ -37,12 +37,44 @@ namespace AvatarWorld.Core.Tests
         }
 
         [Test]
-        public void AnimalRunsAboveEighteenOnlyWithRunningAnimations()
+        public void RecoveredAnimalCapabilityNeverEntersRun()
         {
             var c = LocomotionConfig.Animal;
-            Assert.AreEqual(MovementKind.Run, LocomotionStateMachine.Next(c, MovementKind.Walk, 18.1f, true));
+            Assert.IsFalse(c.CanEnterRun);
+            Assert.AreEqual(MovementKind.Walk, LocomotionStateMachine.Next(c, MovementKind.Walk, 18.1f, true));
             Assert.AreEqual(MovementKind.Walk, LocomotionStateMachine.Next(c, MovementKind.Walk, 18f, true));
             Assert.AreEqual(MovementKind.Walk, LocomotionStateMachine.Next(c, MovementKind.Walk, 50f, false));
+        }
+
+        [Test]
+        public void SpineTypesResolveToTheirOwnLocomotionFamily()
+        {
+            LocomotionFamily family;
+            Assert.IsTrue(LocomotionAnimations.TryFamilyForSpineType(1, out family));
+            Assert.AreEqual(LocomotionFamily.Character, family);
+            Assert.IsTrue(LocomotionAnimations.TryFamilyForSpineType(13, out family));
+            Assert.AreEqual(LocomotionFamily.Toddler, family);
+            Assert.IsTrue(LocomotionAnimations.TryFamilyForSpineType(2, out family));
+            Assert.AreEqual(LocomotionFamily.Baby, family);
+            foreach (var spineType in new[] { 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16 })
+            {
+                Assert.IsTrue(LocomotionAnimations.TryFamilyForSpineType(spineType, out family));
+                Assert.AreEqual(LocomotionFamily.Animal, family);
+            }
+            foreach (var spineType in new[] { 0, 6, 17 })
+            {
+                Assert.IsFalse(LocomotionAnimations.TryFamilyForSpineType(spineType, out family));
+                Assert.AreEqual(LocomotionFamily.PhysicalOnly, family);
+            }
+        }
+
+        [Test]
+        public void BabyAndPhysicalOnlyTypesDoNotUseCharacterMovementAnimations()
+        {
+            Assert.IsFalse(LocomotionAnimations.HasLocomotionAnimation(LocomotionFamily.Baby));
+            Assert.AreEqual("General/Idle", LocomotionAnimations.NameFor(LocomotionFamily.Baby, MovementKind.Walk, PostureKind.None));
+            Assert.IsFalse(LocomotionAnimations.HasLocomotionAnimation(LocomotionFamily.PhysicalOnly));
+            Assert.IsNull(LocomotionAnimations.NameFor(LocomotionFamily.PhysicalOnly, MovementKind.Walk, PostureKind.None));
         }
 
         [Test]

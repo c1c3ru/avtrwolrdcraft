@@ -1,0 +1,13 @@
+{
+  "task": "T026/STATE_MACHINE/execute-next-frame",
+  "purpose": "Attempt to decompile the same two unresolved helper addresses documented in helpers-byte-exploration.json (0x1b88980, 0x1b8884c) using a real decompiler (Ghidra via REA) instead of the manual AArch64 word/branch decoder, to see whether a decompiler adds anything beyond the byte-level shape already recovered.",
+  "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "tooling": "REA MCP server, provider_id=ghidra, Ghidra 12.1.4 (GHIDRA_INSTALL_DIR configured on this machine on 2026-11-14), open_binary on out/recon/il2cpp/libil2cpp.so.",
+  "outcome": "procedure_pseudo_code on 0x1b88980 failed with provider_timeout after 330000ms (\"Analysis took too long\") during Ghidra's full-binary auto-analysis pass. Not an OOM this time (free memory was 3.9-4.2 GiB before/after, confirmed via `free -h`; no kernel OOM log entry for this attempt) -- the full-program analysis of this ~75MB IL2CPP binary with tens of thousands of methods simply does not finish inside the tool's timeout window on this machine, independent of memory pressure. This is the third distinct resource/tooling failure mode hit against this binary in this session (OOM with Hopper under concurrent load, Hopper GUI-bridge readiness timeout, Ghidra OOM on a first attempt at a different address, and now a pure Ghidra analysis-time timeout on this address) -- not retried a second time with identical parameters, per project failure-handling policy.",
+  "not_resolved": [
+    "Pseudocode for either 0x1b88980 or 0x1b8884c was not obtained.",
+    "No new semantic information beyond what helpers-byte-exploration.json already established from raw bytes."
+  ],
+  "relationship_to_prior_exploration": "Confirms helpers-byte-exploration.json's own conclusion stands: both addresses are outside the Assembly-CSharp.dll managed-method vaddr range recovered in metadata_methods.jsonl, so even a working decompiler run would decompile unnamed/un-indexed IL2CPP runtime codegen, not a resolvable managed method -- resolving them needs a broader non-managed runtime/codegen address index, which is out of scope for this child's hash-pinned inputs (same scope limit already stated there).",
+  "next_step_for_future_work": "Do not retry full-binary Ghidra/Hopper analysis of libil2cpp.so on this machine for this child; it is a resource/tooling dead end already attempted multiple times. A future attempt would need either a machine with more RAM and no per-call analysis-time cap, or a disassembler invocation that can analyze a narrow address range without a full-program pass first."
+}

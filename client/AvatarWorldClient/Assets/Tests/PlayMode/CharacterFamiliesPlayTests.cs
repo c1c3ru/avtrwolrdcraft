@@ -56,6 +56,10 @@ namespace AvatarWorld.PlayModeTests
             _controller = _go.AddComponent<CharacterDragController>();
             _controller.Skeleton = _spine;
             _controller.Family = family;
+            _controller.SpineType = family == LocomotionFamily.Toddler ? 13
+                : family == LocomotionFamily.Baby ? 2
+                : family == LocomotionFamily.Animal ? (baseName.Contains("Cat") ? 3 : baseName.Contains("Dog") ? 4 : 14)
+                : family == LocomotionFamily.Character ? 1 : 0;
             _controller.Posture = posture;
             _controller.DeltaTimeOverride = 0.016f;          // 40 px = 0.4 u -> 25 u/s por quadro
             _controller.ScreenToWorld = s => s / 100f;
