@@ -1,5 +1,26 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #104: testada de verdade (não só especulada) a hipótese de "SpriteRenderer condicional" - REFUTADA como explicação geral (2026-12-02)
+Pedido do usuário: próxima tarefa leve. `tools/classify_missing_items.py` repetia, desde a versão
+original, uma hipótese nunca testada: "SpriteRenderer desabilitado por padrão, estado dependente de
+interação". Sete classes MonoBehaviour controlam visibilidade condicional de sprite por código de
+verdade (`LevelToggleableSprite[OverTime]`, `LevelEventByIndexToggleableSpriteHandler`,
+`LevelSpriteRendererVisibleByWeather`, `LevelSafePermutationSprite`,
+`LevelToggleViewSpriteRendererForInventoryFlag`, `LevelToggleableSpriteForDuration`) - todas já
+extraídas em `out/mb/`, com `_file` (cena) e `m_GameObject.m_PathID`. `tools/data/scene_items.json`
+já lista os `descendants` de cada `LevelItem` original - então dá pra checar o link estrutural
+direto (item ou algum descendente seu é o dono do componente) sem abrir nenhum `.unity` de novo.
+
+`tools/check_toggle_component_overlap.py` (5 testes) rodou isso nos 678 itens missing (numerado +
+single, as duas categorias de D4). **Resultado: só 2/678 (0,3%) batem** - `Secret_Box` (padaria,
+`level33`) com `LevelSafePermutationSprite` (faz sentido: caixa-forte com sprite por combinação) e
+`Secateurs_L187` (`level165`) com `LevelToggleableSprite`. **A hipótese está REFUTADA como
+explicação geral** pros outros 676/678 - pelo menos essas 7 classes não são a causa. Os 2 acertos
+têm sentido temático (não é ruído/bug na checagem). Saída: `out/recon/missing_items_toggle_overlap.json`.
+Continua sem achar o exportador exato de `<chave>.json` - essa frente fecha aqui sem resposta nova
+pra "por que a maioria está faltando", mas pelo menos elimina uma hipótese específica com evidência
+real, em vez de deixá-la em aberto pra sempre como "forte".
+
 ## #104: os 378 itens "unique" de D4 agrupados por palavra-chave do nome (2026-12-02)
 Pedido do usuário: documentar a entrada anterior e seguir pra próxima tarefa leve. Era exatamente o
 que a entrada anterior deixou registrado como próximo passo ("categorização por palavra-chave ...
