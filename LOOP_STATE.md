@@ -1,5 +1,33 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #104: 41 dos 419 itens "single" de D4 também são clutter repetido, só sem o sufixo "(N)" (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Memória baixa nesta sessão (swap quase cheio) bloqueia
+qualquer coisa com UnityPy/binário de novo (ver entrada anterior) - voltei pro JSON já extraído.
+
+Reli os nomes reais dos 419 itens "single" de `out/recon/missing_items_classification.json`
+(`tools/data/scene_items.json`, já local) pra desenhar uma categorização por padrão - e achei algo
+mais importante primeiro: **41 deles repetem o MESMO nome dentro do mesmo cenário, sem o sufixo
+" (N)"** que `is_numbered_duplicate()` já detectava (ex. 10× `Sugar_Pack_L20` na padaria, 3×
+`Glass_05_L48` e 2× mais 5 outros nomes na loja de móveis, 4× `Phone_Receiver_02_L53` no
+escritório, 3× `Toothbrush_Z1B1L1` na casa de família). É o mesmo padrão de clutter já confirmado
+pro `numbered_duplicate` (grupo de instâncias repetidas), só sem a convenção de nome numerada -
+contar isso como "único" escondia que boa parte do "single" original também não é prop distinto.
+
+`tools/classify_missing_items.py` ganhou `split_bare_name_duplicates()`: separa, dentro de cada
+lista "single" já filtrada por cenário, `unique` de `bare_duplicate` por contagem de nome repetido.
+Resultado final dos 678 missing: **259 duplicado-numerado + 41 repetido-sem-sufixo = 300 clutter
+(44%)**, **378 único de verdade (56%)**, 0 id não encontrado. 10 testes (6 novos) em
+`tools/test_classify_missing_items.py`, todos verdes. Saída atualizada em
+`out/recon/missing_items_classification.json` (campos novos `unique`/`bare_duplicate` dentro de
+cada cenário, `single`/`numbered_duplicate`/`unknown_id` sem mudança de formato).
+
+Não investiga a causa raiz (segue hipótese, não fato, igual à entrada anterior) nem resolve os 378
+único-de-verdade individualmente - só refina a métrica. Olhei a lista completa dos 378 nomes:
+abrange praticamente todos os 44 cenários (higiene, cozinha/padaria, pet shop, hospital,
+crachás/documentos de escritório, grafite, brinquedos) sem um padrão único dominante - uma
+categorização por palavra-chave desses é possível, mas não foi feita aqui pra não misturar duas
+análises num commit só.
+
 ## Correção: PR #112 mesclou só o commit D5 - os outros 4 (D3/D2/D4/Localização/#106) ficaram sem PR (2026-12-02)
 Achado ao checar "próxima tarefa": `gh pr view 112` mostra **1 commit** (`188cc3126`, D5), mesclado em
 `2026-12-02T14:45:38Z`. Os outros quatro commits desta branch (`4528f2296` D3, `88de3ef7c` D2,
