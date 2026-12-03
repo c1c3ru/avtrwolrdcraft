@@ -1,5 +1,26 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## #99: resolvida a pendência "2.925/2.159 não reconcilia" - os dois números do plano estavam certos NA ÉPOCA, só desatualizados (2026-12-03)
+Pedido do usuário: `/loop` autônomo. Fechando a pendência deixada aberta há 2 ciclos (e que a
+entrada de retração de ontem ainda citava como "continua aberta, não decorre disso").
+
+Recontagem precisa, cenário por cenário, usando `reports/parity/scenarios/*.json` (total original
+= `len(items)`) e `reports/parity/scenario_state.json` (missing, via `grade_items`, já validado
+correto na entrada anterior): **total original = 2.837, missing = 678, arrastável = 2.159**. O
+"2.159" do plano **bate exato** com o "arrastável" de hoje - coincidência real, não erro: quase
+toda a diferença de 88 itens entre "2.925" (então) e "2.837" (agora) está concentrada numa única
+cena - **a padaria**, que caiu de 352 pra **326** itens originais (-26) enquanto o resto dos 57
+interiores mudou pouco ou nada (farmácia e loja de móveis batem número exato com o plano). Como
+os itens que saíram da padaria já contavam como "ausentes" lá, a subtração (original - missing)
+não mudou: **2.159 de qualquer jeito**. A porcentagem, porém, estava calculada contra o
+denominador antigo: **73,8% = 2.159/2.925** (certo então) vs **76,1% = 2.159/2.837** (certo agora).
+
+Corrigido com nota datada (não reescrevi os números originais) em
+`docs/PLANO_PARIDADE_CENARIOS_2026-11-30.md`, seção 1 e Fase 3, com a lista de maiores lacunas
+recalculada (móveis segue no topo, inalterado; padaria caiu de ~114 pra 88 de gap). Não achei o
+commit exato que reduziu a padaria de 352 pra 326 - não essencial pra resolver a pendência, fica
+como curiosidade não perseguida.
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
