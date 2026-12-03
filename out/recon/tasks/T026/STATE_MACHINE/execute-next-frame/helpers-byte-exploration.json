@@ -1,0 +1,197 @@
+{
+  "task": "T026/STATE_MACHINE/execute-next-frame",
+  "purpose": "Exploratory byte-level read of the two unresolved helper addresses referenced by docs/RECON_T026_NEXT_FRAME.md (null-callback path in ExecuteNextFrame entry, and Reset's exception path). Not a formal producer script; no opcode literals are hash-pinned here, and no managed semantics are claimed beyond what the raw words show.",
+  "method": "Same manual AArch64 word/branch decoder already used by tools/recon_navigation.py (nav.word/nav.branch); no Ghidra/Hopper/disassembler library involved, so there is no OOM exposure on this machine.",
+  "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "findings": {
+    "0x1b88980_null_callback_helper": {
+      "referenced_from": "ExecuteNextFrame(host,action) entry, host!=null and action==null path (docs/RECON_T026_NEXT_FRAME.md line 24/27)",
+      "checked_against_metadata_methods_jsonl": "no match: this address and every branch target found from it fall outside the vaddr ranges recorded for any Assembly-CSharp.dll MethodDef in out/recon/il2cpp/metadata_methods.jsonl",
+      "structure_observed": "Two small call wrappers (STR-prologue + BL) at +0x0 and +0x8, followed at +0x10 by what looks like an ADRP/ADD pair and then five consecutive unconditional B branches (+0x18..+0x28) landing in a further address cluster (0x1b499f0-0x1b4a234) -- shape consistent with a shared dispatch/trampoline table rather than code specific to this coroutine.",
+      "words": [
+        {
+          "address": "0x1b88980",
+          "word": "f81f0ffe"
+        },
+        {
+          "address": "0x1b88984",
+          "word": "97ff017d",
+          "decoded": {
+            "kind": "BL",
+            "target": "0x1b48f78"
+          }
+        },
+        {
+          "address": "0x1b88988",
+          "word": "f81f0ffe"
+        },
+        {
+          "address": "0x1b8898c",
+          "word": "97ff018e",
+          "decoded": {
+            "kind": "BL",
+            "target": "0x1b48fc4"
+          }
+        },
+        {
+          "address": "0x1b88990",
+          "word": "f0ff7e20"
+        },
+        {
+          "address": "0x1b88994",
+          "word": "9116a000"
+        },
+        {
+          "address": "0x1b88998",
+          "word": "17ff05e3",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1b4a124"
+          }
+        },
+        {
+          "address": "0x1b8899c",
+          "word": "17ff0415",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1b499f0"
+          }
+        },
+        {
+          "address": "0x1b889a0",
+          "word": "17ff042b",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1b49a4c"
+          }
+        },
+        {
+          "address": "0x1b889a4",
+          "word": "17ff05fd",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1b4a198"
+          }
+        },
+        {
+          "address": "0x1b889a8",
+          "word": "17ff0623",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1b4a234"
+          }
+        },
+        {
+          "address": "0x1b889ac",
+          "word": "d10183ff"
+        },
+        {
+          "address": "0x1b889b0",
+          "word": "f9001bfe"
+        },
+        {
+          "address": "0x1b889b4",
+          "word": "a90457f6"
+        }
+      ]
+    },
+    "0x1b8884c_reset_exception_helper": {
+      "referenced_from": "IEnumerator.Reset(), after constructing System.NotSupportedException (docs/RECON_T026_NEXT_FRAME.md line 31)",
+      "checked_against_metadata_methods_jsonl": "no match, same as above",
+      "structure_observed": "One call wrapper (STR-prologue + BL) at +0x0, followed by four consecutive unconditional B branches (+0xc..+0x20) landing in a much wider address spread (0x1ba609c, 0x1bbd2d8, 0x1bd88ec, 0x1bd8618, 0x1bd8b3c, 0x1bd8b44) -- also outside the managed MethodDef vaddr range.",
+      "words": [
+        {
+          "address": "0x1b8884c",
+          "word": "f81f0ffe"
+        },
+        {
+          "address": "0x1b88850",
+          "word": "a903fc1f"
+        },
+        {
+          "address": "0x1b88854",
+          "word": "97ff01a3",
+          "decoded": {
+            "kind": "BL",
+            "target": "0x1b48ee0"
+          }
+        },
+        {
+          "address": "0x1b88858",
+          "word": "14007611",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1ba609c"
+          }
+        },
+        {
+          "address": "0x1b8885c",
+          "word": "1400d29f",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1bbd2d8"
+          }
+        },
+        {
+          "address": "0x1b88860",
+          "word": "14014023",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1bd88ec"
+          }
+        },
+        {
+          "address": "0x1b88864",
+          "word": "14013f6d",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1bd8618"
+          }
+        },
+        {
+          "address": "0x1b88868",
+          "word": "140140b5",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1bd8b3c"
+          }
+        },
+        {
+          "address": "0x1b8886c",
+          "word": "140140b6",
+          "decoded": {
+            "kind": "B",
+            "target": "0x1bd8b44"
+          }
+        },
+        {
+          "address": "0x1b88870",
+          "word": "a9be57fe"
+        },
+        {
+          "address": "0x1b88874",
+          "word": "a9014ff4"
+        },
+        {
+          "address": "0x1b88878",
+          "word": "b9402828"
+        },
+        {
+          "address": "0x1b8887c",
+          "word": "aa0203f5"
+        },
+        {
+          "address": "0x1b88880",
+          "word": "aa0103f3"
+        }
+      ]
+    }
+  },
+  "interpretation": "Both addresses sit outside the Assembly-CSharp.dll managed-method vaddr space and show a branch-table shape, consistent with shared IL2CPP-generated runtime/codegen helper code (e.g. exception-raising or generic dispatch trampolines reused by many unrelated call sites across the binary), not helper code private to ExecuteNextFrameCoroutine. This is inferred from shape and location alone.",
+  "not_resolved": [
+    "Exact purpose/semantics of either helper (which exception type each branch-table entry constructs, whether the null-callback path actually throws, what register inputs each one depends on).",
+    "Identity of the five branch targets at 0x1b88980 and the four at 0x1b8884c -- they fall in codegen/runtime regions not indexed by metadata_methods.jsonl, so resolving them needs a broader index of non-managed/runtime code than this child's inputs cover.",
+    "Whether these two addresses share the same underlying table (both ranges are nearby but not identical) or are independent per-call-site trampolines."
+  ],
+  "next_step_for_future_work": "Build or reuse an index of IL2CPP runtime/codegen helper addresses (outside metadata_methods.jsonl) before attempting to resolve these branch targets; out of scope for this child's hash-pinned inputs."
+}

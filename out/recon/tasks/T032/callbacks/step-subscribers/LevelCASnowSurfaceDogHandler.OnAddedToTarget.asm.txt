@@ -1,0 +1,84 @@
+2020b44  stp    x30, x21, [sp, #-0x20]!
+2020b48  stp    x20, x19, [sp, #0x10]
+2020b4c  adrp   x21, #0x44fc000
+2020b50  ldrb   w8, [x21, #0x340]
+2020b54  mov    x20, x1
+2020b58  mov    x19, x0
+2020b5c  tbnz   w8, #0, #0x2020ba4
+2020b60  adrp   x0, #0x41c1000
+2020b64  ldr    x0, [x0, #0x90]
+2020b68  bl     #0x1b886e8
+2020b6c  adrp   x0, #0x41b8000
+2020b70  ldr    x0, [x0, #0xda0]
+2020b74  bl     #0x1b886e8
+2020b78  adrp   x0, #0x41c6000
+2020b7c  ldr    x0, [x0, #0x9a8]
+2020b80  bl     #0x1b886e8
+2020b84  adrp   x0, #0x41c6000
+2020b88  ldr    x0, [x0, #0x9b0]
+2020b8c  bl     #0x1b886e8
+2020b90  adrp   x0, #0x41ac000
+2020b94  ldr    x0, [x0, #0xe68]  ; type Game.Level.LevelDog
+2020b98  bl     #0x1b886e8
+2020b9c  mov    w8, #1
+2020ba0  strb   w8, [x21, #0x340]
+2020ba4  mov    x0, x19
+2020ba8  mov    x1, x20
+2020bac  mov    x2, xzr
+2020bb0  bl     #0x239a798  ; -> LevelCAHandlerBase.OnAddedToTarget
+2020bb4  cbz    x20, #0x2020bf0
+2020bb8  adrp   x8, #0x41ac000
+2020bbc  ldr    x8, [x8, #0xe68]  ; type Game.Level.LevelDog
+2020bc0  ldr    x9, [x20]
+2020bc4  ldr    x8, [x8]
+2020bc8  ldrb   w11, [x9, #0x130]
+2020bcc  ldrb   w10, [x8, #0x130]
+2020bd0  cmp    w11, w10
+2020bd4  b.lo   #0x2020bf0
+2020bd8  ldr    x9, [x9, #0xc8]
+2020bdc  add    x9, x9, x10, lsl #3
+2020be0  ldur   x9, [x9, #-8]
+2020be4  cmp    x9, x8
+2020be8  csel   x20, x20, xzr, eq
+2020bec  b.eq   #0x2020bfc
+2020bf0  ldp    x20, x19, [sp, #0x10]
+2020bf4  ldp    x30, x21, [sp], #0x20
+2020bf8  ret    
+2020bfc  mov    x0, x19
+2020c00  str    x20, [x0, #0x88]!
+2020c04  mov    x1, x20
+2020c08  bl     #0x1b88694
+2020c0c  adrp   x8, #0x41b8000
+2020c10  ldr    x8, [x8, #0xda0]
+2020c14  ldr    x0, [x8]
+2020c18  bl     #0x1b88970
+2020c1c  adrp   x8, #0x41c6000
+2020c20  ldr    x8, [x8, #0x9b0]
+2020c24  mov    x1, x19
+2020c28  mov    x3, xzr
+2020c2c  mov    x21, x0
+2020c30  ldr    x2, [x8]
+2020c34  bl     #0x2889574
+2020c38  cbz    x20, #0x2020c90
+2020c3c  mov    x0, x20
+2020c40  mov    x1, x21
+2020c44  mov    x2, xzr
+2020c48  bl     #0x206aa5c  ; -> DragDropItemBase.add_OnBeginDragAction
+2020c4c  adrp   x8, #0x41c1000
+2020c50  ldr    x8, [x8, #0x90]
+2020c54  ldr    x0, [x8]
+2020c58  bl     #0x1b88970
+2020c5c  adrp   x8, #0x41c6000
+2020c60  ldr    x8, [x8, #0x9a8]
+2020c64  mov    x1, x19
+2020c68  mov    x3, xzr
+2020c6c  mov    x21, x0
+2020c70  ldr    x2, [x8]
+2020c74  bl     #0x2889574
+2020c78  mov    x0, x20
+2020c7c  ldp    x20, x19, [sp, #0x10]
+2020c80  mov    x1, x21
+2020c84  mov    x2, xzr
+2020c88  ldp    x30, x21, [sp], #0x20
+2020c8c  b      #0x2264678  ; -> LevelAnimal.add_OnStepContact
+2020c90  bl     #0x1b88980

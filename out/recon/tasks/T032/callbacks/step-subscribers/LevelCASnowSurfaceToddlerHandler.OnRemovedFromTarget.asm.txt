@@ -1,0 +1,84 @@
+20431c8  stp    x30, x21, [sp, #-0x20]!
+20431cc  stp    x20, x19, [sp, #0x10]
+20431d0  adrp   x21, #0x44fc000
+20431d4  ldrb   w8, [x21, #0x4f5]
+20431d8  mov    x20, x1
+20431dc  mov    x19, x0
+20431e0  tbnz   w8, #0, #0x2043228
+20431e4  adrp   x0, #0x41c7000
+20431e8  ldr    x0, [x0, #0x3d8]
+20431ec  bl     #0x1b886e8
+20431f0  adrp   x0, #0x41b8000
+20431f4  ldr    x0, [x0, #0xda0]
+20431f8  bl     #0x1b886e8
+20431fc  adrp   x0, #0x41c7000
+2043200  ldr    x0, [x0, #0x3e0]
+2043204  bl     #0x1b886e8
+2043208  adrp   x0, #0x41c7000
+204320c  ldr    x0, [x0, #0x3e8]
+2043210  bl     #0x1b886e8
+2043214  adrp   x0, #0x41ad000
+2043218  ldr    x0, [x0, #0x358]  ; type PWC.Level.LevelToddler
+204321c  bl     #0x1b886e8
+2043220  mov    w8, #1
+2043224  strb   w8, [x21, #0x4f5]
+2043228  mov    x0, x19
+204322c  mov    x1, x20
+2043230  mov    x2, xzr
+2043234  bl     #0x239cc14  ; -> LevelCAHandlerBase.OnRemovedFromTarget
+2043238  cbz    x20, #0x2043274
+204323c  adrp   x8, #0x41ad000
+2043240  ldr    x8, [x8, #0x358]  ; type PWC.Level.LevelToddler
+2043244  ldr    x9, [x20]
+2043248  ldr    x8, [x8]
+204324c  ldrb   w11, [x9, #0x130]
+2043250  ldrb   w10, [x8, #0x130]
+2043254  cmp    w11, w10
+2043258  b.lo   #0x2043274
+204325c  ldr    x9, [x9, #0xc8]
+2043260  add    x9, x9, x10, lsl #3
+2043264  ldur   x9, [x9, #-8]
+2043268  cmp    x9, x8
+204326c  csel   x20, x20, xzr, eq
+2043270  b.eq   #0x2043280
+2043274  ldp    x20, x19, [sp, #0x10]
+2043278  ldp    x30, x21, [sp], #0x20
+204327c  ret    
+2043280  adrp   x8, #0x41b8000
+2043284  ldr    x8, [x8, #0xda0]
+2043288  ldr    x0, [x8]
+204328c  bl     #0x1b88970
+2043290  adrp   x8, #0x41c7000
+2043294  ldr    x8, [x8, #0x3e8]
+2043298  mov    x1, x19
+204329c  mov    x3, xzr
+20432a0  mov    x21, x0
+20432a4  ldr    x2, [x8]
+20432a8  bl     #0x2889574
+20432ac  cbz    x20, #0x2043314
+20432b0  mov    x0, x20
+20432b4  mov    x1, x21
+20432b8  mov    x2, xzr
+20432bc  bl     #0x206ab0c  ; -> DragDropItemBase.remove_OnBeginDragAction
+20432c0  adrp   x8, #0x41c7000
+20432c4  ldr    x8, [x8, #0x3d8]
+20432c8  ldr    x0, [x8]
+20432cc  bl     #0x1b88970
+20432d0  adrp   x8, #0x41c7000
+20432d4  ldr    x8, [x8, #0x3e0]
+20432d8  mov    x1, x19
+20432dc  mov    x3, xzr
+20432e0  mov    x21, x0
+20432e4  ldr    x2, [x8]
+20432e8  bl     #0x2889574
+20432ec  mov    x0, x20
+20432f0  mov    x1, x21
+20432f4  mov    x2, xzr
+20432f8  bl     #0x233de90  ; -> LevelToddler.remove_OnStepContact
+20432fc  str    xzr, [x19, #0x88]!
+2043300  mov    x0, x19
+2043304  ldp    x20, x19, [sp, #0x10]
+2043308  mov    x1, xzr
+204330c  ldp    x30, x21, [sp], #0x20
+2043310  b      #0x1b88694
+2043314  bl     #0x1b88980

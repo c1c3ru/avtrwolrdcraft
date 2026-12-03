@@ -1,0 +1,44 @@
+206b08c  str    x30, [sp, #-0x40]!
+206b090  stp    x24, x23, [sp, #0x10]
+206b094  stp    x22, x21, [sp, #0x20]
+206b098  stp    x20, x19, [sp, #0x30]
+206b09c  adrp   x21, #0x44fc000
+206b0a0  ldrb   w8, [x21, #0x699]
+206b0a4  mov    x19, x1
+206b0a8  mov    x20, x0
+206b0ac  tbnz   w8, #0, #0x206b0c4
+206b0b0  adrp   x0, #0x41c8000
+206b0b4  ldr    x0, [x0, #0x2f8]
+206b0b8  bl     #0x1b886e8
+206b0bc  mov    w8, #1
+206b0c0  strb   w8, [x21, #0x699]
+206b0c4  adrp   x24, #0x41c8000
+206b0c8  ldr    x21, [x20, #0xe0]!
+206b0cc  ldr    x24, [x24, #0x2f8]
+206b0d0  mov    x0, x21
+206b0d4  mov    x1, x19
+206b0d8  mov    x2, xzr
+206b0dc  bl     #0x339d954
+206b0e0  cbz    x0, #0x206b100
+206b0e4  ldr    x23, [x24]
+206b0e8  mov    x22, x0
+206b0ec  mov    x1, x23
+206b0f0  bl     #0x1b88860
+206b0f4  mov    x1, x0
+206b0f8  cbnz   x0, #0x206b104
+206b0fc  b      #0x206b130
+206b100  mov    x1, xzr
+206b104  mov    x0, x20
+206b108  mov    x2, x21
+206b10c  bl     #0x1bd4604
+206b110  cmp    x21, x0
+206b114  mov    x21, x0
+206b118  b.ne   #0x206b0d0
+206b11c  ldp    x20, x19, [sp, #0x30]
+206b120  ldp    x22, x21, [sp, #0x20]
+206b124  ldp    x24, x23, [sp, #0x10]
+206b128  ldr    x30, [sp], #0x40
+206b12c  ret    
+206b130  mov    x0, x22
+206b134  mov    x1, x23
+206b138  bl     #0x1b88d1c

@@ -80,3 +80,12 @@ Publicar o resultado no caminho oficial do filho requer seu lease; para reprodu�
 - Demais máquinas, callbacks/eventos e async obrigatórios da T026.
 
 O inventário histórico de 437 entradas é ponto de descoberta, não 437 contratos recuperados. Ausência de chamadas a builders em uma janela/índice restrito não prova ausência global de async. As exclusões QA/lobby já autorizadas continuam preservadas; este helper de PazuCore entra por ser dependência concreta do loading, sem reabrir todo o SDK.
+
+### Os dois helpers (`0x1b88980`, `0x1b8884c`) continuam não resolvidos — motivo registrado
+
+Duas tentativas independentes, com métodos diferentes, chegaram à mesma conclusão:
+
+1. **Decodificação manual byte-a-byte** (`helpers-byte-exploration.json`): ambos os endereços ficam fora da faixa de vaddr de qualquer MethodDef gerenciado de `Assembly-CSharp.dll` em `metadata_methods.jsonl`. A forma observada (wrappers de chamada seguidos por uma sequência de `B` incondicionais para um cluster de endereços distinto) é consistente com uma tabela de dispatch/trampolim compartilhada do runtime IL2CPP, não código privado desta corrotina.
+2. **Tentativa de decompilação real** (`helpers-ghidra-attempt-2026-11-14.json`, Ghidra 12.1.4 via REA, instalado nesta máquina em 2026-11-14): `procedure_pseudo_code` em `0x1b88980` expirou após 330s durante a análise completa do binário (`provider_timeout`, não OOM desta vez — memória livre confirmada em 3,9-4,2 GiB antes/depois). É a terceira causa de falha de recurso/ferramenta distinta contra este binário nesta sessão (OOM do Hopper sob carga concorrente, timeout de prontidão da bridge do Hopper, e agora timeout de tempo de análise do Ghidra).
+
+Conclusão: resolver esses dois endereços exige um índice mais amplo de código de runtime/codegen não gerenciado (fora de `metadata_methods.jsonl`), que está fora do escopo deste filho (inputs hash-pinned). Não é mais produtivo tentar decompilar o binário inteiro de novo nesta máquina para isso — ambas as abordagens tentadas (decodificação manual e decompilador real) já convergiram na mesma lacuna estrutural. Fica registrado como pendência aceita, não como falha a repetir.

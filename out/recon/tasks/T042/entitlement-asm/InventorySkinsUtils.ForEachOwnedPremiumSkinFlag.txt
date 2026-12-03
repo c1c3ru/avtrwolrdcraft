@@ -1,0 +1,126 @@
+213f700  sub    sp, sp, #0x80
+213f704  stp    x30, x25, [sp, #0x40]
+213f708  stp    x24, x23, [sp, #0x50]
+213f70c  stp    x22, x21, [sp, #0x60]
+213f710  stp    x20, x19, [sp, #0x70]
+213f714  adrp   x21, #0x44fc000
+213f718  ldrb   w8, [x21, #0xf29]
+213f71c  mov    x19, x1
+213f720  mov    x20, x0
+213f724  tbnz   w8, #0, #0x213f76c
+213f728  adrp   x0, #0x41ce000
+213f72c  ldr    x0, [x0, #0x560]
+213f730  bl     #0x1b886e8
+213f734  adrp   x0, #0x41ce000
+213f738  ldr    x0, [x0, #0x568]
+213f73c  bl     #0x1b886e8
+213f740  adrp   x0, #0x41ce000
+213f744  ldr    x0, [x0, #0x570]
+213f748  bl     #0x1b886e8
+213f74c  adrp   x0, #0x41ce000
+213f750  ldr    x0, [x0, #0x578]
+213f754  bl     #0x1b886e8
+213f758  adrp   x0, #0x41ad000
+213f75c  ldr    x0, [x0, #0x7b8]  ; type PWC.Inventory.InventoryManager
+213f760  bl     #0x1b886e8
+213f764  mov    w8, #1
+213f768  strb   w8, [x21, #0xf29]
+213f76c  stp    xzr, xzr, [sp, #0x20]
+213f770  str    xzr, [sp, #0x30]
+213f774  cbz    x20, #0x213f878
+213f778  mov    x0, x20
+213f77c  bl     #0x213c6f0  ; -> InventorySkinsBuildData.EnsureInit
+213f780  ldr    x0, [x20, #0x30]
+213f784  cbz    x0, #0x213f878
+213f788  adrp   x8, #0x41ce000
+213f78c  ldr    x8, [x8, #0x578]
+213f790  adrp   x23, #0x41ce000
+213f794  adrp   x20, #0x41ad000
+213f798  adrp   x22, #0x41ce000
+213f79c  ldr    x1, [x8]
+213f7a0  ldr    x23, [x23, #0x568]
+213f7a4  ldr    x20, [x20, #0x7b8]  ; type PWC.Inventory.InventoryManager
+213f7a8  ldr    x22, [x22, #0x560]
+213f7ac  add    x8, sp, #8
+213f7b0  bl     #0x2b5765c
+213f7b4  ldur   q0, [sp, #8]
+213f7b8  ldr    x8, [sp, #0x18]
+213f7bc  adrp   x24, #0x44f9000
+213f7c0  mov    w25, #1
+213f7c4  str    q0, [sp, #0x20]
+213f7c8  str    x8, [sp, #0x30]
+213f7cc  ldr    x1, [x23]
+213f7d0  add    x0, sp, #0x20
+213f7d4  bl     #0x29bc024
+213f7d8  tbz    w0, #0, #0x213f84c
+213f7dc  ldr    x0, [x20]
+213f7e0  ldr    w21, [sp, #0x30]
+213f7e4  ldr    w8, [x0, #0xe0]
+213f7e8  cbnz   w8, #0x213f7f0
+213f7ec  bl     #0x1b8885c
+213f7f0  ldrb   w8, [x24, #0xbbd]
+213f7f4  cbnz   w8, #0x213f804
+213f7f8  mov    x0, x20
+213f7fc  bl     #0x1b886e8
+213f800  strb   w25, [x24, #0xbbd]
+213f804  ldr    x0, [x20]
+213f808  ldr    w8, [x0, #0xe0]
+213f80c  cbnz   w8, #0x213f818
+213f810  bl     #0x1b8885c
+213f814  ldr    x0, [x20]
+213f818  ldr    x8, [x0, #0xb8]  ; "Hat"
+213f81c  ldr    x0, [x8, #8]
+213f820  cbz    x0, #0x213f870
+213f824  mov    w1, w21
+213f828  bl     #0x2139ff0  ; -> InventoryManager.ContainsFlagType
+213f82c  tbz    w0, #0, #0x213f7cc
+213f830  cbz    x19, #0x213f874
+213f834  ldr    x0, [x19, #0x40]
+213f838  ldr    x8, [x19, #0x18]
+213f83c  ldr    x2, [x19, #0x28]
+213f840  mov    w1, w21
+213f844  blr    x8
+213f848  tbnz   w0, #0, #0x213f7cc
+213f84c  ldr    x1, [x22]
+213f850  add    x0, sp, #0x20
+213f854  bl     #0x29bc020
+213f858  ldp    x20, x19, [sp, #0x70]
+213f85c  ldp    x22, x21, [sp, #0x60]
+213f860  ldp    x24, x23, [sp, #0x50]
+213f864  ldp    x30, x25, [sp, #0x40]
+213f868  add    sp, sp, #0x80
+213f86c  ret    
+213f870  bl     #0x1b88980
+213f874  bl     #0x1b88980
+213f878  bl     #0x1b88980
+213f87c  b      #0x213f894
+213f880  b      #0x213f894
+213f884  b      #0x213f894
+213f888  b      #0x213f894
+213f88c  b      #0x213f894
+213f890  b      #0x213f894
+213f894  mov    x19, x0
+213f898  cmp    w1, #1
+213f89c  b.ne   #0x213f8c8
+213f8a0  mov    x0, x19
+213f8a4  bl     #0x3f939e0
+213f8a8  ldr    x20, [x0]
+213f8ac  bl     #0x3f939f0
+213f8b0  ldr    x1, [x22]
+213f8b4  add    x0, sp, #0x20
+213f8b8  bl     #0x29bc020
+213f8bc  cbz    x20, #0x213f858
+213f8c0  mov    x0, x20
+213f8c4  bl     #0x1b88978
+213f8c8  mov    x20, xzr
+213f8cc  b      #0x213f8d4
+213f8d0  mov    x19, x0
+213f8d4  ldr    x1, [x22]
+213f8d8  add    x0, sp, #0x20
+213f8dc  bl     #0x29bc020
+213f8e0  cbnz   x20, #0x213f8ec
+213f8e4  mov    x0, x19
+213f8e8  bl     #0x1c4d150
+213f8ec  mov    x0, x20
+213f8f0  bl     #0x1b88978
+213f8f4  bl     #0x1914dc0
