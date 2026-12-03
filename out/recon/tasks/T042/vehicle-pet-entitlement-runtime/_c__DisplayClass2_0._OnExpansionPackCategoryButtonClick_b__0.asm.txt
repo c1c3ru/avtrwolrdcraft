@@ -1,0 +1,53 @@
+21aa684  stp    x30, x21, [sp, #-0x20]!
+21aa688  stp    x20, x19, [sp, #0x10]
+21aa68c  adrp   x20, #0x44fd000
+21aa690  ldrb   w8, [x20, #0x2e8]
+21aa694  mov    x19, x0
+21aa698  tbnz   w8, #0, #0x21aa6b0
+21aa69c  adrp   x0, #0x41ac000
+21aa6a0  ldr    x0, [x0, #0xbb8]  ; type UnityEngine.Object
+21aa6a4  bl     #0x1b886e8
+21aa6a8  mov    w8, #1
+21aa6ac  strb   w8, [x20, #0x2e8]
+21aa6b0  adrp   x21, #0x44fc000
+21aa6b4  adrp   x20, #0x41ac000
+21aa6b8  ldrb   w8, [x21, #0xa90]
+21aa6bc  ldr    x20, [x20, #0xbb8]  ; type UnityEngine.Object
+21aa6c0  cbnz   w8, #0x21aa6d8
+21aa6c4  adrp   x0, #0x41ca000
+21aa6c8  ldr    x0, [x0, #0x578]
+21aa6cc  bl     #0x1b886e8
+21aa6d0  mov    w8, #1
+21aa6d4  strb   w8, [x21, #0xa90]
+21aa6d8  adrp   x8, #0x41ca000
+21aa6dc  ldr    x8, [x8, #0x578]
+21aa6e0  ldr    x0, [x20]
+21aa6e4  ldr    x20, [x19, #0x10]
+21aa6e8  ldr    x8, [x8]
+21aa6ec  ldr    w9, [x0, #0xe0]
+21aa6f0  ldr    x8, [x8, #0xb8]
+21aa6f4  ldr    x21, [x8, #0x10]
+21aa6f8  cbnz   w9, #0x21aa700
+21aa6fc  bl     #0x1b8885c
+21aa700  mov    x0, x21
+21aa704  mov    x1, x20
+21aa708  mov    x2, xzr
+21aa70c  bl     #0x3ccab90
+21aa710  tbnz   w0, #0, #0x21aa730
+21aa714  ldr    x8, [x19, #0x10]
+21aa718  cbz    x8, #0x21aa754
+21aa71c  ldr    x0, [x8, #0x68]  ; type <WaitForRecordingToBeAvailableForPreview>d__40
+21aa720  ldr    x1, [x19, #0x18]
+21aa724  mov    x2, xzr
+21aa728  bl     #0x31d39e4
+21aa72c  tbz    w0, #0, #0x21aa73c
+21aa730  ldp    x20, x19, [sp, #0x10]
+21aa734  ldp    x30, x21, [sp], #0x20
+21aa738  ret    
+21aa73c  ldr    x0, [x19, #0x10]
+21aa740  cbz    x0, #0x21aa754
+21aa744  ldr    x1, [x19, #0x18]
+21aa748  ldp    x20, x19, [sp, #0x10]
+21aa74c  ldp    x30, x21, [sp], #0x20
+21aa750  b      #0x21a8b1c  ; -> AvatarMakerManager.ChangeBreedType
+21aa754  bl     #0x1b88980

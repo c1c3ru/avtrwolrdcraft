@@ -1,4 +1,4 @@
-# T032 — posição e autonomia de NPC, recorte 2026-11-08
+# T032 — posição e autonomia de NPC, revisão estática 2026-11-17
 
 Evidência local estática do par IL2CPP original (hashes em `manifest.json`). Não é execução no aparelho nem Evidence de um servidor REA. Reproduzir a coleta: `tools/venv/bin/python out/recon/tasks/T032/npc/extract.py` (capstone 5.0.9). Os arquivos `*.asm.txt` preservam endereços e instruções. Anotações de strings derivadas de registradores reaproveitados devem ser ignoradas; as conclusões abaixo usam apenas campos, branches e alvos confirmados. Limites das janelas seguem o próximo método conhecido e não garantem corpo completo.
 
@@ -58,3 +58,29 @@ Os consumidores diretos dos getters foram enumerados por BL/B em segmentos execu
 `scan_autonomy.py` → `autonomy-name-scan.json`: varre **36.421 linhas de métodos de Assembly-CSharp, 4.810 tipos declarantes distintos**, no índice estrutural hashado. Busca marcadores NPC/Npc e AI seguido de maiúscula ou fim de nome, inclusive dentro de nomes CamelCase e os conceitos Autonom, Wander, Patrol, NavMesh, Pathfind, BehaviourTree/BehaviorTree/DecisionTree. Resultado: **1 candidato lexical**, `PazuCore.PazuCloud.PazuCloudDuplicatedDeviceTracker.GetAID`, referente a identificação do dispositivo e fora do subsistema de personagens; **0 nomes NPC/autonomia explícita**. Esse falso positivo permanece no resultado bruto. Busca adicional de movimento/follow/random-position/destination/waypoint/steering em tipos/métodos relacionados a Character/Toddler/Baby/Animal/Cat/Dog/Horse/Avatar/Pet devolve **320 candidatos** e preserva a lista; é deliberadamente ampla e inclui falsos positivos de `Remove` e corrotinas `MoveNext`.
 
 A busca ampla de outros tipos encontra sistemas contextuais como `LevelAirportWalkwayDropAreaHandler`, `LevelCameraFollowSking`, `LevelSpineObjectSymmetricMovement`, `LevelMovingFish`, `LevelRoomba` e `AFCItweenMoveToRandomPosition`, além de UI e QA. Nome não prova semântica: apenas walkway e os managers/caller descritos neste relatório tiveram corpos examinados nesta rodada. O resultado sustenta um **negativo de nomes explícitos no universo fornecido**, não ausência global de IA/autonomia. Código com nomes genéricos, animações, handlers de área e UnityEvents pode expressar comportamento automático sem esses marcadores. Não inventar wander/patrol para NPC com base no mapa de posições.
+
+
+## Complemento: movimento automático sem classificar como NPC
+
+`adjacent-movers.json` e `adjacent/` preservam 13 janelas selecionadas e os hashes das classes/serializações. `ui-movers.json` junta os 30 componentes genéricos ao GameObject/Transform em `resources.assets`. `validate_adjacent.py` regenera essa hierarquia e verifica os hashes, os owners e as rotas de callback.
+
+- **`Game.Level.LevelMovingFish`**: quatro componentes serializados (dois em `level26`, dois em `level59`), todos com `_fish` referenciando um GameObject. `MoveFish` chama `LeanTween.moveLocalY` e `LeanTween.moveLocalX`, aplica `setLoopPingPong`, e agenda `FlipFish`; a rotina de flip altera sinal de escala local e volta a se agendar. `Awake` constrói um delegate para `MoveFish` e o passa junto ao `LevelManager.OnPostInitAction`; o alvo do método genérico de inscrição não foi resolvido, então a semântica da inscrição é inferida pelo evento/argumentos. É movimento autônomo de sprite/objeto aquático; a classe deriva de `MonoBehaviour`, não de `LevelAnimal` nem de `ILevelAvatar`. Não prova NPC humano/pet.
+- **`AFCItweenMoveToRandomPosition`**: 30 componentes serializados em `resources.assets`. `Start` captura `transform.localPosition` e chama `MoveTo`; `GetNewPosition` chama `UnityEngine.Random.Range` duas vezes nos intervalos posição atual ± ranges; `MoveTo` chama `iTween.MoveTo`. Os 30 UnityEvents serializados têm um call-state ativo dirigido ao mesmo component e método `MoveTo`, fechando um ciclo aleatório quando o tween emite o evento de chegada. A extração da hierarquia agora mostra que todos os owners são `RectTransform`s nomeados como balloons (`GreenBallon`, `PinkBallon`, `YellowBallon`, `BlueBallon`, `ballon1..5`, `ballonPazu`) sob seis raízes `Fallback_*` de `StandalonePurchaseView`, `FTUEView` e `TimeLimitView`, portrait/landscape. O conjunto é movimento automático de ornamento da UI, não evidência de movimento de NPC/autonomia.
+- **`LevelRoomba`**: três componentes; `OnPointerClickInternal` alterna estado e chama `Animate`, ou seja, o movimento analisado é interação do item. `LevelSpineObjectSymmetricMovement` não tem instâncias no corpus extraído; o nome da classe não prova uso.
+
+Conclusão refinada: há movimento automático de sprites de peixe em cenas e tween de balloons em fallback UI, além do tween contextual do walkway para `LevelItem`. Nenhum desses achados liga um controlador autônomo à lista de `LevelSceneAvatarMap` ou a uma entidade `ILevelAvatar`; a locomoção autônoma de NPC permanece não demonstrada neste corpus.
+
+## Complemento: crosswalk estático de avatares em cenas
+
+`extract_scene_avatars.py` cruza os 253 `objects.jsonl` de T042 com a matriz de herança/interface das espécies, transform local, `PDSceneObject.scene_guid`, `PDPrefab`/GUID e hierarquia de GameObjects. O resultado hashado está em `scene-avatar-crosswalk.json`; `validate.py` confere os hashes das fontes e os invariantes deste join.
+
+O recorte encontra 30 componentes Character/Animal serializados:
+
+| Classe declarada | Instâncias | Leitura estática |
+|---|---:|---|
+| `PWC.Level.LevelCharacter` | 4 | Todos no payload `level16`, cada um com GameObject, componente, GUID e posição local próprios, além de `LevelCACharacterHandler` e `LevelCATalkingCharacterHandler`. `_sceneCharacterId` (100070–100073) e `PDSceneObject.scene_guid` fazem join exato com quatro registros do mapa `Level_Hotdog_L4`; todos têm `isOnPhone=1`, mas as posições do mapa diferem das Transform local serializadas. O vínculo do payload `level16` com build index 16 / `Level_Hotdog_L4` permanece inferido por T042. |
+| `Game.Level.LevelCat` | 4 | `ILevelAvatar` direto; prefabs `Level/Animals/LevelCat_A_1..A_4` em `level5`, `level35` e `level40`. |
+| `Game.Level.LevelDog` | 2 | `ILevelAvatar` direto; prefabs `Level/Animals/LevelDog_A_1` e `_B_1` em `level35`. |
+| Outros descendentes diretos de `LevelAnimal` | 20 | 3 Tech (Cat/Dog/Robot), 3 Bird, 4 Fish, 5 Hamster, 4 Rabbit e 1 Snake; a matriz não declara esses tipos como implementadores diretos de `ILevelAvatar`. |
+
+As linhas preservam `active_self=true` como dado serializado e posição em coordenadas locais. Isso não prova que o payload foi carregado, que o objeto esteve ativo em runtime, que localPosition seja a posição mundial, nem que qualquer componente escolha destinos ou ande autonomamente. Para os quatro Characters, o mapa de cena é uma tabela relacionada por ID/GUID, mas suas coordenadas não são a Transform local desses objetos e o consumidor já provado as usa como ownerPosition de roupa restaurada. A classificação é completa para os 253 payloads presentes no T042, não para prefabs externos não materializados, cenas ausentes ou objetos criados em runtime.
