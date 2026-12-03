@@ -1,5 +1,38 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
 
+## Correção: PR #112 mesclou só o commit D5 - os outros 4 (D3/D2/D4/Localização/#106) ficaram sem PR (2026-12-02)
+Achado ao checar "próxima tarefa": `gh pr view 112` mostra **1 commit** (`188cc3126`, D5), mesclado em
+`2026-12-02T14:45:38Z`. Os outros quatro commits desta branch (`4528f2296` D3, `88de3ef7c` D2,
+`8b1245165` D4, `a8ec2641e` Localização, `fa735cf88` #106) foram todos comitados **depois** desse
+horário (13:09–11:40 -03:00 = 14:40–16:09 UTC, o último quase 1h30 depois do merge) e empurrados pra
+`origin/parity-d2-d3-d5` sem nunca abrir PR novo - a #112 já estava fechada/mesclada, então eles
+ficaram presos na branch, fora do `main`. Os comentários que citam "PR #112" nas issues #97, #100,
+#101, #104 e #106 estão certos no conteúdo técnico, mas errados na referência: essas quatro
+contribuições nunca chegaram ao `main`. Abri a PR #113 pra isso (mesma branch, base `main`); pedir
+pro usuário mesclar quando quiser - não mesclo PR eu mesmo.
+
+## #106 (continuação): avatares reais nas 175 cenas sem interior, sem abrir nenhum binário de cena (2026-12-02)
+Pedido do usuário: próxima tarefa leve. Continuação direta do #106 anterior (classificação por nome):
+agora mede, pra cada uma das 175 cenas sem interior exportado, se ela já tem avatar de verdade -
+sem precisar do `.unity` de nenhuma delas (bloqueio já registrado na entrada anterior).
+
+`PWC.Level.LevelSceneAvatarMap` vive inteiro em `resources.assets` (229 objetos, um arquivo só, já
+dumpado em `out/mb/`) - diferente de `LevelItem`/`scene_items.json`, que precisa do binário por cena.
+`m_Name` de cada objeto é literalmente `"Level_" + <chave do enum PWC.Game.LevelType>` (o `_L35` já é
+parte do NOME do enum, não é o número de build da cena - confirmado lendo `LevelType.cs`: `Bakery_L20
+= 35`), então basta casar por nome, sem mapear `levelN`. `tools/classify_uncovered_scene_avatars.py`
+(7 testes) faz esse cruzamento e separa cada cena em três baldes: `with_avatars` (mapa existe, tem
+avatar - candidata real), `zero_avatars` (mapa existe, vazio) e `no_avatar_map` (nenhum objeto
+`LevelSceneAvatarMap` com esse nome - mesma situação já vista em algumas das 58 cobertas).
+
+Resultado das 175: **123 com avatar real, 45 com mapa vazio, 7 sem objeto mapa**. Por grupo:
+`extra_floor_of_covered_building` (as 16 de prioridade alta) é 7 com avatar / 9 vazio / 0 sem mapa -
+menos "rico" do que a prioridade sugeria, quase a maioria é andar sem personagem. Achado notável:
+as 6 cenas `inventario_showroom` (telas de navegar mobília, que a entrada anterior marcou como
+"pode não ser interior jogável") **todas têm avatar real** - evidência contra tratá-las como
+não-interior. Saída: `out/recon/uncovered_scenes_avatar_classification.json`. Não decide prioridade
+de implementação nem resolve chave de catálogo - só mede, igual à entrada anterior.
+
 ## #106: classificação das 175 cenas sem interior exportado, por padrão de nome real (2026-12-02)
 Pedido do usuário: próxima tarefa leve. Tentei antes reusar a técnica de bytes crus (que funcionou
 pra `GameExtraSettings`/`LocalizationManager`) em `PazuCore.WindowManager.nameBackScene` e
