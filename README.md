@@ -4,7 +4,7 @@ Plano operacional: [varredura, recuperação de lógica e reconstrução por age
 
 Execução: [checkpoint e passos importantes](docs/RECON_EXECUTION_LOG.md), [fila persistente](reports/recon/tasks.json) e [operação da fila](docs/RECON_QUEUE_USAGE.md).
 
-Repositório PRIVADO. Análise do app `com.pazugames.avatarworld` v1.227 (Unity 2022.3.70f1, IL2CPP, arm64-v8a).
+Repositório PÚBLICO (decisão explícita do autor em 2026-12-03 — confirmado que o README dizia "privado" por engano/desatualização). Análise do app `com.pazugames.avatarworld` v1.227 (Unity 2022.3.70f1, IL2CPP, arm64-v8a).
 Não contém APK nem assets do jogo; eles ficam no PC/Google Drive do autor.
 
 ## Conteúdo

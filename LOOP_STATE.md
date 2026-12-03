@@ -1,4 +1,13 @@
-# LOOP_STATE — Avatar World RE (uso pessoal, repo privado)
+# LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
+
+## CORREÇÃO/DECISÃO: pendência de visibilidade do repo (ACHADO de 2026-10-31) decidida (2026-12-03)
+A entrada de 2026-10-31 ("ACHADO (não resolvido, usuario pediu para nao agir agora): repo GitHub
+c1c3ru/avtrwolrdcraft esta PUBLICO; README diz 'privado'") ficou mais de um mês sem decisão. Perguntei
+ao usuário agora: decisão é **manter o repo público** e só corrigir o texto — não mudar a
+visibilidade. `README.md` e o título deste arquivo atualizados pra dizer "PÚBLICO" em vez de "privado". `store_catalog.json` e os PNGs extraídos em
+`Assets/Resources/HomeSlice/sprites/` (citados na entrada original) continuam versionados, agora
+sem a contradição entre o texto e o estado real.
+
 
 ## CORREÇÃO: mais 2 pendências antigas já resolvidas - libil2cpp.so presente e PR #113 mesclada (2026-12-03)
 Pedido do usuário: varrer o resto do arquivo por entradas desatualizadas (continuação da correção
