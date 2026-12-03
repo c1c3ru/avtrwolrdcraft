@@ -2,28 +2,13 @@
   "status": "partial",
   "semantic_completion": false,
   "verified_calls": 11,
-  "contract": "out/recon/tasks/T025/METHOD/5fe1bb4a25183678/method-contract.json",
+  "contract": "/home/c1c3ru/avtrwolrdcraft/.claude/worktrees/recon-automation/out/recon/tasks/T025/METHOD/5fe1bb4a25183678/method-contract.json",
   "unknowns": [
-    "Confirmar o mapeamento efetivo da interface em 0x2058174: offset 0x28, tipo do campo e ordem de IDictionary apontam para IDictionary<string,LevelType>.get_Item, mas a classe da interface esta no bloco ilegivel da tabela de usos; nao ha leitura direta.",
-    "Conteudo de _mapLinkToLevel: 149 chaves -> LevelType, lido e reproduzido no build 1.230, identico ao do build anterior; leitura estatica do asset, nao leitura em execucao.",
-    "Comportamento para uma chave pendente ausente do mapa de 149 entradas: o indexador do dicionario pode lancar; o caminho de excecao nao foi decodificado.",
-    "Corpo contiguo 0x2057fa8..0x20581ec fechado (145/145 alcancaveis, so saida e tail call para LoadScene); regioes de excecao/nao contiguas fora do intervalo nao podem ser excluidas so por analise estatica.",
-    "Efeitos de InteractionHistoryManager.OnClickHomePlayButton e dos argumentos de SaveBuildingData(0, level); callees de LoadScene/fade (T025/METHOD/LoadScene em outra tarefa).",
-    "Validar no aparelho os cenarios chave ausente/vazia/nao vazia; exige injetar a chave pendente e risco ao save; nao feito."
-  ],
-  "control_flow": "out/recon/tasks/T025/METHOD/5fe1bb4a25183678/control-flow.json",
-  "resubmission": {
-    "date": "2026-11-30",
-    "after": "rejeicao independente do mesmo dia",
-    "summary": "Evidencia acrescentada, sem afirmar completude: mapa de 149 deep links reproduzido no 1.230 (identico ao anterior); metodo inalterado no 1.230; limites do corpo contiguo fechados; causa documentada de a interface nao ser legivel.",
-    "reviewer_reasons_status": {
-      "indirect dispatch 0x2058174 unresolved (interface slot + singleton slot in unreadable block)": "NAO resolvido; sustentacao estatica reforcada (offset 0x28, tipo do campo, ordem de IDictionary)",
-      "result partial / semantic_completion=false / candidate status": "mantido, sem mudanca",
-      "body is only a window; no exception regions": "parcial: corpo contiguo provado fechado; regioes de excecao fora do intervalo nao excluidas",
-      "absent-key behavior not decoded": "NAO resolvido",
-      "no validated tests / no device validation": "NAO resolvido",
-      "map content not verified by reviewer": "abordado: reproduzido no 1.230 e identico ao mapa do build anterior"
-    },
-    "expected_outcome": "Os criterios de aceite (corpo completo, efeitos dos callees, testes validados) continuam sem atender; um revisor provavelmente rejeitara de novo. Alternativa honesta: blocked_external ate haver validacao em aparelho."
-  }
+    "Confirm interface method at 0x2058174 is get_Item (decode interface-offset search and method slot).",
+    "Extract serialized DeepLinkManager._mapLinkToLevel contents (keys -> LevelType) from the original data.",
+    "Recover helpers, exceptions and independent body bounds.",
+    "Verify effect of interaction-history callback and SaveBuildingData arguments.",
+    "Validate original absent/empty/nonempty pending key scenarios on device.",
+    "Close callees of world lookup, scene load, fade and return."
+  ]
 }
