@@ -149,6 +149,47 @@ def _levelitems(root: Path) -> dict[tuple[str, int], dict]:
     return out
 
 
+
+def min_cost_assignment(cost):
+    """Atribuicao 1-para-1 de custo total minimo (algoritmo hungaro, O(n^2 m)); devolve pares (linha, coluna).
+    Retangular: atribui min(linhas, colunas) pares. Equivale a scipy.optimize.linear_sum_assignment, sem a dependencia."""
+    if not cost or not cost[0]:
+        return []
+    transposed = len(cost) > len(cost[0])
+    a = [list(col) for col in zip(*cost)] if transposed else cost
+    n, m = len(a), len(a[0])
+    INF = float("inf")
+    u, v = [0.0] * (n + 1), [0.0] * (m + 1)
+    p, way = [0] * (m + 1), [0] * (m + 1)
+    for i in range(1, n + 1):
+        p[0], j0 = i, 0
+        minv, used = [INF] * (m + 1), [False] * (m + 1)
+        while True:
+            used[j0] = True
+            i0, delta, j1 = p[j0], INF, 0
+            for j in range(1, m + 1):
+                if not used[j]:
+                    cur = a[i0 - 1][j - 1] - u[i0] - v[j]
+                    if cur < minv[j]:
+                        minv[j], way[j] = cur, j0
+                    if minv[j] < delta:
+                        delta, j1 = minv[j], j
+            for j in range(m + 1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    minv[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while j0:
+            j1 = way[j0]
+            p[j0] = p[j1]
+            j0 = j1
+    pairs = [(p[j] - 1, j - 1) for j in range(1, m + 1) if p[j]]
+    return sorted((c, r) for r, c in pairs) if transposed else sorted(pairs)
+
 def evidence_for_level(root: Path, data_root: Path, key: str, level: str, missing: list[int],
                        levelitems: dict) -> tuple[list[dict], dict]:
     scene = data_root / "out/scene-extract"
@@ -193,17 +234,16 @@ def evidence_for_level(root: Path, data_root: Path, key: str, level: str, missin
     groups = cmi.classify_missing_for_level(missing, items)
     group_of = {g: name for name in ("numbered_duplicate", "bare_duplicate", "unique") for g in groups[name]}
     # Spine do item -> esqueleto em <chave>.json["animations"]["spines"]: atribuição 1-para-1 de custo total
-    # mínimo (distância Manhattan ao LevelItem; scipy linear_sum_assignment). Gulosa errava quando dois itens
+    # mínimo (distância Manhattan ao LevelItem; min_cost_assignment, hungaro sem scipy). Gulosa errava quando dois itens
     # ficam a distâncias parecidas de dois esqueletos (mall_t1s4: tesouras 01/02).
     spine_ds = [d for g in missing for d in by_id[g]["descendants"] if d in skel_gos]
     owner = {d: g for g in missing for d in by_id[g]["descendants"] if d in skel_gos}
     spine_hit = {}
     if spine_ds and client_spines:
-        from scipy.optimize import linear_sum_assignment
         cost = [[abs(sp["x"] - by_id[owner[d]]["x"]) + abs(sp["y"] - by_id[owner[d]]["y"]) for sp in client_spines]
                 for d in spine_ds]
         big = [[c if c <= SPINE_NEAR else 1e6 for c in row] for row in cost]
-        for r, c in zip(*linear_sum_assignment(big)):
+        for r, c in min_cost_assignment(big):
             if cost[r][c] <= SPINE_NEAR:
                 spine_hit[spine_ds[r]] = int(c)
     out = []

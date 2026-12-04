@@ -145,5 +145,32 @@ class RealData(unittest.TestCase):
             self.assertTrue(v2["item_chain_active"], (k, it["goId"]))
 
 
+
+class MinCostAssignment(unittest.TestCase):
+    """Substitui scipy.optimize.linear_sum_assignment (a venv do projeto nao tem scipy)."""
+
+    def brute(self, cost):
+        import itertools
+        n, m = len(cost), len(cost[0])
+        if n <= m:
+            return min(sum(cost[r][c] for r, c in enumerate(p)) for p in itertools.permutations(range(m), n))
+        return min(sum(cost[r][c] for c, r in enumerate(p)) for p in itertools.permutations(range(n), m))
+
+    def test_matches_brute_force_on_square_and_rectangular(self):
+        import random
+        rnd = random.Random(7)
+        for n, m in [(1, 1), (2, 2), (3, 3), (2, 4), (4, 2), (3, 5), (5, 5)]:
+            for _ in range(20):
+                cost = [[rnd.randint(0, 50) for _ in range(m)] for _ in range(n)]
+                pairs = cmc.min_cost_assignment(cost)
+                self.assertEqual(len(pairs), min(n, m))
+                self.assertEqual(len({r for r, _ in pairs}), len(pairs))
+                self.assertEqual(len({c for _, c in pairs}), len(pairs))
+                self.assertEqual(sum(cost[r][c] for r, c in pairs), self.brute(cost))
+
+    def test_greedy_trap_is_avoided(self):
+        # guloso pegaria (0,0)=1 e depois (1,1)=100; o otimo e (0,1)+(1,0)=4
+        self.assertEqual(sorted(cmc.min_cost_assignment([[1, 2], [2, 100]])), [(0, 1), (1, 0)])
+
 if __name__ == "__main__":
     unittest.main()
