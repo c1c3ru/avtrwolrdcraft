@@ -12,6 +12,8 @@ namespace AvatarWorld.Runtime
         static string _currentTrack;
         static bool _muted;
         public static bool IsMuted => _muted;
+        /// <summary>Caminho em Resources do trilho tocando agora (null = nenhum).</summary>
+        public static string CurrentTrack => _currentTrack;
 
         /// <summary>Toca em loop; nao reinicia se o mesmo trilho ja estiver tocando (ex.: voltar pra
         /// Home depois de fechar os desafios nao deve cortar a musica e comecar de novo).</summary>

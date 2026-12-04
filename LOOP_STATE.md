@@ -1,5 +1,11 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## §12: música da cena tocando no cliente para as caixas ligadas no original (2026-12-04)
+- `Core/World/SceneMusic.cs` (regra pura: só `autoplay` + `track`), `InteriorRuntime.PlaySceneMusic`/`OnDestroy` (toca e restaura a anterior), `BackgroundMusic.CurrentTrack`.
+- Evidência (Unity 6000.6.6f1, real): EditMode `SceneMusicTests` 3/3; PlayMode `InteriorMusicPlayTests` 2/2 (`ballet` toca `Ballet_Loop` e volta `Audio/home_music` ao sair; `fancyrestaurant_t1z3`, caixa desligada, mantém a música).
+- Primeira tentativa não compilou: `AvatarWorld.Core` tem `noEngineReferences`, então o parse do JSON ficou no Runtime.
+- Pendente: tocar ao ligar a caixa (30 interiores) e o ciclo da farmácia; ouvir no aparelho.
+
 ## D5 (música): a trilha de cada interior vem da caixa de som da própria cena - 44 de 58 com trilha única + 1 ciclo (2026-12-04)
 Continuação da seção 12 do plano (item 1: de onde vem a trilha dos 41 sem match). **Hipótese de
 zona/distrito descartada por desnecessária**: a trilha está serializada na própria cena.
