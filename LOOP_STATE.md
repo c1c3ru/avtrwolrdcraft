@@ -1,5 +1,47 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## D5 (música): a trilha de cada interior vem da caixa de som da própria cena - 44 de 58 com trilha única + 1 ciclo (2026-12-04)
+Continuação da seção 12 do plano (item 1: de onde vem a trilha dos 41 sem match). **Hipótese de
+zona/distrito descartada por desnecessária**: a trilha está serializada na própria cena.
+- **Varredura de evidência**: procurei os 174 nomes da categoria `Sound/Music/` em TODOS os dumps
+  `out/mb/*.jsonl.gz` (só leitura). Eles aparecem quase só em `_soundName` de
+  `PWC.Level.LevelToggleableAudio` (caixa de som/rádio/TV da cena, 235 instâncias) e família
+  (`LevelToggleableAudioItemHandler`, `LevelToggleableMultipleAudio`, `LevelMultiToggleableAudio`,
+  `Game.Level.LevelSimpleToggleableAudioStationaryItem`); fora isso `WorldManager` (temas do mapa),
+  `HomeManager._themeSoundName`, `LevelMusicRecord` (discos) e `LevelPlaySound` (clima).
+- **Comportamento confirmado na desmontagem** (`tools/recon_disasm.py`, capstone):
+  `LevelToggleableAudio.OnLevelPostInit` @0x22be448 → sem dado persistido (`_hasPersistentData`
+  @0x8c) chama `SyncSound` @0x22b7cb0: `_soundName` (@0x48) vazio → nada; `_isOn` (@0x28) → `PlaySound(_soundName)`
+  (virtual); senão `GameSoundPlayer.Stop`. Ou seja: **só toca sozinha ao entrar se `_isOn=1`**.
+  `LevelToggleableMultipleAudio.ToggleState` @0x22bfcf0 cicla `_soundNames[_currentIndex]` → `_soundName`
+  (que vem vazio: nada toca ao entrar). `LevelSimpleToggleableAudioStationaryItem.SetPersistentData`
+  @0x1ef69a4 só restaura sprite/partícula; som só por clique.
+- **"É música?" pela regra do jogo**: `PWCUtils.IsSoundNameMusic` (~0x2084c74) usa
+  `SoundManager.TryGetPathForClipName` e testa o literal `"Sound/Music/"` - mesma categoria que já
+  filtrávamos. Isso descarta caixas com efeito/TV (`Girls_Room_Dance_Carpet_Loop`, `Yoga_Studio_Loop`,
+  `Basketball_Court_Loop`, `Cabin_Loop` são `Sound/SFX/`).
+- **Mapa chave → cena**: linhas `// <prédio> -> levelN` do `InteriorCatalog.cs` (geradas pelo
+  `export_all_interiors.py`); o `_file` dos dumps usa a mesma numeração - os 17 matches antigos por
+  nome batem 17/17 com a caixa da cena (teste `test_speaker_never_contradicts_old_building_name_match`).
+- **Resultado (`<chave>_music.json`, agora com `source`/`level`/`autoplay`)**: 44 `level_speaker`
+  (14 tocam sozinhas ao entrar, 30 só quando o jogador liga a caixa) + 1 `level_speaker_cycle`
+  (`pharmacy_t1s2`: cicla `Doctor_Office_Loop_1/_2`, `track: null`) + 0 `building_name` (fallback
+  nunca foi preciso) + 13 `null`. `Daycare`/`Barbershop` deixaram de ser ambíguos: a caixa da cena diz
+  `Daycare_Loop` e `Barbershop_Loop`. Novos resolvidos ex.: `hospital_t1s4`→`Doctor_Office_Loop_1`,
+  `fancyrestaurant_t1z3`→`Italian_Restaurant_Loop`, `furniture_store_build_t1s5`→`Ikea_Loop`,
+  `sports_clothes_t1s2`→`Branding_Shoe_Shop_Loop`, `treetop_z2b3`→`Avatar_Maker_Loop` (item rádio).
+- **13 sem trilha, por motivo provado** (nenhuma caixa com trilha `Sound/Music/` na cena): casas
+  (`family_house_t1s1`, `mkr_modern_t1s1`, `mkr_kawaii_house_t1s1`, `luxury_build_t1s1`,
+  `natural_chich_t1s1` - só `LevelPlaySound` de clima `Main_Theme_Snow_Loop`/`Cold_Loop`/`Rain_Loop` e
+  item de clique), `office_build_t1s3` (level102: só ambiente), acampamento (`campsite_z2b1`,
+  `lake_z2b2` - toca-discos SFX, `talentshow_z2b4` - instrumentos, `cabin` - `Cabin_Loop` SFX),
+  `yoga_build_t1s3` (`Yoga_Studio_Loop` SFX), `basketball_t1s2` (`Basketball_Court_Loop` SFX),
+  `hiphop_build_t1s3` (só `LevelMusicRecord` de disco). Não investigado: se a música do mapa
+  (`WorldManager._BGMusicName`) continua tocando dentro dessas cenas.
+- Código: `tools/scene_speaker_music.py` (novo), `tools/export_scene_music.py` (lote dos 58, fallback por
+  nome mantido), `tools/test_scene_speaker_music.py` (18 testes, inclui negativos: clima, SFX, trilhas
+  conflitantes, dump ausente). 31/31 testes de música verdes (13 antigos + 18).
+
 ## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
 Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE
 (decisão: usar agentes). Investigação só leitura (JSON real, sem grep ingênuo, sem Unity/UnityPy/
