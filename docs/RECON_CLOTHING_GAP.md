@@ -66,3 +66,29 @@ Evidências e desconhecidos registrados em `out/recon/tasks/T033/thumbs-pipeline
 2. Resolver a proveniência real do valor despachado no switch de 4 vias de `AfterThumbsScaleDownAnimation`.
 3. Decidir se `AvatarMaker/MakerIncludedSkinsJson/` existe em algum contêiner de assets ainda não extraído.
 4. Itens 2–4 da lista anterior (distribuição original dos 2.174 IDs; coloração/compatibilidade `_color`/`_p`; validação visual em runtime) continuam abertos.
+
+## Gate de compra aplicado aos 64 IDs confirmados (2026-12-03)
+
+Decisão do usuário: o editor deve cobrar moedas pelas peças com gate de expansão confirmado (as 64 do
+cruzamento acima), reaproveitando o sistema de economia já existente (`PackGate`/`StoreCatalog`/
+`StorePackContent`/`LocalStoreService`) em vez de um mecanismo novo. `tools/clothing_pack_gate_build.py` lê
+`clothing-gates-crosswalk.json` e separa os 64 em dois grupos:
+
+- **14 IDs** cujo pacote original já tem combo real (carta, arte e preço) no `StoreCatalog` local
+  (`DaizyMiniCollectionP216`→`bundle-PB21`, `ToddlersExpansionP220`→`bundle-PB16`, `DayInTheParkP222`→
+  `bundle-PB24`, `LuggageLuxuryFamilyP225`→`bundle-PB13`): foram somados a `StorePackContent.ItemsByOffer`
+  (3 deles, `legs_shoes_107/108/109`, ainda não estavam lá; os outros 11 já estavam, adicionados antes por
+  `tools/build_pack_content.py` por outro motivo). `AvatarEditorScreen` já consulta `PackGate.IsLocked` para
+  toda peça do editor, então esses 14 IDs já ficam bloqueados até a compra do combo correspondente, sem
+  nenhuma alteração de UI.
+- **50 IDs** (13 pacotes: `PumpkinPartyReworkP161`, `DreamyBabyPF33`, `BabyVacationP229`, `TinyMusicianP162`,
+  `Dog_P`, `FairyTreeDollhouseP224`, `SwimsuitsP226`, `LuxuryWeddingP230`, `CatamaranP36Pack`,
+  `MomsDayOutP195`, `CapybaraCornerP200`, `DogWalkP198`, `SuiteP219`) cujo pacote **não** tem combo nem arte
+  extraída no `StoreCatalog` local (`client/AvatarWorldClient/Assets/Resources/Store/packs` não tem nenhum
+  arquivo para esses nomes). Gate-los sem carta/preço real seria inventar evidência; continuam **livres**
+  como hoje. A lista fica em `out/recon/tasks/T033/clothing-gates-pending-offers.json` para um PR futuro que
+  extraia a arte desses pacotes e os adicione a `tools/build_pack_content.py` (`PACKS`) e `StoreCatalog.All`.
+
+Os ~2.110 IDs sem nenhuma flag encontrada nas duas tabelas recuperadas continuam fora deste PR, exatamente
+como antes: ausência na tabela não é prova de gratuidade (ver seção acima), mas não há evidência para
+gateá-los agora.
