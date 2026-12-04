@@ -1,5 +1,49 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
+Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE
+(decisão: usar agentes). Investigação só leitura (JSON real, sem grep ingênuo, sem Unity/UnityPy/
+disassembly).
+
+**Os 4 ids "ausentes do JSON de 896 presets"** (citados em "Usuário pediu pra implementar os NPCs
+criança/bebê/pet de verdade", 2026-12-01) não estão ausentes do jogo - estão em outros dos 59
+TextAssets `AvatarSpineDatas` locais (`assets/spine_textasset/TextAsset/*.txt`), não só em
+`PremadeCharactersJson_109356.txt`:
+- **101234**: `Jellybean_Avenue_L210_108624.txt`, `SpineType 13` (Toddler), referenciado como
+  `Avatar_101234` em `Level_JellyBeanAvenue_L210_109111.txt` (interior `jellybean_street`).
+- **101249/101250**: `Toy_Store_L209_108716.txt`, ambos `SpineType 13` (Toddler), referenciados em
+  `Level_ToyStore_L209_108824.txt` (interior `toystore`).
+- **900017**: não é avatar - é **pet (Dog)**. `out/mb/Game.Level.LevelAnimalIDHandler.jsonl.gz` tem
+  `{"_id": 900017, "_animal": {..., "m_PathID": 952297}, "_spineType": 4, "_oldSystemName":
+  "Dog_B_2", "_file": "resources.assets"}` (confirmado lendo o arquivo); e
+  `Level_Airport_F1_L35_108445.txt` tem `"LevelDogPD":"{\"id\":900017}"` junto de
+  `"LevelCADogHandler":"{\"value\":1}"` - cachorro no aeroporto.
+
+**CORREÇÃO a um registro anterior** (entrada "Investigação dos 11 vermelhos de D1 restantes"):
+a frase "confirmei que esse id [900017] NÃO está em `pets` (`LevelAnimalIDHandler`)" estava
+**errada** - ele está, numa instância genérica (`_file: "resources.assets"`, não ligada a uma cena
+específica nesse export), diferente de outros ids de pet com instância per-level duplicada (ex.
+900005 aparece em `resources.assets` E em `level5`). A checagem anterior parece ter olhado só
+instâncias per-level.
+
+**Padrão CategoryType sem barra no SkinName** (896 presets, 13.541 SkinData, 54 sem barra = 0,4%):
+SpineType 1 (Character/adulto) nunca usa a forma sem barra (0/12.770), em categoria nenhuma. Nos
+tipos não-adulto (Toddler/Baby/Dog), cada par (SpineType, CategoryType) cai limpo em "sempre com
+barra" (partes intrínsecas: Body_Whites, Eyes, Mouth, Hair_Front, etc.) ou "sempre sem barra" (puro
+acessório: Hat_A, Glasses, Jacket no Toddler/Baby; Hat/OnepieceNH no Dog) - sem exceção encontrada.
+5 categorias de roupa do Toddler (Onepiece/Legs_Shoes/Legs_Socks/Bottom/Shirt) são mistas: as duas
+formas convivem, correlacionando fortemente (mas não perfeitamente) com `BuildNumber` - presets com
+BuildNumber ≤ ~144 sempre com barra, maioria ≥155 sem barra, mas id `100871` (BuildNumber 164) é
+exceção confirmada (usa barra onde vizinhos de BuildNumber parecido não usam). Grep por
+`Split('/')`/`Split("/")` em todo `out/cpp2il/DiffableCs` deu zero ocorrências - os 90 arquivos que
+citam `SkinName` só têm assinatura de método, corpo vazio no decompile local; não há como confirmar
+a lógica real sem abrir `libil2cpp.so` (fora do escopo por restrição de memória da máquina agora).
+**Sem lei 100% determinística encontrada** pras 5 categorias mistas - correlação forte com
+BuildNumber, 1 exceção documentada, nenhuma causa de código confirmada.
+
+Nenhum arquivo de código/dado modificado - achado de pesquisa, documentado pra não refazer a
+investigação depois.
+
 ## CORREÇÃO + DECISÃO: CA já ligado ao cliente (L577 desatualizada) e modelo de aquisição de roupa decidido (2026-12-03)
 Continuação da varredura do LOOP_STATE pedida pelo usuário, confirmando cada candidato antes de
 corrigir.
