@@ -1,5 +1,10 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## §10: NPCs Toddler/Baby de cena renderizados com o esqueleto do próprio kind (2026-12-04)
+- `NpcKinds` (Core) traduz o campo `kind` do `<chave>_npcs.json`; `InteriorRuntime.SpawnNpcs` cria um `AvatarGpuRuntime` por kind (`ConfigureAsNpcCapture`) só quando a cena tem NPC desse kind e o destrói depois; `CaptureLook` não recusa mais não-adultos. `Cat` (airport) continua fora, pulado com aviso.
+- Evidência (Unity real, não simulado): EditMode `NpcKindsTests` 4/4 + `AvatarCatalogDataTests`/`CatalogSearchTests` (9/9 no filtro); PlayMode `InteriorNpcPlayTests` 2/2 — as 15 capturas Toddler/Baby devolvem sprite e os NPCs adultos das 3 cenas de amostra seguem ok.
+- Pendente: conferência visual no aparelho dos 7 interiores (lote único de APK). Roupa de Toddler/Baby continua sem fonte (só cabelo/boca/sobrancelha).
+
 ## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
 Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE
 (decisão: usar agentes). Investigação só leitura (JSON real, sem grep ingênuo, sem Unity/UnityPy/

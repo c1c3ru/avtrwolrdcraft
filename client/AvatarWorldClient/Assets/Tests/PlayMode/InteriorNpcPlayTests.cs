@@ -70,6 +70,57 @@ namespace AvatarWorld.PlayModeTests
                 File.WriteAllText(Path.Combine(Application.temporaryCachePath, "interior_npc_failures.txt"), string.Join("\n----\n", failures));
             Assert.IsEmpty(failures, failures.Count + " de " + total + " NPCs falharam. Primeira falha:\n" + (failures.Count > 0 ? failures[0] : ""));
         }
+
+        static readonly string[] KindInteriors =
+        {
+            "daycare_t1z2", "toddlerbaby_t1s3", "toddler_baby_skater_t1z3", "res_street_t1s1", "school_street_t1s2",
+            "shopboulevard_l59", "metro_build_t1z3",
+        };
+
+        // Plano de paridade §10: cada NPC Toddler/Baby e capturado por um AvatarGpuRuntime do proprio kind (nao pelo do jogador).
+        [UnityTest, Timeout(600000)]
+        public IEnumerator ToddlerAndBabyNpcsAreCapturedWithTheirOwnSkeleton()
+        {
+            var runtime = typeof(InteriorRuntime);
+            var fileType = runtime.GetNestedType("NpcFile", BindingFlags.NonPublic);
+            var toAppearance = runtime.GetMethod("ToAppearance", BindingFlags.NonPublic | BindingFlags.Static);
+            var capturers = new Dictionary<AvatarKind, AvatarGpuRuntime>();
+            var failures = new List<string>();
+            int kids = 0;
+            foreach (var key in KindInteriors)
+            {
+                var json = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_npcs");
+                Assert.IsNotNull(json, key + " _npcs.json");
+                var npcs = (IList)fileType.GetField("npcs").GetValue(JsonUtility.FromJson(json.text, fileType));
+                foreach (var npc in npcs)
+                {
+                    var kindText = (string)npc.GetType().GetField("kind").GetValue(npc);
+                    if (!NpcKinds.TryParse(kindText, out var kind) || kind == AvatarKind.Adult) continue;
+                    kids++;
+                    if (!capturers.TryGetValue(kind, out var capturer))
+                    {
+                        capturer = new GameObject("NpcCapture_" + kind).AddComponent<AvatarGpuRuntime>();
+                        capturer.ConfigureAsNpcCapture(kind);
+                        capturers[kind] = capturer;
+                        float waited = 0f;
+                        while (!capturer.IsReady && waited < 120f) { waited += Time.unscaledDeltaTime; yield return null; }
+                        Assert.IsTrue(capturer.IsReady, kind + " pronto");
+                        Assert.AreEqual(kind, capturer.Kind);
+                    }
+                    var id = npc.GetType().GetField("id").GetValue(npc);
+                    try
+                    {
+                        var look = (AvatarAppearance)toAppearance.Invoke(null, new[] { npc.GetType().GetField("look").GetValue(npc) });
+                        if (capturer.CaptureLook(look) == null) failures.Add(key + " NPC " + id + " (" + kind + "): CaptureLook devolveu null");
+                    }
+                    catch (Exception e) { failures.Add(key + " NPC " + id + " (" + kind + "): " + (e.InnerException ?? e)); }
+                    yield return null;
+                }
+            }
+            foreach (var c in capturers.Values) UnityEngine.Object.Destroy(c.gameObject);
+            Assert.AreEqual(15, kids);
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+        }
     }
 }
 #endif
