@@ -1,3 +1,33 @@
+# RESOLVIDO 2026-12-04: `_ST` = **Second Texture** (nao sticker, nao sombra)
+
+Fechado sem Ghidra/Hopper (que estouravam memoria): `tools/recon_string_xrefs.py` decodifica so pares
+ADRP+LDR do binario e resolve literais/`typeof`, pico ~1,5 GB e ~6 s. Evidencia (build 1.230, `libil2cpp.so`):
+
+1. O literal `"_ST"` so e lido por `PWC.SUTSystem.SUTSkinsWithSecondTextureMap.TryGetTemplateNameForSecondTextureSupport`
+   (0x2089a78): `if (textureName.EndsWith("_ST")) templateName = textureName.Replace("_ST", "")`
+   (`String.EndsWith` 0x31debec, `String.Replace` 0x31e1930). Fora disso, so `Item.GetFoldedStateST`/`GetHangedStateST`.
+2. Unico chamador: `PWC.SUTSystem.SUTUtils.TryAddSkin` (0x208a774, bl em 0x208abac), dentro do ramo de skin colorivel
+   (`SUTUtils.IsColoredSkin`, pastas `_Color`). Para a textura `X_ST` acha a pagina-modelo `X` e no material dela faz
+   `Material.EnableKeyword("USE_SECOND_TEXTURE")` + `SetTexture(PWCConstants...SECOND_TEXTURE, <textura _ST>)`
+   (aviso do original quando falta dado: "Can't set second texture due to lack of data!").
+   `USE_SECOND_TEXTURE` tambem aparece em `AvatarMakerThumb.HandleColors`, `LevelClothingItem.InitIfNeeded`,
+   `LevelHangableClothingItem.SetSprites` (miniatura e roupa solta no cenario).
+3. Shader original `Custom/SkeletonMultiColor` (resources.assets path_id 108306, propriedade `_SecondTex`), programa de
+   fragmento extraido em `SkeletonMultiColor_second_texture.frag.glsl` (variante MULTIPLY):
+   `cor = main.r*_PWC_Color_1 + main.g*_PWC_Color_2; saida = lerp(cor, second, second.a) * vertexColor * _LightColor`
+   (o lerp vale nas 4 componentes, inclusive alfa). Ou seja: a segunda textura e uma arte **nao tingida** pintada por
+   cima da peca ja colorida, no mesmo UV (por isso tem o mesmo canvas da peca-base).
+4. Mapa skin->handler de animacao contextual (`LevelCharacter/Baby/ToddlerSkinsCAData..cctor`): nenhuma skin `_st`
+   esta la; o `_ST` nao passa pelo sistema de sticker (`LevelCAStickerItemHandler` so tem as animacoes
+   `Sticker/Look_And_Have_Idea` e `Sticker/Looks_At_And_Likes`, e `GetFolderName` = "General").
+   Limite: os slots de `typeof()` desses mapas apontam para celulas de `.data` de alta entropia que nao decodificam
+   estaticamente; o tipo do handler por chave ficou desconhecido (nao adivinhado).
+
+Impacto no cliente: 394 pecas `_st` em 164 itens `_color` do adulto; 78 desses itens (179 pares peca/_ST, todos com
+exatamente 1 PNG e mesmo canvas da base) estao no `clothing-manifest.json`, e o `avatar_catalog_build.py` descartava a `_st`.
+
+---
+
 # Hipótese revisada: sufixo `_st` em nomes de skin — 2026-11-14
 
 ## Hipótese original (descartada)

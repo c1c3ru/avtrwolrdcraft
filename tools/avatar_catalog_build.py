@@ -116,9 +116,9 @@ def main():
     def resolve(key, item):
         built = []
         for piece, pids in groups[(key, item)].items():
-            # Pecas "_st" (shadow/template) so existem dentro de pastas _color e nunca tem pagina no
-            # atlas (0 ocorrencias para qualquer item, com ou sem cor): auxiliares do jogo original,
-            # nao usadas pela renderizacao Spine deste cliente. Ignoradas, nao bloqueiam o item.
+            # Pecas "_st" = Second Texture (T034): nao sao anexo Spine (nunca tem pagina no atlas); o original
+            # pinta essa arte sem tinta por cima da peca-base colorida (shader USE_SECOND_TEXTURE). Nao bloqueiam
+            # o item aqui; tools/avatar_second_textures.py liga cada uma a peca-base no manifesto (campo "second").
             if piece.endswith('_st'):
                 continue
             cands = [t for pid in pids for t in tex.get(f'{piece}_{pid}.png', [])]
