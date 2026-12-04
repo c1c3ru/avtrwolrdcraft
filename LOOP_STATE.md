@@ -1,5 +1,42 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## #104 D4: causa COMPROVADA dos 678 "missing" - é o nosso marcador, não estado oculto do original (2026-12-04)
+Pedido: plano seção 15 itens 1 e 2 (worktree `par-d4-missing`, sem Unity). Achado o exportador exato
+e cruzado item a item com o binário da cena.
+
+**Exportador** (`tools/export_interior.py`): `export_world_map.py --level` (filtra `m_Enabled`
+`:193`, ancestral inativo `:91-99/:197`, sprite não exportado, badge, `Fashion_Drop`/`Iris`, nome com
+"night" `:206`; alfa/cor só copia `:209`; máscara/sorting layer não lidos) -> `build_interior_slice.py`
+(clima `:52-53`, PNG `:59`) -> `<chave>.json`; arrastável = `mark_interior_items.py`, que marca **só o
+renderer do próprio GameObject do LevelItem** (`:6`, `:39`).
+
+**Causa por item, duas vias independentes que concordam 678/678** (teste exige igualdade item a item):
+- via 1 `tools/classify_missing_items_cause.py` (missing de `scenario_state.json`; inspect.json,
+  `scene_items.json` descendants, `_world.json`, `<chave>.json`/`_items.json`) ->
+  `out/recon/missing_items_cause.json` (causa + evidência por item + resumo por interior);
+- via 2 `tools/verify_missing_items_cause_unitypy.py` (missing recomputado por `grade_items` a partir
+  dos contratos; hierarquia de `Transform.m_Children`/`m_Component` do levelN via UnityPy; campos crus
+  `m_Enabled`/`m_Sprite`/`m_Color.a`/`m_IsActive` de todos os ancestrais) ->
+  `out/recon/missing_items_cause_unitypy.json`.
+
+Resultado: **662** sem `SpriteRenderer` próprio, sprite num filho já desenhado no cliente
+(`child_sprite_not_marked`); **15** só Spine, esqueleto já em `animations.spines` (`spine_only_not_marked`:
+tesouras ×6, fita métrica ×6, `Lamp_16`, `Pendolum_L53`... atribuição 1-para-1 de custo mínimo); **1**
+`Night_Cream_L17` derrubado pela heurística "night" (`own_sprite_dropped_by_night_filter`). Dos 419
+"single": 408/10/1. Nenhum item com renderer desabilitado, alfa 0, ancestral inativo ou
+`LevelItem.m_Enabled=0` como causa. 91 itens têm filhos de estado alternativo ocultos (`__Open`,
+`Hanged`...) - contados igual pelas duas vias, mas todos têm também um filho visível. Contraprova: os
+2.159 não-missing têm todos `SpriteRenderer` próprio (2.159+678=2.837 = soma dos contratos - fecha a
+pendência "2.925/2.159" da entrada de 2026-12-02 no que toca ao 2.159). `Torch_Z2B5L1__Off.png` não
+está "sem uso": é o índice 148 de `cabin.json`.
+
+**Corrige** a hipótese de "oculto/condicional" (entradas de 2026-12-02 e seção 15): refutada, causa é
+pipeline. **Deveria arrastar: os 678** (lista em `out/recon/missing_items_cause.json`, `should_drag`).
+Sem causa: 0. Nota: `hats_shop_t1s4` `Bag_07 (1)` tem um filho que é outro LevelItem já marcado
+(`Currency_Card`), além do próprio sprite. Item 3 (marcar grupo de renderers/Spine + handler no
+cliente) NÃO feito. Testes: `tools/test_classify_missing_items_cause.py` (20, dado real ausente =
+erro) + os 10 de `test_classify_missing_items.py` verdes.
+
 ## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
 Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE
 (decisão: usar agentes). Investigação só leitura (JSON real, sem grep ingênuo, sem Unity/UnityPy/
