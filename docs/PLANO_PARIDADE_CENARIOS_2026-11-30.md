@@ -134,24 +134,35 @@ Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-01 sobre animação con
 ## 12. Backlog — D5 (música de fundo por cena), aberto em 2026-12-02
 Investigação iniciada a pedido do usuário (D2/D3/D5). `GameExtraSettings.backgroundMusics` (a fonte
 "óbvia" pelo nome) está **confirmada vazia** nesta build (parsing manual byte a byte, não suposição -
-ver `LOOP_STATE.md`). A fonte real é `PazuCore.AudioClipPaths` (já extraído, `out/mb/`), casada por
-nome com o prédio via `tools/scene_music_match.py`/`tools/export_scene_music.py` (13 testes).
+ver `LOOP_STATE.md`). Na 1ª rodada (2026-12-02) a trilha foi casada por nome do prédio com
+`PazuCore.AudioClipPaths` (`tools/scene_music_match.py`, 17/58); substituído em 2026-12-04 pela fonte real abaixo.
 
-**Estado:** `<chave>_music.json` gerado pros 58 interiores (`{"track": "<nome>"}` ou `{"track": null}`).
-**17 de 58 com trilha resolvida** com certeza (nome do prédio bate, sem ambiguidade, com uma trilha
-real da categoria `Music/`). **41 sem match** - causa não investigada (pode ser por zona/distrito em
-vez de por prédio, pode ser que não tenham trilha própria).
+**Estado (atualizado 2026-12-04):** a fonte real da trilha de cada interior é a **caixa de som da
+própria cena** (`PWC.Level.LevelToggleableAudio` e família, campo `_soundName`), não zona/distrito nem
+nome do prédio. Confirmado na desmontagem: `OnLevelPostInit`→`SyncSound` (0x22b7cb0) toca
+`_soundName` sozinho ao entrar só se `_isOn=1`; "é música" = caminho com prefixo `"Sound/Music/"`
+(`PWCUtils.IsSoundNameMusic`). `tools/scene_speaker_music.py` + `tools/export_scene_music.py`
+(31 testes) regeneraram os 58 `<chave>_music.json` com `source`/`level`/`autoplay`:
+- **44 `level_speaker`** (trilha única; 14 tocam ao entrar, 30 só quando o jogador liga a caixa);
+- **1 `level_speaker_cycle`** (`pharmacy_t1s2`, cicla `Doctor_Office_Loop_1/_2`, `track: null`);
+- **13 `null`** com motivo provado: a cena não tem caixa com trilha `Sound/Music/` (casas só com
+  som de clima, acampamento/yoga/basquete com loops `Sound/SFX/`, hip-hop só disco, escritório level102).
+- Os 17 matches antigos por nome batem 17/17 com a caixa; `Daycare`/`Barbershop` deixaram de ser
+  ambíguos (a cena usa `Daycare_Loop` e `Barbershop_Loop`). O fallback por nome continua no código,
+  mas não foi usado em nenhum dos 58.
 
 **O que falta:**
-1. Investigar se os 41 sem match compartilham trilha por ZONA/distrito (ex. todos os prédios de
-   `T1S4` usam uma trilha "downtown" genérica) - não tentado.
-2. `Daycare`/`Barbershop` têm 2 variantes reais cada (`_Loop`, `_Loop_2`) - ambíguo de propósito,
-   decidir critério de escolha (ciclar? fixo na primeira?) é decisão de produto, não técnica.
+1. ~~Investigar zona/distrito~~ - resolvido pela caixa da cena (acima). Aberto só: se a música do
+   mapa (`WorldManager._BGMusicName`) continua tocando dentro das 13 cenas sem caixa de música.
+2. ~~`Daycare`/`Barbershop` com 2 variantes~~ - resolvido pela cena. Decisão de produto restante:
+   o que fazer com `autoplay: false` (caixa desligada por padrão) e com o ciclo da farmácia.
 3. Tocar a música de verdade no cliente (`InteriorRuntime` ainda não lê `<chave>_music.json` nem
    toca nada) - nada construído no lado Unity ainda, pendência igual às outras seções deste plano.
 4. D2 (celular) e D3 (fala/comportamento) ainda não investigados nesta rodada.
 
-Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D5 (música)".
+Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-02 "D5 (música)" e 2026-12-04 "D5 (música): a trilha de cada interior vem da caixa de som".
+
+**Atualização 2026-12-04 — item 3 feito para as caixas ligadas** (branch `par-music-play`): `InteriorRuntime` lê `<chave>_music.json` e, quando `autoplay` é verdadeiro (caixa `_isOn=1` no original, 14 interiores), toca `Sound/Music/<track>` via `BackgroundMusic`; ao sair do interior volta a trilha anterior. Caixa desligada (30) e farmácia (ciclo) não mudam a música — tocar ao ligar a caixa precisa saber qual sprite é a caixa (próxima rodada). Testes reais no Unity: EditMode `SceneMusicTests` 3/3 (os 14 têm `.ogg` em `Resources/Sound/Music`), PlayMode `InteriorMusicPlayTests` 2/2.
 
 ## 13. Backlog — D3 (seletor de fala), aberto em 2026-12-02
 Investigação do seletor de fala (`PWC.AvatarSpeech`, issue #101). O catálogo estático existe como

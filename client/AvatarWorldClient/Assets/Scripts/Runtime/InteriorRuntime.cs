@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using AvatarWorld.Core.Avatar;
 using AvatarWorld.Core.Economy;
+using AvatarWorld.Core.World;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,6 +58,9 @@ namespace AvatarWorld.Runtime
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
         SceneCAInstancesFile _caFile;
+        [Serializable] class MusicFile { public string track; public bool autoplay; }
+        bool _musicChanged;
+        string _musicBefore;
 
         public WorldMapData Data => _data;
 
@@ -78,6 +82,26 @@ namespace AvatarWorld.Runtime
             _caFile = caText != null ? JsonUtility.FromJson<SceneCAInstancesFile>(caText.text) : null;
             BuildAvatar();
             BuildBackButton();
+            PlaySceneMusic(key);
+        }
+
+        // Plano §12: trilha da caixa de som da cena, so quando ela vem ligada no original; ao sair volta a anterior.
+        void PlaySceneMusic(string key)
+        {
+            var musicText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_music");
+            if (musicText == null) return;
+            var music = JsonUtility.FromJson<MusicFile>(musicText.text);
+            var track = SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay);
+            if (track == null) return;
+            _musicBefore = BackgroundMusic.CurrentTrack;
+            _musicChanged = true;
+            BackgroundMusic.Play(track);
+        }
+
+        void OnDestroy()
+        {
+            if (!_musicChanged) return;
+            if (_musicBefore != null) BackgroundMusic.Play(_musicBefore); else BackgroundMusic.Stop();
         }
 
         /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já

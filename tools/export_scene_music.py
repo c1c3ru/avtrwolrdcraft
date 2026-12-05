@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""Gera, por interior, a trilha de música de fundo real, quando o nome do prédio bate (sem
-ambiguidade) com uma trilha catalogada em PazuCore.AudioClipPaths (categoria "Music/"); ver
-tools/scene_music_match.py pro porquê de não usar GameExtraSettings.backgroundMusics (confirmado
-vazio nesta build, LOOP_STATE.md 2026-12-02).
+"""Gera, por interior, a trilha de musica de fundo real.
 
-Saída: Resources/Interiors/<chave>/<chave>_music.json = {"track": "<nome>"} quando resolvido, ou
-{"track": null} quando não há match único - nunca um palpite.
+Fonte principal (desde 2026-12-04): a caixa de som da propria cena (`LevelToggleableAudio` e
+familia, `_soundName`), lida dos dumps reais out/mb/ - ver tools/scene_speaker_music.py pra
+evidencia (enderecos da desmontagem). Fallback: casamento por nome do predio com uma trilha da
+categoria "Music/" (tools/scene_music_match.py), so quando a cena nao tem caixa com trilha de musica.
+GameExtraSettings.backgroundMusics esta vazio nesta build (LOOP_STATE.md 2026-12-02).
 
-uso: python3 tools/export_scene_music.py <chave> <NomeDoPredioComoNoCatalogo>
+Saida: Resources/Interiors/<chave>/<chave>_music.json =
+  {"track": "<nome>"|null, "source": "level_speaker"|"level_speaker_cycle"|"building_name"|null,
+   "level": "levelN", "autoplay": true|false|null, ...}
+`autoplay` = a trilha toca sozinha ao entrar (caixa com `_isOn` = 1); false = so quando o jogador
+liga a caixa. Sem prova = `track: null`, nunca um palpite.
+
+uso: python3 tools/export_scene_music.py            (os 58 do InteriorCatalog.cs)
 """
 from __future__ import annotations
 
@@ -15,13 +21,18 @@ import argparse
 import gzip
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import scene_music_match as smm  # noqa: E402
+import scene_speaker_music as ssm  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-AUDIO_CLIP_PATHS = ROOT / "out/mb/PazuCore.AudioClipPaths.jsonl.gz"
+MB_DIR = ROOT / "out/mb"
+AUDIO_CLIP_PATHS = MB_DIR / "PazuCore.AudioClipPaths.jsonl.gz"
+CATALOG = ROOT / "client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs"
+DEST = ROOT / "client/AvatarWorldClient/Assets/Resources/Interiors"
 
 
 def load_music_names() -> list[str]:
@@ -30,18 +41,26 @@ def load_music_names() -> list[str]:
     return [p["name"] for p in paths if p["path"].split("/")[1] == "Music"]
 
 
+def build_all(catalog_text: str, mb_dir: Path = MB_DIR) -> dict[str, dict]:
+    names = load_music_names()
+    music_index = smm.build_music_index(names)
+    speakers = ssm.load_speakers(mb_dir)
+    rows = ssm.parse_catalog(catalog_text)
+    if not rows:
+        raise ValueError("InteriorCatalog.cs sem linhas '<chave> // <predio> -> levelN'")
+    return {key: ssm.resolve(level, building, speakers, set(names),
+                             name_match=lambda b: smm.match_music(b, music_index))
+            for key, building, level in rows}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("key")
-    ap.add_argument("building_name")
-    a = ap.parse_args(argv)
-
-    music_index = smm.build_music_index(load_music_names())
-    track = smm.match_music(a.building_name, music_index)
-
-    out_path = ROOT / f"client/AvatarWorldClient/Assets/Resources/Interiors/{a.key}/{a.key}_music.json"
-    out_path.write_text(json.dumps({"track": track}))
-    print(f"{a.key}: {'OK ' + track if track else 'sem match'}")
+    ap.parse_args(argv)
+    results = build_all(CATALOG.read_text())
+    for key, r in sorted(results.items()):
+        (DEST / key / f"{key}_music.json").write_text(json.dumps(r, ensure_ascii=False))
+        print(f"{key}: {r['source'] or '-'} {r['track'] or r.get('tracks') or r.get('candidates') or ''}")
+    print(dict(Counter(r["source"] for r in results.values())))
     return 0
 
 
