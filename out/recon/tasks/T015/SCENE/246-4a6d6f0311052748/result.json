@@ -1,0 +1,58 @@
+{
+  "task_id": "T015/SCENE/246-4a6d6f0311052748",
+  "title": "Varrer cena 246: LevelMakerSplitLevelScene",
+  "status": "static_inventory_and_binding_corroboration_complete_binding_mechanism_proof_remains_corpus_wide_gap",
+  "scene_name": "LevelMakerSplitLevelScene",
+  "build_index": 246,
+  "scene_path": "Assets/TmpWork/Eyal/LevelMakerSplitLevelScene.unity",
+  "serialized_payload": "level246",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- corroborated by cross-corpus name uniqueness (LevelMakerSplitLevelManager found in exactly 1 of 253 cached levels) plus field-to-GameObject correspondence (the manager's _splitLevelCamera/_canvas fields resolve uniquely by type to the scene's sole Camera/Canvas objects); the underlying levelN packaging-convention mechanism itself remains unproven locally and is a corpus-wide (254/254 scenes) limitation, not specific to this task",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 24,
+    "root_game_object_count": 1,
+    "component_instance_count": 80,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 6
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 2,
+    "gameplay_ui": 18,
+    "ui_infrastructure": 4,
+    "editor_only": 0,
+    "auxiliary_engine_structural": 0
+  },
+  "finding": "LevelMakerSplitLevelScene (source path Assets/TmpWork/Eyal/..., a developer scratch folder) is a runtime feature of the game's own level-maker/UGC editor system, not an Editor-only asset: a singleton LevelMakerSplitLevelManager drives a comparison camera (OtherLevelCamera, with a PDSceneObject persistence component) and canvas (OtherLevelCanvas) that let the player drag a vertical slider (SplitLevelSlider_Other) to compare their own level against one of 3 selectable 'other level pack' choices (OtherLevelPackButton 1/2/3, each tagged with a WarehouseType), framed by an edit-mode highlight overlay (EditModeFrame, 4 corners + 4 border lines) that reacts to OnEditModeChange/OnMakerModeChanged/OnUGCEditModeChanged. No UnityEditor-namespace components were found.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/246-4a6d6f0311052748/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/246-4a6d6f0311052748/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/246-4a6d6f0311052748/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/246-4a6d6f0311052748/result.json"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level246/scene-contract.json",
+      "sha256": "9c4f949af789316d4969a48b7f5f82d17920fc3be46b371d2c74dc9a9591d2c8"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level246/objects.jsonl",
+      "sha256": "451754f7f5484ac83ef702738040ebf6f68c8fa7e7ce1298caa46b0cf3b0c542"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level246/result.json",
+      "sha256": "1c9fc7f95e1d4a539ca193d5402f6ce9d09aeac9cabdd186f1367aaf7855660d"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep uniqueness check of 'LevelMakerSplitLevelManager' across all 253 cached level objects.jsonl files (exactly 1 match: level246).",
+    "Read 6 cpp2il decompiled PWC.Level.Maker.* source files and matched the manager's typed fields to unique scene objects.",
+    "zgrep of the PDSceneObject.sceneGuid against PrefabGuidPaths.jsonl.gz (confirmed negative, not a prefab-asset join key).",
+    "Added per-GameObject classification for all 24 objects.",
+    "Independently recounted game_object_count/root_game_object_count/per-type component counts (80 total) and confirmed exact match against T042's cached figures."
+  ],
+  "recommended_next_step": "If this feature becomes load-bearing for the offline reconstruction (e.g. the player home-editor needs a 'compare with another layout' mode), the WarehouseType enum and the exact slider/clip-mask mechanics would need ARM64 disassembly of the native method bodies -- not attempted here, same corpus-wide native-body gap as most MonoBehaviour methods."
+}
