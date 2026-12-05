@@ -220,3 +220,34 @@ quase idênticas, sem sprite individual - padrão clutter tipo talheres numa gav
 3. Implementar handlers reais pros itens que forem confirmados "deveria arrastar" (nenhum feito).
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D4 (classificação missing)".
+
+**Atualização 2026-12-04 - itens 1 e 2 FECHADOS (causa comprovada, contada por duas vias):**
+1. Exportador exato achado: `tools/export_interior.py` encadeia `tools/export_world_map.py --level`
+   (um row por `SpriteRenderer`; descarta em `:190-208` sprite não exportado, `m_Enabled` falso
+   (`:193`), hierarquia inativa - `m_IsActive` de todos os ancestrais (`:91-99`, `:197`) -, badge,
+   `Fashion_Drop`/`Iris` e qualquer nome com "night" (`:206`); **alfa/cor não filtra**, só copia
+   (`:209`); máscara/sorting layer não são lidos) -> `tools/build_interior_slice.py` (clima fora de
+   Clear/Rain/Snow `:52-53`, PNG ausente `:59`) -> `<chave>.json`. O arrastável vem de
+   `tools/mark_interior_items.py`, que **só marca o renderer do PRÓPRIO GameObject do LevelItem**
+   (`:6`, `:39`).
+2. Resultado item a item (`out/recon/missing_items_cause.json`, via 1 = JSONs do pipeline;
+   `out/recon/missing_items_cause_unitypy.json`, via 2 = binário da cena via UnityPy, lista de missing
+   recomputada por `grade_items`; as duas concordam 678/678):
+   - **662 `child_sprite_not_marked`**: o GameObject do LevelItem não tem `SpriteRenderer` próprio; o
+     sprite mora num filho (`Sprite`, `OrientedGameObject`, `Front`/`Back`...) que **já é desenhado** no
+     cliente, só não é marcado como arrastável.
+   - **15 `spine_only_not_marked`**: item desenhado só por Spine (tesouras, fita métrica, pêndulo,
+     `Lamp_16`); o esqueleto já está em `<chave>.json["animations"]["spines"]`, sem marca de item.
+   - **1 `own_sprite_dropped_by_night_filter`**: `Night_Cream_L17` (farmácia) - falso positivo da
+     heurística "night" de `export_world_map.py:206`.
+   - Zero renderer desabilitado/alfa 0/ancestral inativo como causa; zero `LevelItem.m_Enabled=0`.
+     91 itens têm filhos de estado alternativo ocultos (`__Open`, `Hanged`, `__Powder`...), mas todos
+     também têm um filho visível - não é a causa. Contraprova: os **2.159** itens não-missing têm
+     todos `SpriteRenderer` próprio (2.159 + 678 = 2.837 = soma dos contratos; explica o "2.159
+     arrastáveis" do plano mestre).
+   - Dos 419 "single": 408 filho / 10 Spine / 1 night. **A hipótese "oculto/condicional" está
+     REFUTADA**: é limitação do nosso `mark_interior_items.py`, não estado do original.
+3. **Continua aberto (próxima rodada):** os **678** ficam confirmados "deveria arrastar" (LevelItem
+   habilitado, ativo e visível no original). Correção sugerida: em `mark_interior_items.py`, marcar o
+   grupo de renderers dos descendentes do LevelItem (e o Spine), e tirar "night" do filtro de nome
+   para itens; precisa de handler no cliente que arraste um GRUPO de renderers. Nada disso feito.
