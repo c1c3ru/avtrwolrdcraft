@@ -1,0 +1,51 @@
+{
+  "task_id": "T015/SCENE/248-12e0f5b91f47ca97",
+  "title": "Varrer cena 248: LevelEditor_Maker_EmptyBase_Scene",
+  "status": "static_inventory_complete_binding_evidence_weaker_than_usual_shared_template",
+  "scene_name": "LevelEditor_Maker_EmptyBase_Scene",
+  "build_index": 248,
+  "scene_path": "Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_Maker_EmptyBase_Scene.unity",
+  "serialized_payload": "level248",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "partial_honest_downgrade -- same reasoning as T015/SCENE/247: 'LevelMakerManager' is present in 59/253 cached levels (a strict subset of the 225 that share T015/SCENE/247's EmptyBase template), so cross-corpus content uniqueness does not corroborate binding. level248 is the exact minimum GameObject count among those 59 scenes, consistent with its own name. binding_status correctly kept at the project baseline (INFERRED).",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 445,
+    "root_game_object_count": 9,
+    "component_instance_count": 1381,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 24,
+    "gameplay_ui": 119,
+    "ui_infrastructure": 302,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "classification_method_detail": "445 objects reused T015/SCENE/247's rule-based classifier as-is, with one addition (PWC.MultisizeItemGrid, a LevelMaker item-grid-sizing helper found only here, added to the gameplay_ui exact-match set after it was caught by a sanity pass over objects left in the generic ui_infrastructure bucket that still carried a MonoBehaviour script). Final: 24 gameplay_logic, 119 gameplay_ui, 302 ui_infrastructure, 0 editor_only; the only scripts left in the generic bucket are genuinely generic Unity UI / ScreenScripts / EventSystem components. Component count (1381) matches T042's cached figures exactly.",
+  "finding": "LevelEditor_Maker_EmptyBase_Scene is the second tier of the template hierarchy discovered in T015/SCENE/247: the plain EmptyBase template (225/253 scenes) is a strict subset of what the 59 'Maker' scenes build on, adding the full LevelMaker UGC item-placement/editing system (LevelMakerCamera, LevelMakerCanvas, LevelMakerObjectCustomizationMenuCanvas, item rotation/destroy/placement/split-view-slider/all-palettes-menu tools) on top of the same core roots. Both this scene and 247 sit under Assets/PazuWorldCore/PSDToLevel/Scenes/; this task confirmed a real PWC.PSDToLevel namespace and an IEditor_PSDToLevelPrefabVariantBase.cs in out/cpp2il, establishing these two scenes as runtime base templates for an authoring-time PSD-to-level pipeline (not merely a naming coincidence). Also resolved a question left open by T015/SCENE/246 and /247: the PDSceneObject.sceneGuid values on the camera/background-planet template objects are confirmed (via a 253-file corpus check) to be constants shared by 202 different level files -- they are template-wide boilerplate, not per-scene-unique identifiers, which is why they never matched PrefabGuidPaths.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/248-12e0f5b91f47ca97/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/248-12e0f5b91f47ca97/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/248-12e0f5b91f47ca97/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/248-12e0f5b91f47ca97/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level248/scene-contract.json", "sha256": "0653f5029dfb01febda77b9db772a34635bff7e6552a0c9bc996d2d17717f4f8"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level248/objects.jsonl", "sha256": "4af17107b642789988ee895b40eaa33915a11761538ab32d97e4a8c37d886bfb"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level248/result.json", "sha256": "5dacf126357cbd6f2781136ce40dac975a62bfdb8501f10f65f085024eb8e162"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'LevelMakerManager' across all 253 cached levels (59 matches, a strict subset of T015/SCENE/247's 225-scene family).",
+    "Computed level248's exact rank (1, the minimum) by game_object_count among those 59 Maker-template scenes.",
+    "zgrep of the LevelMakerCamera PDSceneObject.sceneGuid across the full PDSceneObject.jsonl.gz corpus (not just one other file): found it in 202 different cached level files, proving it is a template constant -- resolves why it never matched PrefabGuidPaths in T015/SCENE/246 or /247.",
+    "Confirmed PWC.PSDToLevel namespace and IEditor_PSDToLevelPrefabVariantBase.cs exist in out/cpp2il, upgrading the scene-path naming pattern from an unchecked hypothesis to a verified finding.",
+    "Rule-based classification of all 445 objects reusing T015/SCENE/247's ruleset, with one script (PWC.MultisizeItemGrid) added after a sanity pass; independently recounted and matched T042's cached totals exactly (1381 components)."
+  ],
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities and the exact PSD-to-level prefab-variant generation mechanism are not established (see unknowns.jsonl)."
+}
