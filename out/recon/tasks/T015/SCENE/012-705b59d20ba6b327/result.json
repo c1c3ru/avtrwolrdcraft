@@ -1,0 +1,54 @@
+{
+  "task_id": "T015/SCENE/012-705b59d20ba6b327",
+  "title": "Varrer cena 12: Level_Lake_Z2B2L1",
+  "status": "static_inventory_complete_real_decorated_level_lake_watersports",
+  "scene_name": "Level_Lake_Z2B2L1",
+  "build_index": 12,
+  "scene_path": "Assets/Game/Towns/SummerCamp/Scenes/Level_Lake_Z2B2L1.unity",
+  "serialized_payload": "level12",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- scene's own authoring tag 'Level_Lake_Z2B2L1' (4/253 scenes), plus two small feature clusters ('PWC.ScavengerHunt.Level.ScavengerHuntItemSpawner' 4/253, 'Game.Level.LevelPaddleboard' 2/253) are far more specific than the 225-scene Level EmptyBase template family this scene also belongs to; PrefabGuidPaths and the full PDSceneObject corpus checked (2 real-content sceneGuids, both negative/unique) rather than relying on name/index alone.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 861,
+    "root_game_object_count": 19,
+    "component_instance_count": 3844,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 364,
+    "gameplay_ui": 103,
+    "ui_infrastructure": 273,
+    "auxiliary_data": 121,
+    "editor_only": 0
+  },
+  "classification_method_detail": "861 objects across 231 distinct MonoBehaviour script types. Reused the Level-family ruleset established in T015/SCENE/247 and extended through 005-009, applying the LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script (PWC.Level.*/Game.Level.*/PWC.ScavengerHunt.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.GameSoundPlayer) always wins over a co-occurring PWC.LightSystem.Lit* light-response component -> gameplay_logic (364). A sanity pass over objects left in the generic ui_infrastructure bucket caught 3 project-specific scripts a naive prefix rule would have missed -- PWC.BackgroundPlanetClickableArea, PWC.GameCameraBezierGroup, PWC.GameCameraScrollArea, PWC.LevelContextualAnimation.LevelContextualAnimationItem/Menu, PWC.LevelScreenRecording.ScreenRecordingManager -- reclassified to gameplay_logic (13 objects) rather than left as scaffolding. Feature-UI prefixes (PWC.LevelPhone.*, Spine.Unity.*, PWC.FTUE.*, TMPro.*) -> gameplay_ui (103). Lit*/CShape/Spine-rig/PD*-marker-only objects with no feature script -> auxiliary_data (121). Generic Unity UI/screen-adaptation/EventSystem leaves with no project script -> ui_infrastructure (273). Zero objects unclassified; zero UnityEditor-namespace scripts.",
+  "finding": "Level_Lake_Z2B2L1 is a lake/swimming-themed real gameplay level in the SummerCamp town, built over the same 225-scene 'Level' EmptyBase scaffold already catalogued in T015/SCENE/247. Content vocabulary: water/swim interaction (PWC.Level.Water.LevelWaterAreaSwimItemHandler / LevelWaterAreaDeepStationaryItemHandler), paddleboats (Game.Level.LevelPaddle/LevelPaddleboard), tent/sleeping-bag camping mechanics (Game.Level.LevelCATentAndSleepingBagSleepAreaHandler, LevelFoldableSleepingBag, LevelSleepingBagSleepArea), pet/toddler fountain-play contextual animations (Game.Level.ContextualAnimation.LevelCAPlayFountain*DropAreaHandler), puddle clean-up (7 PuddleDropArea_* roots), ice-cream-cone drop areas, and a scavenger-hunt side-mechanic spawner (PWC.ScavengerHunt.Level.ScavengerHuntItemSpawner) -- a feature namespace not previously catalogued in this task family (see unknowns U1). 271 real PDSceneObject + 106 real PDPrefab component instances confirm decorated content, not a placeholder/template. 52 PolygonCollider2D instances are the first real 2D-physics colliders seen in the whole T015/SCENE series so far (see unknowns U3).",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/012-705b59d20ba6b327/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/012-705b59d20ba6b327/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/012-705b59d20ba6b327/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/012-705b59d20ba6b327/result.json"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level12/scene-contract.json"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level12/objects.jsonl"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level12/result.json"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus checks of 'Level_Lake_Z2B2L1' (4/253), 'PWC.ScavengerHunt.Level.ScavengerHuntItemSpawner' (4/253), 'Game.Level.LevelPaddleboard' (2/253), and 'Z2B5L1' (24/253, noted as too-shared to use as binding evidence).",
+    "zgrep of 2 real-content PDSceneObject.sceneGuid values (LevelCamera (1), PuddleDropArea_01) against PrefabGuidPaths.jsonl.gz (both 0 matches) and against the full PDSceneObject corpus (both exactly 1 match -- themselves, i.e. scene-unique).",
+    "Wrote a per-scene rule-based classifier (classify_012.py) reusing the Level-family ruleset with the LightSystem priority rule applied from the start, plus an explicit sanity pass over the leftover ui_infrastructure bucket that caught and reclassified 3 project-specific feature scripts."
+  ],
+  "recommended_next_step": "Investigate the PWC.ScavengerHunt.* namespace in cpp2il for future scenes that reuse the same spawner, analogous to the Secret-mechanic documentation done for T015/SCENE/007."
+}

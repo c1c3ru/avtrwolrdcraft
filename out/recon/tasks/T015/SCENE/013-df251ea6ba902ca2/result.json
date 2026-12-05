@@ -1,0 +1,61 @@
+{
+  "task_id": "T015/SCENE/013-df251ea6ba902ca2",
+  "title": "Varrer cena 13: Level_Treetop_Z2B3L1",
+  "status": "static_inventory_complete",
+  "scene_name": "Level_Treetop_Z2B3L1",
+  "build_index": 13,
+  "scene_path": "Assets/Game/Towns/SummerCamp/Scenes/Level_Treetop_Z2B3L1.unity",
+  "serialized_payload": "level13",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- the 'Game.ScavengerHunt.Level.Treetop' script namespace is unique across all 253 cached levels and embeds the scene's own name; the PDPrefab authoring path for Telescope_Z2B3L1 self-references the exact scene name; a sample of 3 PDSceneObject.sceneGuid values are each scene-unique, consistent with real per-placement furniture identities.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 638,
+    "root_game_object_count": 25,
+    "component_instance_count": 2606,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 219,
+    "gameplay_ui": 93,
+    "ui_infrastructure": 264,
+    "auxiliary_data": 62,
+    "editor_only": 0
+  },
+  "classification_method_detail": "638 objects, 172 distinct MonoBehaviour-script signatures. Reused the Level-template ruleset established in T015/SCENE/247/005-012, applying the canonical LightSystem priority rule (_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start rather than retrofitting it: a real feature script (PWC.Level.*/Game.Level.*/Game.ScavengerHunt.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.MeshSliced/PWC.LevelContextualAnimation.*/PWC.LevelScreenRecording.*, or a feature-UI prefix) always takes priority over a co-occurring PWC.LightSystem.Lit* light-response component; only when no such feature script is present (just Lit*/CShape/Spine-rig/PD*-marker components) is the object auxiliary_data. Cross-checked the resulting classifier against the already-closed, same-batch sibling tasks 005/010/011 and caught a missing-prefix gap: PWC.LevelContextualAnimation.LevelContextualAnimationItem/Menu and PWC.LevelScreenRecording.ScreenRecordingManager (the scene's generic contextual-animation and screen-recording menu objects, part of the shared LevelCanvas scaffold) were falling into the generic ui_infrastructure bucket instead of gameplay_logic as established by precedent -- fixed by extending FEATURE_LOGIC_PREFIXES, re-run, re-verified against siblings. All 3 PWC.PersistentData.LevelSecretSolveBroadcaster objects in this scene correctly resolve to gameplay_logic (co-located with a real item-exchange handler, a fairy-tree-door handler, or the scavenger-hunt manager/reward-handler pair). All 62 auxiliary_data objects verified to carry only Lit*/CShape/PD-marker components with no feature script, matching the rule.",
+  "finding": "A real, fully-authored outdoor gameplay level in the SummerCamp town (the Treetop course), built on the same 'Level' EmptyBase scaffold as T015/SCENE/247 (LevelCanvas-class root size 342-equivalent). Content: a dedicated scavenger-hunt minigame (Game.ScavengerHunt.Level.Treetop.SHTreetopManager/SHTreetopRewardHandler/SHTreetopPreviewItem/SHTreetopTimer), a zipline traversal mechanic (LevelZiplineSeat/LevelZiplineSeatArea/LevelZiplineSeatMoveArea/LevelZiplineSeatBezierGroup), 12 PuddleDropArea instances each wired to 4 per-species contextual-animation handlers (fountain for dog/cat/toddler, generic fountain), a snow-hiding mechanic (SnowHolder root + 27x LevelHideSnowEffectDropAreaHandler) in a nominally warm-season town, a fairy-tree feature (LevelFairyTreeDoor/LevelFairyTreeMushroom), a telescope, and 3 instances of the project's generic 'Secret' system (LevelSecretSolveBroadcaster) -- notably one co-located directly with the scavenger-hunt manager/reward-handler pair (ScavengerHuntLevelManager object), a combination not seen in tasks 005-012, suggesting the scavenger-hunt's own completion reward is wired through the same generic secret-broadcast mechanism documented in task 007 rather than a bespoke path. No UnityEditor-namespace components were found.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/result.json"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level13/scene-contract.json",
+      "sha256": "7b5ff5a2c2a791e20bf809f36f47314bf800b21715f98f9012789610971d3eea"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level13/objects.jsonl",
+      "sha256": "77bd55596676a1ea473ddbb926fb7500f7f3188b4039476361db80505f6788f7"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level13/result.json",
+      "sha256": "753255d115e7df6c894378c8470fc8a2bf751cb0a88db28d4012364aaccf7c0e"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the 'Game.ScavengerHunt.Level.Treetop' namespace: unique across all 253 cached levels, matching the scene's own name.",
+    "Confirmed the PDPrefab authoring path for Telescope_Z2B3L1 self-references the exact scene name, independent of the BuildSettings-order inference.",
+    "Sampled 3 of 163 PDSceneObject.sceneGuid values: each scene-unique in the full corpus and absent from PrefabGuidPaths, consistent with the real-level pattern already established for tasks 005-012.",
+    "Read _LIGHTSYSTEM_CLASSIFICATION_RULE.md before classifying and applied the canonical feature-script-over-Lit*-priority rule from the start; cross-checked the resulting classifier against already-closed sibling tasks 005/010/011 and caught/fixed a missing-prefix gap (PWC.LevelContextualAnimation./PWC.LevelScreenRecording.) that would otherwise have misclassified 9 generic-menu objects, to stay consistent with established precedent.",
+    "Verified all 3 LevelSecretSolveBroadcaster objects and all 62 auxiliary_data objects individually against the classification rule.",
+    "Classified all 638 objects; independently recounted and matched T042's cached totals exactly (2606 components)."
+  ],
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the full 163+38 PDSceneObject/PDPrefab census, exact item-interaction method behaviour, the scavenger-hunt's secret-ID wiring, and the snow/weather-state system are not established (see unknowns.jsonl)."
+}

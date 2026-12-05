@@ -1,0 +1,61 @@
+{
+  "task_id": "T015/SCENE/014-7f326f8c92942cd5",
+  "title": "Varrer cena 14: Level_TalentShow_Z2B4L1",
+  "status": "evidence_ready",
+  "scene_name": "Level_TalentShow_Z2B4L1",
+  "build_index": 14,
+  "scene_path": "Assets/Game/Towns/SummerCamp/Scenes/Level_TalentShow_Z2B4L1.unity",
+  "serialized_payload": "level14",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 980,
+    "root_game_object_count": 28,
+    "component_instance_count_total": 4455,
+    "distinct_monobehaviour_script_count": 215,
+    "serialized_pdprefab_component_count": 139,
+    "serialized_pdsceneobject_component_count": 347,
+    "unknown_record_count": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 436,
+    "gameplay_ui": 94,
+    "ui_infrastructure": 305,
+    "auxiliary_data": 145,
+    "editor_only": 0
+  },
+  "classification_method_detail": "New rule-based classifier for this scene's 215-script vocabulary (out/recon/tasks/T015/SCENE's reusable PWC.Level.*/Game.Level.* ruleset, extended with PWC.ScavengerHunt.*, PWC.Level.BasketballSystem.*, PWC.LevelContextualAnimation.*, PWC.LevelScreenRecording.*, and background-planet scripts as gameplay_logic). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps (every ui_infrastructure-fallback script manually checked and either confirmed generic or promoted to a feature prefix).",
+  "finding": "Level_TalentShow_Z2B4L1 (SummerCamp town) is a themed stage/performance level built on the same 'Level' EmptyBase scaffold as 005-009/245-253. A central stage supports 3 switchable decoration themes (Pirates/Music/Fantasy, via Game.Level.LevelStageTheme markers + matching Game.Level.LevelStageTrigger objects) revealed by a Game.Level.LevelStageCurtain. The Fantasy theme has its own prop set (unicorn, gemstone, sword, dragon egg). A podium contextual-animation drop area plus instrument/cheering-prop contextual-animation handlers (guitar, saxophone, microphone, cheering sign/flag) support an avatar performance mechanic, reinforced by 4 fireworks boxes and a dig-treasure-chest area as celebratory/reward props. 3 ScavengerHuntItemSpawner instances are the first catalogued appearance of that spawner script (vs. only name references) in this T015/SCENE sub-sequence. 8 weather-reactive puddle-drop areas (dog/cat/toddler/fountain contextual animations) match the open-air town furniture family already seen elsewhere. Binding is corroborated by: own-authoring-path dominance (88 self-references vs 1-3 scattered reused props in 4 other scenes), a scene-unique script (LevelStageTrigger, 1/253), and non-template (scene-unique, not shared-constant) LevelCamera/BackgroundPlanet sceneGuids -- a different signature from the template families (246-253) and closer to 005-009's real-content pattern.",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level14/scene-contract.json",
+      "sha256": "a75a18cda8bc2bbc9c110c28b9a34ef56ad2746ae9199e8c53021f85f0b105f8"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level14/objects.jsonl",
+      "sha256": "01a1864344886dc3c518d834e90800acdf76206df0c00365867a8c9bde315270"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level14/result.json",
+      "sha256": "8b0951b29f63f1c9eccd8d6a71b54218bf158c9013e218cdb350a14bd47a8187"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the scene's own authoring path (88 vs 1-3 in 4 other scenes), the unique LevelStageTrigger script (1/253), and non-template LevelCamera/BackgroundPlanet sceneGuids (1/253 each).",
+    "zgrep of 3 real-content PDSceneObject.sceneGuid values (Trigger_fantasy, DigArea, Curtains) against PrefabGuidPaths.jsonl.gz: 0 matches, consistent with the established GUID-namespace finding.",
+    "New rule-based classifier applying the LightSystem priority rule from the start; manually verified zero unmatched scripts remained in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (980 objects, 4455 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated review task may want to diff the 3-4 cross-reused props with level6/30/132/133 (see unknowns U3) and investigate the ScavengerHuntItemSpawner item-pool configuration (U2)."
+}

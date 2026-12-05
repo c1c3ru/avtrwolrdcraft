@@ -1,0 +1,62 @@
+{
+  "task_id": "T015/SCENE/016-a26f57a628ee6b89",
+  "title": "Varrer cena 16: Level_Hotdog_L4",
+  "status": "ready",
+  "scene_name": "Level_Hotdog_L4",
+  "build_index": 16,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Hotdog_L4.unity",
+  "serialized_payload": "level16",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 646,
+    "root_game_object_count": 49,
+    "component_instance_count_total": 2687,
+    "distinct_monobehaviour_script_count": 138,
+    "serialized_pdprefab_component_count": 42,
+    "serialized_pdsceneobject_component_count": 185,
+    "unknown_record_count": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 249,
+    "gameplay_ui": 97,
+    "ui_infrastructure": 251,
+    "auxiliary_data": 49,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Reusable PWC.Level.*/Game.Level.* ruleset from the T015/SCENE sub-sequence, extended with Game.World.LevelWeatherInteractionHandler (already present) and PWC.PersistentData.LevelOnSecretSolvedEvent/LevelOnSecretSolvedEventGuidBased as explicit gameplay_logic feature prefixes (consistent with the Secret-system documentation already established in T015/SCENE/007). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps (every ui_infrastructure-fallback script manually checked and confirmed generic).",
+  "finding": "Level_Hotdog_L4 (SunriseHills town) is a boulevard-strip hotdog stand. Three Level*LevelSwitcher roots (ShopsBlvdLevelSwitcher, SuperMarketLevelSwitcher, IceCreamShopLevelSwitcher) let the player walk to three neighbouring shops directly from scene roots -- the first scene in this sub-sequence to expose multiple cross-shop navigation links this explicitly. Core minigame: a Game.Level.CashRegister.LevelCashRegisterMonitor/Scanner register plus a Game.Level.LevelProcessorDropAreaHandler (hotdog cooking/preparation) and a Pretzel_Machine_L4. A Hotdog_Mascot_L4 (Spine rig) and 24-child Hotdog_Bar_L4 are the stand's signature decor. Confirms and extends the per-level 'Secret' easter-egg mechanic fully documented in T015/SCENE/007 (unknowns.jsonl U2): a 'SingleItemDropArea' carries TWO distinct PWC.PersistentData.LevelSecretSolveBroadcaster component instances (independently verified as genuinely separate serialized components, not a parsing artifact), paired with a dedicated 'SecretSpawner' root (PWC.Level.LevelSpawner + PWC.PersistentData.LevelOnSecretSolvedEvent) that spawns a reward once solved -- which secret IDs/reward exactly are field values not captured by this generic inventory (unknowns U2). Standard open-air-town weather furniture (3 PuddleDropArea_* variants) and 4 LevelCharacter customer instances round out the scene. Binding corroborated by own-authoring-path dominance (13 self-references vs only 1 cross-reused prop, in level9/Supermarket) and a scene-unique, non-template LevelCamera sceneGuid (1/253, independently verified by corpus-wide zgrep).",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level16/scene-contract.json",
+      "sha256": "551a8acd3ca31c247fe6e0cc5674d9a4d3ca0da7b67fd23b27ad7fdf752b46e2"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level16/objects.jsonl",
+      "sha256": "3ca887c42f0f7d4bb48f9bea4efdbf998ae0ba7cff37434129942043d9090681"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level16/result.json",
+      "sha256": "60d191cfa487689d3290aec55690d194d1418471404804bbdbf2934034ca3a63"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the scene's own authoring path (13 vs 1 in level9) and zgrep of the non-template LevelCamera sceneGuid against the full PDSceneObject corpus (1/253).",
+    "zgrep of 2 real-content PDSceneObject.sceneGuid values (SingleItemDropArea, SecretSpawner) against PrefabGuidPaths.jsonl.gz: both 0 matches, extending the established negative GUID-namespace finding.",
+    "Verified the two LevelSecretSolveBroadcaster components on GameObject 120 are genuinely distinct serialized component instances (different path_ids 2168/2172), not a parsing artifact.",
+    "New rule-based classifier applying the LightSystem priority rule from the start; manually verified zero unmatched scripts remained in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (646 objects, 2687 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated review task may want to resolve the dual-broadcaster secret IDs/reward (U2) and diff the single cross-reused props with level9/Cabin/Pizza_L3/Bakery_L20/Daycare_L25 (U3)."
+}

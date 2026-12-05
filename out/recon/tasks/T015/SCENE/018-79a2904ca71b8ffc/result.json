@@ -1,0 +1,63 @@
+{
+  "task_id": "T015/SCENE/018-79a2904ca71b8ffc",
+  "title": "Varrer cena 18: Level_Fashionshop_L2",
+  "status": "evidence_ready",
+  "scene_name": "Level_Fashionshop_L2",
+  "build_index": 18,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Fashionshop_L2.unity",
+  "serialized_payload": "level18",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 1019,
+    "root_game_object_count": 150,
+    "component_instance_count_total": 4233,
+    "distinct_monobehaviour_script_count": 160,
+    "serialized_pdprefab_component_count": 97,
+    "serialized_pdsceneobject_component_count": 293,
+    "unknown_record_count": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 394,
+    "gameplay_ui": 98,
+    "ui_infrastructure": 336,
+    "auxiliary_data": 191,
+    "editor_only": 0
+  },
+  "classification_method_detail": "New rule-based classifier for this scene's 160-script vocabulary (the reusable PWC.Level.*/Game.Level.* ruleset from 010/011/014, extended with Game.World. as a feature-logic prefix for LevelWeatherInteractionHandler and PWC.SortingElement/PWC.TransformChangedHandler as generic render-order infra). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps in the ui_infrastructure fallback bucket.",
+  "finding": "Level_Fashionshop_L2 (SunriseHills town) is a clothing-shop/try-on level on the 'Level' EmptyBase scaffold. Hangers/hang-areas/drop-stages let the avatar try on shirts, bottoms, socks and bags (per-garment contextual-animation handlers, 76 hangable-clothing-item instances); a mirror drop area and 10 mannequin-display areas support a dressing-room mechanic; a cash-register card machine covers checkout. Resolves 2 distinct secret triggers (extending the LevelSecretSolveBroadcaster mechanic documented in T015/SCENE/007): 'Card_Machine_07' is gated by the card machine's own one-time labeled-item scan event, and 'Fashionshop_Delivery_Box_L59' is gated by Game.Level.LevelGivenToCharacterForExchangeItemHandler -- giving the delivery box to a specific NPC/avatar. That delivery box and a companion object 'Secret_Clue_03_L59' (a brochure-search item) both carry PDPrefab authoring paths from level59 (Level_ShopBoulevard) rather than this scene's own path, revealing a cross-level fetch-quest: find the clue in one shop, deliver the box in another, triggering the secret. Also present: a seasonal boombox-anniversary handler and a limited-time clothes-drop feature, consistent with this town's recurring live-event/seasonal-store-pack pattern. The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level18/scene-contract.json",
+      "sha256": "1e000af7ccb00f7c87c0c9fcdb331b1702456bdfa844a41fd4e7c9167378e5e2"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level18/objects.jsonl",
+      "sha256": "f2020ec4e5baffff56ae2ecd08bc1af4175c3983d099205bc286bf02ec001d5c"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level18/result.json",
+      "sha256": "dc3f59822e77762493a2f0d1c329aaf193b859cc7831c81a0194d9753ac3077c"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the Level-family signature (225/253) and 5 scene-unique scripts (each 1/253).",
+    "zgrep of this scene's LevelCamera/BackgroundPlanet sceneGuids (template-constant, 202/253 and 200/253) and a clothing prefab_guid against PrefabGuidPaths.jsonl.gz (positive resolution).",
+    "Read cpp2il source for both of this scene's LevelSecretSolveBroadcaster co-occurring feature scripts (LevelEventCashRegisterCardMachine, LevelGivenToCharacterForExchangeItemHandler) to resolve both secret-trigger mechanisms.",
+    "Traced the 2 level59-authored PDPrefab records physically present in this scene to a concrete cross-level delivery-box/clue fetch-quest.",
+    "New rule-based classifier applying the LightSystem priority rule from the start; manually verified zero unmatched scripts remained in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (1019 objects, 4233 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated task may want to extract the serialized field VALUES (card label, SecretFullId, target _characterID) for both secrets (U2), and check whether other SunriseHills scenes also carry level59-authored cross-level fetch-quest objects."
+}

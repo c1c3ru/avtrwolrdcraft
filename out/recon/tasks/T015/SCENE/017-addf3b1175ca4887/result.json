@@ -1,0 +1,63 @@
+{
+  "task_id": "T015/SCENE/017-addf3b1175ca4887",
+  "title": "Varrer cena 17: Level_Pizza_L3",
+  "status": "evidence_ready",
+  "scene_name": "Level_Pizza_L3",
+  "build_index": 17,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Pizza_L3.unity",
+  "serialized_payload": "level17",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 693,
+    "root_game_object_count": 25,
+    "component_instance_count_total": 2894,
+    "distinct_monobehaviour_script_count": 159,
+    "serialized_pdprefab_component_count": 50,
+    "serialized_pdsceneobject_component_count": 210,
+    "unknown_record_count": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 277,
+    "gameplay_ui": 95,
+    "ui_infrastructure": 263,
+    "auxiliary_data": 58,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Reused the established T015/SCENE Level-family rule-based classifier for this scene's 159-script vocabulary (PWC.Level.*/Game.Level.*/PWC.LevelContextualAnimation.*/PWC.MeshSliced/background-planet scripts -> gameplay_logic; PWC.LevelPhone.*/Spine.Unity.*/TMPro.* -> gameplay_ui). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps (every ui_infrastructure-fallback script manually checked and confirmed generic).",
+  "finding": "Level_Pizza_L3 (SunriseHills town) is a pizzeria/restaurant level on the same 'Level' EmptyBase scaffold as 005/006/009/010/011/014, food-service themed: a CashierDropArea checkout, a Squeezer_01_L3 (Game.Level.ContextualAnimation.LevelCASqueezerItemHandler), 6 LevelDrinkDispenser/6 LevelDrinkDispenserLiquid soda-fountain pairs, 12 LevelEatableItemHandler, 4 LevelFillableMeshItemHandler, 3 LevelPouringItemHandler, 4 LevelDrinkableItemHandler, 4 LevelBoxItemHandler (takeout boxes), 5 Game.Level.LevelFoldableChair (a kids' seating area: Kid_Chair_L3 x4, Baby_Chair_L3), a Bar_L3 counter, and a Spine-rig animated front door (LevelSpineDoor). Of its 50 PDPrefab records, 35 are this scene's own authoring path; 12 are the documented shared cross-level item library 'Level/CrossItems/02_Food_Recipes/Eatable/' (ice-cream cups); 3 are deliberate cross-references to 2 other levels (Level_Cabin_Z2B5L1's cleaning spray/sponge, suffixed '__SHR'; Level_Bakery_L20's pizza-slice statuette) -- flagged as an unknown (U3) rather than assumed. The root 'SummerCampBackgroundPlanetSoundHandler' (generic PWC.BackgroundPlanetSoundHandler + weather + sound-trigger combo) is confirmed by corpus grep to be a copy-paste authoring name used verbatim in 87/253 scenes across multiple towns -- not evidence of a real SummerCamp binding; scene_path independently confirms SunriseHills. A 'Secret_Note_L3' prop (zoomable readable note, PWC.Level.LevelZoomInItemHandler) carries NONE of the PWC.PersistentData.LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent family resolved in T015/SCENE/007 -- despite its name it is a narrative-flavor item, not an instance of the project's Secret puzzle mechanic (see unknowns.jsonl U5).",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level17/scene-contract.json",
+      "sha256": "c4243bd2ff3318f51e79a1557a9e0f13479b5d2be67db53939f73438660d9f3d"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level17/objects.jsonl",
+      "sha256": "af18e07aff3d16753bcb2eaf06cc16d4cd3354aa3229992f15d44fe7e120edf3"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level17/result.json",
+      "sha256": "ff9f739339b7f7f69a336deb274cb5cc1a839e423e32ef37acfcc59fc037a2d4"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the scene's own authoring path 'Level_Pizza_L3' (35 own-scene hits vs 3 in level16, 1 in level6).",
+    "zgrep of the Door object's PDSceneObject.sceneGuid against the full PDSceneObject corpus: exactly 1/253.",
+    "zgrep of the Squeezer_01_L3 object's PDPrefab.prefab_guid against PrefabGuidPaths.jsonl.gz: resolves correctly to its own authoring path.",
+    "Corpus-wide grep of the GameObject name 'SummerCampBackgroundPlanetSoundHandler' (87/253 scenes), explaining the apparent town-name mismatch as a known copy-paste authoring artifact.",
+    "Reused the established rule-based classifier applying the canonical LightSystem priority rule from the start; manually verified zero unmatched scripts remained in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (693 objects, 2894 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated review task may want to grep the '__SHR' suffix pattern project-wide (see unknowns U3) and locate any shared restaurant-scoring manager class (U4)."
+}

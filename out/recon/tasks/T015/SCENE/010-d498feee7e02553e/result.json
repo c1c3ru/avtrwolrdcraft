@@ -1,0 +1,61 @@
+{
+  "task_id": "T015/SCENE/010-d498feee7e02553e",
+  "title": "Varrer cena 10: Level_MiniBarbershop_Z1B5L1",
+  "status": "static_inventory_complete_barbershop_hairstyling_minigame",
+  "scene_name": "Level_MiniBarbershop_Z1B5L1",
+  "build_index": 10,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_MiniBarbershop_Z1B5L1.unity",
+  "serialized_payload": "level10",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- 43 PDPrefab asset paths literally embed 'Level/SceneItems/Level_MiniBarbershop_Z1B5L1/<item>' (own-scene authoring path, exact string match, not inferred); the feature script 'Game.Level.BarbershopMachine.LevelBarbershopMachine' appears in only 5/253 scenes (niche minigame family), far more specific than the underlying 225-scene Level EmptyBase template. PrefabGuidPaths cross-check: sampled prefab_guid for Chair_Z1B5L1 resolves to exactly 1/253 scenes (this one), confirming the asset-level GUID join holds for real furniture, same pattern as tasks 006/007/008.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 698,
+    "root_game_object_count": 63,
+    "component_instance_count": 2641,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 174,
+    "gameplay_ui": 107,
+    "ui_infrastructure": 313,
+    "auxiliary_data": 104,
+    "editor_only": 0
+  },
+  "classification_method_detail": "698 objects across 179 distinct MonoBehaviour script types. PWC.Level.*/Game.Level.*/Game.Level.ContextualAnimation.* item-interaction classes (hair-color spray, comb/scissors/towel/laptop/jug handlers, drop/drag/hang/fillable/drinkable areas) plus the barbershop-machine flow (Game.Level.BarbershopMachine.*) and two feature-specific namespaces not seen in tasks 005-009 (PWC.LevelContextualAnimation.* menu/item, PWC.LevelScreenRecording.ScreenRecordingManager, PWC.BackgroundPlanet/PWC.BackgroundPlanetClickableArea) -> gameplay_logic (174, extending FEATURE_LOGIC_PREFIXES to cover these). PWC.LevelPhone.*/Spine.Unity.*/FTUE/TMPro -> gameplay_ui (107). LightSystem priority rule applied from the start per out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md: a co-occurring real feature script always wins over an incidental PWC.LightSystem.Lit*/Spine-rig component; only Lit*/Spine-rig+marker-only objects (no feature script) are auxiliary_data (104, mostly LitSpriteRenderer/LitParticleSystem/LitSpine decoration). Generic Unity UI/EventSystems/PazuCore.NonDrawingGraphic/ScreenScripts leaves with no project-specific script -> ui_infrastructure (313). Zero objects unclassified; zero UnityEditor-namespace scripts.",
+  "finding": "A barbershop hairstyling minigame (63 roots, richest root count in the T015/SCENE series so far). Core mechanic confirmed from decompiled class structure (Game.Level.BarbershopMachine.LevelBarbershopMachine): an avatar sits in the LevelSitArea, the machine (driven by a Spine SkeletonAnimation) offers a PackHairData[] catalogue of hairstyles -- some gated behind InventoryFlagType/a '_premiumFront' lock object -- and SetHair/SetHairBySkinName applies the chosen style to the avatar's AvatarSpineSkinsManagerBase. A second, independent feature present in this scene (PWC.LevelScreenRecording.ScreenRecordingManager) is a native ReplayKit-backed screen-recording UI (countdown, clapper animation, up to 120s, triggered from the in-game phone app) for sharing gameplay clips -- not part of the barbershop mechanic, a general social/sharing feature that happens to be wired into this scene. Both findings are fully explained by the decompiled class bodies; neither required an unresolved unknown beyond the standard empty-IL2CPP-body caveat (U1).",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/010-d498feee7e02553e/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/010-d498feee7e02553e/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/010-d498feee7e02553e/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/010-d498feee7e02553e/result.json"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level10/scene-contract.json",
+      "sha256": "4588d443f6d224c65eaf549404f46e9517693425603e4d4c079c344e36d1f304"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level10/objects.jsonl",
+      "sha256": "f413bf8efe16b16c874074477186c62a1f7567c624b4ed6a89d9b0f8a2153449"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level10/result.json",
+      "sha256": "788d0b31eca97357f4210e78be77bff26e380b7674de28b0ff09d9ef2235ebb0"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'LevelBarbershopMachine' (5/253 scenes: 10, 23, 106, 125, 177) and 'Z1B5L1' (0/253 other scenes).",
+    "Sampled 5 PDPrefab records and confirmed each prefab_resource_record.path embeds this scene's own authoring folder 'Level/SceneItems/Level_MiniBarbershop_Z1B5L1/'.",
+    "zgrep of the Chair_Z1B5L1 prefab_guid against PrefabGuidPaths.jsonl.gz: exactly 1 match, consistent with the asset-level GUID join established in tasks 006/007/008.",
+    "Read LevelBarbershopMachine.cs and ScreenRecordingManager.cs in full to confirm both content findings from class structure rather than leaving them as unknowns.",
+    "Wrote a new rule-based classifier applying the LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start; extended FEATURE_LOGIC_PREFIXES to cover 3 new feature namespaces found only in this scene (PWC.LevelContextualAnimation.*, PWC.LevelScreenRecording.*, PWC.BackgroundPlanet*) after confirming by inspection they were being misrouted to ui_infrastructure, not left unexamined.",
+    "Independently recounted and matched T042's cached totals exactly (698 objects, 2641 components)."
+  ],
+  "recommended_next_step": "No reconciliation needed (LightSystem rule applied correctly from the start, per the user's explicit instruction after the 005-009 batch). Future tasks on levels 23/106/125/177 could cross-diff LevelBarbershopMachine's serialized field values against this task's (see unknowns.jsonl U3).",
+  "reconciliation_notes": []
+}

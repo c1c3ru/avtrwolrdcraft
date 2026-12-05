@@ -1,0 +1,62 @@
+{
+  "task_id": "T015/SCENE/015-ae09c8b65bed85ae",
+  "title": "Varrer cena 15: Level_Cabin_Z2B5L1",
+  "status": "evidence_ready",
+  "scene_name": "Level_Cabin_Z2B5L1",
+  "build_index": 15,
+  "scene_path": "Assets/Game/Towns/SummerCamp/Scenes/Level_Cabin_Z2B5L1.unity",
+  "serialized_payload": "level15",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 1274,
+    "root_game_object_count": 15,
+    "component_instance_count_total": 5813,
+    "distinct_monobehaviour_script_count": 232,
+    "serialized_pdprefab_component_count": 184,
+    "serialized_pdsceneobject_component_count": 488,
+    "unknown_record_count": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 655,
+    "gameplay_ui": 135,
+    "ui_infrastructure": 301,
+    "auxiliary_data": 183,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Reused the T015/SCENE reusable PWC.Level.*/Game.Level.* ruleset (same FEATURE_LOGIC_PREFIXES/FEATURE_UI_PREFIXES extension set as T015/SCENE/014, no new prefixes needed for this scene's 232-script vocabulary). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps in the ui_infrastructure fallback bucket.",
+  "finding": "Level_Cabin_Z2B5L1 (SummerCamp town) is a camping-cabin interior level, sibling to T015/SCENE/011's outdoor Campsite scene (5 shared cross-reused prefabs confirm the same sub-area). Core content: foldable camping furniture (tent/sleeping bag/mattress) with matching sleep-area handlers for a pack-up/sleepover activity; a cleaning mini-mechanic (mop, sponge, soap bar, spray, toothbrush); a colored-bait fishing rod; two separate liquid-container systems (a jug set and a drink dispenser/fountain); a notebook-and-pencil writing prop pair; a home-movie-night projector+screen pair; Spine-rigged interactive furniture (curtain/drawer/door); a trash/disposal item-sink mechanic (3 'KillArea' objects -- confirmed by reading the decompiled PWC.Level.LevelKillArea/Game.Level.LevelKillAreaWithParticles classes to be a drop-area that destroys items with a restore-on-undo event, not an avatar hazard); a single basketball-toy item; a photo/Polaroid-style prop (confirmed by reading Game.Level.LevelScreenCaptureHandler to be a render-texture live-preview item, not a secret mechanic); weather-reactive puddle drop areas; 4 ScavengerHuntItemSpawner instances (second scene, after T015/SCENE/014, where this spawner script itself is catalogued); and a single UGC ambience-zone marker unrelated to the cabin's own gameplay. Binding is corroborated by own-authoring-path dominance (119/184 PDPrefab records) and a scene-unique (1/253) real-content PDSceneObject.sceneGuid whose matching PDPrefab.prefab_guid resolves correctly in PrefabGuidPaths.jsonl.gz while the sceneGuid itself does not (re-confirming the established two-GUID-namespace finding).",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level15/scene-contract.json",
+      "sha256": "4bf872836f11025ebe3b809ecdb483defc055d16aa804ae92e00b44f3c1d1b42"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level15/objects.jsonl",
+      "sha256": "6bc032d29e1e8b078ee2cafeeff36d3d849646138b31297724077f636b2fd921"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level15/result.json",
+      "sha256": "0f34ede6cccc6c528159bacb1bac2a119457ce802ff35f0f05b913d95dc16d2f"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the scene's own authoring path (119/184 own vs 5+1 scattered reused props in 2 other scenes) and a real-content PDSceneObject.sceneGuid (1/253).",
+    "zgrep of that same sceneGuid against PrefabGuidPaths.jsonl.gz (0 matches) and of the matching PDPrefab.prefab_guid (exact own-path match), re-confirming the established GUID-namespace finding.",
+    "Read the decompiled PWC.Level.LevelKillArea/Game.Level.LevelKillAreaWithParticles and Game.Level.LevelScreenCaptureHandler classes to confirm their purpose rather than guessing from the object name alone.",
+    "Rule-based classifier applying the LightSystem priority rule from the start; manually verified zero unmatched scripts remained in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (1274 objects, 5813 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated review task may want to diff the shared props with level11/TrainStation (see unknowns U3) and investigate the ScavengerHuntItemSpawner item-pool configuration (U2), now seen in 2 consecutive scenes."
+}
