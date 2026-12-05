@@ -1,0 +1,49 @@
+{
+  "task_id": "T015/SCENE/249-f37745af2cb8d607",
+  "title": "Varrer cena 249: LevelEditor_ZoneView_EmptyBase_Scene",
+  "status": "static_inventory_complete_binding_evidence_stronger_than_245_247_248",
+  "scene_name": "LevelEditor_ZoneView_EmptyBase_Scene",
+  "build_index": 249,
+  "scene_path": "Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_ZoneView_EmptyBase_Scene.unity",
+  "serialized_payload": "level249",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- 'WorldManager' identifies a small, specific 8-member family (not a 225-scene mega-template like T015/SCENE/247/248): the World hub, 5 named zones (StarDustCity/Countryside/SnowyMountain/College/Vacation), and 2 authoring templates (this scene and level251). All 3 PDSceneObject.sceneGuid values corroborate the same 8-scene family size exactly. level249 is the exact minimum GameObject count (79) within that family, consistent with 'EmptyBase' in its own name.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 79,
+    "root_game_object_count": 10,
+    "component_instance_count": 299,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 3
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 12,
+    "gameplay_ui": 30,
+    "ui_infrastructure": 37,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "classification_method_detail": "79 objects across a script vocabulary distinct from the Level family used in T015/SCENE/245-248 (PWC.World.*, PWC.WorldReset.*, Game.World.*, Game.Store.* instead of PWC.Level.*/PWC.LevelPhone.*). A new rule-based classifier was written for this vocabulary: known managers/singletons (WorldManager, WorldCamera, LightManager/NightLightsManager, BackgroundSky/Planet, PersistentDataManager, CShape/CShapeRaycaster, CameraIris, WeatherManager variants, WorldPackRefundPopupManager, GameSoundPlayer) -> gameplay_logic (12); feature-specific UI (World/WorldReset/Store/ChangeWorld/Multiplayer/UGC/FTUE/CarsMaker/RemoteConfig scripts, Spine, TMPro) -> gameplay_ui (30); everything else (generic Unity UI/layout/raycast, ScreenScripts) -> ui_infrastructure (37). Zero objects unclassified; zero UnityEditor-namespace scripts.",
+  "finding": "This task discovered a second, distinct template family alongside the 'Level' family from T015/SCENE/245-248: the 'World' family (8 scenes total). LevelEditor_ZoneView_EmptyBase_Scene is its bare authoring template -- the overworld hub (level4, 'World') and five named destination zones (StarDustCity, Countryside, SnowyMountain, College, Vacation) are all built on top of this scaffold, plus a sibling UGC template (level251). Content confirms a world-navigation/hub screen: change-world UI, a world-pack refund popup, a 'reset game mode' flow (avatar maker / exit reset / reset-all buttons), store widgets (claimable items, avatar pass, new-user gift currency), weather, multiplayer-state and UGC-edit-mode visibility markers, an FTUE button and a cars-maker 'new' indicator -- none of which overlap with the Level family's Phone/LevelMaker content inventoried in T015/SCENE/247/248, confirming these are genuinely separate scene categories, not duplicates.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/249-f37745af2cb8d607/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/249-f37745af2cb8d607/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/249-f37745af2cb8d607/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/249-f37745af2cb8d607/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level249/scene-contract.json", "sha256": "f3591d9e6980df303c48ba94911ac6d0bd1f939cdbd83ef8c44e2c612567deb3"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level249/objects.jsonl", "sha256": "88122bb54fff794c95c96cd11f7dcafc7d8b2d7019818308e77293f6645a86ae"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level249/result.json", "sha256": "a1e8f7ab7d74707ca5c9a81c34142c39fd07d17eedd24c32420a8b77996bb94d"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'WorldManager' across all 253 cached levels, discovering a distinct 8-member 'World' family separate from the Level family (225/59 scenes).",
+    "Computed level249's exact rank (1, the minimum) by game_object_count among those 8 World-family scenes.",
+    "zgrep of all 3 PDSceneObject.sceneGuid values across the full PDSceneObject.jsonl.gz corpus: each appears in exactly 8 files, matching the World family size precisely -- a stronger, more specific binding signal than T015/SCENE/247/248's larger, less specific template constants.",
+    "Wrote and ran a new rule-based classifier for the World/Zone script vocabulary; independently recounted and matched T042's cached totals exactly (299 components)."
+  ],
+  "recommended_next_step": "Diff this template against one real zone (e.g. level103/StarDustCity) to isolate what a populated zone adds, mirroring the open recommendation from T015/SCENE/247 for the Level family -- would also clarify whether WorldReset/WorldPackRefund are live features or deprecated ones."
+}
