@@ -152,6 +152,8 @@ nome do prédio. Confirmado na desmontagem: `OnLevelPostInit`→`SyncSound` (0x2
 
 Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-02 "D5 (música)" e 2026-12-04 "D5 (música): a trilha de cada interior vem da caixa de som".
 
+**Atualização 2026-12-04 — item 3 feito para as caixas ligadas** (branch `par-music-play`): `InteriorRuntime` lê `<chave>_music.json` e, quando `autoplay` é verdadeiro (caixa `_isOn=1` no original, 14 interiores), toca `Sound/Music/<track>` via `BackgroundMusic`; ao sair do interior volta a trilha anterior. Caixa desligada (30) e farmácia (ciclo) não mudam a música — tocar ao ligar a caixa precisa saber qual sprite é a caixa (próxima rodada). Testes reais no Unity: EditMode `SceneMusicTests` 3/3 (os 14 têm `.ogg` em `Resources/Sound/Music`), PlayMode `InteriorMusicPlayTests` 2/2.
+
 ## 13. Backlog — D3 (seletor de fala), aberto em 2026-12-02
 Investigação do seletor de fala (`PWC.AvatarSpeech`, issue #101). O catálogo estático existe como
 texto legível já extraído (`assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt`,
