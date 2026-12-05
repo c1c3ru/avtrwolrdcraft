@@ -1,0 +1,56 @@
+{
+  "task_id": "T015/SCENE/029-9828c86b7b4c29da",
+  "title": "Varrer cena 29: Level_SchoolYard_L13",
+  "status": "ready_for_review",
+  "scene_name": "Level_SchoolYard_L13",
+  "build_index": 29,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_SchoolYard_L13.unity",
+  "serialized_payload": "level29",
+  "acceptance_coverage": "Binding independently justified via Level-family membership, own-authoring-path PDPrefab dominance (38/67, with 5 of the remaining 29 identified as scene-specific cross-level props rather than generic assets), a scene-unique PDSceneObject.scene_guid sample, and two scene-unique scripts (Game.Level.LevelSoccerScoreBoard, Game.Level.LevelTrackFieldFinishLine, each 1/253). Every one of the 925 GameObjects classified by MonoBehaviour script signature with an explicit rationale; no sprite-export-only or bare name/index join used.",
+  "counts": {
+    "game_object_count": 925,
+    "root_game_object_count": 166,
+    "component_instance_count": 3940,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 342,
+    "gameplay_ui": 98,
+    "ui_infrastructure": 220,
+    "auxiliary_data": 265,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Rule-based on 233 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_029.py, adapted from classify_024.py; added Game.World. and PWC.PSDToLevel.LevelContextualAnimation. to the feature-logic prefixes plus two exact-match overrides -- LevelInitAchievementDictionary and PWC.UGC.LevelChangeAmbienceByMapArea -- all confirmed by reading their decompiled classes first, and a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start. New this task: PWC.SortingElement/PWC.TransformChangedHandler (confirmed via decompiled class to be a pure 2D render-order utility pair, no gameplay behaviour) treated the same way as Lit* -- auxiliary_data only when no feature script is present, verified by recount: zero auxiliary_data objects carry any script outside Lit*/SortingElement-pair/CShapes.CShape/Spine-rig/PD*-marker components.",
+  "finding": "Level_SchoolYard_L13 (SunriseHills town, build_index 29) is the single dedicated schoolyard/sports-day level (confirmed scene-unique via Game.Level.LevelSoccerScoreBoard and Game.Level.LevelTrackFieldFinishLine, each 1/253): soccer field with goals/goalkeeper/penalty-kick areas, a running track with starting/finish lines, a garden, chalk-drawing areas, podiums with trophies/medals, and referee gear. This is the richest Secret-system scene confirmed so far: 8 LevelSecretSolveBroadcaster instances across 5 distinct trigger kinds, each confirmed by reading its co-located decompiled class rather than assumed from the object's name. (1) 'SecretBushManager' -- the generic hide-and-seek-bush manager already documented in T015/SCENE/007 (Game.Level.LevelSecretBushManager: tracks a set of LevelSlider/LevelToggleableSprite bushes plus a dedicated LevelDropArea, blinks them, fires an _onSecretSolved UnityEvent), shared with exactly one other scene (level38, not yet processed, 2/253 total). (2) 'Football_Secret_Court_Bush_L13' -- a one-time clickable bush near the soccer field: Game.Level.LevelOnPointerClickEvent -> Game.Level.OneTimeEvent.FireEvent() -> Game.Level.LevelDestroyableObjectHandler.Destroy(), a trigger kind not seen in any prior task (007-024). (3) Four anonymous path-id-only GameObjects pairing LevelSecretSolveBroadcaster with Game.Level.LevelCAAnimationBeginAndEndEventsByArguments -- solved by a specific contextual-animation begin/end event matched by name/index/avatar-ID (the serialized EventWithArguments[] array itself was not captured; see unknowns.jsonl). (4) 'Referee_Whistle_L13' -- blowing the whistle (Game.Level.ContextualAnimation.LevelCARefWhistleItemHandler) while enough nearby avatars react (Game.Level.LevelReactionOfAvatarsOnCAAnimationHandler.OnMinReactingAvatarCountReached) solves it, a new crowd-reaction trigger kind. (5) 'Favorite_Plushie_04_L25' -- a cross-level item (authored for Level_Daycare_L25) using Game.Level.LevelMultiGivenToCharacterForExchangeItemHandlerBasedOnGUID, solved by giving the right item to the right character as part of a multi-item exchange set. A sixth object, 'Secret_Clue_03_L39', is physically in this scene but authored for Level_SchoolStreet_L39 and carries no Secret* script itself -- it is the clue prop, not the broadcaster, consistent with the cross-level fetch-quest pattern already seen in 018/019/022. The LightSystem priority rule was applied from the start; a new render-order-only utility pair (PWC.SortingElement/PWC.TransformChangedHandler) was confirmed via its decompiled class and folded into the same auxiliary_data treatment as Lit* when no feature script is present.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/029-9828c86b7b4c29da/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/029-9828c86b7b4c29da/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/029-9828c86b7b4c29da/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/029-9828c86b7b4c29da/result.json"
+  ],
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level29/scene-contract.json",
+      "sha256": "c5bcfa1e8894b8c0c74ac469c21de671c16feb27c22ab25a4b292c7d1ca818eb"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level29/objects.jsonl",
+      "sha256": "32114487a74392a96ba00c5cca4d7c74d31654025789edacc577d2d8365755c8"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level29/result.json",
+      "sha256": "a2ae2ad96805e9d797fb21bf8eb161c51bd2c12fd5e0f758bb3846c5b6c0a814"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of PWC.Level.LevelManager (225/253, Level-family membership), Game.Level.LevelSoccerScoreBoard and Game.Level.LevelTrackFieldFinishLine (each 1/253, scene-unique), Game.Level.LevelSecretBushManager (2/253, shared with level38) and Game.Level.LevelCAAnimationBeginAndEndEventsByArguments (26/253, a shared mechanism).",
+    "zgrep of 1 sampled PDSceneObject.scene_guid value (Referee_Whistle_L13) against PDSceneObject.jsonl.gz (1/253, scene-unique) and of LevelCamera's own scene_guid against the same corpus (202/253, matching the known Level-family template constant, as expected).",
+    "Counted PDPrefab own-authoring-path dominance by resolving all 67 prefab_guids against PrefabGuidPaths.jsonl.gz (38/67 own; of the remaining 29, identified 5 as scene-specific props authored for 5 other named levels -- Level_Cafeteria_L14, Level_Classroom_L11, Level_Daycare_L25, Level_GirlsLivingRoom_Z1B1L1, Level_SchoolStreet_L39 -- not generic cross-scene assets).",
+    "Read Game.Level.LevelSecretBushManager, Game.Level.LevelOnPointerClickEvent, Game.Level.OneTimeEvent, Game.Level.LevelDestroyableObjectHandler, Game.Level.LevelCAAnimationBeginAndEndEventsByArguments, Game.Level.LevelReactionOfAvatarsOnCAAnimationHandler, Game.Level.LevelMultiGivenToCharacterForExchangeItemHandlerBasedOnGUID, Game.World.LevelWeatherInteractionHandler, PWC.PSDToLevel.LevelContextualAnimation.LevelCAItemHandlerWithData, PWC.SortingElement and PWC.TransformChangedHandler in out/cpp2il to confirm every mechanic and every new classification rule before writing it down.",
+    "Wrote classify_029.py (rule-based, 233 distinct script types); verified zero auxiliary_data objects carry a non-Lit/SortingElement-pair/marker/Spine-rig script and zero unmatched-default fallbacks.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (925 objects, 3940 components, 166 roots)."
+  ],
+  "reconciliation_notes": [],
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-029) before marking done. A future task cross-diffing level38 against this scene could confirm whether the two LevelSecretBushManager instances share one SecretFullId; likewise for the 7-scene LevelStaticSignRobot family already flagged open in T015/SCENE/024."
+}

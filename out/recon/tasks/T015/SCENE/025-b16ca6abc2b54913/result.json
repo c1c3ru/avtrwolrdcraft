@@ -1,0 +1,55 @@
+{
+  "task_id": "T015/SCENE/025-b16ca6abc2b54913",
+  "title": "Varrer cena 25: Level_Icecreamshop_L16",
+  "status": "ready_for_review",
+  "scene_name": "Level_Icecreamshop_L16",
+  "build_index": 25,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Icecreamshop_L16.unity",
+  "serialized_payload": "level25",
+  "acceptance_coverage": "Binding independently justified via Level-family membership, own-authoring-path PDPrefab dominance (23/72), a scene-unique PDSceneObject.scene_guid sample, and a scene-unique script (Game.Level.AccessableObjects.LevelAOScareIceCreamHandler, 1/253). Every one of the 791 GameObjects classified by MonoBehaviour script signature with an explicit rationale; no sprite-export-only or bare name/index join used.",
+  "counts": {
+    "game_object_count": 791,
+    "root_game_object_count": 64,
+    "component_instance_count": 3503,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 339,
+    "gameplay_ui": 98,
+    "ui_infrastructure": 219,
+    "auxiliary_data": 135,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Rule-based on 187 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_025.py, adapted from classify_024.py; added Game.World.* to the feature-logic prefixes, confirmed by a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components.",
+  "finding": "Level_Icecreamshop_L16 (SunriseHills town, build_index 25): an ice cream shop with a full crafting chain -- ice-cream cone/cup/container item handlers, a waffle machine (Game.Level.LevelWaffleMachine/LevelWaffleMachineButton), a custom-container filler (LevelCustomIceCreamContainerItemHandler), a milk-filler drag item (LevelMilkFillerOnDragItemHandler), a topping display, a squeezer/pouring/gift-box/credit-card/cashier contextual-animation set, and a cash register (Game.Level.CashRegister.LevelCashRegisterMonitor/Scanner). The scene's own secret: 'Statue_L16' (an ice-cream statue) carries two PWC.PersistentData.LevelSecretSolveBroadcaster instances plus Game.Level.AccessableObjects.LevelAOScareIceCreamHandler (Scare() opens a door and gives a gift, via LevelSpineDoor) -- a scare-then-reward gag, confirmed scene-unique (1/253), unlike T015/SCENE/024's reusable 'StaticSkeleton' gag (7/253). A second secret object, 'Ice_Cream_Display_L16', carries LevelUnlockableObject + a broadcaster (label/condition-gated unlock, same pattern as 020-022's stores); a third, 'Ice_Cream_Secret_Button_L16', carries PWC.Level.LevelSecretContentButton (the reward-display toggle side documented in T015/SCENE/007). One decorative prop ('Ice_Cream_Statuette_L20') is physically placed here but authored for a different level (Bakery, L20) -- an ordinary cross-level prop reuse, not a fetch-quest clue (no Secret-system script on it, distinguishing it from the genuine cross-level Secret clues confirmed in 018/019/022). The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/025-b16ca6abc2b54913/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/025-b16ca6abc2b54913/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/025-b16ca6abc2b54913/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/025-b16ca6abc2b54913/result.json"
+  ],
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level25/scene-contract.json",
+      "sha256": "dde133666eb6a3fe71f1792c46f1f0ede66aad0da125f7193a43d03113f4821c"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level25/objects.jsonl",
+      "sha256": "34966c500e13e1d55d847e0aa2f7042408c05c8bb29f0cdcc9a40ad4b498bf52"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level25/result.json",
+      "sha256": "a89515101841bf952628f0e40fc7ad50f250ac840bc341e1e21299b759f8bf97"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of PWC.Level.LevelManager (225/253, Level-family membership) and Game.Level.AccessableObjects.LevelAOScareIceCreamHandler (1/253, scene-unique scare gag, contrasting with the 7/253 reusable LevelStaticSignRobot gag found in T015/SCENE/024).",
+    "zgrep of 1 sampled PDSceneObject.scene_guid value ('Statue_L16') against PDSceneObject.jsonl.gz (1/253), confirming scene-specific identity.",
+    "Joined PDPrefab._prefabGuid against PrefabGuidPaths.jsonl.gz's paths array (not a direct field -- had to be parsed from the single-record 'paths' list) for all 72 PDPrefab records in this scene, finding 23 own-authored, 1 cross-level (Bakery/L20), and 48 generic cross-scene catalog items.",
+    "Read Game.Level.AccessableObjects.LevelAOScareIceCreamHandler, PWC.Level.LevelSecretContentButton (reused from T015/SCENE/007's reading) and PWC.Level.LevelUnlockableObject in out/cpp2il to confirm the three distinct Secret-system objects before describing them.",
+    "Wrote classify_025.py (rule-based, 187 distinct script types, extending classify_024.py with Game.World.* added to the feature-logic prefixes, confirmed via a zero-unmatched-default run); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (791 objects, 3503 components, 64 roots)."
+  ],
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-025) before marking done. A future task could cross-diff the 3 scenes sharing confirmed cross-level Secret clues tied to level59 (018/019/022) to see whether this scene's secrets are part of the same multi-store quest or an unrelated local-only puzzle."
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "T015/SCENE/026-3e0ec2f62710ee6c",
+  "title": "Varrer cena 26: Level_DoctorOffice_L17",
+  "status": "ready_for_review",
+  "scene_name": "Level_DoctorOffice_L17",
+  "build_index": 26,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_DoctorOffice_L17.unity",
+  "serialized_payload": "level26",
+  "acceptance_coverage": "Binding independently justified via Level-family membership, own-authoring-path PDPrefab dominance (120/173), and a scene-unique script (PWC.Level.LevelNewBabyManager, 1/253). Every one of the 964 GameObjects classified by MonoBehaviour script signature with an explicit rationale; no sprite-export-only or bare name/index join used.",
+  "counts": {
+    "game_object_count": 964,
+    "root_game_object_count": 17,
+    "component_instance_count": 4548,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 428,
+    "gameplay_ui": 304,
+    "ui_infrastructure": 3,
+    "auxiliary_data": 229,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Rule-based on 230 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_026.py, adapted from classify_024.py). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components. Only 3 objects fell to ui_infrastructure after the feature-prefix pass (EventSystem, BackgroundSky, PersistentDataManager), all generic singleton infrastructure, consistent with prior tasks' treatment of the same script types.",
+  "finding": "Level_DoctorOffice_L17 (SunriseHills town, build_index 26) is a doctor's-office level built around a scene-exclusive 'new baby' checkup/creation flow: root 'NewBabyManager' carries PWC.Level.LevelNewBabyManager (extends LevelNewAvatarManager), unique to this scene in the 253-scene corpus -- a themed variant of the avatar-creation flow for a baby checkup. Also present: the usual drag-and-drop item handlers (prescription bag, wheelchair, hair-brush, baby-pacifier items drawn from a shared '11_Baby_Items' pack, food-recipe props from a shared '02_Food_Recipes' pack), and a 'RetroHuntInit' root (LevelInitAchievementDictionary, with an OnNewServerHuntRequiresReload() hook) -- a generic, server-driven achievement/hunt-tracking initialiser present in 15/253 scenes, not exclusive to this one. Two real LevelSecretSolveBroadcaster triggers were confirmed by reading their components, not by name: a locked Spine-animated 'Door' (Game.Level.LevelLockedSpineDoor + LevelUnlockableObject) and a 'PerscriptionDropArea' (dropping the right item resolves the secret). By contrast, four decoratively-named objects that look like they should be part of the Secret system -- 'SecretDoor', 'Secret_door_L17', 'Secret_Cabinet_L17__Front' and 'Secret_Cabinet_L17__Back' -- were checked and do NOT carry any Secret-system script; they are ordinary decoration. This is the third and fourth confirmed case (after T015/SCENE/017 and 019) of a 'Secret'-sounding object name NOT corresponding to the real mechanic, reinforcing that the name alone is never sufficient evidence. A secondary, unexplained finding was also recorded rather than rationalized: LevelCamera's PDSceneObject.scene_guid is shared by exactly 4 thematically-unrelated scenes (9, 26, 28, 30), neither a scene-unique value nor a known template-wide constant. The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/026-3e0ec2f62710ee6c/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/026-3e0ec2f62710ee6c/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/026-3e0ec2f62710ee6c/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/026-3e0ec2f62710ee6c/result.json"
+  ],
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level26/scene-contract.json",
+      "sha256": "04fd6b6134132c3e86fd2c2d33a1e36930cb4df1161016d0d677835e25a09dca"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level26/objects.jsonl",
+      "sha256": "615dd61d697e4a0e5c5c50187642724f48026bee1f84870ea72869ad76a537e6"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level26/result.json",
+      "sha256": "0ac62a718a7ca5bb8b6f0016b70851c5e6cd05c72e5cd5aa95e3e09dba229273"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of PWC.Level.LevelManager (225/253, Level-family membership), PWC.Level.LevelNewBabyManager (1/253, scene-unique) and LevelInitAchievementDictionary (15/253, shared infra not scene-specific).",
+    "zgrep of LevelCamera's PDSceneObject.scene_guid against PDSceneObject.jsonl.gz, finding an unexplained 4-scene cluster (9/26/28/30) rather than a scene-unique value or known template constant -- recorded as unknown, not rationalized.",
+    "Counted PDPrefab own-authoring-path dominance directly from prefab_resource_record.path (120/173), identifying the shared packs ('02_Food_Recipes' x29, '11_Baby_Items' x10, '08_Makeup' x3, '10_Shop_Packs' x2) and small cross-level reuse (Level_Cabin_Z2B5L1 x6, Level_LuxuryRoom_Z1B3L2 x3).",
+    "Read PWC.Level.LevelNewBabyManager, LevelInitAchievementDictionary, Game.Level.LevelLockedSpineDoor and the two real LevelSecretSolveBroadcaster-bearing objects' full component lists in out/cpp2il/objects.jsonl before describing them.",
+    "Explicitly checked all 4 decoratively 'Secret'-named objects' components and confirmed none carry a real Secret-system script, before registering them as a non-finding (not assumed related, not silently ignored).",
+    "Wrote classify_026.py (rule-based, 230 distinct script types); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script and zero unmatched-default fallbacks.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (964 objects, 4548 components, 17 roots)."
+  ],
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-026) before marking done. A future task could resolve the 4-scene LevelCamera scene_guid cluster (9/26/28/30) by reading the camera's own serialized field values across those scenes."
+}
