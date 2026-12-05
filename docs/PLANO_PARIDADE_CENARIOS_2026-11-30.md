@@ -114,8 +114,18 @@ Investigação iniciada a pedido do usuário (ver seção 6, Fase 4). Sem desmon
 - **13 classes "`DropAreaHandler`" não são handler de CA nenhum** (herdam `MonoBehaviour` puro: destruir objeto, impedir segurar item, etc.) — identificadas e excluídas, não contam como pendência.
 - **28 handlers "hardcoded" (`DropAreaHandler`) continuam sem pasta resolvida**, mesmo depois de rodar os **14 esqueletos Spine reais** (adulto + Toddler/Baby/Cat/Dog/pássaro/peixe/hamster/lagarto/tartaruga/coelho/cobra/cavalo/vaca/galinha via `tools/skel_dump`, ~2.700 animações reais no total) com casamento exato E relaxado (1 palavra). Achado: pelo menos uma delas (`PointUpTalkingDropAreaHandler`) nomeia uma **animação**, não uma **pasta** — o próprio modelo "nome da classe = nome da pasta" não vale pra toda a família. Lista completa dos 28 e das pistas não confirmadas: `LOOP_STATE.md`, entradas de 2026-12-01 sobre CA.
 
-**O que falta pra esses 28 (e pra ligar a animação de verdade, não só mostrar a lista):**
-1. Desmontar `GetFolderName()`/`GetHandlerName()`/`GetSpineType()` de cada uma das 28 classes (ARM64, `libil2cpp.so`) — precisa de ambiente com mais memória livre do que esta máquina tem hoje, ou rodar fora de hora de pico.
+**Atualização 2026-12-04 — item 1 feito pelos bytes (capstone, sem Ghidra/OOM):** `tools/recon_ca_droparea_bytes.py`
+leu `GetFolderName()`/`GetSpineType()`/`GetAnimations()`/`.ctor` (configs `LevelCAConfig`) das classes:
+**os 28 resolvidos** (pasta + SpineType + configs, toda animação conferida no esqueleto real), mais 8 dos
+10 "candidatos relaxando" e os 19 antes `inferred` (5 desses estavam errados por nome, ex. `YogaMat` é
+`Yoga_Exercises`). `<chave>_ca.json` ganhou `sourcedFolders`; nos 58 interiores: **334 (T035) + 1.004
+(bytes) = 1.338 instâncias `sourced`**, `inferredFolders` vazio. Não promovidos: `PetInABox`/`DogInABox`
+(SpineType decidido em runtime pelo animal). Evidência: `out/recon/ca_dropareas/bytes_evidence.json`;
+detalhes em `LOOP_STATE.md` (2026-12-04). `GetHandlerName()` não é sobrescrito por nenhuma dessas classes
+(herda de `LevelCAHandlerBase`), então não entrou.
+
+**O que falta (pra ligar a animação de verdade, não só mostrar a lista):**
+1. ~~Desmontar `GetFolderName()`/`GetHandlerName()`/`GetSpineType()` das 28 classes~~ — feito em 2026-12-04 (acima).
 2. `SceneInteractionsScreen` hoje só informa; ligar de verdade precisa reconciliar `AvatarGpuRuntime` (usado no `InteriorRuntime`) com `CharacterDragController`/`PlayContextualAnimation` (de quem o mecanismo depende) - mesma pendência já registrada pra Fase 1.
 3. Posição exata de cada instância na cena ainda não está disponível (precisaria do datapack original extraído de novo).
 
