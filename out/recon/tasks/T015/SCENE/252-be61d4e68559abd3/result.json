@@ -1,0 +1,50 @@
+{
+  "task_id": "T015/SCENE/252-be61d4e68559abd3",
+  "title": "Varrer cena 252: EditorApp_SUTEdit_Scene",
+  "status": "static_inventory_complete_binding_evidence_scene_unique",
+  "scene_name": "EditorApp_SUTEdit_Scene",
+  "build_index": 252,
+  "scene_path": "Assets/EditorApp/Scenes/EditorApp_SUTEdit_Scene.unity",
+  "serialized_payload": "level252",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- 'EASUTEditorManager' is unique among all 253 cached levels (this scene only), and the AvatarDropArea PDSceneObject.sceneGuid is also unique (1 of 253). Both are stronger, scene-unique signals than the shared-template evidence found for T015/SCENE/247/248.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 445,
+    "root_game_object_count": 11,
+    "component_instance_count": 1385,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 3
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 33,
+    "gameplay_ui": 108,
+    "ui_infrastructure": 304,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "classification_method_detail": "445 objects reused T015/SCENE/247/248's Level-family rule-based classifier, extended with 10 new exact-match scripts specific to this scene (PWC.EditorApp.EASUTEditorManager/EASUTEManager/EASUTEMenuManager/EASUTEAvatarDisplay/EASUTEAddedSkinsScreen, PWC.Level.EditorComponents.LevelDebugger, PWC.Level.LevelFloorArea/LevelBlockedArea/LevelEntity, Game.Level.UnityEventBehaviour) -> gameplay_logic. Final: 33 gameplay_logic, 108 gameplay_ui, 304 ui_infrastructure, 0 editor_only; the generic bucket contains only genuinely generic Unity UI/ScreenScripts/EventSystem components. Component count (1385) matches T042's cached figures exactly.",
+  "finding": "EditorApp_SUTEdit_Scene sits on the same Level-family EmptyBase scaffold as T015/SCENE/247 (full LevelManager/LevelCamera/LevelCanvas/LevelPhone content, including the Phone-app system), but under a separate authoring area (Assets/EditorApp/, distinct from Assets/PazuWorldCore/PSDToLevel/) and with its own scene-unique management objects: EASUTEditorManager, EASUTEAvatarDisplay, LevelDebugger, and an AvatarDropArea. Based on naming, this is inferred (not confirmed -- the EASUTE* classes were not found in cpp2il's decompiled output) to be an internal QA/content tool for visually testing avatar skins/clothing ('SUT' = System Under Test) inside a live Level context; EASUTEAddedSkinsScreen specifically suggests a review screen for newly added clothing items. No UnityEditor-namespace components were found.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/252-be61d4e68559abd3/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/252-be61d4e68559abd3/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/252-be61d4e68559abd3/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/252-be61d4e68559abd3/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/scene-contract.json", "sha256": "1cfe51bb93142f03fc4cdb1b633008e8562d40c70f077d6c61762d055399ddb3"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/objects.jsonl", "sha256": "36413f844cc62f9e1c2c0bbc45c92016afea70b296ded2edf79a402f53016fa5"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/result.json", "sha256": "ef19a5bd6718f237a22f502cf5ac04fe4167206dec94c9052151af6ed12eff6d"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'EASUTEditorManager' across all 253 cached levels: exactly 1 match (scene-unique), a stronger binding signal than T015/SCENE/247/248's shared-template evidence.",
+    "zgrep of all 3 PDSceneObject.sceneGuid values across the full corpus: AvatarDropArea's is scene-unique; LevelCamera/BackgroundPlanet's reconfirm the known Level-family template-constant finding.",
+    "Searched out/cpp2il for every EASUTE* class and LevelDebugger: none of the EASUTE* classes exist in the decompiled tree (recorded as an unknown, not glossed over); LevelDebugger.cs is an empty stub.",
+    "Extended T015/SCENE/247/248's rule-based classifier with 10 new exact-match scripts for this scene's unique content, independently recounting and matching T042's cached totals exactly (1385 components)."
+  ],
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities and the exact EASUTE*/LevelDebugger tool behaviour are not established (see unknowns.jsonl)."
+}

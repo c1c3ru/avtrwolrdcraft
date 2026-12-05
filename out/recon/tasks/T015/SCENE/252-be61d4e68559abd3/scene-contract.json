@@ -1,0 +1,98 @@
+{
+  "task_id": "T015/SCENE/252-be61d4e68559abd3",
+  "title": "Varrer cena 252: EditorApp_SUTEdit_Scene",
+  "scene_name_candidate": "EditorApp_SUTEdit_Scene",
+  "build_index_candidate": 252,
+  "serialized_payload": "level252",
+  "scene_path": "Assets/EditorApp/Scenes/EditorApp_SUTEdit_Scene.unity",
+  "binding_status": "INFERRED_build_index_convention_not_independently_verified",
+  "binding_status_note": "Baseline, as for every T015/SCENE task, but here the scene-specific content gives a strong additional signal (unlike T015/SCENE/247/248's weaker shared-template evidence): this scene's own management script and one of its PDSceneObject GUIDs are each unique among all 253 cached levels.",
+  "evidence_class": "STATIC_local_serialized_payload_inspection",
+  "source": {
+    "path": "UnityFS entry level252",
+    "sha256": "fbf4753d310b014386ebcc04f94e0e3cd72a680d2b07901786581991a407ff96",
+    "bytes": 228248,
+    "container": {
+      "path": "assets/split_UnityDataAssetPack.apk",
+      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
+      "member": "assets/bin/Data/datapack.unity3d",
+      "unityfs_version": 8,
+      "unity_version": "2022.3.70f1",
+      "player_version": "5.x.x",
+      "packaged_level_payload_count": 253,
+      "buildsettings_candidate_payload_count": 253
+    }
+  },
+  "binding_evidence": [
+    {
+      "signal": "buildsettings_position_and_count",
+      "detail": "out/navigation-map/scenes.json entry for build_index 252 states scene_path Assets/EditorApp/Scenes/EditorApp_SUTEdit_Scene.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
+      "reused_from_T042": true
+    },
+    {
+      "signal": "cross_corpus_name_uniqueness_strong",
+      "detail": "'EASUTEditorManager' (this scene's own top-level root object/manager) is present in exactly 1 of 253 cached level objects.jsonl -- this scene, confirming it is not a copy of the shared Level-family template despite also carrying the full LevelManager/LevelCamera/LevelPhone/LevelCanvas scaffold from T015/SCENE/247's EmptyBase family.",
+      "reused_from_T042": false,
+      "new_in_this_task": true
+    },
+    {
+      "signal": "pdsceneobject_sceneguid_scene_unique",
+      "detail": "The AvatarDropArea GameObject's PDSceneObject.sceneGuid (e6d54ac8-5a94-46f3-a6c0-3d336b460442) was checked against the full PDSceneObject.jsonl.gz corpus: it appears in exactly 1 file (this scene). This is a materially stronger signal than the template-shared LevelCamera/BackgroundPlanet GUIDs this scene also carries (checked again here: still 202 files, confirming the known Level-family template-constant finding from T015/SCENE/247/248). Zero PrefabGuidPaths matches, consistent with that lookup table never resolving these GUIDs regardless of scene-uniqueness.",
+      "reused_from_T042": false,
+      "new_in_this_task": true
+    }
+  ],
+  "cached_root_crosscheck": {
+    "source": {
+      "path": "out/scene_roots.json",
+      "sha256": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da"
+    },
+    "cached_root_count": 11,
+    "extracted_root_count": 11,
+    "exact_match_by_game_object_id_name_and_transform_id": true,
+    "evidence_class": "STATIC_exact_root_tuple_crosscheck"
+  },
+  "serialized_pdprefab_component_count": 0,
+  "serialized_pdsceneobject_component_count": 3,
+  "serialized_pdsceneobject_detail": [
+    {"game_object": "AvatarDropArea", "sceneGuid": "e6d54ac8-5a94-46f3-a6c0-3d336b460442", "shared_across_cached_levels": 1, "interpretation": "scene_unique"},
+    {"game_object": "LevelCamera", "sceneGuid": "1d1a193d-0dad-466f-9a88-25cfacaa79d6", "shared_across_cached_levels": 202, "interpretation": "level_family_template_constant_not_scene_unique"},
+    {"game_object": "BackgroundPlanet", "sceneGuid": "3c550471-4621-4dea-887c-d2dc0cee465d", "shared_across_cached_levels": 202, "interpretation": "level_family_template_constant_not_scene_unique"}
+  ],
+  "game_object_count": 445,
+  "root_game_object_count": 11,
+  "unity_component_type_counts": {
+    "AudioListener": 1, "Camera": 1, "Canvas": 2, "CanvasRenderer": 297,
+    "MeshFilter": 1, "MeshRenderer": 1, "MonoBehaviour": 623, "RectTransform": 418,
+    "SortingGroup": 3, "SpriteRenderer": 11, "Transform": 27
+  },
+  "component_instance_count_total": 1385,
+  "classification_method": "rule_based_on_monobehaviour_script_signature (Level-family ruleset from T015/SCENE/247/248, extended with this scene's own PWC.EditorApp.EASUTE*/LevelDebugger/level-geometry scripts)",
+  "classification_breakdown_by_gameobject": {
+    "gameplay_logic": 33,
+    "gameplay_ui": 108,
+    "ui_infrastructure": 304,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "finding": "EditorApp_SUTEdit_Scene is built on top of the same Level-family EmptyBase scaffold identified in T015/SCENE/247 (LevelManager/LevelCamera/LevelCanvas/LevelPhone, including the full Phone-app content), but adds a small, scene-unique set of root objects under a distinct authoring area (Assets/EditorApp/, separate from Assets/PazuWorldCore/PSDToLevel/): EASUTEditorManager, EASUTEAvatarDisplay, LevelDebugger (namespace PWC.Level.EditorComponents), and an AvatarDropArea with its own unique PDSceneObject GUID. Based on GameObject/class naming (EASUTE = likely 'EditorApp SUT Edit', SUT commonly meaning 'System Under Test'; EASUTEAddedSkinsScreen) this appears to be an internal QA/content tool for visually previewing avatar skins/clothing inside a live Level context -- flagged as an inference, not a confirmed fact, since none of the EASUTE* classes were located in the decompiled cpp2il output and LevelDebugger.cs is an empty stub. No UnityEditor-namespace components were found (consistent with this being a runtime tool shipped in the player build, not a true Unity-editor-only scene).",
+  "external_files_declared_by_scene": [
+    "globalgamemanagers.assets", "Library/unity default resources", "resources.assets",
+    "sharedassets5.assets", "sharedassets252.assets", "sharedassets4.assets", "sharedassets3.assets"
+  ],
+  "external_files_loaded_by_this_inspector": false,
+  "unresolved_record_count": 0,
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/scene-contract.json", "sha256": "1cfe51bb93142f03fc4cdb1b633008e8562d40c70f077d6c61762d055399ddb3"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/objects.jsonl", "sha256": "36413f844cc62f9e1c2c0bbc45c92016afea70b296ded2edf79a402f53016fa5"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level252/result.json", "sha256": "ef19a5bd6718f237a22f502cf5ac04fe4167206dec94c9052151af6ed12eff6d"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'EASUTEditorManager' across all 253 cached levels: exactly 1 match (this scene) -- a strong scene-unique binding signal, unlike T015/SCENE/247/248's shared-template scenes.",
+    "zgrep of all 3 PDSceneObject.sceneGuid values across the full PDSceneObject.jsonl.gz corpus: AvatarDropArea's GUID is scene-unique (1 file); LevelCamera/BackgroundPlanet's are the already-known Level-family template constants (202 files, re-confirmed here).",
+    "Searched out/cpp2il for every EASUTE* class name and PWC.Level.EditorComponents.LevelDebugger: the former were not found anywhere in the decompiled tree; the latter is an empty stub -- recorded as a genuine gap, not glossed over.",
+    "Rule-based classification of all 445 objects reusing T015/SCENE/247/248's Level-family ruleset, extended with this scene's own 10 new exact script matches; independently recounted and matched T042's cached totals exactly (1385 components)."
+  ],
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities and the exact EASUTE*/LevelDebugger tool behaviour are not established (see unknowns.jsonl)."
+}
