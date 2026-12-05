@@ -20,11 +20,11 @@
     "unknowns_recorded": 4
   },
   "classification_breakdown": {
-    "gameplay_logic": 134,
+    "gameplay_logic": 107,
     "gameplay_ui": 100,
     "ui_infrastructure": 274,
-    "editor_only": 0,
-    "auxiliary_data": 9
+    "auxiliary_data": 36,
+    "editor_only": 0
   },
   "classification_method_detail": "First populated real level in the T015/SCENE sequence (517 objects, 154 distinct MonoBehaviour script types). Extended the Level-EmptyBase ruleset from T015/SCENE/245-248: known managers/singletons/physics-shape/persistence-marker scripts -> gameplay_logic (exact match, as before); Phone/LevelMaker/UGC/AvatarSpeech/FTUE/Store chrome -> gameplay_ui (prefix match, as before); NEW -- any remaining PWC.Level.*/Game.Level.* script (placed furniture/prop interaction: drop areas, hangable/craftable/eatable/fillable/drinkable item handlers, basketball-system components, weather-reactive contextual-animation handlers) defaults to gameplay_logic; NEW -- a PWC.LightSystem.* per-object renderer with no other script defaults to auxiliary_data (9 objects: decorative lighting-only sprites/particles). Zero objects unclassified; zero UnityEditor-namespace scripts; component total (1883) matches T042's cached figure exactly.",
   "finding": "First genuinely populated gameplay level inventoried in this sequence (built on the same 'Level EmptyBase' scaffold as T015/SCENE/247, confirmed by an exact LevelCanvas size match of 342). Catalogues, for the first time in this project's static analysis, the full placed-furniture/interaction-script family (craftable/eatable/drinkable/fillable/hangable items, weather-reactive puddle/fountain contextual-animation handlers for 4 animal species, a BasketballSystem.* minigame layer with a scoreboard and hoops) plus a hidden 'MascotMergeSecret' object and a recipe-secrets listener hinting at an undocumented secret mechanic. Also resolves an ambiguity open since T015/SCENE/246: PrefabGuidPaths IS a valid lookup table, but for PDPrefab.prefab_guid (prefab-resource GUIDs), not PDSceneObject.scene_guid (scene-instance GUIDs) -- a different GUID namespace, which is why every earlier PDSceneObject lookup against it came back empty.",
@@ -35,9 +35,18 @@
     "result": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/result.json"
   },
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level8/scene-contract.json", "sha256": "039a485e077e4de16a98a321b6e1fa197ca9b347cbd7a3b029fe8df3f1d3f0b0"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level8/objects.jsonl", "sha256": "4302f9fee2f8e1d21e1f80e4a8bea2dc24340df79f7f9d85163280423c922a7a"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level8/result.json", "sha256": "558ff10a79721d13aaf99f1a407a870be7e80aee38cca094b7a33c5348451df0"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level8/scene-contract.json",
+      "sha256": "039a485e077e4de16a98a321b6e1fa197ca9b347cbd7a3b029fe8df3f1d3f0b0"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level8/objects.jsonl",
+      "sha256": "4302f9fee2f8e1d21e1f80e4a8bea2dc24340df79f7f9d85163280423c922a7a"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level8/result.json",
+      "sha256": "558ff10a79721d13aaf99f1a407a870be7e80aee38cca094b7a33c5348451df0"
+    }
   ],
   "new_verification_performed_this_task": [
     "Found 12 of 22 PDPrefab resource paths literally contain 'Level_MiniBasketball_L1' -- a direct literal binding signal, strongest found so far.",
@@ -46,5 +55,8 @@
     "zgrep confirming PDPrefab.prefab_guid resolves against PrefabGuidPaths, clarifying that table's real scope project-wide.",
     "Wrote and ran an extended rule-based classifier for populated-level furniture/interaction scripts; independently matched T042's cached totals exactly."
   ],
-  "recommended_next_step": "This scene is the natural candidate for the Level-EmptyBase diff recommended in T015/SCENE/247's result.json (comparing a populated level against the bare template) -- a future task could subtract this scene's objects.jsonl against level247's to produce an explicit 'what every level adds' delta."
+  "recommended_next_step": "This scene is the natural candidate for the Level-EmptyBase diff recommended in T015/SCENE/247's result.json (comparing a populated level against the bare template) -- a future task could subtract this scene's objects.jsonl against level247's to produce an explicit 'what every level adds' delta.",
+  "reconciliation_notes": [
+    "Reconciled 2026-12-05: the parallel batch (005-009) had each subagent independently decide how to prioritize PWC.LightSystem.Lit* light-response components relative to real PWC.Level.*/Game.Level.* item-interaction scripts on the same GameObject. Tasks 006/009 wrongly let Lit* override a co-occurring real feature script (reclassifying genuinely interactive furniture as auxiliary_data); tasks 005/007/008 wrongly classified some Lit*-only (no other feature script) objects as gameplay_logic instead of auxiliary_data. Canonical rule now applied uniformly across all 5: a real feature-specific script (PWC.Level.*/Game.Level.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.GameSoundPlayer/PWC.PersistentData.LevelSecretSolveBroadcaster, or a feature-UI prefix) always takes priority over a co-occurring Lit* light-response component, which is incidental decoration, not the object's defining behaviour; only when NO such feature script is present (just Lit*/CShape/Spine-rig/PD*-marker components) is the object auxiliary_data. classification_breakdown below reflects the corrected counts; objects.jsonl rows were rewritten in place with updated category+rationale for every changed object."
+  ]
 }

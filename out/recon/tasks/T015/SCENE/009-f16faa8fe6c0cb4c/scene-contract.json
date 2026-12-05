@@ -69,32 +69,57 @@
   "game_object_count": 1293,
   "root_game_object_count": 17,
   "unity_component_type_counts": {
-    "AudioListener": 1, "Camera": 1, "Canvas": 1, "CanvasRenderer": 244,
-    "EdgeCollider2D": 1, "MeshFilter": 26, "MeshRenderer": 29, "MonoBehaviour": 3975,
-    "ParticleSystem": 25, "ParticleSystemRenderer": 25, "PolygonCollider2D": 66,
-    "RectTransform": 348, "SortingGroup": 523, "SpriteMask": 2, "SpriteRenderer": 426,
-    "TextMesh": 3, "Transform": 945
+    "AudioListener": 1,
+    "Camera": 1,
+    "Canvas": 1,
+    "CanvasRenderer": 244,
+    "EdgeCollider2D": 1,
+    "MeshFilter": 26,
+    "MeshRenderer": 29,
+    "MonoBehaviour": 3975,
+    "ParticleSystem": 25,
+    "ParticleSystemRenderer": 25,
+    "PolygonCollider2D": 66,
+    "RectTransform": 348,
+    "SortingGroup": 523,
+    "SpriteMask": 2,
+    "SpriteRenderer": 426,
+    "TextMesh": 3,
+    "Transform": 945
   },
   "component_instance_count_total": 6641,
   "classification_method": "rule_based_on_monobehaviour_script_signature (new, larger ruleset: 219 distinct script types, vs <=90 in prior T015/SCENE tasks). PWC.Level.*/Game.Level.* (item-interaction simulation: handlers/areas/spawners/entities) -> gameplay_logic; PWC.LightSystem.* -> auxiliary_data per this project's own taxonomy string, a deliberate departure from T015/SCENE/247-249's treatment (see unknowns.jsonl U1); bare world-space structural/decorative nodes with no RectTransform/CanvasRenderer -> auxiliary_data; bare spawn/anchor markers (SpawnPoint/CharacterSpawnPoint/HangPoint/StartingPosition) -> gameplay_logic.",
   "classification_breakdown_by_gameobject": {
-    "gameplay_logic": 446,
-    "gameplay_ui": 91,
+    "gameplay_logic": 704,
+    "gameplay_ui": 106,
     "ui_infrastructure": 236,
-    "editor_only": 0,
-    "auxiliary_data": 520
+    "auxiliary_data": 247,
+    "editor_only": 0
   },
   "finding": "Level_Supermarket_Z1B4L1 is the first real, fully-decorated gameplay level processed in this T015/SCENE sub-sequence (245-253 were all templates or single dedicated screens). It confirms the 'Level' EmptyBase template (LevelManagers/LevelCamera/LevelCanvas, Phone app, LevelMaker UGC tools) is genuinely the scaffold real supermarket levels are built on, and surfaces the actual gameplay simulation vocabulary for the first time: a large item-interaction system (spawn/drop/container/consumer areas; cookable/craftable/drinkable/eatable/pourable/flippable/transformable/box item handlers; plant pots; hang areas; doors incl. an electric gate and a Spine-animated door), a cash register with a monitor, a baking machine with type-selection buttons, a food-delivery preview system, and contextual-animation handlers for pouring/reading/squeezing/cart interactions. 576 PDSceneObject and 253 PDPrefab component instances are present -- the first scene in this sub-sequence with real persisted-prefab data, not just template placeholders.",
   "external_files_declared_by_scene": [
-    "globalgamemanagers.assets", "resources.assets", "sharedassets9.assets",
-    "Library/unity default resources", "sharedassets5.assets", "sharedassets4.assets"
+    "globalgamemanagers.assets",
+    "resources.assets",
+    "sharedassets9.assets",
+    "Library/unity default resources",
+    "sharedassets5.assets",
+    "sharedassets4.assets"
   ],
   "external_files_loaded_by_this_inspector": false,
   "unresolved_record_count": 0,
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level9/scene-contract.json", "sha256": "db2748145ac303c9a7cc381c47c50a4ce319f1b91d142189614a0017fa01d3df"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level9/objects.jsonl", "sha256": "5c302361bcfb4cbff965ffad7205ba57bfc5747f8b7ed35f5170691df0838abb"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level9/result.json", "sha256": "eda44bbeebc6bc7a31fb0fbe6a2c935dd78e08adac594b0a7987a0da600bd9c1"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level9/scene-contract.json",
+      "sha256": "db2748145ac303c9a7cc381c47c50a4ce319f1b91d142189614a0017fa01d3df"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level9/objects.jsonl",
+      "sha256": "5c302361bcfb4cbff965ffad7205ba57bfc5747f8b7ed35f5170691df0838abb"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level9/result.json",
+      "sha256": "eda44bbeebc6bc7a31fb0fbe6a2c935dd78e08adac594b0a7987a0da600bd9c1"
+    }
   ],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus checks of 3 distinctive signals ('Z1B4L1' tag, 'HotdogLevelSwitcher') giving small, specific level clusters (7 and 3 scenes respectively) rather than a mega-template family.",
@@ -103,5 +128,8 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (1293 objects, 6641 components)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, exact item-handler/cash-register/baking-machine method behaviour, and reconciliation of the lighting-taxonomy inconsistency are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, exact item-handler/cash-register/baking-machine method behaviour, and reconciliation of the lighting-taxonomy inconsistency are not established (see unknowns.jsonl).",
+  "reconciliation_notes": [
+    "Reconciled 2026-12-05: the parallel batch (005-009) had each subagent independently decide how to prioritize PWC.LightSystem.Lit* light-response components relative to real PWC.Level.*/Game.Level.* item-interaction scripts on the same GameObject. Tasks 006/009 wrongly let Lit* override a co-occurring real feature script (reclassifying genuinely interactive furniture as auxiliary_data); tasks 005/007/008 wrongly classified some Lit*-only (no other feature script) objects as gameplay_logic instead of auxiliary_data. Canonical rule now applied uniformly across all 5: a real feature-specific script (PWC.Level.*/Game.Level.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.GameSoundPlayer/PWC.PersistentData.LevelSecretSolveBroadcaster, or a feature-UI prefix) always takes priority over a co-occurring Lit* light-response component, which is incidental decoration, not the object's defining behaviour; only when NO such feature script is present (just Lit*/CShape/Spine-rig/PD*-marker components) is the object auxiliary_data. classification_breakdown below reflects the corrected counts; objects.jsonl rows were rewritten in place with updated category+rationale for every changed object."
+  ]
 }

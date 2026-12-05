@@ -20,14 +20,14 @@
     "unknowns_recorded": 5
   },
   "classification_breakdown": {
-    "gameplay_logic": 160,
+    "gameplay_logic": 145,
     "gameplay_ui": 96,
     "ui_infrastructure": 256,
-    "editor_only": 0,
-    "auxiliary_data": 29
+    "auxiliary_data": 44,
+    "editor_only": 0
   },
   "classification_method_detail": "541 objects classified by extending the EmptyBase-family ruleset used in T015/SCENE/245-248 with two new buckets this real populated level actually needs: (1) a gameplay_logic prefix family for item-interaction scripts (PWC.Level.Level*, Game.Level.Level*, Game.Level.ContextualAnimation.*, PWC.PSDToLevel.LevelContextualAnimation.*) covering drop areas, hangable/drinkable/transformable/fillable item handlers and per-item contextual-animation handlers; (2) the taxonomy's auxiliary_data/lighting bucket (PWC.LightSystem.Lit*/LightSource), used for real for the first time in this sequence. Two PWC.Level.* scripts that are HUD widgets, not item logic (LevelZoomOutInButton, LevelCanvasUICurrencyViewerAnimator), were special-cased to gameplay_ui before the broad item-logic prefix could sweep them in. Zero objects unclassified; zero UnityEditor-namespace scripts; final counts independently matched T042's cached totals exactly (2071 components).",
-  "finding": "First real, populated Level scene in this task sequence (T015/SCENE/245-253 were all authoring templates or standalone screens): a decorated yoga-studio room built on the same EmptyBase scaffold as T015/SCENE/247. Confirms a rich furniture-interaction system (drop areas, hangable/drinkable/transformable/fillable item handlers, per-item contextual-animation handlers specific to yoga props) that was previously only visible as script names with no populated instance to anchor them to. Also surfaces a LevelSecretSolveBroadcaster (a hidden-object/puzzle mechanic not seen before in this sequence) and confirms the PrefabGuidPaths table's real join key (PDPrefab.prefab_guid, not PDSceneObject.scene_guid), resolving a question left open since T015/SCENE/246.",
+  "finding": "First real, populated Level scene in this task sequence (T015/SCENE/245-253 were all authoring templates or standalone screens): a decorated yoga-studio room built on the same EmptyBase scaffold as T015/SCENE/247. Confirms a rich furniture-interaction system (drop areas, hangable/drinkable/transformable/fillable item handlers, per-item contextual-animation handlers specific to yoga props) that was previously only visible as script names with no populated instance to anchor them to. Also surfaces and, in a follow-up investigation requested by the user, fully resolves the project's 'Secret' system: a per-level hidden-easter-egg/puzzle mechanic built from 17 classes across PWC.PersistentData/PWC.Level/Game.Level. A trigger component (slider position, item-drop-in-container, avatar pose, a PAIR of avatars performing a named joint animation, specific clothing worn, a hide-and-seek bush, or a screenshot-matching challenge) calls LevelSecretSolveBroadcaster.BroadcastSolvedSecret(); a listener side checks one or more secret IDs/labels (optionally in sequence or with a counter) and fires a UnityEvent reward, commonly revealing hidden content via LevelSecretContentButton or unlocking an object. This scene's own secret ('SecretHandshakeSecretBroadcaster') is gated by Game.Level.LevelOnSpecificPairAnimationBetweenSpecificAvatars -- two specific avatars performing a named paired animation together (see unknowns.jsonl U2, resolved). Separately confirms the PrefabGuidPaths table's real join key (PDPrefab.prefab_guid, not PDSceneObject.scene_guid), resolving a question left open since T015/SCENE/246.",
   "outputs": {
     "scene_contract": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/scene-contract.json",
     "objects": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/objects.jsonl",
@@ -35,15 +35,28 @@
     "result": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/result.json"
   },
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level7/scene-contract.json", "sha256": "5a51b6b15fd71f27c875377e8f1f1e128fc50a75048ee0558f742ae3b4eb3b50"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level7/objects.jsonl", "sha256": "36602f02e85b107c891d9968ca92df68a07238c5a0a5a4adad1b0bc48aeaa0a4"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level7/result.json", "sha256": "1e1429657a1bab4c2bc04bb0921e673273a6bcd303ca865d3f7c621e426a296a"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level7/scene-contract.json",
+      "sha256": "5a51b6b15fd71f27c875377e8f1f1e128fc50a75048ee0558f742ae3b4eb3b50"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level7/objects.jsonl",
+      "sha256": "36602f02e85b107c891d9968ca92df68a07238c5a0a5a4adad1b0bc48aeaa0a4"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level7/result.json",
+      "sha256": "1e1429657a1bab4c2bc04bb0921e673273a6bcd303ca865d3f7c621e426a296a"
+    }
   ],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of the full scene-name string across all 253 cached levels (2 matches, 31-vs-3 split cleanly identifying the owning scene vs. a minor cross-level prop reuse).",
     "zgrep of a scene-owned PDSceneObject.scene_guid across the full corpus (unique, confirming real per-instance content, unlike template constants).",
     "Parsed the full PrefabGuidPaths.jsonl.gz global table directly (25,811 entries) and looked up this scene's own prefab_guid by key, confirming the positive match and the table's real join key.",
-    "Wrote and ran an extended rule-based classifier (new item-interaction and lighting buckets); independently recounted and matched T042's cached totals exactly."
+    "Wrote and ran an extended rule-based classifier (new item-interaction and lighting buckets); independently recounted and matched T042's cached totals exactly.",
+    "Follow-up (2026-12-05, user-requested): read all 17 classes of the PWC.PersistentData/PWC.Level/Game.Level 'Secret*' family in out/cpp2il to fully document the per-level secret/easter-egg mechanic, and identified this scene's specific secret trigger (LevelOnSpecificPairAnimationBetweenSpecificAvatars, a two-avatar paired-animation condition) -- resolves unknowns.jsonl U2 from an open question to a documented mechanic."
   ],
-  "recommended_next_step": "Now that one real populated Level scene has been fully classified, future T015/SCENE tasks on other real levels can reuse this extended ruleset directly, only adding truly new script prefixes as they appear -- the two-tier template system (EmptyBase -> real level) is now understood well enough to process the remaining ~200 real levels efficiently."
+  "recommended_next_step": "Now that one real populated Level scene has been fully classified, future T015/SCENE tasks on other real levels can reuse this extended ruleset directly, only adding truly new script prefixes as they appear -- the two-tier template system (EmptyBase -> real level) is now understood well enough to process the remaining ~200 real levels efficiently.",
+  "reconciliation_notes": [
+    "Reconciled 2026-12-05: the parallel batch (005-009) had each subagent independently decide how to prioritize PWC.LightSystem.Lit* light-response components relative to real PWC.Level.*/Game.Level.* item-interaction scripts on the same GameObject. Tasks 006/009 wrongly let Lit* override a co-occurring real feature script (reclassifying genuinely interactive furniture as auxiliary_data); tasks 005/007/008 wrongly classified some Lit*-only (no other feature script) objects as gameplay_logic instead of auxiliary_data. Canonical rule now applied uniformly across all 5: a real feature-specific script (PWC.Level.*/Game.Level.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.GameSoundPlayer/PWC.PersistentData.LevelSecretSolveBroadcaster, or a feature-UI prefix) always takes priority over a co-occurring Lit* light-response component, which is incidental decoration, not the object's defining behaviour; only when NO such feature script is present (just Lit*/CShape/Spine-rig/PD*-marker components) is the object auxiliary_data. classification_breakdown below reflects the corrected counts; objects.jsonl rows were rewritten in place with updated category+rationale for every changed object."
+  ]
 }

@@ -57,31 +57,55 @@
   "game_object_count": 1248,
   "root_game_object_count": 35,
   "unity_component_type_counts": {
-    "AudioListener": 1, "Camera": 3, "Canvas": 1, "CanvasRenderer": 244, "EdgeCollider2D": 1,
-    "MeshFilter": 34, "MeshRenderer": 34, "MonoBehaviour": 3350, "ParticleSystem": 45,
-    "ParticleSystemRenderer": 45, "PolygonCollider2D": 75, "RectTransform": 346,
-    "SortingGroup": 340, "SpriteMask": 6, "SpriteRenderer": 308, "Transform": 902
+    "AudioListener": 1,
+    "Camera": 3,
+    "Canvas": 1,
+    "CanvasRenderer": 244,
+    "EdgeCollider2D": 1,
+    "MeshFilter": 34,
+    "MeshRenderer": 34,
+    "MonoBehaviour": 3350,
+    "ParticleSystem": 45,
+    "ParticleSystemRenderer": 45,
+    "PolygonCollider2D": 75,
+    "RectTransform": 346,
+    "SortingGroup": 340,
+    "SpriteMask": 6,
+    "SpriteRenderer": 308,
+    "Transform": 902
   },
   "component_instance_count_total": 5735,
   "classification_method": "rule_based_on_monobehaviour_script_signature (new ruleset for a real decorated-room scene, extending the Level-template ruleset from T015/SCENE/247/248 with the furniture/item-interaction vocabulary, a lighting auxiliary_data bucket, and a deliberate divergence on Spine.Unity.SkeletonAnimation -- see finding)",
   "classification_breakdown_by_gameobject": {
-    "gameplay_logic": 753,
-    "gameplay_ui": 96,
+    "gameplay_logic": 646,
+    "gameplay_ui": 118,
     "ui_infrastructure": 322,
-    "editor_only": 0,
-    "auxiliary_data": 77
+    "auxiliary_data": 162,
+    "editor_only": 0
   },
   "finding": "This is the first REAL gameplay room inventoried in the T015/SCENE series (245-253 were all authoring templates or standalone UI screens). It is built on the same 'Level' EmptyBase scaffold identified in T015/SCENE/247 (LevelCanvas size 342 matches exactly), plus 828 of its 1248 objects live under a single 'Sections' root -- the room's actual furniture/decor content. The script vocabulary (286 distinct MonoBehaviour signatures) is the richest seen in this task family: a full item-interaction system (LevelItem/LevelEntity/LevelDropArea/LevelSpawn(er)/LevelTagHandler/LevelSitArea/LevelContainerArea/LevelHangArea/LevelPlantPot(SeedingArea)/LevelDrinkDispenser(Liquid)/LevelFillableItemHandler/LevelEatableItemHandler, etc.), a contextual-animation layer for specific item types (cooking knife, fork, spoon, candle, vinyl record, pillow, animal bowl, reading, fountain for dog/cat/toddler), a cat character (LevelCat_Orange, 11 components), 10 PuddleDropArea instances (a cleaning/chore mechanic), a SecretHunt object, and 4 seasonal StoreLevelPackSpawnLocation markers (Birthday/Halloween/Costumes1-3). Lighting is extensively used here (300 LitSpriteRenderer + 39 LitParticleSystem + 24 LightSource + 23 LitSpine = 386 lighting-response components), the first scene in this series large enough to exercise the classification taxonomy's dedicated auxiliary_data bucket for lighting data at scale. No UnityEditor-namespace components were found.",
   "external_files_declared_by_scene": [
-    "globalgamemanagers.assets", "sharedassets5.assets", "resources.assets",
-    "Library/unity default resources", "sharedassets4.assets"
+    "globalgamemanagers.assets",
+    "sharedassets5.assets",
+    "resources.assets",
+    "Library/unity default resources",
+    "sharedassets4.assets"
   ],
   "external_files_loaded_by_this_inspector": false,
   "unresolved_record_count": 0,
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level5/scene-contract.json", "sha256": "3feeaa8852cb75046c4040ab0c71743edacf39a4c8dc995f953634a5263cbd36"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level5/objects.jsonl", "sha256": "dcfff61fc703735040832a7677bb3695045ad899467fb67391676fb63274a63b"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level5/result.json", "sha256": "1b80396613eac39d645edf88fc5a8d999db19499ce9fa62d11a8768c00ac6018"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level5/scene-contract.json",
+      "sha256": "3feeaa8852cb75046c4040ab0c71743edacf39a4c8dc995f953634a5263cbd36"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level5/objects.jsonl",
+      "sha256": "dcfff61fc703735040832a7677bb3695045ad899467fb67391676fb63274a63b"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level5/result.json",
+      "sha256": "1b80396613eac39d645edf88fc5a8d999db19499ce9fa62d11a8768c00ac6018"
+    }
   ],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of 3 Z1B1L1-suffixed object names and 'LevelCat_Orange' across all 253 cached levels: each unique (1 match), confirming this is a real, distinctly-authored room, not a shared template.",
@@ -90,5 +114,8 @@
     "Caught and reclassified 2 scripts (PWC.DragThresholdFixer, Spine.Unity.SkeletonGraphic) that the initial ruleset pass left in the generic ui_infrastructure bucket during a sanity check, each with its own documented rationale."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the full 671-marker PDPrefab/PDSceneObject census, exact item-interaction method behaviour, and seasonal-pack gating are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the full 671-marker PDPrefab/PDSceneObject census, exact item-interaction method behaviour, and seasonal-pack gating are not established (see unknowns.jsonl).",
+  "reconciliation_notes": [
+    "Reconciled 2026-12-05: the parallel batch (005-009) had each subagent independently decide how to prioritize PWC.LightSystem.Lit* light-response components relative to real PWC.Level.*/Game.Level.* item-interaction scripts on the same GameObject. Tasks 006/009 wrongly let Lit* override a co-occurring real feature script (reclassifying genuinely interactive furniture as auxiliary_data); tasks 005/007/008 wrongly classified some Lit*-only (no other feature script) objects as gameplay_logic instead of auxiliary_data. Canonical rule now applied uniformly across all 5: a real feature-specific script (PWC.Level.*/Game.Level.*/PWC.AvatarSpine.*/PWC.GameObjectLink/PWC.GameSoundPlayer/PWC.PersistentData.LevelSecretSolveBroadcaster, or a feature-UI prefix) always takes priority over a co-occurring Lit* light-response component, which is incidental decoration, not the object's defining behaviour; only when NO such feature script is present (just Lit*/CShape/Spine-rig/PD*-marker components) is the object auxiliary_data. classification_breakdown below reflects the corrected counts; objects.jsonl rows were rewritten in place with updated category+rationale for every changed object."
+  ]
 }
