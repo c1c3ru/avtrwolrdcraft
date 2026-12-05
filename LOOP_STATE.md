@@ -1,9 +1,48 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
-## §10: NPCs Toddler/Baby de cena renderizados com o esqueleto do próprio kind (2026-12-04)
-- `NpcKinds` (Core) traduz o campo `kind` do `<chave>_npcs.json`; `InteriorRuntime.SpawnNpcs` cria um `AvatarGpuRuntime` por kind (`ConfigureAsNpcCapture`) só quando a cena tem NPC desse kind e o destrói depois; `CaptureLook` não recusa mais não-adultos. `Cat` (airport) continua fora, pulado com aviso.
-- Evidência (Unity real, não simulado): EditMode `NpcKindsTests` 4/4 + `AvatarCatalogDataTests`/`CatalogSearchTests` (9/9 no filtro); PlayMode `InteriorNpcPlayTests` 2/2 — as 15 capturas Toddler/Baby devolvem sprite e os NPCs adultos das 3 cenas de amostra seguem ok.
-- Pendente: conferência visual no aparelho dos 7 interiores (lote único de APK). Roupa de Toddler/Baby continua sem fonte (só cabelo/boca/sobrancelha).
+## CA "hardcoded" (DropAreaHandler) resolvida pelos BYTES de libil2cpp.so, sem Ghidra (2026-12-04)
+Pendência da seção 11, item 1, do plano de paridade (os 28 `DropAreaHandler` sem pasta, ver
+entradas de 2026-12-01). Desmontagem leve com capstone, só os métodos de cada classe (~1 s, sem OOM):
+`tools/recon_ca_droparea_bytes.py` lê `GetFolderName()` (corpo `ldr slot literal; bl init 0x1b886e8;
+ldr x0,[slot]; ret` - aceita só UM literal e nenhuma outra chamada), `GetSpineType()` (só
+`mov w0,#N; ret`), `GetAnimations()` (só `ldr x0,[x0,#off]; ret`, devolve o `_configs`) e emula os
+registradores/pilha do `.ctor` em cada `bl LevelCAConfig..ctor(10 args)` (0x212fd80): name (x1),
+folderNameOverride (x4), isNameFullAnimationName (w5), alternateIdleAnimation (x7), preAnimation/
+extraData (pilha). Qualquer outra forma = `Refused`, não palpite.
+- **28 de 28 resolvidos** (pasta + SpineType + configs), e **toda** animação lida dos bytes existe no
+  esqueleto real daquele SpineType (`out/avatar-spine-inventory.json` + `out/recon/species_spine`).
+  Ex.: `CatPuddle`→`Pool`@0x1f3a8a0, Cat(3), configs `Shower/Playing_In_Puddle`+`Food_Bowl/Bowl_Drinking`
+  (a pista "Water_Puddle" de 2026-12-01 estava errada); `PointUpTalking`→`Cashier`@0x1f59f6c, config
+  única `Point_Up_Talking` (confirma o achado "nomeia animação, não pasta"); `CEOOffice`→`General`;
+  `BusStation`→`Bus_Stop`; `DJTable`→`DJ_Console`; `FreeStyleCrowd`→`Audience`; `Podium`→`Podium`
+  com configs em `Sports_Field`/`Audience`; `KawaiiBear`→`Kawaii_Bear` com configs em
+  `General_Area`/`Shop_Display`. Tabela completa (vaddr, literal, slot GOT, bytes do corpo):
+  `out/recon/ca_dropareas/bytes_evidence.json` (comitado).
+- **Dos 10 "candidatos relaxando"**: 8 resolvidos; 3 pistas de nome estavam erradas (`BigAquarium` é
+  `Aquarium_Area`, não `Aquarium`; `SleepingToddler` é `Bed`, não `Sleeping`; `WrenchCafting` é
+  `Sitting_Floor`, não `Wrench`). **`PetInABox`/`DogInABox` NÃO promovidos**: pasta `In_A_Box`
+  provada (DogInABox herda GetFolderName do pai), mas `GetSpineType` depende do animal em runtime
+  (`ldr w8,[x0,#0x80]; cmp w8,#2 ... cinc` → Cat ou Dog) - recusado de propósito.
+- **Os 19 que já estavam `inferred` (casamento de nome) também foram lidos dos bytes: 5 estavam
+  ERRADOS** - `YogaMat` (era `Yoga_Mat` do cachorro; bytes: `Yoga_Exercises`, adulto), `BabyCarrier`
+  (`Baby_Stroller`), `MetalDetector` (`Metal_Detector_Gate`, configs `Movement_Cycles/Walk`),
+  `Barista` (`Coffee_Machine`), `Aquarium` (`Pet_General_Interactions`). Todos os 19 passaram a
+  `sourced` com o valor dos bytes.
+- `tools/export_scene_ca_instances.py`: `<chave>_ca.json` ganhou `sourcedFolders` (className,
+  folderName, spineType, configs[{name, folder, animation, alternateIdleAnimation?, extraData?}],
+  count, status `sourced`, evidence {vaddrs}); promove só se TODA config (e alternateIdle/
+  preAnimation) existe no esqueleto do SpineType lido; classe promovida sai de `inferredFolders`.
+  Reexportado nos 58: **334 (T035) + 1.004 (bytes) = 1.338 instâncias `sourced`** (era 334 sourced +
+  109 inferred = 443), 55 classes, 54 interiores; `inferredFolders` ficou vazio nos 58; `handlers`
+  (T035) idêntico ao anterior. Sobra sem resolução nos 58: `PetInABox`/`DogInABox` e as 2 classes
+  `PWC.Level.LevelActionOnAnimation`/`LevelAnimationDropAreaHandler` (fora da família LevelCA).
+- Testes: `tools/test_recon_ca_droparea_bytes.py` (13, precisa capstone + binário; ausente = falha;
+  negativos: slot do literal redirecionado, imediato do SpineType trocado, vaddr deslocado e literal
+  adulterado na evidência → `Refused`) + `tools/test_export_scene_ca_instances.py` (17, inclui os 28
+  reais e o efeito em `jellybean_street_ca.json`). Rodar com o venv do capstone:
+  `<venv>/bin/python -m unittest test_recon_ca_droparea_bytes test_export_scene_ca_instances` (em tools/).
+- Não mexi no C# (`SceneCAInstances` ainda só lê `handlers`; JsonUtility ignora o campo novo) nem rodei
+  Unity. Item 2 da seção 11 (ligar a animação de verdade) continua igual.
 
 ## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
 Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE
