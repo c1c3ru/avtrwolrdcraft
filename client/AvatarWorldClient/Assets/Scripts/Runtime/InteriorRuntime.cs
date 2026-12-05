@@ -53,7 +53,7 @@ namespace AvatarWorld.Runtime
             public List<NpcColor> colors = new List<NpcColor>();
             public List<NpcExtra> extras = new List<NpcExtra>();
         }
-        [Serializable] class NpcEntry { public int id; public float x, y; public NpcLook look; }
+        [Serializable] class NpcEntry { public int id; public float x, y; public string kind; public NpcLook look; }
         [Serializable] class NpcFile { public List<NpcEntry> npcs = new List<NpcEntry>(); }
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
@@ -190,11 +190,29 @@ namespace AvatarWorld.Runtime
             var root = new GameObject("NPCs").transform;
             root.SetParent(transform, false);
             int made = 0;
+            // Toddler/Baby (plano §10): um AvatarGpuRuntime por kind, criado so se a cena tiver NPC desse kind; "Cat" e afins ficam de fora.
+            var capturers = new Dictionary<AvatarKind, AvatarGpuRuntime> { [_avatar.Kind] = _avatar };
+            var kinds = new List<string>();
+            foreach (var npc in _npcs) kinds.Add(npc.kind);
+            foreach (var kind in NpcKinds.KindsNeeded(kinds))
+            {
+                if (capturers.ContainsKey(kind)) continue;
+                var capture = new GameObject("NpcCapture_" + kind);
+                capture.transform.SetParent(transform, false);
+                var runtime = capture.AddComponent<AvatarGpuRuntime>();
+                runtime.ConfigureAsNpcCapture(kind);
+                capturers[kind] = runtime;
+            }
+            float waited = 0f; // Start com erro (shader/atlas ausente) nunca fica pronto: nao travar a cena por isso
+            foreach (var c in capturers.Values)
+                while (c != null && !c.IsReady && waited < 30f) { waited += Time.unscaledDeltaTime; yield return null; }
             foreach (var npc in _npcs)
             {
                 if (_avatar == null) yield break;
+                if (!NpcKinds.TryParse(npc.kind, out var npcKind) || !capturers.TryGetValue(npcKind, out var capturer) || capturer == null || !capturer.IsReady)
+                { Debug.LogWarning("Interior: NPC " + npc.id + " kind " + npc.kind + " sem esqueleto"); continue; }
                 Sprite sprite = null;
-                try { sprite = _avatar.CaptureLook(ToAppearance(npc.look)); }
+                try { sprite = capturer.CaptureLook(ToAppearance(npc.look)); }
                 catch (Exception e) { Debug.LogWarning("Interior: NPC " + npc.id + " falhou: " + e.Message); }
                 if (sprite == null) { yield return null; continue; }
                 var go = new GameObject("NPC_" + npc.id);
@@ -207,6 +225,8 @@ namespace AvatarWorld.Runtime
                 made++;
                 yield return null;
             }
+            foreach (var c in capturers.Values)
+                if (c != null && c != _avatar) Destroy(c.gameObject); // os sprites ja foram capturados; esqueleto extra so ocupava memoria
             Debug.Log("Interior: " + made + "/" + _npcs.Count + " NPCs");
         }
 

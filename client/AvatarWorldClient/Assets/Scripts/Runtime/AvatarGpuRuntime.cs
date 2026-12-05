@@ -122,6 +122,20 @@ namespace AvatarWorld.Runtime
             _worldScale = scale;
         }
 
+        /// <summary>
+        /// Capturador de NPC de outro kind (Toddler/Baby): esqueleto do proprio kind, estado so em memoria (nao le nem grava save),
+        /// estacionado longe da camera. Serve so para CaptureLook.
+        /// </summary>
+        public void ConfigureAsNpcCapture(AvatarKind kind)
+        {
+            _playerState = PlayerState.CreateNew(0);
+            _playerState.Appearance = AvatarAppearance.CreateDefault(kind);
+            _useSharedState = true;
+            _embeddedWorldAvatar = true;
+            _worldPosition = new Vector3(0f, -1000f, 0f);
+            _worldScale = 1f;
+        }
+
         void Start()
         {
             Application.SetStackTraceLogType(LogType.Exception, StackTraceLogType.Full);
@@ -301,7 +315,7 @@ namespace AvatarWorld.Runtime
         /// </summary>
         public Sprite CaptureLook(AvatarAppearance look, int size = 256)
         {
-            if (!IsReady || look == null || _kind != AvatarKind.Adult) return null; // NPCs sao adultos; outro tipo = outro esqueleto
+            if (!IsReady || look == null) return null; // o look precisa ser do mesmo kind deste esqueleto (InteriorRuntime escolhe o capturador)
             var t = _skeletonAnimation.transform;
             var backup = Appearance.Clone();
             var position = t.position; var scale = t.localScale; float facing = _skeletonAnimation.Skeleton.ScaleX;
