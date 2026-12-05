@@ -1,0 +1,57 @@
+{
+  "task_id": "T015/SCENE/023-3d31644b9d0a30fe",
+  "title": "Varrer cena 23: Level_Mall_F1_L8",
+  "status": "ready_for_review",
+  "scene_name": "Level_Mall_F1_L8",
+  "build_index": 23,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Mall_F1_L8.unity",
+  "serialized_payload": "level23",
+  "acceptance_coverage": "Binding independently justified via Level-family membership, own/shared-catalog/cross-level PDPrefab authoring-path breakdown, a confirmed nested mall-floor sub-template (levels 23/27/32 sharing both mini-feature scripts and an identical Elevator scene_guid), and the known 202-scene LevelCamera template constant. Every one of the 1130 GameObjects classified by MonoBehaviour script signature with an explicit rationale; no sprite-export-only or bare name/index join used.",
+  "counts": {
+    "game_object_count": 1130,
+    "root_game_object_count": 55,
+    "component_instance_count": 5048,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 459,
+    "gameplay_ui": 98,
+    "ui_infrastructure": 363,
+    "auxiliary_data": 210,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Rule-based on 209 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010/011/014-019 (classify_023.py, adapted from the established pattern). PWC.LightSystem.Lit*/PWC.BackgroundSky classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start (a real feature script always overrides an incidental Lit* component; BackgroundSky's decompiled class was read and confirmed to only tween sky-gradient colors by time of day, matching the taxonomy's 'auxiliary_data (lighting/...)' wording) -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/PWC.BackgroundSky/CShapes.CShape/PD*-marker components. Bare CShapes.CShape-only and bare PD*-marker-only objects (no attached feature script) were classified ui_infrastructure, matching the majority of prior-task precedent for this specific edge case (a minor, non-safety-relevant classification nuance that varied slightly across tasks 010-019, unlike the LightSystem issue which was escalated and fixed retroactively).",
+  "finding": "Level_Mall_F1_L8 (SunriseHills town, build_index 23) is the largest aggregator of reusable mini-feature modules seen so far in this sub-sequence: a Game.Level.BarbershopMachine.LevelBarbershopMachine (the hair-styling minigame from T015/SCENE/010, shared with 4 other scenes), a Game.Level.LevelBallPitDropArea play area (shared with 4 other scenes), a Game.Level.LevelSkinRandomizerBooth (shared with 2 other scenes), a full beauty-counter contextual-animation set (makeup brush/lipstick/eyeshadow/browpen/blush/hair-curler/hair-dryer/hair-color-spray handlers), a cash-register checkout, and an Elevator_L8 plus a LevelCrossLevelSlide connecting to a second mall floor ('Level_Mall_F2_L9'/level9) -- confirmed by two robot-sign props physically placed in this scene but PDPrefab-authored for that other level. Crucially, levels 23/27/32 are confirmed (by matching script sets AND an identical Elevator PDSceneObject.scene_guid, not just a name coincidence) to share a genuine nested 'mall/arcade floor' sub-template inside the broader 225-scene 'Level' EmptyBase family -- a smaller-scale instance of the same copy-paste-template pattern already documented for the 202-scene LevelCamera constant. Unlike 6 of the previous 9 scenes (007/013/016/017/018/019), this scene was checked and confirmed to carry zero 'Secret' easter-egg system objects at all -- an explicit absence, not an unchecked gap, underscoring that the mechanic is pervasive across the game's real levels but not universal.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/023-3d31644b9d0a30fe/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/023-3d31644b9d0a30fe/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/023-3d31644b9d0a30fe/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/023-3d31644b9d0a30fe/result.json"
+  ],
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level23/scene-contract.json",
+      "sha256": "75117ee98bedd4434165c1da7ea5ebe92a374e48e9521a1a2f2761b842abf126"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level23/objects.jsonl",
+      "sha256": "c0e236ef94678740b2fb3e35294dccd741c71dafdebf398dcc4f51be39d4d139"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level23/result.json",
+      "sha256": "8a6e3bd2a07cb7160effe82d9a805a0f11527360ae12f5e2282baf9a13ea8a96"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of PWC.Level.LevelManager (225/253, Level-family membership).",
+    "grep-based cluster membership check of 4 mini-feature scripts (LevelCrossLevelSlide 5/253, LevelBallPitDropArea 5/253, LevelBarbershopMachine 5/253, LevelSkinRandomizerBooth 3/253); intersected the first two clusters by hand to confirm levels {23,27,32} are the common set.",
+    "zgrep of LevelCamera's scene_guid (resolves to the known 202/253 Level-family constant) and of Elevator_L8's scene_guid (resolves to exactly levels 23/27/32 -- a smaller, previously-undocumented nested-template constant) against PDSceneObject.jsonl.gz.",
+    "Classified every PDPrefab record's authoring path into own-scene (55), shared clothing-catalog (29) and makeup-catalog (14, not scene-specific), cross-level from Level_Mall_F2_L9 (2) and from Level_MiniBarbershop_Z1B5L1 (1, already catalogued in T015/SCENE/010).",
+    "zgrep-checked one own-authored prefab_guid against PrefabGuidPaths.jsonl.gz (resolved to exactly 1/253, consistent with the established prefab_guid vs. scene_guid two-namespace finding).",
+    "Read PWC.BackgroundSky.cs and PWC.GameUIElement.cs in cpp2il to resolve 2 classifier gaps (decorative sky-gradient tween -> auxiliary_data; generic IPointerDownHandler UI marker -> ui_infrastructure) instead of guessing.",
+    "Grepped this scene for any GameObject name containing 'secret' and for any Secret*-family component: zero matches, confirming (not assuming) the absence of the easter-egg mechanic in this scene.",
+    "Wrote classify_023.py (rule-based, 209 distinct script types); verified zero auxiliary_data objects carry a non-Lit/BackgroundSky/CShape/PD-marker script; independently recounted GameObjects/components and matched T042's cached totals exactly (1130 objects, 5048 components, 55 roots)."
+  ],
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-023) before marking done. A future task could diff level23/level27/level32's full objects.jsonl root-by-root (registered as unknown U3) to measure how much of the mall-floor layout is template-shared vs. scene-specific, and could re-read LevelElevator/LevelCrossLevelSlide field VALUES (not just the component list) across levels 9/23/27/32 to confirm the actual Floor1<->Floor2 navigation mechanism (registered as unknown U2)."
+}

@@ -1,0 +1,63 @@
+{
+  "task_id": "T015/SCENE/022-a123d48771878bc1",
+  "title": "Varrer cena 22: Level_Hatshop_L7",
+  "status": "evidence_ready",
+  "scene_name": "Level_Hatshop_L7",
+  "build_index": 22,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_Hatshop_L7.unity",
+  "serialized_payload": "level22",
+  "acceptance_coverage": {
+    "scene_contract_written": true,
+    "objects_jsonl_written": true,
+    "unknowns_jsonl_written": true,
+    "classification_applied_to_every_gameobject": true,
+    "cached_root_crosscheck_performed": true,
+    "component_totals_cross_checked_against_t042": true
+  },
+  "counts": {
+    "game_object_count": 680,
+    "root_game_object_count": 54,
+    "component_instance_count_total": 2646,
+    "distinct_monobehaviour_script_count": 157,
+    "serialized_pdprefab_component_count": 47,
+    "serialized_pdsceneobject_component_count": 118,
+    "unknown_record_count": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 187,
+    "gameplay_ui": 92,
+    "ui_infrastructure": 295,
+    "auxiliary_data": 106,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Rule-based classifier for this scene's 157-script vocabulary, reusing the Level-family ruleset established in 010/011/014/018/019 verbatim (no new prefixes needed). Applied the canonical LightSystem priority rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md) from the start: a real feature script always overrides a co-occurring Lit* light-response decoration; Lit*-plus-marker-only objects are auxiliary_data. Verified zero residual gaps in the ui_infrastructure fallback bucket.",
+  "finding": "Level_Hatshop_L7 (SunriseHills town, build_index 22) is a hat/accessory shop on the 'Level' EmptyBase scaffold. Hat stands and a mirror support a try-on mechanic (PWC.Level.LevelHangableClothingItem x36, LevelTwoStateHangHandler x36, Game.Level.ContextualAnimation.LevelCAClothingItemHandlerWithData x36); a card-machine checkout covers purchases. New mechanic for the T015/SCENE sub-sequence: a shoplifting/security system -- 'AlarmHandler' (Game.Level.CashRegister.LevelStoreAlarm, watches a drop area for an item leaving/entering without payment) paired with 'SecurityDropArea' (PWC.Level.LevelCharactersOnlyDropArea, a characters-only checkpoint gate) -- structurally confirmed via cpp2il but its exact gameplay consequence is an unknown (U2). Resolves 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects (extending the mechanic from T015/SCENE/007, 016, 018, 019): 'Hat_Stand_01_L7' is gated by PWC.Level.LevelLabelConditionsUnlockableObjectHandler (a label-matching item drop unlocks the stand and spawns a reward) and 'Card_Machine' reuses the same one-time card-scan event pattern as 018/019. A third object, 'Secret_Clue_02_L59', is physically present here but authored for level59 (Level_ShopBoulevard) and carries a brochure zoom/search clue-finding mechanic (PWC.Level.LevelZoomInItemHandler + Game.Level.ContextualAnimation.LevelCABrochureSearchItemHandler) rather than LevelSecretSolveBroadcaster itself -- this is the 'find the clue' leg of the same cross-level ShopBoulevard fetch-quest already confirmed with a 'deliver' leg in Fashionshop (018) and an unlock/display leg in Kawaiishop (019); Hatshop is now the 3rd confirmed participating shop. The LightSystem priority rule was applied from the start.",
+  "outputs": {
+    "scene_contract": "scene-contract.json",
+    "objects": "objects.jsonl",
+    "unknowns": "unknowns.jsonl"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level22/scene-contract.json",
+      "sha256": "8367aae4600bc63d6887b2544b4b2ed9c826ac3c265d43985a8a42674c7ca131"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level22/objects.jsonl",
+      "sha256": "ebf8d66fd48bee85e2b9cdfdc9e2fac2ebaa653ce71286acb71260b551674dba"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level22/result.json",
+      "sha256": "d9347d7801b2a6e526b81180de53bac29c50a45e3508b11e4f2b0768f66a31c0"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of the Level-family signature (225/253).",
+    "zgrep of Hat_Stand_01_L7's PDSceneObject.scene_guid (unique to this scene among the 253 packaged levels; its only other corpus hit is the prefab-asset baked default in resources.assets) and confirmation that this scene's LevelCamera/BackgroundPlanet sceneGuids match the already-established template constants (202/253, 200/253).",
+    "Read cpp2il source for Game.Level.CashRegister.LevelStoreAlarm, PWC.Level.LevelCharactersOnlyDropArea, PWC.Level.LevelLabelConditionsUnlockableObjectHandler, Game.Level.ContextualAnimation.LevelCABrochureSearchItemHandler and PWC.Level.LevelZoomInItemHandler to resolve the new security/alarm mechanic and both secret-trigger/clue mechanisms.",
+    "Traced the level59-authored PDPrefab record physically present in this scene to the 3rd shop participating in the cross-level ShopBoulevard fetch-quest chain already established in 018/019.",
+    "Reused the Level-family rule-based classifier verbatim (no new prefixes needed); manually verified zero unmatched scripts in the ui_infrastructure fallback bucket.",
+    "Independently recounted GameObjects/components and matched T042's cached totals exactly (680 objects, 2646 components)."
+  ],
+  "recommended_next_step": "Checkpoint to ready; a future dedicated task may want to (a) disassemble LevelStoreAlarm's native methods to confirm the alarm's actual consequence, and (b) map the full level59/ShopBoulevard cross-level fetch-quest graph now that 3 independent shops (018, 019, 022) are confirmed participants."
+}
