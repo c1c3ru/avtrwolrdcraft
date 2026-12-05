@@ -1,0 +1,57 @@
+{
+  "task_id": "T015/SCENE/245-20c01486cd7689d4",
+  "title": "Varrer cena 245: GDPR",
+  "status": "static_inventory_and_binding_corroboration_complete_binding_mechanism_proof_remains_corpus_wide_gap",
+  "scene_name": "GDPR",
+  "build_index": 245,
+  "scene_path": "Assets/PazuCore/Game/GDPR/Scenes/GDPR.unity",
+  "serialized_payload": "level245",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- corroborated by cross-corpus name uniqueness (GDPRManager found in exactly 1 of 253 cached levels) plus a new 1:1 field-to-GameObject correspondence check against decompiled GDPRManager.cs (8/8 serialized fields resolve to real objects/components in level245); the underlying levelN packaging-convention mechanism itself remains unproven locally and is a corpus-wide (254/254 scenes) limitation, not specific to this task",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 51,
+    "root_game_object_count": 4,
+    "component_instance_count": 171,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 6
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 1,
+    "gameplay_ui": 34,
+    "ui_infrastructure": 15,
+    "editor_only": 0,
+    "auxiliary_engine_structural": 1
+  },
+  "finding": "GDPR is a consent/privacy screen with a single controller (GDPRManager, PazuCore.GDPR) that owns a banner image, a content container, a CanvasScaler, and two orientation variants (White Border_PRT/LND) plus an avatar-mascot variant (AvatarContent, including an unidentified 'Pinkie' image) -- all inactive by default except the one matching the device's current orientation at runtime. Two full overlay dialogs (Terms_of_Use_Panel, Privacy_Policy_Panel), each with their own Canvas/CanvasGroup/GraphicRaycaster/ScrollRect/Close Button, are wired to GDPRManager.OnTermsOfUseClick()/OnPrivacyPolicyClick() by name. Acceptance is recorded in PlayerPrefs under 'PazuCore_GDPR_Did_User_Accept' (DidUseAcceptConditions()). This is a genuinely self-contained, simple compliance screen; no gameplay systems, no editor-only components, no persistence (PDPrefab/PDSceneObject) were found.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/245-20c01486cd7689d4/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/245-20c01486cd7689d4/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/245-20c01486cd7689d4/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/245-20c01486cd7689d4/result.json"
+  },
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level245/scene-contract.json",
+      "sha256": "613512b35861c8719aff3bae0a8951343f6771d9a58f97441ad3c276500d8346"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level245/objects.jsonl",
+      "sha256": "841d367ebb26b287c96d728b178fe7a931bc672a8ed156077b52e88ddb6ab9ab"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level245/result.json",
+      "sha256": "6bd952d64fdc35f6cc494a74ea33b1d99b8e3f31102d8b012a67ec42d5705405"
+    }
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep uniqueness check of 'GDPRManager' across all 253 cached level objects.jsonl files (exactly 1 match: level245).",
+    "Read and matched out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/GDPR/GDPRManager.cs's 8 serialized fields 1:1 against GameObjects/components actually present in level245 (Banner, Terms_of_Use_Panel, Privacy_Policy_Panel, Content, CanvasScaler, AvatarContent, White Border_PRT, White Border_LND).",
+    "Added per-GameObject gameplay_logic/gameplay_ui/ui_infrastructure/auxiliary classification for all 51 objects.",
+    "Independently recounted game_object_count/root_game_object_count/per-type component counts and confirmed exact match against T042's cached figures."
+  ],
+  "recommended_next_step": "If GDPRManager's exact show/hide and accept-flow logic is needed, it would require ARM64 disassembly of Awake()/EnableGDPR() in libil2cpp.so (not attempted here, same corpus-wide native-body gap as most MonoBehaviour methods). Not worth doing per-scene; better pursued as part of a dedicated T025-style handler-effects task if this screen's behaviour becomes load-bearing for the offline reconstruction."
+}
