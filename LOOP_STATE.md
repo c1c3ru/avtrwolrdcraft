@@ -765,6 +765,24 @@ Primeiro incremento sobre `docs/PLANO_PARIDADE_CENARIOS_2026-11-30.md` (aprovado
 - Cuidado para a próxima sessão: `tools/recon_interior_npcs.py` tem docstring desatualizada ("aparência NÃO está nos dados locais"); rodar o script sobrescreve `docs/RECON_INTERIOR_NPCS.md` e **apaga** a seção "Aparência e isOnPhone" (achado posterior, não reproduzido pelo script atual) se alguém commitar a regeneração sem revisar o diff antes. Eu reverti o doc antes de commitar.
 - Pendente (próximo ciclo, Fase 0 ainda): `tools/parity_scenarios.py` não decide por si só se o estado deve ser `review`/aceito — é só o harness; e os 44 itens faltando ainda não foram triados (design/ocultos/handler não decodificado, conforme Fase 3 do plano). Sem Unity, sem aparelho, sem device nesta sessão.
 
+## T034 fechado: `_ST` = Second Texture (antes bloqueado por RAM) + cliente pinta a arte — 2026-12-04
+Pedido: concluir as tarefas evitadas por falta de recurso do PC. Levantamento: a reextracao das 124 classes (T020) ja tinha
+sido resolvida por streaming (1,25 GB); o que restava preso por memoria era a decompilacao do `_st` (T034: Hopper/Ghidra OOM).
+A maquina agora tem 14 GiB + 11 GiB swap, mas nem foi preciso Ghidra:
+- `tools/recon_string_xrefs.py` (+ `test_recon_string_xrefs.py`, 7 testes): xrefs de literais/`typeof` e chamadores por
+  decodificacao direta de ADRP+LDR/B/BL (numpy), ~6 s e ~1,5 GB para o binario inteiro.
+- Resultado: `"_ST"` so e lido por `SUTSkinsWithSecondTextureMap.TryGetTemplateNameForSecondTextureSupport`
+  (`EndsWith("_ST")` -> `Replace("_ST","")`), chamado so por `SUTUtils.TryAddSkin`, que poe a textura como `_SecondTex`
+  com `USE_SECOND_TEXTURE`. Shader original `Custom/SkeletonMultiColor` extraido (UnityPy, 440 MB):
+  `lerp(principal tingida, second, second.a)`. Nao e sticker nem sombra. Detalhes em `out/recon/tasks/T034/ST_SUFFIX_FINDINGS.md`.
+- Cliente: `tools/avatar_second_textures.py` (+ teste) liga 179 pecas `_st` de 78 itens do manifesto (campo `second`,
+  179 PNG novos em `Resources/AvatarSpine/Clothing`). `PageTexel` (Runtime) faz a composicao; `AvatarGpuRuntime` assa
+  tinta+segunda textura na pagina quando a peca tem `second` (slot branco), inclusive extras de NPC.
+- Limite: tipo do handler de animacao por skin (mapas `*SkinsCAData`) segue desconhecido: os slots de `typeof` apontam
+  para `.data` de alta entropia que nao decodifica estaticamente.
+- Testes: Python 19/19 (novos + vizinhos); Unity EditMode **401/401** (`out/editmode_t034.xml`, 232 s, pico 6,4 GB de RSS:
+  nao caberia nos 7,1 GB antigos). Sem conferencia visual em aparelho/PlayMode ainda.
+
 ## Drops de roupa (ClothesDropGiftsWidget / GiftsWidget) — 2026-11-23
 O `ClothesDropDataMap` **nao estava bloqueado**: ja existia decodificado em `out/mb/PWC.Level.ClothesDropDataMap.jsonl.gz` (e os
 conjuntos em `PDTextBulkData`). Nao precisou de UnityPy nem de memoria.

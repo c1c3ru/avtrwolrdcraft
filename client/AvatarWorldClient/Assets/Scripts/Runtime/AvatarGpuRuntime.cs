@@ -27,7 +27,7 @@ namespace AvatarWorld.Runtime
     public sealed class AvatarGpuRuntime : MonoBehaviour
     {
         // skin: nome do skin do esqueleto quando difere de template (cabelo da frente: Hair_Front/N_Color); template sempre da a pagina.
-        [Serializable] class ManifestPiece { public string template; public string file; public string skin; public string role; }
+        [Serializable] class ManifestPiece { public string template; public string file; public string skin; public string role; public string second; }
 
         static string SkinOf(ManifestPiece piece) => string.IsNullOrEmpty(piece.skin) ? piece.template : piece.skin;
         [Serializable] class ManifestItem { public string id; public List<ManifestPiece> pieces; }
@@ -64,8 +64,8 @@ namespace AvatarWorld.Runtime
         Dictionary<string, Material> _materialByPage;
         readonly HashSet<string> _loadedClothingPages = new HashSet<string>();
         readonly Dictionary<string, string> _pageFileLoaded = new Dictionary<string, string>(); // pagina -> arquivo da textura atual
-        // Cor assada (Overlay) na textura atual da pagina; ausente = textura sem tinta. So crianca/bebe: o original mistura Overlay.
-        readonly Dictionary<string, Color> _pageOverlay = new Dictionary<string, Color>();
+        // O que foi assado na textura atual da pagina (tinta Overlay/Multiply + segunda textura "_ST"); ausente = textura crua.
+        readonly Dictionary<string, string> _pageBake = new Dictionary<string, string>();
         readonly Dictionary<string, Texture2D> _pageTextures = new Dictionary<string, Texture2D>();
         readonly Dictionary<string, bool> _available = new Dictionary<string, bool>();
         Texture2D _blank;
@@ -435,7 +435,7 @@ namespace AvatarWorld.Runtime
                 _materialByPage[page].mainTexture = _blank;
                 _pageTextures.Remove(page);
                 _pageFileLoaded.Remove(page);
-                _pageOverlay.Remove(page);
+                _pageBake.Remove(page);
             }
         }
 
@@ -492,21 +492,34 @@ namespace AvatarWorld.Runtime
             _skeletonAnimation.LateUpdate();
         }
 
-        void LoadItemTextures(ManifestItem item, Color? overlay = null)
+        void LoadItemTextures(ManifestItem item, PageTint tint = PageTint.None, Color color = default)
         {
             foreach (var piece in item.pieces)
             {
                 var pageName = piece.template.Substring("Templates/".Length);
-                bool hadOverlay = _pageOverlay.TryGetValue(pageName, out var oldOverlay);
-                bool sameOverlay = overlay.HasValue ? hadOverlay && oldOverlay == overlay.Value : !hadOverlay;
-                if (_pageFileLoaded.TryGetValue(pageName, out var loadedFile) && loadedFile == piece.file && sameOverlay) continue;
+                bool hasSecond = !string.IsNullOrEmpty(piece.second);
+                string bake = tint == PageTint.None && !hasSecond ? null : tint + "|" + (tint == PageTint.None ? "" : color.ToString()) + "|" + piece.second;
+                _pageBake.TryGetValue(pageName, out var oldBake);
+                if (_pageFileLoaded.TryGetValue(pageName, out var loadedFile) && loadedFile == piece.file && oldBake == bake) continue;
                 var resourceName = System.IO.Path.GetFileNameWithoutExtension(piece.file);
                 var source = Resources.Load<Texture2D>("AvatarSpine/Clothing/" + resourceName);
                 if (source == null) { Debug.LogError("AvatarGpuRuntime: textura de roupa ausente " + resourceName); continue; }
-                var texture = PremultipliedCopy(source, overlay);
+                Texture2D second = null;
+                if (hasSecond)
+                {
+                    second = Resources.Load<Texture2D>("AvatarSpine/Clothing/" + System.IO.Path.GetFileNameWithoutExtension(piece.second));
+                    if (second == null || second.width != source.width || second.height != source.height)
+                    {
+                        Debug.LogError("AvatarGpuRuntime: segunda textura ausente ou de outro tamanho " + piece.second);
+                        if (second != null) Resources.UnloadAsset(second);
+                        second = null;
+                    }
+                }
+                var texture = PremultipliedCopy(source, tint, color, second);
                 Resources.UnloadAsset(source);
+                if (second != null) Resources.UnloadAsset(second);
                 texture.name = pageName;
-                if (overlay.HasValue) _pageOverlay[pageName] = overlay.Value; else _pageOverlay.Remove(pageName);
+                if (bake != null) _pageBake[pageName] = bake; else _pageBake.Remove(pageName);
                 if (_pageTextures.TryGetValue(pageName, out var old) && old != null) Destroy(old);
                 _materialByPage[pageName].mainTexture = texture;
                 _pageTextures[pageName] = texture;
@@ -552,9 +565,12 @@ namespace AvatarWorld.Runtime
                 // crianca/bebe = Overlay (ColoringConfigs Single/Overlay), assado na textura da pagina.
                 bool colored = AvatarCatalog.IsColorItem(item.id);
                 var chosen = colored ? GeneralColor(Appearance.GetItemColor(AvatarCatalog.ColorKey(category.key))) : Color.white;
-                bool bake = colored && _kind != AvatarKind.Adult;
-                LoadItemTextures(item, bake ? chosen : (Color?)null);
-                var tint = colored && !bake ? chosen : Color.white;
+                // Segunda textura "_ST" (T034) nao recebe tinta: com ela, a cor do adulto tambem e assada na pagina
+                // (Multiply) e o slot fica branco, como no shader original (lerp(tingida, second, second.a)).
+                bool hasSecond = item.pieces.Exists(p => !string.IsNullOrEmpty(p.second));
+                var pageTint = !colored ? PageTint.None : _kind != AvatarKind.Adult ? PageTint.Overlay : hasSecond ? PageTint.Multiply : PageTint.None;
+                LoadItemTextures(item, pageTint, chosen);
+                var tint = colored && pageTint == PageTint.None ? chosen : Color.white;
                 foreach (var piece in item.pieces)
                     AddSkin(_skeletonData, skin, tints, SkinOf(piece), tint);
             }
@@ -563,8 +579,10 @@ namespace AvatarWorld.Runtime
                 foreach (var extra in Appearance.Extras)
                 {
                     if (extra == null || string.IsNullOrEmpty(extra.Id) || !_itemsById.TryGetValue(extra.Id, out var item)) continue; // um extra ruim nao derruba o NPC
-                    LoadItemTextures(item);
                     var tint = extra.Tint != null && extra.Tint.Length >= 3 ? new Color(extra.Tint[0], extra.Tint[1], extra.Tint[2], 1f) : Color.white;
+                    bool extraSecond = item.pieces.Exists(p => !string.IsNullOrEmpty(p.second));
+                    LoadItemTextures(item, extraSecond ? PageTint.Multiply : PageTint.None, tint);
+                    if (extraSecond) tint = Color.white;
                     foreach (var piece in item.pieces) AddSkin(_skeletonData, skin, tints, SkinOf(piece), tint);
                 }
 
@@ -647,24 +665,12 @@ namespace AvatarWorld.Runtime
         }
 
         // Overlay (base = textura, mistura = cor): escuro 2*b*t, claro 1-2*(1-b)*(1-t).
-        static float OverlayChannel(float b, float t) => b < 0.5f ? 2f * b * t : 1f - 2f * (1f - b) * (1f - t);
-
-        static Texture2D PremultipliedCopy(Texture2D source, Color? overlay = null)
+        static Texture2D PremultipliedCopy(Texture2D source, PageTint tint = PageTint.None, Color color = default, Texture2D second = null)
         {
             var pixels = source.GetPixels32();
+            var seconds = second != null ? second.GetPixels32() : null;
             for (int i = 0; i < pixels.Length; i++)
-            {
-                var p = pixels[i];
-                if (overlay.HasValue)
-                {
-                    var o = overlay.Value;
-                    p.r = (byte)Mathf.Clamp(Mathf.RoundToInt(OverlayChannel(p.r / 255f, o.r) * 255f), 0, 255);
-                    p.g = (byte)Mathf.Clamp(Mathf.RoundToInt(OverlayChannel(p.g / 255f, o.g) * 255f), 0, 255);
-                    p.b = (byte)Mathf.Clamp(Mathf.RoundToInt(OverlayChannel(p.b / 255f, o.b) * 255f), 0, 255);
-                }
-                float a = p.a / 255f;
-                pixels[i] = new Color32((byte)(p.r * a), (byte)(p.g * a), (byte)(p.b * a), p.a);
-            }
+                pixels[i] = PageTexel.Shade(pixels[i], tint, color, seconds != null, seconds != null ? seconds[i] : default);
             var copy = new Texture2D(source.width, source.height, TextureFormat.RGBA32, false);
             copy.SetPixels32(pixels);
             copy.Apply();
