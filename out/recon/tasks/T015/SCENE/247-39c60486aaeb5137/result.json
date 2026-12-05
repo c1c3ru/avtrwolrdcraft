@@ -1,0 +1,49 @@
+{
+  "task_id": "T015/SCENE/247-39c60486aaeb5137",
+  "title": "Varrer cena 247: LevelEditor_EmptyBase_Scene",
+  "status": "static_inventory_complete_binding_evidence_weaker_than_usual_shared_template",
+  "scene_name": "LevelEditor_EmptyBase_Scene",
+  "build_index": 247,
+  "scene_path": "Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_EmptyBase_Scene.unity",
+  "serialized_payload": "level247",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "partial_honest_downgrade -- the usual cross-corpus content-uniqueness method does not apply here (225/253 scenes share this exact template); the one content-based signal available is that level247 is the structural minimum (fewest GameObjects) among those 225 scenes, consistent with its own 'EmptyBase' name. This is a real, checked signal beyond a bare name/index join, but materially weaker than the per-scene uniqueness checks used for T015/SCENE/245 and /246; binding_status is correctly kept at the project baseline (INFERRED), not upgraded.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 356,
+    "root_game_object_count": 6,
+    "component_instance_count": 1104,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 24,
+    "gameplay_ui": 95,
+    "ui_infrastructure": 237,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "classification_method_detail": "356 objects span 87 distinct MonoBehaviour-script signatures. Each was classified by rule, in priority order: (1) known manager/singleton/physics-shape/persistence scripts (PWC.Level.LevelManager, LightManager, LightArea, BackgroundSky, PersistentDataManager, LevelCamera, DetachChildrenOnAwake, LevelWeatherManager+handler, LevelAchievementsPopup+handler, ScreenRecordingManager, LevelContextualAnimationItem/Menu, CShape/CShapeRaycaster, PDSceneObject, DeliveryTracking/Products/BusinessesManager) -> gameplay_logic (24 objects); (2) feature-specific UI scripts (Spine.Unity.*, PWC.LevelPhone.*, PWC.Level.Maker.*, PWC.UGC.*, PWC.AvatarSpeech.*, PWC.FTUE.*, PWC.BackButton, Store.Level.*, LevelZoomOutInButton, LevelCanvasUICurrencyViewerAnimator, localized/overlay TMP text, UnityEngine.UI.Text, PWC.GameUIElement) -> gameplay_ui (95 objects); (3) everything else (generic Unity UI/layout/raycast components or ScreenScripts.* with no feature script, or no script at all) -> ui_infrastructure (237 objects). Zero objects fell through unclassified; zero UnityEditor-namespace scripts found.",
+  "finding": "LevelEditor_EmptyBase_Scene is the master template every real gameplay level in this game is built on top of (225/253 BuildSettings scenes share its exact root structure). This task is the first point in the reconstruction project's static analysis where the in-game smartphone 'Phone' app system is fully inventoried in one place: Delivery, Vehicles, Contacts and Achievements apps, plus the level-maker's in-scene editing tools, a 7-item contextual-animation menu, an avatar-speech UI menu, a UGC item-delete confirmation, a weather manager with a boombox-anniversary handler, and a screen-recording manager -- none of which have appeared yet in the offline reconstruction's own client ('Fora desta etapa' / pending decisions in LOOP_STATE.md do not currently mention a Phone app, Delivery, or UGC-delete-confirmation feature). No editor-only components were found despite the scene's authoring path.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/247-39c60486aaeb5137/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/247-39c60486aaeb5137/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/247-39c60486aaeb5137/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/247-39c60486aaeb5137/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/scene-contract.json", "sha256": "d9806b848e40a05ceb0d4e85c02d5ef89d93ec772ea3cb1232ba6a5afa177709"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/objects.jsonl", "sha256": "c3842ee4adb50854713b2a31782ae92a8e09cc8a4895ede616a458bc10290133"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/result.json", "sha256": "61ad0239e58fed4db69d412b3b60976432d0962f02aa3901491d92189519bfb0"}
+  ],
+  "new_verification_performed_this_task": [
+    "Discovered via cross-corpus grep that this scene's content is a shared template (225/253 levels), not scene-unique -- an honest downgrade of the binding-corroboration method used in prior T015/SCENE tasks.",
+    "Computed level247's exact rank (1, the minimum) by game_object_count among those 225 template-sharing levels.",
+    "zgrep of both PDSceneObject.sceneGuid values against PrefabGuidPaths.jsonl.gz (both negative, consistent with T015/SCENE/246's finding).",
+    "Wrote and ran a rule-based classifier over all 356 objects' MonoBehaviour script signatures (87 distinct signatures), independently recounting and matching T042's cached object/component totals exactly (1104 components)."
+  ],
+  "recommended_next_step": "Given 225/253 scenes share this template, a future task could usefully diff a handful of 'full' gameplay levels (e.g. level8/the basketball court) against this EmptyBase to isolate exactly what each level adds on top -- that would also finally resolve whether the Phone/Delivery/Achievements apps are live, gated, or dead content in the current game version, which this single-scene inventory cannot determine alone."
+}

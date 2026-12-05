@@ -1,0 +1,98 @@
+{
+  "task_id": "T015/SCENE/247-39c60486aaeb5137",
+  "title": "Varrer cena 247: LevelEditor_EmptyBase_Scene",
+  "scene_name_candidate": "LevelEditor_EmptyBase_Scene",
+  "build_index_candidate": 247,
+  "serialized_payload": "level247",
+  "scene_path": "Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_EmptyBase_Scene.unity",
+  "binding_status": "INFERRED_build_index_convention_not_independently_verified",
+  "binding_status_note": "Kept at the project baseline level, NOT upgraded to CORROBORATED, because the cross-corpus-uniqueness method used for most other T015/SCENE subtasks does not apply here -- see binding_evidence below.",
+  "evidence_class": "STATIC_local_serialized_payload_inspection",
+  "source": {
+    "path": "UnityFS entry level247",
+    "sha256": "05d87eccc4df0dad294db7727277bdbb87abf16d1d8d298832dc78e25e646ac3",
+    "bytes": 176584,
+    "container": {
+      "path": "assets/split_UnityDataAssetPack.apk",
+      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
+      "member": "assets/bin/Data/datapack.unity3d",
+      "unityfs_version": 8,
+      "unity_version": "2022.3.70f1",
+      "player_version": "5.x.x",
+      "packaged_level_payload_count": 253,
+      "buildsettings_candidate_payload_count": 253
+    }
+  },
+  "binding_evidence": [
+    {
+      "signal": "buildsettings_position_and_count",
+      "detail": "out/navigation-map/scenes.json entry for build_index 247 states scene_path Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_EmptyBase_Scene.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
+      "reused_from_T042": true
+    },
+    {
+      "signal": "cross_corpus_name_uniqueness_NOT_APPLICABLE",
+      "detail": "A grep for 'PWC.LevelPhone.Phone' (and most other feature scripts in this scene) across all 253 cached level objects.jsonl returns 225 matches, not 1: this scene's LevelManager/LightSystem/LevelPhone/weather structure is a shared template reused by 225/253 BuildSettings scenes. The content-uniqueness corroboration method used for T015/SCENE/245 and /246 is therefore not available for this task (see unknowns.jsonl U1).",
+      "reused_from_T042": false,
+      "new_in_this_task": true
+    },
+    {
+      "signal": "structural_minimum_within_template_family",
+      "detail": "Among the 225 scenes sharing this exact template structure, level247 has the fewest GameObjects (356) -- an exact, independently-checked rank-1 minimum, not an approximation. This is consistent with the scene's own name ('EmptyBase'): every other scene built on this template adds its own gameplay content on top, so has strictly more objects. This is weaker than a true uniqueness proof but is a genuine, checkable content signal beyond a bare name/index join.",
+      "reused_from_T042": false,
+      "new_in_this_task": true
+    }
+  ],
+  "cached_root_crosscheck": {
+    "source": {
+      "path": "out/scene_roots.json",
+      "sha256": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da"
+    },
+    "cached_root_count": 6,
+    "extracted_root_count": 6,
+    "exact_match_by_game_object_id_name_and_transform_id": true,
+    "evidence_class": "STATIC_exact_root_tuple_crosscheck"
+  },
+  "serialized_pdprefab_component_count": 0,
+  "serialized_pdsceneobject_component_count": 2,
+  "serialized_pdsceneobject_detail": [
+    {"game_object": "LevelCamera", "sceneGuid": "1d1a193d-0dad-466f-9a88-25cfacaa79d6", "cross_referenced_against_PrefabGuidPaths": false, "cross_reference_result": "zero matches (zgrep)"},
+    {"game_object": "BackgroundPlanet", "sceneGuid": "3c550471-4621-4dea-887c-d2dc0cee465d", "cross_referenced_against_PrefabGuidPaths": false, "cross_reference_result": "zero matches (zgrep)"}
+  ],
+  "game_object_count": 356,
+  "root_game_object_count": 6,
+  "unity_component_type_counts": {
+    "AudioListener": 1, "Camera": 1, "Canvas": 1, "CanvasRenderer": 244,
+    "MeshFilter": 1, "MeshRenderer": 1, "MonoBehaviour": 495, "RectTransform": 343,
+    "SortingGroup": 1, "SpriteRenderer": 3, "Transform": 13
+  },
+  "component_instance_count_total": 1104,
+  "classification_method": "rule_based_on_monobehaviour_script_signature (87 distinct script-signatures across 356 objects; classified by script namespace/type priority rules, not individually hand-authored per object -- see tools/classify logic recorded in result.json new_verification_performed_this_task)",
+  "classification_breakdown_by_gameobject": {
+    "gameplay_logic": 24,
+    "gameplay_ui": 95,
+    "ui_infrastructure": 237,
+    "editor_only": 0,
+    "auxiliary_data": 0
+  },
+  "finding": "LevelEditor_EmptyBase_Scene is the master template every real gameplay 'level' scene in this game is built on top of (225/253 BuildSettings scenes share its exact LevelManager/LightSystem/weather/PersistentDataManager/LevelCamera/LevelCanvas/EventSystem root structure). It is the first place in this reconstruction project's static analysis where the in-game smartphone 'Phone' app system is fully inventoried: Delivery (DeliveryContent/DeliveryProductsManager/DeliveryBusinessesManager/DeliveryTrackingManager/DeliveryProgressBar/DeliveryOrderNowButton/DeliveryProductsBottomBar), Vehicles (VehicleContent/VehiclesAddButton/VehiclesCategoryButton/CheckIfVehicleAppIsLockedOnLevel), Contacts (ContactsContent/ContactsPage/ContactsCategoryButton/ContactsAddButton/ContactsArrow) and Achievements (AchievementsContent/PiggyBankToStoreIcon/LevelPazuCurrencyViewer) apps, plus the level-maker's own in-scene editing tools (LevelMakerRotationButton/LevelMakerItemDestroyButton/LevelMakerObjectSimpleOptionsMenu/LevelMakerItemsMenuIconForClaimAnimation), a contextual-animation menu+7 LevelContextualAnimationItem instances, an avatar-speech UI menu, a UGC item-delete confirmation message, a weather manager with a boombox-anniversary handler, and a screen-recording manager. No UnityEditor-namespace components were found anywhere in the 356 objects despite the scene's path implying an editor tool.",
+  "external_files_declared_by_scene": [
+    "globalgamemanagers.assets", "Library/unity default resources",
+    "resources.assets", "sharedassets5.assets", "sharedassets4.assets"
+  ],
+  "external_files_loaded_by_this_inspector": false,
+  "unresolved_record_count": 0,
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/scene-contract.json", "sha256": "d9806b848e40a05ceb0d4e85c02d5ef89d93ec772ea3cb1232ba6a5afa177709"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/objects.jsonl", "sha256": "c3842ee4adb50854713b2a31782ae92a8e09cc8a4895ede616a458bc10290133"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level247/result.json", "sha256": "61ad0239e58fed4db69d412b3b60976432d0962f02aa3901491d92189519bfb0"},
+    {"path": "out/navigation-map/scenes.json", "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of 'PWC.LevelPhone.Phone' across all 253 cached levels (225 matches -- discovered this is a shared template, not scene-unique content).",
+    "Computed game_object_count rank of level247 among the 225 template-sharing scenes: exact minimum (356, rank 1).",
+    "zgrep of both PDSceneObject.sceneGuid values against PrefabGuidPaths.jsonl.gz (confirmed negative for both, consistent with the same confirmed-negative finding in T015/SCENE/246).",
+    "Rule-based classification of all 356 GameObjects by their MonoBehaviour script-signature (87 distinct signatures), independently recounting game_object_count/root_game_object_count/component counts and confirming exact match against T042's cached figures (1104 total components)."
+  ],
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "scope": "GameObject/Transform/component inventory plus binding-evidence assessment (including the negative finding that content-uniqueness does not apply here) and rule-based classification; individual sprite/asset identities, exact in-game Phone-app/LevelMaker-tool/weather method behaviour, and the 'StartingPosition' object's consumer are not established (see unknowns.jsonl)."
+}
