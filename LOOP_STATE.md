@@ -1,52 +1,48 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
-## §12: música da cena tocando no cliente para as caixas ligadas no original (2026-12-04)
-- `Core/World/SceneMusic.cs` (regra pura: só `autoplay` + `track`), `InteriorRuntime.PlaySceneMusic`/`OnDestroy` (toca e restaura a anterior), `BackgroundMusic.CurrentTrack`.
-- Evidência (Unity 6000.6.6f1, real): EditMode `SceneMusicTests` 3/3; PlayMode `InteriorMusicPlayTests` 2/2 (`ballet` toca `Ballet_Loop` e volta `Audio/home_music` ao sair; `fancyrestaurant_t1z3`, caixa desligada, mantém a música).
-- Primeira tentativa não compilou: `AvatarWorld.Core` tem `noEngineReferences`, então o parse do JSON ficou no Runtime.
-- Pendente: tocar ao ligar a caixa (30 interiores) e o ciclo da farmácia; ouvir no aparelho.
-
-## D5 (música): a trilha de cada interior vem da caixa de som da própria cena - 44 de 58 com trilha única + 1 ciclo (2026-12-04)
-Continuação da seção 12 do plano (item 1: de onde vem a trilha dos 41 sem match). **Hipótese de
-zona/distrito descartada por desnecessária**: a trilha está serializada na própria cena.
-- **Varredura de evidência**: procurei os 174 nomes da categoria `Sound/Music/` em TODOS os dumps
-  `out/mb/*.jsonl.gz` (só leitura). Eles aparecem quase só em `_soundName` de
-  `PWC.Level.LevelToggleableAudio` (caixa de som/rádio/TV da cena, 235 instâncias) e família
-  (`LevelToggleableAudioItemHandler`, `LevelToggleableMultipleAudio`, `LevelMultiToggleableAudio`,
-  `Game.Level.LevelSimpleToggleableAudioStationaryItem`); fora isso `WorldManager` (temas do mapa),
-  `HomeManager._themeSoundName`, `LevelMusicRecord` (discos) e `LevelPlaySound` (clima).
-- **Comportamento confirmado na desmontagem** (`tools/recon_disasm.py`, capstone):
-  `LevelToggleableAudio.OnLevelPostInit` @0x22be448 → sem dado persistido (`_hasPersistentData`
-  @0x8c) chama `SyncSound` @0x22b7cb0: `_soundName` (@0x48) vazio → nada; `_isOn` (@0x28) → `PlaySound(_soundName)`
-  (virtual); senão `GameSoundPlayer.Stop`. Ou seja: **só toca sozinha ao entrar se `_isOn=1`**.
-  `LevelToggleableMultipleAudio.ToggleState` @0x22bfcf0 cicla `_soundNames[_currentIndex]` → `_soundName`
-  (que vem vazio: nada toca ao entrar). `LevelSimpleToggleableAudioStationaryItem.SetPersistentData`
-  @0x1ef69a4 só restaura sprite/partícula; som só por clique.
-- **"É música?" pela regra do jogo**: `PWCUtils.IsSoundNameMusic` (~0x2084c74) usa
-  `SoundManager.TryGetPathForClipName` e testa o literal `"Sound/Music/"` - mesma categoria que já
-  filtrávamos. Isso descarta caixas com efeito/TV (`Girls_Room_Dance_Carpet_Loop`, `Yoga_Studio_Loop`,
-  `Basketball_Court_Loop`, `Cabin_Loop` são `Sound/SFX/`).
-- **Mapa chave → cena**: linhas `// <prédio> -> levelN` do `InteriorCatalog.cs` (geradas pelo
-  `export_all_interiors.py`); o `_file` dos dumps usa a mesma numeração - os 17 matches antigos por
-  nome batem 17/17 com a caixa da cena (teste `test_speaker_never_contradicts_old_building_name_match`).
-- **Resultado (`<chave>_music.json`, agora com `source`/`level`/`autoplay`)**: 44 `level_speaker`
-  (14 tocam sozinhas ao entrar, 30 só quando o jogador liga a caixa) + 1 `level_speaker_cycle`
-  (`pharmacy_t1s2`: cicla `Doctor_Office_Loop_1/_2`, `track: null`) + 0 `building_name` (fallback
-  nunca foi preciso) + 13 `null`. `Daycare`/`Barbershop` deixaram de ser ambíguos: a caixa da cena diz
-  `Daycare_Loop` e `Barbershop_Loop`. Novos resolvidos ex.: `hospital_t1s4`→`Doctor_Office_Loop_1`,
-  `fancyrestaurant_t1z3`→`Italian_Restaurant_Loop`, `furniture_store_build_t1s5`→`Ikea_Loop`,
-  `sports_clothes_t1s2`→`Branding_Shoe_Shop_Loop`, `treetop_z2b3`→`Avatar_Maker_Loop` (item rádio).
-- **13 sem trilha, por motivo provado** (nenhuma caixa com trilha `Sound/Music/` na cena): casas
-  (`family_house_t1s1`, `mkr_modern_t1s1`, `mkr_kawaii_house_t1s1`, `luxury_build_t1s1`,
-  `natural_chich_t1s1` - só `LevelPlaySound` de clima `Main_Theme_Snow_Loop`/`Cold_Loop`/`Rain_Loop` e
-  item de clique), `office_build_t1s3` (level102: só ambiente), acampamento (`campsite_z2b1`,
-  `lake_z2b2` - toca-discos SFX, `talentshow_z2b4` - instrumentos, `cabin` - `Cabin_Loop` SFX),
-  `yoga_build_t1s3` (`Yoga_Studio_Loop` SFX), `basketball_t1s2` (`Basketball_Court_Loop` SFX),
-  `hiphop_build_t1s3` (só `LevelMusicRecord` de disco). Não investigado: se a música do mapa
-  (`WorldManager._BGMusicName`) continua tocando dentro dessas cenas.
-- Código: `tools/scene_speaker_music.py` (novo), `tools/export_scene_music.py` (lote dos 58, fallback por
-  nome mantido), `tools/test_scene_speaker_music.py` (18 testes, inclui negativos: clima, SFX, trilhas
-  conflitantes, dump ausente). 31/31 testes de música verdes (13 antigos + 18).
+## CA "hardcoded" (DropAreaHandler) resolvida pelos BYTES de libil2cpp.so, sem Ghidra (2026-12-04)
+Pendência da seção 11, item 1, do plano de paridade (os 28 `DropAreaHandler` sem pasta, ver
+entradas de 2026-12-01). Desmontagem leve com capstone, só os métodos de cada classe (~1 s, sem OOM):
+`tools/recon_ca_droparea_bytes.py` lê `GetFolderName()` (corpo `ldr slot literal; bl init 0x1b886e8;
+ldr x0,[slot]; ret` - aceita só UM literal e nenhuma outra chamada), `GetSpineType()` (só
+`mov w0,#N; ret`), `GetAnimations()` (só `ldr x0,[x0,#off]; ret`, devolve o `_configs`) e emula os
+registradores/pilha do `.ctor` em cada `bl LevelCAConfig..ctor(10 args)` (0x212fd80): name (x1),
+folderNameOverride (x4), isNameFullAnimationName (w5), alternateIdleAnimation (x7), preAnimation/
+extraData (pilha). Qualquer outra forma = `Refused`, não palpite.
+- **28 de 28 resolvidos** (pasta + SpineType + configs), e **toda** animação lida dos bytes existe no
+  esqueleto real daquele SpineType (`out/avatar-spine-inventory.json` + `out/recon/species_spine`).
+  Ex.: `CatPuddle`→`Pool`@0x1f3a8a0, Cat(3), configs `Shower/Playing_In_Puddle`+`Food_Bowl/Bowl_Drinking`
+  (a pista "Water_Puddle" de 2026-12-01 estava errada); `PointUpTalking`→`Cashier`@0x1f59f6c, config
+  única `Point_Up_Talking` (confirma o achado "nomeia animação, não pasta"); `CEOOffice`→`General`;
+  `BusStation`→`Bus_Stop`; `DJTable`→`DJ_Console`; `FreeStyleCrowd`→`Audience`; `Podium`→`Podium`
+  com configs em `Sports_Field`/`Audience`; `KawaiiBear`→`Kawaii_Bear` com configs em
+  `General_Area`/`Shop_Display`. Tabela completa (vaddr, literal, slot GOT, bytes do corpo):
+  `out/recon/ca_dropareas/bytes_evidence.json` (comitado).
+- **Dos 10 "candidatos relaxando"**: 8 resolvidos; 3 pistas de nome estavam erradas (`BigAquarium` é
+  `Aquarium_Area`, não `Aquarium`; `SleepingToddler` é `Bed`, não `Sleeping`; `WrenchCafting` é
+  `Sitting_Floor`, não `Wrench`). **`PetInABox`/`DogInABox` NÃO promovidos**: pasta `In_A_Box`
+  provada (DogInABox herda GetFolderName do pai), mas `GetSpineType` depende do animal em runtime
+  (`ldr w8,[x0,#0x80]; cmp w8,#2 ... cinc` → Cat ou Dog) - recusado de propósito.
+- **Os 19 que já estavam `inferred` (casamento de nome) também foram lidos dos bytes: 5 estavam
+  ERRADOS** - `YogaMat` (era `Yoga_Mat` do cachorro; bytes: `Yoga_Exercises`, adulto), `BabyCarrier`
+  (`Baby_Stroller`), `MetalDetector` (`Metal_Detector_Gate`, configs `Movement_Cycles/Walk`),
+  `Barista` (`Coffee_Machine`), `Aquarium` (`Pet_General_Interactions`). Todos os 19 passaram a
+  `sourced` com o valor dos bytes.
+- `tools/export_scene_ca_instances.py`: `<chave>_ca.json` ganhou `sourcedFolders` (className,
+  folderName, spineType, configs[{name, folder, animation, alternateIdleAnimation?, extraData?}],
+  count, status `sourced`, evidence {vaddrs}); promove só se TODA config (e alternateIdle/
+  preAnimation) existe no esqueleto do SpineType lido; classe promovida sai de `inferredFolders`.
+  Reexportado nos 58: **334 (T035) + 1.004 (bytes) = 1.338 instâncias `sourced`** (era 334 sourced +
+  109 inferred = 443), 55 classes, 54 interiores; `inferredFolders` ficou vazio nos 58; `handlers`
+  (T035) idêntico ao anterior. Sobra sem resolução nos 58: `PetInABox`/`DogInABox` e as 2 classes
+  `PWC.Level.LevelActionOnAnimation`/`LevelAnimationDropAreaHandler` (fora da família LevelCA).
+- Testes: `tools/test_recon_ca_droparea_bytes.py` (13, precisa capstone + binário; ausente = falha;
+  negativos: slot do literal redirecionado, imediato do SpineType trocado, vaddr deslocado e literal
+  adulterado na evidência → `Refused`) + `tools/test_export_scene_ca_instances.py` (17, inclui os 28
+  reais e o efeito em `jellybean_street_ca.json`). Rodar com o venv do capstone:
+  `<venv>/bin/python -m unittest test_recon_ca_droparea_bytes test_export_scene_ca_instances` (em tools/).
+- Não mexi no C# (`SceneCAInstances` ainda só lê `handlers`; JsonUtility ignora o campo novo) nem rodei
+  Unity. Item 2 da seção 11 (ligar a animação de verdade) continua igual.
 
 ## Pesquisa resolvida: os 4 ids "ausentes" existem em outros TextAssets + padrão CategoryType sem-barra (2026-12-03)
 Pedido do usuário: continuar as pendências de pesquisa leve achadas na varredura do LOOP_STATE

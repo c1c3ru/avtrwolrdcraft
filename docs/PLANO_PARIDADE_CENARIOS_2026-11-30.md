@@ -114,8 +114,18 @@ Investigação iniciada a pedido do usuário (ver seção 6, Fase 4). Sem desmon
 - **13 classes "`DropAreaHandler`" não são handler de CA nenhum** (herdam `MonoBehaviour` puro: destruir objeto, impedir segurar item, etc.) — identificadas e excluídas, não contam como pendência.
 - **28 handlers "hardcoded" (`DropAreaHandler`) continuam sem pasta resolvida**, mesmo depois de rodar os **14 esqueletos Spine reais** (adulto + Toddler/Baby/Cat/Dog/pássaro/peixe/hamster/lagarto/tartaruga/coelho/cobra/cavalo/vaca/galinha via `tools/skel_dump`, ~2.700 animações reais no total) com casamento exato E relaxado (1 palavra). Achado: pelo menos uma delas (`PointUpTalkingDropAreaHandler`) nomeia uma **animação**, não uma **pasta** — o próprio modelo "nome da classe = nome da pasta" não vale pra toda a família. Lista completa dos 28 e das pistas não confirmadas: `LOOP_STATE.md`, entradas de 2026-12-01 sobre CA.
 
-**O que falta pra esses 28 (e pra ligar a animação de verdade, não só mostrar a lista):**
-1. Desmontar `GetFolderName()`/`GetHandlerName()`/`GetSpineType()` de cada uma das 28 classes (ARM64, `libil2cpp.so`) — precisa de ambiente com mais memória livre do que esta máquina tem hoje, ou rodar fora de hora de pico.
+**Atualização 2026-12-04 — item 1 feito pelos bytes (capstone, sem Ghidra/OOM):** `tools/recon_ca_droparea_bytes.py`
+leu `GetFolderName()`/`GetSpineType()`/`GetAnimations()`/`.ctor` (configs `LevelCAConfig`) das classes:
+**os 28 resolvidos** (pasta + SpineType + configs, toda animação conferida no esqueleto real), mais 8 dos
+10 "candidatos relaxando" e os 19 antes `inferred` (5 desses estavam errados por nome, ex. `YogaMat` é
+`Yoga_Exercises`). `<chave>_ca.json` ganhou `sourcedFolders`; nos 58 interiores: **334 (T035) + 1.004
+(bytes) = 1.338 instâncias `sourced`**, `inferredFolders` vazio. Não promovidos: `PetInABox`/`DogInABox`
+(SpineType decidido em runtime pelo animal). Evidência: `out/recon/ca_dropareas/bytes_evidence.json`;
+detalhes em `LOOP_STATE.md` (2026-12-04). `GetHandlerName()` não é sobrescrito por nenhuma dessas classes
+(herda de `LevelCAHandlerBase`), então não entrou.
+
+**O que falta (pra ligar a animação de verdade, não só mostrar a lista):**
+1. ~~Desmontar `GetFolderName()`/`GetHandlerName()`/`GetSpineType()` das 28 classes~~ — feito em 2026-12-04 (acima).
 2. `SceneInteractionsScreen` hoje só informa; ligar de verdade precisa reconciliar `AvatarGpuRuntime` (usado no `InteriorRuntime`) com `CharacterDragController`/`PlayContextualAnimation` (de quem o mecanismo depende) - mesma pendência já registrada pra Fase 1.
 3. Posição exata de cada instância na cena ainda não está disponível (precisaria do datapack original extraído de novo).
 
@@ -221,3 +231,34 @@ quase idênticas, sem sprite individual - padrão clutter tipo talheres numa gav
 3. Implementar handlers reais pros itens que forem confirmados "deveria arrastar" (nenhum feito).
 
 Detalhes completos: `LOOP_STATE.md`, entrada de 2026-12-02 "D4 (classificação missing)".
+
+**Atualização 2026-12-04 - itens 1 e 2 FECHADOS (causa comprovada, contada por duas vias):**
+1. Exportador exato achado: `tools/export_interior.py` encadeia `tools/export_world_map.py --level`
+   (um row por `SpriteRenderer`; descarta em `:190-208` sprite não exportado, `m_Enabled` falso
+   (`:193`), hierarquia inativa - `m_IsActive` de todos os ancestrais (`:91-99`, `:197`) -, badge,
+   `Fashion_Drop`/`Iris` e qualquer nome com "night" (`:206`); **alfa/cor não filtra**, só copia
+   (`:209`); máscara/sorting layer não são lidos) -> `tools/build_interior_slice.py` (clima fora de
+   Clear/Rain/Snow `:52-53`, PNG ausente `:59`) -> `<chave>.json`. O arrastável vem de
+   `tools/mark_interior_items.py`, que **só marca o renderer do PRÓPRIO GameObject do LevelItem**
+   (`:6`, `:39`).
+2. Resultado item a item (`out/recon/missing_items_cause.json`, via 1 = JSONs do pipeline;
+   `out/recon/missing_items_cause_unitypy.json`, via 2 = binário da cena via UnityPy, lista de missing
+   recomputada por `grade_items`; as duas concordam 678/678):
+   - **662 `child_sprite_not_marked`**: o GameObject do LevelItem não tem `SpriteRenderer` próprio; o
+     sprite mora num filho (`Sprite`, `OrientedGameObject`, `Front`/`Back`...) que **já é desenhado** no
+     cliente, só não é marcado como arrastável.
+   - **15 `spine_only_not_marked`**: item desenhado só por Spine (tesouras, fita métrica, pêndulo,
+     `Lamp_16`); o esqueleto já está em `<chave>.json["animations"]["spines"]`, sem marca de item.
+   - **1 `own_sprite_dropped_by_night_filter`**: `Night_Cream_L17` (farmácia) - falso positivo da
+     heurística "night" de `export_world_map.py:206`.
+   - Zero renderer desabilitado/alfa 0/ancestral inativo como causa; zero `LevelItem.m_Enabled=0`.
+     91 itens têm filhos de estado alternativo ocultos (`__Open`, `Hanged`, `__Powder`...), mas todos
+     também têm um filho visível - não é a causa. Contraprova: os **2.159** itens não-missing têm
+     todos `SpriteRenderer` próprio (2.159 + 678 = 2.837 = soma dos contratos; explica o "2.159
+     arrastáveis" do plano mestre).
+   - Dos 419 "single": 408 filho / 10 Spine / 1 night. **A hipótese "oculto/condicional" está
+     REFUTADA**: é limitação do nosso `mark_interior_items.py`, não estado do original.
+3. **Continua aberto (próxima rodada):** os **678** ficam confirmados "deveria arrastar" (LevelItem
+   habilitado, ativo e visível no original). Correção sugerida: em `mark_interior_items.py`, marcar o
+   grupo de renderers dos descendentes do LevelItem (e o Spine), e tirar "night" do filtro de nome
+   para itens; precisa de handler no cliente que arraste um GRUPO de renderers. Nada disso feito.

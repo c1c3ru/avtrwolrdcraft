@@ -23,6 +23,11 @@ fora do renderer do cliente não foi confirmada (precisaria achar e ler o export
 jogo - só 8/678 (1,2%) batem, então está REFUTADA como explicação geral (só explica casos pontuais
 e temáticos - cofre, crachá de polícia, álbum de selo, medidor de pressão -, não a maioria). A
 causa dos outros 670 continua desconhecida.
+
+ATUALIZAÇÃO 2026-12-04: causa comprovada pros 678 em tools/classify_missing_items_cause.py (+ via
+independente tools/verify_missing_items_cause_unitypy.py): 662 têm o sprite num GameObject FILHO e
+tools/mark_interior_items.py só marca o renderer do próprio GameObject do LevelItem; 15 são só Spine;
+1 cai na heurística "night" de export_world_map.py. A hipótese "oculto/condicional" está refutada.
 """
 from __future__ import annotations
 
