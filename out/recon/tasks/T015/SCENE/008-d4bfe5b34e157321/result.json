@@ -1,0 +1,50 @@
+{
+  "task_id": "T015/SCENE/008-d4bfe5b34e157321",
+  "title": "Varrer cena 8: Level_MiniBasketball_L1",
+  "status": "static_inventory_complete_strongest_binding_evidence_so_far",
+  "scene_name": "Level_MiniBasketball_L1",
+  "build_index": 8,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_MiniBasketball_L1.unity",
+  "serialized_payload": "level8",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- strongest evidence in the T015/SCENE sequence: 12 of 22 PDPrefab resource paths embedded in the payload literally spell out 'Level_MiniBasketball_L1', a direct literal match rather than an inferred signal. Corroborated further by cross-corpus uniqueness of distinctive object names (RightBasketballHoop, Scoreboard_Z1B3L1 unique in 253 scenes) and scene-specific (not template-constant) PDSceneObject.sceneGuid values.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 517,
+    "root_game_object_count": 56,
+    "component_instance_count": 1883,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 134,
+    "gameplay_ui": 100,
+    "ui_infrastructure": 274,
+    "editor_only": 0,
+    "auxiliary_data": 9
+  },
+  "classification_method_detail": "First populated real level in the T015/SCENE sequence (517 objects, 154 distinct MonoBehaviour script types). Extended the Level-EmptyBase ruleset from T015/SCENE/245-248: known managers/singletons/physics-shape/persistence-marker scripts -> gameplay_logic (exact match, as before); Phone/LevelMaker/UGC/AvatarSpeech/FTUE/Store chrome -> gameplay_ui (prefix match, as before); NEW -- any remaining PWC.Level.*/Game.Level.* script (placed furniture/prop interaction: drop areas, hangable/craftable/eatable/fillable/drinkable item handlers, basketball-system components, weather-reactive contextual-animation handlers) defaults to gameplay_logic; NEW -- a PWC.LightSystem.* per-object renderer with no other script defaults to auxiliary_data (9 objects: decorative lighting-only sprites/particles). Zero objects unclassified; zero UnityEditor-namespace scripts; component total (1883) matches T042's cached figure exactly.",
+  "finding": "First genuinely populated gameplay level inventoried in this sequence (built on the same 'Level EmptyBase' scaffold as T015/SCENE/247, confirmed by an exact LevelCanvas size match of 342). Catalogues, for the first time in this project's static analysis, the full placed-furniture/interaction-script family (craftable/eatable/drinkable/fillable/hangable items, weather-reactive puddle/fountain contextual-animation handlers for 4 animal species, a BasketballSystem.* minigame layer with a scoreboard and hoops) plus a hidden 'MascotMergeSecret' object and a recipe-secrets listener hinting at an undocumented secret mechanic. Also resolves an ambiguity open since T015/SCENE/246: PrefabGuidPaths IS a valid lookup table, but for PDPrefab.prefab_guid (prefab-resource GUIDs), not PDSceneObject.scene_guid (scene-instance GUIDs) -- a different GUID namespace, which is why every earlier PDSceneObject lookup against it came back empty.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level8/scene-contract.json", "sha256": "039a485e077e4de16a98a321b6e1fa197ca9b347cbd7a3b029fe8df3f1d3f0b0"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level8/objects.jsonl", "sha256": "4302f9fee2f8e1d21e1f80e4a8bea2dc24340df79f7f9d85163280423c922a7a"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level8/result.json", "sha256": "558ff10a79721d13aaf99f1a407a870be7e80aee38cca094b7a33c5348451df0"}
+  ],
+  "new_verification_performed_this_task": [
+    "Found 12 of 22 PDPrefab resource paths literally contain 'Level_MiniBasketball_L1' -- a direct literal binding signal, strongest found so far.",
+    "Cross-corpus grep uniqueness on 4 distinctive level-specific names.",
+    "zgrep spot-check showing PDSceneObject.sceneGuid here is scene-specific (unlike template constants in 247-249).",
+    "zgrep confirming PDPrefab.prefab_guid resolves against PrefabGuidPaths, clarifying that table's real scope project-wide.",
+    "Wrote and ran an extended rule-based classifier for populated-level furniture/interaction scripts; independently matched T042's cached totals exactly."
+  ],
+  "recommended_next_step": "This scene is the natural candidate for the Level-EmptyBase diff recommended in T015/SCENE/247's result.json (comparing a populated level against the bare template) -- a future task could subtract this scene's objects.jsonl against level247's to produce an explicit 'what every level adds' delta."
+}

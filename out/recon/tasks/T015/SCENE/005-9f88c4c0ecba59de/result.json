@@ -1,0 +1,48 @@
+{
+  "task_id": "T015/SCENE/005-9f88c4c0ecba59de",
+  "title": "Varrer cena 5: Level_GirlsLivingRoom_Z1B1L1",
+  "status": "static_inventory_complete_first_real_gameplay_room_in_series",
+  "scene_name": "Level_GirlsLivingRoom_Z1B1L1",
+  "build_index": 5,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_GirlsLivingRoom_Z1B1L1.unity",
+  "serialized_payload": "level5",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- 3 Z1B1L1-suffixed GameObject names and 'LevelCat_Orange' are each unique across all 253 cached levels; a sample of 3 PDSceneObject.sceneGuid values are each scene-unique (unlike the template families' shared constants), consistent with real per-placement furniture identities.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 1248,
+    "root_game_object_count": 35,
+    "component_instance_count": 5735,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 753,
+    "gameplay_ui": 96,
+    "ui_infrastructure": 322,
+    "editor_only": 0,
+    "auxiliary_data": 77
+  },
+  "classification_method_detail": "1248 objects span 286 distinct MonoBehaviour-script signatures, the richest vocabulary in this task family so far. A new rule-based classifier extends the Level-template ruleset (T015/SCENE/247/248): known managers/singletons/persistence-markers -> gameplay_logic (exact set, unchanged); UI-specific prefixes (PWC.LevelPhone., PWC.Level.Maker., Store.Level., PWC.UGC., PWC.AvatarSpeech., PWC.FTUE., Spine.Unity., TMPro., etc.) -> gameplay_ui, checked BEFORE a new broad PWC.Level./Game.Level. furniture/item-interaction prefix bucket -> gameplay_logic (the room's core drop-area/spawn/tag/orientation/sound/contextual-animation handler vocabulary); 4 per-object lighting-response scripts (LitSpriteRenderer/LitParticleSystem/LightSource/LitSpine) -> auxiliary_data, honoring the taxonomy's own 'lighting' criterion at scale for the first time; Spine.Unity.SkeletonAnimation deliberately reclassified gameplay_logic here (animates real entities -- a cat, a door -- not UI chrome as in the template family), with the divergence documented rather than silently applied. A sanity pass caught 2 scripts left in the generic bucket (PWC.DragThresholdFixer, Spine.Unity.SkeletonGraphic) and gave each its own rationale. Final generic ui_infrastructure bucket contains only genuinely generic Unity UI/layout/raycast/EventSystem components. Component count (5735) matches T042's cached figures exactly.",
+  "finding": "First real, fully-furnished gameplay room inventoried in this task family (T015/SCENE/245-253 were all authoring templates or standalone screens). Built on the same 'Level' EmptyBase scaffold as T015/SCENE/247 (LevelCanvas size 342 matches exactly), with 828 of 1248 objects under a single 'Sections' root holding the room's actual decor. Confirms the full furniture-interaction system design: drop areas, spawners, tag/orientation/sound handlers, a rich contextual-animation layer keyed to specific item types (cooking knife, fork, spoon, candle, vinyl, pillow, animal bowl, book, fountain variants for dog/cat/toddler), a cat character, a 10-instance puddle-cleaning chore mechanic, a SecretHunt object, and 4 seasonal store-pack spawn markers (Birthday/Halloween/Costumes1-3) whose live/gated status is not established statically. Lighting is used extensively (386 lighting-response components), the first scene large enough to exercise the auxiliary_data taxonomy bucket's lighting criterion at real scale. No editor-only components found.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/005-9f88c4c0ecba59de/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/005-9f88c4c0ecba59de/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/005-9f88c4c0ecba59de/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/005-9f88c4c0ecba59de/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level5/scene-contract.json", "sha256": "3feeaa8852cb75046c4040ab0c71743edacf39a4c8dc995f953634a5263cbd36"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level5/objects.jsonl", "sha256": "dcfff61fc703735040832a7677bb3695045ad899467fb67391676fb63274a63b"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level5/result.json", "sha256": "1b80396613eac39d645edf88fc5a8d999db19499ce9fa62d11a8768c00ac6018"}
+  ],
+  "new_verification_performed_this_task": [
+    "Cross-corpus grep of 3 Z1B1L1-suffixed names and 'LevelCat_Orange': each unique across all 253 cached levels, confirming real distinct authorship.",
+    "Sampled 3 of 496 PDSceneObject.sceneGuid values: each scene-unique in the full corpus and absent from PrefabGuidPaths -- the opposite pattern from the template families' shared constants, a new corroboration signal specific to real levels.",
+    "Wrote and ran a new rule-based classifier extending the Level-template ruleset for the furniture/item-interaction vocabulary and a lighting auxiliary_data bucket; caught and fixed 2 scripts a first pass left generic, each with documented rationale; independently recounted and matched T042's cached totals exactly (5735 components)."
+  ],
+  "recommended_next_step": "A dedicated furniture-catalog task could walk the 'Sections' subtree (828 objects) and cross-reference PDPrefab prefab paths to name each piece of decor individually -- this task classified every object by script signature as required but did not itemize the catalog."
+}

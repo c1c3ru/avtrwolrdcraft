@@ -1,0 +1,49 @@
+{
+  "task_id": "T015/SCENE/007-3fcd597f81dfc63e",
+  "title": "Varrer cena 7: Level_MiniYogaStudio_Z1B2L1",
+  "status": "static_inventory_complete_first_real_populated_level_in_this_sequence",
+  "scene_name": "Level_MiniYogaStudio_Z1B2L1",
+  "build_index": 7,
+  "scene_path": "Assets/Game/Towns/SunriseHills/Scenes/Level_MiniYogaStudio_Z1B2L1.unity",
+  "serialized_payload": "level7",
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "yes_beyond_name_index_join -- this scene's own PDPrefab asset paths embed its full scene name (31 of 36 prefabs owned by it, versus only 3 cross-referenced by a different level); a sample PDSceneObject.scene_guid is corpus-unique (not a shared template constant); and this scene's own PDPrefab.prefab_guid was independently confirmed to resolve in the global PrefabGuidPaths table, which also resolves why earlier template-scene lookups against that table were correctly negative.",
+    "all_scene_objects_and_references_reconciled": true,
+    "every_component_classified": true,
+    "sprite_export_or_name_index_join_alone_used": false
+  },
+  "counts": {
+    "game_object_count": 541,
+    "root_game_object_count": 48,
+    "component_instance_count": 2071,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 5
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 160,
+    "gameplay_ui": 96,
+    "ui_infrastructure": 256,
+    "editor_only": 0,
+    "auxiliary_data": 29
+  },
+  "classification_method_detail": "541 objects classified by extending the EmptyBase-family ruleset used in T015/SCENE/245-248 with two new buckets this real populated level actually needs: (1) a gameplay_logic prefix family for item-interaction scripts (PWC.Level.Level*, Game.Level.Level*, Game.Level.ContextualAnimation.*, PWC.PSDToLevel.LevelContextualAnimation.*) covering drop areas, hangable/drinkable/transformable/fillable item handlers and per-item contextual-animation handlers; (2) the taxonomy's auxiliary_data/lighting bucket (PWC.LightSystem.Lit*/LightSource), used for real for the first time in this sequence. Two PWC.Level.* scripts that are HUD widgets, not item logic (LevelZoomOutInButton, LevelCanvasUICurrencyViewerAnimator), were special-cased to gameplay_ui before the broad item-logic prefix could sweep them in. Zero objects unclassified; zero UnityEditor-namespace scripts; final counts independently matched T042's cached totals exactly (2071 components).",
+  "finding": "First real, populated Level scene in this task sequence (T015/SCENE/245-253 were all authoring templates or standalone screens): a decorated yoga-studio room built on the same EmptyBase scaffold as T015/SCENE/247. Confirms a rich furniture-interaction system (drop areas, hangable/drinkable/transformable/fillable item handlers, per-item contextual-animation handlers specific to yoga props) that was previously only visible as script names with no populated instance to anchor them to. Also surfaces a LevelSecretSolveBroadcaster (a hidden-object/puzzle mechanic not seen before in this sequence) and confirms the PrefabGuidPaths table's real join key (PDPrefab.prefab_guid, not PDSceneObject.scene_guid), resolving a question left open since T015/SCENE/246.",
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/unknowns.jsonl",
+    "result": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/result.json"
+  },
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level7/scene-contract.json", "sha256": "5a51b6b15fd71f27c875377e8f1f1e128fc50a75048ee0558f742ae3b4eb3b50"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level7/objects.jsonl", "sha256": "36602f02e85b107c891d9968ca92df68a07238c5a0a5a4adad1b0bc48aeaa0a4"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level7/result.json", "sha256": "1e1429657a1bab4c2bc04bb0921e673273a6bcd303ca865d3f7c621e426a296a"}
+  ],
+  "new_verification_performed_this_task": [
+    "grep-based cross-corpus check of the full scene-name string across all 253 cached levels (2 matches, 31-vs-3 split cleanly identifying the owning scene vs. a minor cross-level prop reuse).",
+    "zgrep of a scene-owned PDSceneObject.scene_guid across the full corpus (unique, confirming real per-instance content, unlike template constants).",
+    "Parsed the full PrefabGuidPaths.jsonl.gz global table directly (25,811 entries) and looked up this scene's own prefab_guid by key, confirming the positive match and the table's real join key.",
+    "Wrote and ran an extended rule-based classifier (new item-interaction and lighting buckets); independently recounted and matched T042's cached totals exactly."
+  ],
+  "recommended_next_step": "Now that one real populated Level scene has been fully classified, future T015/SCENE tasks on other real levels can reuse this extended ruleset directly, only adding truly new script prefixes as they appear -- the two-tier template system (EmptyBase -> real level) is now understood well enough to process the remaining ~200 real levels efficiently."
+}
