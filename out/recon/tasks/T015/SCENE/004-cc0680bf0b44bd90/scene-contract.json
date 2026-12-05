@@ -1,0 +1,108 @@
+{
+  "task_id": "T015/SCENE/004-cc0680bf0b44bd90",
+  "scene_name": "World",
+  "build_index": 4,
+  "scene_path": "Assets/Game/General/Scenes/World.unity",
+  "serialized_candidate": "level4",
+  "serialized_binding_status": "INDEPENDENTLY_CORROBORATED_by_content_not_fully_rederived_from_raw_bytes",
+  "binding_question_1_answer": "Partially re-verified, not fully re-derived from raw bytes by this task. The build_index(4)->'Assets/Game/General/Scenes/World.unity' pairing comes from BuildSettings read directly out of the base APK (out/navigation-map/scenes.json, sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, verified to match the live file at claim time; method documented in docs/REA_NAVIGATION_MAPPING_2026-11-01.md and out/recon/tasks/T042/scene-child-index.json, which cite BuildSettings read from assets/bin/Data/data.unity3d, 254 scene_path entries). This task could not re-parse that BuildSettings object itself from raw bytes (UnityPy load of the small 16MB out/assets/avatar-base-data.unity3d was blocked by the session's own auto-mode permission classifier as a destructive/unwanted action; no attempt was made on the 1.3GB datapack, per the memory-budget instruction). What this task DID newly verify is the second hop that prior sessions explicitly left open ('Vincular independentemente scene path <-> arquivo serializado' -- an open TODO item in docs/REA_NAVIGATION_MAPPING_2026-11-01.md): that the AssetBundle file conventionally named 'level4' really is the content of the World scene, via converging CONTENT evidence (below), not just the levelN-equals-build-index naming convention.",
+  "independent_binding_evidence": [
+    {
+      "signal": "build_order_placement",
+      "detail": "scenes.json build indices 0-2 are engine boot scenes (PazuCore PreStart/Start/CompanySplash), 3 is Home.unity, 4 is the candidate (World.unity), and 5+ are individual town 'Level_<Name>_Z#B#L#.unity' destination scenes (e.g. index 5 Level_GirlsLivingRoom_Z1B1L1, index 9 Level_Supermarket_Z1B4L1). This placement matches the expected Home -> World(hub) -> individual destination Level_* navigation structure."
+    },
+    {
+      "signal": "building_to_destination_exact_name_crossref",
+      "detail": "level4 contains 59 PWC.World.Buildings.WorldBuilding components and 52 WorldBuildingLevel components. A prior independent pass (docs/REA_NAVIGATION_MAPPING_2026-11-01.md) resolved every WorldBuilding._defaultLevelType enum value to a unique, exact-name match against a real BuildSettings scene path of the form 'Level_<LevelType>.unity' elsewhere in the 254-scene list, with the MonoBehaviour->GameObject reference chain re-checked against the extracted file (115/115 buildings across all 6 locally-cached world-type scenes, 59 of them in level4, zero conflicts/cycles). This is a hub-to-leaf structural relationship consistent with level4 being the overworld map, not a themed destination."
+    },
+    {
+      "signal": "zone_building_naming_correlation",
+      "detail": "GameObject names inside level4 use the same Zone#Building# codes as real destination scene paths, e.g. the level4 GameObject 'Supermarket_Z1B4' matches build index 9's 'Assets/Game/Towns/SunriseHills/Scenes/Level_Supermarket_Z1B4L1.unity'. This direct string correlation between a World-map building icon's name and its destination level's own path is exactly the pairing an overworld hub scene needs, and is unlikely to arise from the levelN naming convention alone."
+    },
+    {
+      "signal": "scale_and_role_fit_vs_sibling_world_type_scenes",
+      "detail": "Among the 6 locally-cached world-type map scenes (level4/World, level69/Vacation, level103/StarDustCity, level229/Countryside, level230/SnowyMountain, level231/College), level4 holds by far the largest share of buildings (59/115, ~51%) and level entries (52/101, ~51%), and its serialized background-music reference is 'Main_Theme_Loop' (a generic/default cue), while every other candidate carries a bespoke location theme name (Vacation_Theme_Loop, LA_Theme_Loop, Countryside_Theme_Loop, Snowy_Mountain_Theme_Loop, College_Theme_Loop). This is consistent with level4 being the single default hub rather than one of the themed destination maps."
+    }
+  ],
+  "evidence_explicitly_rejected_as_non_distinguishing": [
+    "GameObjects literally named WorldManager/WorldCamera/WorldCanvas/'World_ShopButton World1'/'World_ShopButton StarterPack': present with identical names in all 6 world-type scenes checked, so they do not distinguish level4 from its siblings (see unknowns.jsonl U002).",
+    "Sprite/prop name tokens such as 'WS1'..'WS4' inside level4 are internal sub-zone tags within the same scene, not an external corroboration of the BuildSettings build index."
+  ],
+  "source_files": {
+    "reused_cached_extraction": {
+      "scene_contract": "out/recon/tasks/T042/scene-contracts/level4/scene-contract.json",
+      "objects": "out/recon/tasks/T042/scene-contracts/level4/objects.jsonl",
+      "cached_roots": "out/recon/tasks/T042/scene-contracts/level4/cached-roots.jsonl",
+      "sha256": {
+        "scene-contract.json": "69438c52d3456236ec80a7eb86021f6a3e1d6344b4be6bd5fde7c10c7c635119",
+        "objects.jsonl": "c75f0634fee783e2efc53f16a2e7b9b13092ab69c445ed6374f6e2046d4420f0",
+        "cached-roots.jsonl": "7c949e9ac3fbb6994e2c6e02da665a853c9f37f25941e4a0786ce5dbea36c249"
+      },
+      "note": "Reused verbatim as the structural source (game_object_count 2153, root_game_object_count 661, cached_root_crosscheck exact_match_by_game_object_id_name_and_transform_id=true, unresolved_record_count 0). This task adds per-component gameplay/editor/auxiliary classification and the independent binding corroboration above; it does not re-extract the payload."
+    },
+    "scenes_index": {
+      "path": "out/navigation-map/scenes.json",
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+    },
+    "baseline": {
+      "path": "reports/recon/baseline.json",
+      "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b"
+    }
+  },
+  "component_classification": {
+    "method": "Per-component rule: native Unity engine types (Transform, Camera, AudioListener, Canvas, CanvasGroup, CanvasRenderer, RectTransform, MeshFilter, MeshRenderer, SpriteMask, SortingGroup, SpriteRenderer, PolygonCollider2D) are classified 'auxiliary' (structural/rendering engine primitives, not scene-specific logic). MonoBehaviour components are classified by their qualified C# type: PWC.World.*/PWC.WorldReset.*/Game.World.*/Game.Store.*/world-navigation and world-decor-weather classes are 'gameplay'; PWC.Level.Maker.*/PWC.UGC.*/PWC.QA.* in-game level-authoring and UGC-editing classes are 'editor'; everything else (PazuCore.*, ScreenScripts.*, PWC.LightSystem.*, PWC.WobbleEffect.*, CShapes.*, UnityEngine.UI.*, TMPro.*, Spine.Unity.*, UnityEngine.EventSystems.*, PWC.BackButton, PWC.GameUIElement, PWC.RemoteConfig.PWCGameUpdateWidget, PWC.MultisizeItemGrid, DetachChildrenOnAwake) is generic shared infra/UI-framework and classified 'auxiliary'. GameObject-level classification is the most specific of its components: gameplay > editor > auxiliary.",
+    "component_counts_by_classification": {
+      "gameplay": 1215,
+      "editor": 53,
+      "auxiliary": 5711
+    },
+    "object_counts_by_dominant_classification": {
+      "gameplay": 1129,
+      "editor": 21,
+      "auxiliary": 1003
+    },
+    "distinct_qualified_types_classified_auxiliary_by_default_rule": [
+      "CShapes.CShape",
+      "CShapes.CShapeRaycaster",
+      "DetachChildrenOnAwake",
+      "PWC.BackButton",
+      "PWC.GameUIElement",
+      "PWC.LightSystem.LightArea",
+      "PWC.LightSystem.LightManager",
+      "PWC.LightSystem.LitSpineByTimeOfDay",
+      "PWC.LightSystem.LitSpriteByTimeOfDayRenderer",
+      "PWC.LightSystem.LitSpriteRenderer",
+      "PWC.LightSystem.NightLightsManager",
+      "PWC.MultisizeItemGrid",
+      "PWC.RemoteConfig.PWCGameUpdateWidget",
+      "PWC.WobbleEffect.WobbleEffect",
+      "PazuCore.NonDrawingGraphic",
+      "PazuCore.PazuCoreAddressables.AFC.AFCLocalizedTextMeshPro",
+      "PazuCore.PazuCoreAddressables.AFC.AFCPositionToScreen",
+      "PazuCore.PazuCoreAddressables.AFC.AFCScaleToScreen",
+      "PazuCore.TMPOverlayCopy",
+      "ScreenScripts.FitToScreen",
+      "ScreenScripts.PositionPerScreen",
+      "ScreenScripts.ScalePerScreen",
+      "Spine.Unity.SkeletonAnimation",
+      "TMPro.TextMeshProUGUI",
+      "UnityEngine.EventSystems.EventSystem",
+      "UnityEngine.EventSystems.StandaloneInputModule",
+      "UnityEngine.UI.Button",
+      "UnityEngine.UI.CanvasScaler",
+      "UnityEngine.UI.ContentSizeFitter",
+      "UnityEngine.UI.GraphicRaycaster",
+      "UnityEngine.UI.GridLayoutGroup",
+      "UnityEngine.UI.HorizontalLayoutGroup",
+      "UnityEngine.UI.Image",
+      "UnityEngine.UI.LayoutElement",
+      "UnityEngine.UI.Mask",
+      "UnityEngine.UI.RawImage",
+      "UnityEngine.UI.RectMask2D",
+      "UnityEngine.UI.ScrollRect",
+      "UnityEngine.UI.Text",
+      "UnityEngine.UI.VerticalLayoutGroup"
+    ]
+  },
+  "scope": "GameObject/Transform/component inventory; Unity references outside this serialized payload, behaviour field semantics, runtime instantiation, access gates, and live behavior are not established."
+}

@@ -1,0 +1,97 @@
+{
+  "task_id": "T015/SCENE/001-1bac6b87eba2f0cf",
+  "build_index": 1,
+  "scene_path": "Assets/PazuCore/Scenes/Start.unity",
+  "scene_name": "Start",
+  "serialized_candidate": "level1",
+  "question_1": "Does the serialized candidate independently bind to this BuildSettings scene path?",
+  "answer_1": "CORROBORATED_beyond_naming_convention_not_byte_level_proven",
+  "binding_justification": {
+    "step_1_buildsettings_authoritative": {
+      "claim": "build_index 1 -> scene_path Assets/PazuCore/Scenes/Start.unity",
+      "evidence": "Read directly from the BuildSettings typetree object inside assets/base.apk!assets/bin/Data/data.unity3d via UnityPy (tools/map_world_navigation.py: settings[0]['scenes'][index]). This is NOT a convention guess; it is the engine's own ordered scene list. Cached in out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e), reused unmodified in this task (no re-extraction performed; input hash reverified against reports/recon/tasks.json verified_inputs at claim time).",
+      "evidence_class": "STATIC_buildsettings_from_base_apk",
+      "status": "SOLID_not_in_doubt"
+    },
+    "step_2_filename_convention": {
+      "claim": "serialized payload for build_index N is named level{N} inside the packaged datapack.unity3d (classic Unity player data layout)",
+      "status": "ENGINE_LEVEL_CONVENTION_not_project_specific_but_not_independently_proven_byte_level_for_this_binary",
+      "note": "This is the part the task flags as INFERRED_build_index_convention_not_independently_verified. No explicit scene-index-to-filename lookup table was found inside the binary itself; the convention rests on documented classic Unity BuildPipeline behavior, corroborated below by content, not re-derived from a UnityFS directory listing in this task (prohibited: no large-bundle UnityPy load performed here)."
+    },
+    "step_3_independent_content_corroboration": [
+      {
+        "source": "out/recon/tasks/T042/scene-contracts/level1/scene-contract.json",
+        "finding": "level1 UnityFS entry (sha256 c925b4c4b93701bbc56fe3cc1788d9852eaf9e4067b3145091a0a81f369a61b4, 1420 bytes, inside assets/split_UnityDataAssetPack.apk!assets/bin/Data/datapack.unity3d, UnityFS v8, Unity 2022.3.70f1) was actually opened and parsed as a serialized Unity file by a prior task (T042), independently of this one. It contains exactly 1 root GameObject ('Loader') with Transform + MonoBehaviour components -- not a placeholder, not corrupt, not empty.",
+        "evidence_class": "STATIC_local_serialized_payload_inspection"
+      },
+      {
+        "finding": "Semantic/namespace match: the MonoBehaviour script attached to the sole GameObject in level1 is PazuCore.Loader (Assembly-CSharp). The scene's BuildSettings path is Assets/PazuCore/Scenes/Start.unity -- same top-level namespace/asset-root ('PazuCore') as the script. A boot/bootstrap scene named 'Start' containing a single object literally named 'Loader' running script class 'Loader' is exactly the expected shape for an app's first scene.",
+        "evidence_class": "STATIC_content_semantic_consistency"
+      },
+      {
+        "finding": "Aggregate count consistency: datapack.unity3d packaged_level_payload_count == buildsettings_candidate_payload_count == 253 (recorded in the T042 level1 contract). The packaged scene-payload count matches the BuildSettings scene count 1:1 across the WHOLE game, not only for index 1, which is consistent with a uniform level{index} assignment rather than a coincidence isolated to this one scene.",
+        "evidence_class": "STATIC_aggregate_count_crosscheck"
+      },
+      {
+        "finding": "Field-level reference resolution (performed in this task, read-only, against already-extracted small cached dumps, no new bundle load): Loader declares 25 serialized GameObject/asset-reference fields (backgroundMusic, localizationManager, screenLoader, settingsManager, soundManager, windowManager, purchaser, blackFridayManager, fileManager, nativeEventsReceiver, pazuCloudManager, analyticsManager, remoteAssetsManager, unityLifecycleListener, androidKeycainManager, androidFileManager, androidPazuGamesOnDeviceGetter, endSessionDataManager, deepLinkManager, gameUpdateManager, screenOrientationManager, pazuGameModeManager, addressablesManager, timeLimitDataManager, addressablesFeaturesMap). All 25 resolve, via out/mb/<Class>.jsonl.gz cached MonoBehaviour dumps, to objects inside m_FileID 3 of level1's own external-reference table (out/mb/PazuCore.Loader.jsonl.gz, _file=level1). level1's own declared external_files list has exactly 3 entries (globalgamemanagers.assets, Library/unity default resources, sharedassets1.assets); m_FileID 3 is the 3rd entry, i.e. sharedassets1.assets. For 24 of 25 fields the resolved class name matches the C# field name near-exactly (e.g. field screenLoader -> class PazuCore.ScreenLoader; field backgroundMusic -> class PazuCore.BackgroundMusic; field analyticsManager -> class PazuCore.Analytics.AnalyticsManager); the 25th (addressablesFeaturesMap, a ScriptableObject-typed field, not a GameObject component) resolves directly to an object of class PazuCore.PazuCoreAddressables.AddressablesFeaturesMap with m_GameObject.m_PathID=0, matching the field's declared type exactly. This many independent name/type matches across a single serialized object's full field set is materially stronger than a bare name-or-index join and was not previously computed by any cached task output -- it is new analysis performed in this task over existing extracted files only.",
+        "evidence_class": "STATIC_field_reference_resolution_against_cached_mb_dumps",
+        "sources": [
+          "out/mb/PazuCore.Loader.jsonl.gz",
+          "out/mb/PazuCore.ScreenLoader.jsonl.gz",
+          "out/mb/PazuCore.BackgroundMusic.jsonl.gz",
+          "out/mb/PazuCore.LocalizationManager.jsonl.gz",
+          "out/mb/PazuCore.SettingsManager.jsonl.gz",
+          "out/mb/PazuCore.SoundManager.jsonl.gz",
+          "out/mb/PazuCore.WindowManager.jsonl.gz",
+          "out/mb/PazuCore.Purchaser.jsonl.gz",
+          "out/mb/PazuCore.BlackFridayManager.jsonl.gz",
+          "out/mb/PazuCore.FileManager.jsonl.gz",
+          "out/mb/PazuCore.NativeEventsReceiver.jsonl.gz",
+          "out/mb/PazuCore.PazuCloud.PazuCloudManager.jsonl.gz",
+          "out/mb/PazuCore.Analytics.AnalyticsManager.jsonl.gz",
+          "out/mb/PazuCore.RemoteAssetsManager.jsonl.gz",
+          "out/mb/PazuCore.UnityLifecycleListener.jsonl.gz",
+          "out/mb/PazuCore.AndroidKeycainManager.jsonl.gz",
+          "out/mb/PazuCore.AndroidFileManager.jsonl.gz",
+          "out/mb/PazuCore.AndroidPazuGamesOnDeviceGetter.jsonl.gz",
+          "out/mb/PazuCore.EndSession.EndSessionDataManager.jsonl.gz",
+          "out/mb/PazuCore.DeepLink.DeepLinkManager.jsonl.gz",
+          "out/mb/PazuCore.GameUpdate.GameUpdateManager.jsonl.gz",
+          "out/mb/PazuCore.ScreenOrientationManager.jsonl.gz",
+          "out/mb/PazuCore.PazuGameMode.PazuGameModeManager.jsonl.gz",
+          "out/mb/PazuCore.PazuCoreAddressables.AddressablesManager.jsonl.gz",
+          "out/mb/PazuCore.AF.TimeLimit.TimeLimitDataManager.jsonl.gz",
+          "out/mb/PazuCore.PazuCoreAddressables.AddressablesFeaturesMap.jsonl.gz"
+        ]
+      },
+      {
+        "source": "out/recon/tasks/T042/scene-contracts/level1/scene-contract.json (cached_root_crosscheck)",
+        "finding": "An independently produced cache (out/scene_roots.json, sha256 ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da) and the direct serialized-payload extraction agree exactly on root count (1) and the root GameObject/transform identity for level1.",
+        "evidence_class": "STATIC_exact_root_tuple_crosscheck"
+      }
+    ],
+    "residual_gap": "No object inside the binary explicitly enumerates a 'scene build-index -> packaged file name' table; the level{N} naming is treated here as a well-established classic-Unity-player engine invariant, not re-derived from a UnityFS archive directory listing in this task (that would require a fresh UnityPy bundle load, out of scope / memory-constrained here). The convergence of (a) a real, non-empty, correctly-themed payload at the expected name, (b) a whole-game aggregate count match, and (c) 25/25 field-reference resolutions landing consistently in level1's own declared 3rd external file are treated as independent corroboration, not as formal proof replacing the convention."
+  },
+  "question_2": "What are all active/inactive objects, scripts, controls, prefabs and external dependencies of this scene?",
+  "answer_2_summary": {
+    "scene_file_itself_level1": {
+      "root_game_object_count": 1,
+      "game_object_count": 1,
+      "objects": ["Loader (active, Transform + MonoBehaviour PazuCore.Loader)"],
+      "children": "none (children_transform_path_ids: [])"
+    },
+    "external_dependencies_declared_by_level1": [
+      "globalgamemanagers.assets",
+      "Library/unity default resources",
+      "sharedassets1.assets"
+    ],
+    "externally_referenced_managers_resolved_in_sharedassets1": 25,
+    "additional_related_object_found_but_not_a_loader_field": "LoadingScreenManager/LoadingScreenScreen prefab pair in sharedassets1.assets (out/recon/loading-fade/ task), plausibly wired through the screenLoader manager but not proven by a direct Loader field in this task",
+    "detail": "see objects.jsonl for the full per-object breakdown and classification"
+  },
+  "scope_limits": [
+    "No Unity, UnityPy-on-large-bundle, Hopper/Ghidra, device or APK execution performed in this task; all data reused from already-extracted small local files plus new read-only joins over those files.",
+    "Active/inactive flags for the 25 externally-referenced GameObjects in sharedassets1.assets were not available in any cached dump inspected and are not claimed.",
+    "Behaviour field semantics, runtime instantiation order/gating, and live behavior of Loader.Awake()/Start() are not established (decompiled bodies are stripped/empty in cpp2il output for this method)."
+  ]
+}

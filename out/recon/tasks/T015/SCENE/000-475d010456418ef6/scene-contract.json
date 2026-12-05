@@ -1,0 +1,87 @@
+{
+  "scene_name_candidate": "PreStart",
+  "build_index_candidate": 0,
+  "scene_path": "Assets/PazuCore/Scenes/PreStart.unity",
+  "serialized_payload_candidate": "level0",
+  "binding_status": "INDEPENDENTLY_REFUTED_no_level0_payload_found_in_any_cached_source",
+  "binding_verdict": {
+    "claim": "The level<build_index> naming convention does NOT independently bind for this scene: no 'level0' serialized file exists in any locally cached artifact, while the same convention is directly confirmed present for every other build index inspected (level1..level253).",
+    "evidence_class": "STATIC_cross_source_absence_confirmation",
+    "independent_sources_checked": [
+      {
+        "source": "out/assets/avatar-bundle-directory.json",
+        "sha256": "7524ae207b42f19ca9bbb0dbddd798855593c552f149d841cbc5d3d5ce5947b2",
+        "description": "Raw UnityFS directory-table listing of split_UnityDataAssetPack.apk's assets/bin/Data/datapack.unity3d, extracted independently of any name-join logic.",
+        "method": "Collected every 'levelN' entry name from the 737 raw TOC entries; computed the integer set 0..253 against indices actually present.",
+        "finding": "253 entries present, exactly level1..level253. Index 0 (level0) is the ONLY missing index in the 0..253 range."
+      },
+      {
+        "source": "out/recon/tasks/T042/scene-contracts/ (directory listing)",
+        "description": "Per-payload extraction output from a prior, independent task (T042) that extracted every candidate levelN payload into its own directory.",
+        "method": "Listed directory entries directly.",
+        "finding": "level1/ exists and is populated; level0/ does not exist on disk at all."
+      },
+      {
+        "source": "out/recon/tasks/T042/scene-child-index.json",
+        "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5",
+        "description": "Prior independent per-scene record joining BuildSettings path, LevelSceneInfo (native reflection dump) and SceneItemGroup name matches.",
+        "method": "Read the record keyed build_index=0 / scene_path=Assets/PazuCore/Scenes/PreStart.unity directly.",
+        "finding": "candidate_payload_present=false, cached_root_count_for_candidate=0, exact_name_sceneitem_group=null, exact_name_level_scene_info=null, child_status=serialized_payload_unavailable."
+      },
+      {
+        "source": "out/scene_roots.json",
+        "sha256": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da",
+        "description": "Flat cached inventory of GameObject/Transform roots extracted per serialized file, 45169 rows total.",
+        "method": "Collected the distinct set of 'file' values matching 'level<N>' and checked membership of 'level0'.",
+        "finding": "252 distinct level<N> files present (level1..level253, one index short of the 253 payloads due to an unrelated pre-existing gap), 0 rows for level0."
+      }
+    ],
+    "interpretation_not_confirmed": "The most likely architectural explanation is that PreStart (build index 0) is not shipped inside the on-demand split asset pack (split_UnityDataAssetPack.apk) at all, because the engine must be able to execute this scene before any split/Play-Asset-Delivery content is guaranteed to be present. Its serialized scene data, if it exists as a classic Unity 'level0' stream, would instead live inside the BASE apk's own data file (assets/bin/Data/data.unity3d, extracted locally as out/assets/avatar-base-data.unity3d, 16MB). This file has NOT been opened or TOC'd in this task (see unknowns.jsonl) and is NOT asserted to contain or lack a level0 entry; this paragraph is an architectural hypothesis, not a finding.",
+    "base_data_file_present_locally": {
+      "path": "out/assets/avatar-base-data.unity3d",
+      "bytes": 16242459,
+      "inspected_in_this_task": false
+    }
+  },
+  "base_shared_metadata": {
+    "path": "out/scene-extract/base/globalgamemanagers.assets",
+    "sha256": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253",
+    "note": "Engine-wide singleton manager file shared by every scene in the project; its presence says nothing about whether a per-scene level0 payload exists."
+  },
+  "managed_script_candidates_for_this_scene": [
+    {
+      "qualified_type": "PazuCore.PreStart.PreStartManager",
+      "unity_type": "MonoBehaviour",
+      "source_decompiled": "out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PreStart/PreStartManager.cs",
+      "source_decompiled_sha256": "2fe1f23109bd55c21c287547d0f8b8987af6dbdc83aef33f16e2c268eeebc4ed",
+      "methods": ["Awake", ".ctor"],
+      "il2cpp_metadata": {
+        "path": "out/recon/il2cpp/metadata_methods.jsonl",
+        "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+        "Awake": {"token": "0x06001360", "vaddr": "0x1ccab3c", "file_offset": "0x1cc6b3c"}
+      },
+      "decompiled_body_status": "NOT_RELIABLE_diffable_output_elides_bodies",
+      "note": "The 'DiffableCs' decompiler output shows an EMPTY Awake() body by convention of that output mode (signature-only, intended for cross-version diffing), not because the real method does nothing. The il2cpp method dump confirms Awake has a real native implementation at vaddr 0x1ccab3c with semantic_status=UNKNOWN_not_decompiled_or_executed; its actual behaviour was NOT decompiled or disassembled in this task (no Hopper/Ghidra/libil2cpp.so per task constraints).",
+      "classification": "gameplay_candidate_unverified",
+      "instantiation_in_this_scene_confirmed": false,
+      "classification_basis": "Namespace convention only (PazuCore.PreStart matches the scene name); no serialized scene record exists to confirm this script is actually attached to a GameObject in this scene."
+    }
+  ],
+  "false_lead_checked": {
+    "qualified_type": "ReporterMessageReceiver",
+    "method": "OnPreStart",
+    "finding": "A method literally named OnPreStart() exists, alongside sibling methods OnLog() and OnShowReporter() on the same type, consistent with a generic third-party reporter/crash-SDK lifecycle callback naming scheme unrelated to the PreStart *scene*. Not treated as scene content; kept here only to document that the string match was checked and excluded.",
+    "classification": "unrelated_false_lead"
+  },
+  "external_files_declared_by_scene": "UNKNOWN_no_serialized_scene_file_to_read",
+  "game_object_count": 0,
+  "root_game_object_count": 0,
+  "unity_component_type_counts": {},
+  "scope": "Scene binding verification and managed-script-name reconciliation only; no GameObject/Transform/component data could be produced because no serialized scene payload for this build index was found in any locally cached artifact.",
+  "limitations": [
+    "No level0 (or equivalent) serialized scene file was found in split_UnityDataAssetPack.apk, in prior T042 per-level extraction output, or in the cached scene-roots inventory; GameObject hierarchy, active/inactive state, and component inventory for this scene cannot be produced from available artifacts.",
+    "The base APK's own data.unity3d (out/assets/avatar-base-data.unity3d) was not opened in this task; it is the most plausible remaining location for this scene's actual serialized data and is left as an open item in unknowns.jsonl.",
+    "PreStartManager's real Awake() behaviour was not decompiled or disassembled (native vaddr only); its role cannot be confirmed as gameplay, editor, or auxiliary beyond the namespace-name convention.",
+    "No runtime observation was attempted (forbidden by task scope: no Unity, no APK install/execution)."
+  ]
+}

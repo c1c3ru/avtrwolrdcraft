@@ -1,0 +1,22 @@
+{
+  "task_id": "T015/SCENE/001-1bac6b87eba2f0cf",
+  "title": "Varrer cena 1: Start",
+  "status": "partial_static_inventory_binding_corroborated_not_byte_level_proven",
+  "scene_path": "Assets/PazuCore/Scenes/Start.unity",
+  "build_index": 1,
+  "serialized_candidate": "level1",
+  "question_1_answer": "Independently corroborated beyond the bare build-index/name convention: BuildSettings.scenes[1] is authoritative (read via UnityPy from base.apk, not inferred); level1's existence/content was already independently parsed by a prior task (T042) and found non-empty with a GameObject 'Loader' running script PazuCore.Loader (namespace match with the scene's asset path); the packaged scene-payload count equals the BuildSettings scene count game-wide (253==253); and, newly in this task, all 25 of Loader's serialized object-reference fields resolve by class-name match into level1's own declared 3rd external dependency (sharedassets1.assets). No binary-internal explicit index-to-filename table was found, so this is corroboration, not formal byte-level proof of the convention itself.",
+  "question_2_answer": "The scene file (level1) itself contains exactly 1 root GameObject ('Loader', active, Transform + MonoBehaviour) with no children. Loader declares 25 external manager references, all resolved in this task to named script classes living in sharedassets1.assets (gameplay bootstrap managers: sound, music, localization, settings, window/UI control, file, native-events, screen-orientation, black-friday promo, lifecycle, time-limit compliance, android keychain/file/device-getter, end-session, deep-link, game-update, addressables (manager + feature-map data asset), remote-assets, pazu game-mode, pazu-cloud, purchaser/IAP, analytics). A 26th related object pair (LoadingScreenManager/LoadingScreenScreen prefab) was found in the same external file via a separate prior task but its wiring to Loader was not proven here.",
+  "game_object_count_in_level1_itself": 1,
+  "externally_referenced_objects_resolved": 26,
+  "externally_referenced_objects_with_known_class_but_unresolved_active_flag_or_authored_name": 26,
+  "outputs": {
+    "scene_contract": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/scene-contract.json",
+    "objects": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/objects.jsonl",
+    "unknowns": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/unknowns.jsonl"
+  },
+  "method": "Read-only reuse and cross-join of already-extracted small local files (out/navigation-map/scenes.json, out/recon/tasks/T042/scene-contracts/level1/*, out/scene_roots.json, out/mb/*.jsonl.gz MonoBehaviour dumps, out/recon/loading-fade/*, out/cpp2il decompiled Loader.cs). No Unity, no UnityPy load of any large bundle/datapack, no Hopper/Ghidra, no device/APK execution was performed in this task.",
+  "acceptance_assessment": "Acceptance requires independently justifying the scene binding and reconciling all objects/references with classification, stating that a bare sprite export or name/index join is insufficient. This task goes beyond a bare index join (see scene-contract.json step_3 corroboration, especially the 25/25 field-reference resolution which is new analysis, not previously cached) and reconciles the full known object graph with classification. However, full acceptance is not claimed because: (a) the build-index-to-level-filename convention itself is not proven at the byte level inside this binary (only corroborated), (b) GameObject active-flags and authored names for the 26 externally-referenced objects were not available in cached data, and (c) the exact runtime wiring between Loader.screenLoader and the LoadingScreenManager/Screen prefab pair is inferred, not demonstrated by a direct field.",
+  "checkpoint_state_used": "ready",
+  "checkpoint_state_reason": "Genuine partial coverage: scene binding is corroborated (stronger than prior INFERRED-only status) and the full reachable object graph for Start is reconciled and classified, but two concrete gaps remain open (active flags/authored names for the 26 external objects; unproven screenLoader-to-LoadingScreen wiring) and the build-index convention itself remains an engine-level assumption rather than a binary-internal proof. Per project rules, evidence must not be overstated, so evidence_ready is not used."
+}

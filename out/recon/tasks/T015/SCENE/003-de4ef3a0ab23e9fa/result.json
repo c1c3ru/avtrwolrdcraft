@@ -1,0 +1,53 @@
+{
+  "task": "T015/SCENE/003-de4ef3a0ab23e9fa",
+  "title": "Varrer cena 3: Home",
+  "status": "static_payload_inventory_and_classification_complete_binding_corroborated_not_formally_proven",
+  "summary": {
+    "question_1_binding": {
+      "question": "Does the serialized candidate (level3) independently bind to the BuildSettings scene path Assets/Game/General/Scenes/Home.unity (build_index 3)?",
+      "answer": "Corroborated by convergent evidence, not formally proven by a raw index tag. Three lines of evidence: (1) BuildSettings position match plus exact 253/253 level-payload count match (positional convention, objective count check); (2) a content signature unique to level3 across ALL 253 cached level payloads -- GameObject 'HomeManager' with component Game.Home.HomeManager, root 'ELS_Home_Extra_Layer', and the PWC.Multiplayer.HomeScene namespace (grep-verified unique, not found in any other level); (3) exact 6/6 root cross-check against the independently-cached out/scene_roots.json. This goes beyond a bare name/index join because (2) rules out ambiguity across the entire 253-scene candidate space using scene-specific content, not position. No raw numeric build-index marker was read from the level3 payload header itself, so the binding is labelled CORROBORATED rather than VERIFIED. Full detail in scene-contract.json."
+    },
+    "question_2_inventory": {
+      "question": "What are all active/inactive objects, scripts, controls, prefabs and external dependencies of this scene?",
+      "answer": "149 GameObjects under 6 roots (EventSystem, Main Camera, HomeManager, ELS_Home_Extra_Layer, Canvas [141-object subtree], CanvasBackground [4-object subtree]). 556 total components: 286 MonoBehaviour (61 distinct script types across Assembly-CSharp/UnityEngine.UI/Unity.TextMeshPro), 145 RectTransform, 114 CanvasRenderer, 4 Transform, 3 CanvasGroup, 2 Canvas, 1 Camera, 1 AudioListener. Classified: 55 gameplay components / 41 gameplay-tagged GameObjects (Game.Home.*, Game.Store.*, Game.World.*, PWC.Multiplayer.HomeScene.*, PazuCore.AF.ActionBar.*, settings/cloud/avatar-pass buttons), 231 auxiliary UI-framework components (UnityEngine.UI.*, EventSystems, TMPro, PazuCore screen-adaptation utilities, ScreenScripts.*), 270 auxiliary engine/structural components (Transform/RectTransform/CanvasRenderer/Canvas/CanvasGroup/Camera/AudioListener). Zero UnityEditor-namespace scripts found (no editor-only components in this build payload). Zero PDPrefab/PDSceneObject persistence components (Home has no dynamically-placed/persisted prefab objects, unlike world scenes). 4 declared external file dependencies (globalgamemanagers.assets, Library/unity default resources, resources.assets, sharedassets3.assets) were identified but not resolved/loaded (out of scope, large-bundle constraint). 2 GameObjects observed inactive by default in the serialized payload (View go=5, HomeMultiplayerJoinWindow go=148); others may be toggled at runtime by HomeManager (not observed). Full per-object/per-component detail in objects.jsonl."
+    }
+  },
+  "acceptance_coverage": {
+    "scene_binding_independently_justified": "partial_corroborated_not_formally_proven",
+    "all_objects_reconciled": "yes_149_of_149_from_cached_T042_extraction_reused_and_reclassified",
+    "all_references_reconciled": "no_external_file_dependencies_and_button_onclick_targets_not_resolved_see_unknowns",
+    "every_component_classified": "yes_556_of_556_components_classified_gameplay_auxiliary_ui_framework_or_auxiliary_engine_structural_zero_unclassified",
+    "method_beyond_name_index_join": "yes_cross_corpus_content_uniqueness_check_across_all_253_candidate_levels_plus_full_component_level_classification"
+  },
+  "evidence_reused": {
+    "source_task": "T042",
+    "files": [
+      "out/recon/tasks/T042/scene-contracts/level3/scene-contract.json",
+      "out/recon/tasks/T042/scene-contracts/level3/objects.jsonl",
+      "out/recon/tasks/T042/scene-contracts/level3/cached-roots.jsonl",
+      "out/recon/tasks/T042/scene-contracts/level3/result.json"
+    ],
+    "new_work_in_this_task": [
+      "Cross-corpus grep uniqueness check (HomeManager/ELS_Home/HomeScene) across all 253 cached level payloads to independently corroborate scene identity beyond position",
+      "BuildSettings-count cross-check (253 levelN entries == 253 non-PreStart BuildSettings scenes)",
+      "Per-component classification (gameplay/auxiliary_ui_framework/auxiliary_engine_structural/editor) for all 556 components and per-object scene_role_classification for all 149 GameObjects",
+      "Explicit enumeration of residual gaps (unknowns.jsonl)"
+    ],
+    "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; the memory-constrained environment instruction explicitly disallowed opening large bundles, and T042's prior extraction (with pinned source hash) was reused as-is."
+  },
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/result.json"
+  ],
+  "unknown_count": 6,
+  "pending": [
+    "Raw build-index marker not read directly from the level3 payload header (residual on binding proof).",
+    "External file dependencies (sharedassets3.assets, resources.assets, globalgamemanagers.assets) not resolved to concrete asset identities.",
+    "Button OnClick() persistent-call targets not extracted/joined.",
+    "Prefab-instance override metadata (if any) not captured by the reused extraction schema.",
+    "ELS_Home_Extra_Layer purpose unresolved.",
+    "Runtime active/inactive toggling behavior not observed (deferred per project policy)."
+  ]
+}

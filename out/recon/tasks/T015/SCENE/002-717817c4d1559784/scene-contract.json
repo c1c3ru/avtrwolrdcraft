@@ -1,0 +1,90 @@
+{
+  "task_id": "T015/SCENE/002-717817c4d1559784",
+  "scene_name": "CompanySplash",
+  "build_index": 2,
+  "scene_path_from_buildsettings": "Assets/PazuCore/Scenes/CompanySplash.unity",
+  "note_on_task_brief_scene_path": "The task prompt text said 'Assets/Game/General/Scenes/CompanySplash.unity'; the verified claim payload (recon_queue.py claim scope) and out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, build_index 2 row) both independently give 'Assets/PazuCore/Scenes/CompanySplash.unity'. Treated the queue/data value as authoritative over the prompt text.",
+  "serialized_payload_candidate": "level2",
+  "binding_question": "Does the serialized candidate (level2) independently bind to this BuildSettings scene path (build_index 2, CompanySplash)?",
+  "binding_status": "CORROBORATED_BY_MULTIPLE_INDEPENDENT_SIGNALS_STILL_NOT_PROVEN_AT_PACKAGING_MECHANISM_LEVEL",
+  "binding_status_per_project_taxonomy": "INFERRED_build_index_convention_not_independently_verified (unchanged; see limitation below)",
+  "binding_justification_signals": [
+    {
+      "signal": "buildsettings_order",
+      "description": "out/navigation-map/scenes.json row for build_index=2 gives scene_path 'Assets/PazuCore/Scenes/CompanySplash.unity' and serialized_candidate 'level2', derived from BuildSettings parsed out of the live base.apk (evidence_class STATIC_buildsettings_from_base_apk).",
+      "source": {
+        "path": "out/navigation-map/scenes.json",
+        "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+      }
+    },
+    {
+      "signal": "container_identity_hash_chain",
+      "description": "The level2 payload inspected by T042 was read from UnityFS entry 'level2' inside assets/split_UnityDataAssetPack.apk -> assets/bin/Data/datapack.unity3d. Independently of T042, this task re-verified that assets/split_UnityDataAssetPack.apk's live sha256 (66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) matches the hash recorded for that same split in this task's own verified baseline input (reports/recon/baseline.json, apks[1]). This rules out a stale or substituted container between T042's extraction and this task.",
+      "verification_performed_this_task": true,
+      "command": "sha256sum assets/split_UnityDataAssetPack.apk",
+      "result_sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
+      "baseline_source": {
+        "path": "reports/recon/baseline.json",
+        "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b"
+      }
+    },
+    {
+      "signal": "content_semantic_match",
+      "description": "The level2 payload's own internal GameObject/script identifiers independently and specifically name the splash concept, not just the filename: a GameObject literally named 'CompanySplashManager' carries a MonoBehaviour of qualified type PazuCore.CompanySplashManager; a GameObject named 'SkeletonGraphic (PAZU_LOGO)' carries a Spine.Unity.SkeletonGraphic for the studio logo. These identifiers come from separately-compiled C# script names resolved via MonoScript records in out/scene-extract/base/globalgamemanagers.assets, and are unrelated to the 'level2' filename itself, so this is content/semantic corroboration rather than a name-or-index join.",
+      "evidence_class": "STATIC_content_semantic_corroboration",
+      "source": "out/recon/tasks/T042/scene-contracts/level2/objects.jsonl (reused below)"
+    },
+    {
+      "signal": "independent_root_tuple_crosscheck",
+      "description": "T042 cross-checked the 4 root GameObject tuples (game_object_path_id, name, transform_path_id) extracted directly from the level2 payload against out/scene_roots.json, a separately produced cached-root index, and found an exact match (cached_root_count=4, extracted_root_count=4, exact_match=true). Two independently generated local artifacts agree exactly.",
+      "source": {
+        "path": "out/recon/tasks/T042/scene-contracts/level2/scene-contract.json",
+        "sha256": "df71029e063d9a507f8f21c31110e4e31a3b9f6a6b78b25aeafb44a829ed1c23"
+      }
+    },
+    {
+      "signal": "zero_unresolved_script_references",
+      "description": "All 10 MonoBehaviour components in the payload resolved to known script metadata (namespace/assembly); 0 unknown records in T042's unknowns.jsonl for level2.",
+      "source": {
+        "path": "out/recon/tasks/T042/scene-contracts/level2/unknowns.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "residual_limitation": "No local artifact was found (searched baseline.json, navigation-map, all out/ and reports/ JSON for BuildSettings/m_Scenes/sceneGUID/manifest crosswalks) that records an explicit scene-index-to-'levelN'-filename mapping independent of Unity's own build-packaging convention (the engine's PlayerDataBuild step writes scenes as level0..levelN strictly in BuildSettings order; this is documented engine behavior, not something re-derivable from small local JSON alone, and this task was scoped to avoid opening large bundles or running Unity/IL2CPP tooling). This gap is corpus-wide: out/recon/tasks/T042/scene-acceptance-ledger.json reports binding_status_counts {\"inferred\": 254} for all 254 scenes, none flipped to a verified status. The signals above substantially exceed a bare name/index join but do not amount to a cryptographic or engine-internal proof of the assignment mechanism itself.",
+  "scene_structure_source": {
+    "path": "out/recon/tasks/T042/scene-contracts/level2/scene-contract.json",
+    "sha256": "df71029e063d9a507f8f21c31110e4e31a3b9f6a6b78b25aeafb44a829ed1c23",
+    "note": "Reused verbatim as the structural source per this task's own objective ('Reuse cached scene/root records... selectively extract only missing entries'); no new UnityPy extraction was performed in this task (memory-constrained environment; task scope explicitly limited to reading small already-extracted JSON)."
+  },
+  "unity_runtime_identity": {
+    "unity_version": "2022.3.70f1",
+    "unityfs_version": 8,
+    "container": "assets/split_UnityDataAssetPack.apk :: assets/bin/Data/datapack.unity3d"
+  },
+  "game_object_count": 7,
+  "root_game_object_count": 4,
+  "unity_component_type_counts": {
+    "AudioListener": 1,
+    "Camera": 1,
+    "Canvas": 1,
+    "CanvasRenderer": 3,
+    "FlareLayer": 1,
+    "MonoBehaviour": 10,
+    "RectTransform": 4,
+    "Transform": 3
+  },
+  "external_files_declared_by_scene": [
+    "globalgamemanagers.assets",
+    "Library/unity default resources",
+    "sharedassets2.assets"
+  ],
+  "external_file_contents_inspected_this_task": false,
+  "scene_level_classification": {
+    "value": "platform_or_onboarding_auxiliary",
+    "source": "out/recon/tasks/T042/scene-acceptance-ledger.json (sha256 0354d0912e55a2f00a140fe9493cb18f87182cec0431f66b4908f293bd9cc7b9), scene_ledger entry child_id T042/SCENE/002-ed97fe39259f",
+    "reconciled_with_component_level_classification": true
+  },
+  "content_summary_finding": "CompanySplash is a genuinely simple, single-purpose boot/logo screen: a studio logo (Spine skeleton 'PAZU_LOGO') and a banner image fit to screen, a manager script (CompanySplashManager) presumably driving an auto-advance or tap-to-continue flow via a full-screen Button, standard Camera/EventSystem/Canvas plumbing, and no gameplay systems, no editor-only components, and no auxiliary lighting/navigation data. This is documented as a real finding (the scene is simple), not as incomplete coverage.",
+  "scope": "GameObject/Transform/component inventory and classification for build_index 2 only. Behaviour field semantics (e.g. what CompanySplashManager actually does at runtime, timing, next-scene target), the resolved contents of the 3 external dependency files, and live/runtime behavior are not established by this task."
+}

@@ -19738,7 +19738,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "pending",
+      "state": "ready",
       "planning_seed": false,
       "scope": {
         "build_index": 0,
@@ -19796,13 +19796,58 @@
         "out/recon/tasks/T015/SCENE/000-475d010456418ef6/result.json"
       ],
       "acceptance": "Independently justify scene binding, reconcile all scene objects/references and classify every component; sprite export or a name/index join alone is insufficient.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/scene-contract.json",
+          "sha256": "b331099b682b74b77d79db51eb9f493a8957f1ca2f4e399ca722462eb44d7675"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/objects.jsonl",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/unknowns.jsonl",
+          "sha256": "9d1b5a30b2d7ec34930c84108d6b7b5d6e58be987ab105b9f6dd046ffb466458"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/result.json",
+          "sha256": "7461b93abaa7e0a154aa2c720e54e6f931748243fcd4c56649d7f9e46b7275ef"
+        }
+      ],
       "unknown_ids": [],
-      "attempts": [],
-      "owner": null,
+      "attempts": [
+        {
+          "id": "6318b3b25cc5407792794dc9128bd705",
+          "owner": "claude-t015-scene-000",
+          "started_at": 1796345775.286319,
+          "lease_id": "34dbfd224cf3405d8c5067db0ed76338",
+          "checkpoint_at": 1796346219.2388518,
+          "state": "ready",
+          "note": "Q1 (vinculacao serializada): REFUTADA independentemente, nao apenas nao-verificada - 4 fontes locais distintas (TOC bruto do UnityFS em avatar-bundle-directory.json, listagem de diretorios de out/recon/tasks/T042/scene-contracts/, registro scene-child-index.json do T042 com LevelSceneInfo/SceneItemGroup nulos, e out/scene_roots.json sem nenhuma linha) concordam: nao existe payload level0 em lugar algum do cache local, enquanto level1..level253 estao todos presentes. PreStart/build_index 0 e a UNICA exececao dentre 254 scene paths do BuildSettings. Hipotese alternativa (dados da cena em out/assets/avatar-base-data.unity3d, 16MB, do data.unity3d do APK base) permanece aberta e nao verificada (fora do escopo de so ler JSON pequeno ja extraido). Q2 (inventario completo de objetos/componentes): IMPOSSIVEL com os artefatos disponiveis - sem payload serializado, nao ha hierarquia de GameObject/Transform/componentes para reconciliar; game_object_count=0 documentado como lacuna real, nao escolha de classificacao. Lado gerenciado: encontrada 1 classe MonoBehaviour por convencao de nome (PazuCore.PreStart.PreStartManager, Awake+ctor), cujo corpo real NAO foi decompilado (saida DiffableCs mostra corpo vazio por convencao de formato, nao por comportamento real; metadata il2cpp confirma implementacao nativa em vaddr 0x1ccab3c com semantic_status UNKNOWN); sua instanciacao de fato nesta cena NAO esta confirmada. 1 falso-positivo (ReporterMessageReceiver.OnPreStart) checado e descartado como callback de SDK de terceiros nao relacionado. Usando --state ready (nao evidence_ready) porque o criterio de aceite exige reconciliar TODOS os objetos/referencias da cena, o que genuinamente nao pode ser feito sem o payload serializado; a lacuna esta documentada honestamente em unknowns.jsonl (5 unknowns) em vez de inventada.",
+          "evidence_refs": [
+            {
+              "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/scene-contract.json",
+              "sha256": "b331099b682b74b77d79db51eb9f493a8957f1ca2f4e399ca722462eb44d7675"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/objects.jsonl",
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/unknowns.jsonl",
+              "sha256": "9d1b5a30b2d7ec34930c84108d6b7b5d6e58be987ab105b9f6dd046ffb466458"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/000-475d010456418ef6/result.json",
+              "sha256": "7461b93abaa7e0a154aa2c720e54e6f931748243fcd4c56649d7f9e46b7275ef"
+            }
+          ]
+        }
+      ],
+      "owner": "claude-t015-scene-000",
       "lease": null,
       "review": null,
-      "next_action": "Wait for exact dependencies, claim exclusive outputs, revalidate input hashes, then execute the bounded scope; never autoaccept.",
+      "next_action": "Q1 (vinculacao serializada): REFUTADA independentemente, nao apenas nao-verificada - 4 fontes locais distintas (TOC bruto do UnityFS em avatar-bundle-directory.json, listagem de diretorios de out/recon/tasks/T042/scene-contracts/, registro scene-child-index.json do T042 com LevelSceneInfo/SceneItemGroup nulos, e out/scene_roots.json sem nenhuma linha) concordam: nao existe payload level0 em lugar algum do cache local, enquanto level1..level253 estao todos presentes. PreStart/build_index 0 e a UNICA exececao dentre 254 scene paths do BuildSettings. Hipotese alternativa (dados da cena em out/assets/avatar-base-data.unity3d, 16MB, do data.unity3d do APK base) permanece aberta e nao verificada (fora do escopo de so ler JSON pequeno ja extraido). Q2 (inventario completo de objetos/componentes): IMPOSSIVEL com os artefatos disponiveis - sem payload serializado, nao ha hierarquia de GameObject/Transform/componentes para reconciliar; game_object_count=0 documentado como lacuna real, nao escolha de classificacao. Lado gerenciado: encontrada 1 classe MonoBehaviour por convencao de nome (PazuCore.PreStart.PreStartManager, Awake+ctor), cujo corpo real NAO foi decompilado (saida DiffableCs mostra corpo vazio por convencao de formato, nao por comportamento real; metadata il2cpp confirma implementacao nativa em vaddr 0x1ccab3c com semantic_status UNKNOWN); sua instanciacao de fato nesta cena NAO esta confirmada. 1 falso-positivo (ReporterMessageReceiver.OnPreStart) checado e descartado como callback de SDK de terceiros nao relacionado. Usando --state ready (nao evidence_ready) porque o criterio de aceite exige reconciliar TODOS os objetos/referencias da cena, o que genuinamente nao pode ser feito sem o payload serializado; a lacuna esta documentada honestamente em unknowns.jsonl (5 unknowns) em vez de inventada.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -19817,7 +19862,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "pending",
+      "state": "ready",
       "planning_seed": false,
       "scope": {
         "build_index": 1,
@@ -19875,13 +19920,58 @@
         "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/result.json"
       ],
       "acceptance": "Independently justify scene binding, reconcile all scene objects/references and classify every component; sprite export or a name/index join alone is insufficient.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/scene-contract.json",
+          "sha256": "b861715fc53a9541d9144f642c135c0f554b56526d1821c5e01e5fb99f094861"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/objects.jsonl",
+          "sha256": "98299c71cf30e913d5f31b36ef990c78d703c9f45bd9af63f65c92a5f2a50fd5"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/unknowns.jsonl",
+          "sha256": "c1011b41defd4e76f58c51afea7f0afcfc85a49a842ac5ca5909f3bb0adc4739"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/result.json",
+          "sha256": "6ca687cb0c14de9254992250e13556fd1b7a3c0eb28bacb9ba2d87f7bb0b541b"
+        }
+      ],
       "unknown_ids": [],
-      "attempts": [],
-      "owner": null,
+      "attempts": [
+        {
+          "id": "c437d5349b7a4ccd9ca17693d13020f0",
+          "owner": "claude-t015-scene-001",
+          "started_at": 1796345812.562275,
+          "lease_id": "91ea89d18cf94443bf04da1e8c821261",
+          "checkpoint_at": 1796346336.4833193,
+          "state": "ready",
+          "note": "Varredura da cena Start (build_index 1, level1): vinculacao corroborada (nao apenas por convencao index/nome) via conteudo real ja extraido por T042 (payload level1 nao vazio, GameObject Loader + script PazuCore.Loader, namespace casa com Assets/PazuCore/Scenes/Start.unity), contagem agregada 253==253 no jogo todo, e resolucao NOVA (feita nesta tarefa, sem carregar bundle) de 25/25 campos de referencia do Loader para classes nomeadas dentro de sharedassets1.assets (3a dependencia externa declarada por level1). Inventario completo: level1 tem so 1 GameObject raiz (Loader, ativo, Transform+MonoBehaviour); os 25 managers referenciados foram identificados por classe (som, musica, localizacao, settings, janela/UI-controls, arquivo, eventos nativos, orientacao, blackfriday, lifecycle, time-limit, android keychain/file/device, end-session, deeplink, game-update, addressables (2), remote-assets, game-mode, pazu-cloud, purchaser, analytics) e classificados. Encontrado tambem par LoadingScreenManager/Screen (prefab) no mesmo arquivo externo via tarefa anterior (loading-fade), associacao com screenLoader plausivel mas nao provada por campo direto. Lacunas reais documentadas em unknowns.jsonl: convencao level{N} nao provada a nivel de bytes dentro do binario (so corroborada), active-flags e nomes autorais dos 26 objetos externos nao disponiveis em cache, wiring screenLoader->LoadingScreen nao demonstrado, corpo de Loader.Awake/Start vazio no cpp2il. Por isso uso --state ready (nao evidence_ready): cobertura parcial genuina, sem inventar prova que nao tenho.",
+          "evidence_refs": [
+            {
+              "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/scene-contract.json",
+              "sha256": "b861715fc53a9541d9144f642c135c0f554b56526d1821c5e01e5fb99f094861"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/objects.jsonl",
+              "sha256": "98299c71cf30e913d5f31b36ef990c78d703c9f45bd9af63f65c92a5f2a50fd5"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/unknowns.jsonl",
+              "sha256": "c1011b41defd4e76f58c51afea7f0afcfc85a49a842ac5ca5909f3bb0adc4739"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/001-1bac6b87eba2f0cf/result.json",
+              "sha256": "6ca687cb0c14de9254992250e13556fd1b7a3c0eb28bacb9ba2d87f7bb0b541b"
+            }
+          ]
+        }
+      ],
+      "owner": "claude-t015-scene-001",
       "lease": null,
       "review": null,
-      "next_action": "Wait for exact dependencies, claim exclusive outputs, revalidate input hashes, then execute the bounded scope; never autoaccept.",
+      "next_action": "Varredura da cena Start (build_index 1, level1): vinculacao corroborada (nao apenas por convencao index/nome) via conteudo real ja extraido por T042 (payload level1 nao vazio, GameObject Loader + script PazuCore.Loader, namespace casa com Assets/PazuCore/Scenes/Start.unity), contagem agregada 253==253 no jogo todo, e resolucao NOVA (feita nesta tarefa, sem carregar bundle) de 25/25 campos de referencia do Loader para classes nomeadas dentro de sharedassets1.assets (3a dependencia externa declarada por level1). Inventario completo: level1 tem so 1 GameObject raiz (Loader, ativo, Transform+MonoBehaviour); os 25 managers referenciados foram identificados por classe (som, musica, localizacao, settings, janela/UI-controls, arquivo, eventos nativos, orientacao, blackfriday, lifecycle, time-limit, android keychain/file/device, end-session, deeplink, game-update, addressables (2), remote-assets, game-mode, pazu-cloud, purchaser, analytics) e classificados. Encontrado tambem par LoadingScreenManager/Screen (prefab) no mesmo arquivo externo via tarefa anterior (loading-fade), associacao com screenLoader plausivel mas nao provada por campo direto. Lacunas reais documentadas em unknowns.jsonl: convencao level{N} nao provada a nivel de bytes dentro do binario (so corroborada), active-flags e nomes autorais dos 26 objetos externos nao disponiveis em cache, wiring screenLoader->LoadingScreen nao demonstrado, corpo de Loader.Awake/Start vazio no cpp2il. Por isso uso --state ready (nao evidence_ready): cobertura parcial genuina, sem inventar prova que nao tenho.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -19896,7 +19986,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "pending",
+      "state": "ready",
       "planning_seed": false,
       "scope": {
         "build_index": 2,
@@ -19954,13 +20044,58 @@
         "out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json"
       ],
       "acceptance": "Independently justify scene binding, reconcile all scene objects/references and classify every component; sprite export or a name/index join alone is insufficient.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/scene-contract.json",
+          "sha256": "4813e964aa1707fe905bd257d48750b1f1e11046aeea38cc3b1e20243f69682b"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/objects.jsonl",
+          "sha256": "9364fd67f26937d2822b958983790194126b32621fce638910623e1b23f954eb"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/unknowns.jsonl",
+          "sha256": "bddd3165944c06b0dbcf9c78f0734c480a65696b093f7f4ae6a6dbdc932c4960"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json",
+          "sha256": "bfdbabb74a1d4aae8017bc93ab47cb2cc39e65c2a21be11029736822a048eb54"
+        }
+      ],
       "unknown_ids": [],
-      "attempts": [],
-      "owner": null,
+      "attempts": [
+        {
+          "id": "fffc94c4cfbd48e7ae6b5797f4fd7ea1",
+          "owner": "claude-t015-scene-002",
+          "started_at": 1796345818.2220197,
+          "lease_id": "0d91541d066444659847db85b1ba091b",
+          "checkpoint_at": 1796346368.5405571,
+          "state": "ready",
+          "note": "Inventario completo: 7 GameObjects/24 componentes reconciliados e classificados (gameplay_logic=1, gameplay_ui=2, ui_infrastructure=3, editor=0, auxiliar=0); 0 registros nao resolvidos. Vinculacao level2<->build_index 2 corroborada por 4 sinais independentes alem de nome/indice: (1) cadeia de hash do split_UnityDataAssetPack.apk re-verificada nesta tarefa contra reports/recon/baseline.json; (2) correspondencia semantica de conteudo (GameObject 'CompanySplashManager' com script PazuCore.CompanySplashManager, 'SkeletonGraphic (PAZU_LOGO)'); (3) crosscheck exato de root-tuples entre out/scene_roots.json e a extracao bruta do payload (4/4 match); (4) zero scripts/MonoBehaviours nao resolvidos. O mecanismo de empacotamento levelN do Unity em si (convencao de build) nao foi provado localmente -- busquei por crosswalk explicito BuildSettings/GUID->levelN em todo o repositorio e nao encontrei nenhum; essa e uma lacuna generalizada em todo o corpus (out/recon/tasks/T042/scene-acceptance-ledger.json mostra 254/254 cenas ainda 'inferred'), nao exclusiva desta cena. Achado real (nao falha): CompanySplash e uma tela de boot/logo simples (logo Spine + banner + CompanySplashManager + botao full-screen), sem sistemas de gameplay, sem componentes editor-only, sem dados auxiliares de iluminacao/navegacao. Dependencias externas (globalgamemanagers.assets, Library/unity default resources, sharedassets2.assets) identificadas mas conteudo nao aberto nesta tarefa (fora do escopo/memoria). Usando 'ready' em vez de 'evidence_ready' porque a prova do mecanismo de vinculacao (nao apenas corroboracao) nao foi alcancada; lacuna documentada honestamente em unknowns.jsonl.",
+          "evidence_refs": [
+            {
+              "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/scene-contract.json",
+              "sha256": "4813e964aa1707fe905bd257d48750b1f1e11046aeea38cc3b1e20243f69682b"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/objects.jsonl",
+              "sha256": "9364fd67f26937d2822b958983790194126b32621fce638910623e1b23f954eb"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/unknowns.jsonl",
+              "sha256": "bddd3165944c06b0dbcf9c78f0734c480a65696b093f7f4ae6a6dbdc932c4960"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json",
+              "sha256": "bfdbabb74a1d4aae8017bc93ab47cb2cc39e65c2a21be11029736822a048eb54"
+            }
+          ]
+        }
+      ],
+      "owner": "claude-t015-scene-002",
       "lease": null,
       "review": null,
-      "next_action": "Wait for exact dependencies, claim exclusive outputs, revalidate input hashes, then execute the bounded scope; never autoaccept.",
+      "next_action": "Inventario completo: 7 GameObjects/24 componentes reconciliados e classificados (gameplay_logic=1, gameplay_ui=2, ui_infrastructure=3, editor=0, auxiliar=0); 0 registros nao resolvidos. Vinculacao level2<->build_index 2 corroborada por 4 sinais independentes alem de nome/indice: (1) cadeia de hash do split_UnityDataAssetPack.apk re-verificada nesta tarefa contra reports/recon/baseline.json; (2) correspondencia semantica de conteudo (GameObject 'CompanySplashManager' com script PazuCore.CompanySplashManager, 'SkeletonGraphic (PAZU_LOGO)'); (3) crosscheck exato de root-tuples entre out/scene_roots.json e a extracao bruta do payload (4/4 match); (4) zero scripts/MonoBehaviours nao resolvidos. O mecanismo de empacotamento levelN do Unity em si (convencao de build) nao foi provado localmente -- busquei por crosswalk explicito BuildSettings/GUID->levelN em todo o repositorio e nao encontrei nenhum; essa e uma lacuna generalizada em todo o corpus (out/recon/tasks/T042/scene-acceptance-ledger.json mostra 254/254 cenas ainda 'inferred'), nao exclusiva desta cena. Achado real (nao falha): CompanySplash e uma tela de boot/logo simples (logo Spine + banner + CompanySplashManager + botao full-screen), sem sistemas de gameplay, sem componentes editor-only, sem dados auxiliares de iluminacao/navegacao. Dependencias externas (globalgamemanagers.assets, Library/unity default resources, sharedassets2.assets) identificadas mas conteudo nao aberto nesta tarefa (fora do escopo/memoria). Usando 'ready' em vez de 'evidence_ready' porque a prova do mecanismo de vinculacao (nao apenas corroboracao) nao foi alcancada; lacuna documentada honestamente em unknowns.jsonl.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -19975,7 +20110,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "pending",
+      "state": "ready",
       "planning_seed": false,
       "scope": {
         "build_index": 3,
@@ -20033,13 +20168,58 @@
         "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/result.json"
       ],
       "acceptance": "Independently justify scene binding, reconcile all scene objects/references and classify every component; sprite export or a name/index join alone is insufficient.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/scene-contract.json",
+          "sha256": "f9d64ad05ae8c637c024e1f84bad8e079a459e0928a3b5dadbd5941ea5d4f032"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/objects.jsonl",
+          "sha256": "8c673a6d806a3977d7ab938fa8763203e4c57c497bebd438699f96e0279bfa14"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/unknowns.jsonl",
+          "sha256": "b5d717e15ebc9f1820ae65c31666079f208dfa946bb752a7ca0d871a730adae5"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/result.json",
+          "sha256": "28513250b5ad6a2fb9d4f8e095ebe983f22c6bbc019686020787e1bd3151dbf0"
+        }
+      ],
       "unknown_ids": [],
-      "attempts": [],
-      "owner": null,
+      "attempts": [
+        {
+          "id": "a490c62eb62c4c3ba33f9be9e2bb4151",
+          "owner": "claude-t015-scene-003-redo",
+          "started_at": 1796346410.3203037,
+          "lease_id": "342e9cf49bdb47f5b138379a036029a9",
+          "checkpoint_at": 1796346424.9421084,
+          "state": "ready",
+          "note": "Reexecucao da mutacao de fila: o subagente original (claude-t015-scene-003) escreveu os 4 arquivos de evidencia corretamente no checkout canonico (objects.jsonl com 149 GameObjects/556 componentes classificados, scene-contract.json com vinculacao corroborada por assinatura de conteudo unica Home/HomeManager/ELS_Home_Extra_Layer entre as 253 cenas candidatas, unknowns.jsonl com 6 lacunas genuinas documentadas), mas seu proprio claim/checkpoint nao persistiu na fila real (ficou pending/0 attempts ao verificar) - provavel efeito do isolamento de worktree do subagente. Conteudo dos 4 arquivos verificado por mim antes desta reexecucao. Nao evidence_ready: vinculacao corroborada mas nao provada ao nivel de empacotamento levelN, dependencias externas (sharedassets3.assets etc) nao resolvidas, OnClick() dos 39 botoes nao extraido - lacunas genuinas, nao inventadas.",
+          "evidence_refs": [
+            {
+              "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/scene-contract.json",
+              "sha256": "f9d64ad05ae8c637c024e1f84bad8e079a459e0928a3b5dadbd5941ea5d4f032"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/objects.jsonl",
+              "sha256": "8c673a6d806a3977d7ab938fa8763203e4c57c497bebd438699f96e0279bfa14"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/unknowns.jsonl",
+              "sha256": "b5d717e15ebc9f1820ae65c31666079f208dfa946bb752a7ca0d871a730adae5"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/003-de4ef3a0ab23e9fa/result.json",
+              "sha256": "28513250b5ad6a2fb9d4f8e095ebe983f22c6bbc019686020787e1bd3151dbf0"
+            }
+          ]
+        }
+      ],
+      "owner": "claude-t015-scene-003-redo",
       "lease": null,
       "review": null,
-      "next_action": "Wait for exact dependencies, claim exclusive outputs, revalidate input hashes, then execute the bounded scope; never autoaccept.",
+      "next_action": "Reexecucao da mutacao de fila: o subagente original (claude-t015-scene-003) escreveu os 4 arquivos de evidencia corretamente no checkout canonico (objects.jsonl com 149 GameObjects/556 componentes classificados, scene-contract.json com vinculacao corroborada por assinatura de conteudo unica Home/HomeManager/ELS_Home_Extra_Layer entre as 253 cenas candidatas, unknowns.jsonl com 6 lacunas genuinas documentadas), mas seu proprio claim/checkpoint nao persistiu na fila real (ficou pending/0 attempts ao verificar) - provavel efeito do isolamento de worktree do subagente. Conteudo dos 4 arquivos verificado por mim antes desta reexecucao. Nao evidence_ready: vinculacao corroborada mas nao provada ao nivel de empacotamento levelN, dependencias externas (sharedassets3.assets etc) nao resolvidas, OnClick() dos 39 botoes nao extraido - lacunas genuinas, nao inventadas.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -20054,7 +20234,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "pending",
+      "state": "ready",
       "planning_seed": false,
       "scope": {
         "build_index": 4,
@@ -20112,13 +20292,58 @@
         "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/result.json"
       ],
       "acceptance": "Independently justify scene binding, reconcile all scene objects/references and classify every component; sprite export or a name/index join alone is insufficient.",
-      "evidence_refs": [],
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/scene-contract.json",
+          "sha256": "7b315d23ed3194f561d5a11c13ea8a0150ab8b9e130b99ee482e7943a1531401"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/objects.jsonl",
+          "sha256": "948c776d1a637eaf50d12a34ed35a12463f76322203a872692d029d518c06434"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/unknowns.jsonl",
+          "sha256": "13d12fd41b5336296ec506f6743886ca4ab96d1d8dbb88a8731f53b1203c9122"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/result.json",
+          "sha256": "ae1c99c5558d449367d390a1ed9575f5081f55faaaa525b2b6dcade8efa913c2"
+        }
+      ],
       "unknown_ids": [],
-      "attempts": [],
-      "owner": null,
+      "attempts": [
+        {
+          "id": "d2300ff253f341238d1c6c979f60d516",
+          "owner": "claude-t015-scene-004",
+          "started_at": 1796345833.1799316,
+          "lease_id": "5689737fa60e45f7a84ddd5150c727b2",
+          "checkpoint_at": 1796346574.1725497,
+          "state": "ready",
+          "note": "Reused T042 level4 extraction (2153 objects/661 roots, 0 unresolved); classified every component gameplay/editor/auxiliary. Independently corroborated level4=World binding via 4 content signals (build order vs Home/Level_* neighbors, 59 WorldBuilding exact-name crossref to real Level_* scenes, Z#B# naming match e.g. Supermarket_Z1B4, scale+generic-theme fit vs 5 sibling world scenes); explicitly rejected WorldManager/Camera/Canvas names as non-distinguishing (identical in all 6 scenes checked). Genuine open gaps, see unknowns.jsonl: could not re-derive BuildSettings from raw bytes myself (UnityPy load of avatar-base-data.unity3d blocked by permission classifier, relied on prior hash-verified scenes.json); WorldStreetEntry not found in static payload; building-zone ancestry unresolved. ready not evidence_ready because of these open items.",
+          "evidence_refs": [
+            {
+              "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/scene-contract.json",
+              "sha256": "7b315d23ed3194f561d5a11c13ea8a0150ab8b9e130b99ee482e7943a1531401"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/objects.jsonl",
+              "sha256": "948c776d1a637eaf50d12a34ed35a12463f76322203a872692d029d518c06434"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/unknowns.jsonl",
+              "sha256": "13d12fd41b5336296ec506f6743886ca4ab96d1d8dbb88a8731f53b1203c9122"
+            },
+            {
+              "path": "out/recon/tasks/T015/SCENE/004-cc0680bf0b44bd90/result.json",
+              "sha256": "ae1c99c5558d449367d390a1ed9575f5081f55faaaa525b2b6dcade8efa913c2"
+            }
+          ]
+        }
+      ],
+      "owner": "claude-t015-scene-004",
       "lease": null,
       "review": null,
-      "next_action": "Wait for exact dependencies, claim exclusive outputs, revalidate input hashes, then execute the bounded scope; never autoaccept.",
+      "next_action": "Reused T042 level4 extraction (2153 objects/661 roots, 0 unresolved); classified every component gameplay/editor/auxiliary. Independently corroborated level4=World binding via 4 content signals (build order vs Home/Level_* neighbors, 59 WorldBuilding exact-name crossref to real Level_* scenes, Z#B# naming match e.g. Supermarket_Z1B4, scale+generic-theme fit vs 5 sibling world scenes); explicitly rejected WorldManager/Camera/Canvas names as non-distinguishing (identical in all 6 scenes checked). Genuine open gaps, see unknowns.jsonl: could not re-derive BuildSettings from raw bytes myself (UnityPy load of avatar-base-data.unity3d blocked by permission classifier, relied on prior hash-verified scenes.json); WorldStreetEntry not found in static payload; building-zone ancestry unresolved. ready not evidence_ready because of these open items.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -76928,7 +77153,7 @@
     }
   ],
   "root": "/home/c1c3ru/avtrwolrdcraft",
-  "revision": 726,
+  "revision": 736,
   "seed_sha256": "ab08eee1673a35f904e7aef12ef4dec83ed0ea075d07bfcceee760d03f3ea437",
   "history": [
     {
@@ -82892,6 +83117,76 @@
       "task": "T025/METHOD/e579655ba8e57adf",
       "actor": "claude-recapstone-review",
       "at": 1796302726.4630744
+    },
+    {
+      "revision": 727,
+      "action": "claim",
+      "task": "T015/SCENE/000-475d010456418ef6",
+      "actor": "claude-t015-scene-000",
+      "at": 1796345775.3358905
+    },
+    {
+      "revision": 728,
+      "action": "claim",
+      "task": "T015/SCENE/001-1bac6b87eba2f0cf",
+      "actor": "claude-t015-scene-001",
+      "at": 1796345812.6584125
+    },
+    {
+      "revision": 729,
+      "action": "claim",
+      "task": "T015/SCENE/002-717817c4d1559784",
+      "actor": "claude-t015-scene-002",
+      "at": 1796345818.2773917
+    },
+    {
+      "revision": 730,
+      "action": "claim",
+      "task": "T015/SCENE/004-cc0680bf0b44bd90",
+      "actor": "claude-t015-scene-004",
+      "at": 1796345833.2298675
+    },
+    {
+      "revision": 731,
+      "action": "checkpoint",
+      "task": "T015/SCENE/000-475d010456418ef6",
+      "actor": "claude-t015-scene-000",
+      "at": 1796346219.2884665
+    },
+    {
+      "revision": 732,
+      "action": "checkpoint",
+      "task": "T015/SCENE/001-1bac6b87eba2f0cf",
+      "actor": "claude-t015-scene-001",
+      "at": 1796346336.5326884
+    },
+    {
+      "revision": 733,
+      "action": "checkpoint",
+      "task": "T015/SCENE/002-717817c4d1559784",
+      "actor": "claude-t015-scene-002",
+      "at": 1796346368.5881464
+    },
+    {
+      "revision": 734,
+      "action": "claim",
+      "task": "T015/SCENE/003-de4ef3a0ab23e9fa",
+      "actor": "claude-t015-scene-003-redo",
+      "at": 1796346410.3709674
+    },
+    {
+      "revision": 735,
+      "action": "checkpoint",
+      "task": "T015/SCENE/003-de4ef3a0ab23e9fa",
+      "actor": "claude-t015-scene-003-redo",
+      "at": 1796346424.9928143
+    },
+    {
+      "revision": 736,
+      "action": "checkpoint",
+      "task": "T015/SCENE/004-cc0680bf0b44bd90",
+      "actor": "claude-t015-scene-004",
+      "at": 1796346574.2230122
     }
   ]
 }
