@@ -1942,3 +1942,14 @@ momentânea por sessões concorrentes.
 - **153 — DogPark L165:** 535 GOs, 42 raízes, 1.879 componentes, sem prefab/Secret/switcher. Treze áreas de poça com handlers de animais; Delivery app referencia três drones e tem produto/barra/botão e cinco negócios com dados externos; manager/area sem fontes/LevelLight.
 - **154 — Pilates LM205:** 537 GOs, 30 raízes, 1.764 componentes, sem prefab. FollowTheLeader listener exige avatar101006, animação Bosu_Ball_2 e três seguidores antes de publicar ID1/type177. SecretHandshake ID5 não tem callback local; listeners IDs21/22 não têm emissores locais. Switcher tem buildingType None e levelType178; LightManager sky intensity 0.1, sem fontes/LevelLight.
 - Fila revisão 1313 após checkpoints: `done=118`, `ready=165`, `pending=599`, `blocked_external=20`, `rejected=1`; cinco tarefas posteriores continuam `running`, sem leases expiradas.
+
+
+### Lote T015/SCENE/155–159 — 2026-12-06
+- Cinco cenas reconciliadas e revisadas independentemente; quatro testes focados da fila, verificação estrutural e hashes/callbacks passaram. Binding por build index permanece inferido; dados são estáticos, sem runtime.
+- Totais: 3.974 GOs, 284 raízes, 15.306 componentes, 38 PDPrefabs (todos 38 locais), 66 LightSource/66 LevelLight. Nenhum broadcaster/listener global Secret nas cinco cenas.
+- **155 — SnowyHMCabin F2 L115:** 828 GOs, 75 raízes, 3.301 componentes. Switcher a Cabin F1 type168/id0; CShape ref nula/flag0 apesar de CShape no GO. LevelMaker/fundo map-area; 4 fontes/LevelLight.
+- **156 — CabinParking L186:** 616 GOs, 49 raízes, 2.067 componentes. Rotas para SnowyShopsBoulevard type172/id3 e Cabin F1 type168/id1; segundo switcher tem CShape ref nula/flag0 apesar do componente local. 8 fontes/LevelLight.
+- **157 — MountainTop L109:** 953 GOs, 93 raízes, 3.813 componentes. 38 prefabs authorados localmente; nomes LevelSpawner_Secret usam LevelSpawner/OneTimeEvent, sem sistema Secret global. Broken sled serializa clique→evento→spawn/destroy; quatro skateboard handlers, dois com drop area externa. Três switchers; 20 fontes/LevelLight.
+- **158 — SnowyHMCabin F1 L114:** 821 GOs, 58 raízes, 3.325 componentes. Rotas para Cabin F2 type167/id0 (CShape ref nula/flag0 com componente no GO) e CabinParking type169/id1. LevelMaker/fundo map-area; 8 fontes/LevelLight.
+- **159 — SkiSupplyShop L113:** 756 GOs, 9 raízes, 2.800 componentes. Quatro áreas DropArea exigem nome SUT L_Shoe_54; switcher para SnowyShopsBoulevard type172/id1. 26 fontes/LevelLight.
+- Fila revisão 1333 após checkpoints: `done=118`, `ready=174`, `pending=594`, `blocked_external=20`, `rejected=1`, uma tarefa externa `running`; a tarefa externa T015/SCENE/169 consta com lease expirada e precisa de recuperação pelo respectivo owner.
