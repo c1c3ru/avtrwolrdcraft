@@ -1931,3 +1931,14 @@ momentânea por sessões concorrentes.
 - **148 — IceCreamLayout MKR L174:** 562 GOs, 29 raízes, 1.930 componentes, quatro instâncias/2 GUIDs cross-item de MKR_Generic_P0. Duas áreas clicáveis de janelas móveis; LevelMaker/telefone/recorder; zero fontes/LevelLight e sem Secret/switcher.
 - **149 — DoctorsOfficeLayout MKR L175:** 1.600 GOs, 26 raízes, 5.081 componentes, seis instâncias/4 GUIDs cross-item sem authoring local. Quatro áreas clicáveis de janelas móveis; LevelMaker/telefone/recorder; zero fontes/LevelLight e sem Secret/switcher.
 - Fila revisão 1288 após checkpoints: `done=118`, `ready=160`, `pending=609`, `blocked_external=20`, `rejected=1`, sem tarefas em execução ou leases expiradas.
+
+
+### Lote T015/SCENE/150–154 — 2026-12-06
+- Cinco cenas reconciliadas; revisão independente aprovada após explicitar declarações e IDs dos componentes de fundo/mesh. O extrator também registra o listener de animação por avatar em 154 separadamente dos listeners de evento comuns. Quatro testes focados da fila, verificação estrutural e hashes/callbacks passaram.
+- Binding `level150`–`level154` segue **inferido pela convenção de build index**; conteúdo/caminhos corroboram estaticamente, sem runtime. Totais: 2.759 GOs, 148 raízes, 9.445 componentes, uma instância/um GUID de prefab externo, 3 LightSource/3 LevelLight. Quatro broadcasters e seis listeners serializados; duas chamadas locais para emissores.
+- **150 — Playground LM201:** 549 GOs, 31 raízes, 1.990 componentes, sem prefab/Secret/switcher. LevelMaker, customização, fundo map-area, phone/recorder; LightManager/Area sem fontes.
+- **151 — Gym L164:** 526 GOs, 22 raízes, 1.692 componentes, sem prefab/Secret/switcher. LevelMaker e três backgrounds map-area; manager/area de luz sem fontes/LevelLight; phone/recorder.
+- **152 — SkiSlope L111:** 612 GOs, 23 raízes, 2.120 componentes. DropArea publica ID0/type13 (enum MiniBasketball_L1) e listener correspondente chama SpawnOnClick; snowboard publica ID10203/type186 (KpopMusicStudio). Um prefab externo vem de MountainTop; switchers para MountainTop e SnowyShopsBoulevard; 3 fontes/3 LevelLight.
+- **153 — DogPark L165:** 535 GOs, 42 raízes, 1.879 componentes, sem prefab/Secret/switcher. Treze áreas de poça com handlers de animais; Delivery app referencia três drones e tem produto/barra/botão e cinco negócios com dados externos; manager/area sem fontes/LevelLight.
+- **154 — Pilates LM205:** 537 GOs, 30 raízes, 1.764 componentes, sem prefab. FollowTheLeader listener exige avatar101006, animação Bosu_Ball_2 e três seguidores antes de publicar ID1/type177. SecretHandshake ID5 não tem callback local; listeners IDs21/22 não têm emissores locais. Switcher tem buildingType None e levelType178; LightManager sky intensity 0.1, sem fontes/LevelLight.
+- Fila revisão 1313 após checkpoints: `done=118`, `ready=165`, `pending=599`, `blocked_external=20`, `rejected=1`; cinco tarefas posteriores continuam `running`, sem leases expiradas.
