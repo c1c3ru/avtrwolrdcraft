@@ -1,0 +1,81 @@
+{
+  "task_id": "T015/SCENE/168-d98996464b504e3d",
+  "title": "Varrer cena 168: Level_Basketball_LM1",
+  "status": "ready_for_review",
+  "build_index": 168,
+  "scene_name": "Level_Basketball_LM1",
+  "scene_path": "Assets/Game/Towns/UGC/Scenes/Level_Basketball_LM1.unity",
+  "serialized_payload": "level168",
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level168/scene-contract.json",
+      "sha256": "274c404b8c047e71855edc4d0547aa49b9d2e778152bf56b855342f131fb8969"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level168/objects.jsonl",
+      "sha256": "11f329ea38e3cf0551cbaa4860a72d2e73f1719148f2d4755011e44a1448f6b7"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level168/cached-roots.jsonl",
+      "sha256": "8aa19352dc0e7e13375be8feacc27c6f8e4f87cd0aafb946a7f51d6c264c1ab7"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level168/result.json",
+      "sha256": "44140fd05fee6536c92e8001d57f94c5bebc60913fc6f4eef052329529906210"
+    },
+    {
+      "path": "out/navigation-map/scenes.json",
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
+      "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz",
+      "sha256": "3ddeb1f4c1d2405fc0f73099e1813222bfec5583c2322a03922b1b3bcc9224cf"
+    },
+    {
+      "path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md",
+      "sha256": "b248905bbd2471a655746941b56cf190053721d2d6f79c14dbc6be1a2e53045b"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelRecipeSecretsInLevelListener.cs",
+      "sha256": "1342a047a23efaace81457c8621b0edebc93e3b5eb27f5fdea48e53f336bc693"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelBasketballSecretsManager.cs",
+      "sha256": "ef33ecbbd83ca77d7fb37eedbb45666639f8f19823f5aec24058498c72ec8778"
+    },
+    {
+      "path": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/unknowns.jsonl",
+      "sha256": "600d1e21977fc62f67b263e3613fe9ce0324f6a5cd651265c446009a0b39896f"
+    }
+  ],
+  "counts": {
+    "game_object_count": 570,
+    "root_game_object_count": 30,
+    "component_instance_count": 1943,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4,
+    "script_type_count": 146,
+    "prefab_instances": 0,
+    "prefab_instances_authored_in_scene": 0
+  },
+  "classification_breakdown": {
+    "auxiliary_data": 75,
+    "gameplay_ui": 109,
+    "ui_infrastructure": 287,
+    "gameplay_logic": 99
+  },
+  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit* (regra canonica em _LIGHTSYSTEM_CLASSIFICATION_RULE.md): feature real sempre tem prioridade sobre Lit* incidental; Lit*/CShape/marcador puro sem feature = auxiliary_data. Prefixos de UI especificos de Level Maker (botoes/menus/frame) tratados como gameplay_ui; logica de customizacao (mesh/sprite render/skew/static element) como gameplay_logic; UnityEngine.UI.*, ScreenScripts.*, PazuCore.NonDrawingGraphic, PersistentDataManager e MultisizeItemGrid como ui_infrastructure generica. Checagem de sanidade confirmou zero objetos auxiliary_data com script de feature escondido. Zero fallback nao coberto apos ajuste de prefixos.",
+  "family_binding": {
+    "family": "Level Maker",
+    "evidence": "PWC.Level.Maker.LevelMakerItemsMenu literal presente em exatamente 61/253 cenas do corpus T042 (contagem propria via grep), incluindo esta. Cena eh um minigame de basquete construido sobre o template UGC/Level Maker (pasta Assets/Game/Towns/UGC/Scenes/).",
+    "prefab_authoring": "Zero componentes PDPrefab nesta cena (0/253 instancias locais) -- consistente com uma cena Level Maker, onde mobilia eh colocada via ferramental de customizacao do jogador, nao autorada como prefab fixo de nivel."
+  },
+  "secret_system_findings": {
+    "basketball_secrets": "8 objetos reais LevelSecretSolveBroadcaster (PictureSecret, SnowBallSecret, ScoreBoardSecret, BouncingChairSecret, FroggyBall01Secret, FroggyBall02Secret, BlueWhiteBallSecret, StarryBallSecret, CoconutSecret -- 9 listados, 8 com broadcaster real) disparados por um gerenciador especifico desta cena (Game.Level.LevelBasketballSecretsManager, 1/253): marcar pontos com uma bola unica especifica ou com a cadeira saltitante aciona o segredo correspondente -- um NOVO tipo de gatilho para o sistema Secret ja documentado (pontuacao de minigame em vez de drop/pose/slider).",
+    "recipe_secrets_resolves_task_008_unknown": "RobotMergeSecret e MascotMergeSecret usam Game.Level.LevelRecipeSecretsInLevelListener (6/253 cenas: 8,49,58,106,168,203), NAO LevelSecretSolveBroadcaster -- confirma e resolve (no nivel de mecanismo) o unknown T015-SCENE-008-U2 deixado aberto na tarefa 008: eh uma variante 'combine/mescle dois itens craftaveis especificos' do sistema Secret formal (campo recipeSecrets: List<RecipeSecret{secretID, item1, item2}>, callback OnApplyRecipe), nao uma mecanica separada nao documentada."
+  }
+}

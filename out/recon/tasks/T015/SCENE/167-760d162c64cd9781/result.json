@@ -1,0 +1,47 @@
+{
+  "status": "inventory_complete_classified",
+  "scene_contract": "scene-contract.json",
+  "objects": "objects.jsonl",
+  "unknowns": "unknowns.jsonl",
+  "scene_name": "Level_PublicPool_L169",
+  "build_index": 167,
+  "serialized_candidate": "level167",
+  "binding_status": "INFERRED_build_index_convention_not_independently_verified",
+  "binding_corroboration": [
+    "Both of the scene's 2 PDPrefab records (Kids_Pool_L169, Big_Pool_L169) resolve via PrefabGuidPaths.jsonl.gz to the scene's own authoring path 'Level/SceneItems/Level_PublicPool_L169/<item>', not another scene's path -- strong self-authorship evidence.",
+    "Sampled PDSceneObject.sceneGuid values (bc376adb-721e-4042-bf86-4b13375bbd20, 7230a7a7-e1d6-4819-8bf8-af12e7aeca6c, 981efa8f-9993-4cad-a2eb-945964ab961e) are each unique (1/253) in the full PDSceneObject corpus, consistent with genuinely scene-specific content rather than a shared template constant.",
+    "cached_root_crosscheck.exact_match_by_game_object_id_name_and_transform_id = true (58/58 roots)."
+  ],
+  "game_object_count": 640,
+  "root_game_object_count": 58,
+  "component_count": 2483,
+  "unity_component_type_count": 14,
+  "monobehaviour_script_count_distinct": 148,
+  "family": {
+    "name": "Level Maker (UGC-customizable level)",
+    "evidence": "Root 'LevelMakerManager' present; grep of out/recon/tasks/T042/scene-contracts/*/objects.jsonl for PWC.Level.Maker.LevelMakerManager matches exactly 59/253 scenes (the already-documented 'Level Maker' family size). Also carries the full PWC.Level.Maker.Customization.* item-editing toolset (buttons, menus, sprite skew, palette picker, split-level view) layered on top of the base 'Level' EmptyBase scaffold (PWC.Level.LevelManager also present, 225/253 scenes)."
+  },
+  "pd_records": {
+    "pdsceneobject_count": 109,
+    "pdprefab_count": 2,
+    "pdprefab_resolution": "both resolve to this scene's own authoring path, 0 cross-level references"
+  },
+  "classification": {
+    "method": "/home/c1c3ru/.claude/jobs/0768e15f/tmp/classify_167.py, extending the established FEATURE_LOGIC_PREFIXES/FEATURE_UI_PREFIXES ruleset (per the LightSystem reconciliation precedent in _LIGHTSYSTEM_CLASSIFICATION_RULE.md) with scene-specific prefixes (PWC.Level.Water., PWC.LevelContextualAnimation., PWC.UGC., PWC.BackgroundSky). PWC.Level.Maker.* scripts were split: Button/Menu/Icon/View/Slider/Frame-suffixed ones -> gameplay_ui, the rest (manager/handler/skew/snap logic) -> gameplay_logic. One residual script (PWC.BackgroundSky) was manually sanity-checked and added to the feature-logic list after confirming it is the scene's weather-driven sky renderer, co-located with a SpriteRenderer and tied to the scene's PWC.Level.LevelWeatherManager/Game.Level.LevelSpriteRendererVisibleByWeather. Zero residual objects remained flagged for manual review after this fix.",
+    "counts": {
+      "gameplay_logic": 158,
+      "gameplay_ui": 78,
+      "ui_infrastructure": 289,
+      "auxiliary_data": 115,
+      "editor_only": 0
+    }
+  },
+  "content_summary": "A public swimming-pool UGC/Level-Maker scene with two separately-authored pools (Kids_Pool_L169, a small pool with a slider/step and snow-effect seasonal handling; Big_Pool_L169, a larger pool with a springboard/diving-board rig). Both pools have a dedicated WaterArea object carrying the full swim-contextual-animation handler set (cat, dog, toddler, generic animal, plus avatar masked drop-area). Two store-pack spawn locations (Swimwear pack PF31, Family Pool pack P183) tie the scene to the seasonal/store content system already documented in prior tasks. A LevelSwitcher root provides cross-level navigation (target unresolved, see U1). An AchievementsPopup carries a LevelBoomboxAnniversaryHandler (seasonal/anniversary event, see U3).",
+  "most_relevant_finding": "The Big Pool's WaterArea (and only the Big Pool's -- its sibling Kids Pool WaterArea does not) carries a genuine, self-contained instance of the project's documented Secret/easter-egg system: PWC.PersistentData.LevelSecretSolveBroadcaster co-located with BOTH Game.Level.LevelSecretAvatarPutClothingsCaller and Game.Level.LevelSecretAvatarPutClothingsListener on the same object -- the avatar must be dressed in a specific outfit while in the big pool's water area to solve this secret. The exact required outfit and reward are serialized field values not captured by this static inventory (U2), but the component combination and co-location pattern match the 'dress the avatar a certain way' condition type already fully documented from task 007's full 17-class Secret-system family read -- no new mechanic type, a confirmed instance of the known one, narrowed to exactly one of the scene's two pools.",
+  "unknown_count": 4,
+  "checkpoint": {
+    "state": "ready",
+    "note_language": "pt-BR"
+  },
+  "scope_discipline": "Did not touch LOOP_STATE.md, git, or any other task's files. No Unity client build/execution/device validation performed."
+}
