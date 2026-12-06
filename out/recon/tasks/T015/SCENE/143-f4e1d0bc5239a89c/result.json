@@ -1,0 +1,67 @@
+{
+  "task_id": "T015/SCENE/143-f4e1d0bc5239a89c",
+  "title": "Varrer cena 143: Level_Pasture_L156",
+  "status": "ready_for_review",
+  "scene_name": "Level_Pasture_L156",
+  "build_index": 143,
+  "scene_path": "Assets/Game/Towns/Countryside/Scenes/Level_Pasture_L156.unity",
+  "serialized_payload": "level143",
+  "acceptance_coverage": "Binding independently justified via 5 signals (buildsettings position/count, 'Level' EmptyBase family membership re-confirmed by corpus grep, 100% own-authoring-path PDPrefab dominance, unique PDSceneObject.sceneGuid sampling, and scene-specific pasture/farm content cross-check). All 763 GameObjects / 3037 components reconciled and classified into the project's 5-category taxonomy using the canonical LightSystem priority rule; no object left unclassified; sprite export/name-index join was never used alone as evidence.",
+  "counts": {
+    "game_object_count": 763,
+    "root_game_object_count": 136,
+    "component_instance_count": 3037,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4,
+    "distinct_script_type_count": 163,
+    "prefab_instances": 8,
+    "prefab_instances_authored_in_scene": 8,
+    "pdsceneobject_instances": 207
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 330,
+    "gameplay_ui": 32,
+    "ui_infrastructure": 218,
+    "auxiliary_data": 183,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Priority order per the canonical LightSystem rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md): editor hints > LightSystem managers (gameplay_logic) > real feature script (PWC.Level.*/Game.Level.*/PWC.BackgroundPlanet*/PWC.BackgroundSky/PWC.LevelContextualAnimation.LevelContextualAnimationItem/PWC.LevelScreenRecording.* -> gameplay_logic, with a co-occurring Lit* component always treated as incidental decoration) > feature-specific UI/animation script (Spine.Unity.*/PWC.LevelPhone.*/PWC.FTUE.*/PWC.LevelContextualAnimation.LevelContextualAnimationMenu/etc -> gameplay_ui) > generic engine/UI-infrastructure only (UnityEngine.UI.*/UnityEngine.EventSystems.*/ScreenScripts.*/PWC.GameUIElement, no project feature script -> ui_infrastructure) > Lit*/marker(CShapes.CShape, PD*, PersistentDataManager, DetachChildrenOnAwake)/Spine-rig only, no feature script -> auxiliary_data. Sanity-checked: 0/183 auxiliary_data objects carry any script outside the Lit/marker/rig/generic-infra sets. 0 scripts remained genuinely unmapped after calibrating the ruleset against this scene's own vocabulary (BackgroundPlanet family, ScreenScripts, PersistentDataManager) by cross-checking already-committed classifications from task 029.",
+  "finding": "Level_Pasture_L156 is a dedicated farm/pasture level in the Countryside town built on the 225-scene 'Level' EmptyBase template. Its most relevant content finding is a genuine multi-trigger 'Secret' easter egg, 'Secret_Old_Friends_L196' (root object with LevelOnSecretSolvedEvent as listener and two child LevelSecretSolveBroadcaster triggers, one of them a feed-item drop/consumer area), explicitly tied by name to level196 -- a real instance of the project's documented Secret mechanic, distinct from five other 'Secret'/'FindGateTokens'-named spawner objects in the same scene (SecretButterfliesAndFireflies, FindGateTokensButterflySecret, FindGateTokensSecret, SecretFlowerCrownSpawner, SecretTokensCowBellSpawner) which were verified to carry NO LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent and instead use only generic OneTimeEvent/LevelEventCounterHandler/LevelSpawner building blocks -- a separate, informally-named hidden-collectible hunt, not an instance of the formal Secret system nor of the distinct 'Retro Hunt' system from task 028. A second cross-level link was found nested as a child of the scene's own searchable item 'Secret_Note_L156': a bare-sprite child object 'Secret_Clue_01_L59__Open' ties this level into the already-documented level59/ShopBoulevard fetch-quest chain (tasks 018/019/022). A third cross-level prop, 'Trough_01_L150' (LevelFillableHandler), is reused from level150 unmodified.",
+  "features": [
+    "Farm/pasture animal-care gameplay: drop areas, consumer areas with ID/label/spine-type conditions, puddle contextual-animation handlers for dog/cat/toddler, a fillable trough",
+    "Hidden-collectible token hunt: butterfly/firefly/flower-crown/cowbell/gate-token spawners gated by generic one-time-event/counter infrastructure",
+    "Formal 'Secret' easter egg (Secret_Old_Friends, tied to level196) and a cross-level clue (tied to level59) embedded in the scene's own searchable note item",
+    "Weather-reactive sprite rendering (Game.Level.LevelSpriteRendererVisibleByWeather) and day/night BackgroundSky/BackgroundPlanet reactive layers"
+  ],
+  "acceptance_coverage_notes_classification_reconciliation": "This scene's ScreenScripts.PositionPerScreen/ScalePerScreen and PWC.GameUIElement/UnityEngine.UI.* vocabulary was absent from the 005-009 LightSystem reconciliation batch; it was folded into ui_infrastructure here consistent with already-committed task 029's precedent for the identical scripts, rather than left to fall back into an unmapped/gameplay_logic bucket.",
+  "new_verification_performed_this_task": [
+    "Re-ran the 'Level' EmptyBase family grep against the full 253-scene corpus (did not just cite a prior task's count)",
+    "Resolved all 8 PDPrefab prefab_guid values against PrefabGuidPaths.jsonl.gz to confirm 100% own-authoring",
+    "zgrep-sampled 2 PDSceneObject.sceneGuid values against the full 253-scene PDSceneObject corpus",
+    "Inspected the parent/child structure of 'Secret_Old_Friends_L196' (3 GameObjects) and the exact components on each, rather than trusting the name alone",
+    "Checked every 'Secret'/'FindGateTokens'-named object's actual component list against the LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent family before attributing the formal Secret mechanic, finding 5 false positives by name",
+    "Traced 'Secret_Clue_01_L59__Open' to its parent 'Secret_Note_L156' to understand it is a nested visual sub-state, not an independent object",
+    "Decompiled-class read of Game.Level.OneTimeEvent and Game.Level.LevelEventCounterHandler and Game.Level.ContextualAnimation.LevelCABrochureSearchItemHandler to confirm they are generic infrastructure, not part of the Secret family"
+  ],
+  "recommended_next_step": "Independent review (different actor than claude-t015-scene-143) to confirm the classification breakdown and the Secret/token-hunt distinction before marking done.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/143-f4e1d0bc5239a89c/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/143-f4e1d0bc5239a89c/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/143-f4e1d0bc5239a89c/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/143-f4e1d0bc5239a89c/result.json"
+  ],
+  "primary_sources_reused": [
+    {"path": "out/recon/tasks/T042/scene-contracts/level143/scene-contract.json"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level143/objects.jsonl"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level143/cached-roots.jsonl"},
+    {"path": "out/recon/tasks/T042/scene-contracts/level143/result.json"},
+    {"path": "out/navigation-map/scenes.json"},
+    {"path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz"},
+    {"path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz"},
+    {"path": "out/mb/PWC.PersistentData.PDPrefab.jsonl.gz"},
+    {"path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/OneTimeEvent.cs"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelEventCounterHandler.cs"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/ContextualAnimation/LevelCABrochureSearchItemHandler.cs"}
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "task_id": "T015/SCENE/144-378ad8a7609d9402",
+  "title": "Varrer cena 144: Level_Barn_L138",
+  "status": "ready_for_review",
+  "build_index": 144,
+  "scene_name": "Level_Barn_L138",
+  "scene_path": "Assets/Game/Towns/Countryside/Scenes/Level_Barn_L138.unity",
+  "serialized_payload": "level144",
+  "primary_sources_reused": [
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level144/scene-contract.json",
+      "sha256": "7b519000fe12cedef8da50ee2272868277f3906a3a955977d68091dedf9d7cb9"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level144/objects.jsonl",
+      "sha256": "893b011644c68832f599ad28d43f37b0386fc65c051c1ef06ad73693a7d06e86"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level144/cached-roots.jsonl",
+      "sha256": "b8b96ce531e79e748f833ae32e5ee959d6a03b825efd786872855e2c47859d47"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level144/result.json",
+      "sha256": "ffb049547688d2d2871beaac93855d7964890f496c1924bcfeb1c0d9189658b9"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level144/unknowns.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/navigation-map/scenes.json",
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+    },
+    {
+      "path": "out/navigation-map/navigation.json",
+      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
+      "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz",
+      "sha256": "3ddeb1f4c1d2405fc0f73099e1813222bfec5583c2322a03922b1b3bcc9224cf"
+    },
+    {
+      "path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md",
+      "sha256": "b248905bbd2471a655746941b56cf190053721d2d6f79c14dbc6be1a2e53045b"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/BackgroundPlanetEvents.cs",
+      "sha256": "6c12b426e7937e14d7800a4077a193eb93323a8bfcdba77c0e999ee46f57bcee"
+    }
+  ],
+  "counts": {
+    "game_object_count": 692,
+    "root_game_object_count": 78,
+    "component_instance_count": 2738,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 4,
+    "script_type_count": 161,
+    "prefab_instances": 8,
+    "prefab_instances_authored_in_scene": 4
+  },
+  "classification_breakdown": {
+    "gameplay_logic": 237,
+    "gameplay_ui": 87,
+    "ui_infrastructure": 219,
+    "auxiliary_data": 149,
+    "editor_only": 0
+  },
+  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit* (regra canonica em _LIGHTSYSTEM_CLASSIFICATION_RULE.md): feature real sempre tem prioridade sobre Lit* incidental; Lit*/CShape/marcador puro sem feature = auxiliary_data. Um objeto (BackgroundPlanetEvents, namespace global) foi verificado lendo sua classe decompilada antes de classificar -- e um dispatcher real de eventos dia/noite (_onDay/_onSunset/_onNight), nao decoracao, entao gameplay_logic.",
+  "finding": "Level_Barn_L138 (zona Countryside): celeiro de fazenda com galinhas e vacas -- bebedouros (DrinkingAnimalLeft/RightDropArea com LevelCAAnimalBowlItemHandler), area de processamento, mural de recados (BulletinDropArea). Sistema 'Secret' presente mas com topologia incomum: apenas UM LevelSecretSolveBroadcaster real (objeto 'DropArea', id 18, disparado por LevelDropAreaEventOnItemDropHandler) contra QUATRO listeners LevelOnSecretSolvedEvent tematicamente divididos em dois temas (SecretTokenSpawnerChicken id49/SecretTokenSpawnerCow id92, mais dois objetos SecretReward ids195/249 com LevelUnlockableObject+LevelSpawner) e quatro 'Task_Note_Cow/Chicken_0{1,2}_L138' que tambem escutam o evento de segredo resolvido. Nao foi possivel confirmar pelos campos serializados capturados se os listeners reagem ao mesmo segredo unico ou a IDs distintos nao amostrados (unknown U1). Binding confirmado: 111 objetos com sufixo proprio 'L138' no nome, scene_guid do DropArea broadcaster (124fb2f2-67df-419d-9e58-98c662412325) unico em 1/253 no corpus PDSceneObject e 0 em PrefabGuidPaths (confirma de novo o namespace duplo de GUID ja estabelecido). Familia 'Level' EmptyBase confirmada (78 roots batendo com o cache T042, vocabulario PWC.Level.*/Game.Level.* dominante).",
+  "features": [
+    "Sistema de cuidado de animais de fazenda (bebedouros galinha/vaca)",
+    "Sistema Secret com topologia 1 broadcaster -> 4 listeners (nao confirmado se e 1 ou 2 segredos distintos)",
+    "BackgroundPlanetEvents dia/noite (verificado via classe decompilada)"
+  ],
+  "serialized_secret_links": [
+    {
+      "broadcaster_object": "DropArea",
+      "broadcaster_path_id": 18,
+      "trigger_component": "PWC.Level.LevelDropAreaEventOnItemDropHandler",
+      "listener_objects": [
+        {
+          "name": "SecretTokenSpawnerChicken",
+          "path_id": 49
+        },
+        {
+          "name": "SecretTokenSpawnerCow",
+          "path_id": 92
+        },
+        {
+          "name": "SecretReward (1)",
+          "path_id": 195
+        },
+        {
+          "name": "SecretReward",
+          "path_id": 249
+        },
+        {
+          "name": "Task_Note_Cow_02_L138",
+          "path_id": 330
+        },
+        {
+          "name": "Task_Note_Chicken_02_L138",
+          "path_id": 353
+        },
+        {
+          "name": "Task_Note_Cow_01_L138",
+          "path_id": 424
+        },
+        {
+          "name": "Task_Note_Chicken_01_L138",
+          "path_id": 605
+        }
+      ],
+      "secret_id_values_confirmed": false
+    }
+  ],
+  "cross_scene_evidence": {
+    "unique_script_or_name_check": "SecretTokenSpawnerChicken/Task_Note_Cow* names confirmed unique to this scene (1/253) via grep across out/recon/tasks/T042/scene-contracts/*/objects.jsonl.",
+    "scene_guid_check": "DropArea broadcaster scene_guid 124fb2f2-67df-419d-9e58-98c662412325: 1/253 matches in PWC.PersistentData.PDSceneObject.jsonl.gz, 0 matches in PWC.PersistentData.PrefabGuidPaths.jsonl.gz."
+  },
+  "acceptance_coverage": "BuildSettings/navigation-map e conteudo corroboram estaticamente a cena; associacao do payload levelN ao indice e inferida pela convencao. Raizes, objetos, componentes e referencias locais foram reconciliados; nao prova runtime.",
+  "new_verification_performed_this_task": [
+    "Recounted objects, roots and components against T042 cache contract (692/78/2738).",
+    "Grepped the full 253-scene corpus to confirm SecretTokenSpawnerChicken/Task_Note_Cow* object names are unique to this scene.",
+    "Checked the DropArea broadcaster's PDSceneObject.scene_guid against both the full PDSceneObject corpus (1/253) and PrefabGuidPaths (0/253).",
+    "Read BackgroundPlanetEvents.cs (global namespace, not caught by the usual PWC.BackgroundPlanet prefix) before classifying it as gameplay_logic.",
+    "Mapped every LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent object by path_id and name; registered the unresolved 1-broadcaster-vs-4-listener topology as an honest unknown instead of assuming a 1:1 or 1:2 secret split."
+  ],
+  "recommended_next_step": "Revisao independente dos 4 artefatos e depois aceite formal pela fila.",
+  "outputs": [
+    "out/recon/tasks/T015/SCENE/144-378ad8a7609d9402/scene-contract.json",
+    "out/recon/tasks/T015/SCENE/144-378ad8a7609d9402/objects.jsonl",
+    "out/recon/tasks/T015/SCENE/144-378ad8a7609d9402/unknowns.jsonl",
+    "out/recon/tasks/T015/SCENE/144-378ad8a7609d9402/result.json"
+  ]
+}
