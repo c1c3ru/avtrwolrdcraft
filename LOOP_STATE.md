@@ -2179,3 +2179,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=220`, `pending=549`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/210–214 — 2026-12-07
+- Resolve os 3 destinos numéricos previstos pela cena 208 (`L243`/`L244`/`L245`) e adiciona a
+  suíte premium e a entrada do hotel em StarDustCity. 4 scripts novos decididos após leitura
+  do C# decompilado: 3 helpers visuais puros (`TweenSpriteColorSetter`, `TweenWaterColorSetter`,
+  `LitDynamicLightRefresher`) como `auxiliary_data`; `LevelWardrobeShelfSwitcher` (máquina de
+  estados real com bloqueio de drop-area e dados persistentes) como `gameplay_logic`.
+- **210 — `Level_HotelFamilyRoom_02_L243`**: 1007 GameObjects, 7 roots, 3703 componentes, 144
+  scripts. **Confirma** `L243` previsto em 208. Zero Secret, diferente dos irmãos.
+- **211 — `Level_HotelFamilyRoom_03_L244`**: 1013 GameObjects, 8 roots, 3731 componentes, 147
+  scripts. **Confirma** `L244`. Repete identicamente o template de secret de pinguim de 209
+  (`PenguinsInPlace`/`ToddlerInPlace`/`Hot Penguins`) -- confirma reuso de template entre quartos.
+- **212 — `Level_HotelFamilyRoom_04_L245`**: 1009 GameObjects, 8 roots, 3710 componentes, 146
+  scripts. **Confirma** `L245`, fechando os 4 destinos de 208. Secret próprio `MissingDecoration`
+  -- cada quarto tem tema distinto, não um template único.
+- **213 — `Level_Suite_L211`**: 1193 GameObjects (91 roots, maior decoração do lote), 4448
+  componentes, 164 scripts. Suíte premium (pack `SuiteP219`: banheira, sauna, projetor,
+  varanda). `Safe_P219` hospeda um `LevelWardrobeShelfSwitcher`. Zero Secret, zero switcher --
+  destino terminal.
+- **214 — `Level_HotelEntrance_L225`**: 611 GameObjects, 62 roots, 2227 componentes, 129
+  scripts. Lobby externo com puzzle de poda de topiária (4 `TopiaryDropArea`, combo de
+  secateurs+toggle de sprite+esconder neve). 2 switchers ambos literalmente nomeados
+  `LevelSwitcher` (sem destino inferível por nome) -- nenhum corresponde ao `L214` ainda
+  pendente da cena 207 (sufixo interno desta cena é `L225`, não `L214`), que permanece aberto.
+- Fila após este lote: `done=118`, `ready=225`, `pending=544`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
