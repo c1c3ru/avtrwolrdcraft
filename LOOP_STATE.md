@@ -2235,3 +2235,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=230`, `pending=539`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/220–224 — 2026-12-07
+- Confirma o destino `Hotel_Restaurant` previsto em 215 e revela o mecanismo completo de
+  passeio de helicóptero (embarque → voo → pousio). Pesquisas mecânicas (fila de tarefas,
+  localização/leitura de 8 arquivos C# decompilados) delegadas ao subagente `inventario`.
+  8 scripts novos classificados: 5 `gameplay_logic`, 3 `auxiliary_data` (helpers visuais do
+  helicóptero: câmera, nuvens, fundo).
+- **220 — `Level_HotelRooftopPool_L217`**: 955 GameObjects, 66 roots, 3566 componentes, 154
+  scripts. **Confirma** ligação mútua com 221 (Helipad). Abre destino novo `Event_Venue`
+  (ainda não fechado). 5 secrets temáticos de celebridade (show, selfie, aperto de mão com
+  estrela de cinema).
+- **221 — `Level_HotelHelipad_L221`**: 570 GameObjects, 46 roots, 2065 componentes, 124
+  scripts. **Confirma** ligação mútua com 220 (`LevelSwitcher_Rooftop`). `Helicopter_Landing_P227`
+  hospeda um `LevelHelicopter` com switcher embutido, condicionado por flag de inventário --
+  a transição dispara dentro da sequência `TakeOff()`, não por um switcher nomeado separado.
+- **222 — `Level_HelicopterStardustCitySky_L227`**: 752 GameObjects, 15 roots, 2280
+  componentes, 119 scripts. Cena de transição de voo (não navegável) com spawners de nuvem e
+  trocador de fundo. Reusa `SummerCampBackgroundPlanetSoundHandler` (3ª ocorrência, após
+  187/203) -- confirma handler de som ambiente genérico.
+- **223 — `Level_HotelRestaurant_L223`**: 1182 GameObjects, 65 roots, 4197 componentes, 142
+  scripts. **Confirma** `Hotel_Restaurant` previsto em 215. 2 tiers VIP paralelos (marcas
+  "Moonz" e "Galaxy"), cada um com 3 secrets numerados mais um combo de refeição/VIP.
+- **224 — `Level_Yacht_F2_L230`**: 948 GameObjects, 33 roots, 3463 componentes, 137 scripts.
+  Deck de iate; hipótese não confirmada de ser o destino de pousio do voo de 222. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=235`, `pending=534`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
