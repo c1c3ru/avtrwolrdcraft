@@ -2091,3 +2091,32 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=205`, `pending=564`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/195–199 — 2026-12-07
+- Segundo lote da cidade College: entrada do campus, hub de corredores do 1o andar, dois
+  anfiteatros e a biblioteca.
+- **195 — `Level_MainCampusEntrance_L197`**: 854 GameObjects, 57 roots, 3122 componentes, 152
+  scripts, 0 PDPrefab. 2 scripts novos (`LevelHangAreaEventOnItemHangHandler`,
+  `LevelScreenCaptureHandlerBySpineType`). Hub com 4 switchers nomeados pelo próprio destino
+  (`LevelSwitcher_Library_l206`, `_Auditorium_l205`, `_MainHallway`, `_Courtyard`). 3 secrets
+  (07/09/10, numeração não contígua).
+- **196 — `Level_MainCampusHallways_F1_L198`**: 867 GameObjects, só 8 roots (hierarquia muito
+  achatada, mesmo padrão dos hubs de biblioteca), 3459 componentes, 135 scripts, 100%
+  automático. 4 switchers confirmam, por correspondência de nome, ligação com 195/197/198. 6
+  secrets com títulos narrativos/românticos (`Showtime`, `Where the Sun Belongs`, `Have You Seen
+  My Key?`, `The Wandering Rocks`, `Where We First Met`) -- subtrama distinta dos secrets por
+  arquétipo do hallway de dormitório (190).
+- **197/198 — `Level_LectureHallNaturalsciences_L203`/`Level_LectureHallHumanities_L204`**: dois
+  anfiteatros irmãos (587 e 585 GameObjects, 30 roots cada, 2109/2088 componentes, 100%
+  automático exceto 1 PDPrefab em 198). Ambos compartilham o padrão de secret `CorrectFrame`
+  (nome idêntico nos dois, sugere checagem de enquadramento de foto/captura de tela) e um padrão
+  de checagem de presença de avatar (`GuyInScene`/`EnsureAvatars`, mesmo padrão já visto em 191).
+- **199 — `Level_CollegeLibrary_L206`**: 971 GameObjects, só 8 roots, 3659 componentes, 127
+  scripts, 100% automático. Maior densidade de combos drop-area+display-toggle do lote: 4
+  `Destroyable Drop Area` + 4 `SingleItemDropArea` alimentando 4 `Computer_Display_L206` + 4
+  `Bookcase_01/02_L206`. 8 secrets numerados 00-07 (falta o 06). `LevelSwitcher_MainCampusEntrance`
+  confirma ligação bidirecional com 195.
+- Fila após este lote: `done=118`, `ready=210`, `pending=559`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
