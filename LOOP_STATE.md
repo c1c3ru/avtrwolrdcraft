@@ -2120,3 +2120,34 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=210`, `pending=559`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #144 mergeada — 2026-12-07
+- O usuário mergeou a PR #144 (`Fecha T015/SCENE/184-199 e adiciona scripts de bookkeeping/classificacao`)
+  para `main` em `2026-12-07T20:48:16Z`. A branch de trabalho continua a mesma
+  (`worktree-partitioned-jingling-dongarra`); os lotes seguintes passam a precisar de uma nova PR.
+
+### Lote T015/SCENE/200–204 — 2026-12-07
+- Fecha o bloco College (auditório) e abre duas cidades novas simultaneamente: UGC e SunriseHills.
+- **200 — `Level_CampusAuditorium_L205`**: 510 GameObjects, 26 roots, 1630 componentes, 112
+  scripts, 100% automático. Pack `GraduationPartyP214`. 4 secrets tematicos de formatura, todos
+  com componentes de condição locais reais (não broadcasters soltos): discurso, foto, aperto de
+  mão do reitor (componente duplicado, incomum), jogar o chapéu. Confirma ligação com 195.
+- **201 — `Level_VetClinic_L212`** (UGC, nova pasta `Assets/Game/Towns/UGC/Scenes/`): 591
+  GameObjects, 29 roots, 2144 componentes, 127 scripts, 100% automático, zero secret. **Confirma**
+  a ligação 1:1 por `scene_guid` com a cena Level Maker 166 (`Level_VetClinicLayout_MKR_L161`),
+  já prevista pela nota de fechamento de 166 numa sessão anterior -- declara `sharedassets166.assets`.
+- **202 — `Level_CandyStore_L213`** (UGC): 584 GameObjects, 33 roots, 2166 componentes, 133
+  scripts, 100% automático, zero secret.
+- **203 — `Level_Pediatrician_L229`** (UGC): 1540 GameObjects (maior deste lote), 28 roots, 4840
+  componentes, 131 scripts, 100% automático. **Confirma** a recorrência de
+  `Game.Level.LevelRecipeSecretsInLevelListener` já prevista pela nota de fechamento da cena 168
+  (que listava "6/253 cenas: 8, 49, 58, 106, 168, 203" como portadoras do script).
+- **204 — `Level_JellyBeanAvenue_L210`** (SunriseHills, nova cidade): 834 GameObjects, 39 roots,
+  3427 componentes, 141 scripts, 100% automático. Hub multi-prédio: 5 switchers confirmam
+  ligação com 202 (Candy) e 203 (Pediatrician); 3 raízes `VetEntrance_Hamster/Lizard/Bird`
+  plausivelmente ligam a 201 (VetClinic). Conjunto denso de secrets de família/pet (`<N>InPlace`,
+  secrets numerados tematicos, broadcasters nomeados por animal).
+- Fila após este lote: `done=118`, `ready=215`, `pending=554`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
