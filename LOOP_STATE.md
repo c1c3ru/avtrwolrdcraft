@@ -2006,3 +2006,63 @@ momentânea por sessões concorrentes.
 - **182 — Hair Salon L170:** 726 GOs, 8 raízes, 2.557 componentes, sem prefab e 15/15 luzes. Onze broadcasters. Ações Eat/Drink e shampoo CA publicam IDs distintos; cinco filtros SprayMatch contêm prefixo `)` ausente dos labels em `resources.assets`, efeito desconhecido. IDs2/3 coexistem com handlers de animação em par sem export que prove chamada.
 - **183 — Barbershop L190:** 996 GOs, 31 raízes, 3.451 componentes, sem prefab e 22/22 luzes. Treze broadcasters; listener exige IDs901–904, comparer de cor publica ID4, evento one-time publica ID5 e unlocks de chave/ferramentas publicam IDs3/2. Sete listeners de animação em cinco GOs e um listener de captura sem registro exportado permanecem unknown.
 - Fila após checkpoints: `done=118`, `ready=194`, `pending=575`, `blocked_external=20`, `rejected=1`; sem leases expiradas.
+
+
+### Lote T015/SCENE/184–189 — 2026-12-07
+- Primeiro lote desta sessão (separada da que fechou 160–183 acima) usando um novo par de
+  ferramentas de automação: `tools/classify_t015_objects.py` (classificador por voto majoritário,
+  com prioridade gameplay_logic > gameplay_ui > ui_infrastructure > auxiliary_data, que recusa
+  classificar qualquer script fora da tabela em vez de palpitar) + `tools/build_t015_classification_rules.py`
+  (reconstrói a tabela a partir de todo `objects.jsonl` já classificado no corpus) +
+  `tools/close_t015_scene.py` (fechamento mecânico com crosscheck contra o contrato base T042 e
+  contra os próprios campos de `result.json`). 27 testes focados cobrindo as 3 ferramentas passaram.
+- **Conflito detectado e resolvido nesta sessão**: um rebaseamento anterior desta mesma branch havia
+  refeito do zero as cenas 160–183 (já legitimamente fechadas e mergeadas em `main` por outra sessão,
+  sob os nomes de lote `codex-batch-160-164`/`169-173`/`174-178`/`179-183`), gerando dados divergentes
+  para os mesmos `build_index`. A branch foi resetada para `origin/main` e só o trabalho genuinamente
+  novo (184 em diante, mais as 6 ferramentas acima, inexistentes em `main`) foi preservado e reaplicado.
+- **184 — `Level_BubbleTeaShop_L193`** (StarDustCity): 728 GameObjects, 11 roots, 2778 componentes,
+  152 scripts, 100% automático. Confirma, pelo sufixo L193 bater exatamente, que a cena 181
+  (Street Hype Plaza, hub já fechado em `main`) hospeda props/estado do sistema Secret desta cena
+  em sua própria hierarquia -- consistente com a nota de 181 em `main` ("Cupom de café e label de
+  decoração BubbleTea publicam segredos locais"), agora com o nome exato da raiz confirmado do lado
+  de 184: `Other_Levels_Secrets` contém `L193_Secret_03`/`L193_Secret_10`. Achado estrutural: um único
+  objeto `DropArea` acumula 8 pares de `LevelDropAreaEventOnItemDropHandler`+`LevelSecretSolveBroadcaster`
+  no mesmo GameObject -- maior densidade de empilhamento de componentes já vista no corpus. 6
+  decorações `Huge_Decoration_Bubble_*` com `LevelBalloonPopHandler`. Um placeholder de sha256
+  (`PLACEHOLDER_SELF_REFERENCE_NOT_USED`) escrito por engano em `primary_sources_reused` foi
+  removido antes do fechamento mecânico -- nenhum dado fabricado chegou a ser commitado.
+- **185 — `Level_BrandedCoffeeShop_L192`** (StarDustCity): 1293 GameObjects, 55 roots, 4499
+  componentes, 146 scripts, 0 PDPrefab -- maior cena do corpus em GameObjects totais. 1 script novo
+  (`LevelKillAreaLastItemHelper`, rastreia o último item correspondente destruído numa kill area).
+  6 secrets, 2 usando `LevelValueComparer`; 3 objetos `Secret_Lamp_01/02/03_L192` carregam
+  `LevelColorChangingLight`+`LevelValueProvider` -- correlação de nome/tipo sugere fortemente um
+  quebra-cabeça de combinar cores de lâmpada, mas a ligação exata de campo não foi verificada
+  (honesto como unknown). 1 switcher sem destino capturado.
+- **186 — `Level_CityBus_L168`** (StarDustCity): 657 GameObjects, 8 roots, 2311 componentes, 129
+  scripts, 100% automático. Mecânica de limpar grafite (3 objetos `Drawing_01/02/03_L168` com
+  `LevelCleanableArea`+`LevelDestroyableObjectHandler`+broadcaster). `Bus_Door_Button_L168` combina
+  `LevelBusExitButton` com um `LevelLevelSwitcher` no mesmo objeto -- confirma estruturalmente que
+  sair do ônibus é implementado como troca de cena.
+- **187 — `Level_CollegeCourtyard_L194`** (StarDustCity): 1013 GameObjects, 111 roots (maior
+  contagem de roots do corpus), 3998 componentes, 159 scripts, 2 PDPrefab, 100% automático. Hub
+  confirmado: raízes `CityBus_L168`+`EnterBus`+`Bus_Door_Button_Out_L168__On` ligam a 186; raiz
+  `Scoreboard_02/03_Decorations_L185`+`FootballStadiumSwitcher` ligam a 188. `GrassAreaL` é o
+  objeto agregador mais rico do corpus até agora (handler de drop com dados + label handler + 2
+  item-drop handlers + 1 `LevelOnSecretSolvedEvent` + 4 broadcasters + `LevelSecretAvatarInWorldPositionListener`,
+  tudo no mesmo GameObject). Um objeto `SecretL199_BookClub` referencia uma cena (L199) fora do
+  escopo deste lote.
+- **188 — `Level_TrackFootballStadium_L185`** (StarDustCity): 616 GameObjects, 49 roots, 2388
+  componentes, 146 scripts. 1 script novo (`LevelSetAnimationOnAvatarsInConsumerAreaHandler`). 13
+  secrets numerados de 0 a 12 com títulos em texto livre no nome do GameObject -- maior contagem de
+  secrets numerados em uma única cena do corpus. `CourtyardSwitcher` confirma a ligação bidirecional
+  com 187.
+- **189 — `Level_DormsCommonArea_L195`** (StarDustCity): 762 GameObjects, 65 roots, 3088
+  componentes, 129 scripts, 100% automático. Combina scaffold LevelMaker/UGC (câmera, canvas,
+  manager, menu de customização) com uma raiz de nível real (`StoreLevelPackSpawnLocation_StudyCorner`)
+  e 2 switchers funcionais -- combinação não vista de forma tão limpa em outras cenas do lote.
+  `LevelSwitcher_Courtyard` confirma ligação com 187; `LevelSwitcher_Hallway` sem destino capturado.
+  5 secrets autocontidos (broadcaster+`LevelOnSecretSolvedEvent`, sem listener local).
+- Fila após este lote: `done=118`, `ready=200`, `pending=569`, `blocked_external=20`, `rejected=1`;
+  zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
