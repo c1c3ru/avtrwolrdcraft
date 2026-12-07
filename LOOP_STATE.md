@@ -2207,3 +2207,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=225`, `pending=544`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/215–219 — 2026-12-07
+- Resolve os 4 destinos numéricos que ficaram pendentes na cena 207 (`L214`/`L240`/`L241`/`L242`)
+  e adiciona o lobby do hotel. Pesquisas mecânicas (consulta à fila de tarefas e localização dos
+  arquivos C# decompilados) delegadas ao subagente `inventario`, conforme a política do projeto.
+  6 scripts novos classificados `gameplay_logic` após leitura do C# decompilado.
+- **215 — `Level_HotelLobby_L207`**: 956 GameObjects, 49 roots, 3522 componentes, 142 scripts.
+  3 switchers nomeados pelo destino: `LevelSwitcher_Hotel_Entrance` **confirma**, por nome, a
+  ligação com 214; `LevelSwitcher_Hotel_Restaurant` e `LevelSwitcher_Hotel_PrivateBeach` são 2
+  destinos novos ainda não fechados. 3 secrets, incluindo `Hotel_Key_Rack_L207 - Key secret`
+  com `LevelNewEventCounterHandler` (contador persistido).
+- **216 — `Level_HotelCoupleRoom_01_L214`**: 921 GameObjects, 8 roots, 3366 componentes, 142
+  scripts. **Confirma** `L214`. Repete o combo "Hot Penguins" visto nos quartos de família
+  (209/211) -- **confirma** que é um template genérico de decoração, não específico de família.
+- **217 — `Level_HotelCoupleRoom_02_L240`**: 922 GameObjects, 8 roots, 3379 componentes, 144
+  scripts. **Confirma** `L240`. Puzzle de bomba de banho na jacuzzi (`Jaccuzi_L214` + 
+  `BathBombWaterDropArea`).
+- **218 — `Level_HotelCoupleRoom_03_L241`**: 922 GameObjects, 110 roots, 3372 componentes, 144
+  scripts. **Confirma** `L241`. Nova variante de secret `LevelSecretItemByScreenCaptureListener`
+  (captura de tela exigindo itens/objetos específicos no enquadramento).
+- **219 — `Level_HotelCoupleRoom_04_L242`**: 921 GameObjects, 109 roots, 3368 componentes, 143
+  scripts. **Confirma** `L242`, fechando os 4 destinos de 207. Confirma que o padrão de checagem
+  de presença de avatar (`LevelOnAvatarFoundEvent`, já visto em 191/198 no College) também
+  aparece em cenas de hotel.
+- Fila após este lote: `done=118`, `ready=230`, `pending=539`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
