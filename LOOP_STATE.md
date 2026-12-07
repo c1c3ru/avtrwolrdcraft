@@ -2066,3 +2066,28 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=200`, `pending=569`, `blocked_external=20`, `rejected=1`;
   zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/190–194 — 2026-12-07
+- Primeiro lote da cidade **College** (pasta `Assets/Game/Towns/College/Scenes/`, nova nesta
+  sessão -- os lotes anteriores eram todos StarDustCity/SnowyMountain/KPop).
+- **190 — `Level_DormHallway_L199`**: 804 GameObjects, 65 roots, 3312 componentes, 134 scripts,
+  100% automático salvo 1 script novo (`Game.Level.LevelCheckIfThereAreAvatarsInScene`, checa
+  presença/ausência filtrada de avatares e dispara UnityEvent). Corredor-hub com 4 switchers
+  (plausivelmente para os 4 quartos 191-194, por adjacência temática) e 7 secrets nomeados por
+  arquétipo/situação de personagem (`Social`, `Cheerleader`, `Gymnast`, `Jock`, `FireDrill`,
+  `Door Identification`, `EmpyRoom` -- provável erro de digitação de "Empty Room", combina
+  broadcaster com o script novo pra checar ausência de avatar).
+- **191 — `Level_DormRoom_04_L202`**: 575 GameObjects, 30 roots, 2041 componentes, 130 scripts,
+  100% automático. Pack `CheerleaderIsLifeP204`. Único dos 4 quartos com um secret:
+  `EnsureAvatars` (broadcaster + `LevelOnAvatarFoundEvent`, checa PRESENÇA de avatar, o inverso do
+  `EmpyRoom` de 190) + `Secret_06_L206`.
+- **192/193/194 — `Level_DormRoom_01_L196`/`_03_L201`/`_02_L200`**: três quartos estruturalmente
+  idênticos entre si (573 GameObjects, 29 roots, 2034 componentes, 127 scripts cada, 100%
+  automático, zero secret), diferindo só pelo tema do pack de decoração (`SocialButterflyIsLife`,
+  `FootballIsLife`, `GymnasticIsLife` respectivamente). Os 4 temas dos quartos (incluindo
+  `CheerleaderIsLife` de 191) batem visualmente com 4 dos 7 arquétipos nomeados nos secrets do
+  hallway -- correlação plausível, não verificada por wiring de campo.
+- Fila após este lote: `done=118`, `ready=205`, `pending=564`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
