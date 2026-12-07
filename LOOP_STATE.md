@@ -2151,3 +2151,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=215`, `pending=554`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/205–209 — 2026-12-07
+- Fecha o hub SunriseHills e abre uma sub-área de hotel em StarDustCity. 6 scripts novos
+  decididos como `gameplay_logic` após leitura do C# decompilado (handlers de drop/drag area,
+  `LevelChangeCAOnDropAreaHelper`, `LevelToyMakerMachine`) e persistidos via `--extra-rules`.
+- **205 — `Level_ToyStore_L209`**: 810 GameObjects, 45 roots, 3026 componentes, 145 scripts.
+  `Doll_Machine_L209` plausivelmente hospeda um `LevelToyMakerMachine` (customização de
+  base/sapato/camisa/chapéu com combinação secreta configurável). `Shapes_Secret` usa
+  `LevelUnlockableObject`+`LevelSpawner`.
+- **206 — `Level_DentistOffice_L208`**: 709 GameObjects, 8 roots, 2479 componentes, 145 scripts.
+  **Fecha o hub 204** (5/5 switchers nomeados confirmados). `Secret_12` usa
+  `Game.Level.LevelSecretAvatarPutClothingsListener`, nova variante de condição ("vestir o
+  avatar com roupa específica") não documentada antes neste corpus.
+- **207 — `Level_HotelHallwayCouples_L215`** (StarDustCity, abre sub-área nova): 621
+  GameObjects, 41 roots, 2137 componentes, 128 scripts. 4 switchers nomeados por número bruto
+  de cena (`L214`, `L240`, `L241`, `L242`) -- padrão diferente do resto do corpus, sugerindo
+  hub de hotel roteando para muitos quartos numerados.
+- **208 — `Level_HotelHallwayFamilys_L216`**: 634 GameObjects, 40 roots, 2195 componentes, 126
+  scripts. 4 switchers numéricos (`L218`, `L243`, `L244`, `L245`); `L218` **confirma**, por
+  correspondência exata de número, a ligação com 209.
+- **209 — `Level_HotelFamilyRoom_01_L218`**: 1011 GameObjects (maior densidade de nesting deste
+  lote, só 9 roots), 3712 componentes, 146 scripts. Quarto temático de pinguins; secret
+  agregador "Hot Penguins" com broadcasters soltos de posicionamento (`PenguinsInPlace`,
+  `ToddlerInPlace`), mesma família `<N>InPlace` vista em 204. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=220`, `pending=549`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
