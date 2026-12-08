@@ -2365,3 +2365,28 @@ momentânea por sessões concorrentes.
 - **244 — `MyGames`**: 3 GameObjects, 2 roots, 9 componentes, 4 scripts. View de meus jogos; `MyGamesViewSpawner` no mesmo padrao do `LibraryViewSpawner` (241).
 - Fila após este lote: `done=118`, `ready=255`, `pending=514`, `blocked_external=20`, `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+## Revisão independente — lote 1 (cenas 001–005), via API (2026-12-08)
+
+Revisão independente das 5 primeiras cenas prontas da fila (main, HEAD 3d217d7), feita só pela API do GitHub, sem clone e sem executar código do repo. Revisor: `muse-api-coordinator-review` (ator distinto de todos os autores das tentativas). Método por cena: SHA-256 das evidências conferido por download contra `evidence_refs`; recontagem de `objects.jsonl` (linhas e classificações) contra `result.json`; conferência de roots, componentes e unknowns. Vereditos completos em `reports/recon/review_scenes_001-005_2026-12-08.json`.
+
+- **001 Start: APROVADA** — hashes OK; 28 linhas (1 Loader + 24 managers com nome não resolvido + AddressablesFeaturesMap + LoadingScreenCanvas + LoadingScreenScreen); vinculação CORROBORATED, limitação geral do corpus registrada honestamente; 7 unknowns.
+- **002 CompanySplash: REJEITADA** — hashes OK e contagens batem (7 GOs, 4 roots, 24 componentes), mas `classification_breakdown` soma 6 (gameplay_ui 2) enquanto `objects.jsonl` tem 7 GOs — gameplay_ui são 3 (Banner, SkeletonGraphic, Screen); Screen ficou fora do breakdown. Defeito só no resumo. Correção: uma linha em `result.json` (gameplay_ui 2→3) e nova revisão. Não promovida.
+- **003 Home: APROVADA** — hashes OK; 149 linhas, 6 roots, 556 componentes, 286 MonoBehaviour, 61 scripts; por componente: gameplay 55, auxiliary_ui_framework 231, auxiliary_engine_structural 270; 6 unknowns.
+- **004 World: APROVADA** — hashes OK; 2153 linhas, 661 roots; object_classification: gameplay 1129, editor 21, auxiliary 1003; componentes 6979 (gameplay 1215, editor 53, auxiliary 5711); 5 unknowns.
+- **005 Level_GirlsLivingRoom: APROVADA** — hash de `result.json` OK; as 3 demais evidências existiam no repo mas não constavam em `evidence_refs` (SHA-256 conferidos e registrados agora); 1248 linhas com breakdown exato (646/118/322/162); 35 roots, 5735 componentes, 4 unknowns.
+- Fila após este lote (base main, seção reaplicada após os merges das PRs #147 e #148): `done=122`, `ready=250`, `pending=514`, `blocked_external=20`, `rejected=2`; revisão 1419→1424 (5 ações `review` no histórico).
+- Nota de integração: a PR #147 (cenas 240-244) já foi mergeada (749a04bc) e a PR #148 também (3df1309f); este lote foi feito sobre main e toca registros diferentes em `tasks.json` (001-005 vs 240-244); as duas seções foram mantidas no fim de `LOOP_STATE.md` — esta seção foi reaplicada aqui porque o merge da #148 usou o `LOOP_STATE` do main pós-#147 para destravar o conflito de append duplo.
+- Próximo passo: correção de uma linha em 002 e nova revisão; depois, próximo lote de revisão (cenas 006-010, após conferir o formato das evidências delas).
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+## Correção da cena 002 (CompanySplash) — 2026-12-08
+
+Correção de uma linha em `result.json` da cena 002, após a rejeição na revisão independente do lote 1, seguida de nova revisão independente e promoção para `done`. Feita só pela API do GitHub, sem clone e sem executar código do repo. A criação da branch travou duas vezes por timeout de aprovação (~30 min cada) antes de a correção ser enviada na terceira tentativa, com autorização nova do usuário.
+
+- Defeito: `classification_breakdown` somava 6 (gameplay_ui 2) enquanto `objects.jsonl` tem 7 GOs — gameplay_ui são 3 (Banner, SkeletonGraphic, Screen).
+- Correção: só a linha 24 de `out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json`, `"gameplay_ui": 2,` → `"gameplay_ui": 3,`. SHA-256 original bfdbabb7…; corrigido d1d4fdbe08f5fedfec2df9e5f2368bd6c44dbf9679469cf71c6aebbdf88c4b5a (conferido por leitura de volta na branch).
+- Nova revisão independente (revisor `muse-api-review-002-fix`, ator distinto do autor da correção): SHA conferido, diff mostra exatamente 1 linha alterada, recontagem de objects.jsonl 7 GOs (gameplay_ui 3, gameplay_logic 1, ui_infrastructure 3), counts conferidos (7 GOs, 4 roots, 24 componentes, 0 não resolvidos, 3 unknowns), scene-contract.json consistente. Veredito: ACCEPT. Vereditos em `reports/recon/review_scene_002_fix_2026-12-08.json`.
+- Promoção: 002 `rejected → done` em `tasks.json` (revisão 1425).
+- Fila após este lote: `done=123`, `ready=250`, `pending=514`, `blocked_external=20`, `rejected=1`; zero `leased`, zero `running`.
+- Próximo passo: próximo lote de revisão (cenas 006-010, após conferir o formato das evidências delas); depois T026 (449 STATE_MACHINE pendentes).
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
