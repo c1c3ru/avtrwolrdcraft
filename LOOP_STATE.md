@@ -2291,3 +2291,66 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=240`, `pending=529`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #145 mergeada — 2026-12-08
+- O usuário mergeou a PR #145 (`Fecha T015/SCENE/200-229`) diretamente no GitHub. `HEAD` do
+  branch (`e8d1298c3`) confirmado como ancestral do novo `main` via
+  `git merge-base --is-ancestor`. O lote seguinte (230-234) abre uma nova PR.
+
+
+### Lote T015/SCENE/230–234 — 2026-12-08
+- Confirma a família `World`/overworld (duas cenas adicionais) e abre uma **terceira família
+  de cena, `System/Feature`** (fora de `Assets/Game/`, em `Assets/PazuWorldCore/`): fluxos de
+  infraestrutura de app (login/vinculação de conta em nuvem, lobby e editor de avatares), todas
+  muito pequenas porque seu conteúdo é instanciado em runtime via prefabs/Addressables, não
+  autorado na cena. Pesquisas mecânicas (fila de tarefas, localização/leitura de 13 arquivos C#
+  decompilados) delegadas ao subagente `inventario`. 13 scripts novos classificados: 5
+  `gameplay_logic`, 4 `ui_infrastructure`, 3 `auxiliary_data`, 1 `gameplay_ui`.
+- **230 — `SnowyMountain`**: 360 GameObjects, 36 roots, 1102 componentes, 79 scripts.
+  **Achado notável**: 8 pares de badges de notificação nomeados por zona/construção (`ZV_Ski_Lift`,
+  `ZV_Ski_Slope`, `ZV_Snowy_Spa_Hot_Springs`, `ZV_Snowy_Winter_Fashion`, `ZV_ShopsBoulevard`,
+  `ZV_Mountain_Top`, `ZV_Snowy_Ski_Supply`, `SnowyHM_Cabin_F1`) -- confirma a hipótese `World`
+  aberta por 229 e dá um índice parcial dos locais da cidade de SnowyMountain, nenhum ainda
+  visto como cena `Level` individual neste corpus.
+- **231 — `College`**: 689 GameObjects, 238 roots, 2351 componentes, 77 scripts. Terceira cena
+  `World`; badges genéricos sem prefixo de zona (ao contrário de 230).
+- **232 — `AWCloud`**: 136 GameObjects, 3 roots, 498 componentes, 23 scripts. Primeira cena
+  `System/Feature` do corpus -- fluxo de login/vinculação de conta em nuvem.
+- **233 — `AvatarMakerLobby`**: 19 GameObjects, 7 roots, 67 componentes, 17 scripts. Lobby de
+  seleção de avatares salvos; `DEFAULT_PREVIOUS_SCENE_NAME = "World"` sugere navegação
+  programática de/para a cena `World`.
+- **234 — `AvatarMaker`**: 9 GameObjects, 5 roots, 30 componentes, 8 scripts. Editor de
+  customização de avatar, a menor cena fechada no corpus. Navegação programática de volta a
+  `AvatarMakerLobby` (233, mesmo lote) via `LeaveToLobby()`. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=245`, `pending=524`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #146 aberta — 2026-12-08
+- Nova PR aberta para este lote em diante, já que a #145 foi mergeada pelo usuário durante o
+  lote anterior.
+
+
+### Lote T015/SCENE/235–239 — 2026-12-08
+- Continua a família `System/Feature`: editor de veículo (irmão do `AvatarMaker`), menu de
+  progressão de skill ao estilo passe de batalha, e o hub da loja com suas 2 seções
+  especializadas. Pesquisas mecânicas (fila de tarefas, localização/leitura de 22 arquivos C#
+  decompilados) delegadas ao subagente `inventario`. 22 scripts novos classificados: 9
+  `gameplay_logic`, 3 `ui_infrastructure`, 8 `auxiliary_data`, 2 `gameplay_ui`.
+- **235 — `CarMaker`**: 11 GameObjects, 6 roots, 38 componentes, 11 scripts. Editor de
+  customização de veículo, irmão temático do `AvatarMaker` (234); `CarMakerManager` estende
+  `AvatarMakerManager`.
+- **236 — `BWYWMenu`**: 91 GameObjects, 7 roots, 328 componentes, 29 scripts. Menu de
+  progressão de skill (tarefas diárias, presentes, barra de XP); sigla "BWYW" não explicada
+  nos nomes de campo inspecionados.
+- **237 — `Store`**: 83 GameObjects, 5 roots, 245 componentes, 33 scripts. Hub principal da
+  loja (categorias/subcategorias de pacotes).
+- **238 — `StoreAvatarPass`**: 39 GameObjects, 5 roots, 135 componentes, 27 scripts. Seção da
+  loja para um passe de recompensas pago, com fluxo de IAP real.
+- **239 — `StoreBundle`**: 67 GameObjects, 5 roots, 223 componentes, 35 scripts. Seção da loja
+  para pacotes bundle promocionais. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=250`, `pending=519`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
