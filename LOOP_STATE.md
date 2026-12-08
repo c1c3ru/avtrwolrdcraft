@@ -2263,3 +2263,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=235`, `pending=534`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/225–229 — 2026-12-07
+- Fecha os dois últimos destinos pendentes abertos pelo arco de hotel de StarDustCity (`215`
+  e `220`) e abre um **novo sub-hub de SunriseHills** (garagem de veículos) além da primeira
+  cena `World`/overworld do corpus, distinta de todas as cenas `Level` fechadas até aqui.
+  Pesquisas mecânicas (fila de tarefas, localização/leitura de 14 arquivos C# decompilados)
+  delegadas ao subagente `inventario`. 14 scripts novos classificados: 9 `gameplay_logic`, 5
+  `auxiliary_data`.
+- **225 — `Level_HotelPrivateBeach_L226`**: 892 GameObjects, 74 roots, 3601 componentes, 165
+  scripts. **Confirma** `Hotel_PrivateBeach` previsto em 215 (último destino pendente desse hub).
+- **226 — `Level_EventVenue_L224`**: 732 GameObjects, 45 roots, 2590 componentes, 131 scripts.
+  **Confirma** `Event_Venue` previsto em 220, fechando o último destino pendente do arco de
+  hotel inteiro (215/220).
+- **227 — `Level_Garage_L232`** (SunriseHills): 987 GameObjects, 105 roots, 3767 componentes,
+  174 scripts. Abre um novo sub-hub de garagem de veículos (elevador, estacionamento, secrets
+  temáticos de reparo), distinto do hub Jelly Bean Avenue/Toy Store/Dentist (204-206).
+- **228 — `Level_RvInterior_L236`** (SunriseHills): 623 GameObjects, 25 roots, 2307
+  componentes, 129 scripts. Interior de motorhome, zero secrets, irmã temática não confirmada
+  do Garage (227).
+- **229 — `Countryside`**: 765 GameObjects, 185 roots, 2434 componentes, 77 scripts.
+  **Primeira cena `World`/overworld do corpus** (não é `Level`) -- `WorldManager`,
+  `WorldBuilding`, `WorldZone`, `WorldCarsController`, decoração de fazenda/campo com reskin
+  sazonal de Halloween. Papel de overworld inferido pelo inventário de scripts, não confirmado
+  por dados de destino serializados. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=240`, `pending=529`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
