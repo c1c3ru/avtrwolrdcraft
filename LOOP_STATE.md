@@ -2354,3 +2354,34 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=250`, `pending=519`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #146 mergeada — 2026-12-08
+- Mergeada pelo usuário diretamente no GitHub durante o lote seguinte (terceira vez que isso
+  acontece neste épico, após #144 e #145). Branch local fast-forward para o novo `main` antes
+  de continuar; nova PR aberta para o próximo lote em diante.
+
+
+### Lote T015/SCENE/240–244 — 2026-12-08
+- Abre uma quarta família de cenas, distinta de `Level`/`World`/`System-Feature`:
+  `Assets/PazuCore/Scenes/` reúne telas de infraestrutura geral do app (onboarding,
+  biblioteca de mídia, idiomas, controle parental, cross-promoção), não vinculadas a
+  `Assets/Game/` nem `Assets/PazuWorldCore/`. Todas as 5 cenas são minúsculas (2-9
+  GameObjects); 3 delas (`FTUE`, `Library`, `MyGames`) são apenas um spawner genérico que
+  carrega o conteúdo real via Addressables em runtime. Pesquisas mecânicas (fila de tarefas,
+  localização/leitura de 7 arquivos C# decompilados) delegadas ao subagente `inventario`. 7
+  scripts novos classificados: 2 `gameplay_logic`, 5 `ui_infrastructure`.
+- **240 — `FTUE`**: 3 GameObjects, 3 roots, 7 componentes, 3 scripts. Onboarding/primeira
+  experiência do usuário; apenas um `FTUEViewSpawner` vazio.
+- **241 — `Library`**: 3 GameObjects, 2 roots, 9 componentes, 4 scripts. Biblioteca de
+  mídia/recursos do app.
+- **242 — `Languages`**: 9 GameObjects, 3 roots, 33 componentes, 11 scripts. Único das 5 com
+  conteúdo real autorado (bandeiras de idioma via `LanguagesController.FillAllFlags()`).
+- **243 — `ForParents`**: 6 GameObjects, 3 roots, 20 componentes, 8 scripts. Página de
+  informações para pais com WebView embutido, JWT e ponte de ações (restaurar compras, abrir
+  Library, avaliar o app) para o app nativo.
+- **244 — `MyGames`**: 3 GameObjects, 2 roots, 9 componentes, 4 scripts. Lista de
+  cross-promoção de outros jogos Pazu. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=255`, `pending=514`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
