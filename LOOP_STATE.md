@@ -2355,6 +2355,17 @@ momentânea por sessões concorrentes.
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
 
+### Lote T015/SCENE/240–244 — 2026-12-08
+- Fecha o catálogo de cenas do T015 em produção de evidência: as 5 últimas cenas pendentes (240–244), todas `System/Feature` em `Assets/PazuCore/Scenes/`. Lote feito só pela API do GitHub, sem clone local e sem executar código do repo, após 5 bloqueios seguidos na rota por clone (cada passo — baixar, checkout, listar, verificar com git — gerou um aviso novo de risco de execução).
+- 7 scripts novos classificados: 5 `gameplay_logic`, 1 `gameplay_ui`, 1 `ui_infrastructure`. Classificação manual após leitura do C# decompilado via API (corpos vazios no Cpp2IL; decisões por campos/assinaturas, papel e padrão dos irmãos). Decisões adicionadas a `tools/data/t015_type_category_rules.json` (1580 → 1587 entradas).
+- **240 — `FTUE`**: 3 GameObjects, 3 roots, 7 componentes, 3 scripts. Fluxo de primeiro uso (onboarding); `FTUEViewSpawner` e o ponto de entrada do fluxo.
+- **241 — `Library`**: 3 GameObjects, 2 roots, 9 componentes, 4 scripts. View da biblioteca; `LibraryViewSpawner` com `Start` em coroutine aguardando condicao e `_tempCanvas`.
+- **242 — `Languages`**: 9 GameObjects, 3 roots, 33 componentes, 11 scripts. Tela de selecao de idioma; `LanguagesController` constroi os cubos de bandeira (`FillAllFlags`) e `OnTapFlag` seleciona o idioma.
+- **243 — `ForParents`**: 6 GameObjects, 3 roots, 20 componentes, 8 scripts. Area dos pais, com WebView (`OpenWebView`), `RateApp` e transicoes `OpenScene`/`CloseScene`.
+- **244 — `MyGames`**: 3 GameObjects, 2 roots, 9 componentes, 4 scripts. View de meus jogos; `MyGamesViewSpawner` no mesmo padrao do `LibraryViewSpawner` (241).
+- Fila após este lote: `done=118`, `ready=255`, `pending=514`, `blocked_external=20`, `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
 ## Revisão independente — lote 1 (cenas 001–005), via API (2026-12-08)
 
 Revisão independente das 5 primeiras cenas prontas da fila (main, HEAD 3d217d7), feita só pela API do GitHub, sem clone e sem executar código do repo. Revisor: `muse-api-coordinator-review` (ator distinto de todos os autores das tentativas). Método por cena: SHA-256 das evidências conferido por download contra `evidence_refs`; recontagem de `objects.jsonl` (linhas e classificações) contra `result.json`; conferência de roots, componentes e unknowns. Vereditos completos em `reports/recon/review_scenes_001-005_2026-12-08.json`.
