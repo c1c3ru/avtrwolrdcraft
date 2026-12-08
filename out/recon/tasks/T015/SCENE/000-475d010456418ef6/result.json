@@ -1,31 +1,27 @@
 {
-  "status": "binding_independently_refuted_object_inventory_impossible_no_payload",
-  "scene_contract": "scene-contract.json",
-  "objects": "objects.jsonl",
-  "unknowns": "unknowns.jsonl",
-  "question_1_serialized_binding": {
-    "answer": "NO. Independently refuted, not merely unverified.",
-    "evidence": "Four independent locally-cached sources (raw UnityFS TOC of the split asset pack, T042's per-level extraction directory listing, T042's scene-child-index.json LevelSceneInfo/SceneItemGroup joins, and out/scene_roots.json's cached-root inventory) all agree: a 'level0' serialized payload does not exist anywhere in the inspected artifacts, while level1 through level253 are all directly present and extracted. PreStart (build_index 0) is the single exception to an otherwise fully consistent build_index->levelN convention across the other 253 BuildSettings scene paths.",
-    "open_followup": "Whether PreStart's scene data instead lives inside the base APK's own data.unity3d (present locally, not yet opened) remains unresolved; see unknowns.jsonl U1."
+  "task_id": "T015/SCENE/000-475d010456418ef6",
+  "status": "static_inventory_and_binding_ready_for_review",
+  "scene_name": "PreStart",
+  "build_index": 0,
+  "scene_path": "Assets/PazuCore/Scenes/PreStart.unity",
+  "serialized_payload": "level0",
+  "primary_sources_reused": [
+    {
+      "path": "reports/recon/t015_scene_binding.json",
+      "sha256": "67328cfab7aac04a2616170e1b76f752f2800940eccf6716d143deb9a053972f"
+    }
+  ],
+  "counts": {
+    "game_object_count": 1,
+    "root_game_object_count": 1,
+    "component_instance_count": 2,
+    "script_type_count": 1,
+    "engine_scene_settings_count": 4,
+    "unresolved_record_count": 0,
+    "unknowns_recorded": 2
   },
-  "question_2_object_inventory": {
-    "answer": "Not producible from available artifacts.",
-    "game_object_count": 0,
-    "root_game_object_count": 0,
-    "component_type_count": 0,
-    "reason": "No serialized scene payload for build_index 0 exists in any cached location, so there is no source to enumerate GameObjects, transforms, components, or active/inactive state from. This is a genuine data-availability gap, not a classification choice.",
-    "managed_code_side_finding": "Exactly one scene-named-convention script class was found: PazuCore.PreStart.PreStartManager (MonoBehaviour, Awake + ctor). Its attachment to any actual GameObject in this scene is NOT confirmed (no scene file to check against), and its real Awake() behaviour was not decompiled (native-only visibility). One false-lead class/method (ReporterMessageReceiver.OnPreStart) was checked and excluded as an unrelated third-party SDK callback."
+  "classification_breakdown": {
+    "ui_infrastructure": 1
   },
-  "unknown_record_count": 5,
-  "source_sha256_inputs": {
-    "reports/recon/baseline.json": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
-    "out/navigation-map/scenes.json": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-    "out/assets/avatar-bundle-directory.json": "7524ae207b42f19ca9bbb0dbddd798855593c552f149d841cbc5d3d5ce5947b2",
-    "out/scene_roots.json": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da",
-    "out/recon/tasks/T042/scene-child-index.json": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5",
-    "out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PreStart/PreStartManager.cs": "2fe1f23109bd55c21c287547d0f8b8987af6dbdc83aef33f16e2c268eeebc4ed",
-    "out/recon/il2cpp/metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
-    "out/scene-extract/base/globalgamemanagers.assets": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
-  },
-  "acceptance_assessment": "PARTIAL. Question 1 (independent scene-binding justification) is fully and rigorously answered with cross-source evidence: the hypothesis is refuted, which is itself a valid, honest answer. Question 2 (complete object/component/reference inventory) cannot be met because no serialized scene payload exists locally to inventory; this is reported as a genuine data gap in unknowns.jsonl rather than invented coverage."
+  "finding": "The base APK contains PreStart as level0. Its only active root is PreStartManager, with Transform and PazuCore.PreStart.PreStartManager. Four additional serialized records carry scene-level engine settings. The script pointer resolves to MonoScript 78 in globalgamemanagers.assets."
 }

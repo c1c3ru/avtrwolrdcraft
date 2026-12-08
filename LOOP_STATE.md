@@ -2385,3 +2385,54 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=255`, `pending=514`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+### Retomada e conferência do catálogo T015 — 2026-12-07 (Fortaleza)
+
+- A worktree do Claude em `c695e9971` já contém os quatro artefatos de cada um dos 254
+  índices de BuildSettings. As cenas 245 a 253 vieram de lotes anteriores. A fila
+  registra 252 cenas `ready` e duas `done`. A entrada 000 registra a ausência de
+  payload no cache consultado.
+- Conferidos os índices, os JSON/JSONL e as contagens declaradas. Os inventários
+  somam 197.339 GameObjects, 782.726 componentes e 837 registros de incerteza.
+  Nas cenas 140 e 165, os objetos classificados tinham perdido campos de hierarquia.
+  Os 940 registros de cada cena foram reconciliados por `game_object_path_id` com
+  o T042, com coincidência de todos os campos já presentes. A restauração preservou
+  as classificações e confirmou, respectivamente, 77 e 100 objetos raiz.
+- O lote 240 a 244 passou na comparação de objetos, componentes, contagens e hashes
+  com T042 e a fila. O hash da tabela de classificação corresponde à versão em
+  `c695e9971^`, usada antes da regeneração da tabela no fim do lote. Passaram os
+  27 testes de `tools.test_close_t015_scene` e `tools.test_classify_t015_objects`.
+- Para o aceite, ainda faltam comprovar os vínculos que permanecem inferidos e
+  reconciliar as referências às versões históricas dos inventários de navegação e
+  classificação. A evidência na fila da cena 007 também diverge do hash do
+  `result.json` gravado em `b93751315`. O pai T015 segue pendente e depende do T014.
+
+### T015 — vínculo nativo de 254 cenas e reconciliação de evidências
+
+- `reports/recon/t015_scene_binding.json` registra o vínculo entre cada path de
+  `BuildSettings.scenes` e seu arquivo `levelN`. No `libunity.so` do split ARM64,
+  o serializador transfere `scenes` para o campo `+0x30`. O inicializador em
+  `0xbaa32c` cria a tabela paralela `+0x50` formatando `level%d` em índice
+  crescente. O resolvedor em `0x504238` lê os dois campos pelo mesmo índice
+  validado. Os diretórios UnityFS dos dois APKs oferecem exatamente uma entrada
+  para cada índice. Os 253 hashes e tamanhos dos arquivos do split conferem com T042.
+- `PreStart` está em `base.apk` → `assets/bin/Data/data.unity3d` → `level0`.
+  O novo inventário da cena 000 confirma um GameObject ativo, dois componentes e
+  quatro registros de configuração do motor. O MonoScript 78 confirma a classe
+  `PazuCore.PreStart.PreStartManager`. Todas as referências estáticas do payload
+  foram resolvidas. O ponteiro FileID 2 / PathID 10001 aponta para a textura
+  `Soft` em `assets/bin/Data/unity default resources` do próprio APK base.
+  A ordem de ativação em runtime e a semântica de `PreStartManager.Awake()`
+  seguem abertas.
+- A cena 007 recebeu um novo checkpoint com as quatro saídas verificadas. O hash
+  anterior permanece no histórico da tentativa. `recon_queue.py prepare` passou.
+- Os 4.192 hashes declarados em `primary_sources_reused` foram conferidos nos
+  artefatos locais ou em versões da tabela de classificação obtidas com
+  `git log --all -- tools/data/t015_type_category_rules.json` e `git show`.
+  Foram recuperadas 12 versões históricas, incluindo `36c126605b60` para a cena 184
+  e `168d3f80ccad` para as cenas 185 a 187.
+- A suíte exercitada passou com 62 testes. O teste de aceite da fila agora fornece
+  o relatório declarado da subtarefa e continua exigindo revisão independente.
+  Quatro mutações dos pontos de controle nativos foram recusadas pelo verificador.
+  As cenas 000 e 007 seguem `ready`. O aceite independente e a dependência T014
+  continuam pendentes para encerrar o T015.

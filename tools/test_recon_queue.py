@@ -450,8 +450,11 @@ class QueueTests(unittest.TestCase):
         with self.assertRaisesRegex(QueueError, "children"):
             self.q.review("A", "parent-reviewer", True, "Parent must await every child")
         child = self.q.claim(name, "child-worker")
+        child_report = self.root / child["outputs"][0]
+        child_report.parent.mkdir(parents=True)
+        child_report.write_text('{"observed":"scoped child output"}\n')
         self.q.checkpoint(name, "child-worker", child["lease"]["id"], "evidence_ready",
-                          "Bounded child contract ready for review", ["result.json"])
+                          "Bounded child contract ready for review", child["outputs"])
         with self.assertRaisesRegex(QueueError, "independent"):
             self.q.review(name, "child-worker", True, "Self-review prohibited")
         self.q.review(name, "child-reviewer", True, "Verified child contract against evidence")
