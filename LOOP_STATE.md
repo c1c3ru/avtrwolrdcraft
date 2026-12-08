@@ -2326,3 +2326,31 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=245`, `pending=524`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #146 aberta — 2026-12-08
+- Nova PR aberta para este lote em diante, já que a #145 foi mergeada pelo usuário durante o
+  lote anterior.
+
+
+### Lote T015/SCENE/235–239 — 2026-12-08
+- Continua a família `System/Feature`: editor de veículo (irmão do `AvatarMaker`), menu de
+  progressão de skill ao estilo passe de batalha, e o hub da loja com suas 2 seções
+  especializadas. Pesquisas mecânicas (fila de tarefas, localização/leitura de 22 arquivos C#
+  decompilados) delegadas ao subagente `inventario`. 22 scripts novos classificados: 9
+  `gameplay_logic`, 3 `ui_infrastructure`, 8 `auxiliary_data`, 2 `gameplay_ui`.
+- **235 — `CarMaker`**: 11 GameObjects, 6 roots, 38 componentes, 11 scripts. Editor de
+  customização de veículo, irmão temático do `AvatarMaker` (234); `CarMakerManager` estende
+  `AvatarMakerManager`.
+- **236 — `BWYWMenu`**: 91 GameObjects, 7 roots, 328 componentes, 29 scripts. Menu de
+  progressão de skill (tarefas diárias, presentes, barra de XP); sigla "BWYW" não explicada
+  nos nomes de campo inspecionados.
+- **237 — `Store`**: 83 GameObjects, 5 roots, 245 componentes, 33 scripts. Hub principal da
+  loja (categorias/subcategorias de pacotes).
+- **238 — `StoreAvatarPass`**: 39 GameObjects, 5 roots, 135 componentes, 27 scripts. Seção da
+  loja para um passe de recompensas pago, com fluxo de IAP real.
+- **239 — `StoreBundle`**: 67 GameObjects, 5 roots, 223 componentes, 35 scripts. Seção da loja
+  para pacotes bundle promocionais. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=250`, `pending=519`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
