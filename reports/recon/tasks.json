@@ -20009,7 +20009,7 @@
         "T001"
       ],
       "baseline_maturity": "partial",
-      "state": "rejected",
+      "state": "done",
       "planning_seed": false,
       "scope": {
         "build_index": 2,
@@ -20082,7 +20082,7 @@
         },
         {
           "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json",
-          "sha256": "bfdbabb74a1d4aae8017bc93ab47cb2cc39e65c2a21be11029736822a048eb54"
+          "sha256": "d1d4fdbe08f5fedfec2df9e5f2368bd6c44dbf9679469cf71c6aebbdf88c4b5a"
         }
       ],
       "unknown_ids": [],
@@ -20118,10 +20118,10 @@
       "owner": "claude-t015-scene-002",
       "lease": null,
       "review": {
-        "reviewer": "muse-api-coordinator-review",
-        "verdict": "reject",
-        "note": "Revisão independente via API (ator distinto do autor claude-t015-scene-002): SHA-256 das 4 evidências conferidos por download e iguais aos evidence_refs; contagens de result.json (7 GOs, 4 roots, 24 componentes, 0 não resolvidos) batem com objects.jsonl. Porém classification_breakdown soma 6 (gameplay_logic 1, gameplay_ui 2, ui_infrastructure 3) enquanto objects.jsonl tem 7 GOs — gameplay_ui são 3 (Banner, SkeletonGraphic, Screen); Screen ficou fora do breakdown. Defeito só no resumo; objetos completos e classificados. Rejeitado para correção de uma linha (gameplay_ui 2→3 em result.json) e nova revisão. Não promovido.",
-        "at": 1796758069.0364661,
+        "reviewer": "muse-api-review-002-fix",
+        "verdict": "accept",
+        "note": "Revisão independente da correção via API (revisor independente; ator distinto do autor da correção): SHA-256 do result.json corrigido conferido por download: d1d4fdbe08f5fedfec2df9e5f2368bd6c44dbf9679469cf71c6aebbdf88c4b5a — igual ao esperado; diff contra o original (bfdbabb7…) mostra exatamente 1 linha alterada (linha 24, gameplay_ui 2→3). Recontagem de objects.jsonl: 7 GOs — gameplay_ui 3 (Banner, SkeletonGraphic, Screen), gameplay_logic 1 (CompanySplashManager), ui_infrastructure 3 (Main Camera, EventSystem, Canvas); classification_breakdown agora soma 7 e bate com a recontagem. Counts conferidos: 7 GOs, 4 roots, 24 componentes, 0 não resolvidos, 3 unknowns; scene-contract.json consistente com result.json (mesma cena, build_index 2, Assets/PazuCore/Scenes/CompanySplash.unity). Motivo da rejeição anterior resolvido. Aprovado.",
+        "at": 1796769763.1744401,
         "evidence_refs": [
           {
             "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/scene-contract.json",
@@ -20137,11 +20137,11 @@
           },
           {
             "path": "out/recon/tasks/T015/SCENE/002-717817c4d1559784/result.json",
-            "sha256": "bfdbabb74a1d4aae8017bc93ab47cb2cc39e65c2a21be11029736822a048eb54"
+            "sha256": "d1d4fdbe08f5fedfec2df9e5f2368bd6c44dbf9679469cf71c6aebbdf88c4b5a"
           }
         ]
       },
-      "next_action": "Inventario completo: 7 GameObjects/24 componentes reconciliados e classificados (gameplay_logic=1, gameplay_ui=2, ui_infrastructure=3, editor=0, auxiliar=0); 0 registros nao resolvidos. Vinculacao level2<->build_index 2 corroborada por 4 sinais independentes alem de nome/indice: (1) cadeia de hash do split_UnityDataAssetPack.apk re-verificada nesta tarefa contra reports/recon/baseline.json; (2) correspondencia semantica de conteudo (GameObject 'CompanySplashManager' com script PazuCore.CompanySplashManager, 'SkeletonGraphic (PAZU_LOGO)'); (3) crosscheck exato de root-tuples entre out/scene_roots.json e a extracao bruta do payload (4/4 match); (4) zero scripts/MonoBehaviours nao resolvidos. O mecanismo de empacotamento levelN do Unity em si (convencao de build) nao foi provado localmente -- busquei por crosswalk explicito BuildSettings/GUID->levelN em todo o repositorio e nao encontrei nenhum; essa e uma lacuna generalizada em todo o corpus (out/recon/tasks/T042/scene-acceptance-ledger.json mostra 254/254 cenas ainda 'inferred'), nao exclusiva desta cena. Achado real (nao falha): CompanySplash e uma tela de boot/logo simples (logo Spine + banner + CompanySplashManager + botao full-screen), sem sistemas de gameplay, sem componentes editor-only, sem dados auxiliares de iluminacao/navegacao. Dependencias externas (globalgamemanagers.assets, Library/unity default resources, sharedassets2.assets) identificadas mas conteudo nao aberto nesta tarefa (fora do escopo/memoria). Usando 'ready' em vez de 'evidence_ready' porque a prova do mecanismo de vinculacao (nao apenas corroboracao) nao foi alcancada; lacuna documentada honestamente em unknowns.jsonl.",
+      "next_action": "Correção da rejeição: classification_breakdown de result.json corrigido (gameplay_ui 2→3, linha 24; soma 6→7) e re-revisado de forma independente (SHA d1d4fdbe…, recontagem 7 GOs 3/1/3, counts e contrato conferidos); promovido rejected→done.",
       "readiness": {
         "dependencies_require_live_queue_acceptance": true,
         "body_recovery_or_scene_binding_not_implied_by_discovery": true
@@ -86044,7 +86044,7 @@
     }
   ],
   "root": "/home/c1c3ru/avtrwolrdcraft",
-  "revision": 1424,
+  "revision": 1425,
   "seed_sha256": "ab08eee1673a35f904e7aef12ef4dec83ed0ea075d07bfcceee760d03f3ea437",
   "history": [
     {
@@ -96894,6 +96894,13 @@
       "task": "T015/SCENE/002-717817c4d1559784",
       "actor": "muse-api-coordinator-review",
       "at": 1796758069.0364661
+    },
+    {
+      "revision": 1425,
+      "action": "review",
+      "task": "T015/SCENE/002-717817c4d1559784",
+      "actor": "muse-api-review-002-fix",
+      "at": 1796769763.1744401
     }
   ]
 }
