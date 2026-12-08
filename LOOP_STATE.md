@@ -2120,3 +2120,174 @@ momentânea por sessões concorrentes.
 - Fila após este lote: `done=118`, `ready=210`, `pending=559`, `blocked_external=20`,
   `rejected=1`; zero `leased`, zero `running`.
 - Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### PR #144 mergeada — 2026-12-07
+- O usuário mergeou a PR #144 (`Fecha T015/SCENE/184-199 e adiciona scripts de bookkeeping/classificacao`)
+  para `main` em `2026-12-07T20:48:16Z`. A branch de trabalho continua a mesma
+  (`worktree-partitioned-jingling-dongarra`); os lotes seguintes passam a precisar de uma nova PR.
+
+### Lote T015/SCENE/200–204 — 2026-12-07
+- Fecha o bloco College (auditório) e abre duas cidades novas simultaneamente: UGC e SunriseHills.
+- **200 — `Level_CampusAuditorium_L205`**: 510 GameObjects, 26 roots, 1630 componentes, 112
+  scripts, 100% automático. Pack `GraduationPartyP214`. 4 secrets tematicos de formatura, todos
+  com componentes de condição locais reais (não broadcasters soltos): discurso, foto, aperto de
+  mão do reitor (componente duplicado, incomum), jogar o chapéu. Confirma ligação com 195.
+- **201 — `Level_VetClinic_L212`** (UGC, nova pasta `Assets/Game/Towns/UGC/Scenes/`): 591
+  GameObjects, 29 roots, 2144 componentes, 127 scripts, 100% automático, zero secret. **Confirma**
+  a ligação 1:1 por `scene_guid` com a cena Level Maker 166 (`Level_VetClinicLayout_MKR_L161`),
+  já prevista pela nota de fechamento de 166 numa sessão anterior -- declara `sharedassets166.assets`.
+- **202 — `Level_CandyStore_L213`** (UGC): 584 GameObjects, 33 roots, 2166 componentes, 133
+  scripts, 100% automático, zero secret.
+- **203 — `Level_Pediatrician_L229`** (UGC): 1540 GameObjects (maior deste lote), 28 roots, 4840
+  componentes, 131 scripts, 100% automático. **Confirma** a recorrência de
+  `Game.Level.LevelRecipeSecretsInLevelListener` já prevista pela nota de fechamento da cena 168
+  (que listava "6/253 cenas: 8, 49, 58, 106, 168, 203" como portadoras do script).
+- **204 — `Level_JellyBeanAvenue_L210`** (SunriseHills, nova cidade): 834 GameObjects, 39 roots,
+  3427 componentes, 141 scripts, 100% automático. Hub multi-prédio: 5 switchers confirmam
+  ligação com 202 (Candy) e 203 (Pediatrician); 3 raízes `VetEntrance_Hamster/Lizard/Bird`
+  plausivelmente ligam a 201 (VetClinic). Conjunto denso de secrets de família/pet (`<N>InPlace`,
+  secrets numerados tematicos, broadcasters nomeados por animal).
+- Fila após este lote: `done=118`, `ready=215`, `pending=554`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/205–209 — 2026-12-07
+- Fecha o hub SunriseHills e abre uma sub-área de hotel em StarDustCity. 6 scripts novos
+  decididos como `gameplay_logic` após leitura do C# decompilado (handlers de drop/drag area,
+  `LevelChangeCAOnDropAreaHelper`, `LevelToyMakerMachine`) e persistidos via `--extra-rules`.
+- **205 — `Level_ToyStore_L209`**: 810 GameObjects, 45 roots, 3026 componentes, 145 scripts.
+  `Doll_Machine_L209` plausivelmente hospeda um `LevelToyMakerMachine` (customização de
+  base/sapato/camisa/chapéu com combinação secreta configurável). `Shapes_Secret` usa
+  `LevelUnlockableObject`+`LevelSpawner`.
+- **206 — `Level_DentistOffice_L208`**: 709 GameObjects, 8 roots, 2479 componentes, 145 scripts.
+  **Fecha o hub 204** (5/5 switchers nomeados confirmados). `Secret_12` usa
+  `Game.Level.LevelSecretAvatarPutClothingsListener`, nova variante de condição ("vestir o
+  avatar com roupa específica") não documentada antes neste corpus.
+- **207 — `Level_HotelHallwayCouples_L215`** (StarDustCity, abre sub-área nova): 621
+  GameObjects, 41 roots, 2137 componentes, 128 scripts. 4 switchers nomeados por número bruto
+  de cena (`L214`, `L240`, `L241`, `L242`) -- padrão diferente do resto do corpus, sugerindo
+  hub de hotel roteando para muitos quartos numerados.
+- **208 — `Level_HotelHallwayFamilys_L216`**: 634 GameObjects, 40 roots, 2195 componentes, 126
+  scripts. 4 switchers numéricos (`L218`, `L243`, `L244`, `L245`); `L218` **confirma**, por
+  correspondência exata de número, a ligação com 209.
+- **209 — `Level_HotelFamilyRoom_01_L218`**: 1011 GameObjects (maior densidade de nesting deste
+  lote, só 9 roots), 3712 componentes, 146 scripts. Quarto temático de pinguins; secret
+  agregador "Hot Penguins" com broadcasters soltos de posicionamento (`PenguinsInPlace`,
+  `ToddlerInPlace`), mesma família `<N>InPlace` vista em 204. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=220`, `pending=549`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/210–214 — 2026-12-07
+- Resolve os 3 destinos numéricos previstos pela cena 208 (`L243`/`L244`/`L245`) e adiciona a
+  suíte premium e a entrada do hotel em StarDustCity. 4 scripts novos decididos após leitura
+  do C# decompilado: 3 helpers visuais puros (`TweenSpriteColorSetter`, `TweenWaterColorSetter`,
+  `LitDynamicLightRefresher`) como `auxiliary_data`; `LevelWardrobeShelfSwitcher` (máquina de
+  estados real com bloqueio de drop-area e dados persistentes) como `gameplay_logic`.
+- **210 — `Level_HotelFamilyRoom_02_L243`**: 1007 GameObjects, 7 roots, 3703 componentes, 144
+  scripts. **Confirma** `L243` previsto em 208. Zero Secret, diferente dos irmãos.
+- **211 — `Level_HotelFamilyRoom_03_L244`**: 1013 GameObjects, 8 roots, 3731 componentes, 147
+  scripts. **Confirma** `L244`. Repete identicamente o template de secret de pinguim de 209
+  (`PenguinsInPlace`/`ToddlerInPlace`/`Hot Penguins`) -- confirma reuso de template entre quartos.
+- **212 — `Level_HotelFamilyRoom_04_L245`**: 1009 GameObjects, 8 roots, 3710 componentes, 146
+  scripts. **Confirma** `L245`, fechando os 4 destinos de 208. Secret próprio `MissingDecoration`
+  -- cada quarto tem tema distinto, não um template único.
+- **213 — `Level_Suite_L211`**: 1193 GameObjects (91 roots, maior decoração do lote), 4448
+  componentes, 164 scripts. Suíte premium (pack `SuiteP219`: banheira, sauna, projetor,
+  varanda). `Safe_P219` hospeda um `LevelWardrobeShelfSwitcher`. Zero Secret, zero switcher --
+  destino terminal.
+- **214 — `Level_HotelEntrance_L225`**: 611 GameObjects, 62 roots, 2227 componentes, 129
+  scripts. Lobby externo com puzzle de poda de topiária (4 `TopiaryDropArea`, combo de
+  secateurs+toggle de sprite+esconder neve). 2 switchers ambos literalmente nomeados
+  `LevelSwitcher` (sem destino inferível por nome) -- nenhum corresponde ao `L214` ainda
+  pendente da cena 207 (sufixo interno desta cena é `L225`, não `L214`), que permanece aberto.
+- Fila após este lote: `done=118`, `ready=225`, `pending=544`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/215–219 — 2026-12-07
+- Resolve os 4 destinos numéricos que ficaram pendentes na cena 207 (`L214`/`L240`/`L241`/`L242`)
+  e adiciona o lobby do hotel. Pesquisas mecânicas (consulta à fila de tarefas e localização dos
+  arquivos C# decompilados) delegadas ao subagente `inventario`, conforme a política do projeto.
+  6 scripts novos classificados `gameplay_logic` após leitura do C# decompilado.
+- **215 — `Level_HotelLobby_L207`**: 956 GameObjects, 49 roots, 3522 componentes, 142 scripts.
+  3 switchers nomeados pelo destino: `LevelSwitcher_Hotel_Entrance` **confirma**, por nome, a
+  ligação com 214; `LevelSwitcher_Hotel_Restaurant` e `LevelSwitcher_Hotel_PrivateBeach` são 2
+  destinos novos ainda não fechados. 3 secrets, incluindo `Hotel_Key_Rack_L207 - Key secret`
+  com `LevelNewEventCounterHandler` (contador persistido).
+- **216 — `Level_HotelCoupleRoom_01_L214`**: 921 GameObjects, 8 roots, 3366 componentes, 142
+  scripts. **Confirma** `L214`. Repete o combo "Hot Penguins" visto nos quartos de família
+  (209/211) -- **confirma** que é um template genérico de decoração, não específico de família.
+- **217 — `Level_HotelCoupleRoom_02_L240`**: 922 GameObjects, 8 roots, 3379 componentes, 144
+  scripts. **Confirma** `L240`. Puzzle de bomba de banho na jacuzzi (`Jaccuzi_L214` + 
+  `BathBombWaterDropArea`).
+- **218 — `Level_HotelCoupleRoom_03_L241`**: 922 GameObjects, 110 roots, 3372 componentes, 144
+  scripts. **Confirma** `L241`. Nova variante de secret `LevelSecretItemByScreenCaptureListener`
+  (captura de tela exigindo itens/objetos específicos no enquadramento).
+- **219 — `Level_HotelCoupleRoom_04_L242`**: 921 GameObjects, 109 roots, 3368 componentes, 143
+  scripts. **Confirma** `L242`, fechando os 4 destinos de 207. Confirma que o padrão de checagem
+  de presença de avatar (`LevelOnAvatarFoundEvent`, já visto em 191/198 no College) também
+  aparece em cenas de hotel.
+- Fila após este lote: `done=118`, `ready=230`, `pending=539`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/220–224 — 2026-12-07
+- Confirma o destino `Hotel_Restaurant` previsto em 215 e revela o mecanismo completo de
+  passeio de helicóptero (embarque → voo → pousio). Pesquisas mecânicas (fila de tarefas,
+  localização/leitura de 8 arquivos C# decompilados) delegadas ao subagente `inventario`.
+  8 scripts novos classificados: 5 `gameplay_logic`, 3 `auxiliary_data` (helpers visuais do
+  helicóptero: câmera, nuvens, fundo).
+- **220 — `Level_HotelRooftopPool_L217`**: 955 GameObjects, 66 roots, 3566 componentes, 154
+  scripts. **Confirma** ligação mútua com 221 (Helipad). Abre destino novo `Event_Venue`
+  (ainda não fechado). 5 secrets temáticos de celebridade (show, selfie, aperto de mão com
+  estrela de cinema).
+- **221 — `Level_HotelHelipad_L221`**: 570 GameObjects, 46 roots, 2065 componentes, 124
+  scripts. **Confirma** ligação mútua com 220 (`LevelSwitcher_Rooftop`). `Helicopter_Landing_P227`
+  hospeda um `LevelHelicopter` com switcher embutido, condicionado por flag de inventário --
+  a transição dispara dentro da sequência `TakeOff()`, não por um switcher nomeado separado.
+- **222 — `Level_HelicopterStardustCitySky_L227`**: 752 GameObjects, 15 roots, 2280
+  componentes, 119 scripts. Cena de transição de voo (não navegável) com spawners de nuvem e
+  trocador de fundo. Reusa `SummerCampBackgroundPlanetSoundHandler` (3ª ocorrência, após
+  187/203) -- confirma handler de som ambiente genérico.
+- **223 — `Level_HotelRestaurant_L223`**: 1182 GameObjects, 65 roots, 4197 componentes, 142
+  scripts. **Confirma** `Hotel_Restaurant` previsto em 215. 2 tiers VIP paralelos (marcas
+  "Moonz" e "Galaxy"), cada um com 3 secrets numerados mais um combo de refeição/VIP.
+- **224 — `Level_Yacht_F2_L230`**: 948 GameObjects, 33 roots, 3463 componentes, 137 scripts.
+  Deck de iate; hipótese não confirmada de ser o destino de pousio do voo de 222. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=235`, `pending=534`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
+
+
+### Lote T015/SCENE/225–229 — 2026-12-07
+- Fecha os dois últimos destinos pendentes abertos pelo arco de hotel de StarDustCity (`215`
+  e `220`) e abre um **novo sub-hub de SunriseHills** (garagem de veículos) além da primeira
+  cena `World`/overworld do corpus, distinta de todas as cenas `Level` fechadas até aqui.
+  Pesquisas mecânicas (fila de tarefas, localização/leitura de 14 arquivos C# decompilados)
+  delegadas ao subagente `inventario`. 14 scripts novos classificados: 9 `gameplay_logic`, 5
+  `auxiliary_data`.
+- **225 — `Level_HotelPrivateBeach_L226`**: 892 GameObjects, 74 roots, 3601 componentes, 165
+  scripts. **Confirma** `Hotel_PrivateBeach` previsto em 215 (último destino pendente desse hub).
+- **226 — `Level_EventVenue_L224`**: 732 GameObjects, 45 roots, 2590 componentes, 131 scripts.
+  **Confirma** `Event_Venue` previsto em 220, fechando o último destino pendente do arco de
+  hotel inteiro (215/220).
+- **227 — `Level_Garage_L232`** (SunriseHills): 987 GameObjects, 105 roots, 3767 componentes,
+  174 scripts. Abre um novo sub-hub de garagem de veículos (elevador, estacionamento, secrets
+  temáticos de reparo), distinto do hub Jelly Bean Avenue/Toy Store/Dentist (204-206).
+- **228 — `Level_RvInterior_L236`** (SunriseHills): 623 GameObjects, 25 roots, 2307
+  componentes, 129 scripts. Interior de motorhome, zero secrets, irmã temática não confirmada
+  do Garage (227).
+- **229 — `Countryside`**: 765 GameObjects, 185 roots, 2434 componentes, 77 scripts.
+  **Primeira cena `World`/overworld do corpus** (não é `Level`) -- `WorldManager`,
+  `WorldBuilding`, `WorldZone`, `WorldCarsController`, decoração de fazenda/campo com reskin
+  sazonal de Halloween. Papel de overworld inferido pelo inventário de scripts, não confirmado
+  por dados de destino serializados. Fecha o lote.
+- Fila após este lote: `done=118`, `ready=240`, `pending=529`, `blocked_external=20`,
+  `rejected=1`; zero `leased`, zero `running`.
+- Sem alteração de cliente Unity, sem build, sem execução/emulação, sem aparelho.
