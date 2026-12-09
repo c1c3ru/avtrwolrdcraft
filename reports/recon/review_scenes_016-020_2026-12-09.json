@@ -1,0 +1,147 @@
+{
+  "batch": "review-016-020",
+  "date": "2026-12-09",
+  "base_commit": "5ba8a47d87e3fad05b371aec491896794d1b2eb9",
+  "scope_note": "Nenhuma cena 016–020 estava done; o lote efetivo foi as 5 cenas. Vereditos: 0 aprovadas, 5 rejeitadas com conserto anotado.",
+  "method": "API-only independent review: SHA-256 of evidence files verified by download against evidence_refs; objects.jsonl recounted (lines and classifications) against result.json; roots/components/unknowns cross-checked. Five distinct reviewer actors, one per scene, all distinct from the original attempt authors.",
+  "reviewers": [
+    "muse-api-review-016",
+    "muse-api-review-017",
+    "muse-api-review-018",
+    "muse-api-review-019",
+    "muse-api-review-020"
+  ],
+  "verdicts": {
+    "T015/SCENE/016-a26f57a628ee6b89": {
+      "title": "Varrer cena 16: Level_Hotdog_L4",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796817855.5083349,
+      "reviewer": "muse-api-review-016",
+      "note": "Revisão independente via API (revisor muse-api-review-016; ator distinto dos autores): SHAs das 4 evidências conferidos por download — result.json f1f1b2d2… bate com o ref; os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json bc2fd5ba…, objects.jsonl fc35dc82…, unknowns.jsonl 474552a7…) — incluídos agora nos refs. Recontagem de objects.jsonl: 646 linhas, breakdown 249/97/251/49/0; 49 roots (match exato 49/49 contra out/scene_roots.json), 2687 componentes, 173 scripts distintos, PDPrefab 42 / PDSceneObject 185, 4 unknowns; base idêntica ao T042. REJEITADA por 5 defeitos: (D1) distinct_monobehaviour_script_count declarado 138, verificado 173 (nenhuma definição alternativa dá 138; a cena-irmã 015 declara 232 e a recontagem dá exatamente 232); (D2) o finding afirma um 'SecretSpawner root', mas o GO 139 SecretSpawner é filho de Bee_Sign_Broken_L4 (root 78); (D3) U3 diz 6 props de outras cenas (13+22+6=41), mas são 7 — falta o Sponge_Z2B5L1 do Cabin (GO 250); 13+22+7=42; (D4) o finding/U2 descrevem 2 LevelSecretSolveBroadcaster, mas há um terceiro no GO 426 Favorite_Plushie_01_L25 (path_id 2728) — total 3; (D5) o contrato cita out/navigation-map/scenes.json, que não existe no HEAD — a fonte correta é out/recon/building_scenes.json (entrada Hotdog_Shop_T1S4, file level16, rootObjects 49; sem campo build_index). Conserto: 138→173 em result.json, contrato e nota da tarefa; 'SecretSpawner root' → filho de Bee_Sign_Broken_L4; U3 6→7 com o sponge; registrar o 3º broadcaster e reformular U2; re-apontar a citação para building_scenes.json.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/016-a26f57a628ee6b89/scene-contract.json",
+          "sha256": "bc2fd5ba077f414ca3244190f083b154c4eeee9ad142d2ab1aca492f813a7ee9"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/016-a26f57a628ee6b89/objects.jsonl",
+          "sha256": "fc35dc82bdb7e28d4ebffd605c4c2794bd20c28abf42d144cc17ac463d86e456"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/016-a26f57a628ee6b89/unknowns.jsonl",
+          "sha256": "474552a7d7f2b3a19f748d35e414b1ef7931b9c893ed335c023c30d3655bae74"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/016-a26f57a628ee6b89/result.json",
+          "sha256": "f1f1b2d207afd0f8eabaa19746b3b1f736d045d51803e25f13e4b1dd912ac97d"
+        }
+      ]
+    },
+    "T015/SCENE/017-addf3b1175ca4887": {
+      "title": "Varrer cena 17: Level_Pizza_L3",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796817860.5083349,
+      "reviewer": "muse-api-review-017",
+      "note": "Revisão independente via API (revisor muse-api-review-017; ator distinto dos autores): SHAs das 4 evidências conferidos por download — result.json 2fc1cc79… bate com o ref; os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json 0610bb55…, objects.jsonl 63e3b11e…, unknowns.jsonl cfca151a…) — incluídos agora nos refs. Recontagem de objects.jsonl: 693 linhas, breakdown 277/95/263/58/0; 25 roots, 2894 componentes, 159 scripts distintos, PDPrefab 50 / PDSceneObject 210, 5 unknowns; handlers conferidos (DrinkDispenser 6+6, EatableItemHandler 12, FillableMesh 4, Pouring 3, Drinkable 4, Box 4, FoldableChair 5, CashierDropArea 1, SpineDoor 3, ZoomInItem 1); pins T042 conferidos por SHA. REJEITADA por 2 defeitos bloqueantes: (D1) em todas as 693 linhas de objects.jsonl, _provenance.reused_from_sha256 é 36a47a2b… (hash do payload UnityFS level17), mas o arquivo citado (T042/scene-contracts/level17/objects.jsonl) tem SHA af18e07a… — mesmo padrão que rejeitou a 013 na PR #151; (D2) scene-contract.json linha 29 cita out/navigation-map/scenes.json, que não existe no HEAD — a fonte correta é out/recon/building_scenes.json (entrada Pizza_Shop_T1S4, file level17, rootObjects 25). Imprecisões não-bloqueantes para o mesmo passe: os 5 LevelFoldableChair são todos variantes Kid_Chair_L3 (Baby_Chair_L3 não tem o handler); 'a Squeezer_01_L3' no singular, mas há 3 squeezers; o namespace da porta é PWC.Level.LevelSpineDoor, não Game.Level.ContextualAnimation. Conserto: reused_from_sha256 36a47a2b… → af18e07a… nas 693 linhas (o SHA de objects.jsonl muda); citação → building_scenes.json (e o input_ref correspondente em tasks.json).",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/017-addf3b1175ca4887/scene-contract.json",
+          "sha256": "0610bb559390775553c59865de466c8edbb86207a5a1d2bce6b76813c433d02a"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/017-addf3b1175ca4887/objects.jsonl",
+          "sha256": "63e3b11e52f2b23225af3df993a273ec7f99b4090365564698b8da098f7799ec"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/017-addf3b1175ca4887/unknowns.jsonl",
+          "sha256": "cfca151ac026cf0746e3d49bcb2f4ab0b3f59d02c8eb6805d68e3b95ba3316b4"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/017-addf3b1175ca4887/result.json",
+          "sha256": "2fc1cc79f7d26381482c943266405baf90346f4c2481652f149026d6506374cd"
+        }
+      ]
+    },
+    "T015/SCENE/018-79a2904ca71b8ffc": {
+      "title": "Varrer cena 18: Level_Fashionshop_L2",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796817865.5083349,
+      "reviewer": "muse-api-review-018",
+      "note": "Revisão independente via API (revisor muse-api-review-018; ator distinto dos autores): SHAs das 4 evidências conferidos por download — result.json 0dad6c25… bate com o ref; os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json efd41cfa…, objects.jsonl a1b34294…, unknowns.jsonl 68014561…) — incluídos agora nos refs. Recontagem de objects.jsonl: 1019 linhas, breakdown 394/98/336/191/0; 150 roots (match exato 150/150 contra out/scene_roots.json), 4233 componentes, 160 scripts distintos, PDPrefab 97 / PDSceneObject 293, 4 unknowns; base idêntica ao T042 após remover classification/_provenance (0 divergências); pins T042 conferidos por SHA. REJEITADA por 2 defeitos: (D1) em todas as 1019 linhas de objects.jsonl, _provenance.reused_from_sha256 é 19fc2d63… (hash do payload level18), mas o arquivo citado (T042/scene-contracts/level18/objects.jsonl) tem SHA f2020ec4… — mesmo padrão que rejeitou a 013 na PR #151; (D2) scene-contract.json binding_evidence[0] cita out/navigation-map/scenes.json, que não existe no HEAD — a fonte correta é out/recon/building_scenes.json (entrada Fashion_Shop_T1S4, file level18, rootObjects 150). Conserto: reused_from_sha256 19fc2d63… → f2020ec4… nas 1019 linhas (o SHA de objects.jsonl muda); citação → building_scenes.json (e o input_ref correspondente em tasks.json).",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/018-79a2904ca71b8ffc/scene-contract.json",
+          "sha256": "efd41cfa360fd1269a726cba844a06f8b83121133daa5be57410c7a495b4172f"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/018-79a2904ca71b8ffc/objects.jsonl",
+          "sha256": "a1b3429433a59c7d879b2ccde347976c5ff00850d960a3fadf82655bd2b7fa91"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/018-79a2904ca71b8ffc/unknowns.jsonl",
+          "sha256": "68014561bd645516f13cae06af124d94b559eaab6abca7aac1753cabda7ad157"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/018-79a2904ca71b8ffc/result.json",
+          "sha256": "0dad6c2513b0489e93860fc7734e034c4d5112623b81c8fd556f762c1cf4de48"
+        }
+      ]
+    },
+    "T015/SCENE/019-f199016192ecd02c": {
+      "title": "Varrer cena 19: Level_Kawaiishop_L5",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796817870.5083349,
+      "reviewer": "muse-api-review-019",
+      "note": "Revisão independente via API (revisor muse-api-review-019; ator distinto dos autores): SHAs das 4 evidências conferidos por download — result.json 61a0239e… bate com o ref; os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json 6afaa70b…, objects.jsonl 50548fa5…, unknowns.jsonl afc17cb2…) — incluídos agora nos refs. Recontagem de objects.jsonl: 868 linhas, breakdown 350/101/302/115/0; 67 roots, 3483 componentes, 169 scripts distintos, PDPrefab 53 / PDSceneObject 267, 4 unknowns; 2 LevelSecretSolveBroadcaster; binding forte (3 scene_guid amostrados ocorrem exatamente 1 vez cada no corpus, todos com _file level19). REJEITADA por 5 defeitos: (D1) em todas as 868 linhas, _provenance.reused_from_sha256 é 5dcf28e3… (hash da entrada UnityFS level19), mas o arquivo citado (T042/scene-contracts/level19/objects.jsonl) tem SHA 90514edc…; (D2) a fonte de reuso alegada não contém esta cena — T042/scene-contracts/level19/ contém Level_Pizza_L3/level17 (693 objetos, 25 roots), nunca foi Kawaiishop (único commit b23ac77a, 2026-12-03); a alegação de 'match exato com os totais cacheados do T042' é falsa para este diretório; (D3) marcadores de store-pack alegados 5, reais 8 (KawaiiPack1–5, Kawaii1, Twinkle Vol1PC17/Vol2PC18); (D4) PDPrefab de catálogo compartilhado alegado 36, real 39 (11 próprios + 39 catálogo + 1 Currency_Card + 2 cross-level = 53); (D5) o contrato cita out/navigation-map/scenes.json, que não existe no HEAD — a fonte correta é out/recon/building_scenes.json (entrada Kawaii_Shop_T1S4, file level19, rootObjects 67). O inventário em si (868/67/3483, classificações, broadcasters, GUIDs) foi recontado e está correto — o problema é a proveniência e os números escritos nos achados. Conserto: retirar a alegação de reuso do T042 e estabelecer a proveniência verdadeira (extração da entrada UnityFS level19, sha 5dcf28e3…); marcadores 5→8; catálogo 36→39; citação → building_scenes.json.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/scene-contract.json",
+          "sha256": "6afaa70bb3cce138fef0d572fd6c926aeb722cdaa3fa237762596204d649b026"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/objects.jsonl",
+          "sha256": "50548fa51041acad0d2a811803c687b48297d1236c588377b9061053b2b7809a"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/unknowns.jsonl",
+          "sha256": "afc17cb27039b5ed057bbd72f98ffe2fb286b948fbb543a652eecbf04641ad67"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/result.json",
+          "sha256": "61a0239ebb4b70200010109b8b548e39bd893b3abbe88b7dbc4e85fcb4ccd87d"
+        }
+      ]
+    },
+    "T015/SCENE/020-408f5b3d9f1fab01": {
+      "title": "Varrer cena 20: Level_Shoeshop_L6",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796817875.5083349,
+      "reviewer": "muse-api-review-020",
+      "note": "Revisão independente via API (revisor muse-api-review-020; ator distinto dos autores): SHAs das 4 evidências conferidos por download — result.json 6d7b27d2… bate com o ref; os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json fae97f36…, objects.jsonl 7a1f039a…, unknowns.jsonl b7f4845a…) — incluídos agora nos refs. Recontagem de objects.jsonl: 661 linhas, breakdown 237/95/253/76/0; 105 roots (match exato 105/105 contra out/scene_roots.json), 2793 componentes, 147 scripts distintos, PDPrefab 52 / PDSceneObject 172, 4 unknowns; base byte-idêntica ao T042/level20 após remover classification/_provenance; _provenance.reused_from_sha256 = f61eefba… correto em todas as 661 linhas. REJEITADA por 2 erros de número só no texto do finding: (D1) o contrato diz 'a fourth consecutive shop-checkout scene (018, 019, 020)' — o parêntese lista só 3 cenas e level17 tem 0 LevelSecretSolveBroadcaster, então a sequência é a terceira, não a quarta (result.json e a nota da tarefa dizem corretamente 'third'/'3a'); (D2) 'largest LightSystem footprint of the sub-sequence so far' — recontagem nos objects.jsonl do T042: level16 143, level17 157, level18 241, level19 199, level20 179 — level20 é a 3ª maior, não a maior (018 e 019 são maiores em total e em LitSpriteRenderer). Conserto: só texto — 'fourth' → 'third' no contrato; remover o superlativo em result.json e no contrato (179 instâncias: 167 LitSpriteRenderer + 9 LightSource + 2 LitParticleSystem + 1 LightManager, menor que 018 (241) e 019 (199)).",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/020-408f5b3d9f1fab01/scene-contract.json",
+          "sha256": "fae97f362750d88ad3413d19bc8507f68a860dc2ea7ae3437f248bd3ae48d6d3"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/020-408f5b3d9f1fab01/objects.jsonl",
+          "sha256": "7a1f039a8c4a63a0dc11af34316f31effbefb64fe2078c7480dc3de9252d5fda"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/020-408f5b3d9f1fab01/unknowns.jsonl",
+          "sha256": "b7f4845af5f3cf9225a0107cc0dfbe4f085cfe0de7e64176680d29ee3dac1d35"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/020-408f5b3d9f1fab01/result.json",
+          "sha256": "6d7b27d2271b75afac7b3ac66e9a3319561956433358b5576ec90ccedcac299a"
+        }
+      ]
+    }
+  },
+  "follow_up": "A cena 014 (done na PR #151) carrega o mesmo padrão de hash de proveniência errado apontado em 017/018 (seus 980 registros pinam 0100b332…, hash do payload level14, enquanto o contrato cita o T042 level14 objects.jsonl como 01a18643…, conferido por download) — vale um fix de follow-up para manter o padrão estabelecido pela 013 corrigida. As cenas 011/013/014 (done) também trazem o boilerplate de citação out/navigation-map/scenes.json; só a 015 foi corrigida. Nenhum dos dois pontos faz parte deste lote (014/011/013 já estão done)."
+}
