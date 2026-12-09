@@ -1,0 +1,119 @@
+{
+  "batch": "review-011-015",
+  "date": "2026-12-08",
+  "base_commit": "7ae3422c1924a367c9612ab6da397595459cd681",
+  "scope_note": "A cena 012 já estava done de revisão independente anterior (como a 010); o lote efetivo foi 011, 013, 014 e 015. Vereditos: 014 aprovada; 011, 013 e 015 rejeitadas com conserto anotado.",
+  "method": "API-only independent review: SHA-256 of evidence files verified by download against evidence_refs; objects.jsonl recounted (lines and classifications) against result.json; roots/components/unknowns cross-checked. Four distinct reviewer actors, one per scene, all distinct from the original attempt authors.",
+  "reviewers": [
+    "muse-api-review-011",
+    "muse-api-review-013",
+    "muse-api-review-014",
+    "muse-api-review-015"
+  ],
+  "verdicts": {
+    "T015/SCENE/011-aa5f855ee82cab3f": {
+      "title": "Varrer cena 11: Level_Campsite_Z2B1L1",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796781493.5480144,
+      "reviewer": "muse-api-review-011",
+      "note": "Revisão independente via API (revisor muse-api-review-011; ator distinto dos autores): os 4 arquivos de evidência existem no repo (evidence_refs estava vazio; SHAs verificados por download — result.json 1bfa5905…, scene-contract.json 00f52aa7…, objects.jsonl 2c8f77be…, unknowns.jsonl fca72bd7… — registrados agora nos refs). Recontagem de objects.jsonl: 796 linhas, breakdown 384/108/276/28/0; 25 roots, 3341 componentes, 213 scripts distintos, 89 PDPrefab / 263 PDSceneObject, 65 paths próprios Level_Campsite_Z2B1L1, LevelCanvas 342, 5 unknowns — tudo confere. REJEITADA por 2 números errados na camada narrativa: (A) o finding do contrato afirma 4 marcadores de store-pack, mas a recontagem encontra exatamente 3 (LovelyLanterns/Wedding/Easter — o próprio parêntese lista só 3 nomes); U2 repete o erro ('plus one unnamed, size 1' — o 4º marcador não existe); (B) U3 afirma 4 raízes Xmas_Tree, mas são 6 (01/02/03, cada uma com a duplicata '(1)'). Conserto: só texto — finding 4→3, U2 4→3 e remover 'plus one unnamed', U3 4→6.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/011-aa5f855ee82cab3f/scene-contract.json",
+          "sha256": "00f52aa7083daa3ac9d111076bb0f4d6f09222096407f5d2a1baa524cc40e7c2"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/011-aa5f855ee82cab3f/objects.jsonl",
+          "sha256": "2c8f77bed4532ff40b73cdfc4e69ae55146080c04bb2ac78d51ff5ba5dcb2ea1"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/011-aa5f855ee82cab3f/unknowns.jsonl",
+          "sha256": "fca72bd76896a3a6953a351c87d8f6df0bd0dca8dd8f31cf6b84942339b03bf2"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/011-aa5f855ee82cab3f/result.json",
+          "sha256": "1bfa590529cf288ff6da48b1d814dd339c0e609f7f8c025ede19d2bb42deea67"
+        }
+      ]
+    },
+    "T015/SCENE/013-df251ea6ba902ca2": {
+      "title": "Varrer cena 13: Level_Treetop_Z2B3L1",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796781498.5480144,
+      "reviewer": "muse-api-review-013",
+      "note": "Revisão independente via API (revisor muse-api-review-013; ator distinto dos autores): SHA-256 das 4 evidências conferidos por download — iguais aos refs (result.json 43642913…, scene-contract.json 8b87511f…, objects.jsonl ed0100ff…, unknowns.jsonl 187d37d5…). Recontagem de objects.jsonl: 638 linhas, breakdown 219/93/264/62/0; 25 roots (crosscheck exato 25/25 contra out/scene_roots.json), 2606 componentes, 172 scripts distintos, PDPrefab 38 / PDSceneObject 163, 5 unknowns — tudo confere; reuso T042 exato (3 SHAs de primary_sources_reused conferidos). REJEITADA por 2 defeitos: (1) em todas as 638 linhas de objects.jsonl, _provenance.reused_from_sha256 é a7f17a49… (hash do payload serializado level13), mas o arquivo citado em reused_from (T042/scene-contracts/level13/objects.jsonl) tem SHA 77bd5559… — na cena-irmã 011 a convenção é o hash do arquivo; qualquer verificador que seguir a referência encontrará divergência; (2) U2 chama ScavengerHuntLevelManager de 'root object', mas ele é aninhado (ScavengerHuntLevelManager > ScavengerHuntParent > Section5 > Sections). Conserto: trocar reused_from_sha256 para 77bd5559… nas 638 linhas (o SHA de objects.jsonl muda e o evidence_ref deve ser atualizado após o conserto) e corrigir o rótulo em U2.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/scene-contract.json",
+          "sha256": "8b87511f5c7a7b0f8f506f38a21d132f03c66860e80f519a3063fb980a3603c0"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/objects.jsonl",
+          "sha256": "ed0100ff4e13d73a575fc3914fea2170902875e5b645f3beec0edcc78e04fb7c"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/unknowns.jsonl",
+          "sha256": "187d37d5095b12169974d0f0396c52071a70020ab83be5e7c766839fda89ed9b"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/013-df251ea6ba902ca2/result.json",
+          "sha256": "43642913d37f7c6e8635934d9d06862a9bb754842f01756c92c5f3db0a3547de"
+        }
+      ]
+    },
+    "T015/SCENE/014-7f326f8c92942cd5": {
+      "title": "Varrer cena 14: Level_TalentShow_Z2B4L1",
+      "state_after": "done",
+      "verdict": "accept",
+      "at": 1796781503.5480144,
+      "reviewer": "muse-api-review-014",
+      "note": "Revisão independente via API (revisor muse-api-review-014; ator distinto dos autores): SHA-256 do result.json conferido por download — igual ao ref (71c08359…); os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json c07fff6f…, objects.jsonl 18103cde…, unknowns.jsonl 2e33dfc4…) — incluídos agora nos refs. Recontagem de objects.jsonl: 980 linhas, breakdown 436/94/305/145/0; 28 roots (crosscheck exato 28/28 contra out/scene_roots.json), 4455 componentes, 215 scripts distintos, PDPrefab 139 / PDSceneObject 347, 4 unknowns; pins T042 conferidos por SHA. Achados do finding conferidos por spot-check (3 StageTheme/Trigger, props Fantasy, 4 FireworksBox, 3 ScavengerHuntItemSpawner, 88 paths próprios, GUIDs, LevelCanvas 342, regra LightSystem). Aprovada. Observação não-bloqueante: o finding de result.json diz '8 weather-reactive puddle-drop areas' — são 8 variantes distintas (13 objetos); o contrato diz corretamente '8 variants'.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/014-7f326f8c92942cd5/scene-contract.json",
+          "sha256": "c07fff6f271027cafabff403a7d9e3b17c61d4e6c8c31b75fe03cc0655504863"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/014-7f326f8c92942cd5/objects.jsonl",
+          "sha256": "18103cde23fe1966cde4d8316fd9de0534b6e434abf61ac3e9f1cfc8c472e8da"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/014-7f326f8c92942cd5/unknowns.jsonl",
+          "sha256": "2e33dfc405c28b502045fdf9f051507bba9fa318a5d609da75cb300f229d8886"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/014-7f326f8c92942cd5/result.json",
+          "sha256": "71c08359acef88e1a4cd049b9cca0ed91770814d9e4616b6c4e64ec13050dc29"
+        }
+      ]
+    },
+    "T015/SCENE/015-ae09c8b65bed85ae": {
+      "title": "Varrer cena 15: Level_Cabin_Z2B5L1",
+      "state_after": "rejected",
+      "verdict": "reject",
+      "at": 1796781508.5480144,
+      "reviewer": "muse-api-review-015",
+      "note": "Revisão independente via API (revisor muse-api-review-015; ator distinto dos autores): SHA-256 do result.json conferido por download — igual ao ref (4b564be9…); os 3 arquivos restantes existiam no repo sem constar nos refs e foram verificados por download (scene-contract.json 79c7730e…, objects.jsonl 08232aa4…, unknowns.jsonl d710f71f…) — incluídos agora nos refs. Recontagem de objects.jsonl: 1274 linhas, breakdown 655/135/301/183/0; 15 roots (crosscheck exato 15/15 contra out/scene_roots.json), 5813 componentes, 232 scripts distintos, PDPrefab 184 / PDSceneObject 488, 4 unknowns; base idêntica ao T042 (só classification e _provenance adicionados); regra LightSystem correta. REJEITADA por 3 defeitos: (1) o contrato (own-path dominance) diz que os registros restantes são CrossItems/roupas '(39)' — o correto é 59 (49 Food_Recipes + 10 ClothesPrefabs); a decomposição como escrita soma 119+39+5+1=164 ≠ 184; (2) U3 afirma que o caminho próprio do Cabin aparece 5 vezes em level11 e 1 vez em level21 — recontagem direta: level11 tem 10 registros (5 prefabs × 2), level21 tem 0, e 79 registros em 12 outras cenas foram omitidos (level5: 34, level24: 7, level14: 6, level26: 6, level12: 4, level59: 3, level10/139/16/17: 2 cada, level28: 1); os números 5 e 1 valem só na direção inversa (prefabs do Campsite/TrainStation usados em level15); (3) o contrato cita out/navigation-map/scenes.json, que não existe no HEAD — a fonte correta é out/recon/building_scenes.json. Conserto: '(39)'→'(59)'; reescrever U3 com a distribuição real; corrigir a citação.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/015-ae09c8b65bed85ae/scene-contract.json",
+          "sha256": "79c7730e98833044ce5dc22874d113a3ef17792f1f80e3d45d5a0e22c72154fe"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/015-ae09c8b65bed85ae/objects.jsonl",
+          "sha256": "08232aa43595508d29379468faa2b4e4515b6b4cb348be7fc99eb7a196fb6c51"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/015-ae09c8b65bed85ae/unknowns.jsonl",
+          "sha256": "d710f71fc25ee15476a301df369b86f4946e7be349bf0dfc281b43b9e5a2c08d"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/015-ae09c8b65bed85ae/result.json",
+          "sha256": "4b564be93e66b8ab1dbc730906c180738f72bca11b5e56e423dd3644224fc388"
+        }
+      ]
+    }
+  }
+}
