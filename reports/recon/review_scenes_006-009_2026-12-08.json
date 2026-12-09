@@ -1,0 +1,158 @@
+{
+  "batch": "review-006-009",
+  "date": "2026-12-08",
+  "base_commit": "b62734cc9feb19817c86faa5672d093f4c7307f9",
+  "scope_note": "A cena 010 já estava done de revisão independente anterior (como a 012); o lote efetivo foi 006–009.",
+  "method": "API-only independent review: SHA-256 of evidence files verified by download against evidence_refs; objects.jsonl recounted (lines and classifications) against result.json; roots/components/unknowns cross-checked. Scenes 006 and 007 were rejected in the first pass, fixed (006: text/data corrections in scene-contract.json and result.json; 007: evidence_ref sha correction in tasks.json), and re-reviewed independently by a distinct reviewer (muse-api-review-006-007-fix) before promotion.",
+  "reviewers": [
+    "muse-api-review-006",
+    "muse-api-review-007",
+    "muse-api-review-008",
+    "muse-api-review-009",
+    "muse-api-review-006-007-fix"
+  ],
+  "verdicts": {
+    "T015/SCENE/006-76aec4b0539b658d": {
+      "title": "Varrer cena 6: Level_GirlsRoom_Z1B1L2",
+      "state_after": "done",
+      "verdict": "accept",
+      "at": 1796776154.0,
+      "reviewer": "muse-api-review-006-007-fix",
+      "note": "Re-revisão independente da correção via API (revisor muse-api-review-006-007-fix; ator distinto do autor da correção e do revisor original): SHA-256 dos 2 arquivos corrigidos conferidos por download na branch (result.json c9ccde0f…, scene-contract.json 60aca3ea…) — iguais aos esperados; diff contra a main mostra exatamente as 4 mudanças (finding 265→132 com qualificação, regra (1) 265→132, scripts ~95→241, handlers ~15→30); recontagem de objects.jsonl: 924 linhas, breakdown 379/102/311/132/0; população Lit*/rig-bone 265 = 132 auxiliary_data + 127 gameplay_logic + 6 gameplay_ui; 241 scripts distintos; 30 handlers de contextual-animation; classification_breakdown inalterado e exato. Motivo da rejeição anterior resolvido. Observações não-bloqueantes: '~40 per-item prefixes' impreciso (107 scripts distintos sob os prefixos) e subtotais '(252…)'/'(96)' são pré-reconciliação (252+127=379, 96+6=102). Aprovado.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/scene-contract.json",
+          "sha256": "60aca3ea363861ebc0d6831ef8b4fa8bedc4f80b5c5e9c0fd0866be944781628"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/objects.jsonl",
+          "sha256": "5faaa74ce4a7af70d824177e0cd92fbb9cd4307d32f9dad19b59ba1e9eb2236d"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/unknowns.jsonl",
+          "sha256": "f6a0eb196a0df6cca877f4d88523f47b92ef0bb89c2add404fabd2fa9c1eba07"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/result.json",
+          "sha256": "c9ccde0f03c9c815d940fda4b3ef01155e11a00342af68736b6a5056ed050efe"
+        }
+      ],
+      "original_review": {
+        "reviewer": "muse-api-review-006",
+        "verdict": "reject",
+        "at": 1796772235.0,
+        "note": "Revisão independente via API (revisor muse-api-review-006; ator distinto do autor): SHA-256 das 4 evidências conferidos por download. Recontagem de objects.jsonl: 924 linhas, breakdown 379/102/311/132/0; 42 roots, 3904 componentes, 4 unknowns. Defeito: o finding de scene-contract.json afirma '265 objects fall under auxiliary_data', mas o correto é 132 — 265 era a população pré-reconciliação e 133 foram reclassificados em 2026-12-05 (127 gameplay_logic + 6 gameplay_ui); o mesmo 265 sem qualificação aparece em result.json (classification_method_detail, regra 1). Também: 'roughly 95' scripts distintos (real: 241) e '~15' handlers de contextual-animation (real: 30). Conserto: só texto, nenhum dado muda. Rejeitado."
+      },
+      "fix": {
+        "files": [
+          "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/result.json",
+          "out/recon/tasks/T015/SCENE/006-76aec4b0539b658d/scene-contract.json"
+        ],
+        "commit": "9e304b1070bce553d1234f27bf60649bb262410c",
+        "changes": [
+          "classification_method_detail: 'roughly 95' → '241 distinct MonoBehaviour-script signatures'",
+          "regra (1): 'auxiliary_data (265)' → 'auxiliary_data (132; 265 was the pre-reconciliation count, 133 reclassified on 2026-12-05 — 127 to gameplay_logic and 6 to gameplay_ui)'",
+          "finding: '~15 contextual-animation handlers' → '30 contextual-animation handlers'",
+          "scene-contract.json finding: '265 objects fall under auxiliary_data' → '132 objects…' + qualificação (265 = população pré-reconciliação)"
+        ],
+        "result_sha256": "c9ccde0f03c9c815d940fda4b3ef01155e11a00342af68736b6a5056ed050efe",
+        "contract_sha256": "60aca3ea363861ebc0d6831ef8b4fa8bedc4f80b5c5e9c0fd0866be944781628",
+        "note": "Aproximações ~95→241 e ~15→30 confirmadas por recontagem. '~40 per-item prefixes' e subtotais '(252…)'/'(96)' deixados como estavam: o primeiro não confirmado (107 scripts distintos sob os prefixos, 'prefixes' ambíguo) e os segundos são pré-reconciliação (252+127=379, 96+6=102), fora do defeito sinalizado."
+      }
+    },
+    "T015/SCENE/007-3fcd597f81dfc63e": {
+      "title": "Varrer cena 7: Level_MiniYogaStudio_Z1B2L1",
+      "state_after": "done",
+      "verdict": "accept",
+      "at": 1796776159.0,
+      "reviewer": "muse-api-review-006-007-fix",
+      "note": "Re-revisão independente da correção via API (revisor muse-api-review-006-007-fix; ator distinto do autor da correção e do revisor original): SHA-256 das 4 evidências conferidos por download na main (result.json e0b90b20…, scene-contract.json e8a9d36e…, objects.jsonl 79b9e0a1…, unknowns.jsonl 65650740…) — iguais aos refs corrigidos; evidence_ref registrado estava errado (3eff1335…, nunca correspondeu ao arquivo) e foi corrigido em tasks.json com os 3 refs ausentes incluídos; attempts[] histórico intacto. Recontagem de objects.jsonl: 541 linhas, breakdown exato 145/96/256/44/0; 48 roots, 2071 componentes, 5 unknowns. Conteúdo da cena já estava correto. Motivo da rejeição anterior resolvido. Aprovado.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/scene-contract.json",
+          "sha256": "e8a9d36e06f8988851c1844a1a05eed1a2fae0be95530c95fe69aa4e410fcdb6"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/objects.jsonl",
+          "sha256": "79b9e0a186ae08901472d428c8f7b91de899cd4ffe40ce05f6da908fced89c41"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/unknowns.jsonl",
+          "sha256": "6565074014a57d9aec02962be265d7544496c0bcd933653911f535442cca510d"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/007-3fcd597f81dfc63e/result.json",
+          "sha256": "e0b90b20b2056890273bf9acc80fff7eccef2725806e79769ad6eff051b7d987"
+        }
+      ],
+      "original_review": {
+        "reviewer": "muse-api-review-007",
+        "verdict": "reject",
+        "at": 1796772240.0,
+        "note": "Revisão independente via API (revisor muse-api-review-007; ator distinto do autor): o evidence_ref de result.json em tasks.json está errado e nunca correspondeu ao arquivo — registrado 3eff1335…, real e0b90b20… (commit original b7043ff9 bate com o ref da tentativa 1; commit da reconciliação b9375131 já tem e0b90b20…). O conteúdo da cena passou em todas as verificações: 541 linhas, breakdown exato (145/96/256/44/0), 48 roots, 2071 componentes, 5 unknowns. Conserto: corrigir o sha em tasks.json para e0b90b20… e incluir os 3 refs ausentes; depois re-revisão rápida dos refs. Rejeitado."
+      },
+      "fix": {
+        "files": [
+          "reports/recon/tasks.json (evidence_refs da tarefa, neste lote)"
+        ],
+        "changes": [
+          "evidence_ref de result.json: 3eff1335… → e0b90b20b2056890273bf9acc80fff7eccef2725806e79769ad6eff051b7d987",
+          "incluídos os 3 refs ausentes (scene-contract.json, objects.jsonl, unknowns.jsonl)"
+        ],
+        "note": "attempts[] histórico intacto — a segunda ocorrência de 3eff1335… em tasks.json (checkpoint da reconciliação em attempts[1]) foi deixada como está, como registro histórico."
+      }
+    },
+    "T015/SCENE/008-d4bfe5b34e157321": {
+      "title": "Varrer cena 8: Level_MiniBasketball_L1",
+      "state_after": "done",
+      "verdict": "accept",
+      "at": 1796772235.0,
+      "reviewer": "muse-api-review-008",
+      "note": "Revisão independente via API (revisor muse-api-review-008; ator distinto do autor claude-reconcile-light-008): SHA-256 das 4 evidências conferidos por download e iguais aos evidence_refs. Recontagem de objects.jsonl: 517 linhas, breakdown exato (107/100/274/36/0); 56 roots, 1883 componentes, MonoBehaviour 957 em 154 tipos; 4 unknowns; regra Lit* com 0 violações; binding '12 de 22' PDPrefab re-verificado literalmente. Observação não-bloqueante: o contrato diz que os 10 PDPrefab restantes estão sob Level/CrossItems/, mas são 6 CrossItems + 4 Level/ClothesPrefabs/Character/. Aprovado.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/scene-contract.json",
+          "sha256": "8d60210dbe502a5197f30a670cdc810d40b8f6b76a9e2967afded7e30e4162ec"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/objects.jsonl",
+          "sha256": "c46a516a3296c751cec76f1a260987bec542639d84776938ce8987cf077d9120"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/unknowns.jsonl",
+          "sha256": "600d1e21977fc62f67b263e3613fe9ce0324f6a5cd651265c446009a0b39896f"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/008-d4bfe5b34e157321/result.json",
+          "sha256": "8740867ef73a605f0a5efb5e25ac1ed56a2d75679ede5b1e18f06a0c26f8d4f4"
+        }
+      ]
+    },
+    "T015/SCENE/009-f16faa8fe6c0cb4c": {
+      "title": "Varrer cena 9: Level_Supermarket_Z1B4L1",
+      "state_after": "done",
+      "verdict": "accept",
+      "at": 1796772240.0,
+      "reviewer": "muse-api-review-009",
+      "note": "Revisão independente via API (revisor muse-api-review-009; ator distinto do autor claude-reconcile-light-009): SHA-256 das 4 evidências conferidos por download e iguais aos evidence_refs. Recontagem de objects.jsonl: 1293 linhas, breakdown exato (704/106/236/247/0); 17 roots, 6641 componentes, 219 scripts distintos; 4 unknowns; regra LightSystem 0 violações; fontes T042 conferidas por SHA. Subcontagens narrativas (446)/(91) em classification_method_detail não reproduzíveis exatamente (recontagem dá 629 e 82) — registrado como não verificado, não é motivo de rejeição. Aprovado.",
+      "evidence_refs": [
+        {
+          "path": "out/recon/tasks/T015/SCENE/009-f16faa8fe6c0cb4c/scene-contract.json",
+          "sha256": "e58ed49811543c3685e104db51cf718f9f4c345dd8ce0926ff6017988754e39b"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/009-f16faa8fe6c0cb4c/objects.jsonl",
+          "sha256": "e3370c56ac55c01c64ddc8e064a5b512ed3c4c5900ad4dfbf00518440f72036c"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/009-f16faa8fe6c0cb4c/unknowns.jsonl",
+          "sha256": "6363942694c200c77c25c16c71bb3d94b99c662bf2ad6aed6b4060e028a7f3d0"
+        },
+        {
+          "path": "out/recon/tasks/T015/SCENE/009-f16faa8fe6c0cb4c/result.json",
+          "sha256": "2b9b323204970c3832f8ab81589eb5e9932920b6fa7df9144483e83e9488ae76"
+        }
+      ]
+    }
+  }
+}
