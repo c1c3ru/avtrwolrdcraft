@@ -1,0 +1,1549 @@
+{
+  "repo": "c1c3ru/avtrwolrdcraft",
+  "batch": "T015 revisão independente 156–175",
+  "main_head": "c1052210",
+  "main_revision": 1576,
+  "date": "2026-12-10",
+  "method": "Revisão independente via API do GitHub (5 frentes em paralelo, 4 cenas cada, uma chamada por vez; SHA-256 das 4 evidências conferido por download contra evidence_refs; recontagem de objects.jsonl contra result.json; conferência de roots, componentes e unknowns; verificação de citações e hashes de proveniência). Coordenador re-baixou os 80 arquivos de evidência e recontou tudo sem divergência dos revisores.",
+  "summary": {
+    "reviewed": 20,
+    "accepted": 0,
+    "rejected": 20
+  },
+  "scenes": [
+    {
+      "scene": 156,
+      "task_id": "T015/SCENE/156-8500d3653265536d",
+      "title": "Level_CabinParking_L186",
+      "verdict": "REJECT",
+      "front": "A",
+      "counts_recounted": {
+        "objects_jsonl_lines": 616,
+        "root_game_objects": 49,
+        "component_instances": 2067,
+        "distinct_scripts": 121,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "gameplay_logic": 135,
+          "auxiliary_data": 55,
+          "gameplay_ui": 102,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "86451923081b066c96bfc75e47d08684e4aa14f86468b832b8c52c7029dc4849",
+        "objects.jsonl": "22f7b46542bab43cc7b1bd2ab000f661c232d9139acce5102679aa6f76c0ca42",
+        "unknowns.jsonl": "ac2987df15d9a13b81f15e0866190f661c3034b72e8570d51c1991ca91831749",
+        "result.json": "f3c7e06250e7c2e17e767f1267812a02a7fe51d6af17ab58ce7f7531c937b365"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "CITED_FILES_MISSING",
+          "title": "",
+          "evidence": "5 arquivos citados com SHA em scene-contract.json/result.json nao existem na main HEAD c1052210 (404): out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets. input_refs_verified alega esses arquivos como verificados. A afirmacao de acceptance_coverage/binding_status_note de que 'navigation-map corrobora' a cena nao e verificavel.",
+          "fix": "Remover ou corrigir as citacoes aos 5 arquivos inexistentes (ou restaurar os arquivos no repo) e reemitir os SHAs; nao alegar input_refs_verified para arquivos ausentes."
+        },
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "objects.jsonl GO 147 'EventSystem' classificado auxiliary_data (rationale 'Transform'), embora classification_by_component_type mapeie UnityEngine.EventSystems.EventSystem e StandaloneInputModule para ui_infrastructure. E o unico GO da cena cuja categoria nao esta entre as categorias dos seus componentes nao-Transform (os outros 3 casos divergentes sao ui_infrastructure com rationale documentado 'componente nativo no ancestral da hierarquia').",
+          "fix": "Reclassificar GO 147 EventSystem para ui_infrastructure em objects.jsonl e recalcular o breakdown por GO (auxiliary_data 55->54, ui_infrastructure 324->325)."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "classification_by_component_type mapeia PWC.PersistentData.PersistentDataManager para auxiliary_data e o GO 444 'PersistentDataManager' esta auxiliary_data (rationale 'PWC.PersistentData.PersistentDataManager, Transform'); deve ser ui_infrastructure.",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure no mapa por tipo e no GO 444, e recalcular os breakdowns por componente e por GO."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json existe (sceneCount 254, 65 entradas em 'buildings') mas nao contem nenhuma entrada para Level_CabinParking_L186 nem level156.",
+          "fix": "Adicionar a entrada da cena 156 em out/recon/building_scenes.json (ou justificar a ausencia) e reemitir."
+        }
+      ],
+      "next_action": "Corrigir as 5 citacoes a arquivos inexistentes, reclassificar GO 147 EventSystem e PersistentDataManager (GO 444 + mapa por tipo) para ui_infrastructure com breakdowns recalculados, e incluir a cena em building_scenes.json; depois re-revisar."
+    },
+    {
+      "scene": 157,
+      "task_id": "T015/SCENE/157-8a24d27e837c7649",
+      "title": "Level_MountainTop_L109",
+      "verdict": "REJECT",
+      "front": "A",
+      "counts_recounted": {
+        "objects_jsonl_lines": 953,
+        "root_game_objects": 93,
+        "component_instances": 3813,
+        "distinct_scripts": 189,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 362,
+          "auxiliary_data": 253,
+          "ui_infrastructure": 255,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "40c4272cb195a62426cc6c556904e5878ed38d2d8d865653b3906bb818d05712",
+        "objects.jsonl": "5c468f5da068e1b5be691e7831a39706e3deeb2860a306a71e2f4e61bdfafc55",
+        "unknowns.jsonl": "9c195730570c54f54dc2dc1887fa3e27ccfd548422966f3f42f631715819872f",
+        "result.json": "2344dae3173920ae61a631a7fb32075927eb5bb7d6b71259417ad99b4fe40d39"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "CITED_FILES_MISSING",
+          "title": "",
+          "evidence": "Os mesmos 5 arquivos citados com SHA nao existem na main HEAD c1052210 (404): out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets. input_refs_verified alega esses arquivos como verificados.",
+          "fix": "Remover ou corrigir as citacoes aos 5 arquivos inexistentes (ou restaurar os arquivos no repo) e reemitir os SHAs; nao alegar input_refs_verified para arquivos ausentes."
+        },
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "objects.jsonl GO 397 'EventSystem' classificado auxiliary_data (rationale 'Transform'), embora classification_by_component_type mapeie EventSystem e StandaloneInputModule para ui_infrastructure. Unico GO da cena nessa situacao fora os 3 casos com rationale 'componente nativo no ancestral da hierarquia'.",
+          "fix": "Reclassificar GO 397 EventSystem para ui_infrastructure em objects.jsonl e recalcular o breakdown por GO (auxiliary_data 253->252, ui_infrastructure 255->256)."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "classification_by_component_type mapeia PWC.PersistentData.PersistentDataManager para auxiliary_data e o GO 368 'PersistentDataManager' esta auxiliary_data; deve ser ui_infrastructure.",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure no mapa por tipo e no GO 368, e recalcular os breakdowns por componente e por GO."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json (sceneCount 254, 65 entradas) nao contem nenhuma entrada para Level_MountainTop_L109 nem level157.",
+          "fix": "Adicionar a entrada da cena 157 em out/recon/building_scenes.json (ou justificar a ausencia) e reemitir."
+        },
+        {
+          "code": "SPAWN_COMPONENT_ATTRIBUTION_IMPRECISE",
+          "title": "",
+          "evidence": "cross_scene_evidence.broken_sled lista spawn_component 3575 sob object_id 57 (Broken_Snow_Sled_L109), mas o componente 3575 (PWC.Level.LevelSimpleSpawner) esta no GO 366 'Spawner', filho de GO 57 — nao no proprio GO 57. Os demais ids conferem (2957 click, 2956 one_time, 2955 destroy, todos em GO 57).",
+          "fix": "Anotar em cross_scene_evidence que o spawn_component 3575 esta no GO filho 366 'Spawner' de GO 57, ou corrigir a atribuicao."
+        }
+      ],
+      "next_action": "Corrigir as 5 citacoes a arquivos inexistentes, reclassificar GO 397 EventSystem e PersistentDataManager (GO 368 + mapa por tipo) para ui_infrastructure com breakdowns recalculados, incluir a cena em building_scenes.json e precisar a atribuicao do spawn_component 3575 (GO 366 filho de GO 57); depois re-revisar."
+    },
+    {
+      "scene": 158,
+      "task_id": "T015/SCENE/158-17602eef07391609",
+      "title": "Level_SnowyHMCabin_F1_L114",
+      "verdict": "REJECT",
+      "front": "A",
+      "counts_recounted": {
+        "objects_jsonl_lines": 821,
+        "root_game_objects": 58,
+        "component_instances": 3325,
+        "distinct_scripts": 130,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "gameplay_logic": 274,
+          "auxiliary_data": 122,
+          "gameplay_ui": 101,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "6526d0a25b1fe7fdfca7bf8930c505e3a3aefb2222e236a395ce6b53446f2739",
+        "objects.jsonl": "6fcaf7c53855ff9b8dce880399512ea58a28effbc4a83792ded7a5f5362bfa46",
+        "unknowns.jsonl": "7f633546f9093a26a8a7a48aebd387fe12f1700c457d0e91fb449ca0150bda91",
+        "result.json": "434ab6479a864364b74d65787cba767e3c0f7a6c3f374e35a95f7817c40ccb8e"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "CITED_FILES_MISSING",
+          "title": "",
+          "evidence": "Os mesmos 5 arquivos citados com SHA nao existem na main HEAD c1052210 (404): out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets. input_refs_verified alega esses arquivos como verificados.",
+          "fix": "Remover ou corrigir as citacoes aos 5 arquivos inexistentes (ou restaurar os arquivos no repo) e reemitir os SHAs; nao alegar input_refs_verified para arquivos ausentes."
+        },
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "objects.jsonl GO 330 'EventSystem' classificado auxiliary_data (rationale 'Transform'), embora classification_by_component_type mapeie EventSystem e StandaloneInputModule para ui_infrastructure. Unico GO da cena nessa situacao fora os 3 casos com rationale 'componente nativo no ancestral da hierarquia'.",
+          "fix": "Reclassificar GO 330 EventSystem para ui_infrastructure em objects.jsonl e recalcular o breakdown por GO (auxiliary_data 122->121, ui_infrastructure 324->325)."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "classification_by_component_type mapeia PWC.PersistentData.PersistentDataManager para auxiliary_data e o GO 678 'PersistentDataManager' esta auxiliary_data; deve ser ui_infrastructure.",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure no mapa por tipo e no GO 678, e recalcular os breakdowns por componente e por GO."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json (sceneCount 254, 65 entradas) nao contem nenhuma entrada para Level_SnowyHMCabin_F1_L114 nem level158.",
+          "fix": "Adicionar a entrada da cena 158 em out/recon/building_scenes.json (ou justificar a ausencia) e reemitir."
+        }
+      ],
+      "next_action": "Corrigir as 5 citacoes a arquivos inexistentes, reclassificar GO 330 EventSystem e PersistentDataManager (GO 678 + mapa por tipo) para ui_infrastructure com breakdowns recalculados, e incluir a cena em building_scenes.json; depois re-revisar."
+    },
+    {
+      "scene": 159,
+      "task_id": "T015/SCENE/159-78782ed7a40af999",
+      "title": "Level_SkiSupplyShop_L113",
+      "verdict": "REJECT",
+      "front": "A",
+      "counts_recounted": {
+        "objects_jsonl_lines": 756,
+        "root_game_objects": 9,
+        "component_instances": 2800,
+        "distinct_scripts": 141,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 140,
+          "gameplay_logic": 278,
+          "ui_infrastructure": 255,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "f5f699a294f64ac27783a22e5f9cea0e985165714c9c137a882a7a0f69d8b8a4",
+        "objects.jsonl": "fb69171d0a3fb6b757f2eb7b388c0752f0ef423ae003efe6707f73ccf46f0857",
+        "unknowns.jsonl": "a3f39cace6daab3cd83e2a4153b7f9180cddb92f96e38c4adc31f4f5f330d29b",
+        "result.json": "ac0adfd9020b098720d133bf882e2617b087305c4c5176bf6c6de0f4f6d24ecd"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "CITED_FILES_MISSING",
+          "title": "",
+          "evidence": "Os mesmos 5 arquivos citados com SHA nao existem na main HEAD c1052210 (404): out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets. input_refs_verified alega esses arquivos como verificados.",
+          "fix": "Remover ou corrigir as citacoes aos 5 arquivos inexistentes (ou restaurar os arquivos no repo) e reemitir os SHAs; nao alegar input_refs_verified para arquivos ausentes."
+        },
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "objects.jsonl GO 347 'EventSystem' classificado auxiliary_data (rationale 'Transform'), embora classification_by_component_type mapeie EventSystem e StandaloneInputModule para ui_infrastructure. Unico GO da cena nessa situacao fora os 3 casos com rationale 'componente nativo no ancestral da hierarquia'.",
+          "fix": "Reclassificar GO 347 EventSystem para ui_infrastructure em objects.jsonl e recalcular o breakdown por GO (auxiliary_data 140->139, ui_infrastructure 255->256)."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "classification_by_component_type mapeia PWC.PersistentData.PersistentDataManager para auxiliary_data e o GO 300 'PersistentDataManager' esta auxiliary_data; deve ser ui_infrastructure.",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure no mapa por tipo e no GO 300, e recalcular os breakdowns por componente e por GO."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json (sceneCount 254, 65 entradas) nao contem nenhuma entrada para Level_SkiSupplyShop_L113 nem level159.",
+          "fix": "Adicionar a entrada da cena 159 em out/recon/building_scenes.json (ou justificar a ausencia) e reemitir."
+        }
+      ],
+      "next_action": "Corrigir as 5 citacoes a arquivos inexistentes, reclassificar GO 347 EventSystem e PersistentDataManager (GO 300 + mapa por tipo) para ui_infrastructure com breakdowns recalculados, e incluir a cena em building_scenes.json; depois re-revisar."
+    },
+    {
+      "scene": 160,
+      "task_id": "T015/SCENE/160-00616519bf0d106a",
+      "title": "Level_SkiLift_L112",
+      "verdict": "REJECT",
+      "front": "B",
+      "counts_recounted": {
+        "objects_jsonl_lines": 752,
+        "root_game_objects": 63,
+        "component_instances": 2741,
+        "distinct_scripts": 129,
+        "unknowns": 5,
+        "classification_breakdown": {
+          "auxiliary_data": 254,
+          "gameplay_logic": 156,
+          "ui_infrastructure": 259,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "51bf91a21f213b2947b81d20180cb2a9c56ad06fb2304fe8c92cbda9239a3c05",
+        "objects.jsonl": "fa2e4023384a2026cb9050babc8608f886af5d21edcd621661c240bfba6de326",
+        "unknowns.jsonl": "2ba434c7235b7bfc1f54814b7a2d10ed257050c87ff902c2f0cb75ad19ce4857",
+        "result.json": "213a0a575a6fe25c6e39f5d07cb784eba09c88f0ee5dcf695b9b932dee92a7bd"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "160-D1",
+          "title": "EventSystem (GO250, scripts EventSystem + StandaloneInputModule) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO250 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "160-D2",
+          "title": "PersistentDataManager (GO223, script PersistentDataManager) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO223 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "160-D3",
+          "title": "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e (primary_sources_reused e input_refs_verified) mas NAO existe no repo",
+          "evidence": "REST contents 404 e MCP get_file_contents: 'The path does not point to a file or directory, or the file does not exist in the repository'",
+          "fix": ""
+        },
+        {
+          "code": "160-D4",
+          "title": "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 mas NAO existe no repo",
+          "evidence": "REST contents 404",
+          "fix": ""
+        },
+        {
+          "code": "160-D5",
+          "title": "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes mas NAO existe no repo",
+          "evidence": "REST contents 404 e MCP get_file_contents erro (mesma mensagem de 160-D3)",
+          "fix": ""
+        },
+        {
+          "code": "160-D6",
+          "title": "assets/split_UnityDataAssetPack.apk citado como container do payload level160 (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) mas NAO existe no repo; sha256 do payload cd9753efe3660ceeb937329cd5a50e8dc7150f4450755ceb94a5a7e3f254fc37 nao verificavel a partir do repo",
+          "evidence": "REST contents 404",
+          "fix": ""
+        },
+        {
+          "code": "160-D7",
+          "title": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) mas NAO existe no repo",
+          "evidence": "REST contents 404",
+          "fix": ""
+        },
+        {
+          "code": "160-D8",
+          "title": "Sem entrada para Level_SkiLift_L112 / level160 / build 160 em out/recon/building_scenes.json",
+          "evidence": "building_scenes.json tem 65 buildings, nenhum SnowyMountain, nenhum file level160, nenhum defaultLevel 160",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar EventSystem GO250 e PersistentDataManager GO223 para ui_infrastructure (breakdown corrigido: auxiliary_data 254->252, ui_infrastructure 259->261); remover ou corrigir as citacoes falsas de out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (arquivos inexistentes no repo; nao citar sha256 de arquivo ausente); incluir a cena em out/recon/building_scenes.json ou registrar a ausencia como unknown."
+    },
+    {
+      "scene": 161,
+      "task_id": "T015/SCENE/161-23e850a77abb25c3",
+      "title": "Level_SnowyShopsBoulevard_L110",
+      "verdict": "REJECT",
+      "front": "B",
+      "counts_recounted": {
+        "objects_jsonl_lines": 795,
+        "root_game_objects": 96,
+        "component_instances": 2979,
+        "distinct_scripts": 143,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 269,
+          "auxiliary_data": 190,
+          "ui_infrastructure": 253,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "933a5f08e80b8047579e42413bbdc43add072c51df8da21bbee29eb380948b5d",
+        "objects.jsonl": "ff76977ed58f3501b618aa3f7ce7364e64facf3bd0b71493f409742f18236985",
+        "unknowns.jsonl": "b4d5bba768a582cf4e1a0de491d43ba960f97a9e527e095a2ead5af56154745b",
+        "result.json": "cee78a1c7c2d4978e51a9b20719fe207356166577e59398e8146425a07bfecf5"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "161-D1",
+          "title": "EventSystem (GO372) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO372 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "161-D2",
+          "title": "PersistentDataManager (GO325) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO325 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "161-D3",
+          "title": "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro, confirmado na cena 160; mesmo path e sha citados aqui)",
+          "fix": ""
+        },
+        {
+          "code": "161-D4",
+          "title": "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404)",
+          "fix": ""
+        },
+        {
+          "code": "161-D5",
+          "title": "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro)",
+          "fix": ""
+        },
+        {
+          "code": "161-D6",
+          "title": "assets/split_UnityDataAssetPack.apk citado como container do payload level161 mas NAO existe no repo; sha256 do payload nao verificavel a partir do repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.container.path=assets/split_UnityDataAssetPack.apk",
+          "fix": ""
+        },
+        {
+          "code": "161-D7",
+          "title": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.base_script_metadata=out/scene-extract/base/globalgamemanagers.assets",
+          "fix": ""
+        },
+        {
+          "code": "161-D8",
+          "title": "Sem entrada para Level_SnowyShopsBoulevard_L110 / level161 / build 161 em out/recon/building_scenes.json",
+          "evidence": "Ver shared_checks (65 buildings, nenhum SnowyMountain, nenhum file level161)",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar EventSystem GO372 e PersistentDataManager GO325 para ui_infrastructure (breakdown corrigido: auxiliary_data 190->188, ui_infrastructure 253->255); remover ou corrigir as citacoes falsas de out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; incluir a cena em out/recon/building_scenes.json ou registrar a ausencia como unknown."
+    },
+    {
+      "scene": 162,
+      "task_id": "T015/SCENE/162-a44c661b2be3e907",
+      "title": "Level_WinterClothesStore_L105",
+      "verdict": "REJECT",
+      "front": "B",
+      "counts_recounted": {
+        "objects_jsonl_lines": 874,
+        "root_game_objects": 48,
+        "component_instances": 3307,
+        "distinct_scripts": 141,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 187,
+          "gameplay_logic": 347,
+          "ui_infrastructure": 257,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "d32a1ae26f5f419d35f78381202bb002b8ea061a514c9f2545a31c68ec165a16",
+        "objects.jsonl": "1571a1e62281929bc16e2192a952c2de10852457a9eef0bd1e12d8f23c86d4eb",
+        "unknowns.jsonl": "b688b03d97c464d0ad9b650c6ff6081c82c2693fd2e020680d31daf68bb37225",
+        "result.json": "43cffa54a1de7506c535580920345024c9e2625ade6bd2e37d223abc91ec3365"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "162-D1",
+          "title": "EventSystem (GO430) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO430 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "162-D2",
+          "title": "PersistentDataManager (GO377) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO377 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "162-D3",
+          "title": "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro, confirmado na cena 160; mesmo path e sha citados aqui)",
+          "fix": ""
+        },
+        {
+          "code": "162-D4",
+          "title": "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404)",
+          "fix": ""
+        },
+        {
+          "code": "162-D5",
+          "title": "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro)",
+          "fix": ""
+        },
+        {
+          "code": "162-D6",
+          "title": "assets/split_UnityDataAssetPack.apk citado como container do payload level162 mas NAO existe no repo; sha256 do payload nao verificavel a partir do repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.container.path=assets/split_UnityDataAssetPack.apk",
+          "fix": ""
+        },
+        {
+          "code": "162-D7",
+          "title": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.base_script_metadata=out/scene-extract/base/globalgamemanagers.assets",
+          "fix": ""
+        },
+        {
+          "code": "162-D8",
+          "title": "Sem entrada para Level_WinterClothesStore_L105 / level162 / build 162 em out/recon/building_scenes.json",
+          "evidence": "Ver shared_checks (65 buildings, nenhum SnowyMountain, nenhum file level162)",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar EventSystem GO430 e PersistentDataManager GO377 para ui_infrastructure (breakdown corrigido: auxiliary_data 187->185, ui_infrastructure 257->259); remover ou corrigir as citacoes falsas de out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; incluir a cena em out/recon/building_scenes.json ou registrar a ausencia como unknown."
+    },
+    {
+      "scene": 163,
+      "task_id": "T015/SCENE/163-1c637bcd08ee6068",
+      "title": "Level_SnowyHMStable_L118",
+      "verdict": "REJECT",
+      "front": "B",
+      "counts_recounted": {
+        "objects_jsonl_lines": 731,
+        "root_game_objects": 40,
+        "component_instances": 2873,
+        "distinct_scripts": 132,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 82,
+          "gameplay_logic": 224,
+          "gameplay_ui": 101,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "72cb9e17c17d6146b62d6a58f578d6ad9fbe259cbf52e8919cc034c954a40c25",
+        "objects.jsonl": "6fbc04493a70e94d2120326967db4f8334c082ccaa666c0dd898e84f80b83342",
+        "unknowns.jsonl": "63b41d6b355acbfa7a4665dbd07b064e496b614d8adbe7dfeefa941afe4632bd",
+        "result.json": "22f1c859e43be197c7dc2830465b59283a7c842bb3a109633e80884b56af3d70"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "163-D1",
+          "title": "EventSystem (GO247) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO247 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "163-D2",
+          "title": "PersistentDataManager (GO567) classificado como auxiliary_data; deve ser ui_infrastructure",
+          "evidence": "objects.jsonl GO567 classification.category=auxiliary_data",
+          "fix": ""
+        },
+        {
+          "code": "163-D3",
+          "title": "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro, confirmado na cena 160; mesmo path e sha citados aqui)",
+          "fix": ""
+        },
+        {
+          "code": "163-D4",
+          "title": "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404)",
+          "fix": ""
+        },
+        {
+          "code": "163-D5",
+          "title": "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404 + MCP erro)",
+          "fix": ""
+        },
+        {
+          "code": "163-D6",
+          "title": "assets/split_UnityDataAssetPack.apk citado como container do payload level163 mas NAO existe no repo; sha256 do payload nao verificavel a partir do repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.container.path=assets/split_UnityDataAssetPack.apk",
+          "fix": ""
+        },
+        {
+          "code": "163-D7",
+          "title": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata mas NAO existe no repo",
+          "evidence": "Ver shared_checks (REST 404); contrato source.base_script_metadata=out/scene-extract/base/globalgamemanagers.assets",
+          "fix": ""
+        },
+        {
+          "code": "163-D8",
+          "title": "Sem entrada para Level_SnowyHMStable_L118 / level163 / build 163 em out/recon/building_scenes.json",
+          "evidence": "Ver shared_checks (65 buildings, nenhum SnowyMountain, nenhum file level163)",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar EventSystem GO247 e PersistentDataManager GO567 para ui_infrastructure (breakdown corrigido: auxiliary_data 82->80, ui_infrastructure 324->326); remover ou corrigir as citacoes falsas de out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; incluir a cena em out/recon/building_scenes.json ou registrar a ausencia como unknown."
+    },
+    {
+      "scene": 164,
+      "task_id": "T015/SCENE/164-3d00ef621678185b",
+      "title": "Level_Spa_L119",
+      "verdict": "REJECT",
+      "front": "C",
+      "counts_recounted": {
+        "objects_jsonl_lines": 911,
+        "root_game_objects": 15,
+        "component_instances": 3514,
+        "distinct_scripts": 148,
+        "unknowns": 5,
+        "classification_breakdown": {
+          "gameplay_logic": 381,
+          "auxiliary_data": 187,
+          "gameplay_ui": 88,
+          "ui_infrastructure": 255
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "da1ca4ddd559bc0385c4e882bf87b783a7bf335ea0cdfd974f1424e3856a9204",
+        "objects.jsonl": "271bc3f7e7e41327c4c5114f61a56f201cab14bd0d4a9e65f41d50e4a5ab2dc3",
+        "unknowns.jsonl": "5e11d8f53137c19aa2969fb006f2995bf47ac65922f390c44be98ffec74dd549",
+        "result.json": "17393b9e7dc411e2f764e6e9ab2a92ae536962639d8c5890f58dc25ba0c0c111"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "D164-1",
+          "title": "EventSystem classificado como auxiliary_data, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 458 'EventSystem' (componentes UnityEngine.EventSystems.EventSystem + StandaloneInputModule) com classification.category='auxiliary_data', rationale='Transform'.",
+          "fix": ""
+        },
+        {
+          "code": "D164-2",
+          "title": "PersistentDataManager classificado como auxiliary_data, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 388 'PersistentDataManager' (script PWC.PersistentData.PersistentDataManager) com classification.category='auxiliary_data', rationale='PWC.PersistentData.PersistentDataManager, Transform'.",
+          "fix": ""
+        },
+        {
+          "code": "D164-3",
+          "title": "Arquivos citados com SHA-256 nao existem no repo na main HEAD c1052210",
+          "evidence": "get_file_contents retornou erro 'file does not exist' para: out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets. Mesmo assim result.json os cita em primary_sources_reused e input_refs_verified com sha256 (ex.: scenes.json 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e; base.apk c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) e o contrato cita split_UnityDataAssetPack.apk como source.container.path e globalgamemanagers.assets como base_script_metadata.",
+          "fix": ""
+        },
+        {
+          "code": "D164-4",
+          "title": "Sem entrada em out/recon/building_scenes.json para Level_Spa_L119 / level164",
+          "evidence": "building_scenes.json (sceneCount 254, 65 buildings) nao contem 'Spa' nem file='level164'.",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar GO458 EventSystem e GO388 PersistentDataManager para ui_infrastructure; remover ou corrigir as citacoes com SHA-256 dos arquivos inexistentes (navigation-map/scenes.json, navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) ou restaurar esses arquivos no repo; incluir Level_Spa_L119/level164 em building_scenes.json; reemitir os 4 arquivos e re-revisar."
+    },
+    {
+      "scene": 165,
+      "task_id": "T015/SCENE/165-71abb4c30a845417",
+      "title": "Level_CountryClubStreet_L187",
+      "verdict": "REJECT",
+      "front": "C",
+      "counts_recounted": {
+        "objects_jsonl_lines": 940,
+        "root_game_objects": 100,
+        "component_instances": 4014,
+        "distinct_scripts": 167,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 395,
+          "auxiliary_data": 215,
+          "gameplay_ui": 115,
+          "ui_infrastructure": 215
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "47837ee0c646b4997867ac268c28a67f03a1adae23d6c42b00037d2506d82031",
+        "objects.jsonl": "e8cb7cab7976766e284546c55b5e03ca0ae28dc89a38d35c5c33d0dd6b767d51",
+        "unknowns.jsonl": "4d555768e60f3971a25d4ede3ed3cebbde068fb9e95a5a1dbc88d8f9e9130d35",
+        "result.json": "9e3c21af6ad927e5071a6900f1ad1bec743d5464e11ae997c416b56dae6e3522"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": "NOT_REGISTERED",
+        "objects.jsonl": "NOT_REGISTERED",
+        "unknowns.jsonl": "NOT_REGISTERED",
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "D165-1",
+          "title": "PersistentDataManager classificado como gameplay_logic, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 345 'PersistentDataManager' (script PWC.PersistentData.PersistentDataManager) com classification.category='gameplay_logic', rationale='carries feature logic script(s): PWC.PersistentData.PersistentDataManager'.",
+          "fix": ""
+        },
+        {
+          "code": "D165-2",
+          "title": "Arquivos citados com SHA-256 nao existem no repo na main HEAD c1052210",
+          "evidence": "Verificado via get_file_contents na revisao da cena 164 (mesmo estado do repo): out/navigation-map/scenes.json e out/navigation-map/navigation.json nao existem; assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets tambem nao existem. Mesmo assim result.json e o contrato citam scenes.json (2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e navigation.json (0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) em primary_sources_reused, e o contrato cita split_UnityDataAssetPack.apk como source.container.path e globalgamemanagers.assets como base_script_metadata.",
+          "fix": ""
+        },
+        {
+          "code": "D165-3",
+          "title": "scene_authors ausente no contrato",
+          "evidence": "Nenhum campo 'scene_authors' em scene-contract.json (grep por 'scene_authors' retorna vazio); prefab_inventory = {total: 26, authored_in_scene: 25, cross_level_reused: 1} sem reconciliacao de autoria.",
+          "fix": ""
+        },
+        {
+          "code": "D165-4",
+          "title": "evidence_refs incompletos: so result.json tem hash registrado",
+          "evidence": "SHAs medidos agora e sem ref para confrontar: scene-contract.json 47837ee0c646b4997867ac268c28a67f03a1adae23d6c42b00037d2506d82031; objects.jsonl e8cb7cab7976766e284546c55b5e03ca0ae28dc89a38d35c5c33d0dd6b767d51; unknowns.jsonl 4d555768e60f3971a25d4ede3ed3cebbde068fb9e95a5a1dbc88d8f9e9130d35.",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar GO345 PersistentDataManager para ui_infrastructure; remover/corrigir citacoes com SHA-256 dos arquivos inexistentes (navigation-map/*.json, split_UnityDataAssetPack.apk, globalgamemanagers.assets) ou restaurar os arquivos; incluir scene_authors reconciliado com os 26 prefab instances; registrar evidence_refs (SHAs acima) para scene-contract.json, objects.jsonl e unknowns.jsonl; reemitir e re-revisar."
+    },
+    {
+      "scene": 166,
+      "task_id": "T015/SCENE/166-5ddd12f8bb8a2e4a",
+      "title": "Level_VetClinicLayout_MKR_L161",
+      "verdict": "REJECT",
+      "front": "C",
+      "counts_recounted": {
+        "objects_jsonl_lines": 528,
+        "root_game_objects": 27,
+        "component_instances": 1860,
+        "distinct_scripts": 121,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "gameplay_logic": 96,
+          "auxiliary_data": 63,
+          "gameplay_ui": 82,
+          "ui_infrastructure": 287
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "efe38ed95e7fb2c05de375e70c8200e020f5cecf0a32fe138518ebe8dd7c3625",
+        "objects.jsonl": "02626c135b508e66022ebb314732e0397b37dfdbc6de565f0e5d603f34a425f8",
+        "unknowns.jsonl": "fcc29ff2621818b96b46b0f719b0d27bb939595efea1745f0f643c0243220e39",
+        "result.json": "d85d30391c665fa90e82f1baba151d4fc8d92618ffb0b5a000107e5c072eff97"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": "NOT_REGISTERED",
+        "objects.jsonl": "NOT_REGISTERED",
+        "unknowns.jsonl": "NOT_REGISTERED",
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "D166-1",
+          "title": "EventSystem classificado como auxiliary_data, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 74 'EventSystem' (script UnityEngine.EventSystems.EventSystem) com classification.category='auxiliary_data', rationale='So marcador(es) PD*/CShape/rig, sem script de feature nem UI.' — o rationale ignora o proprio script EventSystem presente no objeto.",
+          "fix": ""
+        },
+        {
+          "code": "D166-2",
+          "title": "PersistentDataManager classificado como gameplay_logic, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 365 'PersistentDataManager' (script PWC.PersistentData.PersistentDataManager) com classification.category='gameplay_logic', rationale='Carrega script de feature real: PWC.PersistentData.PersistentDataManager.'",
+          "fix": ""
+        },
+        {
+          "code": "D166-3",
+          "title": "Arquivos citados com SHA-256 nao existem no repo na main HEAD c1052210",
+          "evidence": "Verificado via get_file_contents: out/navigation-map/scenes.json nao existe (citado em result.json primary_sources_reused com sha 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e); assets/split_UnityDataAssetPack.apk nao existe (contrato source.container.path); out/scene-extract/base/globalgamemanagers.assets nao existe (contrato base_script_metadata).",
+          "fix": ""
+        },
+        {
+          "code": "D166-4",
+          "title": "Sem entrada em out/recon/building_scenes.json para Level_VetClinicLayout_MKR_L161 / level166",
+          "evidence": "building_scenes.json (65 buildings) nao contem 'VetClinic' nem file='level166'.",
+          "fix": ""
+        },
+        {
+          "code": "D166-5",
+          "title": "scene_authors ausente no contrato",
+          "evidence": "Nenhum campo 'scene_authors' em scene-contract.json; prefab_inventory = {total: 0, authored_in_scene: 0} sem campo de autoria.",
+          "fix": ""
+        },
+        {
+          "code": "D166-6",
+          "title": "evidence_refs incompletos: so result.json tem hash registrado",
+          "evidence": "SHAs medidos agora e sem ref para confrontar: scene-contract.json efe38ed95e7fb2c05de375e70c8200e020f5cecf0a32fe138518ebe8dd7c3625; objects.jsonl 02626c135b508e66022ebb314732e0397b37dfdbc6de565f0e5d603f34a425f8; unknowns.jsonl fcc29ff2621818b96b46b0f719b0d27bb939595efea1745f0f643c0243220e39.",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar GO74 EventSystem e GO365 PersistentDataManager para ui_infrastructure; remover/corrigir citacoes dos arquivos inexistentes (navigation-map/scenes.json, split_UnityDataAssetPack.apk, globalgamemanagers.assets) ou restaurar os arquivos; incluir Level_VetClinicLayout_MKR_L161/level166 em building_scenes.json; incluir scene_authors no contrato; completar result.json (classification_breakdown, script_type_count) e registrar evidence_refs (SHAs acima) dos 3 arquivos sem ref; reemitir e re-revisar."
+    },
+    {
+      "scene": 167,
+      "task_id": "T015/SCENE/167-760d162c64cd9781",
+      "title": "Level_PublicPool_L169",
+      "verdict": "REJECT",
+      "front": "C",
+      "counts_recounted": {
+        "objects_jsonl_lines": 640,
+        "root_game_objects": 58,
+        "component_instances": 2483,
+        "distinct_scripts": 148,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 115,
+          "gameplay_logic": 158,
+          "gameplay_ui": 78,
+          "ui_infrastructure": 289
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "12e108787f23bfdf0298686d6300ba9bb017f609f10935df8b3a2885b218d3d0",
+        "objects.jsonl": "b198c50c4efeed17201cef8ac2928aaf9b37e14d5cf9660431648cff6e96c3ac",
+        "unknowns.jsonl": "b00eb5979be8f86d82fce1a4675964dc0453a976e31d65b7bf0967a2e3ccf8ee",
+        "result.json": "e185e93972992d4feca176f11a866e71dcd4d4f8b5d50f89a23f4b05c3d7a6d5"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": "NOT_REGISTERED",
+        "objects.jsonl": "NOT_REGISTERED",
+        "unknowns.jsonl": "NOT_REGISTERED",
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "D167-1",
+          "title": "PersistentDataManager classificado como auxiliary_data, deveria ser ui_infrastructure",
+          "evidence": "objects.jsonl: GameObject 446 'PersistentDataManager' (script PWC.PersistentData.PersistentDataManager) com classification.category='auxiliary_data', rationale='Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.' — o rationale contradiz o proprio script presente no objeto.",
+          "fix": ""
+        },
+        {
+          "code": "D167-2",
+          "title": "Sem entrada em out/recon/building_scenes.json para Level_PublicPool_L169 / level167",
+          "evidence": "building_scenes.json (65 buildings) nao contem 'PublicPool' nem file='level167'.",
+          "fix": ""
+        },
+        {
+          "code": "D167-3",
+          "title": "scene_authors ausente e prefab_inventory ausente, apesar de 2 PDPrefab records",
+          "evidence": "scene-contract.json nao tem campo 'scene_authors' nem 'prefab_inventory'; result.json registra pdprefab_count 2 (Kids_Pool_L169, Big_Pool_L169) sem reconciliacao de autoria.",
+          "fix": ""
+        },
+        {
+          "code": "D167-4",
+          "title": "Arquivos citados nao existem no repo na main HEAD c1052210",
+          "evidence": "Verificado via get_file_contents: assets/split_UnityDataAssetPack.apk nao existe (contrato source.container.path, sha alegado 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792); out/scene-extract/base/globalgamemanagers.assets nao existe (contrato base_script_metadata).",
+          "fix": ""
+        },
+        {
+          "code": "D167-5",
+          "title": "evidence_refs incompletos: so result.json tem hash registrado",
+          "evidence": "SHAs medidos agora e sem ref para confrontar: scene-contract.json 12e108787f23bfdf0298686d6300ba9bb017f609f10935df8b3a2885b218d3d0; objects.jsonl b198c50c4efeed17201cef8ac2928aaf9b37e14d5cf9660431648cff6e96c3ac; unknowns.jsonl b00eb5979be8f86d82fce1a4675964dc0453a976e31d65b7bf0967a2e3ccf8ee.",
+          "fix": ""
+        },
+        {
+          "code": "D167-6",
+          "title": "Sem primary_sources_reused e sem input_refs_verified em result.json e no contrato; esquema mais magro que as cenas irmas",
+          "evidence": "result.json (status 'inventory_complete_classified', sem task_id, sem title, sem outputs, sem classification_breakdown, sem input_refs_verified, sem primary_sources_reused) e scene-contract.json (sem finding, sem classification_breakdown_by_gameobject/by_component, sem prefab_inventory, primary_sources_reused null, input_refs_verified null, component_instance_count_total ausente). As contagens em si conferem, mas nao ha proveniencia de reuso registrada.",
+          "fix": ""
+        }
+      ],
+      "next_action": "Reclassificar GO446 PersistentDataManager para ui_infrastructure; remover/corrigir citacoes dos arquivos inexistentes (split_UnityDataAssetPack.apk, globalgamemanagers.assets) ou restaurar os arquivos; incluir Level_PublicPool_L169/level167 em building_scenes.json; incluir scene_authors e prefab_inventory no contrato; alinhar result.json ao esquema das irmas (task_id, title, classification_breakdown, primary_sources_reused com hashes T042, input_refs_verified) e registrar evidence_refs (SHAs acima) dos 3 arquivos sem ref; reemitir e re-revisar."
+    },
+    {
+      "scene": 168,
+      "task_id": "T015/SCENE/168-d98996464b504e3d",
+      "title": "Level_Basketball_LM1",
+      "verdict": "REJECT",
+      "front": "D",
+      "counts_recounted": {
+        "objects_jsonl_lines": 570,
+        "root_game_objects": 30,
+        "component_instances": 1943,
+        "distinct_scripts": 146,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 75,
+          "gameplay_ui": 109,
+          "ui_infrastructure": 287,
+          "gameplay_logic": 99
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "274c404b8c047e71855edc4d0547aa49b9d2e778152bf56b855342f131fb8969",
+        "objects.jsonl": "baea249ac3a0ad61692f29ef49e7307190f29d07e0b340f583e1f893d4702203",
+        "unknowns.jsonl": "a617aca4e0b1e5b58690e914648256c0ce520f84a2765f4382d78da29b4149cf",
+        "result.json": "d610e59c9aba9aa0aa42e87516fc4b851b22d2b9502bbca8ddac5d9947a96659"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": "NOT_REGISTERED",
+        "objects.jsonl": "NOT_REGISTERED",
+        "unknowns.jsonl": "NOT_REGISTERED",
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVIDENCE_REFS_INCOMPLETE",
+          "title": "",
+          "evidence": "Somente result.json tem hash registrado nos refs; scene-contract.json (sha256 274c404b8c047e71855edc4d0547aa49b9d2e778152bf56b855342f131fb8969), objects.jsonl (sha256 baea249ac3a0ad61692f29ef49e7307190f29d07e0b340f583e1f893d4702203) e unknowns.jsonl (sha256 a617aca4e0b1e5b58690e914648256c0ce520f84a2765f4382d78da29b4149cf) existem no repo sem hash registrado",
+          "fix": "Registrar os 3 SHAs nos evidence_refs"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em result.json primary_sources_reused (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado no contrato como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado no contrato como container.path (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "NARRATIVE_COUNT_WRONG",
+          "title": "",
+          "evidence": "result.json secret_system_findings diz '9 listados, 8 com broadcaster real'; recontagem em objects.jsonl: os 9 objetos nomeados (PictureSecret, SnowBallSecret, ScoreBoardSecret, BouncingChairSecret, FroggyBall01Secret, FroggyBall02Secret, BlueWhiteBallSecret, StarryBallSecret, CoconutSecret) TODOS carregam LevelSecretSolveBroadcaster (9 instancias). unknowns.jsonl U1 repete o erro ('which of the 8 basketball LevelSecretSolveBroadcaster objects')",
+          "fix": "Corrigir '8 com broadcaster real' para 9 em result.json e em unknowns U1"
+        },
+        {
+          "code": "SCENE_AUTHORS_ABSENT",
+          "title": "",
+          "evidence": "Nenhum campo scene_authors em scene-contract.json, result.json ou objects.jsonl da cena",
+          "fix": "Incluir scene_authors reconciliado no contrato"
+        },
+        {
+          "code": "PROVENANCE_ABSENT",
+          "title": "",
+          "evidence": "Nenhum campo _provenance / reused_from_sha256 em nenhum dos 4 arquivos da cena",
+          "fix": "Registrar _provenance.reused_from_sha256 nas fontes reutilizadas (T042)"
+        },
+        {
+          "code": "BUILDING_SCENES_ENTRY_MISSING",
+          "title": "",
+          "evidence": "Sem entrada para Level_Basketball_LM1 em out/recon/building_scenes.json (arquivo com 65 buildings; so existe Level_MiniBasketball_L1, cena diferente)",
+          "fix": "Incluir a cena em building_scenes.json ou justificar a ausencia (cena UGC/Level Maker fora do escopo do arquivo)"
+        }
+      ],
+      "next_action": "Remover/substituir as 3 citacoes inexistentes (navigation-map/scenes.json, globalgamemanagers.assets, split_UnityDataAssetPack.apk) ou restaurar os arquivos; corrigir '8 com broadcaster real' para 9 em result.json e unknowns U1; registrar evidence_refs dos 3 arquivos restantes; incluir scene_authors e _provenance.reused_from_sha256; incluir a cena em building_scenes.json ou justificar a ausencia."
+    },
+    {
+      "scene": 169,
+      "task_id": "T015/SCENE/169-6199015b824e68fa",
+      "title": "Level_Tennis_LM202",
+      "verdict": "REJECT",
+      "front": "D",
+      "counts_recounted": {
+        "objects_jsonl_lines": 553,
+        "root_game_objects": 28,
+        "component_instances": 1862,
+        "distinct_scripts": 141,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 86,
+          "auxiliary_data": 41,
+          "gameplay_ui": 102,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "a198e8674518b0b1bcb7323fffcc54e8971b6ce89228ffceba4de1faee59d802",
+        "objects.jsonl": "f14df22b8c1099fdc363ed5ef008f13cec563cc17ddcbd7c21bd0ce493dda9df",
+        "unknowns.jsonl": "23a14180578f714263ae54830494ff3fa3f79586c12b9d4576aed15ad72bf046",
+        "result.json": "73b0684ea47c9f483993e186bfc0f363419365b3ee9a7bb58951eed03c142647"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto EventSystem (GO 55, componentes EventSystem + StandaloneInputModule) classificado como auxiliary_data (rationale 'Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar EventSystem para ui_infrastructure"
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto PersistentDataManager (GO 373) classificado como auxiliary_data (rationale 'PWC.PersistentData.PersistentDataManager, Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 41 -> 39, ui_infrastructure 324 -> 326"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em result.json (primary_sources_reused e input_refs_verified, sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em result.json primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/base.apk citado em result.json input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes); get_file_contents responde 'file does not exist in the repository'",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado no contrato como container.path (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792); inexistencia confirmada por get_file_contents no repo (mesmo arquivo citado na cena 168)",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado no contrato como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253); inexistencia confirmada por get_file_contents no repo (mesmo arquivo citado na cena 168)",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "SCENE_AUTHORS_EMPTY",
+          "title": "",
+          "evidence": "scene-contract.json prefab_inventory.scene_authors = {} (presente mas vazio, nao reconciliado)",
+          "fix": "Reconciliar scene_authors (ex.: contar PDPrefab/PDSceneObject por autor ou registrar vazio justificado)"
+        },
+        {
+          "code": "PROVENANCE_ABSENT",
+          "title": "",
+          "evidence": "Nenhum campo _provenance / reused_from_sha256 em nenhum dos 4 arquivos da cena",
+          "fix": "Registrar _provenance.reused_from_sha256 nas fontes reutilizadas (T042)"
+        },
+        {
+          "code": "BUILDING_SCENES_ENTRY_MISSING",
+          "title": "",
+          "evidence": "Sem entrada para Level_Tennis_LM202 em out/recon/building_scenes.json (65 buildings)",
+          "fix": "Incluir a cena em building_scenes.json ou justificar a ausencia (cena UGC/Level Maker fora do escopo do arquivo)"
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO55) e PersistentDataManager (GO373) para ui_infrastructure (breakdown: auxiliary_data 41->39, ui_infrastructure 324->326); remover/substituir as citacoes inexistentes (navigation-map/scenes.json, navigation.json, base.apk, split apk, globalgamemanagers.assets); reconciliar scene_authors; registrar _provenance; incluir em building_scenes.json ou justificar; conferir no payload serializado se cat_prefab_guid e dog_prefab_guid sao de fato identicos."
+    },
+    {
+      "scene": 170,
+      "task_id": "T015/SCENE/170-412e1c87b6cc2ec1",
+      "title": "Level_YogaMama_LM206",
+      "verdict": "REJECT",
+      "front": "D",
+      "counts_recounted": {
+        "objects_jsonl_lines": 509,
+        "root_game_objects": 30,
+        "component_instances": 1706,
+        "distinct_scripts": 127,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 30,
+          "gameplay_logic": 52,
+          "gameplay_ui": 103,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "5752cebc9d9bd0a6edd7df933f2fc64239e57181ca720506cdbd0308b6cc510e",
+        "objects.jsonl": "2d0dc0fe29a01dd9a4c568d56129291dfdc7d9ce7c3f7487d60022e59cb586e2",
+        "unknowns.jsonl": "41488004df231d4c7a6dda5313e59b6e85644725255cccaec1d2ecf371f919a8",
+        "result.json": "7dcf192389d2aa0120929cfe558e365bc567f327112ce8fe23f8355de96149ad"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto EventSystem (GO 63) classificado como auxiliary_data (rationale 'Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar EventSystem para ui_infrastructure"
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto PersistentDataManager (GO 345) classificado como auxiliary_data (rationale 'PWC.PersistentData.PersistentDataManager, Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 30 -> 28, ui_infrastructure 324 -> 326"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em result.json (primary_sources_reused e input_refs_verified, sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em result.json primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/base.apk citado em result.json input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado no contrato como container.path (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado no contrato como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "SCENE_AUTHORS_EMPTY",
+          "title": "",
+          "evidence": "scene-contract.json prefab_inventory.scene_authors = {} (presente mas vazio, nao reconciliado)",
+          "fix": "Reconciliar scene_authors"
+        },
+        {
+          "code": "PROVENANCE_ABSENT",
+          "title": "",
+          "evidence": "Nenhum campo _provenance / reused_from_sha256 em nenhum dos 4 arquivos da cena",
+          "fix": "Registrar _provenance.reused_from_sha256 nas fontes reutilizadas (T042)"
+        },
+        {
+          "code": "BUILDING_SCENES_ENTRY_MISSING",
+          "title": "",
+          "evidence": "Sem entrada para Level_YogaMama_LM206 em out/recon/building_scenes.json (65 buildings)",
+          "fix": "Incluir a cena em building_scenes.json ou justificar a ausencia (cena UGC/Level Maker fora do escopo do arquivo)"
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO63) e PersistentDataManager (GO345) para ui_infrastructure (breakdown: auxiliary_data 30->28, ui_infrastructure 324->326); remover/substituir as citacoes inexistentes (navigation-map/scenes.json, navigation.json, base.apk, split apk, globalgamemanagers.assets); reconciliar scene_authors; registrar _provenance; incluir em building_scenes.json ou justificar; verificar a reciprocidade do switcher contra os artefatos da cena 165."
+    },
+    {
+      "scene": 171,
+      "task_id": "T015/SCENE/171-89ee9ca2ab376e00",
+      "title": "Level_KpopMusicStudio_L178",
+      "verdict": "REJECT",
+      "front": "D",
+      "counts_recounted": {
+        "objects_jsonl_lines": 900,
+        "root_game_objects": 10,
+        "component_instances": 3232,
+        "distinct_scripts": 153,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 215,
+          "gameplay_logic": 347,
+          "ui_infrastructure": 255,
+          "gameplay_ui": 83
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "c1e91a67b2bd8bd16f129875c0271f260233153e61d35755759d62d6a8473ee4",
+        "objects.jsonl": "817943da8a1182d83785ad9a171cf905fb6831459d53eb61fe4bf2907207eee0",
+        "unknowns.jsonl": "822029c0432ba00617edc0d3268f283463e874504b85f2801c626c3f2a3670e2",
+        "result.json": "76d1dd34f4f7e2ea4d057644857640072a1ca95d0800061658e2e7d720a444e2"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto EventSystem (GO 450) classificado como auxiliary_data (rationale 'Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar EventSystem para ui_infrastructure"
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_MISCLASSIFIED",
+          "title": "",
+          "evidence": "Objeto PersistentDataManager (GO 378) classificado como auxiliary_data (rationale 'PWC.PersistentData.PersistentDataManager, Transform'); deve ser ui_infrastructure",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 215 -> 213, ui_infrastructure 255 -> 257"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em result.json (primary_sources_reused e input_refs_verified, sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em result.json primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/base.apk citado em result.json input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado no contrato como container.path (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "CITED_FILE_MISSING",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado no contrato como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253); inexistencia confirmada por get_file_contents no repo",
+          "fix": "Remover a citacao ou restaurar o arquivo no repo"
+        },
+        {
+          "code": "PROVENANCE_ABSENT",
+          "title": "",
+          "evidence": "Nenhum campo _provenance / reused_from_sha256 em nenhum dos 4 arquivos da cena",
+          "fix": "Registrar _provenance.reused_from_sha256 nas fontes reutilizadas (T042)"
+        },
+        {
+          "code": "BUILDING_SCENES_ENTRY_MISSING",
+          "title": "",
+          "evidence": "Sem entrada para Level_KpopMusicStudio_L178 em out/recon/building_scenes.json (65 buildings)",
+          "fix": "Incluir a cena em building_scenes.json ou justificar a ausencia"
+        },
+        {
+          "code": "AVATAR_MULTI_DROP_COMPONENT_IDS_IMPRECISE",
+          "title": "",
+          "evidence": "cross_scene_evidence.secret_puzzles.avatar_multi_drop.component_ids = [3526, 3527, 3528, 3529], mas 3526/3527 sao LevelDropAreaEventOnItemDropHandler; somente 3528/3529 sao LevelDropAreaEventMultipleAvatarIDsDropHandler (GO504 DropAreaStudio)",
+          "fix": "Listar em avatar_multi_drop somente os comps 3528/3529 (ou separar os dois tipos de handler)"
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO450) e PersistentDataManager (GO378) para ui_infrastructure (breakdown: auxiliary_data 215->213, ui_infrastructure 255->257); remover/substituir as citacoes inexistentes (navigation-map/scenes.json, navigation.json, base.apk, split apk, globalgamemanagers.assets); registrar _provenance; incluir em building_scenes.json ou justificar; corrigir avatar_multi_drop.component_ids para [3528, 3529]."
+    },
+    {
+      "scene": 172,
+      "task_id": "T015/SCENE/172-157db8d8f08f1e52",
+      "title": "Level_GalxeHM_F1_L179",
+      "verdict": "REJECT",
+      "front": "E",
+      "counts_recounted": {
+        "objects_jsonl_lines": 796,
+        "root_game_objects": 49,
+        "component_instances": 3107,
+        "distinct_scripts": 132,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 265,
+          "auxiliary_data": 101,
+          "gameplay_ui": 106,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "72cc291dfff9cdce8cbbb8af38dab58bc4b11adc3139840f89d71c926af8de0b",
+        "objects.jsonl": "4cbf88b74384187107302d4f2aa4828ce1f4f111f776195a976dd31cb5ce0a03",
+        "unknowns.jsonl": "9459685e7111a7caa2c26de4dfa355252bad33f11c4c1db314bea29bed702ddf",
+        "result.json": "cd2850a96d08f4b0a7081b50c7adf9bd1f1025b4c630d75b400bb2c31209f877"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 310 'EventSystem' classification.category='auxiliary_data', rationale='Transform', apesar dos componentes UnityEngine.EventSystems.EventSystem e StandaloneInputModule — que a propria classification_by_component_type do contrato mapeia para 'ui_infrastructure'.",
+          "fix": "Reclassificar GO EventSystem (id 310) para ui_infrastructure e corrigir a regra para nao ignorar os componentes do GO."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 638 'PersistentDataManager' classification.category='auxiliary_data', rationale='PWC.PersistentData.PersistentDataManager, Transform'; classification_by_component_type tambem mapeia PWC.PersistentData.PersistentDataManager para 'auxiliary_data'.",
+          "fix": "Reclassificar PersistentDataManager (GO id 638 e tipo PWC.PersistentData.PersistentDataManager) para ui_infrastructure."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_SCENES",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, 2758211 bytes) nao existe: diretorio out/navigation-map nao existe no repo em main c1052210 (get_file_contents retorna erro).",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/scenes.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_JSON",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe: diretorio out/navigation-map nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/navigation.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_BASE_APK",
+          "title": "",
+          "evidence": "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes) nao existe: assets/ contem apenas o diretorio exemplo_jogo_original/.",
+          "fix": "Remover a citacao ou publicar o arquivo real assets/base.apk com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_SPLIT_PACK",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado como container da fonte (source.container.path, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792, membro assets/bin/Data/datapack.unity3d) nao existe no repo; hash do payload level172 (158f2c80...) nao e verificavel.",
+          "fix": "Remover a citacao do container ou publicar o arquivo real; sem ele, o hash da fonte do payload nao pode ser verificado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_GLOBALGAMEMANAGERS",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe: diretorio out/scene-extract/base nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real com o sha citado."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json existe (sceneCount 254, 65 buildings) mas nao contem nenhuma entrada para Level_GalxeHM_F1_L179 nem para level172.",
+          "fix": "Adicionar a entrada da cena 172 (level172) em out/recon/building_scenes.json ou corrigir a afirmacao de cobertura."
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO 310) e PersistentDataManager (GO 638) para ui_infrastructure; remover ou publicar os arquivos citados inexistentes (navigation-map/scenes.json, navigation.json, assets/base.apk, split_UnityDataAssetPack.apk, globalgamemanagers.assets); incluir a cena em building_scenes.json; reemitir os 4 artefatos e re-revisar."
+    },
+    {
+      "scene": 173,
+      "task_id": "T015/SCENE/173-05f11f24a6a312cb",
+      "title": "Level_GalxeHMSkyRoom_F2_L180",
+      "verdict": "REJECT",
+      "front": "E",
+      "counts_recounted": {
+        "objects_jsonl_lines": 641,
+        "root_game_objects": 21,
+        "component_instances": 2390,
+        "distinct_scripts": 127,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 162,
+          "auxiliary_data": 53,
+          "gameplay_ui": 102,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "cb67fa1be2b2836c8def214399b616ad96caf1da2d59c8d6f71c0f38cf55b735",
+        "objects.jsonl": "6a7b2b465388b6d63c9429e143c5c632e2a4c90f10806b2daba562af11a5f0bb",
+        "unknowns.jsonl": "a634c5a21ca870c22228f7a4d0380b4e4a540b095f358f8f6404af3337aca9dc",
+        "result.json": "628543aee1dcbf123ca8298552bebce59e22f067957b753e583819c121ff72ab"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 168 'EventSystem' classification.category='auxiliary_data', rationale='Transform', apesar dos componentes UnityEngine.EventSystems.EventSystem e StandaloneInputModule — que a propria classification_by_component_type mapeia para 'ui_infrastructure'.",
+          "fix": "Reclassificar GO EventSystem (id 168) para ui_infrastructure e corrigir a regra para nao ignorar os componentes do GO."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 478 'PersistentDataManager' classification.category='auxiliary_data', rationale='PWC.PersistentData.PersistentDataManager, Transform'; classification_by_component_type tambem mapeia PWC.PersistentData.PersistentDataManager para 'auxiliary_data'.",
+          "fix": "Reclassificar PersistentDataManager (GO id 478 e tipo PWC.PersistentData.PersistentDataManager) para ui_infrastructure."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_SCENES",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe: diretorio out/navigation-map nao existe no repo em main c1052210.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/scenes.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_JSON",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe: diretorio out/navigation-map nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/navigation.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_BASE_APK",
+          "title": "",
+          "evidence": "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) nao existe: assets/ contem apenas exemplo_jogo_original/.",
+          "fix": "Remover a citacao ou publicar o arquivo real assets/base.apk com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_SPLIT_PACK",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe no repo; hash do payload level173 nao e verificavel.",
+          "fix": "Remover a citacao do container ou publicar o arquivo real; sem ele, o hash da fonte do payload nao pode ser verificado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_GLOBALGAMEMANAGERS",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe: diretorio out/scene-extract/base nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real com o sha citado."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json existe (sceneCount 254, 65 buildings) mas nao contem nenhuma entrada para Level_GalxeHMSkyRoom_F2_L180 nem para level173.",
+          "fix": "Adicionar a entrada da cena 173 (level173) em out/recon/building_scenes.json ou corrigir a afirmacao de cobertura."
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO 168) e PersistentDataManager (GO 478) para ui_infrastructure; remover ou publicar os arquivos citados inexistentes (navigation-map/scenes.json, navigation.json, assets/base.apk, split_UnityDataAssetPack.apk, globalgamemanagers.assets); incluir a cena em building_scenes.json; reemitir os 4 artefatos e re-revisar."
+    },
+    {
+      "scene": 174,
+      "task_id": "T015/SCENE/174-fa80a6438459d6df",
+      "title": "Level_GalxeHMVegaRoom_F2_L181",
+      "verdict": "REJECT",
+      "front": "E",
+      "counts_recounted": {
+        "objects_jsonl_lines": 660,
+        "root_game_objects": 23,
+        "component_instances": 2537,
+        "distinct_scripts": 138,
+        "unknowns": 5,
+        "classification_breakdown": {
+          "gameplay_logic": 180,
+          "auxiliary_data": 54,
+          "gameplay_ui": 102,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "8de15d1669303e18671f60a0b2f137268ec6a11157a8111686237de7cad0c702",
+        "objects.jsonl": "bfe224372c957ba529b23dc750514862d3c35e89e9496e1845c1586ea31e1e6a",
+        "unknowns.jsonl": "7c0009e741c7786be140bfea71870b15b9444f38858d8f6f7a7cb2dd3b8bd3ce",
+        "result.json": "0aaa77c2cabf6cbad3a08d6c3fafc217d62e74963a6e30c2cb85d72e6fa13704"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 188 'EventSystem' classification.category='auxiliary_data', rationale='Transform', apesar dos componentes UnityEngine.EventSystems.EventSystem e StandaloneInputModule — que a propria classification_by_component_type mapeia para 'ui_infrastructure'.",
+          "fix": "Reclassificar GO EventSystem (id 188) para ui_infrastructure e corrigir a regra para nao ignorar os componentes do GO."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 501 'PersistentDataManager' classification.category='auxiliary_data', rationale='PWC.PersistentData.PersistentDataManager, Transform'; classification_by_component_type tambem mapeia PWC.PersistentData.PersistentDataManager para 'auxiliary_data'.",
+          "fix": "Reclassificar PersistentDataManager (GO id 501 e tipo PWC.PersistentData.PersistentDataManager) para ui_infrastructure."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_SCENES",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe: diretorio out/navigation-map nao existe no repo em main c1052210; download retorna '404: Not Found'.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/scenes.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_JSON",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe: diretorio out/navigation-map nao existe no repo; download retorna '404: Not Found'.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/navigation.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_BASE_APK",
+          "title": "",
+          "evidence": "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) nao existe: assets/ contem apenas exemplo_jogo_original/.",
+          "fix": "Remover a citacao ou publicar o arquivo real assets/base.apk com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_SPLIT_PACK",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe no repo; hash do payload level174 nao e verificavel.",
+          "fix": "Remover a citacao do container ou publicar o arquivo real; sem ele, o hash da fonte do payload nao pode ser verificado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_GLOBALGAMEMANAGERS",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe: diretorio out/scene-extract/base nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real com o sha citado."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json existe (sceneCount 254, 65 buildings) mas nao contem nenhuma entrada para Level_GalxeHMVegaRoom_F2_L181 nem para level174.",
+          "fix": "Adicionar a entrada da cena 174 (level174) em out/recon/building_scenes.json ou corrigir a afirmacao de cobertura."
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO 188) e PersistentDataManager (GO 501) para ui_infrastructure; remover ou publicar os arquivos citados inexistentes (navigation-map/scenes.json, navigation.json, assets/base.apk, split_UnityDataAssetPack.apk, globalgamemanagers.assets); incluir a cena em building_scenes.json; reemitir os 4 artefatos e re-revisar."
+    },
+    {
+      "scene": 175,
+      "task_id": "T015/SCENE/175-7cc7e65baa707b0b",
+      "title": "Level_GalxeHMLumiRoom_F2_L182",
+      "verdict": "REJECT",
+      "front": "E",
+      "counts_recounted": {
+        "objects_jsonl_lines": 675,
+        "root_game_objects": 13,
+        "component_instances": 2615,
+        "distinct_scripts": 130,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "gameplay_logic": 182,
+          "auxiliary_data": 66,
+          "gameplay_ui": 103,
+          "ui_infrastructure": 324
+        }
+      },
+      "sha256_evidence": {
+        "scene-contract.json": "e19f67b68e4897e3c7f234562a59f8ef76ec9d671a1af26748a16a61fa050e34",
+        "objects.jsonl": "c6e3b00b059eef7d2d414d9b568c061af9b978b165dea70ddc56b5a6b21834c1",
+        "unknowns.jsonl": "0e741a07d96dd8e3ecb28668fd578d0c0a969596435fc9e3532010ef5c643561",
+        "result.json": "f4efb986d54fe48adb6324dc76f5bc1b409e4db4cfecc08c991f5b8471190024"
+      },
+      "sha_registered_match": {
+        "scene-contract.json": true,
+        "objects.jsonl": true,
+        "unknowns.jsonl": true,
+        "result.json": true
+      },
+      "defects": [
+        {
+          "code": "EVENTSYSTEM_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 201 'EventSystem' classification.category='auxiliary_data', rationale='Transform', apesar dos componentes UnityEngine.EventSystems.EventSystem e StandaloneInputModule — que a propria classification_by_component_type mapeia para 'ui_infrastructure'.",
+          "fix": "Reclassificar GO EventSystem (id 201) para ui_infrastructure e corrigir a regra para nao ignorar os componentes do GO."
+        },
+        {
+          "code": "PERSISTENTDATAMANAGER_AUXILIARY_DATA",
+          "title": "",
+          "evidence": "objects.jsonl GO id 516 'PersistentDataManager' classification.category='auxiliary_data', rationale='PWC.PersistentData.PersistentDataManager, Transform'; classification_by_component_type tambem mapeia PWC.PersistentData.PersistentDataManager para 'auxiliary_data'.",
+          "fix": "Reclassificar PersistentDataManager (GO id 516 e tipo PWC.PersistentData.PersistentDataManager) para ui_infrastructure."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_SCENES",
+          "title": "",
+          "evidence": "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe: diretorio out/navigation-map nao existe no repo em main c1052210.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/scenes.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_NAVIGATION_JSON",
+          "title": "",
+          "evidence": "out/navigation-map/navigation.json citado em primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe: diretorio out/navigation-map nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real out/navigation-map/navigation.json com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_BASE_APK",
+          "title": "",
+          "evidence": "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) nao existe: assets/ contem apenas exemplo_jogo_original/.",
+          "fix": "Remover a citacao ou publicar o arquivo real assets/base.apk com o sha citado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_SPLIT_PACK",
+          "title": "",
+          "evidence": "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe no repo; hash do payload level175 nao e verificavel.",
+          "fix": "Remover a citacao do container ou publicar o arquivo real; sem ele, o hash da fonte do payload nao pode ser verificado."
+        },
+        {
+          "code": "CITED_FILE_MISSING_GLOBALGAMEMANAGERS",
+          "title": "",
+          "evidence": "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe: diretorio out/scene-extract/base nao existe no repo.",
+          "fix": "Remover a citacao ou publicar o arquivo real com o sha citado."
+        },
+        {
+          "code": "BUILDING_SCENES_MISSING_ENTRY",
+          "title": "",
+          "evidence": "out/recon/building_scenes.json existe (sceneCount 254, 65 buildings) mas nao contem nenhuma entrada para Level_GalxeHMLumiRoom_F2_L182 nem para level175.",
+          "fix": "Adicionar a entrada da cena 175 (level175) em out/recon/building_scenes.json ou corrigir a afirmacao de cobertura."
+        }
+      ],
+      "next_action": "Reclassificar EventSystem (GO 201) e PersistentDataManager (GO 516) para ui_infrastructure; remover ou publicar os arquivos citados inexistentes (navigation-map/scenes.json, navigation.json, assets/base.apk, split_UnityDataAssetPack.apk, globalgamemanagers.assets); incluir a cena em building_scenes.json; reemitir os 4 artefatos e re-revisar."
+    }
+  ]
+}
