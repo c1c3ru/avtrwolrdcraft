@@ -27,12 +27,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import scene_music_match as smm  # noqa: E402
 import scene_speaker_music as ssm  # noqa: E402
+from scene_music_controls import build_controls
 
 ROOT = Path(__file__).resolve().parent.parent
 MB_DIR = ROOT / "out/mb"
 AUDIO_CLIP_PATHS = MB_DIR / "PazuCore.AudioClipPaths.jsonl.gz"
 CATALOG = ROOT / "client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs"
 DEST = ROOT / "client/AvatarWorldClient/Assets/Resources/Interiors"
+SCENES = ROOT / "out/scene-extract"
 
 
 def load_music_names() -> list[str]:
@@ -48,9 +50,16 @@ def build_all(catalog_text: str, mb_dir: Path = MB_DIR) -> dict[str, dict]:
     rows = ssm.parse_catalog(catalog_text)
     if not rows:
         raise ValueError("InteriorCatalog.cs sem linhas '<chave> // <predio> -> levelN'")
-    return {key: ssm.resolve(level, building, speakers, set(names),
+    results = {}
+    for key, building, level in rows:
+        result = ssm.resolve(level, building, speakers, set(names),
                              name_match=lambda b: smm.match_music(b, music_index))
-            for key, building, level in rows}
+        world = json.loads((SCENES / f'{level}_world.json').read_text())
+        interior = json.loads((DEST / key / f'{key}.json').read_text())
+        result['speakers'] = build_controls(speakers.get(level, []), set(names),
+                                            world['renderers'], interior['renderers'])
+        results[key] = result
+    return results
 
 
 def main(argv=None) -> int:

@@ -70,6 +70,9 @@ def load_speakers(mb_dir: Path) -> dict[str, list[dict]]:
                 "isOn": bool(row.get("_isOn")),
                 "selfStarts": autoplays,
                 "path_id": row["_path_id"],
+                "gameObject": row["m_GameObject"]["m_PathID"],
+                "enabled": bool(row.get("m_Enabled", 1)),
+                "loop": bool(row.get("_isLoop", 1)),
             })
     return dict(by_level)
 
