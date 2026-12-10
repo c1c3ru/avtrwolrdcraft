@@ -92,17 +92,18 @@ namespace AvatarWorld.Core.Tests
             Assert.AreEqual(state.Appearance.ShoesId, back.Appearance.ShoesId);
             Assert.IsTrue(back.HasHumanAvatar(0));
 
+            // Save invalido: indice ativo fora do intervalo, entrada fora do intervalo e entradas que
+            // colidem com o slot 0 (para onde o ativo volta). So o avatar valido do slot 1 deve sobrar.
             back.ActiveHumanSlot = 9;
-            // O slot 1 era o ativo (seu avatar vive em Appearance); ao invalidar o ativo ele nao vai para OtherAvatars.
-            // O teste guarda um avatar do slot 1 explicitamente para checar que o saneamento o preserva.
             back.OtherAvatars.Add(new SavedAvatar { Slot = 1 });
             back.OtherAvatars.Add(new SavedAvatar { Slot = 9 });
             back.OtherAvatars.Add(new SavedAvatar { Slot = 0 });
             back.OtherAvatars.Add(new SavedAvatar { Slot = 0 });
             back.SanitizeAvatarSlots();
             Assert.AreEqual(0, back.ActiveHumanSlot);
-            Assert.AreEqual(0, back.OtherAvatars.Count); // ativo invalido volta ao slot 0; slots 9 e duplicados de 0 somem
-            Assert.IsTrue(back.OtherAvatars.TrueForAll(o => o.Slot != 0 && o.Appearance != null));
+            Assert.AreEqual(1, back.OtherAvatars.Count);
+            Assert.AreEqual(1, back.OtherAvatars[0].Slot);
+            Assert.IsNotNull(back.OtherAvatars[0].Appearance);
         }
 
         [Test]

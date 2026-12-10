@@ -20,7 +20,7 @@ namespace AvatarWorld.Core.Tests
             public List<ExtraItem> extras = new List<ExtraItem>();
             public IEnumerable<string> Items => new[] { Hair, HairBack, Shirt, Bottom, Shoes, Accessory, Mouth, Eyebrows, Hat, Jacket };
         }
-        [Serializable] class Npc { public int id; public float x, y; public Look look; }
+        [Serializable] class Npc { public int id; public float x, y; public string kind; public Look look; }
         [Serializable] class NpcFile { public List<Npc> npcs = new List<Npc>(); }
         [Serializable] class Piece { public string template; public string file; public string skin; }
         [Serializable] class Item { public string id; public List<Piece> pieces; }
@@ -66,18 +66,30 @@ namespace AvatarWorld.Core.Tests
             }
         }
 
+        // Toddler/Baby tem esqueleto e manifesto proprios (AvatarKinds.ResourceFolder), os mesmos que o AvatarGpuRuntime carrega.
+        static HashSet<string> ManifestIds(AvatarKind kind)
+        {
+            var folder = AvatarKinds.ResourceFolder(kind);
+            var manifest = folder == null ? LoadManifest() : JsonUtility.FromJson<Manifest>(Resources.Load<TextAsset>(folder + "/manifest").text);
+            return new HashSet<string>(manifest.items.Select(i => i.id));
+        }
+
         [Test]
         public void EveryLookItem_ExistsInTheManifestOrIsNone()
         {
-            var ids = new HashSet<string>(LoadManifest().items.Select(i => i.id));
+            var idsByKind = AvatarKinds.All.ToDictionary(k => k, ManifestIds);
             foreach (var (key, file) in AllNpcFiles())
                 foreach (var n in file.npcs)
+                {
+                    Assert.IsTrue(NpcKinds.TryParse(n.kind, out var kind), key + " NPC " + n.id + ": kind desconhecido " + n.kind);
+                    var ids = idsByKind[kind];
                     foreach (var item in n.look.Items)
                     {
                         Assert.IsFalse(string.IsNullOrEmpty(item), key + " NPC " + n.id + " campo vazio");
                         if (item == "none") continue;
                         Assert.IsTrue(ids.Contains(item), key + " NPC " + n.id + ": item fora do manifesto " + item);
                     }
+                }
         }
 
         [Test]
