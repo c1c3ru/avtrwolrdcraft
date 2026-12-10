@@ -1,0 +1,632 @@
+{
+ "batch": "T015 review 076-095",
+ "date": "2026-12-10",
+ "base_head": "2e6a77dd",
+ "base_revision": 1496,
+ "method": "Independent review via GitHub API only (no clone, no repo code execution). Per scene: SHA-256 of the 4 evidence files checked by download against evidence_refs; objects.jsonl recount (lines and classification) against result.json; roots, components and unknowns checked; citations and provenance hashes verified.",
+ "summary": {
+  "approved": 0,
+  "rejected": 20
+ },
+ "verdicts": [
+  {
+   "counts": {
+    "components": 2979,
+    "objects_lines": 720,
+    "roots": 73,
+    "scripts": 144,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em result.json e scene-contract.json com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main (API get_file_contents: path does not exist).",
+    "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main.",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (scene-contract.json source.container, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "GameObject EventSystem (id 216) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, com hashes recalculados; reclassificar o EventSystem GO 216 de auxiliary_data para ui_infrastructure (breakdown passa a auxiliary_data 47, ui_infrastructure 325).",
+   "notes": "Contagens conferem integralmente: 720 objetos, 73 roots, 2979 componentes, 144 scripts distintos, 3 unknowns; breakdown por GO (gameplay_logic 244, auxiliary_data 48, gameplay_ui 104, ui_infrastructure 324) soma 720 e bate com result.json e scene-contract.json. Hashes de reuso T042 conferem (level76 objects.jsonl 3d244e47..., scene-contract.json b179f1ee...; vizinhos level74/75/77/78/79 objects.jsonl tambem conferem). Entrada em out/recon/building_scenes.json confere (MKR_Kawaii_House_T1S1, level76, 73 roots, mesmo scene_path). Switcher GO 34 (LevelLevelSwitcher) e PuddleDropArea GOs 335/357/360/450/500, WaterArea 130, WeatherManager 630 e ScreenRecordingManager 681 verificados presentes. Overlap de scene_guids com a cena 78 = 2 e com a 79 = 2, confirmando a alegacao [2,2,2,2] nesses dois pares (pares 74/75 nao verificados: objects.jsonl T015 dessas cenas fora do lote). objects.jsonl nao traz campo _provenance por objeto; a proveniencia e alegada via primary_sources_reused e foi verificada para os arquivos T042. scene_authors vazio (0=0), sem divergencia. Nenhum HTTP 429.",
+   "scene": 76,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/076-094b87490985c97b",
+   "title": "Varrer cena 76: Level_KawaiiHouse_F1_L32",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2112,
+    "objects_lines": 572,
+    "roots": 54,
+    "scripts": 128,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main.",
+    "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main.",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "GameObject EventSystem (id 107) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, com hashes recalculados; reclassificar o EventSystem GO 107 de auxiliary_data para ui_infrastructure (breakdown passa a auxiliary_data 24, ui_infrastructure 325).",
+   "notes": "Contagens conferem integralmente: 572 objetos, 54 roots, 2112 componentes, 128 scripts distintos, 3 unknowns; breakdown por GO (gameplay_logic 121, auxiliary_data 25, gameplay_ui 102, ui_infrastructure 324) soma 572 e bate com result.json e scene-contract.json. Hashes de reuso T042 conferem (level77 objects.jsonl 377dca1a... ja verificado no lote, scene-contract.json 3398f254...). Switchers GO 31 (type69 -> F1) e GO 88 (type71 -> F3) verificados com LevelLevelSwitcher; LightManager GO 408, LightArea GO 92, WeatherManager GO 487 e ScreenRecordingManager GO 535 verificados. Overlap de scene_guids com a cena 76 = 0, confirmando a alegacao de 0 overlap com 76 (e 0 com 78, verificado na cena 78). out/recon/building_scenes.json nao tem entrada propria para F2 L33/level77 (so a entrada do predio MKR_Kawaii_House_T1S1 com defaultLevel F1 L32/level76); o registro nao cita building_scenes.json, entao nao e citacao falsa, apenas lacuna de corroboracao por predio. scene_authors vazio (0=0). Nenhum HTTP 429.",
+   "scene": 77,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/077-d6a99fa7d6107f62",
+   "title": "Varrer cena 77: Level_KawaiiHouse_F2_L33",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2178,
+    "objects_lines": 581,
+    "roots": 48,
+    "scripts": 128,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main.",
+    "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main.",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "GameObject EventSystem (id 118) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, com hashes recalculados; reclassificar o EventSystem GO 118 de auxiliary_data para ui_infrastructure (breakdown passa a auxiliary_data 25, ui_infrastructure 325).",
+   "notes": "Contagens conferem integralmente: 581 objetos, 48 roots, 2178 componentes, 128 scripts distintos, 3 unknowns; breakdown por GO (gameplay_logic 130, auxiliary_data 26, gameplay_ui 101, ui_infrastructure 324) soma 581 e bate com result.json e scene-contract.json. Hashes de reuso T042 conferem (level78 objects.jsonl b49c24cc... e scene-contract.json e32b4e30...). Switcher GO 23 (LevelLevelSwitcher, type70 -> F2) e LightManager GO 417 e ScreenRecordingManager GO 544 verificados. Alegacao de 81 PDSceneObjects com GUIDs distintos: recontagem encontrou 81 scene_guids distintos e serialized_pdsceneobject_component_count = 81, confere. Overlap de scene_guids com a cena 76 = 2 (confirma a alegacao da cena 76) e com a 77 = 0. out/recon/building_scenes.json nao tem entrada propria para F3 L34/level78 (mesma lacuna da cena 77); o registro nao cita building_scenes.json. scene_authors vazio (0=0). Nenhum HTTP 429.",
+   "scene": 78,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/078-5da530cb31df6a22",
+   "title": "Varrer cena 78: Level_KawaiiHouse_F3_L34",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 3533,
+    "objects_lines": 856,
+    "roots": 134,
+    "scripts": 180,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main.",
+    "out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main.",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "GameObject EventSystem (id 323) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure.",
+    "scene_authors nao reconcilia: soma dos autores no contrato = 25 (Level_VacationReception_L60) + 1 (Level_LuxuryGround_Z1B3L1) + 2 (Level_FamilyBungalow_01_L68) = 28, mas distinct_guid_count = 32. Recontagem por prefab_resource_record.path: 4 GUIDs de CrossItems omitidos (Food_Juice_10, Food_Juice_11, Food_Juice_09 e Food_Resort_Meal_04_Box, 1 GUID cada), totalizando 32 GUIDs distintos; instancias por autor somam 36, conferindo com instances = 36."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, com hashes recalculados; reclassificar o EventSystem GO 323 de auxiliary_data para ui_infrastructure (breakdown passa a auxiliary_data 164, ui_infrastructure 255); corrigir scene_authors para incluir os 4 GUIDs CrossItems (soma 28 -> 32) ou justificar a exclusao.",
+   "notes": "Contagens conferem integralmente: 856 objetos, 134 roots, 3533 componentes, 180 scripts distintos, 3 unknowns; breakdown por GO (gameplay_logic 354, auxiliary_data 165, gameplay_ui 83, ui_infrastructure 254) soma 856 e bate com result.json e scene-contract.json. Hashes de reuso T042 conferem (level79 objects.jsonl f26c4523... e scene-contract.json e3371768...). 36 entradas serialized_pdprefab com 32 prefab_guids distintos recontados, conferindo com instances 36 / distinct_guid_count 32 / resolved 32; authored_instances 25 = autor Level_VacationReception_L60 (25), confere. 13 LevelDayNightInteractionHandler com GOs exatamente [32, 34, 76, 84, 94, 101, 117, 128, 173, 221, 224, 283, 346] e 14 componentes LevelLight, conferem. Switchers GO 33/83/134/271 verificados com LevelLevelSwitcher; o registro ja sinaliza o mismatch de GO 271 (levelType 98, buildingType 49) como valores crus, sem alegacao falsa. Overlap de scene_guids com a cena 76 = 2 e com a 78 = 2 (confirma a alegacao [2,2,2,2] da cena 76 nesses pares) e com a 77 = 0. out/recon/building_scenes.json nao tem nenhuma entrada Vacation (65 predios, nenhum Vacation); o registro nao cita building_scenes.json. Nenhum HTTP 429.",
+   "scene": 79,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/079-09ff3efa1b338b91",
+   "title": "Varrer cena 79: Level_VacationReception_L60",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 3213,
+    "objects_lines": 763,
+    "roots": 114,
+    "scripts": 192,
+    "unknowns": 4
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em input_refs_verified e primary_sources_reused com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e e 2758211 bytes, mas o arquivo NAO EXISTE no main (API get_file_contents: path does not exist; raw.githubusercontent 404).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main (raw 404).",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (source.container, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main; o sha256 do payload level80 (d040e8e7bb5ae62ce96a48de290aa264d8ce24d4ed3a9f75ddbef0d7d699b7f8) nao pode ser verificado a partir do repo.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "binding_status elevado de INFERRED (T042) para CORROBORATED_static_independent_content_signals com binding_status_note afirmando cotejo com o mapa, mas o mapa (out/navigation-map/scenes.json) nao existe no main; a corroboracao se apoia em fonte inexistente.",
+    "GameObject EventSystem (id 232) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure (UnityEngine.EventSystems.EventSystem + StandaloneInputModule).",
+    "prefab_inventory.scene_authors soma 9 (Level_AirportStreet_L66: 7 + Level_Airport_F1_L35: 2) contra distinct_guid_count 14: 5 GUIDs de Level/ClothesPrefabs/Character (f215b6fe, c4e1d0c0, bcea888a, 4b7dc364, 32fc0f7a) resolvidos via PrefabGuidPaths nao aparecem em scene_authors e a diferenca nao e explicada.",
+    "objects.jsonl nao contem nenhum campo _provenance / reused_from_sha256; a proveniencia do reuso T042 so existe no nivel do contrato (primary_sources_reused, cujos 5 SHAs conferem)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, com hashes recalculados; rebaixar binding_status para INFERRED ou corroborar com fonte existente; reclassificar o EventSystem (id 232) para ui_infrastructure; completar scene_authors com os 5 GUIDs ClothesPrefabs/Character (ou anotar que sao prefabs compartilhados sem cena autora); incluir _provenance.reused_from_sha256 em objects.jsonl.",
+   "notes": "Contagens conferem: 763 objetos, 114 roots, 3213 componentes, 1679 MonoBehaviour, 192 scripts distintos, classificacao por GO 281/146/253/83, tipos Unity iguais ao contrato, 4 unknowns. T042 level80: 5 SHAs conferem. building_scenes.json tem entrada Airport_Street_T1Z4/level80 com rootObjects 114. scene_roots.json sha confere (ca83f71d...) e roots batem 114/114. baseline.json sha confere. Fontes MB (PDPrefab/PDSceneObject/PrefabGuidPaths) existem e os 3 SHAs conferem; recontagem PDPrefab level80: 16 instancias, 14 GUIDs distintos. Switchers (23,139,269,362,493) e broadcasters Secret (componentes 2655,2736,2783,3016,3654,2782) verificados em objects.jsonl.",
+   "scene": 80,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/080-e53f72d9f5a319f7",
+   "title": "Varrer cena 80: Level_AirportStreet_L66",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2396,
+    "objects_lines": 640,
+    "roots": 70,
+    "scripts": 133,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em input_refs_verified e primary_sources_reused com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main (API get_file_contents: path does not exist; raw 404).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main (raw 404).",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main; o sha256 do payload level81 (c6694568095de800f8754e7ecb34de55be007bfc4f4fb2ec8a8cb16d3da48cb9) nao pode ser verificado a partir do repo.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "binding_status elevado de INFERRED (T042) para CORROBORATED_static_independent_content_signals com binding_status_note afirmando cotejo com o mapa, mas o mapa nao existe no main.",
+    "GameObject EventSystem (id 163) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure.",
+    "finding (scene-contract.json e result.json) afirma '185 PDSceneObjects', mas a recontagem em out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz para level81 e 99 linhas, e o proprio campo serialized_pdsceneobject_component_count do contrato diz 99. Numero 185 errado.",
+    "out/recon/building_scenes.json (fonte correta de cenas por predio) NAO tem nenhuma entrada para Level_Island_HM_F1_L91 / level81 (0 ocorrencias de Island, level81 ou L91); a atribuicao predio-cena nao e corroborada por essa fonte.",
+    "objects.jsonl nao contem nenhum campo _provenance / reused_from_sha256; a proveniencia do reuso T042 so existe no nivel do contrato (primary_sources_reused, cujos 5 SHAs conferem)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes por fontes reais existentes, com hashes recalculados; rebaixar binding_status para INFERRED ou corroborar com fonte existente; reclassificar o EventSystem (id 163) para ui_infrastructure; corrigir o finding de '185 PDSceneObjects' para 99; incluir a cena em out/recon/building_scenes.json ou justificar a ausencia; incluir _provenance.reused_from_sha256 em objects.jsonl.",
+   "notes": "Contagens conferem: 640 objetos, 70 roots, 2396 componentes, 1214 MonoBehaviour, 133 scripts distintos, classificacao por GO 182/31/103/324, tipos Unity iguais ao contrato, 3 unknowns. T042 level81: 5 SHAs conferem. scene_roots.json sha confere; roots batem 70/70 com cached-roots T042. PDPrefab level81: 1 instancia, GUID 32604bff-f74c-449b-8d80-2b513ea60619 resolvido para Level/SceneItems/Level_Beach_L63/Shell_02_L63; scene_authors {Level_Beach_L63: 1} reconcilia (soma 1 = distinto 1). Switchers GO 96/141, LevelMakerManager 523, SplitLevelView 370, CameraScrollArea 103, LightManager 468, ScreenRecordingManager 596 verificados em objects.jsonl. Citacoes cruzadas T042 level82 objects (4dab8c4c...) e level83 objects (e27b803e...) conferem com os arquivos reais.",
+   "scene": 81,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/081-079b6414e95ada2b",
+   "title": "Varrer cena 81: Level_Island_HM_F1_L91",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 1992,
+    "objects_lines": 563,
+    "roots": 49,
+    "scripts": 129,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em input_refs_verified e primary_sources_reused com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main (API get_file_contents: path does not exist; raw 404).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main (raw 404).",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main; o sha256 do payload level82 (73c0217ccb6b57c6007ac729673e21f6b53117a29f85f22fe95d0f3041e1dec5) nao pode ser verificado a partir do repo.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "binding_status elevado de INFERRED (T042) para CORROBORATED_static_independent_content_signals com binding_status_note afirmando cotejo com o mapa, mas o mapa nao existe no main.",
+    "GameObject EventSystem (id 97) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure.",
+    "finding (scene-contract.json e result.json) afirma 'existem 81 PDSceneObjects', mas a recontagem em out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz para level82 e 64 linhas, e o proprio campo serialized_pdsceneobject_component_count do contrato diz 64. Numero 81 errado.",
+    "out/recon/building_scenes.json NAO tem nenhuma entrada para Level_Island_HM_F2_L92 / level82 (0 ocorrencias de Island_HM_F2, level82 ou L92).",
+    "objects.jsonl nao contem nenhum campo _provenance / reused_from_sha256; a proveniencia do reuso T042 so existe no nivel do contrato (primary_sources_reused, cujos 5 SHAs conferem)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes por fontes reais existentes, com hashes recalculados; rebaixar binding_status para INFERRED ou corroborar com fonte existente; reclassificar o EventSystem (id 97) para ui_infrastructure; corrigir o finding de '81 PDSceneObjects' para 64; incluir a cena em out/recon/building_scenes.json ou justificar a ausencia; incluir _provenance.reused_from_sha256 em objects.jsonl.",
+   "notes": "Contagens conferem: 563 objetos, 49 roots, 1992 componentes, 991 MonoBehaviour, 129 scripts distintos, classificacao por GO 116/103/20/324, tipos Unity iguais ao contrato, 3 unknowns. T042 level82: 5 SHAs conferem (objects 4dab8c4c..., igual ao citado na cena 081). scene_roots.json sha confere; roots batem 49/49 com cached-roots T042. PDPrefab level82: 0 instancias (confere); PDSceneObject level82: 64 linhas (confere com o campo do contrato, nao com o finding). Switcher GO 14, LevelMakerManager 446, SplitLevelView 294, ScreenRecordingManager 519, LightManager 392, LightArea 54 verificados em objects.jsonl.",
+   "scene": 82,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/082-3d05eb7f8624788d",
+   "title": "Varrer cena 82: Level_Island_HM_F2_L92",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 1639,
+    "objects_lines": 501,
+    "roots": 44,
+    "scripts": 133,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em input_refs_verified e primary_sources_reused com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NAO EXISTE no main (API get_file_contents: path does not exist; raw 404).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas o arquivo NAO EXISTE no main (raw 404).",
+    "assets/base.apk citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas retorna 404 no main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792), mas retorna 404 no main; o sha256 do payload level83 (a75104b5bae9a06120c46bde09277a82fc987bff3d854b7637f12f087fc52f1e) nao pode ser verificado a partir do repo.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas retorna 404 no main.",
+    "binding_status elevado de INFERRED (T042) para CORROBORATED_static_independent_content_signals, e o finding afirma que 'Cache, mapa e caminho de BuildSettings concordam com level83', mas o mapa nao existe no main; o proprio cross_scene_evidence registra binding_status 'inferred_by_build_index_convention', contradizendo o CORROBORATED do contrato.",
+    "GameObject EventSystem (id 42) classificado como auxiliary_data com rationale 'Transform'; o correto e ui_infrastructure.",
+    "out/recon/building_scenes.json NAO tem nenhuma entrada para Level_Island_HM_F3_L93 / level83 (0 ocorrencias de Island_HM_F3, level83 ou L93).",
+    "objects.jsonl nao contem nenhum campo _provenance / reused_from_sha256; a proveniencia do reuso T042 so existe no nivel do contrato (primary_sources_reused, cujos 5 SHAs conferem)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes de arquivos inexistentes por fontes reais existentes, com hashes recalculados; rebaixar binding_status para INFERRED (coerente com o cross_scene_evidence) ou corroborar com fonte existente; corrigir o finding removendo a afirmacao de concordancia com o mapa; reclassificar o EventSystem (id 42) para ui_infrastructure; incluir a cena em out/recon/building_scenes.json ou justificar a ausencia; incluir _provenance.reused_from_sha256 em objects.jsonl.",
+   "notes": "Contagens conferem: 501 objetos, 44 roots, 1639 componentes, 764 MonoBehaviour, 133 scripts distintos, classificacao por GO 49/27/101/324, tipos Unity iguais ao contrato, 3 unknowns. T042 level83: 5 SHAs conferem (objects e27b803e..., igual ao citado nas cenas 081 e 082). scene_roots.json sha confere; roots batem 44/44 com cached-roots T042. PDPrefab level83: 6 instancias, 4 GUIDs distintos, todos resolvidos para Level/SceneItems/Level_Beach_L63 (Shell_01/02/03, Star_Fish); scene_authors {Level_Beach_L63: 4} reconcilia (soma 4 = distinto 4). PDSceneObject level83: 17 linhas, confere com o campo do contrato (o finding nao cita numero errado aqui). Switcher GO 4, LightManager 326, LevelWeatherManager 408, ScreenRecordingManager 456 verificados em objects.jsonl.",
+   "scene": 83,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/083-f48264ca77e6945d",
+   "title": "Varrer cena 83: Level_Island_HM_F3_L93",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2808,
+    "objects_lines": 707,
+    "roots": 49,
+    "scripts": 172,
+    "unknowns": 4
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em primary_sources_reused/input_refs_verified (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) NAO EXISTE na main (404 via raw.githubusercontent.com e via API get_file_contents)",
+    "out/navigation-map/navigation.json citado em primary_sources_reused (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) NAO EXISTE na main (404 via raw)",
+    "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) NAO EXISTE na main (API get_file_contents: path does not exist)",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) NAO EXISTE na main; o hash do payload level84 (7f9f1a02b395fe2667c5e56a56baca4d7d8411605e4b328484d2598a0b575822) nao pode ser verificado contra um container real",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) NAO EXISTE na main (API get_file_contents: path does not exist)",
+    "GameObject EventSystem (id 230) classificado como auxiliary_data com rationale 'Transform'; o proprio classification_by_component_type do contrato mapeia UnityEngine.EventSystems.EventSystem e StandaloneInputModule para ui_infrastructure",
+    "prefab_inventory.scene_authors soma 13 (Level_Airplane_L51 3 + Level_L64_Metro_Station 8 + Level_TrainStation_Z1B2 1 + Level_Airport_F1_L35 1) contra distinct_guid_count 15 e instances 18 — nao reconciliado"
+   ],
+   "fix": "Remover/substituir as citacoes inexistentes (navigation-map x2, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais — out/recon/building_scenes.json TEM entrada para esta cena (AirportMetro_T1S6, level84, 49 roots) e pode ser a fonte de vinculo; reclassificar o GO EventSystem 230 para ui_infrastructure (e corrigir a regra que usa o Transform como fallback); reconciliar scene_authors (13 vs 15 distintos vs 18 instancias).",
+   "notes": "Contagens conferem: 707 objetos, 49 roots, 2808 componentes, 172 scripts distintos, 4 unknowns; breakdown por categoria (245/126/253/83) e por componente (1361/391/967/89) recomputados e iguais ao contrato; PDPrefab 18 e PDSceneObject 169 conferem; active 614/93 confere. Hashes T042 level84 (scene-contract, objects, cached-roots, result, unknowns) todos conferem com os citados. out/scene_roots.json existe, hash confere (ca83f71d...) e contem 49 roots level84. objects.jsonl nao carrega campo _provenance.reused_from_sha256; o reuso e documentado apenas em result.json/scene-contract.json (hashes verificados).",
+   "scene": 84,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/084-639a77bbf08fbf3d",
+   "title": "Varrer cena 84: Level_AirportMetroStation_L64",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2314,
+    "objects_lines": 605,
+    "roots": 105,
+    "scripts": 155,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) NAO EXISTE na main (404, verificado na cena 84 pelo mesmo caminho/hash)",
+    "out/navigation-map/navigation.json citado (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) NAO EXISTE na main (404)",
+    "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) NAO EXISTE na main",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) NAO EXISTE na main; o hash do payload level85 (a31e23797290abf5d04cf8837068e433556d0f1990952308194cfb403f78ce99) nao pode ser verificado contra um container real",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) NAO EXISTE na main",
+    "GameObject EventSystem (id 188) classificado como auxiliary_data com rationale 'Transform'; o proprio mapa do contrato atribui UnityEngine.EventSystems.EventSystem a ui_infrastructure",
+    "prefab_inventory.scene_authors soma 7 (Level_VacationStreetAirport_L62 4 + Level_FamilyBungalow_01_L68 1 + Level_Beach_L63 1 + Level_Airport_F1_L35 1) contra distinct_guid_count 16 e instances 19 — nao reconciliado",
+    "out/recon/building_scenes.json (65 predios, 58 arquivos level distintos) NAO TEM entrada para level85 / Level_VacationStreetAirport_L62 — a cena nao consta da fonte correta de cenas por predio"
+   ],
+   "fix": "Remover/substituir as citacoes inexistentes (navigation-map x2, assets/base.apk, split pack, globalgamemanagers.assets); reclassificar o GO EventSystem 188 para ui_infrastructure; reconciliar scene_authors (7 vs 16 distintos vs 19 instancias); incluir a cena em out/recon/building_scenes.json ou justificar sua ausencia com a fonte correta.",
+   "notes": "Contagens conferem: 605 objetos, 105 roots, 2314 componentes, 155 scripts distintos, 3 unknowns; breakdown por categoria (187/82/253/83) e por componente (927/331/967/89) recomputados e iguais ao contrato; PDPrefab 19 e PDSceneObject 105 conferem. Hashes T042 level85 (5 arquivos) e de reuso cross-scene level61/62/66/67/68 objects.jsonl todos conferem com os citados. out/scene_roots.json contem 105 roots level85, conferindo com o crosscheck. objects.jsonl nao carrega campo _provenance.reused_from_sha256.",
+   "scene": 85,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/085-27e480aa6df54141",
+   "title": "Varrer cena 85: Level_VacationStreetAirport_L62",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 3060,
+    "objects_lines": 704,
+    "roots": 52,
+    "scripts": 178,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) NAO EXISTE na main (404, verificado na cena 84 pelo mesmo caminho/hash)",
+    "out/navigation-map/navigation.json citado (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) NAO EXISTE na main (404)",
+    "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) NAO EXISTE na main",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) NAO EXISTE na main; o hash do payload level86 (c6fa79a75b7178a14ecb83282617e40738de0a8d517767c0e01b19ab2d286289) nao pode ser verificado contra um container real",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) NAO EXISTE na main",
+    "GameObject EventSystem (id 218) classificado como auxiliary_data com rationale 'Transform'; o proprio mapa do contrato atribui UnityEngine.EventSystems.EventSystem a ui_infrastructure",
+    "prefab_inventory.scene_authors soma 41 (Level_Campsite_Z2B1L1 1 + Level_SchoolHallway_F2_L84 40) contra distinct_guid_count 42 e instances 42 — nao reconciliado (falta 1)",
+    "out/recon/building_scenes.json NAO TEM entrada para level86 / Level_SchoolHallway_F2_L84 (so existe SchoolHallway_L12, level28) — a cena nao consta da fonte correta de cenas por predio"
+   ],
+   "fix": "Remover/substituir as citacoes inexistentes (navigation-map x2, assets/base.apk, split pack, globalgamemanagers.assets); reclassificar o GO EventSystem 218 para ui_infrastructure; reconciliar scene_authors (41 vs 42 distintos vs 42 instancias — falta 1 autor); incluir a cena em out/recon/building_scenes.json ou justificar sua ausencia com a fonte correta.",
+   "notes": "Contagens conferem: 704 objetos, 52 roots, 3060 componentes, 178 scripts distintos, 3 unknowns; breakdown por categoria (287/79/255/83) e por componente (1449/553/969/89) recomputados e iguais ao contrato; PDPrefab 42 e PDSceneObject 190 conferem. Hashes T042 level86 (5 arquivos) e de reuso cross-scene level12/82/83 objects.jsonl todos conferem com os citados. out/scene_roots.json contem 52 roots level86, conferindo com o crosscheck. objects.jsonl nao carrega campo _provenance.reused_from_sha256.",
+   "scene": 86,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/086-ae619fe6a015259a",
+   "title": "Varrer cena 86: Level_SchoolHallway_F2_L84",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2469,
+    "objects_lines": 645,
+    "roots": 61,
+    "scripts": 129,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) NAO EXISTE na main (404, verificado na cena 84 pelo mesmo caminho/hash)",
+    "out/navigation-map/navigation.json citado (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) NAO EXISTE na main (404)",
+    "assets/base.apk citado em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) NAO EXISTE na main",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) NAO EXISTE na main; o hash do payload level87 (1f68223c53500267ee174a932df2f29b303d713707bd5438fbfa7dff22df21b3) nao pode ser verificado contra um container real",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) NAO EXISTE na main",
+    "GameObject EventSystem (id 227) classificado como auxiliary_data com rationale 'Transform'; o proprio mapa do contrato atribui UnityEngine.EventSystems.EventSystem a ui_infrastructure",
+    "out/recon/building_scenes.json NAO TEM entrada para level87 / Level_MusicClassroom_L82 — a cena nao consta da fonte correta de cenas por predio"
+   ],
+   "fix": "Remover/substituir as citacoes inexistentes (navigation-map x2, assets/base.apk, split pack, globalgamemanagers.assets); reclassificar o GO EventSystem 227 para ui_infrastructure; incluir a cena em out/recon/building_scenes.json ou justificar sua ausencia com a fonte correta.",
+   "notes": "Contagens conferem: 645 objetos, 61 roots, 2469 componentes, 129 scripts distintos, 3 unknowns; breakdown por categoria (226/83/253/83) e por componente (1074/339/967/89) recomputados e iguais ao contrato; PDPrefab 1 e PDSceneObject 110 conferem. scene_authors RECONCILIA nesta cena (1 = 1 distinto = 1 instancia). Hashes T042 level87 (5 arquivos) todos conferem; reuso cross-scene level82/84 ja verificado nas cenas 84/86 e confere. out/scene_roots.json contem 61 roots level87, conferindo com o crosscheck. objects.jsonl nao carrega campo _provenance.reused_from_sha256.",
+   "scene": 87,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/087-b43e4b4285537b91",
+   "title": "Varrer cena 87: Level_MusicClassroom_L82",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2362,
+    "objects_lines": 637,
+    "roots": 71,
+    "scripts": 145,
+    "unknowns": 3
+   },
+   "defects": [
+    "Citação inexistente: out/navigation-map/scenes.json é citado em result.json e scene-contract.json com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e, mas o arquivo NÃO existe na main (404 no raw.githubusercontent.com e erro 'does not exist' via API get_file_contents).",
+    "Citação inexistente: out/navigation-map/navigation.json é citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96, mas NÃO existe na main (404).",
+    "Citação inexistente: assets/base.apk é citado em input_refs_verified com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 e 28991662 bytes, mas NÃO existe na main (404).",
+    "Citação inexistente: assets/split_UnityDataAssetPack.apk é citado como container do payload level88 com sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792, mas NÃO existe na main (404); o sha256 da fonte 'UnityFS entry level88' (9ea664586ee1cc942f75f156a232feac397a078e17c86c50f2a216b2125799e6) é inverificável a partir do repo.",
+    "Citação inexistente: out/scene-extract/base/globalgamemanagers.assets é citado como base_script_metadata com sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253, mas NÃO existe na main (404).",
+    "Classificação errada: GameObject EventSystem (id 144) está classificado como auxiliary_data (rationale 'Transform'), mas o certo é ui_infrastructure — e o próprio scene-contract.json lista UnityEngine.EventSystems.EventSystem como ui_infrastructure em classification_by_component_type. Com a correção, o breakdown por GameObject passa a auxiliary_data 48 / ui_infrastructure 327.",
+    "Proveniência ausente: objects.jsonl não contém nenhum campo _provenance (nenhum reused_from_sha256) em nenhuma das 637 linhas; o reuso T042 só é afirmado em result.json/scene-contract.json, sem âncora por objeto."
+   ],
+   "fix": "Remover/substituir as 5 citações de arquivos inexistentes (navigation-map/scenes.json, navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes no repo, ou republicar os arquivos citados com os SHAs declarados; reclassificar GO144 EventSystem para ui_infrastructure (auxiliary_data 49→48, ui_infrastructure 326→327); registrar _provenance.reused_from_sha256 em objects.jsonl.",
+   "notes": "Contagens conferem integralmente (637 objetos, 71 roots, 2362 componentes, 145 scripts, 3 unknowns; breakdown 49/154/108/326; unity_type e active_self 571/66 conferem; PDPrefab 1 Garlands_L99, PDSceneObject 100). SHAs T042 level88 (scene-contract, objects, cached-roots, result, unknowns) conferem contra os arquivos reais; objects T015 é o inventário T042 acrescido do campo classification. building_scenes.json existe e confirma level88 (Natural_Chich_T1S1, rootObjects 71, scene path correto); não há entrada level89/F2 em building_scenes.json. baseline.json confere (sha e 993910 bytes).",
+   "scene": 88,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/088-5179f750f03a7d08",
+   "title": "Varrer cena 88: Level_NaturalChicHM_F1_L99",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 2306,
+    "objects_lines": 610,
+    "roots": 78,
+    "scripts": 131,
+    "unknowns": 3
+   },
+   "defects": [
+    "Citação inexistente: out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e — arquivo NÃO existe na main (404, confirmado na cena 88).",
+    "Citação inexistente: out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 — NÃO existe na main (404).",
+    "Citação inexistente: assets/base.apk citado com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 — NÃO existe na main (404).",
+    "Citação inexistente: assets/split_UnityDataAssetPack.apk citado como container do payload level89 com sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792 — NÃO existe na main (404); o sha256 da fonte 'UnityFS entry level89' (28ef5b46f7fc1b9040ce6d17f894237423a0f8f9d0cab6cec4f90d8fb2ec1901) é inverificável a partir do repo.",
+    "Citação inexistente: out/scene-extract/base/globalgamemanagers.assets citado com sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253 — NÃO existe na main (404).",
+    "Classificação errada: GameObject EventSystem (id 135) está classificado como auxiliary_data (rationale 'Transform'), mas o certo é ui_infrastructure — e o próprio scene-contract.json lista UnityEngine.EventSystems.EventSystem como ui_infrastructure em classification_by_component_type. Com a correção, o breakdown por GameObject passa a auxiliary_data 27 / ui_infrastructure 325.",
+    "Proveniência ausente: objects.jsonl não contém nenhum campo _provenance (nenhum reused_from_sha256) em nenhuma das 610 linhas; o reuso T042 só é afirmado em result.json/scene-contract.json.",
+    "Lacuna na fonte por prédio: out/recon/building_scenes.json (fonte correta de cenas por prédio) NÃO tem entrada para level89 / Level_NaturalChicHM_F2_L100 — só level88 (F1) existe para NaturalChicHM."
+   ],
+   "fix": "Remover/substituir as 5 citações de arquivos inexistentes por fontes reais existentes no repo, ou republicar os arquivos citados com os SHAs declarados; reclassificar GO135 EventSystem para ui_infrastructure (auxiliary_data 28→27, ui_infrastructure 324→325); registrar _provenance.reused_from_sha256 em objects.jsonl; incluir a entrada level89/F2 em out/recon/building_scenes.json.",
+   "notes": "Contagens conferem integralmente (610 objetos, 78 roots, 2306 componentes, 131 scripts, 3 unknowns; breakdown 154/28/104/324; unity_type e active_self 546/64 conferem; PDPrefab 1, PDSceneObject 91). SHAs T042 level89 (scene-contract, objects, cached-roots, result, unknowns) e level88 objects.jsonl conferem contra os arquivos reais. Alegações cross-scene verificadas: os 3 GUIDs PDSceneObject em comum com level88 são exatamente os alegados; o prefab Garlands_L99 (GO206) tem o mesmo guid 93c6f7ed-a06c-4354-a9b6-bac9cd333de7 e path F1 de level88; GO123 é LevelSwitcher. scene_authors reconcilia (1 instância, author Level_NaturalChicHM_F1_L99).",
+   "scene": 89,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/089-7f3fdd54f5420433",
+   "title": "Varrer cena 89: Level_NaturalChicHM_F2_L100",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 3827,
+    "objects_lines": 889,
+    "roots": 7,
+    "scripts": 171,
+    "unknowns": 3
+   },
+   "defects": [
+    "Citação inexistente: out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e — arquivo NÃO existe na main (404, confirmado na cena 88).",
+    "Citação inexistente: out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 — NÃO existe na main (404).",
+    "Citação inexistente: assets/base.apk citado com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 — NÃO existe na main (404).",
+    "Citação inexistente: assets/split_UnityDataAssetPack.apk citado como container do payload level90 com sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792 — NÃO existe na main (404); o sha256 da fonte 'UnityFS entry level90' (38148fd876247b8032417e44ecfbe39712ea71b0ff770815381cd1886ffd96c8) é inverificável a partir do repo.",
+    "Citação inexistente: out/scene-extract/base/globalgamemanagers.assets citado com sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253 — NÃO existe na main (404).",
+    "Classificação errada: GameObject EventSystem (id 212) está classificado como auxiliary_data (rationale 'Transform'), mas o certo é ui_infrastructure. Com a correção, o breakdown por GameObject passa a auxiliary_data 181 / ui_infrastructure 254.",
+    "scene_authors não reconcilia: scene-contract.json declara scene_authors {Level_ArtClassroom_L83: 47, Level_Classroom_L11: 18, Level_Police_Station_L145: 2}, soma 67, mas objects.jsonl tem 75 instâncias PDPrefab e 69 GUIDs distintos. Faltam 8 instâncias / 2 GUIDs de prefabs de roupa com path Level/ClothesPrefabs/Character/ (6 Jacket_Special + 2 Hat_A), que não estão sob Level/SceneItems/<cena>/ e foram omitidos do mapa. Recontagem por author a partir de objects.jsonl: ArtClassroom_L83 47 instâncias/47 GUIDs, Classroom_L11 18/18, Police_Station_L145 2/2, Clothing_Character_Jacket 6/1, Clothing_Character_Hat 2/1 — total 75 instâncias / 69 GUIDs.",
+    "Proveniência ausente: objects.jsonl não contém nenhum campo _provenance (nenhum reused_from_sha256) em nenhuma das 889 linhas.",
+    "Lacuna na fonte por prédio: out/recon/building_scenes.json NÃO tem entrada para level90 / Level_ArtClassroom_L83."
+   ],
+   "fix": "Remover/substituir as 5 citações de arquivos inexistentes por fontes reais existentes no repo, ou republicar os arquivos citados com os SHAs declarados; reclassificar GO212 EventSystem para ui_infrastructure (auxiliary_data 182→181, ui_infrastructure 253→254); corrigir scene_authors para incluir os prefabs de roupa (ex.: 'Level/ClothesPrefabs/Character/Clothing_Character_Jacket': 6 instâncias/1 GUID e '..._Hat': 2/1) até somar 75 instâncias / 69 GUIDs; registrar _provenance.reused_from_sha256 em objects.jsonl; incluir a entrada level90 em out/recon/building_scenes.json.",
+   "notes": "Contagens conferem integralmente (889 objetos, 7 roots, 3827 componentes, 171 scripts, 3 unknowns; breakdown 365/182/253/89; unity_type e active_self 806/83 conferem; PDPrefab 75, PDSceneObject 229). SHAs T042 level90 (scene-contract, objects, cached-roots, result, unknowns) e level93 objects.jsonl conferem contra os arquivos reais. Alegações de segredo verificadas: 7 broadcasters LevelSecretSolveBroadcaster (GOs 382, 460, 558, 594, 597, 835, 845); GO594 'SingleDropArea While Wearing Clothes' tem LevelSecretAvatarAnimationSolvedListener; gift callback objects 382/460/558/597/835/845 existem com os nomes alegados; ScreenRecordingManager GO822 existe.",
+   "scene": 90,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/090-394a52bb6fe33835",
+   "title": "Varrer cena 90: Level_ArtClassroom_L83",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 1810,
+    "objects_lines": 541,
+    "roots": 27,
+    "scripts": 131,
+    "unknowns": 3
+   },
+   "defects": [
+    "Citação inexistente: out/navigation-map/scenes.json citado com sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e — arquivo NÃO existe na main (404, confirmado na cena 88).",
+    "Citação inexistente: out/navigation-map/navigation.json citado com sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96 — NÃO existe na main (404).",
+    "Citação inexistente: assets/base.apk citado com sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 — NÃO existe na main (404).",
+    "Citação inexistente: assets/split_UnityDataAssetPack.apk citado como container do payload level91 com sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792 — NÃO existe na main (404); o sha256 da fonte 'UnityFS entry level91' (0b44f98ce4a508f7a6bf154ef035614b582a247b8e1b0761d4178598c4b11c14) é inverificável a partir do repo.",
+    "Citação inexistente: out/scene-extract/base/globalgamemanagers.assets citado com sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253 — NÃO existe na main (404).",
+    "Classificação errada: GameObject EventSystem (id 85) está classificado como auxiliary_data (rationale 'Transform'), mas o certo é ui_infrastructure — e o próprio scene-contract.json lista UnityEngine.EventSystems.EventSystem como ui_infrastructure em classification_by_component_type. Com a correção, o breakdown por GameObject passa a auxiliary_data 44 / ui_infrastructure 325.",
+    "Proveniência ausente: objects.jsonl não contém nenhum campo _provenance (nenhum reused_from_sha256) em nenhuma das 541 linhas.",
+    "Lacuna na fonte por prédio: out/recon/building_scenes.json NÃO tem entrada para level91 / Level_ModernHouse_F3_L101 (nem para level92)."
+   ],
+   "fix": "Remover/substituir as 5 citações de arquivos inexistentes por fontes reais existentes no repo, ou republicar os arquivos citados com os SHAs declarados; reclassificar GO85 EventSystem para ui_infrastructure (auxiliary_data 45→44, ui_infrastructure 324→325); registrar _provenance.reused_from_sha256 em objects.jsonl; incluir a entrada level91 em out/recon/building_scenes.json.",
+   "notes": "Contagens conferem integralmente (541 objetos, 27 roots, 1810 componentes, 131 scripts, 3 unknowns; breakdown 71/45/101/324; unity_type e active_self 474/67 conferem; PDPrefab 0, PDSceneObject 33; prefab_inventory vazio reconcilia). SHAs T042 level91 (scene-contract, objects, cached-roots, result, unknowns) e level80/level92 objects.jsonl conferem contra os arquivos reais. Alegações cross-scene verificadas: GO8 LevelSwitcher, LightManager GO375, LightArea GO56, ScreenRecordingManager GO502, LightSource 4, LevelLight 4.",
+   "scene": 91,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/091-44773f65c6a75f95",
+   "title": "Varrer cena 91: Level_ModernHouse_F3_L101",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 1830,
+    "objects_lines": 533,
+    "roots": 35,
+    "scripts": 139,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em primary_sources_reused (sha 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e input_refs_verified nao existe em main (API get_file_contents: path does not exist; raw 404).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused (sha 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe em main (raw 404).",
+    "assets/base.apk citado em input_refs_verified (sha c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes) nao existe em main (API: path does not exist; raw 404).",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte em scene-contract.json (sha 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe em main (raw 404).",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata em scene-contract.json (sha d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe em main (API: path does not exist; raw 404).",
+    "EventSystem GO69 classificado como auxiliary_data (rationale 'Transform') em objects.jsonl, embora classification_by_component_type do proprio scene-contract.json mapeie UnityEngine.EventSystems.EventSystem para ui_infrastructure; o certo e ui_infrastructure.",
+    "Level_ModernHouse_Garage_L67 / level92 nao tem entrada em out/recon/building_scenes.json (65 buildings, sceneCount 254; 'level92' ausente).",
+    "Redacao imprecisa: finding/feature dizem 'cinco LevelLight/LightSource', mas ha 5 LevelLight E 5 LightSource (10 no total)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes inexistentes (navigation-map scenes.json e navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk, out/scene-extract/base/globalgamemanagers.assets) por fontes reais existentes em main com hashes recalculados, ou registrar a ausencia e rebaixar as alegacoes de verificacao que dependem delas; reclassificar GO69 EventSystem para ui_infrastructure (e corrigir a contagem auxiliary_data 29 -> 28 e ui_infrastructure 325 -> 326); registrar a ausencia em building_scenes.json; corrigir 'cinco LevelLight/LightSource' para 'cinco LevelLight e cinco LightSource'.",
+   "notes": "Contagens conferem integralmente (533 objetos, 35 roots, 1830 componentes, 139 scripts distintos, 3 unknowns, ativo 466/67, PDSceneObject 43, PDPrefab 0). Reuso T042 verificado: os 5 hashes citados batem com os arquivos reais em out/recon/tasks/T042/scene-contracts/level92/ e objects.jsonl T015 = T042 + campo classification (mesmos 533 IDs, zero diferencas alem de classification). out/scene_roots.json sha confere (ca83f71d...) e menciona level92; regra _LIGHTSYSTEM_CLASSIFICATION_RULE.md sha confere (b248905b...). Switchers verificados no dump PWC.Level.LevelLevelSwitcher.jsonl.gz (sha confere): GO56 type51/id1/buildingType0 e GO64 type43/id2/buildingType0, component path_ids 1626/1638. Nenhum campo _provenance em objects.jsonl (533/533 sem a chave).",
+   "scene": 92,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/092-63f9b1f5d8c0d2e5",
+   "title": "Varrer cena 92: Level_ModernHouse_Garage_L67",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 1946,
+    "objects_lines": 533,
+    "roots": 60,
+    "scripts": 144,
+    "unknowns": 4
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe em main (confirmado via API na cena 92; mesmo caminho/sha citado aqui).",
+    "out/navigation-map/navigation.json citado em primary_sources_reused (sha 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe em main.",
+    "assets/base.apk citado em input_refs_verified (sha c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes) nao existe em main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte em scene-contract.json (sha 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe em main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata em scene-contract.json (sha d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe em main.",
+    "EventSystem GO121 classificado como auxiliary_data em objects.jsonl; o certo e ui_infrastructure (mesmo padrao da cena 92).",
+    "scene_authors nao reconcilia: {Level_Airport_F1_L35: 1, Level_Beach_L63: 2, Level_VacationStreetReception_L65: 2} soma 5, contra 15 instancias PDPrefab e 12 GUIDs distintos; 7 GUIDs distintos (ClothesPrefabs/CrossItems) ficam sem autor registrado.",
+    "Level_VacationStreetReception_L65 / level93 nao tem entrada em out/recon/building_scenes.json ('Vacation' ausente; 'level93' ausente).",
+    "Inconsistencia de redacao: finding diz 'buildingType0=`None`', mas o dump LevelLevelSwitcher traz _buildingType: 0 e cross_scene_evidence diz building_type 0."
+   ],
+   "fix": "Remover/substituir as 5 citacoes inexistentes (navigation-map scenes.json e navigation.json, assets/base.apk, split APK, globalgamemanagers.assets) por fontes reais com hashes recalculados; reclassificar GO121 EventSystem para ui_infrastructure (auxiliary_data 68 -> 67, ui_infrastructure 253 -> 254); reconciliar scene_authors (soma deve cobrir os 12 GUIDs distintos / 15 instancias, ou documentar o criterio de exclusao dos 7 GUIDs); registrar a ausencia em building_scenes.json; corrigir 'buildingType0=`None`' para 'buildingType 0'.",
+   "notes": "Contagens conferem integralmente (533 objetos, 60 roots, 1946 componentes, 144 scripts distintos, 4 unknowns, ativo 462/71, PDSceneObject 77, PDPrefab 15, 12 GUIDs distintos). Reuso T042 verificado: os 5 hashes citados batem e objects.jsonl T015 = T042 + classification (zero diferencas alem de classification). Switcher GO26 verificado no dump (sha 83523f58... confere): _levelType 76, _id 3, _buildingType 0, _hasNoCShape 0, _cShape nulo, component path_id 1597. Passport GO185 verificado nos dumps (shas conferem): 2 handlers LevelGivenToCharacterForExchangeItemHandlerBasedOnGUID com characters 100543/100492, GUIDs 100b2ba1-aaf4-4748-9c95-d6fd04861ad6 e 6677a59c-aaed-47f4-83d7-3393d6b456bc, _keepItem 1, _onGiftAcceptedEvents vazio; DigHole GO236 verificado. Nenhum campo _provenance em objects.jsonl.",
+   "scene": 93,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/093-3e3f08011fa840f8",
+   "title": "Varrer cena 93: Level_VacationStreetReception_L65",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 3409,
+    "objects_lines": 922,
+    "roots": 19,
+    "scripts": 153,
+    "unknowns": 4
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe em main.",
+    "out/navigation-map/navigation.json citado em primary_sources_reused (sha 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe em main.",
+    "assets/base.apk citado em input_refs_verified (sha c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes) nao existe em main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte em scene-contract.json (sha 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe em main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata em scene-contract.json (sha d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe em main.",
+    "EventSystem GO452 classificado como auxiliary_data em objects.jsonl; o certo e ui_infrastructure (mesmo padrao das cenas 92 e 93).",
+    "Recompensa do contador ERRADA: finding, feature 'Contador e recompensa local' e cross_scene_evidence.reward afirmam que a cadeia do contador GO179 spawna Gift_Box_Hat_548_L70 via spawner comp 3172, mas o dump PWC.Level.LevelSimpleSpawner.jsonl.gz (sha confere) mostra que o spawner 3172 (GO245) tem _prefabReference GUID 0a1eef11-cd05-4394-9682-8f7743c57eb1, que o PrefabGuidPaths (sha d0f92321... confere) resolve para Crown_L70. Gift_Box_Hat_548_L70 tem GUID cf2381cf-27ae-4f38-9453-c4dbfadc8ca8 e nenhum spawner de level94 o referencia.",
+    "Level_Waterpark_Entrance_L70 / level94 nao tem entrada em out/recon/building_scenes.json ('Waterpark' ausente; 'level94' ausente)."
+   ],
+   "fix": "Remover/substituir as 5 citacoes inexistentes (navigation-map scenes.json e navigation.json, assets/base.apk, split APK, globalgamemanagers.assets) por fontes reais com hashes recalculados; reclassificar GO452 EventSystem para ui_infrastructure (auxiliary_data 203 -> 202, ui_infrastructure 255 -> 256); corrigir a recompensa da cadeia do contador para Crown_L70 (GUID 0a1eef11...) em finding, feature e cross_scene_evidence.reward; registrar a ausencia em building_scenes.json.",
+   "notes": "Contagens conferem integralmente (922 objetos, 19 roots, 3409 componentes, 153 scripts distintos, 4 unknowns, ativo 803/119, PDSceneObject 204, PDPrefab 2). Reuso T042 verificado: os 5 hashes citados batem e objects.jsonl T015 = T042 + classification. scene_authors reconcilia aqui (2 = 2 instancias = 2 GUIDs). Switcher GO204 verificado: type99/buildingType53/path_id 3088. Cadeia do contador verificada ate o spawner: GO179 _targetCount 4 -> TimedActionHelper GO245 _delayDuration 0.1 (path 3176) -> OneTimeEvent FireEvent (3175) -> spawner 3172 (GO245). Drop area GO438 verificada: _label 'Crown_L70', OnItemDropAction ForceClick no spine GO319, timer GO396 3.7 s -> SpawnOnClick 3497 (Gift_Box_L70). Animacao GO230 -> spawner 3269 (GO286, Gift_Box_Seal_L70). Quatro spawners de bracelete (GOs 24/225/302/520, Bracelets 88-91) conferem. Light counts 56 LevelLight + 56 LightSource conferem. Nenhum campo _provenance em objects.jsonl.",
+   "scene": 94,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/094-00b92cc65a65a62b",
+   "title": "Varrer cena 94: Level_Waterpark_Entrance_L70",
+   "verdict": "REJECT"
+  },
+  {
+   "counts": {
+    "components": 4182,
+    "objects_lines": 992,
+    "roots": 168,
+    "scripts": 188,
+    "unknowns": 3
+   },
+   "defects": [
+    "out/navigation-map/scenes.json citado em primary_sources_reused e input_refs_verified (sha 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) nao existe em main; acceptance_coverage ainda afirma que 'BuildSettings/navigation-map e conteudo corroboram estaticamente a cena'.",
+    "out/navigation-map/navigation.json citado em primary_sources_reused (sha 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) nao existe em main.",
+    "assets/base.apk citado em input_refs_verified (sha c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes) nao existe em main.",
+    "assets/split_UnityDataAssetPack.apk citado como container da fonte em scene-contract.json (sha 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) nao existe em main.",
+    "out/scene-extract/base/globalgamemanagers.assets citado como base_script_metadata em scene-contract.json (sha d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) nao existe em main.",
+    "EventSystem GO412 classificado como auxiliary_data em objects.jsonl; o certo e ui_infrastructure (mesmo padrao das cenas 92-94).",
+    "scene_authors nao reconcilia: {Level_Waterpark_SittingArea_L71: 11} soma 11, contra 58 instancias PDPrefab e 29 GUIDs distintos; 18 GUIDs distintos (47 instancias) ficam sem autor registrado.",
+    "Level_Waterpark_SittingArea_L71 / level95 nao tem entrada em out/recon/building_scenes.json ('Waterpark' ausente; 'level95' ausente).",
+    "Vinculo da cena e apenas INFERRED_build_index_convention_not_independently_verified (contract e finding sao honestos quanto a isso), mas a cobertura de aceitacao invoca o mapa de navegacao inexistente como corroboracao."
+   ],
+   "fix": "Remover/substituir as 5 citacoes inexistentes (navigation-map scenes.json e navigation.json, assets/base.apk, split APK, globalgamemanagers.assets) por fontes reais com hashes recalculados e ajustar acceptance_coverage para nao invocar o mapa inexistente; reclassificar GO412 EventSystem para ui_infrastructure (auxiliary_data 218 -> 217, ui_infrastructure 257 -> 258); reconciliar scene_authors (soma deve cobrir os 29 GUIDs distintos / 58 instancias, ou documentar o criterio de exclusao dos 18 GUIDs); registrar a ausencia em building_scenes.json.",
+   "notes": "Contagens conferem integralmente (992 objetos, 168 roots, 4182 componentes, 188 scripts distintos, 3 unknowns, ativo 898/94, PDSceneObject 295, PDPrefab 58, 29 GUIDs distintos, 11 autorados localmente). Reuso T042 verificado: os 5 hashes citados batem e objects.jsonl T015 = T042 + classification. Photo collector GO371 verificado (component 3797; dump sha 1201c9f5... confere; _ItemsToAddToSlide com os 4 pares de secret). Secret handler GO520 verificado (component 4157, unlockable 4224; dump sha 5a09756b... confere; _secretIds (13,103),(12,102),(12,103),(13,102) = os 4 pares do finding). Nenhum campo _provenance em objects.jsonl.",
+   "scene": 95,
+   "sha_match": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "task_id": "T015/SCENE/095-b99a4385f25aef7b",
+   "title": "Varrer cena 95: Level_Waterpark_SittingArea_L71",
+   "verdict": "REJECT"
+  }
+ ]
+}
