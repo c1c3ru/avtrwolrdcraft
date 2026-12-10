@@ -1,0 +1,1426 @@
+{
+  "batch": "T015 revisão independente 196–215",
+  "date": "2026-12-10",
+  "base_head": "b7edd371",
+  "base_revision": 1616,
+  "result": {
+    "approved": 0,
+    "rejected": 20
+  },
+  "reviewers": [
+    "muse-api-review-196",
+    "muse-api-review-197",
+    "muse-api-review-198",
+    "muse-api-review-199",
+    "muse-api-review-200",
+    "muse-api-review-201",
+    "muse-api-review-202",
+    "muse-api-review-203",
+    "muse-api-review-204",
+    "muse-api-review-205",
+    "muse-api-review-206",
+    "muse-api-review-207",
+    "muse-api-review-208",
+    "muse-api-review-209",
+    "muse-api-review-210",
+    "muse-api-review-211",
+    "muse-api-review-212",
+    "muse-api-review-213",
+    "muse-api-review-214",
+    "muse-api-review-215"
+  ],
+  "verdicts": [
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 158,
+          "gameplay_logic": 403,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3459,
+        "distinct_scripts": 135,
+        "lines": 867,
+        "roots": 8,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Preencher evidence_refs com os 4 SHAs medidos.",
+          "measured": "evidence_refs vazio; 4 SHAs medidos acima nao registrados",
+          "registered": "[] vazio no registro da tarefa (o attempt traz so o result.json, cujo SHA confere com o medido)"
+        },
+        {
+          "field": "objects.jsonl EventSystem classification",
+          "fix": "Reclassificar EventSystem para ui_infrastructure e recalcular o breakdown.",
+          "measured": "GO EventSystem carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.'"
+        },
+        {
+          "field": "objects.jsonl PersistentDataManager classification",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 156, ui_infrastructure 213.",
+          "measured": "GO PersistentDataManager carrega PWC.PersistentData.PersistentDataManager; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, mesmo rationale falso"
+        },
+        {
+          "field": "input_refs / scene-contract.json cited files",
+          "fix": "Remover ou justificar as citacoes; nao afirmar proveniencia a partir de arquivos inexistentes.",
+          "measured": "Os 4 arquivos retornam 404 via API do GitHub na main b7edd371 (nao existem no repo)",
+          "registered": "out/navigation-map/scenes.json (sha 2ce8737c, 2758211 bytes), assets/base.apk (sha c7edf76f), assets/split_UnityDataAssetPack.apk (sha 66fd0e27, source.container.path), out/scene-extract/base/globalgamemanagers.assets (sha d0252882, source.base_script_metadata)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-medir e atualizar o hash alegado (ou registrar a versao da tabela usada).",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (arquivo real na main b7edd371)",
+          "registered": "869c570b18d78fa276a7610bf3fc697c96539f2f997467a4f70d8e3fec486bee"
+        },
+        {
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Adicionar a entrada da cena em building_scenes.json ou remover a afirmacao de cobertura por ele.",
+          "measured": "Sem entrada: 65 buildings, sceneCount 254, zero ocorrencias de Level_MainCampusHallways_F1_L198 (ou L198)",
+          "registered": "Nenhuma afirmacao explicita, mas a cena deveria estar coberta pelo mapa de predios"
+        },
+        {
+          "field": "result.json secret_system_findings / unknowns.jsonl U1 secret count",
+          "fix": "Corrigir o numero nos achados: 5 secrets titulados (7 broadcasters no total, incluindo 2 SitArea).",
+          "measured": "5 GOs titulados 'Secret N - ...' (Secret 2, 3, 4, 5, 6); 7 GOs com LevelSecretSolveBroadcaster (os 5 titulados + 2 'SitArea')",
+          "registered": "6 secrets com titulos poeticos/narrativos; U1 lista 5 titulos ('Showtime', 'Where the Sun Belongs', 'Have You Seen My Key?', 'The Wandering Rocks', 'Where We First Met')"
+        },
+        {
+          "field": "result.json navigation_findings / unknowns.jsonl U2 switcher count",
+          "fix": "Corrigir para 3 switchers nos achados e em U2.",
+          "measured": "3 GOs com PWC.Level.LevelLevelSwitcher: LevelSwitcher_HumanitiesL204, LevelSwitcher_NaturalsciencesL203, LevelSwitcher_MainCampusEntranceL197",
+          "registered": "4 switchers nomeados pelo destino; U2 lista 3 nomes"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "eb6f2c710edc83f3c03d3eae6580ae2fdb2800b1139f32d55e2fc35a0cd34dcc",
+        "objects": "98b069b28b7b4ca3cd5d0b80477af17d3554049fdd4cec3a98bd8dfcb616e839",
+        "result": "004fd8454b3fc00b43aa7a27f3db045f1339ddb789171ed6d07d712a37865ea6",
+        "unknowns": "af92894b922cc793216b10140a634c769857025c3c0222a95d1da7913d1cf400"
+      },
+      "notes": "Contagens recontadas conferem (linhas 867, raizes 8, componentes 3459, scripts 135, breakdown soma 867; soma dos unity_component_type_counts do contrato = 3459; Transform 524 + RectTransform 343 = 867; PDSceneObject 214 e PDPrefab 0 conferem com o contrato). Proveniencia T042 verificada: SHAs alegados de scene-contract.json, objects.jsonl, cached-roots.jsonl e result.json conferem com os arquivos reais em out/recon/tasks/T042/scene-contracts/level196/; contrato T015 byte-identico ao T042; objects.jsonl T015 = T042 + campo classification (867/867 linhas identicas ignorando classification). out/scene_roots.json medido ca83f71d (igual ao alegado), baseline.json confere (4d38fac0), hashes das 3 fontes de join out/mb/*.jsonl.gz conferem. binding_status INFERRED honesto. scene_path College consistente em tasks_base/result/contract, sem conflito StarDustCity. Sem _provenance em objects.jsonl e sem scene_authors em nenhum artefato nem no repo (search_code 0 hits). U3: 7 arquivos externos declarados, confere com o contrato.",
+      "scene": 196,
+      "scene_id": "T015/SCENE/196-54e47a3169fecdca",
+      "title": "Varrer cena 196: Level_MainCampusHallways_F1_L198",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 118,
+          "gameplay_logic": 161,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 213
+        },
+        "components": 2109,
+        "distinct_scripts": 132,
+        "lines": 587,
+        "roots": 30,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Preencher evidence_refs com os 4 SHAs medidos.",
+          "measured": "evidence_refs vazio; 4 SHAs medidos acima nao registrados",
+          "registered": "[] vazio no registro da tarefa (o attempt traz so o result.json, cujo SHA confere com o medido)"
+        },
+        {
+          "field": "objects.jsonl EventSystem classification",
+          "fix": "Reclassificar EventSystem para ui_infrastructure e recalcular o breakdown.",
+          "measured": "GO EventSystem carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.'"
+        },
+        {
+          "field": "objects.jsonl PersistentDataManager classification",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 116, ui_infrastructure 215.",
+          "measured": "GO PersistentDataManager carrega PWC.PersistentData.PersistentDataManager; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, mesmo rationale falso"
+        },
+        {
+          "field": "input_refs / scene-contract.json cited files",
+          "fix": "Remover ou justificar as citacoes; nao afirmar proveniencia a partir de arquivos inexistentes.",
+          "measured": "Os 4 arquivos retornam 404 via API do GitHub na main b7edd371 (nao existem no repo)",
+          "registered": "out/navigation-map/scenes.json (sha 2ce8737c, 2758211 bytes), assets/base.apk (sha c7edf76f), assets/split_UnityDataAssetPack.apk (sha 66fd0e27, source.container.path), out/scene-extract/base/globalgamemanagers.assets (sha d0252882, source.base_script_metadata)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-medir e atualizar o hash alegado (ou registrar a versao da tabela usada).",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (arquivo real na main b7edd371)",
+          "registered": "869c570b18d78fa276a7610bf3fc697c96539f2f997467a4f70d8e3fec486bee"
+        },
+        {
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Adicionar a entrada da cena em building_scenes.json ou remover a afirmacao de cobertura por ele.",
+          "measured": "Sem entrada: 65 buildings, sceneCount 254, zero ocorrencias de Level_LectureHallNaturalsciences_L203 (ou L203)",
+          "registered": "Nenhuma afirmacao explicita, mas a cena deveria estar coberta pelo mapa de predios"
+        },
+        {
+          "field": "result.json secret_system_findings / unknowns.jsonl U1 secret count",
+          "fix": "Corrigir o numero nos achados e em U1: 9 -> 8.",
+          "measured": "8 GOs com LevelSecretSolveBroadcaster, exatamente os 8 titulos listados; nenhum 9o secret no objects.jsonl",
+          "registered": "9 secrets tematicos de sala de aula ('The Scientist', 'Physically Full class', 'CorrectFrame' x2, 'Joy In Chemistry', 'Chase The Stars', 'SittingGirl', 'GuySitting')"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "708ba4085eba388080760b6b61f4e2ff50526f5c4517bab79e6ae7693b64bacc",
+        "objects": "a1a8e66ef0208f476513fb7ac6efc050221d7ac22516b10def6d8dc0960c0c39",
+        "result": "9bbf11341d422a3cacf5c384c22b7a8a153f39cc3bef01d1dcb51c302f072720",
+        "unknowns": "718612b710db502c48b83e9aba5dfb13285cd83f4f1b4e486d6fb6876f1485ef"
+      },
+      "notes": "Contagens recontadas conferem (linhas 587, raizes 30, componentes 2109, scripts 132, breakdown soma 587; soma dos unity_component_type_counts do contrato = 2109; Transform 244 + RectTransform 343 = 587; PDSceneObject 88 e PDPrefab 0 conferem com o contrato; 1 LevelLevelSwitcher 'LevelSwitcher' confere). Proveniencia T042 verificada: SHAs alegados de scene-contract.json, objects.jsonl, cached-roots.jsonl e result.json conferem com os arquivos reais em out/recon/tasks/T042/scene-contracts/level197/; contrato T015 byte-identico ao T042 (sha igual ao alegado). out/scene_roots.json, baseline.json e as 3 fontes de join out/mb/*.jsonl.gz conferem (medidos na main). binding_status INFERRED honesto. scene_path College consistente, sem conflito StarDustCity. Compartilhamento de sharedassets197.assets com a irma 198 consistente (contrato de 198 tambem o lista). Sem _provenance em objects.jsonl e sem scene_authors em nenhum artefato nem no repo. U3: 7 arquivos externos declarados, confere com o contrato.",
+      "scene": 197,
+      "scene_id": "T015/SCENE/197-6a37a001d81d2210",
+      "title": "Varrer cena 197: Level_LectureHallNaturalsciences_L203",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 115,
+          "gameplay_logic": 162,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 213
+        },
+        "components": 2088,
+        "distinct_scripts": 136,
+        "lines": 585,
+        "roots": 30,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Preencher evidence_refs com os 4 SHAs medidos.",
+          "measured": "evidence_refs vazio; 4 SHAs medidos acima nao registrados",
+          "registered": "[] vazio no registro da tarefa (o attempt traz so o result.json, cujo SHA confere com o medido)"
+        },
+        {
+          "field": "objects.jsonl EventSystem classification",
+          "fix": "Reclassificar EventSystem para ui_infrastructure e recalcular o breakdown.",
+          "measured": "GO EventSystem carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.'"
+        },
+        {
+          "field": "objects.jsonl PersistentDataManager classification",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 113, ui_infrastructure 215.",
+          "measured": "GO PersistentDataManager carrega PWC.PersistentData.PersistentDataManager; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, mesmo rationale falso"
+        },
+        {
+          "field": "input_refs / scene-contract.json cited files",
+          "fix": "Remover ou justificar as citacoes; nao afirmar proveniencia a partir de arquivos inexistentes.",
+          "measured": "Os 4 arquivos retornam 404 via API do GitHub na main b7edd371 (nao existem no repo)",
+          "registered": "out/navigation-map/scenes.json (sha 2ce8737c, 2758211 bytes), assets/base.apk (sha c7edf76f), assets/split_UnityDataAssetPack.apk (sha 66fd0e27, source.container.path), out/scene-extract/base/globalgamemanagers.assets (sha d0252882, source.base_script_metadata)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-medir e atualizar o hash alegado (ou registrar a versao da tabela usada).",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (arquivo real na main b7edd371)",
+          "registered": "869c570b18d78fa276a7610bf3fc697c96539f2f997467a4f70d8e3fec486bee"
+        },
+        {
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Adicionar a entrada da cena em building_scenes.json ou remover a afirmacao de cobertura por ele.",
+          "measured": "Sem entrada: 65 buildings, sceneCount 254, zero ocorrencias de Level_LectureHallHumanities_L204 (ou L204)",
+          "registered": "Nenhuma afirmacao explicita, mas a cena deveria estar coberta pelo mapa de predios"
+        },
+        {
+          "field": "result.json secret_system_findings / unknowns.jsonl U1 secret count",
+          "fix": "Corrigir o numero nos achados e em U1: 11 -> 10.",
+          "measured": "10 GOs com LevelSecretSolveBroadcaster, exatamente os 10 titulos listados; nenhum 11o secret no objects.jsonl",
+          "registered": "11 secrets tematicos de sala de aula (\"Amber's Search for knowledge\", \"Dean's Economy Lecture\", 'CorrectFrame' x2, 'GuyInScene', 'The Scholar', 'Lexi Is Listening', 'GirlInPlace' x2, 'AnimPlaying')"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "ba6529d969bbd7a655f03ed73fe8f8697f5a973015081bd6b884d169aed5fed2",
+        "objects": "ba4bec5af5487590ef7be99c30afe0f6fdb811e2f01f7a60c6f4805071f14b9c",
+        "result": "39ea10f6d8d849746d2ac4c834bc527c48571b5eeb8be9ef3a07035772ef9f47",
+        "unknowns": "89fdad76d3d4d6601af832c80a5805f7d18b1fe4a2070f9820079dd09dc44438"
+      },
+      "notes": "Contagens recontadas conferem (linhas 585, raizes 30, componentes 2088, scripts 136, breakdown soma 585; soma dos unity_component_type_counts do contrato = 2088; Transform 242 + RectTransform 343 = 585; PDSceneObject 86 e PDPrefab 1 conferem com o contrato e com counts.prefab_instances = 1; 1 LevelLevelSwitcher 'LevelSwitcher' confere). Proveniencia T042 verificada: SHAs alegados de scene-contract.json, objects.jsonl, cached-roots.jsonl e result.json conferem com os arquivos reais em out/recon/tasks/T042/scene-contracts/level198/; contrato T015 byte-identico ao T042 (sha igual ao alegado). out/scene_roots.json, baseline.json e as 3 fontes de join out/mb/*.jsonl.gz conferem (medidos na main). binding_status INFERRED honesto. scene_path College consistente, sem conflito StarDustCity. Padrao 'CorrectFrame' compartilhado com 197 confirmado (2 instancias em cada cena). Sem _provenance em objects.jsonl e sem scene_authors em nenhum artefato nem no repo. U3: 8 arquivos externos declarados, confere com o contrato (inclui sharedassets197.assets).",
+      "scene": 198,
+      "scene_id": "T015/SCENE/198-d94e844fde963a80",
+      "title": "Varrer cena 198: Level_LectureHallHumanities_L204",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 198,
+          "gameplay_logic": 467,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3659,
+        "distinct_scripts": 127,
+        "lines": 971,
+        "roots": 8,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Preencher evidence_refs com os 4 SHAs medidos.",
+          "measured": "evidence_refs vazio; 4 SHAs medidos acima nao registrados",
+          "registered": "[] vazio no registro da tarefa (o attempt traz so o result.json, cujo SHA confere com o medido)"
+        },
+        {
+          "field": "objects.jsonl EventSystem classification",
+          "fix": "Reclassificar EventSystem para ui_infrastructure e recalcular o breakdown.",
+          "measured": "GO EventSystem carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.'"
+        },
+        {
+          "field": "objects.jsonl PersistentDataManager classification",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; breakdown corrigido: auxiliary_data 196, ui_infrastructure 213.",
+          "measured": "GO PersistentDataManager carrega PWC.PersistentData.PersistentDataManager; categoria correta ui_infrastructure",
+          "registered": "auxiliary_data, mesmo rationale falso"
+        },
+        {
+          "field": "input_refs / scene-contract.json cited files",
+          "fix": "Remover ou justificar as citacoes; nao afirmar proveniencia a partir de arquivos inexistentes.",
+          "measured": "Os 4 arquivos retornam 404 via API do GitHub na main b7edd371 (nao existem no repo)",
+          "registered": "out/navigation-map/scenes.json (sha 2ce8737c, 2758211 bytes), assets/base.apk (sha c7edf76f), assets/split_UnityDataAssetPack.apk (sha 66fd0e27, source.container.path), out/scene-extract/base/globalgamemanagers.assets (sha d0252882, source.base_script_metadata)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-medir e atualizar o hash alegado (ou registrar a versao da tabela usada).",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (arquivo real na main b7edd371)",
+          "registered": "869c570b18d78fa276a7610bf3fc697c96539f2f997467a4f70d8e3fec486bee"
+        },
+        {
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Adicionar a entrada da cena em building_scenes.json ou remover a afirmacao de cobertura por ele.",
+          "measured": "Sem entrada: 65 buildings, sceneCount 254, zero ocorrencias de Level_CollegeLibrary_L206 (ou L206)",
+          "registered": "Nenhuma afirmacao explicita, mas a cena deveria estar coberta pelo mapa de predios"
+        },
+        {
+          "field": "result.json secret_system_findings / unknowns.jsonl U1 secret count",
+          "fix": "Corrigir o numero nos achados e em U1: 8 -> 7.",
+          "measured": "7 GOs 'Secret_0N': Secret_00, 01, 02, 03, 04, 05, 07 (06 ausente); a faixa 00-07 menos 06 soma 7, nao 8",
+          "registered": "8 secrets numerados 00-07 (falta o 06)"
+        },
+        {
+          "field": "result.json secret_system_findings / unknowns.jsonl U1 drop-area/display/bookcase counts",
+          "fix": "Corrigir os numeros nos achados e em U1: SingleItemDropArea 4 -> 6, Computer_Display_L206 4 -> 6 (5 com o combo descrito), Bookcase_01/02 4 -> 6.",
+          "measured": "Destroyable Drop Area 4 (confere); SingleItemDropArea 6 GOs distintos (5 com broadcaster); Computer_Display_L206 6 GOs (5 com LevelToggleableSprite + LevelEventByIndexToggleableSpriteHandler + broadcaster, 1 com LevelToggleableGameObject); Bookcase_01/02_L206 com broadcaster 6 (3x Bookcase_01 + 3x Bookcase_02)",
+          "registered": "4 'Destroyable Drop Area' e 4 'SingleItemDropArea' alimentando 4 'Computer_Display_L206' e 4 'Bookcase_01/02_L206'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "a181128803d9bfacf15807093ff30b6fd24d1b49b501a64fad7675dd8ee8489e",
+        "objects": "60c758c91cc91d1650c255b27fc7295d0f25cc96d4aa49c2b3e4b55a8ec22d21",
+        "result": "f4e183884f90064e1c68b06353797d4d5e3903ce88e61ad2ccf8e3136bd76573",
+        "unknowns": "b372f4f15482ad9c14047142169c1bf367253f38ad84bf488b0e11da21efe309"
+      },
+      "notes": "Contagens recontadas conferem (linhas 971, raizes 8, componentes 3659, scripts 127, breakdown soma 971; soma dos unity_component_type_counts do contrato = 3659; Transform 628 + RectTransform 343 = 971; PDSceneObject 211 e PDPrefab 0 conferem com o contrato; 1 LevelLevelSwitcher 'LevelSwitcher_MainCampusEntrance' confere; os 'Hidden_Switch_Book_L206' nao sao LevelLevelSwitchers). Proveniencia T042 verificada: SHAs alegados de scene-contract.json, objects.jsonl, cached-roots.jsonl e result.json conferem com os arquivos reais em out/recon/tasks/T042/scene-contracts/level199/; contrato T015 byte-identico ao T042 (sha igual ao alegado). out/scene_roots.json, baseline.json e as 3 fontes de join out/mb/*.jsonl.gz conferem (medidos na main). binding_status INFERRED honesto. scene_path College consistente, sem conflito StarDustCity. Sem _provenance em objects.jsonl e sem scene_authors em nenhum artefato nem no repo. U3: 6 arquivos externos declarados, confere com o contrato.",
+      "scene": 199,
+      "scene_id": "T015/SCENE/199-312d7d7ebc9f6160",
+      "title": "Varrer cena 199: Level_CollegeLibrary_L206",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 116,
+          "gameplay_logic": 87,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        },
+        "components": 1630,
+        "distinct_scripts": 112,
+        "lines": 510,
+        "roots": 26,
+        "unknowns": 2
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Incluir os 4 SHAs medidos (result, objects, unknowns, contract) nos evidence_refs da tarefa.",
+          "id": "D1",
+          "measured": "evidence_refs=[] no tasks_base.json (revisao 1616); o attempt registra result.json sha 7296bbcb... que confere com o medido",
+          "recorded": "evidence_refs vazio no registro da tarefa (top-level); apenas o attempt registra result.json"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO EventSystem (game_object_path_id 125)",
+          "fix": "Reclassificar EventSystem para ui_infrastructure; breakdown passa a auxiliary_data 114 / ui_infrastructure 213.",
+          "id": "D2",
+          "measured": "GO carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure (padrao das revisoes independentes 136-195)",
+          "recorded": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components'"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO PersistentDataManager (game_object_path_id 109)",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; combinado com D2, breakdown passa a auxiliary_data 114 / ui_infrastructure 213.",
+          "id": "D3",
+          "measured": "GO carrega PWC.PersistentData.PersistentDataManager (manager ativo de persistencia, nao marcador); categoria correta ui_infrastructure (revisoes 156/157: 'deve ser ui_infrastructure'; demais *Manager/*Hub da cena sao gameplay_logic/gameplay_ui)",
+          "recorded": "auxiliary_data, mesmo rationale generico de marcador/PD*"
+        },
+        {
+          "field": "scene-contract.json source.container.path",
+          "fix": "Remover a citacao ou registra-la como fonte externa nao presente no repo.",
+          "id": "D4",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'Failed to get file contents... does not exist')",
+          "recorded": "assets/split_UnityDataAssetPack.apk sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+        },
+        {
+          "field": "scene-contract.json source.base_script_metadata",
+          "fix": "Remover a citacao ou registra-la como fonte externa ausente.",
+          "id": "D5",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist'); citacao herdada do T042",
+          "recorded": "out/scene-extract/base/globalgamemanagers.assets sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+        },
+        {
+          "field": "tasks_base.json input_refs (out/navigation-map/scenes.json e assets/base.apk)",
+          "fix": "Remover/corrigir as input_refs ou registrar os arquivos como fontes externas ausentes.",
+          "id": "D6",
+          "measured": "Nenhum dos dois arquivos existe no repo em main b7edd371 (get_file_contents: 'does not exist' para ambos)",
+          "recorded": "scenes.json sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e (2758211 bytes); base.apk sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 (28991662 bytes)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Recalcular o hash em HEAD e uniformizar; revalidar se a classificacao muda com a tabela atual (a tabela atual mapeia EventSystem e PersistentDataManager para auxiliary_data).",
+          "id": "D7",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (medido 2x: texto MCP e download raw, bytes identicos, 192186 bytes)",
+          "recorded": "da3e7d735c1f4f5d8a6642feae6e98fd347be3a16d44d31bae805082aecf9ea7"
+        },
+        {
+          "field": "out/recon/building_scenes.json",
+          "fix": "Adicionar a entrada da cena ao building_scenes.json.",
+          "id": "D8",
+          "measured": "Arquivo existe (65 entradas, sceneCount 254); zero entradas para Level_CampusAuditorium_L205 / level200",
+          "recorded": "Nenhuma entrada citada no result.json/contract para esta cena"
+        },
+        {
+          "field": "_provenance.reused_from_sha256 / scene_authors",
+          "fix": "Registrar a proveniencia por objeto (ou declarar o reuso ao nivel do arquivo com os hashes) e incluir scene_authors.",
+          "id": "D9",
+          "measured": "Nenhum campo _provenance / reused_from_sha256 / scene_authors em nenhum dos 4 arquivos de evidencia; scene-contract.json nao tem prefab_inventory",
+          "recorded": "Reuso T042 apenas afirmado em result.json primary_sources_reused (hashes T042 conferidos: contract f71cbcb1, objects 893512e7, cached-roots 3cb74724, result 87748d5c)"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "f71cbcb18c8fe88c7fe4349773f8df0502852420819920b05d13bb0cf1a07ec9",
+        "objects": "f7cd0550a8ff4c434a1f0c5ec2b96d4785d7f01130248f59a4d3dc408222c78e",
+        "result": "7296bbcb6450ab043ba1cd47ec510f95e7ac973a81b9232d0c90036951a723fd",
+        "unknowns": "7f9d37303fdc8b45e5c5fb51f557a5533356a0d4cb38bb83c40f2eaed7898464"
+      },
+      "notes": "Contagens conferem exatamente com result.json (510 linhas, 26 roots, 1630 componentes, 112 scripts, breakdown soma 510, unity_component_type_counts do contract somam 1630). 4 secrets confirmados com os componentes de condicao exatos alegados (SpeechSecret LevelSecretAvatarAnimationSolvedListener; PictureSecret/ThrowHatSecret LevelSecretAvatarAnimationByScreenCaptureListener; DeanHandShakeSecret 2x LevelOnSpecificPairAnimationBetweenSpecificAvatars). LevelSwitcher_MainCampus_L197 presente. Pack GraduationParty e Stage_Lights presentes. scene_path do result coincide com o scope do tasks_base (sem conflito StarDustCity/College). binding_status INFERRED honesto. classification_method_detail verificado: os 112 tipos de script distintos estao todos na tabela de regras. scene_roots.json existe e seu sha ca83f71d... confere com o citado no contract. T015 objects.jsonl reproduz o inventario T042 (mesmos 510 GOs, mesmos nomes e ordem).",
+      "scene": 200,
+      "scene_id": "T015/SCENE/200-d9d255565abcd383",
+      "title": "Varrer cena 200: Level_CampusAuditorium_L205",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 79,
+          "gameplay_logic": 126,
+          "gameplay_ui": 124,
+          "ui_infrastructure": 262
+        },
+        "components": 2144,
+        "distinct_scripts": 127,
+        "lines": 591,
+        "roots": 29,
+        "unknowns": 2
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Incluir os 4 SHAs medidos (result, objects, unknowns, contract) nos evidence_refs da tarefa.",
+          "id": "D1",
+          "measured": "evidence_refs=[] no tasks_base.json (revisao 1616); o attempt registra result.json sha f020a641... que confere com o medido",
+          "recorded": "evidence_refs vazio no registro da tarefa (top-level); apenas o attempt registra result.json"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO EventSystem",
+          "fix": "Reclassificar EventSystem para ui_infrastructure; breakdown passa a auxiliary_data 77 / ui_infrastructure 264.",
+          "id": "D2",
+          "measured": "GO carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO PersistentDataManager",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; combinado com D2, breakdown passa a auxiliary_data 77 / ui_infrastructure 264.",
+          "id": "D3",
+          "measured": "GO carrega PWC.PersistentData.PersistentDataManager (manager ativo); categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "scene-contract.json source.container.path",
+          "fix": "Remover a citacao ou registra-la como fonte externa nao presente no repo.",
+          "id": "D4",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist')",
+          "recorded": "assets/split_UnityDataAssetPack.apk sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+        },
+        {
+          "field": "scene-contract.json source.base_script_metadata",
+          "fix": "Remover a citacao ou registra-la como fonte externa ausente.",
+          "id": "D5",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist'); citacao herdada do T042",
+          "recorded": "out/scene-extract/base/globalgamemanagers.assets sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+        },
+        {
+          "field": "tasks_base.json input_refs (out/navigation-map/scenes.json e assets/base.apk)",
+          "fix": "Remover/corrigir as input_refs ou registrar os arquivos como fontes externas ausentes.",
+          "id": "D6",
+          "measured": "Nenhum dos dois arquivos existe no repo em main b7edd371 (get_file_contents: 'does not exist' para ambos)",
+          "recorded": "scenes.json sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e; base.apk sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Recalcular o hash em HEAD e uniformizar.",
+          "id": "D7",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (medido 2x: texto MCP e download raw, bytes identicos)",
+          "recorded": "da3e7d735c1f4f5d8a6642feae6e98fd347be3a16d44d31bae805082aecf9ea7"
+        },
+        {
+          "field": "out/recon/building_scenes.json",
+          "fix": "Adicionar a entrada da cena ao building_scenes.json.",
+          "id": "D8",
+          "measured": "Arquivo existe (65 entradas, sceneCount 254); zero entradas para Level_VetClinic_L212 / level201",
+          "recorded": "Nenhuma entrada citada no result.json/contract para esta cena"
+        },
+        {
+          "field": "_provenance.reused_from_sha256 / scene_authors",
+          "fix": "Registrar a proveniencia por objeto (ou declarar o reuso ao nivel do arquivo com os hashes) e incluir scene_authors.",
+          "id": "D9",
+          "measured": "Nenhum campo _provenance / reused_from_sha256 / scene_authors em nenhum dos 4 arquivos de evidencia; scene-contract.json nao tem prefab_inventory",
+          "recorded": "Reuso T042 apenas afirmado em result.json primary_sources_reused (hashes T042 conferidos: contract b7a6f055, objects f1c68793, cached-roots 020eb283, result cff994c7)"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "b7a6f055c4371291e327d61005c88ac642c683ffe7c04401279078a8d261d6a5",
+        "objects": "33fe82342fe90db7831a9977e2446637246bd8ce33c4c4ebe595eeebea46593c",
+        "result": "f020a641d4debdc426736c84f8a09a93be15f33a433febe2ab7770b984e0537e",
+        "unknowns": "597168c2d2ffd8d05584e43ff99b260f2bbd7cf5764ea247eac78da5b1c11711"
+      },
+      "notes": "Contagens conferem exatamente com result.json (591 linhas, 29 roots, 2144 componentes, 127 scripts, breakdown soma 591, unity_component_type_counts do contract somam 2144). Zero scripts do sistema Secret confirmado (nenhum 'Secret' em nomes nem em scripts). 1 LevelLevelSwitcher presente, destino nao capturado (unknown U1, honesto). Pareamento MKR com 166 corroborado: nota de fechamento da cena 166 no tasks_base afirma '17/38 scene_guid proprios pareados 1:1 com level201'; contract declara sharedassets166.assets; roots VetEntrance_Hamster/Lizard/Bird confirmados como roots na cena 204 via download proprio pela API (834 linhas, 39 roots). GO LevelFloorCustomizationStaticElementHandler existe (script LevelMakerCustomizationStaticElementHandler). scene_path coincide com o scope; binding_status INFERRED honesto. classification_method_detail verificado: os 127 tipos de script distintos estao todos na tabela de regras. scene_roots.json sha ca83f71d... confere. T015 objects.jsonl reproduz o inventario T042 (mesmos 591 GOs, mesmos nomes e ordem).",
+      "scene": 201,
+      "scene_id": "T015/SCENE/201-04cd949b127f4038",
+      "title": "Varrer cena 201: Level_VetClinic_L212",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 86,
+          "gameplay_logic": 112,
+          "gameplay_ui": 124,
+          "ui_infrastructure": 262
+        },
+        "components": 2166,
+        "distinct_scripts": 133,
+        "lines": 584,
+        "roots": 33,
+        "unknowns": 2
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Incluir os 4 SHAs medidos (result, objects, unknowns, contract) nos evidence_refs da tarefa.",
+          "id": "D1",
+          "measured": "evidence_refs=[] no tasks_base.json (revisao 1616); o attempt registra result.json sha 24eee06c... que confere com o medido",
+          "recorded": "evidence_refs vazio no registro da tarefa (top-level); apenas o attempt registra result.json"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO EventSystem",
+          "fix": "Reclassificar EventSystem para ui_infrastructure; breakdown passa a auxiliary_data 84 / ui_infrastructure 264.",
+          "id": "D2",
+          "measured": "GO carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO PersistentDataManager",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; combinado com D2, breakdown passa a auxiliary_data 84 / ui_infrastructure 264.",
+          "id": "D3",
+          "measured": "GO carrega PWC.PersistentData.PersistentDataManager (manager ativo); categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "scene-contract.json source.container.path",
+          "fix": "Remover a citacao ou registra-la como fonte externa nao presente no repo.",
+          "id": "D4",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist')",
+          "recorded": "assets/split_UnityDataAssetPack.apk sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+        },
+        {
+          "field": "scene-contract.json source.base_script_metadata",
+          "fix": "Remover a citacao ou registra-la como fonte externa ausente.",
+          "id": "D5",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist'); citacao herdada do T042",
+          "recorded": "out/scene-extract/base/globalgamemanagers.assets sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+        },
+        {
+          "field": "tasks_base.json input_refs (out/navigation-map/scenes.json e assets/base.apk)",
+          "fix": "Remover/corrigir as input_refs ou registrar os arquivos como fontes externas ausentes.",
+          "id": "D6",
+          "measured": "Nenhum dos dois arquivos existe no repo em main b7edd371 (get_file_contents: 'does not exist' para ambos)",
+          "recorded": "scenes.json sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e; base.apk sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Recalcular o hash em HEAD e uniformizar.",
+          "id": "D7",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (medido 2x: texto MCP e download raw, bytes identicos)",
+          "recorded": "da3e7d735c1f4f5d8a6642feae6e98fd347be3a16d44d31bae805082aecf9ea7"
+        },
+        {
+          "field": "out/recon/building_scenes.json",
+          "fix": "Adicionar a entrada da cena ao building_scenes.json.",
+          "id": "D8",
+          "measured": "Arquivo existe (65 entradas, sceneCount 254); zero entradas para Level_CandyStore_L213 / level202",
+          "recorded": "Nenhuma entrada citada no result.json/contract para esta cena"
+        },
+        {
+          "field": "_provenance.reused_from_sha256 / scene_authors",
+          "fix": "Registrar a proveniencia por objeto (ou declarar o reuso ao nivel do arquivo com os hashes) e incluir scene_authors.",
+          "id": "D9",
+          "measured": "Nenhum campo _provenance / reused_from_sha256 / scene_authors em nenhum dos 4 arquivos de evidencia; scene-contract.json nao tem prefab_inventory",
+          "recorded": "Reuso T042 apenas afirmado em result.json primary_sources_reused (hashes T042 conferidos: contract 47619812, objects d3f3eb4f, cached-roots 51588bb5, result ebb07ed8)"
+        },
+        {
+          "field": "result.json navigation_findings / unknowns U1: 'LevelSwitcherCandy' como raiz do hub 204",
+          "fix": "Corrigir 'raiz' para 'GameObject' (nao e root) em navigation_findings e no unknown U1.",
+          "id": "D10",
+          "measured": "GO LevelSwitcherCandy existe na cena 204 (path_id 97, verificado por download proprio via API), mas NAO e root: parent_game_object_path_id 334, parent JellyBeanAvenue_L210",
+          "recorded": "'LevelSwitcherCandy' raiz em 204 (Level_JellyBeanAvenue_L210)"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "47619812823e9cdc68c8b5e4ba3887037aebd44e550657e8d4a683d3132107a8",
+        "objects": "31167ab4b75939f42cfa252e1e394fb05748c2e764493d9fd8a5350dc013027a",
+        "result": "24eee06c7dcb8cba8a38f763e6ece5f8370b66c2286a7866ae5d25f28a385ffe",
+        "unknowns": "09f8bd696c8f64ec31a8a00c6debc3603f75d7b005de3702e9370fd52cee3849"
+      },
+      "notes": "Contagens conferem exatamente com result.json (584 linhas, 33 roots, 2166 componentes, 133 scripts, breakdown soma 584, unity_component_type_counts do contract somam 2166). Zero scripts do sistema Secret confirmado. 1 LevelLevelSwitcher presente, destino nao capturado (unknown U1, honesto). LevelChangeBackgroundByMapArea presente (evidencia de familia). scene_path coincide com o scope; binding_status INFERRED honesto. classification_method_detail verificado: os 133 tipos de script distintos estao todos na tabela de regras. scene_roots.json sha ca83f71d... confere. T015 objects.jsonl reproduz o inventario T042 (mesmos 584 GOs, mesmos nomes e ordem).",
+      "scene": 202,
+      "scene_id": "T015/SCENE/202-df53043579050bc6",
+      "title": "Varrer cena 202: Level_CandyStore_L213",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 1075,
+          "gameplay_logic": 79,
+          "gameplay_ui": 124,
+          "ui_infrastructure": 262
+        },
+        "components": 4840,
+        "distinct_scripts": 131,
+        "lines": 1540,
+        "roots": 28,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "tasks_base.json evidence_refs",
+          "fix": "Incluir os 4 SHAs medidos (result, objects, unknowns, contract) nos evidence_refs da tarefa.",
+          "id": "D1",
+          "measured": "evidence_refs=[] no tasks_base.json (revisao 1616); o attempt registra result.json sha e12cc8ba... que confere com o medido",
+          "recorded": "evidence_refs vazio no registro da tarefa (top-level); apenas o attempt registra result.json"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO EventSystem",
+          "fix": "Reclassificar EventSystem para ui_infrastructure; breakdown passa a auxiliary_data 1073 / ui_infrastructure 264.",
+          "id": "D2",
+          "measured": "GO carrega UnityEngine.EventSystems.EventSystem + StandaloneInputModule; categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "objects.jsonl classification.category do GO PersistentDataManager",
+          "fix": "Reclassificar PersistentDataManager para ui_infrastructure; combinado com D2, breakdown passa a auxiliary_data 1073 / ui_infrastructure 264.",
+          "id": "D3",
+          "measured": "GO carrega PWC.PersistentData.PersistentDataManager (manager ativo); categoria correta ui_infrastructure",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "field": "scene-contract.json source.container.path",
+          "fix": "Remover a citacao ou registra-la como fonte externa nao presente no repo.",
+          "id": "D4",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist')",
+          "recorded": "assets/split_UnityDataAssetPack.apk sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+        },
+        {
+          "field": "scene-contract.json source.base_script_metadata",
+          "fix": "Remover a citacao ou registra-la como fonte externa ausente.",
+          "id": "D5",
+          "measured": "Arquivo NAO existe no repo em main b7edd371 (get_file_contents: 'does not exist'); citacao herdada do T042",
+          "recorded": "out/scene-extract/base/globalgamemanagers.assets sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+        },
+        {
+          "field": "tasks_base.json input_refs (out/navigation-map/scenes.json e assets/base.apk)",
+          "fix": "Remover/corrigir as input_refs ou registrar os arquivos como fontes externas ausentes.",
+          "id": "D6",
+          "measured": "Nenhum dos dois arquivos existe no repo em main b7edd371 (get_file_contents: 'does not exist' para ambos)",
+          "recorded": "scenes.json sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e; base.apk sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Recalcular o hash em HEAD e uniformizar.",
+          "id": "D7",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (medido 2x: texto MCP e download raw, bytes identicos)",
+          "recorded": "da3e7d735c1f4f5d8a6642feae6e98fd347be3a16d44d31bae805082aecf9ea7"
+        },
+        {
+          "field": "out/recon/building_scenes.json",
+          "fix": "Adicionar a entrada da cena ao building_scenes.json.",
+          "id": "D8",
+          "measured": "Arquivo existe (65 entradas, sceneCount 254); zero entradas para Level_Pediatrician_L229 / level203",
+          "recorded": "Nenhuma entrada citada no result.json/contract para esta cena"
+        },
+        {
+          "field": "_provenance.reused_from_sha256 / scene_authors",
+          "fix": "Registrar a proveniencia por objeto (ou declarar o reuso ao nivel do arquivo com os hashes) e incluir scene_authors.",
+          "id": "D9",
+          "measured": "Nenhum campo _provenance / reused_from_sha256 / scene_authors em nenhum dos 4 arquivos de evidencia; scene-contract.json nao tem prefab_inventory",
+          "recorded": "Reuso T042 apenas afirmado em result.json primary_sources_reused (hashes T042 conferidos: contract e341dbce, objects 6a9e08d8, cached-roots bba35371, result 8d89b28a)"
+        },
+        {
+          "field": "result.json navigation_findings / unknowns U2: 'LevelSwitcherPediatrician' como raiz do hub 204",
+          "fix": "Corrigir 'raiz' para 'GameObject' (nao e root) em navigation_findings e no unknown U2.",
+          "id": "D10",
+          "measured": "GO LevelSwitcherPediatrician existe na cena 204 (path_id 124, verificado por download proprio via API), mas NAO e root: parent_game_object_path_id 334, parent JellyBeanAvenue_L210",
+          "recorded": "'LevelSwitcherPediatrician' raiz em 204 (Level_JellyBeanAvenue_L210)"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "e341dbce5fca7390607da75b5442e3812efe61b63a05e0d77581baf479dc96bf",
+        "objects": "356a2775c6860b1d9736cc83d0cda4a33dc56bfd5ccaccab6d6dbfc0edbe4cca",
+        "result": "e12cc8ba40ecd41689d94e5f682d8d5b82b5a7354d71a022303b0a59d782cce5",
+        "unknowns": "507a7f9c83294012d29b47801467d9b1b6152c7b54f7d4dca97c82b9ecf28adb"
+      },
+      "notes": "Contagens conferem exatamente com result.json (1540 linhas, 28 roots, 4840 componentes, 131 scripts, breakdown soma 1540, unity_component_type_counts do contract somam 4840). Secrets confirmados: Secret_01 com Game.Level.LevelRecipeSecretsInLevelListener; Secret_02/07/09 pares broadcaster+LevelOnSecretSolvedEvent. A previsao da nota da cena 168 confirmada: ela lista '6/253: 8, 49, 58, 106, 168, 203' como portadoras de LevelRecipeSecretsInLevelListener. GOs ObjectFloorArea_BlockSmartPlatform (2x) e SummerCampBackgroundPlanetSoundHandler existem (nomes de GO, nao de script). 1 LevelLevelSwitcher presente, destino nao capturado (unknown U2, honesto). scene_path coincide com o scope; binding_status INFERRED honesto. classification_method_detail verificado: os 131 tipos de script distintos estao todos na tabela de regras. scene_roots.json sha ca83f71d... confere. T015 objects.jsonl reproduz o inventario T042 (mesmos 1540 GOs, mesmos nomes e ordem). objects.jsonl de 1.474.756 bytes baixado pela download URL retornada pela API.",
+      "scene": 203,
+      "scene_id": "T015/SCENE/203-3bed25b9d09faddf",
+      "title": "Varrer cena 203: Level_Pediatrician_L229",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 147,
+          "gameplay_logic": 381,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3427,
+        "distinct_scripts": 141,
+        "lines": 834,
+        "roots": 39,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'EventSystem'",
+          "fix": "Correct tools/data/t015_type_category_rules.json entries for UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure, re-run tools/classify_t015_objects.py, update classification_breakdown to gameplay_logic 382, auxiliary_data 145, ui_infrastructure 212, gameplay_ui 95.",
+          "measured": "GO 'EventSystem' carries UnityEngine.EventSystems.EventSystem + UnityEngine.EventSystems.StandaloneInputModule (real UI input infrastructure, not decoration/metadata). Correct category: ui_infrastructure. The rules-table entry itself is a majority-vote artifact (category auxiliary_data, purity 0.815, total_seen 243).",
+          "registered": "auxiliary_data (rationale: 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.')"
+        },
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'PersistentDataManager'",
+          "fix": "Correct the rules-table entry for PWC.PersistentData.PersistentDataManager to gameplay_logic and re-classify (breakdown effect included in the fix above: gameplay_logic +1, auxiliary_data -1 for this GO).",
+          "measured": "GO 'PersistentDataManager' carries only Transform + PWC.PersistentData.PersistentDataManager, a singleton manager implementing save/load behaviour. Correct category: gameplay_logic. Evidence: every other *Manager script in the rules table is gameplay_logic (PWC.Level.LevelManager, PWC.World.WorldManager, PWC.Level.LevelWeatherManager, PWC.GameSoundPlayer, Game.Level.LevelToyMakerMachine family, etc.); the PDM table entry (auxiliary_data, purity 0.866, total_seen 232) is the outlier.",
+          "registered": "auxiliary_data (same false 'pure decoration/metadata, no feature script' rationale)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-measure the rules file at the review revision and record the true SHA, or pin the table version the attempt actually used.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (file on main b7edd371, 192186 bytes, 1587 entries)",
+          "registered": "da3e7d735c1f4f5d8a6642feae6e98fd347be3a16d44d31bae805082aecf9ea7"
+        },
+        {
+          "field": "tasks_base.json input_refs + scene-contract.json source/base_script_metadata (cited files)",
+          "fix": "Cite only files that exist in the repo at the review revision, or record these inputs as external/unverifiable instead of asserting SHAs for absent paths.",
+          "measured": "None of the four paths exists on main b7edd371 (get_file_contents returns 'file does not exist'). The serialized-payload/container provenance chain is therefore unverifiable from the repo.",
+          "registered": "out/navigation-map/scenes.json sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e; assets/base.apk sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07; contract container assets/split_UnityDataAssetPack.apk sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792; contract base_script_metadata out/scene-extract/base/globalgamemanagers.assets sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+        },
+        {
+          "field": "result.json navigation_findings + unknowns U2 + attempt note (switcher count)",
+          "fix": "Correct the count to 6 switchers in result.json, unknowns U2 and the attempt note; note LevelSwitcherVet -> 201 (VetClinic) as the 6th hub edge. (Scene 206's 'fecha os 5 switchers' inherits this miscount.)",
+          "measured": "6 GameObjects carry PWC.Level.LevelLevelSwitcher: LevelSwitcherStreet, LevelSwitcherToyStore, LevelSwitcherCandy, LevelSwitcherPediatrician, LevelSwitcherDentist, LevelSwitcherVet. The 6th (LevelSwitcherVet) was omitted; it is consistent with the 3 VetEntrance_Hamster/Lizard/Bird roots also recorded.",
+          "registered": "5 switchers ('LevelSwitcherStreet', 'LevelSwitcherToyStore', 'LevelSwitcherCandy', 'LevelSwitcherPediatrician', 'LevelSwitcherDentist'); '5 named switchers confirm this hub'"
+        },
+        {
+          "field": "result.json secret_system_findings (minor: InPlace enumeration)",
+          "fix": "Add Toddler1InPlace to the enumeration.",
+          "measured": "7 GOs ending in 'InPlace', all carrying LevelSecretSolveBroadcaster (23 broadcaster GOs total): the 6 listed plus Toddler1InPlace, which was omitted from the enumeration.",
+          "registered": "6 '<N>InPlace' broadcasters listed: Toddler2InPlace, Mom2InPlace, Mom1InPlace, PetInPlace, ToddlerInPlace, AvatarInPlace"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "c4c165fd40b144f37c474e2492a20643e582d421b8dd58c5bc43fbcc71eeb80f",
+        "objects": "bbafd5d6df9c8f0fca8e1fac321335e855871ab12b9216a0b5da85e73319414d",
+        "result": "01d302721bc67a9dbeec66aca1c1cd11da99594b81865a13d585197a829e8f1a",
+        "unknowns": "d137db5f9ba19e9c5ff921260e77ccd50a12b0adc84cfcf95496431df6760e84"
+      },
+      "notes": "Counts fully verified: 834 lines / 39 roots / 3427 components / 141 distinct scripts / 3 unknowns; breakdown sums to 834 and matches objects.jsonl; unity_component_type_counts match the contract exactly; PDSceneObject components measured 214 = contract. T042 provenance SHAs all match the real files (contract c4c165fd, objects 6519839e, cached-roots 7ad32de4, result d47997ab); T042 result.json source_sha256 29a13269 matches the contract source sha. scene_roots.json measured sha256 ca83f71d matches the contract crosscheck citation. The 3 .gz join sources match (PDPrefab 8c96d897, PDSceneObject 3ddeb1f4, PrefabGuidPaths d0f92321). building_scenes.json HAS an entry (JellyBean_Street, file level204, rootObjects 39, matching). binding_status is the honest INFERRED_build_index_convention_not_independently_verified. scene_path matches the input_refs selector (SunriseHills, no StarDustCity/College conflict). 'Zero scripts fora da tabela' verified: all 141 scripts are in the current rules table. 7_SweetCleanup confirmed with LevelSpawner + LevelCenteredOnCamSpawner. Task-level evidence_refs are empty; attempt evidence_refs list only result.json (whose SHA matches the measured file). No _provenance field exists in objects.jsonl; provenance was verified via result.json primary_sources_reused instead. No scene_authors artifact exists in the repo (repo-scoped search: 0 hits) and the scene records carry no such field, so there is nothing to reconcile on that item.",
+      "scene": 204,
+      "scene_id": "T015/SCENE/204-d4386d7de9bb661a",
+      "title": "Varrer cena 204: Level_JellyBeanAvenue_L210",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 211,
+          "gameplay_logic": 291,
+          "gameplay_ui": 97,
+          "ui_infrastructure": 211
+        },
+        "components": 3026,
+        "distinct_scripts": 145,
+        "lines": 810,
+        "roots": 45,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'EventSystem'",
+          "fix": "Correct the rules-table entries for UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure, re-run the classifier, update classification_breakdown to gameplay_logic 292, auxiliary_data 209, ui_infrastructure 212, gameplay_ui 97.",
+          "measured": "GO 'EventSystem' carries UnityEngine.EventSystems.EventSystem + UnityEngine.EventSystems.StandaloneInputModule. Correct category: ui_infrastructure (rules-table entry is a majority-vote artifact, purity 0.815).",
+          "registered": "auxiliary_data (rationale: 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.')"
+        },
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'PersistentDataManager'",
+          "fix": "Correct the rules-table entry for PWC.PersistentData.PersistentDataManager to gameplay_logic and re-classify (breakdown effect included in the fix above).",
+          "measured": "GO 'PersistentDataManager' carries only Transform + PWC.PersistentData.PersistentDataManager. Correct category: gameplay_logic (manager-pattern: every other *Manager script in the table is gameplay_logic; PDM table entry auxiliary_data, purity 0.866, is the outlier).",
+          "registered": "auxiliary_data (same false 'pure decoration/metadata, no feature script' rationale)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-measure the rules file at the review revision and record the true SHA.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (file on main b7edd371)",
+          "registered": "e2f0a9102b7d82108be646d8fcf0e132af8cfe52eb2907d87f26c6a036857ddb"
+        },
+        {
+          "field": "tasks_base.json input_refs + scene-contract.json source/base_script_metadata (cited files)",
+          "fix": "Cite only files that exist in the repo at the review revision, or record these inputs as external/unverifiable.",
+          "measured": "None of the four paths exists on main b7edd371 (get_file_contents returns 'file does not exist'). The serialized-payload/container provenance chain is unverifiable from the repo.",
+          "registered": "out/navigation-map/scenes.json sha256 2ce8737c...; assets/base.apk sha256 c7edf76f...; contract container assets/split_UnityDataAssetPack.apk sha256 66fd0e27...; contract base_script_metadata out/scene-extract/base/globalgamemanagers.assets sha256 d0252882..."
+        },
+        {
+          "field": "result.json classification_method_detail (manual/table split arithmetic)",
+          "fix": "Correct the method detail to 808 by table + 2 manually decided objects (the 2 scripts actually present); do not claim the 3 absent scripts as decided in this scene.",
+          "measured": "Only 2 objects in this scene carry any of the 5 listed scripts: Doll_Machine_L209 (LevelToyMakerMachine) and DropArea (LevelDropAreaLabelEventHandler). The other 3 listed scripts do not occur in scene 205 at all (verified by qualified_type and by script-name suffix). Correct split: 808 by table + 2 manual = 810.",
+          "registered": "'810/810 objetos classificados: 805 pela tabela de voto majoritario, 5 scripts novos (Game.Level.LevelDropAreaLabelEventHandler, Game.Level.LevelToyMakerMachine, Game.Level.LevelPreventHoldingItemsOnDropAreaHandler, PWC.Level.ContextualAnimation.LevelChangeCAOnDropAreaHelper, Game.Level.LevelDragActionAreaMultiLabelEventHandler, decididos neste lote 205-209)'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "cbf661117f1a24f6a3ab5b4949e5c5003b441df7c71868ffec68da6b9c805ba5",
+        "objects": "00aad5808f0571b19c2ca7fc8fe4b3f43604d8eb5f675bf1fc9779114b7e056d",
+        "result": "333abe0bc52d96eae6c20237866f3e69a3b812be475638a87b81e0dd7c1efcad",
+        "unknowns": "02fc2f1a2926631c25c30fbcc40c36295956f308e3da443f037f749638a81f82"
+      },
+      "notes": "Counts fully verified: 810 lines / 45 roots / 3026 components / 145 distinct scripts / 3 unknowns; breakdown sums to 810 and matches objects.jsonl; unity_component_type_counts match the contract exactly; PDSceneObject components measured 183 = contract. T042 provenance SHAs all match the real files (contract cbf66111, objects d6202a5b, cached-roots f5e22e86, result f1d555fb); T042 result.json source_sha256 f8e6c897 matches the contract source sha. scene_roots.json sha256 ca83f71d matches the contract crosscheck citation. The 3 .gz join sources match (same SHAs as scene 204). building_scenes.json HAS an entry (Toystore, file level205, rootObjects 45, matching). binding_status is the honest INFERRED_build_index_convention_not_independently_verified. scene_path matches the input_refs selector (SunriseHills). 'Shapes_Secret' confirmed with LevelUnlockableObject + LevelSpawner (+ broadcaster); LevelToyMakerMachine confirmed on Doll_Machine_L209, classified gameplay_logic; 1 LevelLevelSwitcher GO ('LevelSwitcher') confirmed. Task-level evidence_refs are empty; attempt evidence_refs list only result.json (SHA matches the measured file). No _provenance field in objects.jsonl; no scene_authors artifact in the repo.",
+      "scene": 205,
+      "scene_id": "T015/SCENE/205-1c588d8cf45626d1",
+      "title": "Varrer cena 205: Level_ToyStore_L209",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 184,
+          "gameplay_logic": 216,
+          "gameplay_ui": 98,
+          "ui_infrastructure": 211
+        },
+        "components": 2479,
+        "distinct_scripts": 145,
+        "lines": 709,
+        "roots": 8,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'EventSystem'",
+          "fix": "Correct the rules-table entries for UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure, re-run the classifier, update classification_breakdown to gameplay_logic 217, auxiliary_data 182, ui_infrastructure 212, gameplay_ui 98.",
+          "measured": "GO 'EventSystem' carries UnityEngine.EventSystems.EventSystem + UnityEngine.EventSystems.StandaloneInputModule. Correct category: ui_infrastructure (rules-table entry is a majority-vote artifact, purity 0.815).",
+          "registered": "auxiliary_data (rationale: 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.')"
+        },
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'PersistentDataManager'",
+          "fix": "Correct the rules-table entry for PWC.PersistentData.PersistentDataManager to gameplay_logic and re-classify (breakdown effect included in the fix above).",
+          "measured": "GO 'PersistentDataManager' carries only Transform + PWC.PersistentData.PersistentDataManager. Correct category: gameplay_logic (manager-pattern: every other *Manager script in the table is gameplay_logic; PDM table entry auxiliary_data, purity 0.866, is the outlier).",
+          "registered": "auxiliary_data (same false 'pure decoration/metadata, no feature script' rationale)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-measure the rules file at the review revision and record the true SHA.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (file on main b7edd371)",
+          "registered": "e2f0a9102b7d82108be646d8fcf0e132af8cfe52eb2907d87f26c6a036857ddb"
+        },
+        {
+          "field": "tasks_base.json input_refs + scene-contract.json source/base_script_metadata (cited files)",
+          "fix": "Cite only files that exist in the repo at the review revision, or record these inputs as external/unverifiable.",
+          "measured": "None of the four paths exists on main b7edd371 (get_file_contents returns 'file does not exist'). The serialized-payload/container provenance chain is unverifiable from the repo.",
+          "registered": "out/navigation-map/scenes.json sha256 2ce8737c...; assets/base.apk sha256 c7edf76f...; contract container assets/split_UnityDataAssetPack.apk sha256 66fd0e27...; contract base_script_metadata out/scene-extract/base/globalgamemanagers.assets sha256 d0252882..."
+        },
+        {
+          "field": "result.json classification_method_detail (manual/table split arithmetic)",
+          "fix": "Correct the method detail to 708 by table + 1 object manually classified (carrying both new scripts).",
+          "measured": "Both listed scripts occur on a single object, SitArea (it carries both). Only 1 object was manually classified, not 2. Correct split: 708 by table + 1 manual = 709.",
+          "registered": "'709/709 objetos classificados: 707 pela tabela de voto majoritario, 2 scripts novos (Game.Level.LevelPreventHoldingItemsOnDropAreaHandler, PWC.Level.ContextualAnimation.LevelChangeCAOnDropAreaHelper, decididos neste lote)'"
+        },
+        {
+          "field": "result.json navigation_findings (hub-closure count, inherited from scene 204)",
+          "fix": "Correct to 6 switchers when scene 204's count is fixed; keep the 1-switcher claim for this scene.",
+          "measured": "Scene 204 has 6 LevelLevelSwitcher GOs (Street, ToyStore, Candy, Pediatrician, Dentist, Vet); the '5' count is wrong at the source (see scene 204 verdict). Scene 206 itself has 1 LevelLevelSwitcher GO ('LevelSwitcher'), as claimed.",
+          "registered": "'fecha os 5 switchers nomeados ja previstos em 204'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "d0e51a86371f09ce44cebd4a70d7587663e53c4131e069c07a76fc1498c021fe",
+        "objects": "0bf49a55d62369c05375b1026984bc9d9e18efd6e2110fb0d8d3d3d29633d63b",
+        "result": "efd6ac99d7029d72d72721cfcdf96d9af514137b882f0440b5193a4af7d767d6",
+        "unknowns": "94f6c8c6150733ecc52bd989b7bd52fa4123eb4e543e2dd1796bf76e057a382d"
+      },
+      "notes": "Counts fully verified: 709 lines / 8 roots / 2479 components / 145 distinct scripts / 3 unknowns; breakdown sums to 709 and matches objects.jsonl; unity_component_type_counts match the contract exactly; PDSceneObject components measured 98 = contract. T042 provenance SHAs all match the real files (contract d0e51a86, objects c6b13c33, cached-roots 0a32754e, result 7e36362b); T042 result.json source_sha256 4810fbaf matches the contract source sha. scene_roots.json sha256 ca83f71d matches the contract crosscheck citation. The 3 .gz join sources match (same SHAs as scene 204). building_scenes.json HAS an entry (ZV_Dentist_T1, file level206, rootObjects 8, matching). binding_status is the honest INFERRED_build_index_convention_not_independently_verified. scene_path matches the input_refs selector (SunriseHills). Family binding confirmed: single root 'DentistOffice_L208' among 8 roots (DentistOffice_L208, CameraScrollArea, BackgroundSky, Secrets, EventSystem, LevelCamera, LevelCanvas, LevelManagers). Secret_12 confirmed with Game.Level.LevelSecretAvatarPutClothingsListener; Secret_10 confirmed as broadcaster + LevelOnSecretSolvedEvent pair. Task-level evidence_refs are empty; attempt evidence_refs list only result.json (SHA matches the measured file). No _provenance field in objects.jsonl; no scene_authors artifact in the repo.",
+      "scene": 206,
+      "scene_id": "T015/SCENE/206-7510c50187d24cd5",
+      "title": "Varrer cena 206: Level_DentistOffice_L208",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 145,
+          "gameplay_logic": 170,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 2137,
+        "distinct_scripts": 128,
+        "lines": 621,
+        "roots": 41,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'EventSystem'",
+          "fix": "Correct the rules-table entries for UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure, re-run the classifier, update classification_breakdown to gameplay_logic 171, auxiliary_data 143, ui_infrastructure 212, gameplay_ui 95.",
+          "measured": "GO 'EventSystem' carries UnityEngine.EventSystems.EventSystem + UnityEngine.EventSystems.StandaloneInputModule. Correct category: ui_infrastructure (rules-table entry is a majority-vote artifact, purity 0.815).",
+          "registered": "auxiliary_data (rationale: 'Carries only light-response, rig, or PD*/CShapes marker components -- pure decoration/metadata, no feature script.')"
+        },
+        {
+          "field": "classification_breakdown / objects.jsonl GO 'PersistentDataManager'",
+          "fix": "Correct the rules-table entry for PWC.PersistentData.PersistentDataManager to gameplay_logic and re-classify (breakdown effect included in the fix above).",
+          "measured": "GO 'PersistentDataManager' carries only Transform + PWC.PersistentData.PersistentDataManager. Correct category: gameplay_logic (manager-pattern: every other *Manager script in the table is gameplay_logic; PDM table entry auxiliary_data, purity 0.866, is the outlier).",
+          "registered": "auxiliary_data (same false 'pure decoration/metadata, no feature script' rationale)"
+        },
+        {
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Re-measure the rules file at the review revision and record the true SHA.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (file on main b7edd371)",
+          "registered": "e2f0a9102b7d82108be646d8fcf0e132af8cfe52eb2907d87f26c6a036857ddb"
+        },
+        {
+          "field": "tasks_base.json input_refs + scene-contract.json source/base_script_metadata (cited files)",
+          "fix": "Cite only files that exist in the repo at the review revision, or record these inputs as external/unverifiable.",
+          "measured": "None of the four paths exists on main b7edd371 (get_file_contents returns 'file does not exist'). The serialized-payload/container provenance chain is unverifiable from the repo.",
+          "registered": "out/navigation-map/scenes.json sha256 2ce8737c...; assets/base.apk sha256 c7edf76f...; contract container assets/split_UnityDataAssetPack.apk sha256 66fd0e27...; contract base_script_metadata out/scene-extract/base/globalgamemanagers.assets sha256 d0252882..."
+        },
+        {
+          "field": "result.json classification_method_detail (manual/table split arithmetic)",
+          "fix": "Correct the method detail to 617 by table + 4 objects manually classified.",
+          "measured": "4 objects carry LevelDragActionAreaMultiLabelEventHandler (4 GOs named Door_Scanner_01_L215), not 1. Correct split: 617 by table + 4 manual = 621.",
+          "registered": "'621/621 objetos classificados: 620 pela tabela de voto majoritario, 1 script novo (Game.Level.LevelDragActionAreaMultiLabelEventHandler, decidido neste lote)'"
+        },
+        {
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Add the missing building entry for Level_HotelHallwayCouples_L215 (StarDustCity, file level207, rootObjects 41) to out/recon/building_scenes.json in the final fix batch.",
+          "measured": "building_scenes.json (measured sha256 906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca) contains NO entry for this scene: zero hits for HotelHallway, L215, level207, Hotel, StarDustCity and Couples; file level207 is absent from the map (level204/205/206 present). Scenes 204/205/206 entries exist with matching root counts (39/45/8).",
+          "registered": "Scene 207 (Level_HotelHallwayCouples_L215, StarDustCity, serialized payload level207) is a real Level scene in this batch; building_scenes.json is the 65-building map (sceneCount 254) used to reconcile scene -> building."
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "a633a1d0fae5cb57e538302aa96a4251ec770f81e94bdcbddd5e737affce4ab8",
+        "objects": "10db34bba2bd66274542ed71d488f592efc72304f379956053841a05c9cbd9b0",
+        "result": "d55d1c7d9c61596844ed047f0e43ae11fc8b1cdbf417fab0e2336828a97a2899",
+        "unknowns": "d13b42dde93749f579b01401fd076ce4b8b7189dbebeb44e25b229395037fc60"
+      },
+      "notes": "Counts fully verified: 621 lines / 41 roots / 2137 components / 128 distinct scripts / 3 unknowns; breakdown sums to 621 and matches objects.jsonl; unity_component_type_counts match the contract exactly; PDSceneObject components measured 60 = contract. T042 provenance SHAs all match the real files (contract a633a1d0, objects a9550e47, cached-roots ea26bc26, result 66b0bdf9); T042 result.json source_sha256 f896079c matches the contract source sha. scene_roots.json sha256 ca83f71d matches the contract crosscheck citation. The 3 .gz join sources match (same SHAs as scene 204). binding_status is the honest INFERRED_build_index_convention_not_independently_verified. scene_path matches the input_refs selector (StarDustCity, no College/SunriseHills conflict). 4 switchers confirmed (L214, L240, L241, L242, all children of root 'LevelSwitchers'); 3 garden broadcasters confirmed ('Ships Berth', 'Hidden tulips', 'Flowery_Treasure   ' with trailing whitespace). Asset-reuse claim confirmed: 80 GO names end '_L215', 5 end '_L216'. Task-level evidence_refs are empty; attempt evidence_refs list only result.json (SHA matches the measured file). No _provenance field in objects.jsonl; no scene_authors artifact in the repo.",
+      "scene": 207,
+      "scene_id": "T015/SCENE/207-608144d27405dfad",
+      "title": "Varrer cena 207: Level_HotelHallwayCouples_L215",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 150,
+          "gameplay_logic": 178,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 2195,
+        "distinct_scripts": 126,
+        "lines": 634,
+        "roots": 40,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "correct": "ui_infrastructure",
+          "field": "objects.jsonl classification.category do GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule)",
+          "fix": "Corrigir a entrada da tabela de regras para UnityEngine.EventSystems.EventSystem e UnityEngine.EventSystems.StandaloneInputModule para ui_infrastructure e reclassificar o GO; o breakdown passa a auxiliary_data 149 / ui_infrastructure 212.",
+          "measured": "auxiliary_data (recontado; a tabela tools/data/t015_type_category_rules.json mapeia UnityEngine.EventSystems.EventSystem e StandaloneInputModule para auxiliary_data, purity 0.815)",
+          "registered": "auxiliary_data"
+        },
+        {
+          "correct": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Atualizar o hash citado para o valor medido na main e confirmar que a classificacao usou a versao corrente da tabela.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (ficheiro medido via API na main b7edd371)",
+          "registered": "e2f0a9102b7d82108be646d8fcf0e132af8cfe52eb2907d87f26c6a036857ddb"
+        },
+        {
+          "correct": "citacao verificavel na main ou remocao/substituicao por fonte existente",
+          "field": "scene-contract.json source.container.path (assets/split_UnityDataAssetPack.apk, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) e source.base_script_metadata (out/scene-extract/base/globalgamemanagers.assets, sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253)",
+          "fix": "Remover ou corrigir as duas citacoes no contract (o payload continua corroborado por T042: source_sha256 abc6845447eacc648fae3c469b78df1d07ef2488bc7bf0d92ee453d374735c2b coincide com o result.json de T042/level208).",
+          "measured": "ambos os caminhos devolvem 404 via API na main b7edd371 (verificado por conta propria); os hashes nao podem ser conferidos neste ref",
+          "registered": "ficheiros citados como fonte do payload com hashes sha256"
+        },
+        {
+          "correct": "entrada de predio correspondente a cena 208",
+          "field": "out/recon/building_scenes.json (65 predios) — entrada da cena",
+          "fix": "Adicionar a entrada do hotel (ou registar a ausencia como unknown) no lote final de correcoes.",
+          "measured": "ficheiro existe na main (sha256 906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca) mas nao contem nenhuma entrada para level208 / Level_HotelHallwayFamilys_L216, nem qualquer predio de hotel/StarDustCity",
+          "registered": "nenhuma entrada citada na evidencia; pressupoe-se cobertura por building_scenes.json"
+        },
+        {
+          "correct": "nao auxiliary_data — gestor ativo de persistencia, nao decoracao/metadata; categoria exata a fixar no lote final seguindo a correcao aplicada nas batches 156-175/176-195, onde o mesmo padrao foi assinalado",
+          "field": "objects.jsonl classification.category do GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager)",
+          "fix": "Corrigir a entrada da tabela de regras para PWC.PersistentData.PersistentDataManager e reclassificar o GO (e o rationale).",
+          "measured": "auxiliary_data (recontado); a tabela mapeia PWC.PersistentData.PersistentDataManager para auxiliary_data (purity 0.866); o rationale generico do bucket nao descreve os componentes reais do GO (apenas o script PersistentDataManager + Transform)",
+          "registered": "auxiliary_data, rationale 'Carries only light-response, rig, or PD*/CShapes marker components'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "c642b8bd04987d3e9c24f05c560d8babbbad82d7a13e52c8534ebed624b332f0",
+        "objects": "328d7a32a3e661993e70723b622f2ff87f8e9e022d3c3c2369539e9646ac1f99",
+        "result": "f80aece7b27e31d493d2d6ef325adc26691a73eacbfaa00acf6175ffe8a7cfea",
+        "unknowns": "532745a10c019a8191fd498c4755eab19a9f8ca0de7bc17926f538a43d5dee1d"
+      },
+      "notes": "Contagens todas conferem exatamente: 634 linhas, 40 roots, 2195 componentes, 126 scripts distintos, breakdown soma 634, unity_component_type_counts do contract somam 2195 e batem com a recontagem, PDSceneObject 66 = contract, PDPrefab 0, unknowns 3 = unknowns.jsonl. Root crosscheck exato verificado: out/scene_roots.json existe (sha256 ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da, igual ao citado) e os 40 tuples (go, name, transform) de level208 batem com as roots de objects.jsonl. SHAs T042 citados em primary_sources_reused conferem todos com os ficheiros reais (contract c642b8bd, objects f06c3f83, cached-roots fd0651f9, result d28b53de). SHAs das 3 fontes de join out/mb/*.jsonl.gz conferem (8c96d897, 3ddeb1f4, d0f92321). result.json sha confere com o attempts.evidence_refs de tasks_base.json (f80aece7); evidence_refs de nivel de tarefa estao vazios — os outros 3 SHAs medidos ficam registados aqui. Switchers: 4, nomes L218/L243/L244/L245, como alegado. Secrets: 4 x PWC.PersistentData.LevelSecretSolveBroadcaster com exatamente os nomes alegados ('Back together', 'Hidden Hummingbird', \"Hummingbird's Treasury\", 'Two birds on a tree'). Zero scripts fora da tabela de regras. binding_status INFERRED honesto. scene_path do registo = scene_path do result.json (StarDustCity, sem conflito). tasks_base.json input_refs citam out/navigation-map/scenes.json e assets/base.apk, ambos 404 na main — nao sao citados nos ficheiros de evidencia desta cena, fica so registado. Nao existe nenhum ficheiro scene_authors no repo (busca por API devolve 0 resultados) nem citacao a ele na evidencia. Unknown U1 de 208 (L243/L244 por fechar) fica resolvido dentro deste mesmo lote pelas cenas 210/211; L245 continua por fechar.",
+      "scene": 208,
+      "scene_id": "T015/SCENE/208-a6536d0844cc0945",
+      "title": "Varrer cena 208: Level_HotelHallwayFamilys_L216",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 298,
+          "gameplay_logic": 407,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3712,
+        "distinct_scripts": 146,
+        "lines": 1011,
+        "roots": 9,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "correct": "ui_infrastructure",
+          "field": "objects.jsonl classification.category do GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule)",
+          "fix": "Corrigir a tabela de regras para UnityEngine.EventSystems.EventSystem e StandaloneInputModule para ui_infrastructure e reclassificar o GO; o breakdown passa a auxiliary_data 297 / ui_infrastructure 212.",
+          "measured": "auxiliary_data (recontado; tabela mapeia ambos os tipos para auxiliary_data, purity 0.815)",
+          "registered": "auxiliary_data"
+        },
+        {
+          "correct": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Atualizar o hash citado para o valor medido na main e confirmar que a classificacao usou a versao corrente da tabela.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (ficheiro medido via API na main b7edd371)",
+          "registered": "e2f0a9102b7d82108be646d8fcf0e132af8cfe52eb2907d87f26c6a036857ddb"
+        },
+        {
+          "correct": "citacao verificavel na main ou remocao/substituicao por fonte existente",
+          "field": "scene-contract.json source.container.path (assets/split_UnityDataAssetPack.apk, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) e source.base_script_metadata (out/scene-extract/base/globalgamemanagers.assets, sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253)",
+          "fix": "Remover ou corrigir as duas citacoes no contract (o payload continua corroborado por T042: source_sha256 a396f60b0d296d5e009966568af974cc357f2c446fa6708c44a44f7d9e127d19 coincide com o result.json de T042/level209).",
+          "measured": "ambos os caminhos devolvem 404 via API na main b7edd371 (verificado por conta propria); os hashes nao podem ser conferidos neste ref",
+          "registered": "ficheiros citados como fonte do payload com hashes sha256"
+        },
+        {
+          "correct": "entrada de predio correspondente a cena 209",
+          "field": "out/recon/building_scenes.json (65 predios) — entrada da cena",
+          "fix": "Adicionar a entrada do hotel (ou registar a ausencia como unknown) no lote final de correcoes.",
+          "measured": "ficheiro existe na main mas nao contem nenhuma entrada para level209 / Level_HotelFamilyRoom_01_L218, nem qualquer predio de hotel/StarDustCity",
+          "registered": "nenhuma entrada citada na evidencia; pressupoe-se cobertura por building_scenes.json"
+        },
+        {
+          "correct": "nao auxiliary_data — gestor ativo de persistencia, nao decoracao/metadata; categoria exata a fixar no lote final seguindo a correcao aplicada nas batches 156-175/176-195",
+          "field": "objects.jsonl classification.category do GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager)",
+          "fix": "Corrigir a entrada da tabela de regras para PWC.PersistentData.PersistentDataManager e reclassificar o GO (e o rationale).",
+          "measured": "auxiliary_data (recontado); tabela mapeia o tipo para auxiliary_data (purity 0.866); o rationale nao descreve os componentes reais do GO",
+          "registered": "auxiliary_data, rationale generico 'Carries only light-response, rig, or PD*/CShapes marker components'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "e3179cf26fb06931110ea51f2ac02dbb289d4b301c78c68318faac28cf27b538",
+        "objects": "6630f5e2392673731a10e157457eff5649d45b955ff85c670c2543a34fbe3dc3",
+        "result": "4191a5871f01271054327ffcf8453cddc3d824d3aa3e471e1b959d6e246add9f",
+        "unknowns": "9a9ca38debce3bad5f309dad1d6af1bc8d7155412d18585767ceedc5bec629e3"
+      },
+      "notes": "Contagens todas conferem exatamente: 1011 linhas, 9 roots, 3712 componentes, 146 scripts distintos, breakdown soma 1011, unity_component_type_counts do contract somam 3712 e batem com a recontagem, PDSceneObject 197 = contract, PDPrefab 0, unknowns 3 = unknowns.jsonl. Root crosscheck exato verificado contra out/scene_roots.json (sha verificado ca83f71d): 9 tuples (go, name, transform) de level209 batem. SHAs T042 citados conferem todos com os ficheiros reais (contract e3179cf2, objects 3a707a1c, cached-roots 470f3443, result 2020a5c4). SHAs das 3 fontes de join out/mb/*.jsonl.gz conferem. result.json sha confere com o attempts.evidence_refs de tasks_base.json (4191a587); evidence_refs de nivel de tarefa estao vazios — os outros 3 SHAs medidos ficam registados aqui. Switcher: 1, nome 'LevelSwitcher', como alegado. Secrets: 3 x PWC.PersistentData.LevelSecretSolveBroadcaster ('PenguinsInPlace', 'ToddlerInPlace', 'Hot Penguins') + 1 x PWC.PersistentData.LevelOnSecretSolvedEvent, e 'Hot Penguins' e o combo broadcaster+evento+PDSceneObject, como alegado. Zero scripts fora da tabela de regras. binding_status INFERRED honesto. scene_path do registo = scene_path do result.json (StarDustCity, sem conflito). A ligacao 208->209 por numero ('L218') confirma-se nos dois sentidos dentro do lote. Nao existe ficheiro scene_authors no repo.",
+      "scene": 209,
+      "scene_id": "T015/SCENE/209-56fc7d66c0d64b1d",
+      "title": "Varrer cena 209: Level_HotelFamilyRoom_01_L218",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 297,
+          "gameplay_logic": 404,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3703,
+        "distinct_scripts": 144,
+        "lines": 1007,
+        "roots": 7,
+        "unknowns": 2
+      },
+      "defects": [
+        {
+          "correct": "ui_infrastructure",
+          "field": "objects.jsonl classification.category do GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule)",
+          "fix": "Corrigir a tabela de regras para UnityEngine.EventSystems.EventSystem e StandaloneInputModule para ui_infrastructure e reclassificar o GO; o breakdown passa a auxiliary_data 296 / ui_infrastructure 212.",
+          "measured": "auxiliary_data (recontado; tabela mapeia ambos os tipos para auxiliary_data, purity 0.815)",
+          "registered": "auxiliary_data"
+        },
+        {
+          "correct": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Atualizar o hash citado para o valor medido na main e confirmar que a classificacao usou a versao corrente da tabela.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (ficheiro medido via API na main b7edd371). Nota: 208/209 alegam um hash diferente (e2f0a910...) para o mesmo ficheiro — duas alegacoes distintas no mesmo lote, nenhuma confere com o medido.",
+          "registered": "17e9e252308272d53087059802fa86240e79063e4033f9af0f0b628a9d357dd0"
+        },
+        {
+          "correct": "citacao verificavel na main ou remocao/substituicao por fonte existente",
+          "field": "scene-contract.json source.container.path (assets/split_UnityDataAssetPack.apk, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) e source.base_script_metadata (out/scene-extract/base/globalgamemanagers.assets, sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253)",
+          "fix": "Remover ou corrigir as duas citacoes no contract (o payload continua corroborado por T042: source_sha256 0ddd0e853be1308a3a1b1fdcf757ab38157eb42364ef697ad3c59850721dd62c coincide com o result.json de T042/level210).",
+          "measured": "ambos os caminhos devolvem 404 via API na main b7edd371 (verificado por conta propria); os hashes nao podem ser conferidos neste ref",
+          "registered": "ficheiros citados como fonte do payload com hashes sha256"
+        },
+        {
+          "correct": "entrada de predio correspondente a cena 210",
+          "field": "out/recon/building_scenes.json (65 predios) — entrada da cena",
+          "fix": "Adicionar a entrada do hotel (ou registar a ausencia como unknown) no lote final de correcoes.",
+          "measured": "ficheiro existe na main mas nao contem nenhuma entrada para level210 / Level_HotelFamilyRoom_02_L243, nem qualquer predio de hotel/StarDustCity",
+          "registered": "nenhuma entrada citada na evidencia; pressupoe-se cobertura por building_scenes.json"
+        },
+        {
+          "correct": "nao auxiliary_data — gestor ativo de persistencia, nao decoracao/metadata; categoria exata a fixar no lote final seguindo a correcao aplicada nas batches 156-175/176-195",
+          "field": "objects.jsonl classification.category do GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager)",
+          "fix": "Corrigir a entrada da tabela de regras para PWC.PersistentData.PersistentDataManager e reclassificar o GO (e o rationale).",
+          "measured": "auxiliary_data (recontado); tabela mapeia o tipo para auxiliary_data (purity 0.866); o rationale nao descreve os componentes reais do GO",
+          "registered": "auxiliary_data, rationale generico 'Carries only light-response, rig, or PD*/CShapes marker components'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "9c4800eaacf9dff27b5064420ea6d9abdf2c31367278a17999e91a8530f97aa6",
+        "objects": "0c79596181012b07e847a894a1c5f3ed958c784888c0b995ef66527469c0a991",
+        "result": "03eb910fccd698852d4e050e28624d84b870ebc6375f23e91fcfa4b1d4dd24a2",
+        "unknowns": "831cef57814cad1f2b589062a7da477c1a6c0b33dba0df4ba29486ee1b3635a9"
+      },
+      "notes": "Contagens todas conferem exatamente: 1007 linhas, 7 roots, 3703 componentes, 144 scripts distintos, breakdown soma 1007, unity_component_type_counts do contract somam 3703 e batem com a recontagem, PDSceneObject 196 = contract, PDPrefab 0, unknowns 2 = unknowns.jsonl. Root crosscheck exato verificado contra out/scene_roots.json (sha verificado ca83f71d): 7 tuples de level210 batem. SHAs T042 citados conferem todos com os ficheiros reais (contract 9c4800ea, objects 67f6aecb, cached-roots d480c7a5, result 4f6aef8b). SHAs das 3 fontes de join out/mb/*.jsonl.gz conferem. result.json sha confere com o attempts.evidence_refs de tasks_base.json (03eb910f); evidence_refs de nivel de tarefa estao vazios — os outros 3 SHAs medidos ficam registados aqui. Switcher: 1, nome 'LevelSwitcher', como alegado; confirma o destino 'L243' previsto como unknown na cena 208. Secrets: zero componentes do sistema Secret em toda a cena (0 broadcasters, 0 solved-events), como alegado — difere dos quartos irmaos 209/211. Zero scripts fora da tabela de regras. binding_status INFERRED honesto. scene_path do registo = scene_path do result.json (StarDustCity, sem conflito). Nao existe ficheiro scene_authors no repo.",
+      "scene": 210,
+      "scene_id": "T015/SCENE/210-9c051b74508206a0",
+      "title": "Varrer cena 210: Level_HotelFamilyRoom_02_L243",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 298,
+          "gameplay_logic": 409,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3731,
+        "distinct_scripts": 147,
+        "lines": 1013,
+        "roots": 8,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "correct": "ui_infrastructure",
+          "field": "objects.jsonl classification.category do GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule)",
+          "fix": "Corrigir a tabela de regras para UnityEngine.EventSystems.EventSystem e StandaloneInputModule para ui_infrastructure e reclassificar o GO; o breakdown passa a auxiliary_data 297 / ui_infrastructure 212.",
+          "measured": "auxiliary_data (recontado; tabela mapeia ambos os tipos para auxiliary_data, purity 0.815)",
+          "registered": "auxiliary_data"
+        },
+        {
+          "correct": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
+          "field": "result.json primary_sources_reused tools/data/t015_type_category_rules.json sha256",
+          "fix": "Atualizar o hash citado para o valor medido na main e confirmar que a classificacao usou a versao corrente da tabela.",
+          "measured": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4 (ficheiro medido via API na main b7edd371). Nota: 208/209 alegam um hash diferente (e2f0a910...) para o mesmo ficheiro — duas alegacoes distintas no mesmo lote, nenhuma confere com o medido.",
+          "registered": "17e9e252308272d53087059802fa86240e79063e4033f9af0f0b628a9d357dd0"
+        },
+        {
+          "correct": "citacao verificavel na main ou remocao/substituicao por fonte existente",
+          "field": "scene-contract.json source.container.path (assets/split_UnityDataAssetPack.apk, sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) e source.base_script_metadata (out/scene-extract/base/globalgamemanagers.assets, sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253)",
+          "fix": "Remover ou corrigir as duas citacoes no contract (o payload continua corroborado por T042: source_sha256 6a43a8271035fb28b9a6fc3ad228c817a6ce8168a0763e02ab9601a222c4bbd2 coincide com o result.json de T042/level211).",
+          "measured": "ambos os caminhos devolvem 404 via API na main b7edd371 (verificado por conta propria); os hashes nao podem ser conferidos neste ref",
+          "registered": "ficheiros citados como fonte do payload com hashes sha256"
+        },
+        {
+          "correct": "entrada de predio correspondente a cena 211",
+          "field": "out/recon/building_scenes.json (65 predios) — entrada da cena",
+          "fix": "Adicionar a entrada do hotel (ou registar a ausencia como unknown) no lote final de correcoes.",
+          "measured": "ficheiro existe na main mas nao contem nenhuma entrada para level211 / Level_HotelFamilyRoom_03_L244, nem qualquer predio de hotel/StarDustCity",
+          "registered": "nenhuma entrada citada na evidencia; pressupoe-se cobertura por building_scenes.json"
+        },
+        {
+          "correct": "nao auxiliary_data — gestor ativo de persistencia, nao decoracao/metadata; categoria exata a fixar no lote final seguindo a correcao aplicada nas batches 156-175/176-195",
+          "field": "objects.jsonl classification.category do GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager)",
+          "fix": "Corrigir a entrada da tabela de regras para PWC.PersistentData.PersistentDataManager e reclassificar o GO (e o rationale).",
+          "measured": "auxiliary_data (recontado); tabela mapeia o tipo para auxiliary_data (purity 0.866); o rationale nao descreve os componentes reais do GO",
+          "registered": "auxiliary_data, rationale generico 'Carries only light-response, rig, or PD*/CShapes marker components'"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "b2b893c66a4ce4403b2587cf85bc9300edcf3213324b99b669976302eafef63f",
+        "objects": "9c0d65decf066aa26472d0b753981e2acf519e3c3b8d6dc2022f76c4148ed21d",
+        "result": "462694feb2ffb69fef7b05b232c59bfbadac5f3e209c05bc31b75ec28c991993",
+        "unknowns": "f92e2c1f3241321766a9cf3473f2533d05fcb5abc03a32286caf126af8c69b33"
+      },
+      "notes": "Contagens todas conferem exatamente: 1013 linhas, 8 roots, 3731 componentes, 147 scripts distintos, breakdown soma 1013, unity_component_type_counts do contract somam 3731 e batem com a recontagem, PDSceneObject 199 = contract, PDPrefab 0, unknowns 3 = unknowns.jsonl. Root crosscheck exato verificado contra out/scene_roots.json (sha verificado ca83f71d): 8 tuples de level211 batem. SHAs T042 citados conferem todos com os ficheiros reais (contract b2b893c6, objects 5eb66359, cached-roots ff9b59f3, result b9f379db). SHAs das 3 fontes de join out/mb/*.jsonl.gz conferem. result.json sha confere com o attempts.evidence_refs de tasks_base.json (462694fe); evidence_refs de nivel de tarefa estao vazios — os outros 3 SHAs medidos ficam registados aqui. Switcher: 1, nome 'LevelSwitcher', como alegado; confirma o destino 'L244' previsto como unknown na cena 208. Secrets: 3 x PWC.PersistentData.LevelSecretSolveBroadcaster ('PenguinsInPlace', 'ToddlerInPlace', 'Hot Penguins') + 1 x PWC.PersistentData.LevelOnSecretSolvedEvent, 'Hot Penguins' como combo, identico a 209, como alegado. Zero scripts fora da tabela de regras. binding_status INFERRED honesto. scene_path do registo = scene_path do result.json (StarDustCity, sem conflito). Nao existe ficheiro scene_authors no repo.",
+      "scene": 211,
+      "scene_id": "T015/SCENE/211-70f77f325bd02959",
+      "title": "Varrer cena 211: Level_HotelFamilyRoom_03_L244",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 297,
+          "gameplay_logic": 406,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        },
+        "components": 3710,
+        "distinct_scripts": 146,
+        "lines": 1009,
+        "roots": 8,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "actual": "ui_infrastructure (Unity UI event system: EventSystem + StandaloneInputModule components; the rules table entry itself, UnityEngine.EventSystems.EventSystem -> auxiliary_data, purity 0.808 at the attempt-time version, is wrong)",
+          "field": "objects.jsonl GO 'EventSystem' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and reclassify the GO; breakdown becomes auxiliary_data 295, gameplay_logic 407, ui_infrastructure 212, gameplay_ui 95 (with the PersistentDataManager fix below)",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "misclassified: the manager drives persistent-data gameplay behaviour; sibling PWC.PersistentData.PDSceneObject is gameplay_logic in the same table (197 occurrences in this scene)",
+          "field": "objects.jsonl GO 'PersistentDataManager' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entry PWC.PersistentData.PersistentDataManager to gameplay_logic and reclassify the GO",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "no entry for Level_HotelFamilyRoom_04_L245 / L245 in the 65-building file",
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Add the hotel building/scene entry to out/recon/building_scenes.json",
+          "recorded": "no entry claimed (none present)"
+        },
+        {
+          "actual": "none of these 5 files exist on main b7edd371 (verified individually via API); their SHAs cannot be verified from the repo",
+          "field": "provenance: cited source files",
+          "fix": "Restore the cited files to the repo or re-point the provenance to files actually present in the repo and re-record verified SHAs",
+          "recorded": "input_refs cite out/navigation-map/scenes.json (sha256 2ce8737c...), assets/base.apk (c7edf76f...), and the contract cites container assets/split_UnityDataAssetPack.apk (66fd0e27...) and base_script_metadata out/scene-extract/base/globalgamemanagers.assets (d0252882...)"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "aa5fb72409ef91b0bc88bad812dc0ea241530a527e04da10546b0b741d07a538",
+        "objects": "fb66718c56315f380716c410b0cc3c49ae6af15e694d470e599f9236c61c7f34",
+        "result": "98ab34eb90e5b3dfe285aef2817ef2515d88a13e3b9ab47c6bd06b476fdc3a74",
+        "unknowns": "92bc0d7c2c999096d4b8cab63601922ae3cc6de681d25d71ac3b8357fecdfb07"
+      },
+      "notes": "Counts all match result.json exactly (1009 lines, 8 roots, 3710 components, 146 distinct scripts, 3 unknowns; breakdown sums to 1009). Unity component-type counts in the contract match objects.jsonl exactly; PDSceneObject 197 matches the contract, PDPrefab 0. Cached-root crosscheck verified: 8/8 tuples (go, name, transform) match out/scene_roots.json exactly and cached root sizes sum to 1009. All 5 primary_sources_reused hashes verified against re-downloaded files. Quantitative claims verified: 1 LevelLevelSwitcher present, 1 MissingDecoration LevelSecretSolveBroadcaster, 0 AvatarDropArea. 'Zero scripts fora da tabela' verified against the attempt-time rules table. Cross-scene claim that this closes the 4 rooms L243-L245 predicted by 208 was not independently verified (depends on scenes 208-211).",
+      "scene": 212,
+      "scene_id": "T015/SCENE/212-2b85ebfca547bb9b",
+      "title": "Varrer cena 212: Level_HotelFamilyRoom_04_L245",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 355,
+          "gameplay_logic": 531,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        },
+        "components": 4448,
+        "distinct_scripts": 164,
+        "lines": 1193,
+        "roots": 91,
+        "unknowns": 2
+      },
+      "defects": [
+        {
+          "actual": "ui_infrastructure (Unity UI event system: EventSystem + StandaloneInputModule components; the rules table entry itself is wrong)",
+          "field": "objects.jsonl GO 'EventSystem' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and reclassify the GO; breakdown becomes auxiliary_data 353, gameplay_logic 532, ui_infrastructure 212, gameplay_ui 96 (with the PersistentDataManager fix below)",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "misclassified: the manager drives persistent-data gameplay behaviour; sibling PWC.PersistentData.PDSceneObject is gameplay_logic in the same table (232 occurrences in this scene)",
+          "field": "objects.jsonl GO 'PersistentDataManager' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entry PWC.PersistentData.PersistentDataManager to gameplay_logic and reclassify the GO",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "Only TweenSpriteColorSetter is auxiliary_data in the records. TweenWaterColorSetter (1 GO: DropArea) and LitDynamicLightRefresher (4 GOs) are recorded as gameplay_logic both in the rules table (commit e501f94b75fb, which added these 4 scripts, and on main) and in the GO classifications in objects.jsonl. The narrative's claimed auxiliary_data decision for these 2 scripts appears nowhere in the durable records.",
+          "field": "result.json classification_method_detail (new-script decisions)",
+          "fix": "Reconcile the narrative with the table: either correct classification_method_detail (and the attempt note, which repeats the same claim) to record TweenWaterColorSetter and LitDynamicLightRefresher as gameplay_logic, or, if auxiliary_data was the real decision, correct the table entries and re-run classification and re-emit objects.jsonl/result.json",
+          "recorded": "'4 scripts novos (Game.Level.TweenSpriteColorSetter, Game.Level.TweenWaterColorSetter, PWC.LightSystem.LitDynamicLightRefresher como auxiliary_data; PWC.Level.LevelWardrobeShelfSwitcher como gameplay_logic)'"
+        },
+        {
+          "actual": "no entry for Level_Suite_L211 / L211 in the 65-building file",
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Add the hotel building/scene entry to out/recon/building_scenes.json",
+          "recorded": "no entry claimed (none present)"
+        },
+        {
+          "actual": "none of these 5 files exist on main b7edd371 (verified individually via API); their SHAs cannot be verified from the repo",
+          "field": "provenance: cited source files",
+          "fix": "Restore the cited files to the repo or re-point the provenance to files actually present in the repo and re-record verified SHAs",
+          "recorded": "input_refs cite out/navigation-map/scenes.json, assets/base.apk; contract cites container assets/split_UnityDataAssetPack.apk and base_script_metadata out/scene-extract/base/globalgamemanagers.assets"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "8672d9ec815f6a5eb7e597d1110a4d73b3a58e41a2038615c93b9080a6e3ca45",
+        "objects": "c49a56637cec4b748f325ef9b8cf1e27c77f13585ce55de00b6f72e3fd208fce",
+        "result": "a390d33150bf6645ba7eb20810e2717ad4797b509234918ccb099f818c7db06d",
+        "unknowns": "6b3d987ef95843ed42f1d3e5c25052dcc747fe2634f86dc936712fa705e2e369"
+      },
+      "notes": "Counts all match result.json exactly (1193 lines, 91 roots, 4448 components, 164 distinct scripts, 2 unknowns; breakdown sums to 1193). Unity component-type counts in the contract match objects.jsonl exactly; PDSceneObject 232 matches the contract, PDPrefab 0. Cached-root crosscheck verified: 91/91 tuples match out/scene_roots.json exactly and cached root sizes sum to 1193. All 5 primary_sources_reused hashes verified. Quantitative claims verified: 0 LevelLevelSwitcher, 0 secret components, 1 LevelWardrobeShelfSwitcher on Safe_P219 (gameplay_logic). Exactly the 4 claimed new scripts were absent from the attempt-time rules table. Note: the 5 GOs carrying TweenWaterColorSetter/LitDynamicLightRefresher also carry other gameplay_logic scripts (LevelEntity, LevelDoor, LevelWaterArea, PDSceneObject), so their GO-level gameplay_logic is explained by majority vote and does not by itself prove the script-level decision -- the contradiction is between the narrative and the rules-table entries.",
+      "scene": 213,
+      "scene_id": "T015/SCENE/213-8dc2c60dfea2fb24",
+      "title": "Varrer cena 213: Level_Suite_L211",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 135,
+          "gameplay_logic": 169,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        },
+        "components": 2227,
+        "distinct_scripts": 129,
+        "lines": 611,
+        "roots": 62,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "actual": "ui_infrastructure (Unity UI event system: EventSystem + StandaloneInputModule components; the rules table entry itself is wrong)",
+          "field": "objects.jsonl GO 'EventSystem' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and reclassify the GO; breakdown becomes auxiliary_data 133, gameplay_logic 170, ui_infrastructure 212, gameplay_ui 96 (with the PersistentDataManager fix below)",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "misclassified: the manager drives persistent-data gameplay behaviour; sibling PWC.PersistentData.PDSceneObject is gameplay_logic in the same table (78 occurrences in this scene)",
+          "field": "objects.jsonl GO 'PersistentDataManager' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entry PWC.PersistentData.PersistentDataManager to gameplay_logic and reclassify the GO",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "no entry for Level_HotelEntrance_L225 / L225 in the 65-building file",
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Add the hotel building/scene entry to out/recon/building_scenes.json",
+          "recorded": "no entry claimed (none present)"
+        },
+        {
+          "actual": "none of these 5 files exist on main b7edd371 (verified individually via API); their SHAs cannot be verified from the repo",
+          "field": "provenance: cited source files",
+          "fix": "Restore the cited files to the repo or re-point the provenance to files actually present in the repo and re-record verified SHAs",
+          "recorded": "input_refs cite out/navigation-map/scenes.json, assets/base.apk; contract cites container assets/split_UnityDataAssetPack.apk and base_script_metadata out/scene-extract/base/globalgamemanagers.assets"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "2715d4bd2d0b9265a0e1fda64d41106d4abb9d6000bbb6b8f18f7f2dfb8e3542",
+        "objects": "f31fe5f7f7b68b19f99bf877d8bbded4c286ee2b36af098a4315334e8ca58ab8",
+        "result": "a8590d55c24fedda1d49ef3aab45c935b567f084a77d772a99ffd653e6e99f03",
+        "unknowns": "e5fcb039c4f60398926286def899a2c7d2bb0652a8bc02b6b034121ec41d9c59"
+      },
+      "notes": "Counts all match result.json exactly (611 lines, 62 roots, 2227 components, 129 distinct scripts, 3 unknowns; breakdown sums to 611). Unity component-type counts in the contract match objects.jsonl exactly; PDSceneObject 78 matches the contract, PDPrefab 0. Cached-root crosscheck verified: 62/62 tuples match out/scene_roots.json exactly and cached root sizes sum to 611. All 5 primary_sources_reused hashes verified. Quantitative claims verified: 2 LevelLevelSwitcher GOs, both literally named 'LevelSwitcher'; 4 TopiaryDropArea GOs each carrying LevelSecretSolveBroadcaster; 1 Secret_02 with broadcaster + LevelOnSecretSolvedEvent. 'Zero scripts fora da tabela' verified against both the attempt-time and the 210-214 rules tables. Minor imprecision (not counted as a defect): unknown U2's parenthetical lists 6 components of TopiaryDropArea but the GO actually carries 13 (it omits CShape, GameSoundPlayer, LevelDropAreaForceFlippedStateHandler, PDSceneObject); the 'extra-rules herdado da execucao de 213' claim is vacuous here (0 occurrences of the 4 scripts from 213 in this scene).",
+      "scene": 214,
+      "scene_id": "T015/SCENE/214-204ab897779bbcb2",
+      "title": "Varrer cena 214: Level_HotelEntrance_L225",
+      "verdict": "reject"
+    },
+    {
+      "counts_recounted": {
+        "classification_breakdown": {
+          "auxiliary_data": 283,
+          "gameplay_logic": 364,
+          "gameplay_ui": 98,
+          "ui_infrastructure": 211
+        },
+        "components": 3522,
+        "distinct_scripts": 142,
+        "lines": 956,
+        "roots": 49,
+        "unknowns": 3
+      },
+      "defects": [
+        {
+          "actual": "ui_infrastructure (Unity UI event system: EventSystem + StandaloneInputModule components; the rules table entry itself is wrong)",
+          "field": "objects.jsonl GO 'EventSystem' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and reclassify the GO; breakdown becomes auxiliary_data 281, gameplay_logic 365, ui_infrastructure 212, gameplay_ui 98 (with the PersistentDataManager fix below)",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "misclassified: the manager drives persistent-data gameplay behaviour; sibling PWC.PersistentData.PDSceneObject is gameplay_logic in the same table (200 occurrences in this scene)",
+          "field": "objects.jsonl GO 'PersistentDataManager' classification",
+          "fix": "Correct tools/data/t015_type_category_rules.json entry PWC.PersistentData.PersistentDataManager to gameplay_logic and reclassify the GO",
+          "recorded": "auxiliary_data"
+        },
+        {
+          "actual": "949 GOs carry no new script (7 distinct GOs carry the 5 new scripts: SitArea, DropAreaBell, Hotel_Key_Rack_L207 - Key secret, DropAreaCoffee, DropAreaCocktails, and two distinct GOs both named Pitcher_01_P67). 950 + 5 = 955, not 956; and 950 is wrong as an object count under either reading (pure-table GOs = 949; the author's script-count convention would need 951). The two Pitcher_01_P67 GOs were most likely counted once by name.",
+          "field": "result.json classification_method_detail arithmetic",
+          "fix": "Correct classification_method_detail to 949 objects by table + 7 objects carrying the 5 new scripts (or 951 + 5 if the script-count convention is kept -- state the convention explicitly)",
+          "recorded": "'956/956 objetos classificados: 950 pela tabela de voto majoritario, 5 scripts novos'"
+        },
+        {
+          "actual": "no entry for Level_HotelLobby_L207 / L207 in the 65-building file",
+          "field": "out/recon/building_scenes.json entry",
+          "fix": "Add the hotel building/scene entry to out/recon/building_scenes.json",
+          "recorded": "no entry claimed (none present)"
+        },
+        {
+          "actual": "none of these 5 files exist on main b7edd371 (verified individually via API); their SHAs cannot be verified from the repo",
+          "field": "provenance: cited source files",
+          "fix": "Restore the cited files to the repo or re-point the provenance to files actually present in the repo and re-record verified SHAs",
+          "recorded": "input_refs cite out/navigation-map/scenes.json, assets/base.apk; contract cites container assets/split_UnityDataAssetPack.apk and base_script_metadata out/scene-extract/base/globalgamemanagers.assets"
+        }
+      ],
+      "evidence_sha256": {
+        "contract": "a0feeae059be04ea377092b52b5ef8458fa698fc7aa8ae2a46d3ef7499071494",
+        "objects": "162d90cbe5bc902830d72643839713c0746d08e4dfb8f467490fd2d95f2e400b",
+        "result": "e5f74b259c756c8ca9d4337a68fa161b30d5e6458fc71dcf8fc572872cbe1e44",
+        "unknowns": "b2b6232e253c42ee392aa0df01459e6b01d618596865dbb7237dfdfc9e90de52"
+      },
+      "notes": "Counts all match result.json exactly (956 lines, 49 roots, 3522 components, 142 distinct scripts, 3 unknowns; breakdown sums to 956). Unity component-type counts in the contract match objects.jsonl exactly; PDSceneObject 200 matches the contract, PDPrefab 0. Cached-root crosscheck verified: 49/49 tuples match out/scene_roots.json exactly and cached root sizes sum to 956. All 5 primary_sources_reused hashes verified, including the rules-table hash 3256aadc... which is exactly the table at commit e501f94b75fb (current at this attempt's start). Quantitative claims verified: 3 LevelLevelSwitcher GOs named LevelSwitcher_Hotel_Entrance / _Hotel_Restaurant / _Hotel_PrivateBeach (the Entrance link to 214 Level_HotelEntrance_L225 is consistent by name); 3 secrets as described -- CEO_Secret with animation listener + 2 broadcasters + solved event, Hotel_Key_Rack_L207 - Key secret carrying LevelNewEventCounterHandler, TheBestForOutGests_Secret with listener + broadcaster. All 7 GOs carrying the 5 new scripts are classified gameplay_logic, consistent with the claimed manual decisions and with the main table entries for those scripts.",
+      "scene": 215,
+      "scene_id": "T015/SCENE/215-c6dfc66fdccca27e",
+      "title": "Varrer cena 215: Level_HotelLobby_L207",
+      "verdict": "reject"
+    }
+  ]
+}
