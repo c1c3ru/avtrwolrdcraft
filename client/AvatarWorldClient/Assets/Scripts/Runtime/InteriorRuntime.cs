@@ -27,6 +27,10 @@ namespace AvatarWorld.Runtime
         SaveStore _saves;
         PlayerState _state;
         readonly List<SpriteRenderer> _items = new List<SpriteRenderer>();
+        readonly Dictionary<int, SpriteRenderer> _renderers = new Dictionary<int, SpriteRenderer>();
+        readonly Dictionary<SpriteRenderer, SceneSpeakerState> _speakerRenderers = new Dictionary<SpriteRenderer, SceneSpeakerState>();
+        readonly List<SceneSpeakerState> _speakers = new List<SceneSpeakerState>();
+        SpriteRenderer _pressedSpeaker;
         SpriteRenderer _dragged;
         Vector3 _dragOffset;
         int _dragBaseOrder;
@@ -58,7 +62,6 @@ namespace AvatarWorld.Runtime
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
         SceneCAInstancesFile _caFile;
-        [Serializable] class MusicFile { public string track; public bool autoplay; }
         bool _musicChanged;
         string _musicBefore;
 
@@ -85,23 +88,51 @@ namespace AvatarWorld.Runtime
             PlaySceneMusic(key);
         }
 
-        // Plano §12: trilha da caixa de som da cena, so quando ela vem ligada no original; ao sair volta a anterior.
+        // Plano §12: caixas identificadas por indices de renderer exportados, sem procurar nomes no runtime.
         void PlaySceneMusic(string key)
         {
             var musicText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_music");
             if (musicText == null) return;
-            var music = JsonUtility.FromJson<MusicFile>(musicText.text);
+            var music = JsonUtility.FromJson<SceneMusicFile>(musicText.text);
+            _musicBefore = BackgroundMusic.CurrentTrack;
+            foreach (var data in music.speakers ?? new SceneSpeakerData[0])
+            {
+                var speaker = new SceneSpeakerState(data);
+                _speakers.Add(speaker);
+                foreach (int index in data.renderers ?? new int[0])
+                    if (_renderers.TryGetValue(index, out var renderer)) _speakerRenderers[renderer] = speaker;
+            }
+            if (_speakers.Count > 0) { SyncSpeakerMusic(); return; }
+            // Compatibilidade com os exports anteriores, sem controles por caixa.
             var track = SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay);
             if (track == null) return;
-            _musicBefore = BackgroundMusic.CurrentTrack;
-            _musicChanged = true;
             BackgroundMusic.Play(track);
+            _musicChanged = BackgroundMusic.CurrentTrack == track;
+        }
+
+        void SyncSpeakerMusic()
+        {
+            foreach (var speaker in _speakers)
+            {
+                if (string.IsNullOrEmpty(speaker.Track)) continue;
+                var track = "Sound/Music/" + speaker.Track;
+                BackgroundMusic.Play(track);
+                _musicChanged |= BackgroundMusic.CurrentTrack == track;
+                return;
+            }
+            // O cliente tem um canal global: sem caixas tocando, restaura o fundo anterior.
+            if (_musicChanged) RestoreMusic();
+        }
+
+        void RestoreMusic()
+        {
+            if (_musicBefore != null) BackgroundMusic.Play(_musicBefore); else BackgroundMusic.Stop();
         }
 
         void OnDestroy()
         {
             if (!_musicChanged) return;
-            if (_musicBefore != null) BackgroundMusic.Play(_musicBefore); else BackgroundMusic.Stop();
+            RestoreMusic();
         }
 
         /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já
@@ -162,6 +193,7 @@ namespace AvatarWorld.Runtime
                 sr.flipX = r.flipX != (r.sx < 0f);
                 sr.flipY = r.flipY != (r.sy < 0f);
                 sr.color = new Color(r.color[0], r.color[1], r.color[2], r.color[3]);
+                _renderers[index] = sr;
                 _topRank = Mathf.Max(_topRank, r.rank);
                 if (itemIndices.Contains(index)) _items.Add(sr);
             }
@@ -293,12 +325,18 @@ namespace AvatarWorld.Runtime
         void Update()
         {
             UpdateWalk();
-            if (_camera == null || !TryPointer(out bool down, out bool up, out bool held, out Vector2 pos)) { _pressing = false; EndDrag(); return; }
-            if (down && !RectTransformUtility.RectangleContainsScreenPoint(_backRect, pos, null))
+            if (_camera == null || !TryPointer(out bool down, out bool up, out bool held, out Vector2 pos)) { _pressing = false; _pressedSpeaker = null; EndDrag(); return; }
+            if (down && !RectTransformUtility.RectangleContainsScreenPoint(_backRect, pos, null) && !PointerOverUi(pos))
             {
                 _pressing = true; _lastPos = _downPos = pos; _downTime = Time.unscaledTime; _moved = false;
                 var world = ToWorld(pos);
                 _dragged = PickItem(world);
+                _pressedSpeaker = PickSpeaker(world);
+                if (_pressedSpeaker != null && _dragged != null && _pressedSpeaker != _dragged)
+                {
+                    if (_pressedSpeaker.sortingOrder > _dragged.sortingOrder) _dragged = null;
+                    else _pressedSpeaker = null;
+                }
                 if (_dragged != null)
                 {
                     UiSound.PlayClick();
@@ -316,7 +354,7 @@ namespace AvatarWorld.Runtime
                     p.z = 0f;
                     _dragged.transform.position = p;
                 }
-                else
+                else if (_pressedSpeaker == null || _moved)
                 {
                     float unitsPerPixel = _camera.orthographicSize * 2f / Screen.height;
                     var p = _camera.transform.position;
@@ -327,13 +365,42 @@ namespace AvatarWorld.Runtime
             }
             if (up)
             {
-                if (_pressing && _dragged == null && !_moved && Time.unscaledTime - _downTime < 0.45f) WalkTo(ToWorld(pos).x);
+                if ((pos - _downPos).sqrMagnitude > 24f * 24f) _moved = true;
+                if (_pressing && !_moved && Time.unscaledTime - _downTime < 0.45f)
+                {
+                    if (_pressedSpeaker != null && PickSpeaker(ToWorld(pos)) == _pressedSpeaker)
+                    {
+                        UiSound.PlayClick();
+                        _speakerRenderers[_pressedSpeaker].Toggle();
+                        SyncSpeakerMusic();
+                    }
+                    else if (_pressedSpeaker == null && _dragged == null) WalkTo(ToWorld(pos).x);
+                }
                 EndDrag();
+                _pressedSpeaker = null;
                 _pressing = false;
             }
         }
 
         Vector3 ToWorld(Vector2 screen) => _camera.ScreenToWorldPoint(new Vector3(screen.x, screen.y, -_camera.transform.position.z));
+
+        static bool PointerOverUi(Vector2 position)
+        {
+            var system = UnityEngine.EventSystems.EventSystem.current;
+            if (system == null) return false;
+            var hits = new List<UnityEngine.EventSystems.RaycastResult>();
+            system.RaycastAll(new UnityEngine.EventSystems.PointerEventData(system) { position = position }, hits);
+            return hits.Exists(hit => hit.gameObject.GetComponent<RectTransform>() != null);
+        }
+
+        SpriteRenderer PickSpeaker(Vector3 world)
+        {
+            SpriteRenderer best = null;
+            foreach (var renderer in _speakerRenderers.Keys)
+                if (renderer != null && renderer.sprite != null && renderer.bounds.Contains(new Vector3(world.x, world.y, renderer.bounds.center.z)) &&
+                    (best == null || renderer.sortingOrder > best.sortingOrder)) best = renderer;
+            return best;
+        }
 
         // Item arrastavel mais a frente (maior sortingOrder) sob o ponto.
         SpriteRenderer PickItem(Vector3 world)
@@ -389,6 +456,7 @@ namespace AvatarWorld.Runtime
             var touch = UnityEngine.InputSystem.Touchscreen.current?.primaryTouch;
             if (touch != null && (touch.press.isPressed || touch.press.wasReleasedThisFrame))
             {
+                if (touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Canceled) return false;
                 down = touch.press.wasPressedThisFrame; up = touch.press.wasReleasedThisFrame;
                 held = touch.press.isPressed; position = touch.position.ReadValue();
                 return true;
@@ -405,6 +473,7 @@ namespace AvatarWorld.Runtime
             if (Input.touchCount > 0)
             {
                 var t = Input.GetTouch(0);
+                if (t.phase == TouchPhase.Canceled) return false;
                 down = t.phase == TouchPhase.Began;
                 up = t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled;
                 held = !up; position = t.position;
