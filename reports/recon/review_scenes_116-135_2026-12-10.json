@@ -1,0 +1,1063 @@
+{
+ "batch": "T015 review 116-135",
+ "date": "2026-12-10",
+ "base_head": "208cb198",
+ "base_revision": 1536,
+ "method": "Independent review via GitHub API only (no clone, no repo code execution). Per scene: SHA-256 of the 4 evidence files checked by download against evidence_refs; objects.jsonl recount (lines and classification) against result.json; roots, components and unknowns checked; citations and provenance hashes verified. Coordinator independently re-downloaded all 20 objects.jsonl + unknowns.jsonl + result.json + scene-contract.json, re-checked all SHAs and recounted lines/roots/components/scripts/unknowns/breakdown with no divergence from the reviewers.",
+ "summary": {
+  "approved": 0,
+  "rejected": 20
+ },
+ "verdicts": [
+  {
+   "actor": "muse-api-review-116",
+   "counts": {
+    "components": 4176,
+    "lines": 973,
+    "roots": 168,
+    "scripts": 183,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem (game_object_path_id 418) classificado como auxiliary_data com rationale 'Transform', embora contenha UnityEngine.EventSystems.EventSystem e StandaloneInputModule; a classificacao correta e ui_infrastructure. O breakdown por gameobject fica falso em 1 objeto (auxiliary_data 208 deveria ser 207; ui_infrastructure 253 deveria ser 254).",
+     "fix": "Reclassificar o GameObject EventSystem (id 418) para ui_infrastructure em objects.jsonl, scene-contract.json e result.json, e recalcular os breakdowns.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json cita out/navigation-map/scenes.json e out/navigation-map/navigation.json como primary_sources_reused e input_refs_verified, mas ambos retornam 404 no repo no HEAD 208cb198006018b495f25f12ad161e516a5c1777; a citacao e falsa.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json (e de scene-contract.json) ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json lista assets/base.apk em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07), mas o arquivo retorna 404 no repo no HEAD 208cb198; a verificacao alegada nao e reproduzivel.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json aponta como fonte o container assets/split_UnityDataAssetPack.apk (member assets/bin/Data/datapack.unity3d, payload level116) e base_script_metadata out/scene-extract/base/globalgamemanagers.assets; ambos retornam 404 no repo no HEAD 208cb198, de modo que a proveniencia do payload serializado nao pode ser verificada a partir do repo.",
+     "fix": "Remover/qualificar as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Nao ha entrada para Level_StudiosStreet_L120 em out/recon/building_scenes.json (o arquivo existe e lista 65 buildings, nenhum deles esta cena), logo nao ha reconciliacao building<->cena para a 116.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar explicitamente que a cena nao e coberta por esse indice.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "prefab_inventory.scene_authors soma 27 instancias (Level_StudiosStreet_L120: 24, Level_Mall_F3_L10: 3) contra instances 31; 4 instancias de prefab ficam sem autor atribuido.",
+     "fix": "Reconciliar prefab_inventory: atribuir autor as 4 instancias restantes ou corrigir instances para 27.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 116,
+   "scene_id": "T015/SCENE/116-a3c36674f29d77d5",
+   "scene_name": "Level_StudiosStreet_L120",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/116-a3c36674f29d77d5"
+  },
+  {
+   "actor": "muse-api-review-117",
+   "counts": {
+    "components": 3513,
+    "lines": 934,
+    "roots": 98,
+    "scripts": 154,
+    "unknowns": 4
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform', embora contenha UnityEngine.EventSystems.EventSystem e StandaloneInputModule; a classificacao correta e ui_infrastructure. O breakdown por gameobject fica falso em 1 objeto (auxiliary_data 312 deveria ser 311; ui_infrastructure 253 deveria ser 254).",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure em objects.jsonl, scene-contract.json e result.json, e recalcular os breakdowns.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json cita out/navigation-map/scenes.json e out/navigation-map/navigation.json como primary_sources_reused e input_refs_verified, mas ambos retornam 404 no repo no HEAD 208cb198006018b495f25f12ad161e516a5c1777; a citacao e falsa.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json (e de scene-contract.json) ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json lista assets/base.apk em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07), mas o arquivo retorna 404 no repo no HEAD 208cb198; a verificacao alegada nao e reproduzivel.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json aponta como fonte o container assets/split_UnityDataAssetPack.apk (member assets/bin/Data/datapack.unity3d, payload level117) e base_script_metadata out/scene-extract/base/globalgamemanagers.assets; ambos retornam 404 no repo no HEAD 208cb198, de modo que a proveniencia do payload serializado nao pode ser verificada a partir do repo.",
+     "fix": "Remover/qualificar as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Nao ha entrada para Level_StarsBoulevard_L123 em out/recon/building_scenes.json (o arquivo existe e lista 65 buildings, nenhum deles esta cena), logo nao ha reconciliacao building<->cena para a 117.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar explicitamente que a cena nao e coberta por esse indice.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "prefab_inventory.scene_authors soma 2 instancias (Level_StarsBoulevard_L123: 2) contra instances 3; 1 instancia de prefab fica sem autor atribuido.",
+     "fix": "Reconciliar prefab_inventory: atribuir autor a instancia restante ou corrigir instances para 2.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 117,
+   "scene_id": "T015/SCENE/117-e478710654abf19e",
+   "scene_name": "Level_StarsBoulevard_L123",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/117-e478710654abf19e"
+  },
+  {
+   "actor": "muse-api-review-118",
+   "counts": {
+    "components": 2718,
+    "lines": 716,
+    "roots": 36,
+    "scripts": 129,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform', embora contenha UnityEngine.EventSystems.EventSystem e StandaloneInputModule; a classificacao correta e ui_infrastructure. O breakdown por gameobject fica falso em 1 objeto (auxiliary_data 92 deveria ser 91; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure em objects.jsonl, scene-contract.json e result.json, e recalcular os breakdowns.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json cita out/navigation-map/scenes.json e out/navigation-map/navigation.json como primary_sources_reused e input_refs_verified, mas ambos retornam 404 no repo no HEAD 208cb198006018b495f25f12ad161e516a5c1777; a citacao e falsa.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json (e de scene-contract.json) ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json lista assets/base.apk em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07), mas o arquivo retorna 404 no repo no HEAD 208cb198; a verificacao alegada nao e reproduzivel.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json aponta como fonte o container assets/split_UnityDataAssetPack.apk (member assets/bin/Data/datapack.unity3d, payload level118) e base_script_metadata out/scene-extract/base/globalgamemanagers.assets; ambos retornam 404 no repo no HEAD 208cb198, de modo que a proveniencia do payload serializado nao pode ser verificada a partir do repo.",
+     "fix": "Remover/qualificar as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Nao ha entrada para Level_AptHM_F0_L129 em out/recon/building_scenes.json (o arquivo existe e lista 65 buildings, nenhum deles esta cena), logo nao ha reconciliacao building<->cena para a 118.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar explicitamente que a cena nao e coberta por esse indice.",
+     "type": "missing_building_scenes_entry"
+    }
+   ],
+   "scene": 118,
+   "scene_id": "T015/SCENE/118-9ec64835da51dfae",
+   "scene_name": "Level_AptHM_F0_L129",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/118-9ec64835da51dfae"
+  },
+  {
+   "actor": "muse-api-review-119",
+   "counts": {
+    "components": 3230,
+    "lines": 799,
+    "roots": 48,
+    "scripts": 131,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform', embora contenha UnityEngine.EventSystems.EventSystem e StandaloneInputModule; a classificacao correta e ui_infrastructure. O breakdown por gameobject fica falso em 1 objeto (auxiliary_data 106 deveria ser 105; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure em objects.jsonl, scene-contract.json e result.json, e recalcular os breakdowns.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json cita out/navigation-map/scenes.json e out/navigation-map/navigation.json como primary_sources_reused e input_refs_verified, mas ambos retornam 404 no repo no HEAD 208cb198006018b495f25f12ad161e516a5c1777; a citacao e falsa.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json (e de scene-contract.json) ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json lista assets/base.apk em input_refs_verified (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07), mas o arquivo retorna 404 no repo no HEAD 208cb198; a verificacao alegada nao e reproduzivel.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json aponta como fonte o container assets/split_UnityDataAssetPack.apk (member assets/bin/Data/datapack.unity3d, payload level119) e base_script_metadata out/scene-extract/base/globalgamemanagers.assets; ambos retornam 404 no repo no HEAD 208cb198, de modo que a proveniencia do payload serializado nao pode ser verificada a partir do repo.",
+     "fix": "Remover/qualificar as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Nao ha entrada para Level_AptHM_F1_L130 em out/recon/building_scenes.json (o arquivo existe e lista 65 buildings, nenhum deles esta cena), logo nao ha reconciliacao building<->cena para a 119.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar explicitamente que a cena nao e coberta por esse indice.",
+     "type": "missing_building_scenes_entry"
+    }
+   ],
+   "scene": 119,
+   "scene_id": "T015/SCENE/119-7b2050de29d62304",
+   "scene_name": "Level_AptHM_F1_L130",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/119-7b2050de29d62304"
+  },
+  {
+   "actor": "muse-api-review-120",
+   "counts": {
+    "components": 3226,
+    "lines": 796,
+    "roots": 46,
+    "scripts": 130,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem (path_id 310) classificado como auxiliary_data com rationale \"Transform\", quando deve ser ui_infrastructure (possui MonoBehaviours UnityEngine.EventSystems.EventSystem e StandaloneInputModule). A classificacao errada contamina o classification_breakdown (auxiliary_data 103 inclui o EventSystem; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Corrigir a classificacao do GameObject EventSystem para ui_infrastructure e recalcular o classification_breakdown em objects.jsonl, result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json (primary_sources_reused e input_refs_verified) e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fontes verificadas/reutilizadas, mas ambos retornam 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json e scene-contract.json (ou republicar os arquivos no repo e re-verificar os hashes).",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json listam assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) em input_refs_verified, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a assets/base.apk de input_refs_verified (ou republicar o arquivo e re-verificar o hash).",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como container de origem do payload level120, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao ao container assets/split_UnityDataAssetPack.apk ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) como base_script_metadata, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a out/scene-extract/base/globalgamemanagers.assets ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    }
+   ],
+   "scene": 120,
+   "scene_id": "T015/SCENE/120-6f5fda231fa95c7f",
+   "scene_name": "Level_AptHM_F3_L132",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/120-6f5fda231fa95c7f"
+  },
+  {
+   "actor": "muse-api-review-121",
+   "counts": {
+    "components": 3137,
+    "lines": 782,
+    "roots": 57,
+    "scripts": 130,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem (path_id 300) classificado como auxiliary_data com rationale \"Transform\", quando deve ser ui_infrastructure (possui MonoBehaviours UnityEngine.EventSystems.EventSystem e StandaloneInputModule). A classificacao errada contamina o classification_breakdown (auxiliary_data 82 inclui o EventSystem; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Corrigir a classificacao do GameObject EventSystem para ui_infrastructure e recalcular o classification_breakdown em objects.jsonl, result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json (primary_sources_reused e input_refs_verified) e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fontes verificadas/reutilizadas, mas ambos retornam 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json e scene-contract.json (ou republicar os arquivos no repo e re-verificar os hashes).",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json listam assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) em input_refs_verified, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a assets/base.apk de input_refs_verified (ou republicar o arquivo e re-verificar o hash).",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como container de origem do payload level121, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao ao container assets/split_UnityDataAssetPack.apk ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) como base_script_metadata, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a out/scene-extract/base/globalgamemanagers.assets ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    }
+   ],
+   "scene": 121,
+   "scene_id": "T015/SCENE/121-f9f5ce7c6a60659d",
+   "scene_name": "Level_AptHM_F4_L133",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/121-f9f5ce7c6a60659d"
+  },
+  {
+   "actor": "muse-api-review-122",
+   "counts": {
+    "components": 1993,
+    "lines": 561,
+    "roots": 24,
+    "scripts": 120,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale \"Transform\", quando deve ser ui_infrastructure (possui MonoBehaviours UnityEngine.EventSystems.EventSystem e StandaloneInputModule). A classificacao errada contamina o classification_breakdown (auxiliary_data 51 inclui o EventSystem; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Corrigir a classificacao do GameObject EventSystem para ui_infrastructure e recalcular o classification_breakdown em objects.jsonl, result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json (primary_sources_reused e input_refs_verified) e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fontes verificadas/reutilizadas, mas ambos retornam 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json e scene-contract.json (ou republicar os arquivos no repo e re-verificar os hashes).",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json listam assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) em input_refs_verified, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a assets/base.apk de input_refs_verified (ou republicar o arquivo e re-verificar o hash).",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como container de origem do payload level122, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao ao container assets/split_UnityDataAssetPack.apk ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) como base_script_metadata, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a out/scene-extract/base/globalgamemanagers.assets ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    }
+   ],
+   "scene": 122,
+   "scene_id": "T015/SCENE/122-90c37992e488f5bc",
+   "scene_name": "Level_AptHM_Shop_02_L142",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/122-90c37992e488f5bc"
+  },
+  {
+   "actor": "muse-api-review-123",
+   "counts": {
+    "components": 1989,
+    "lines": 560,
+    "roots": 23,
+    "scripts": 119,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale \"Transform\", quando deve ser ui_infrastructure (possui MonoBehaviours UnityEngine.EventSystems.EventSystem e StandaloneInputModule). A classificacao errada contamina o classification_breakdown (auxiliary_data 51 inclui o EventSystem; ui_infrastructure 324 deveria ser 325).",
+     "fix": "Corrigir a classificacao do GameObject EventSystem para ui_infrastructure e recalcular o classification_breakdown em objects.jsonl, result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json (primary_sources_reused e input_refs_verified) e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) e out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fontes verificadas/reutilizadas, mas ambos retornam 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json e out/navigation-map/navigation.json de result.json e scene-contract.json (ou republicar os arquivos no repo e re-verificar os hashes).",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json listam assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07) em input_refs_verified, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a assets/base.apk de input_refs_verified (ou republicar o arquivo e re-verificar o hash).",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como container de origem do payload level123, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao ao container assets/split_UnityDataAssetPack.apk ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253) como base_script_metadata, mas o arquivo retorna 404 na main HEAD 208cb198006018b495f25f12ad161e516a5c1777.",
+     "fix": "Remover a citacao a out/scene-extract/base/globalgamemanagers.assets ou republicar o arquivo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    }
+   ],
+   "scene": 123,
+   "scene_id": "T015/SCENE/123-447225839bfee986",
+   "scene_name": "Level_AptHM_Shop_03_L143",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/123-447225839bfee986"
+  },
+  {
+   "actor": "muse-api-review-124",
+   "counts": {
+    "components": 4337,
+    "lines": 1010,
+    "roots": 142,
+    "scripts": 158,
+    "unknowns": 4
+   },
+   "defects": [
+    {
+     "detail": "Citação falsa: out/navigation-map/scenes.json e out/navigation-map/navigation.json constam em primary_sources_reused (result.json e scene-contract.json) com hashes declarados, mas ambos retornam 404 na main HEAD 208cb198.",
+     "fix": "Remover as duas citações a out/navigation-map/* de primary_sources_reused ou republicar os arquivos no repo e revalidar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Citação falsa: assets/base.apk consta em input_refs_verified (result.json) com sha256 e bytes declarados, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.container aponta assets/split_UnityDataAssetPack.apk (sha256 66fd0e27...) como contêiner do payload level124, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.base_script_metadata aponta out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882...), mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Classificação errada: o GameObject EventSystem (path_id 428, com EventSystem + StandaloneInputModule) está classificado como auxiliary_data com rationale 'Transform'; EventSystem é infraestrutura de UI.",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure e ajustar o classification_breakdown.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "Sem entrada da cena em out/recon/building_scenes.json: o arquivo existe na main (254 buildings), mas não contém Level_CrystalJewelryStore_L106 nem level124.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar a ausência como divergência conhecida.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "Inconsistência de nome em scene_authors: scene-contract.json prefab_inventory.scene_authors usa a chave 'Level_Crystal_Jewelry_Store_L106' (com underscores), diferente do nome canônico da cena Level_CrystalJewelryStore_L106.",
+     "fix": "Usar o nome canônico Level_CrystalJewelryStore_L106 na chave de scene_authors.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 124,
+   "scene_id": "T015/SCENE/124-bb1d1df6288ae7dc",
+   "scene_name": "Level_CrystalJewelryStore_L106",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/124-bb1d1df6288ae7dc"
+  },
+  {
+   "actor": "muse-api-review-125",
+   "counts": {
+    "components": 3344,
+    "lines": 822,
+    "roots": 62,
+    "scripts": 182,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citação falsa: out/navigation-map/scenes.json e out/navigation-map/navigation.json constam em primary_sources_reused (result.json e scene-contract.json) com hashes declarados, mas ambos retornam 404 na main HEAD 208cb198.",
+     "fix": "Remover as duas citações a out/navigation-map/* de primary_sources_reused ou republicar os arquivos no repo e revalidar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Citação falsa: assets/base.apk consta em input_refs_verified (result.json) com sha256 e bytes declarados, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.container aponta assets/split_UnityDataAssetPack.apk (sha256 66fd0e27...) como contêiner do payload level125, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.base_script_metadata aponta out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882...), mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Classificação errada: o GameObject EventSystem (com EventSystem + StandaloneInputModule) está classificado como auxiliary_data com rationale 'Transform'; EventSystem é infraestrutura de UI.",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure e ajustar o classification_breakdown.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "Sem entrada da cena em out/recon/building_scenes.json: o arquivo existe na main (254 buildings), mas não contém Level_StadiumDressingRoom_L137 nem level125.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar a ausência como divergência conhecida.",
+     "type": "missing_building_scenes_entry"
+    }
+   ],
+   "scene": 125,
+   "scene_id": "T015/SCENE/125-a2b86dc79660b49a",
+   "scene_name": "Level_StadiumDressingRoom_L137",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/125-a2b86dc79660b49a"
+  },
+  {
+   "actor": "muse-api-review-126",
+   "counts": {
+    "components": 2275,
+    "lines": 599,
+    "roots": 78,
+    "scripts": 158,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citação falsa: out/navigation-map/scenes.json e out/navigation-map/navigation.json constam em primary_sources_reused (result.json e scene-contract.json) com hashes declarados, mas ambos retornam 404 na main HEAD 208cb198.",
+     "fix": "Remover as duas citações a out/navigation-map/* de primary_sources_reused ou republicar os arquivos no repo e revalidar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Citação falsa: assets/base.apk consta em input_refs_verified (result.json) com sha256 e bytes declarados, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.container aponta assets/split_UnityDataAssetPack.apk (sha256 66fd0e27...) como contêiner do payload level126, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.base_script_metadata aponta out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882...), mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Classificação errada: o GameObject EventSystem (com EventSystem + StandaloneInputModule) está classificado como auxiliary_data com rationale 'Transform'; EventSystem é infraestrutura de UI.",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure e ajustar o classification_breakdown.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "Sem entrada da cena em out/recon/building_scenes.json: o arquivo existe na main (254 buildings), mas não contém Level_Stadium_L135 nem level126.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar a ausência como divergência conhecida.",
+     "type": "missing_building_scenes_entry"
+    }
+   ],
+   "scene": 126,
+   "scene_id": "T015/SCENE/126-63ea5fed11c39d29",
+   "scene_name": "Level_Stadium_L135",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/126-63ea5fed11c39d29"
+  },
+  {
+   "actor": "muse-api-review-127",
+   "counts": {
+    "components": 5361,
+    "lines": 1280,
+    "roots": 182,
+    "scripts": 180,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citação falsa: out/navigation-map/scenes.json e out/navigation-map/navigation.json constam em primary_sources_reused (result.json e scene-contract.json) com hashes declarados, mas ambos retornam 404 na main HEAD 208cb198.",
+     "fix": "Remover as duas citações a out/navigation-map/* de primary_sources_reused ou republicar os arquivos no repo e revalidar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Citação falsa: assets/base.apk consta em input_refs_verified (result.json) com sha256 e bytes declarados, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover assets/base.apk de input_refs_verified ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.container aponta assets/split_UnityDataAssetPack.apk (sha256 66fd0e27...) como contêiner do payload level127, mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Citação falsa: scene-contract.json source.base_script_metadata aponta out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882...), mas o arquivo retorna 404 na main HEAD 208cb198.",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e revalidar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "Classificação errada: o GameObject EventSystem (com EventSystem + StandaloneInputModule) está classificado como auxiliary_data com rationale 'Transform'; EventSystem é infraestrutura de UI.",
+     "fix": "Reclassificar o GameObject EventSystem para ui_infrastructure e ajustar o classification_breakdown.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "Sem entrada da cena em out/recon/building_scenes.json: o arquivo existe na main (254 buildings), mas não contém Level_KPopStore_L126 nem level127.",
+     "fix": "Adicionar a entrada da cena em out/recon/building_scenes.json ou registrar a ausência como divergência conhecida.",
+     "type": "missing_building_scenes_entry"
+    }
+   ],
+   "scene": 127,
+   "scene_id": "T015/SCENE/127-0480c86ebe9ca326",
+   "scene_name": "Level_KPopStore_L126",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/127-0480c86ebe9ca326"
+  },
+  {
+   "actor": "muse-api-review-128",
+   "counts": {
+    "components": 2051,
+    "lines": 537,
+    "roots": 35,
+    "scripts": 128,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data (rationale 'Transform'); EventSystem é infraestrutura de UI e deve ser ui_infrastructure.",
+     "fix": "Corrigir a classificação do EventSystem para ui_infrastructure e ajustar classification_breakdown (auxiliary_data 48 -> 47, ui_infrastructure 255 -> 256) em result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404 via raw.githubusercontent).",
+     "fix": "Remover a citação a out/navigation-map/scenes.json de primary_sources_reused e de input_refs_verified, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a out/navigation-map/navigation.json de primary_sources_reused, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json input_refs_verified afirma ter verificado assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover assets/base.apk de input_refs_verified, ou republicar o arquivo no repo e re-verificar hash e tamanho.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json source.container cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como contêiner do payload level128, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404); a proveniência do payload não é verificável no repo.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json source.base_script_metadata cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "result.json acceptance_coverage afirma que 'BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena', mas os arquivos do navigation-map não existem no repo; a afirmação é falsa.",
+     "fix": "Reescrever acceptance_coverage sem afirmar corroboração pelo navigation-map, até que os arquivos existam e sejam verificáveis.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Não há entrada da cena (Level_Monument_L136 / level128) em out/recon/building_scenes.json (arquivo existe, 254 buildings, nenhuma ocorrência da cena).",
+     "fix": "Incluir a cena em building_scenes.json ou registrar explicitamente que a cena não é mapeada como building.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "Não foi possível reconciliar scene_authors: out/recon/scene_authors.json não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Publicar o arquivo de scene_authors no repo ou remover a expectativa de reconciliação.",
+     "type": "scene_authors_mismatch"
+    },
+    {
+     "detail": "Nenhum campo _provenance.reused_from_sha256 presente em scene-contract.json, result.json, objects.jsonl ou unknowns.jsonl; a reutilização do cache T042 é afirmada apenas via primary_sources_reused (o hash do scene-contract T042, eca8d57e..., foi conferido e confere).",
+     "fix": "Adicionar _provenance.reused_from_sha256 aos artefatos reutilizados do cache T042, ou documentar que primary_sources_reused é o mecanismo de proveniência adotado.",
+     "type": "missing_provenance_field"
+    }
+   ],
+   "scene": 128,
+   "scene_id": "T015/SCENE/128-324a38095ae758a7",
+   "scene_name": "Level_Monument_L136",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/128-324a38095ae758a7"
+  },
+  {
+   "actor": "muse-api-review-129",
+   "counts": {
+    "components": 3612,
+    "lines": 807,
+    "roots": 133,
+    "scripts": 207,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data (rationale 'Transform'); EventSystem é infraestrutura de UI e deve ser ui_infrastructure.",
+     "fix": "Corrigir a classificação do EventSystem para ui_infrastructure e ajustar classification_breakdown (auxiliary_data 140 -> 139, ui_infrastructure 253 -> 254) em result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404 via raw.githubusercontent).",
+     "fix": "Remover a citação a out/navigation-map/scenes.json de primary_sources_reused e de input_refs_verified, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a out/navigation-map/navigation.json de primary_sources_reused, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json input_refs_verified afirma ter verificado assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover assets/base.apk de input_refs_verified, ou republicar o arquivo no repo e re-verificar hash e tamanho.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json source.container cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como contêiner do payload level129, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404); a proveniência do payload não é verificável no repo.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json source.base_script_metadata cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "result.json acceptance_coverage afirma que 'BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena', mas os arquivos do navigation-map não existem no repo; a afirmação é falsa.",
+     "fix": "Reescrever acceptance_coverage sem afirmar corroboração pelo navigation-map, até que os arquivos existam e sejam verificáveis.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Não há entrada da cena (Level_Walkway_L128 / level129) em out/recon/building_scenes.json (arquivo existe, 254 buildings, nenhuma ocorrência da cena).",
+     "fix": "Incluir a cena em building_scenes.json ou registrar explicitamente que a cena não é mapeada como building.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "Não foi possível reconciliar scene_authors: out/recon/scene_authors.json não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Publicar o arquivo de scene_authors no repo ou remover a expectativa de reconciliação.",
+     "type": "scene_authors_mismatch"
+    },
+    {
+     "detail": "Nenhum campo _provenance.reused_from_sha256 presente nos 4 artefatos; a reutilização do cache T042 é afirmada apenas via primary_sources_reused (o hash do scene-contract T042, c7e61c24..., foi conferido e confere).",
+     "fix": "Adicionar _provenance.reused_from_sha256 aos artefatos reutilizados do cache T042, ou documentar que primary_sources_reused é o mecanismo de proveniência adotado.",
+     "type": "missing_provenance_field"
+    }
+   ],
+   "scene": 129,
+   "scene_id": "T015/SCENE/129-ade7ff409f326ed6",
+   "scene_name": "Level_Walkway_L128",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/129-ade7ff409f326ed6"
+  },
+  {
+   "actor": "muse-api-review-130",
+   "counts": {
+    "components": 3312,
+    "lines": 844,
+    "roots": 96,
+    "scripts": 187,
+    "unknowns": 4
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data (rationale 'Transform'); EventSystem é infraestrutura de UI e deve ser ui_infrastructure.",
+     "fix": "Corrigir a classificação do EventSystem para ui_infrastructure e ajustar classification_breakdown (auxiliary_data 202 -> 201, ui_infrastructure 253 -> 254) em result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404 via raw.githubusercontent).",
+     "fix": "Remover a citação a out/navigation-map/scenes.json de primary_sources_reused e de input_refs_verified, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a out/navigation-map/navigation.json de primary_sources_reused, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json input_refs_verified afirma ter verificado assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover assets/base.apk de input_refs_verified, ou republicar o arquivo no repo e re-verificar hash e tamanho.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json source.container cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como contêiner do payload level130, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404); a proveniência do payload não é verificável no repo.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json source.base_script_metadata cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "result.json acceptance_coverage afirma que 'BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena', mas os arquivos do navigation-map não existem no repo; a afirmação é falsa.",
+     "fix": "Reescrever acceptance_coverage sem afirmar corroboração pelo navigation-map, até que os arquivos existam e sejam verificáveis.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Não há entrada da cena (Level_Beach_L139 / level130) em out/recon/building_scenes.json (arquivo existe, 254 buildings, nenhuma ocorrência da cena).",
+     "fix": "Incluir a cena em building_scenes.json ou registrar explicitamente que a cena não é mapeada como building.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "Não foi possível reconciliar scene_authors: out/recon/scene_authors.json não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Publicar o arquivo de scene_authors no repo ou remover a expectativa de reconciliação.",
+     "type": "scene_authors_mismatch"
+    },
+    {
+     "detail": "Nenhum campo _provenance.reused_from_sha256 presente nos 4 artefatos; a reutilização do cache T042 é afirmada apenas via primary_sources_reused (o hash do scene-contract T042, 136f4d76..., foi conferido e confere).",
+     "fix": "Adicionar _provenance.reused_from_sha256 aos artefatos reutilizados do cache T042, ou documentar que primary_sources_reused é o mecanismo de proveniência adotado.",
+     "type": "missing_provenance_field"
+    }
+   ],
+   "scene": 130,
+   "scene_id": "T015/SCENE/130-74ed1bf2405a1169",
+   "scene_name": "Level_Beach_L139",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/130-74ed1bf2405a1169"
+  },
+  {
+   "actor": "muse-api-review-131",
+   "counts": {
+    "components": 3812,
+    "lines": 905,
+    "roots": 151,
+    "scripts": 158,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data (rationale 'Transform'); EventSystem é infraestrutura de UI e deve ser ui_infrastructure.",
+     "fix": "Corrigir a classificação do EventSystem para ui_infrastructure e ajustar classification_breakdown (auxiliary_data 214 -> 213, ui_infrastructure 263 -> 264) em result.json e scene-contract.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/scenes.json (sha256 2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404 via raw.githubusercontent).",
+     "fix": "Remover a citação a out/navigation-map/scenes.json de primary_sources_reused e de input_refs_verified, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json e scene-contract.json citam out/navigation-map/navigation.json (sha256 0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96) como fonte primária, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a out/navigation-map/navigation.json de primary_sources_reused, ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "result.json input_refs_verified afirma ter verificado assets/base.apk (sha256 c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07, 28991662 bytes), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover assets/base.apk de input_refs_verified, ou republicar o arquivo no repo e re-verificar hash e tamanho.",
+     "type": "nonexistent_base_apk_citation"
+    },
+    {
+     "detail": "scene-contract.json source.container cita assets/split_UnityDataAssetPack.apk (sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792) como contêiner do payload level131, mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404); a proveniência do payload não é verificável no repo.",
+     "fix": "Remover a citação ao contêiner ou republicar o APK no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "scene-contract.json source.base_script_metadata cita out/scene-extract/base/globalgamemanagers.assets (sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253), mas o arquivo não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Remover a citação a globalgamemanagers.assets ou republicar o arquivo no repo e re-verificar o hash.",
+     "type": "nonexistent_container_or_metadata_citation"
+    },
+    {
+     "detail": "result.json acceptance_coverage afirma que 'BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena', mas os arquivos do navigation-map não existem no repo; a afirmação é falsa.",
+     "fix": "Reescrever acceptance_coverage sem afirmar corroboração pelo navigation-map, até que os arquivos existam e sejam verificáveis.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "Não há entrada da cena (Level_MakeupStore_L140 / level131) em out/recon/building_scenes.json (arquivo existe, 254 buildings, nenhuma ocorrência da cena).",
+     "fix": "Incluir a cena em building_scenes.json ou registrar explicitamente que a cena não é mapeada como building.",
+     "type": "missing_building_scenes_entry"
+    },
+    {
+     "detail": "Não foi possível reconciliar scene_authors: out/recon/scene_authors.json não existe no repo no HEAD 208cb198 (HTTP 404).",
+     "fix": "Publicar o arquivo de scene_authors no repo ou remover a expectativa de reconciliação.",
+     "type": "scene_authors_mismatch"
+    },
+    {
+     "detail": "Nenhum campo _provenance.reused_from_sha256 presente nos 4 artefatos; a reutilização do cache T042 é afirmada apenas via primary_sources_reused (o hash do scene-contract T042, 64808ace..., foi conferido e confere).",
+     "fix": "Adicionar _provenance.reused_from_sha256 aos artefatos reutilizados do cache T042, ou documentar que primary_sources_reused é o mecanismo de proveniência adotado.",
+     "type": "missing_provenance_field"
+    }
+   ],
+   "scene": 131,
+   "scene_id": "T015/SCENE/131-bd01055b7ebae47c",
+   "scene_name": "Level_MakeupStore_L140",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/131-bd01055b7ebae47c"
+  },
+  {
+   "actor": "muse-api-review-132",
+   "counts": {
+    "components": 3609,
+    "lines": 838,
+    "roots": 175,
+    "scripts": 213,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citacoes falsas a arquivos inexistentes no repo no HEAD 208cb198 (HTTP 404 via API/raw): out/navigation-map/scenes.json e out/navigation-map/navigation.json, citados em primary_sources_reused/input_refs_verified com SHA-256; assets/base.apk e assets/split_UnityDataAssetPack.apk, citados como input_ref e como container do payload level132; out/scene-extract/base/globalgamemanagers.assets, citado como base_script_metadata com SHA-256. Os registros afirmam essas fontes como verificadas, mas elas nao existem no repo.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (e seus SHA-256) de scene-contract.json e result.json, ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "GameObject EventSystem (game_object_path_id 250, scripts UnityEngine.EventSystems.EventSystem e StandaloneInputModule) classificado como auxiliary_data com rationale 'Transform'; a classificacao correta e ui_infrastructure.",
+     "fix": "Corrigir a classificacao do EventSystem para ui_infrastructure em objects.jsonl e recalcular o classification_breakdown (auxiliary_data 161 -> 160, ui_infrastructure 254 -> 255) em scene-contract.json e result.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "prefab_inventory.scene_authors soma 60 (Level_Police_Station_L145 47, demais 13), mas instances/distinct_guid_count sao 68: 8 instancias de prefab sem atribuicao de autor, sem explicacao.",
+     "fix": "Reconciliar scene_authors com os 68 GUIDs distintos (atribuir os 8 faltantes ou registrar como autor desconhecido) em scene-contract.json.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 132,
+   "scene_id": "T015/SCENE/132-c13ac188ef973a12",
+   "scene_name": "Level_PoliceStation_L145",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/132-c13ac188ef973a12"
+  },
+  {
+   "actor": "muse-api-review-133",
+   "counts": {
+    "components": 3231,
+    "lines": 768,
+    "roots": 62,
+    "scripts": 176,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citacoes falsas a arquivos inexistentes no repo no HEAD 208cb198 (HTTP 404 via API/raw): out/navigation-map/scenes.json e out/navigation-map/navigation.json, citados em primary_sources_reused/input_refs_verified com SHA-256; assets/base.apk e assets/split_UnityDataAssetPack.apk, citados como input_ref e como container do payload level133; out/scene-extract/base/globalgamemanagers.assets, citado como base_script_metadata com SHA-256. Os registros afirmam essas fontes como verificadas, mas elas nao existem no repo.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (e seus SHA-256) de scene-contract.json e result.json, ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform'; a classificacao correta e ui_infrastructure.",
+     "fix": "Corrigir a classificacao do EventSystem para ui_infrastructure em objects.jsonl e recalcular o classification_breakdown (auxiliary_data 92 -> 91, ui_infrastructure 253 -> 254) em scene-contract.json e result.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "prefab_inventory.scene_authors soma 30 (Level_PostOffice_L146 26, demais 4), mas instances/distinct_guid_count sao 33: 3 instancias de prefab sem atribuicao de autor, sem explicacao.",
+     "fix": "Reconciliar scene_authors com os 33 GUIDs distintos (atribuir os 3 faltantes ou registrar como autor desconhecido) em scene-contract.json.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 133,
+   "scene_id": "T015/SCENE/133-5ac54e506e650aa7",
+   "scene_name": "Level_PostOffice_L146",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/133-5ac54e506e650aa7"
+  },
+  {
+   "actor": "muse-api-review-134",
+   "counts": {
+    "components": 5002,
+    "lines": 1050,
+    "roots": 172,
+    "scripts": 186,
+    "unknowns": 3
+   },
+   "defects": [
+    {
+     "detail": "Citacoes falsas a arquivos inexistentes no repo no HEAD 208cb198 (HTTP 404 via API/raw): out/navigation-map/scenes.json e out/navigation-map/navigation.json, citados em primary_sources_reused/input_refs_verified com SHA-256; assets/base.apk e assets/split_UnityDataAssetPack.apk, citados como input_ref e como container do payload level134; out/scene-extract/base/globalgamemanagers.assets, citado como base_script_metadata com SHA-256. Os registros afirmam essas fontes como verificadas, mas elas nao existem no repo.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (e seus SHA-256) de scene-contract.json e result.json, ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform'; a classificacao correta e ui_infrastructure.",
+     "fix": "Corrigir a classificacao do EventSystem para ui_infrastructure em objects.jsonl e recalcular o classification_breakdown (auxiliary_data 192 -> 191, ui_infrastructure 257 -> 258) em scene-contract.json e result.json.",
+     "type": "eventsystem_auxiliary_data"
+    },
+    {
+     "detail": "prefab_inventory.scene_authors soma 51 (Level_Bank_L148 48, demais 3), mas distinct_guid_count e 53: 2 GUIDs distintos sem atribuicao de autor, sem explicacao.",
+     "fix": "Reconciliar scene_authors com os 53 GUIDs distintos (atribuir os 2 faltantes ou registrar como autor desconhecido) em scene-contract.json.",
+     "type": "scene_authors_mismatch"
+    }
+   ],
+   "scene": 134,
+   "scene_id": "T015/SCENE/134-4c4c3e7c9dbe2bfe",
+   "scene_name": "Level_Bank_L148",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/134-4c4c3e7c9dbe2bfe"
+  },
+  {
+   "actor": "muse-api-review-135",
+   "counts": {
+    "components": 3162,
+    "lines": 772,
+    "roots": 134,
+    "scripts": 182,
+    "unknowns": 4
+   },
+   "defects": [
+    {
+     "detail": "Citacoes falsas a arquivos inexistentes no repo no HEAD 208cb198 (HTTP 404 via API/raw): out/navigation-map/scenes.json e out/navigation-map/navigation.json, citados em primary_sources_reused/input_refs_verified com SHA-256; assets/base.apk e assets/split_UnityDataAssetPack.apk, citados como input_ref e como container do payload level135; out/scene-extract/base/globalgamemanagers.assets, citado como base_script_metadata com SHA-256. Os registros afirmam essas fontes como verificadas, mas elas nao existem no repo.",
+     "fix": "Remover as citacoes a out/navigation-map/scenes.json, out/navigation-map/navigation.json, assets/base.apk, assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (e seus SHA-256) de scene-contract.json e result.json, ou republicar os arquivos no repo e re-verificar os hashes.",
+     "type": "nonexistent_navigation_map_citation"
+    },
+    {
+     "detail": "GameObject EventSystem classificado como auxiliary_data com rationale 'Transform'; a classificacao correta e ui_infrastructure.",
+     "fix": "Corrigir a classificacao do EventSystem para ui_infrastructure em objects.jsonl e recalcular o classification_breakdown (auxiliary_data 131 -> 130, ui_infrastructure 255 -> 256) em scene-contract.json e result.json.",
+     "type": "eventsystem_auxiliary_data"
+    }
+   ],
+   "scene": 135,
+   "scene_id": "T015/SCENE/135-fa93001743e0ea5b",
+   "scene_name": "Level_CourtHouse_L147",
+   "sha256_verified": {
+    "objects.jsonl": true,
+    "result.json": true,
+    "scene-contract.json": true,
+    "unknowns.jsonl": true
+   },
+   "verdict": "reject",
+   "id": "T015/SCENE/135-fa93001743e0ea5b"
+  }
+ ]
+}
