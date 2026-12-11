@@ -16,7 +16,9 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,15 +65,74 @@ def grade_dimension(dim: str, contract: dict) -> dict:
     return {"state": "unknown"}
 
 
-def update_state(path: Path, scenario: str, dim: str, state: str, note: str) -> dict:
-    data = json.loads(path.read_text()) if path.exists() else {}
-    entry = data.setdefault(scenario, {}).setdefault(dim, {"attempts": 0})
-    entry["state"] = state
-    entry["attempts"] = entry.get("attempts", 0) + 1
-    entry["last_note"] = note
-    entry["updated"] = datetime.datetime.now().isoformat(timespec="seconds")
+DIMENSIONS = ("D1", "D2", "D3", "D4", "D5", "D6")
+MAX_ATTEMPTS = 5
+
+
+def _read_state(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def _write_state(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent, delete=False
+        ) as handle:
+            temporary = Path(handle.name)
+            json.dump(data, handle, indent=1, ensure_ascii=False)
+            handle.write("\n")
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def _entry(data: dict, scenario: str, dim: str) -> dict:
+    if dim not in DIMENSIONS:
+        raise ValueError(f"dimensão inválida: {dim}")
+    entry = data.setdefault(scenario, {}).setdefault(dim, {})
+    if "attempt_log" not in entry:
+        # O harness antigo contava varreduras, não mudanças ou testes de TDD.
+        if "attempts" in entry:
+            entry["legacy_scan_count"] = entry["attempts"]
+        entry["attempt_log"] = []
+    entry["attempts"] = len(entry["attempt_log"])
+    return entry
+
+
+def _timestamp() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
+def _observe(data: dict, scenario: str, dim: str, state: str, note: str) -> None:
+    entry = _entry(data, scenario, dim)
+    entry.update(state=state, last_note=note, updated=_timestamp())
+
+
+def update_state(path: Path, scenario: str, dim: str, state: str, note: str) -> dict:
+    data = _read_state(path)
+    _observe(data, scenario, dim, state, note)
+    _write_state(path, data)
+    return data
+
+
+def record_attempt(path: Path, scenario: str, dim: str, failure: str, approach: str, evidence: str) -> dict:
+    details = {"failure": failure.strip(), "approach": approach.strip(), "evidence": evidence.strip()}
+    if not all(details.values()):
+        raise ValueError("falha, mudança de abordagem e evidência são obrigatórias")
+    data = _read_state(path)
+    entry = _entry(data, scenario, dim)
+    entry.setdefault("state", "unknown")
+    attempts = entry["attempt_log"]
+    if any(all(previous.get(k) == v for k, v in details.items()) for previous in attempts):
+        raise ValueError("tentativa já registrada")
+    if len(attempts) >= MAX_ATTEMPTS:
+        raise ValueError(f"{scenario}/{dim}: limite de {MAX_ATTEMPTS} tentativas; escale com o erro e duas hipóteses")
+    attempts.append({**details, "at": _timestamp()})
+    entry["attempts"] = len(attempts)
+    _write_state(path, data)
     return data
 
 
@@ -79,8 +140,14 @@ def _jload(p: Path):
     return json.loads(p.read_text()) if p.exists() else None
 
 
-def run(key: str) -> dict:
-    contract = json.loads((ROOT / f"reports/parity/scenarios/{key}.json").read_text())
+def _contract_path(key: str) -> Path:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", key):
+        raise ValueError("chave de cenário inválida")
+    return ROOT / "reports" / "parity" / "scenarios" / f"{key}.json"
+
+
+def run(key: str, *, persist: bool = True) -> dict:
+    contract = json.loads(_contract_path(key).read_text(encoding="utf-8"))
     problems = sc.validate(contract)
     if problems:
         sys.exit("contrato inválido:\n" + "\n".join(problems))
@@ -97,18 +164,45 @@ def run(key: str) -> dict:
         "D5": grade_dimension("D5", contract),
         "D6": grade_dimension("D6", contract),
     }
-    state_path = ROOT / "reports/parity/scenario_state.json"
-    for dim, r in results.items():
-        note = f"missing={r.get('missing')} extra={r.get('extra')}" if r["state"] != "unknown" else "sem comparador L1"
-        update_state(state_path, key, dim, r["state"], note)
+    if persist:
+        state_path = ROOT / "reports/parity/scenario_state.json"
+        data = _read_state(state_path)
+        for dim, r in results.items():
+            note = f"missing={r.get('missing')} extra={r.get('extra')}" if r["state"] != "unknown" else "sem comparador L1"
+            _observe(data, key, dim, r["state"], note)
+        _write_state(state_path, data)
     return results
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("scenario")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--no-write", action="store_true", help="exibe a medição sem alterar o checkpoint")
+    mode.add_argument("--record-attempt", choices=DIMENSIONS, metavar="DIM", help="registra uma tentativa real da dimensão")
+    ap.add_argument("--failure")
+    ap.add_argument("--approach")
+    ap.add_argument("--evidence")
     a = ap.parse_args(argv)
-    results = run(a.scenario)
+    try:
+        contract_path = _contract_path(a.scenario)
+    except ValueError as exc:
+        ap.error(str(exc))
+    if not contract_path.is_file():
+        ap.error("cenário sem contrato")
+    fields = (a.failure, a.approach, a.evidence)
+    if bool(a.record_attempt) != any(field is not None for field in fields):
+        ap.error("use --record-attempt junto a --failure, --approach e --evidence")
+    if a.record_attempt:
+        if not all(field and field.strip() for field in fields):
+            ap.error("--failure, --approach e --evidence são obrigatórios")
+        try:
+            state = record_attempt(ROOT / "reports/parity/scenario_state.json", a.scenario, a.record_attempt, *fields)
+        except ValueError as exc:
+            ap.error(str(exc))
+        results = state[a.scenario][a.record_attempt]
+    else:
+        results = run(a.scenario, persist=not a.no_write)
     print(json.dumps(results, indent=1, ensure_ascii=False))
     return 0
 
