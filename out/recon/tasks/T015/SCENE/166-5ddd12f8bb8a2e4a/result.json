@@ -28,12 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -65,7 +59,8 @@
     "gameplay_logic": 96,
     "auxiliary_data": 62,
     "ui_infrastructure": 288,
-    "gameplay_ui": 82
+    "gameplay_ui": 82,
+    "editor_only": 0
   },
   "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit* (regra canonica em _LIGHTSYSTEM_CLASSIFICATION_RULE.md): feature real sempre tem prioridade sobre Lit* incidental; Lit*/CShape/marcador puro sem feature = auxiliary_data. Estendido com managers reais sempre gameplay_logic (PWC.LightSystem.LightManager/LightArea, PWC.PersistentData.PersistentDataManager, PWC.BackgroundPlanet -- este ultimo verificado lendo a classe decompilada antes de classificar) e com infra de layout generica (PWC.GameUIElement, PWC.MultisizeItemGrid, DetachChildrenOnAwake) tratada como ui_infrastructure por nao ter script de feature proprio. Checagem de sanidade confirmou zero objetos auxiliary_data com script de feature escondido.",
   "finding": "Level_VetClinicLayout_MKR_L161 (build_index 166, Assets/Game/Towns/UGC/Scenes/): NAO e uma cena jogavel povoada como as anteriores desta serie -- e a cena-ferramenta do Level Maker (UGC) usada para o jogador customizar o layout da clinica veterinaria. Familia confirmada com evidencia propria: roots incluem LevelMakerManager/LevelMakerCamera/LevelMakerCanvas/LevelMakerObjectCustomizationMenuCanvas, e PWC.Level.Maker.LevelMakerManager aparece em exatamente 59/253 cenas do corpus (grep proprio), batendo exato com a familia 'Level Maker' ja catalogada. Zero PDPrefab (nao ha props posicionados, so o scaffold do editor). Achado principal, novo para esta serie: das 38 PDSceneObject.scene_guid proprios da cena, 17 (as que nao sao as constantes de template camera/background compartilhadas por ~200/253 cenas) aparecem em exatamente mais 1 outra cena do corpus inteiro -- sempre a mesma, level201 (Level_VetClinic_L212, a cena JOGAVEL real da clinica veterinaria, ainda pending nesta fila). Isso confirma que cada cena MKR do Level Maker e deliberadamente pareada por scene_guid 1:1 com sua cena jogavel correspondente, provavelmente para que customizacoes feitas no editor UGC persistam/sincronizem com a cena real. Sistema 'Secret'/Retro Hunt confirmado AUSENTE por grep (coerente com ser uma cena de ferramenta, nao de conteudo jogavel). Infraestrutura completa do LevelPhone (contatos, veiculos, app de entrega, achievements) presente, igual as cenas 'Level' comuns.",
@@ -79,7 +74,7 @@
     "scene_guid_check": "17 de 38 scene_guid proprios (excluindo constantes de template) aparecem em exatamente 1 outra cena cada, sempre level201 (Level_VetClinic_L212). As demais sao template (~200/253, ex. camera/BackgroundPlanet) ou unicas a esta cena (1/253)."
   },
   "paired_scene_not_yet_processed": "T015/SCENE/201-04cd949b127f4038 (Level_VetClinic_L212, build_index 201) estava pending no momento desta tarefa.",
-  "acceptance_coverage": "BuildSettings/navigation-map e conteudo corroboram estaticamente a cena; associacao do payload levelN ao indice e inferida pela convencao. Raizes, objetos, componentes e referencias locais foram reconciliados; nao prova runtime.",
+  "acceptance_coverage": "Associacao do payload level166 ao indice inferida pela convencao; out/recon/building_scenes.json nao contem entrada para esta cena (nenhum VetClinic, nenhum file level166); out/navigation-map/scenes.json nao existe no repositorio. Raizes, objetos, componentes e referencias locais foram reconciliados; nao prova runtime.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract (528/27/1860).",
     "Grepped the full 253-scene corpus to confirm PWC.Level.Maker.LevelMakerManager count (59/253) matches the already-catalogued Level Maker family.",
