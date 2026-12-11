@@ -56,6 +56,31 @@ está em `out/assets/` neste ambiente, que está vazio porque é ignorado pelo G
 "carro do avatar" aqui seria um carro de cenário reaproveitado (aproximação, não reconstrução) —
 ver pergunta feita ao usuário antes desta atualização.
 
+### Atualização 2026-12-11 (2): fonte completa obtida, carro-maker confirmado extraível
+
+O usuário baixou do Google Drive o split de conteúdo que faltava (`apk/split_UnityDataAssetPack.apk`,
+~1,5 GB, dentro de `apk/apk-20261211T141920Z-1-001.zip`). Dentro dele, `assets/bin/Data/datapack.unity3d`
+é um bundle UnityFS que contém o `resources.assets` **completo** (327 MB + 1,28 GB de `.resS`), com
+1.203.027 objetos — bem maior que o `data.unity3d` do `base.apk` (que só tinha 5642 objetos de
+bootstrap). Extraído com `tools/unityfs_extract.py` para uma pasta de trabalho isolada e carregado
+com UnityPy.
+
+Confirmado: as 265 entradas do índice de recursos sob `carsmaker/` e `avatarmaker/thumbs/car/`
+**todas resolvem** para objetos reais (nenhuma ausente) — 121 `Texture2D` + 121 `Sprite` (par
+textura/sprite de cada peça) + 10 `SpriteAtlas` (body_base, breed, car_charm, hood_ornament,
+hub_caps, roof_elements, seat, sticker_b, sticker_f, sticker_full) + 7 `GameObject`/4 `Mesh`
+(`carsmaker/breeds/cm01..04`, a carroceria em 3D) + 1 `TextAsset`
+(`cardefaultcategorycolors`) + 1 `MonoBehaviour`. Isso cobre body_base, car_charm, hub_caps,
+hood_ornament, roof_elements, seat (base/center/handle_b/handle_f/headrest), sticker_f, com
+variantes por pacote DLC (`_p232` Jeep, `_p235` RV, `_p246` Family Car).
+
+Pendente (próxima sessão): extrair os PNGs para `Resources/CarsMaker/`, montar o catálogo (nomes,
+pivots, categorias, flags de pacote) e então implementar o editor de carro em C#. A pasta de
+trabalho com o `resources.assets` extraído é temporária (fora do repo); refazer a extração a partir
+de `apk/apk-20261211T141920Z-1-001.zip` → `apk/split_UnityDataAssetPack.apk` →
+`assets/bin/Data/datapack.unity3d` com `tools/unityfs_extract.py --extract resources.assets
+resources.assets.resS --out <pasta>`.
+
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
