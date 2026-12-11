@@ -1,0 +1,1394 @@
+{
+  "batch": "T015 revisão independente 216–235",
+  "date": "2026-12-10",
+  "base_head": "f2bdd4d7",
+  "base_revision": 1636,
+  "result": {
+    "approved": 0,
+    "rejected": 20
+  },
+  "reviewers": [
+    "muse-api-review-216",
+    "muse-api-review-217",
+    "muse-api-review-218",
+    "muse-api-review-219",
+    "muse-api-review-220",
+    "muse-api-review-221",
+    "muse-api-review-222",
+    "muse-api-review-223",
+    "muse-api-review-224",
+    "muse-api-review-225",
+    "muse-api-review-226",
+    "muse-api-review-227",
+    "muse-api-review-228",
+    "muse-api-review-229",
+    "muse-api-review-230",
+    "muse-api-review-231",
+    "muse-api-review-232",
+    "muse-api-review-233",
+    "muse-api-review-234",
+    "muse-api-review-235"
+  ],
+  "verdicts": [
+    {
+      "scene": 216,
+      "task_id": "T015/SCENE/216-3598d4160a7641e5",
+      "title": "Level_HotelCoupleRoom_01_L214",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-216",
+      "counts_recounted": {
+        "lines": 921,
+        "roots": 8,
+        "components": 3366,
+        "distinct_scripts": 142,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 237,
+          "gameplay_logic": 378,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "3fdb7728766d2bdddea00ab6c8b84ad7ed48e018bdfc27a5482b05283cb3639c",
+        "contract": "5c8b3e2074cc1b399158397f7747971aca42c53f4aef41ff67c907c6a4d728e7",
+        "objects": "266a6a1d4bd2e0275ab8d8566fcb4eeaba18b3b91c873ff0da2ff16fad277380",
+        "unknowns": "6b3aa1159ba27aef366f733789e933b7e7a457e79d791754aac2f8b4d0e095ed"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem root GO classified auxiliary_data instead of ui_infrastructure",
+          "detail": "GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data with rationale 'no feature script'. Root cause is the rules table itself: UnityEngine.EventSystems.EventSystem -> auxiliary_data (purity 0.815, total_seen 243) and StandaloneInputModule -> auxiliary_data at HEAD.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager GO misclassified as auxiliary_data",
+          "detail": "GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager) classified auxiliary_data with rationale 'no feature script'. Rules table at HEAD: PWC.PersistentData.PersistentDataManager -> auxiliary_data (purity 0.866, total_seen 232).",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent source container assets/split_UnityDataAssetPack.apk",
+          "detail": "source.container.path = assets/split_UnityDataAssetPack.apk returns HTTP 404 at main HEAD f2bdd4d7; its claimed sha256 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792 is unverifiable, and so is the level216 payload sha256 39321a3e68b49fbb1e5f2f8cc7ed6ff78244ee93196607a1c14cea0a1adf2108 inside it.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent base_script_metadata out/scene-extract/base/globalgamemanagers.assets",
+          "detail": "Path returns HTTP 404 at main HEAD f2bdd4d7; claimed sha256 d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253 is unverifiable.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for this scene",
+          "detail": "building_scenes.json (sceneCount 254, 65 buildings) contains zero occurrences of 'HotelCoupleRoom', 'L214' or 'level216'; there is no Hotel building at all.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled",
+          "detail": "No scene_authors field in result.json, scene-contract.json or unknowns.jsonl (only prefab_instances_authored_in_scene: 0).",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale"
+        }
+      ],
+      "next_action": "Fix batch: (1) correct tools/data/t015_type_category_rules.json entries UnityEngine.EventSystems.EventSystem and UnityEngine.EventSystems.StandaloneInputModule to ui_infrastructure and PWC.PersistentData.PersistentDataManager to its correct category, then re-run classification for this scene (auxiliary_data 237 and ui_infrastructure 211 will shift); fix the misleading 'no feature script' rationale for these GOs; (2) remove or replace the citations of assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets in scene-contract.json with a verifiable in-repo source "
+    },
+    {
+      "scene": 217,
+      "task_id": "T015/SCENE/217-57a85cadb82174a6",
+      "title": "Level_HotelCoupleRoom_02_L240",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-217",
+      "counts_recounted": {
+        "lines": 922,
+        "roots": 8,
+        "components": 3379,
+        "distinct_scripts": 144,
+        "unknowns": 4,
+        "classification_breakdown": {
+          "auxiliary_data": 237,
+          "gameplay_logic": 379,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "9dd3e5c173f10fa03db890ee0b08fa4000a4f6ff0701c601b32eaad06481ff83",
+        "contract": "bb00c2d333ed878ef3595ceec1683ef73f25cd552239f542851a1f0e430fd488",
+        "objects": "c228f6609d1e228f09ea89b33a239c63c8327064884662e3dbbf7f9d73a24a3e",
+        "unknowns": "de6b76be9c56b1e3083ce6e268d04773c925a5fd869a078acdb7014c3cfe206a"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem root GO classified auxiliary_data instead of ui_infrastructure",
+          "detail": "GO 'EventSystem' classified auxiliary_data; rules table at HEAD maps UnityEngine.EventSystems.EventSystem and StandaloneInputModule to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager GO misclassified as auxiliary_data",
+          "detail": "GO 'PersistentDataManager' classified auxiliary_data; rules table at HEAD maps PWC.PersistentData.PersistentDataManager to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent source container assets/split_UnityDataAssetPack.apk",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed container sha256 66fd0e27... and level217 payload sha256 0229dacf99d13aefa8ed4ffa28f5d21632622dff0af66f9d80e115701657088f are unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent base_script_metadata out/scene-extract/base/globalgamemanagers.assets",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed sha256 d0252882... is unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for this scene",
+          "detail": "Zero occurrences of 'HotelCoupleRoom_02', 'L240' or 'level217' in building_scenes.json; no Hotel building at all.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled",
+          "detail": "No scene_authors field in result.json, scene-contract.json or unknowns.jsonl.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        }
+      ],
+      "next_action": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 217 entry to out/recon/building_scenes.json; (4) reconcile scene_authors. Then re-review."
+    },
+    {
+      "scene": 218,
+      "task_id": "T015/SCENE/218-02f6a7d658453ce3",
+      "title": "Level_HotelCoupleRoom_03_L241",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-218",
+      "counts_recounted": {
+        "lines": 922,
+        "roots": 110,
+        "components": 3372,
+        "distinct_scripts": 144,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 237,
+          "gameplay_logic": 379,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "46cca10650726532e92e283f83f9567b46f169c05038c641bdaffeba30556d02",
+        "contract": "3fe6d404f254ba408d27f4f656cf99c844db55bffcde08bba8446e4c9a74a668",
+        "objects": "32f93273a0027883c356547d749e1d71fda546e28967e48301bf117514e17f2e",
+        "unknowns": "3a6246d46986eb6072657637b99fda3736d78e2d7254df9bf5b2a6fa8828ad55"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem root GO classified auxiliary_data instead of ui_infrastructure",
+          "detail": "GO 'EventSystem' classified auxiliary_data; rules table at HEAD maps UnityEngine.EventSystems.EventSystem and StandaloneInputModule to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager GO misclassified as auxiliary_data",
+          "detail": "GO 'PersistentDataManager' classified auxiliary_data; rules table at HEAD maps PWC.PersistentData.PersistentDataManager to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent source container assets/split_UnityDataAssetPack.apk",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed container sha256 66fd0e27... and level218 payload sha256 c42f91e91e11422d3456975d27662d7bf20215899e8cbe9022f90e277fbd4f4e are unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent base_script_metadata out/scene-extract/base/globalgamemanagers.assets",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed sha256 d0252882... is unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for this scene",
+          "detail": "Zero occurrences of 'HotelCoupleRoom_03', 'L241' or 'level218' in building_scenes.json; no Hotel building at all.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled",
+          "detail": "No scene_authors field in result.json, scene-contract.json or unknowns.jsonl.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        }
+      ],
+      "next_action": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 218 entry to out/recon/building_scenes.json; (4) reconcile scene_authors. Then re-review."
+    },
+    {
+      "scene": 219,
+      "task_id": "T015/SCENE/219-f948d818b97e9a97",
+      "title": "Level_HotelCoupleRoom_04_L242",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-219",
+      "counts_recounted": {
+        "lines": 921,
+        "roots": 109,
+        "components": 3368,
+        "distinct_scripts": 143,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 236,
+          "gameplay_logic": 379,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "0d85dc9818f4c06cda1ec941e0481c81d3b2dbcc4fc4e8c8bfcce9b2cc89a30b",
+        "contract": "065fdf91e49b9eed62e76ff8aa2934449cd5678dda31c0480945e4d2171b07cc",
+        "objects": "5d04f441459cb9f224c1f29b2aba49f65d5225acfccff7fdc84edadbfd24c255",
+        "unknowns": "6a559557009cee1b98157370f985ea07bb2ec1f8679214077e247146b64718ab"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem root GO classified auxiliary_data instead of ui_infrastructure",
+          "detail": "GO 'EventSystem' classified auxiliary_data; rules table at HEAD maps UnityEngine.EventSystems.EventSystem and StandaloneInputModule to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager GO misclassified as auxiliary_data",
+          "detail": "GO 'PersistentDataManager' classified auxiliary_data; rules table at HEAD maps PWC.PersistentData.PersistentDataManager to auxiliary_data (same systemic root cause as 216).",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent source container assets/split_UnityDataAssetPack.apk",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed container sha256 66fd0e27... and level219 payload sha256 6ce602eb93c2aded8998d0281e67a0437f55a2991137c49e3db169bfe00a68cd are unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent base_script_metadata out/scene-extract/base/globalgamemanagers.assets",
+          "detail": "HTTP 404 at main HEAD f2bdd4d7; claimed sha256 d0252882... is unverifiable.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for this scene",
+          "detail": "Zero occurrences of 'HotelCoupleRoom_04', 'L242' or 'level219' in building_scenes.json; no Hotel building at all.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled",
+          "detail": "No scene_authors field in result.json, scene-contract.json or unknowns.jsonl.",
+          "fix": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile sc"
+        }
+      ],
+      "next_action": "Same fix batch as 216: (1) correct the EventSystem/StandaloneInputModule and PersistentDataManager rules-table entries and re-run classification; (2) remove/replace the nonexistent assets/split_UnityDataAssetPack.apk and out/scene-extract/base/globalgamemanagers.assets citations in scene-contract.json; (3) add the Hotel building / scene 219 entry to out/recon/building_scenes.json; (4) reconcile scene_authors. Then re-review."
+    },
+    {
+      "scene": 220,
+      "task_id": "T015/SCENE/220-478566403e3bc652",
+      "title": "Varrer cena 220: Level_HotelRooftopPool_L217",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-220",
+      "counts_recounted": {
+        "lines": 955,
+        "roots": 66,
+        "components": 3566,
+        "distinct_scripts": 154,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 334,
+          "gameplay_logic": 314,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "951ae2ba26cb778c900cf64690d8a2132c5c605682589e4fe3ea95fa852e14b5",
+        "contract": "7296ee23aa8f5b2d01bee121637fd06324a4c2fa23e354c10fe7ba5098d4d109",
+        "objects": "8edf336b8e03a239412d4cbfd07ca88cf01e2414e0a98a0983fe8766284b41b2",
+        "unknowns": "ba74b17cd65c831fec7bea6ef4e816856d1ff7701b202f433250f331f60d648e"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "Hash de proveniencia errado para tools/data/t015_type_category_rules.json: alegado 34505753...; medido em HEAD 75b6f23d.... O arquivo nao mudou desde o commit 007b1650 (2026-12-08, cenas 240-244), anterior a este attempt, e o hash alegado tambem nao bate com a versao anterior (7a1a6b25...). Nao e deriva legitima de versao: e hash errado.",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cita arquivos inexistentes no repo (verificado via API get_file_contents, erro 404): assets/split_UnityDataAssetPack.apk (container do payload level220) e out/scene-extract/base/globalgamemanagers.assets (base_script_metadata). Os SHAs de container/payload/metadata alegados no contrato sao, portanto, intraçaveis no repo.",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; tem componentes UnityEngine.EventSystems.EventSystem + StandaloneInputModule e deveria ser ui_infrastructure (defeito sistemico conhecido).",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager (PWC.PersistentData.PersistentDataManager) classificado como auxiliary_data (mal classificado, defeito sistemico conhecido).",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para a cena: 65 predios, nenhum Hotel/StarDustCity, nenhum file level220.",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors ausente em result.json e em scene-contract.json (nao reconciliado).",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        },
+        {
+          "code": "classification_method_detail_wrong",
+          "summary": "classification_method_detail com aritmetica imprecisa: alega '954 pela tabela, 1 script novo' (=955), mas o script novo (PWC.Level.LevelDropAreaEventOnAvatarAnimationHandler) ocorre em 3 GameObjects (DropAreaCocktails x3); a decomposicao correta por objeto e 952 pela tabela + 3 manuais = 955. Conta scripts como objetos.",
+          "detail": "",
+          "fix": "Recomputar e registrar o sha256 real da tabela de regras (75b6f23d... em HEAD) ou remover a alegacao; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets (ou registrar como fontes externas nao presentes no repo, sem SHA verificavel); reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; a"
+        }
+      ],
+      "next_action": "Incluir a cena 220 no lote final de correcoes com os 7 itens acima; recontagem de objetos/componentes/scripts nao precisa ser refeita (confere)."
+    },
+    {
+      "scene": 221,
+      "task_id": "T015/SCENE/221-83e0a6965a465ce1",
+      "title": "Varrer cena 221: Level_HotelHelipad_L221",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-221",
+      "counts_recounted": {
+        "lines": 570,
+        "roots": 46,
+        "components": 2065,
+        "distinct_scripts": 124,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 103,
+          "gameplay_logic": 160,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "d4c51238896635b501fb4e47afc6dc26c083f0da675a16368feb48bf7664eb6c",
+        "contract": "13f167c36f5d77fc1d236d7ec15fcd68c07b95b045d173e5bfe6b0fae95b96b1",
+        "objects": "c38be0299b807dc2083ccff727f63aba40ba28b2ee04454a4f46c7fea730676e",
+        "unknowns": "29748cc5406248f82f55a58fc3c84ec7dcb890436a7d7cf85b76700c2c9041c3"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "Hash de proveniencia errado para tools/data/t015_type_category_rules.json: alegado 34505753...; medido em HEAD 75b6f23d... (arquivo inalterado desde 2026-12-08; nao e deriva de versao).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cita arquivos inexistentes no repo (mesmos ja verificados 404 na cena 220): assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets. SHAs de container/payload/metadata intraçaveis no repo.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        },
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; tem UnityEngine.EventSystems.EventSystem + StandaloneInputModule e deveria ser ui_infrastructure.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager (PWC.PersistentData.PersistentDataManager) classificado como auxiliary_data (mal classificado).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para a cena (nenhum Hotel/StarDustCity entre os 65 predios).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors ausente em result.json e em scene-contract.json.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors."
+        }
+      ],
+      "next_action": "Incluir a cena 221 no lote final de correcoes com os 6 itens acima; contagens e classification_method_detail nao precisam de correcao (conferem)."
+    },
+    {
+      "scene": 222,
+      "task_id": "T015/SCENE/222-19fe82dbd8fe77fa",
+      "title": "Varrer cena 222: Level_HelicopterStardustCitySky_L227",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-222",
+      "counts_recounted": {
+        "lines": 752,
+        "roots": 15,
+        "components": 2280,
+        "distinct_scripts": 119,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 245,
+          "gameplay_logic": 201,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "7cdf4521cb0bcd77fc8b7069890545c45c62a9a64d6e43a6d94691d10378e369",
+        "contract": "427a9d7111b6c38fdc3f22db864443be079150405ae1a324296b173d3a13f46b",
+        "objects": "bf18b6a3b08116dc4437e9f552499c81294320bde2bd181855c351843917982a",
+        "unknowns": "d3f0e363ed645ee05a05a24780267bac55efed4cbe28ab1b2beca531dd42fe5c"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "Hash de proveniencia errado para tools/data/t015_type_category_rules.json: alegado 34505753...; medido em HEAD 75b6f23d... (arquivo inalterado desde 2026-12-08; nao e deriva de versao).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cita arquivos inexistentes no repo (mesmos ja verificados 404 na cena 220): assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets. SHAs de container/payload/metadata intraçaveis no repo.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; deveria ser ui_infrastructure.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager classificado como auxiliary_data (mal classificado).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para a cena (nenhum Hotel/StarDustCity entre os 65 predios).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors ausente em result.json e em scene-contract.json.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "switchers_count_wrong",
+          "summary": "classification_method_detail com aritmetica errada: alega '747 pela tabela, 5 scripts novos' (= 752), mas os 5 scripts ocorrem em 9 GameObjects (GameCameraSetOrthographicSize 1, LevelHelicopter 1, LevelHelicopterBackgroundSwitcher 1, LevelHelicopterCloudsSpawner 2, LevelLockAvatarDropAreaHandler 4); 747 + 9 = 756, nao 752. A decomposicao correta por objeto e 743 pela tabela + 9 manuais = 752.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "switchers_count_wrong",
+          "summary": "classification_method_detail contradiz a classificacao real: diz que os '3 helpers puramente visuais (camera, nuvens, fundo)' foram classificados como auxiliary_data, mas LevelHelicopterBackgroundSwitcher ('fundo', GO Backgrounds) esta classificado como gameplay_logic no objects.jsonl.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        },
+        {
+          "code": "finding_wrong",
+          "summary": "family_binding impreciso: cita 'HelicopterCloudsSpawner' e 'HelicopterBGCloudsSpawner' como raizes, mas ambos nao sao roots (parent_game_object_path_id 238).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 743 "
+        }
+      ],
+      "next_action": "Incluir a cena 222 no lote final de correcoes com os 9 itens acima; recontagem de objetos/componentes/scripts nao precisa ser refeita (confere)."
+    },
+    {
+      "scene": 223,
+      "task_id": "T015/SCENE/223-1356b78ff190df79",
+      "title": "Varrer cena 223: Level_HotelRestaurant_L223",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-223",
+      "counts_recounted": {
+        "lines": 1182,
+        "roots": 65,
+        "components": 4197,
+        "distinct_scripts": 142,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 450,
+          "gameplay_logic": 426,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "81c800a4b9ebd19b0af49a26105b77f1ae5a082ab328a725dbc86b90c49fec73",
+        "contract": "e6c522d248d550f051c94c6fbeb3a19ed5984eb6007163fb9a891638f1580a5a",
+        "objects": "0a9ec553eee75e3939886106c35443353ae310ce136b46c934bb6e8e683afc84",
+        "unknowns": "e8735b9223da19d2a37398cafbbdbdb9806ca2d15ccddd8ebb593280dd819145"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "Hash de proveniencia errado para tools/data/t015_type_category_rules.json: alegado 34505753...; medido em HEAD 75b6f23d... (arquivo inalterado desde 2026-12-08; nao e deriva de versao).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cita arquivos inexistentes no repo (mesmos ja verificados 404 na cena 220): assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets. SHAs de container/payload/metadata intraçaveis no repo.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; deveria ser ui_infrastructure.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager classificado como auxiliary_data (mal classificado).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para a cena (nenhum Hotel/StarDustCity entre os 65 predios).",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors ausente em result.json e em scene-contract.json.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        },
+        {
+          "code": "classification_method_detail_wrong",
+          "summary": "classification_method_detail com aritmetica errada: alega '1180 pela tabela, 2 scripts novos' (= 1182), mas os 2 scripts ocorrem em 6 GameObjects (LevelCASpawnerHelper 5, LevelPlayAnimationOnAreaAvatarsHandler 1); 1180 + 6 = 1186, nao 1182. A decomposicao correta por objeto e 1176 pela tabela + 6 manuais = 1182.",
+          "detail": "",
+          "fix": "Recomputar/registrar o sha256 real da tabela de regras; remover/corrigir as citacoes a assets/split_UnityDataAssetPack.apk e out/scene-extract/base/globalgamemanagers.assets; reclassificar EventSystem para ui_infrastructure e PersistentDataManager para a categoria correta; adicionar entrada do hotel em building_scenes.json; reconciliar scene_authors; corrigir classification_method_detail para 1176"
+        }
+      ],
+      "next_action": "Incluir a cena 223 no lote final de correcoes com os 7 itens acima; recontagem de objetos/componentes/scripts nao precisa ser refeita (confere)."
+    },
+    {
+      "scene": 224,
+      "task_id": "T015/SCENE/224-8088c150fa453606",
+      "title": "Level_Yacht_F2_L230",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-224",
+      "counts_recounted": {
+        "lines": 948,
+        "roots": 33,
+        "components": 3463,
+        "distinct_scripts": 137,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 214,
+          "gameplay_logic": 428,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "f96820911f179669351443d91cb427b5acc0c67557dc287e9113d0cf9c8b18ab",
+        "contract": "7a50965a89e5bd65ee41b9bedaf87bf3731c2abbe1290dc70331d553f64505a5",
+        "objects": "286e7ec355189d15b9a652d8f42d81ed17865cc443fe9ac36632dd73d67da437",
+        "unknowns": "062885e33d714046c9f982d5cda03eff89331f707a3d26a2602d6f04c4364b69"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "GO 'EventSystem' (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data; must be ui_infrastructure.",
+          "detail": "objects.jsonl: GO 'EventSystem' classification category auxiliary_data with rationale 'Carries only light-response, rig, or PD*/CShapes marker components'. The rules table itself (attempt-era 396dcb1df589 and HEAD) maps UnityEngine.EventSystems.EventSystem and StandaloneInputModule to auxiliary_data (purity 0.816) — the defect is in the table, propagated mechanically.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSys"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "GO 'PersistentDataManager' (PWC.PersistentData.PersistentDataManager) classified auxiliary_data; a persistence manager is not decoration/metadata.",
+          "detail": "objects.jsonl: GO 'PersistentDataManager' (Transform + 1 MonoBehaviour) classified auxiliary_data with the same marker rationale. Rules table maps PWC.PersistentData.PersistentDataManager to auxiliary_data (purity 0.859, attempt-era and HEAD).",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSys"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json (reused as a primary source) cites files that do not exist in the repo at HEAD: container 'assets/split_UnityDataAssetPack.apk' and base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (both HTTP 404 via raw HEAD). The container sha256 66fd0e27... and base_script_metadata sha256 d0252882... are therefore unverifiable in-repo and the provenance chain is broken.",
+          "detail": "scene-contract.json source.container.path + source.base_script_metadata; raw HEAD checks 404 for both paths (also 404: assets/base.apk, out/navigation-map/scenes.json, navigation.json).",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSys"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json (254 scenes, 65 buildings) has no entry for Level_Yacht_F2_L230 (no 'Yacht' string at all). No false claim is made in result.json about a building entry, so this is recorded as a coverage gap, not a false statement.",
+          "detail": "building_scenes.json searched for 'Yacht'/'L230'/'Level_Yacht': absent.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSys"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "No scene_authors field/record is present or reconciled for this scene in result.json.",
+          "detail": "Full result.json text contains no scene_authors entry.",
+          "fix": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSys"
+        }
+      ],
+      "next_action": "Fix batch: (1) correct tools/data/t015_type_category_rules.json — UnityEngine.EventSystems.EventSystem and StandaloneInputModule to ui_infrastructure; PWC.PersistentData.PersistentDataManager out of auxiliary_data (suggested gameplay_logic, consistent with PDSceneObject, or a dedicated infrastructure category — decide once, apply repo-wide); re-run classification for scene 224 (moves 1 GO EventSystem + 1 GO PersistentDataManager out of auxiliary_data: auxiliary_data 214 -> 212, ui_infrastructure 211 -> 212, gameplay_logic 428 -> 429 if PersistentDataManager goes to gameplay_logic; recount afte"
+    },
+    {
+      "scene": 225,
+      "task_id": "T015/SCENE/225-398c8e42052e9cf7",
+      "title": "Level_HotelPrivateBeach_L226",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-225",
+      "counts_recounted": {
+        "lines": 892,
+        "roots": 74,
+        "components": 3601,
+        "distinct_scripts": 165,
+        "unknowns": 1,
+        "classification_breakdown": {
+          "auxiliary_data": 167,
+          "gameplay_logic": 418,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "be518e30c9763e01c83d18bb9bed4536d4dd4f7bcdfae8ef4773c4dea9ecf1cc",
+        "contract": "862a46f239701e6220a486c9d36ae66e9f708483f2ea3e8cbd7edb3c93095d37",
+        "objects": "655cee42e14dbc4697da1244220533437a7f744fd1afb080c687a69dc95893be",
+        "unknowns": "6f82630bffc0124d37353b2d9bedeaa8d803bb2b397d6188a127a23d6023198b"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "GO 'EventSystem' classified auxiliary_data; must be ui_infrastructure (same table defect as scene 224).",
+          "detail": "objects.jsonl: GO 'EventSystem' category auxiliary_data; rules table maps UnityEngine.EventSystems.EventSystem to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "GO 'PersistentDataManager' classified auxiliary_data; same table defect as scene 224.",
+          "detail": "objects.jsonl: GO 'PersistentDataManager' category auxiliary_data; rules table maps PWC.PersistentData.PersistentDataManager to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent container 'assets/split_UnityDataAssetPack.apk' and base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (both 404 at HEAD); provenance chain unverifiable in-repo.",
+          "detail": "scene-contract.json source.container.path + source.base_script_metadata; raw HEAD checks 404.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "classification_method_detail claims 'zero scripts fora da tabela nesta cena', but Game.Level.LevelSnapToCameraPosition is NOT in the registered table version (78e8d671). It was decided in-batch via --extra-rules and only appears in the later table (commit e8d1298c, 225-229: category gameplay_logic, total_seen 2). The claim is false relative to the registered table hash.",
+          "detail": "165 distinct scripts recounted; only LevelSnapToCameraPosition is missing from the 78e8d671 table; present in e8d1298c table as gameplay_logic. The 2 GOs carrying it ('Spine GameObject (L62_Dolphin)', 'Spine GameObject (L62_Shooting_Stars)') are classified gameplay_logic, consistent with the final table — the categories are right, the method sentence is wrong.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "secrets_count_wrong",
+          "summary": "secret_system_findings says individual secret granularity 'nao detalhada' and 'apenas a raiz agregadora foi inspecionada', but objects.jsonl itself contains 9 individual Secret-system components (5 LevelSecretSolveBroadcaster, 2 LevelSecretAvatarAnimationWithExampleAvatarSolvedListener, 2 LevelOnSecretSolvedEvent). The finding understates what the evidence already shows.",
+          "detail": "objects.jsonl secret-component recount; result.json secret_system_findings text.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for Level_HotelPrivateBeach_L226 (no 'HotelPrivateBeach' string). No false claim made in result.json; coverage gap.",
+          "detail": "building_scenes.json searched for 'HotelPrivateBeach': absent.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "No scene_authors field/record present or reconciled for this scene.",
+          "detail": "Full result.json text contains no scene_authors entry.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 templat"
+        }
+      ],
+      "next_action": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224; auxiliary_data 167 -> 165, ui_infrastructure 211 -> 212, gameplay_logic 418 -> 419 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 template repair); (3) correct classification_method_detail to state that 1 script (Game.Level.LevelSnapToCameraPosition -> gameplay_logic) was decided in-batch via --extra-rules and was absent from the regis"
+    },
+    {
+      "scene": 226,
+      "task_id": "T015/SCENE/226-498033443e8e9fad",
+      "title": "Level_EventVenue_L224",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-226",
+      "counts_recounted": {
+        "lines": 732,
+        "roots": 45,
+        "components": 2590,
+        "distinct_scripts": 131,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 146,
+          "gameplay_logic": 279,
+          "gameplay_ui": 96,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "7ec4ee8bbe7ce60739553e55fa0929cbc1efa81e4db60f3bc163097ab9ac5a39",
+        "contract": "5c20fc758c34395be7ea9f0cd201108183f48868fc280b282248140c51b7713f",
+        "objects": "90b9a0fe987e74d0585506666d696e0362f7bf19f16c6e875e1246b048556dcd",
+        "unknowns": "c47b2d7b7c860ac9b2ed900487bfc1ef27b7af3bac452d156a0cbf8c1b8fb6a4"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "GO 'EventSystem' classified auxiliary_data; must be ui_infrastructure (same table defect as scenes 224-225).",
+          "detail": "objects.jsonl: GO 'EventSystem' category auxiliary_data; rules table maps UnityEngine.EventSystems.EventSystem to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "GO 'PersistentDataManager' classified auxiliary_data; same table defect as scenes 224-225.",
+          "detail": "objects.jsonl: GO 'PersistentDataManager' category auxiliary_data; rules table maps PWC.PersistentData.PersistentDataManager to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent container 'assets/split_UnityDataAssetPack.apk' and base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (both 404 at HEAD); provenance chain unverifiable in-repo.",
+          "detail": "scene-contract.json source.container.path + source.base_script_metadata; raw HEAD checks 404.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "classification_method_detail claims 'zero scripts fora da tabela nesta cena', but Game.Level.LevelCheckObjectPositionForDuration is NOT in the registered table version (78e8d671). It was decided in-batch via --extra-rules and only appears in the later table (commit e8d1298c, 225-229: category gameplay_logic, total_seen 2). The claim is false relative to the registered table hash.",
+          "detail": "131 distinct scripts recounted; only LevelCheckObjectPositionForDuration is missing from the 78e8d671 table; present in e8d1298c table as gameplay_logic. Carried by GOs Secret_07 and Secret_08, both classified gameplay_logic — categories right, method sentence wrong.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "switchers_count_wrong",
+          "summary": "navigation_findings claims it 'Confirma, por correspondencia direta de nome/tema, o destino LevelSwitcher_Event_Venue_L224 previsto como unknown na cena 220' — but the scene's only switcher is the generic 'LevelSwitcher' (no destination-derived name), and no GO or component name in the scene contains 'Event_Venue'. There is no name correspondence to confirm anything; at most a thematic plausibility, which is exactly how scene 224 honestly reported the same situation (unconfirmed hypothesis, U1). The 'Confirma' must be downgraded to an unconfirmed hypothesis.",
+          "detail": "objects.jsonl: switchers == ['LevelSwitcher']; zero names contain 'Event_Venue'; L224 appears only in decor names (Closet_02_Light_Top_L224, Plant_10_L224, etc.).",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "out/recon/building_scenes.json has no entry for Level_EventVenue_L224 (no 'EventVenue' string). No false claim made in result.json; coverage gap.",
+          "detail": "building_scenes.json searched for 'EventVenue': absent.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "No scene_authors field/record present or reconciled for this scene.",
+          "detail": "Full result.json text contains no scene_authors entry.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        }
+      ],
+      "next_action": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-225; auxiliary_data 146 -> 144, ui_infrastructure 211 -> 212, gameplay_logic 279 -> 280 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 template repair); (3) correct classification_method_detail to state that 1 script (Game.Level.LevelCheckObjectPositionForDuration -> gameplay_logic) was decided in-batch via --extra-rules, absent from re"
+    },
+    {
+      "scene": 227,
+      "task_id": "T015/SCENE/227-270c47a95282638d",
+      "title": "Level_Garage_L232",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-227",
+      "counts_recounted": {
+        "lines": 987,
+        "roots": 105,
+        "components": 3767,
+        "distinct_scripts": 174,
+        "unknowns": 3,
+        "classification_breakdown": {
+          "auxiliary_data": 271,
+          "gameplay_logic": 410,
+          "gameplay_ui": 95,
+          "ui_infrastructure": 211
+        }
+      },
+      "evidence_sha256": {
+        "result": "c9bb5bab7d5017cd404f89e54ee60757dde23cdebbf5f5235106288bae71881a",
+        "contract": "aa10e84203535c20d7b0f5131a7cb2a3d90397be105303706b82f3c2176afd40",
+        "objects": "d99adfe4322747d910c6f217025c7638adfe3f592966346c20084128ac8f3b69",
+        "unknowns": "5812896e87ce1ca2c48ec7d0434a73912e707590932ca175a112f1bc62161555"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "GO 'EventSystem' classified auxiliary_data; must be ui_infrastructure (same table defect as scenes 224-226).",
+          "detail": "objects.jsonl: GO 'EventSystem' category auxiliary_data; rules table maps UnityEngine.EventSystems.EventSystem to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "GO 'PersistentDataManager' classified auxiliary_data; same table defect as scenes 224-226.",
+          "detail": "objects.jsonl: GO 'PersistentDataManager' category auxiliary_data; rules table maps PWC.PersistentData.PersistentDataManager to auxiliary_data.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent container 'assets/split_UnityDataAssetPack.apk' and base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (both 404 at HEAD); provenance chain unverifiable in-repo.",
+          "detail": "scene-contract.json source.container.path + source.base_script_metadata; raw HEAD checks 404.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "secrets_count_wrong",
+          "summary": "classification_method_detail claims '977 pela tabela, 10 scripts novos ... 7 gameplay_logic, 3 auxiliary_data (progress bars visuais, rotacao de item)' — both halves contradict the recorded data: (a) the batch's own table (commit e8d1298c, and HEAD) records ALL 10 new scripts as gameplay_logic, including LevelProgressBarLines, LevelProgressBarScale and LevelDropAreaItemRotationHandler, i.e. 10 gameplay_logic / 0 auxiliary_data, not 7/3; (b) the object split does not add up either — 17 distinct GOs carry at least one of the 10 new scripts (not 10), and only 2 objects have all MonoBehaviours outside the attempt-era table, so '977 pela tabela' matches neither reading (987-17=970; 987-2=985).",
+          "detail": "objects.jsonl recount: 17 distinct GOs with new scripts (DropArea x4, WateringTarget x4, Lift_01, Lift_02, ParkingSpot x2, Screen, ScaleBar, LinesBar, Secret_02_Inflating); all 17 classified gameplay_logic. Table lookups: all 10 new scripts -> gameplay_logic in e8d1298c and HEAD tables; all 10 absent from the 78e8d671 table.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "No scene_authors field/record present or reconciled for this scene.",
+          "detail": "Full result.json text contains no scene_authors entry.",
+          "fix": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 tem"
+        }
+      ],
+      "next_action": "Fix batch: (1) table fix for EventSystem/StandaloneInputModule -> ui_infrastructure and PersistentDataManager out of auxiliary_data (same as 224-226; auxiliary_data 271 -> 269, ui_infrastructure 211 -> 212, gameplay_logic 410 -> 411 if PersistentDataManager goes to gameplay_logic; recount after fix); (2) repair the nonexistent APK/globalgamemanagers citations in the scene-contract (shared T042 template repair); (3) reconcile classification_method_detail with the table: either correct the sentence to 10 gameplay_logic / 0 auxiliary_data with the true object split (970 objects classifiable from "
+    },
+    {
+      "scene": 228,
+      "task_id": "T015/SCENE/228-7d8e4e12f7ea502a",
+      "title": "Level_RvInterior_L236",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-228",
+      "counts_recounted": {
+        "lines": 623,
+        "roots": 25,
+        "components": 2307,
+        "distinct_scripts": 129,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 101,
+          "gameplay_logic": 136,
+          "gameplay_ui": 124,
+          "ui_infrastructure": 262
+        }
+      },
+      "evidence_sha256": {
+        "result": "0c7b6d41b154871f565c5296cef39177f1a61569dc86eb2f8cc622e3547c69b4",
+        "contract": "c345ea43e9019d9f2e5cd38e2669949457015bea87cc30664de8d5f033bb0fdc",
+        "objects": "c5bc60c7c00b0fa3ba9c36ea52a29ed18a64f4a6300afe539ed4d142e84b88c9",
+        "unknowns": "64cdd40fc7b8437ccd42e6a8560d12947ddbda44718791f142aaf067fffc4f76"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem object (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data with boilerplate rationale 'Carries only light-response, rig, or PD*/CShapes marker components'; should be ui_infrastructure. The rules table itself encodes the error (UnityEngine.EventSystems.EventSystem -> auxiliary_data, purity 0.815, total_seen 243; StandaloneInputModule -> auxiliary_data, purity 0.815).",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager object (PWC.PersistentData.PersistentDataManager) classified auxiliary_data with the same boilerplate rationale; a real persistence manager, not decoration/metadata; should be gameplay_logic. Table rule maps it to auxiliary_data (purity 0.866, total_seen 232).",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        },
+        {
+          "code": "switchers_count_wrong",
+          "summary": "classification_method_detail arithmetic wrong: '621 pela tabela, 2 scripts novos' does not sum to 623 objects. Four objects carry the 2 new scripts (3x Game.Level.LevelChangeBackgroundByZoneView on BackgroundChanger objects + 1x PWC.Level.LevelInstancedLevelExitSwitcher on LevelSwitcher), so table-classified would be 619, not 621 (621+4=625).",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent provenance: source.container.path assets/split_UnityDataAssetPack.apk (verified absent via API) and base_script_metadata out/scene-extract/base/globalgamemanagers.assets (verified absent via API), including a SHA-256 for the latter.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json has no entry for Level_RvInterior_L236 / level228 (65 buildings listed, 54 SunriseHills, none for this scene).",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled: no such field in result.json.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules for UnityEngine.EventSystems.EventSystem, StandaloneInputModule and PWC.PersistentData.PersistentDataManager, since the table itself encodes the wrong categories); corrected breakdown would be auxiliary_data 99, gameplay_logic 137, ui_infrastructure 263, gameplay_ui 124. Fix classificat"
+        }
+      ],
+      "next_action": "Fix batch: reclassify EventSystem + PersistentDataManager (table + objects.jsonl + breakdown), correct method-detail arithmetic, drop/replace nonexistent provenance citations, add building_scenes.json entry and scene_authors, then re-review."
+    },
+    {
+      "scene": 229,
+      "task_id": "T015/SCENE/229-b04abf5dbfa62c7a",
+      "title": "Countryside",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-229",
+      "counts_recounted": {
+        "lines": 765,
+        "roots": 185,
+        "components": 2434,
+        "distinct_scripts": 77,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 376,
+          "gameplay_logic": 328,
+          "gameplay_ui": 39,
+          "ui_infrastructure": 22
+        }
+      },
+      "evidence_sha256": {
+        "result": "ad2c2cc28d9b3274440ad495058f425c2c321e8fed3d6f81a854be08f687a17d",
+        "contract": "ba1c590fe0de3079dd78686dff8e4d74fe4b62c5523ca7554574d86867f279b8",
+        "objects": "1dd826b6a490b779b7403144ca878e6b0655aca2dd84968a202051f2237852ae",
+        "unknowns": "783c2109331197dd8fdba119f144bad9044a61abe4e8674dd29bbf236b82bcdf"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem object (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data with boilerplate rationale 'Carries only light-response, rig, or PD*/CShapes marker components'; should be ui_infrastructure. Same systemic table-rule error as scene 228.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 374, gameplay_logic 329, ui_infrastructure 23, gameplay_ui 39. Replace the nonexistent-file citations in scene-contract.json with the real local source or mark them external/unavailable. Add/reconcile scene_authors."
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager object (PWC.PersistentData.PersistentDataManager) classified auxiliary_data with the same boilerplate rationale; should be gameplay_logic. Same systemic table-rule error as scene 228.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 374, gameplay_logic 329, ui_infrastructure 23, gameplay_ui 39. Replace the nonexistent-file citations in scene-contract.json with the real local source or mark them external/unavailable. Add/reconcile scene_authors."
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent provenance: source.container.path assets/split_UnityDataAssetPack.apk (verified absent) and base_script_metadata out/scene-extract/base/globalgamemanagers.assets (verified absent), including a SHA-256 for the latter.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 374, gameplay_logic 329, ui_infrastructure 23, gameplay_ui 39. Replace the nonexistent-file citations in scene-contract.json with the real local source or mark them external/unavailable. Add/reconcile scene_authors."
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled: no such field in result.json.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 374, gameplay_logic 329, ui_infrastructure 23, gameplay_ui 39. Replace the nonexistent-file citations in scene-contract.json with the real local source or mark them external/unavailable. Add/reconcile scene_authors."
+        }
+      ],
+      "next_action": "Fix batch: reclassify EventSystem + PersistentDataManager (table + objects.jsonl + breakdown), drop/replace nonexistent provenance citations, add scene_authors, then re-review."
+    },
+    {
+      "scene": 230,
+      "task_id": "T015/SCENE/230-ae9147922daa916f",
+      "title": "SnowyMountain",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-230",
+      "counts_recounted": {
+        "lines": 360,
+        "roots": 36,
+        "components": 1102,
+        "distinct_scripts": 79,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 205,
+          "gameplay_logic": 85,
+          "gameplay_ui": 47,
+          "ui_infrastructure": 23
+        }
+      },
+      "evidence_sha256": {
+        "result": "b4fb87cae0371bf02517577d9fd79354f9a6f29de2eb2b398b6121b3dcc8d03b",
+        "contract": "b12b826fe9b777fb86c38ec63fe9fc8edd6a6d2b1ea00724b11438ce1e4d14d0",
+        "objects": "f16639f0cf61d10cb8035b195241197c940fc3381e6a7a0961b7be326cbcade1",
+        "unknowns": "3b5624414ebd33a1551068f707a2a1881aa8e8b38e4dda7a072e346586fe8a82"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem object (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data with boilerplate rationale 'Carries only light-response, rig, or PD*/CShapes marker components'; should be ui_infrastructure. Same systemic table-rule error as scenes 228-229.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 203, gameplay_logic 86, ui_infrastructure 24, gameplay_ui 47. Rewrite classification_method_detail to match objects.jsonl: 2 objects carry PWC.LevelToggleViewSpriteRendererForInventoryFlag, both classified gameplay_logic (35"
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager object (PWC.PersistentData.PersistentDataManager) classified auxiliary_data with the same boilerplate rationale; should be gameplay_logic. Same systemic table-rule error as scenes 228-229.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 203, gameplay_logic 86, ui_infrastructure 24, gameplay_ui 47. Rewrite classification_method_detail to match objects.jsonl: 2 objects carry PWC.LevelToggleViewSpriteRendererForInventoryFlag, both classified gameplay_logic (35"
+        },
+        {
+          "code": "rules_hash_mismatch",
+          "summary": "classification_method_detail contradicts the shipped objects.jsonl and its arithmetic is wrong: it claims the new script PWC.LevelToggleViewSpriteRendererForInventoryFlag was 'classificado manualmente como auxiliary_data' and '359 pela tabela, 1 script novo', but TWO objects carry that script (both named SnowyHM_Cabin_F1_DayMode_L114) and BOTH are classified gameplay_logic in objects.jsonl; the HEAD rules table also lists it as gameplay_logic (total_seen 2). Correct arithmetic would be 358 by table + 2 manual, and the manual category in result.json disagrees with the shipped classification.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 203, gameplay_logic 86, ui_infrastructure 24, gameplay_ui 47. Rewrite classification_method_detail to match objects.jsonl: 2 objects carry PWC.LevelToggleViewSpriteRendererForInventoryFlag, both classified gameplay_logic (35"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent provenance: source.container.path assets/split_UnityDataAssetPack.apk (verified absent) and base_script_metadata out/scene-extract/base/globalgamemanagers.assets (verified absent), including a SHA-256 for the latter.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 203, gameplay_logic 86, ui_infrastructure 24, gameplay_ui 47. Rewrite classification_method_detail to match objects.jsonl: 2 objects carry PWC.LevelToggleViewSpriteRendererForInventoryFlag, both classified gameplay_logic (35"
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled: no such field in result.json.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 203, gameplay_logic 86, ui_infrastructure 24, gameplay_ui 47. Rewrite classification_method_detail to match objects.jsonl: 2 objects carry PWC.LevelToggleViewSpriteRendererForInventoryFlag, both classified gameplay_logic (35"
+        }
+      ],
+      "next_action": "Fix batch: reclassify EventSystem + PersistentDataManager (table + objects.jsonl + breakdown), align method-detail text with objects.jsonl (gameplay_logic, 2 objects), drop/replace nonexistent provenance citations, add scene_authors, then re-review."
+    },
+    {
+      "scene": 231,
+      "task_id": "T015/SCENE/231-efe350f341ebad96",
+      "title": "College",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-231",
+      "counts_recounted": {
+        "lines": 689,
+        "roots": 238,
+        "components": 2351,
+        "distinct_scripts": 77,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 245,
+          "gameplay_logic": 381,
+          "gameplay_ui": 40,
+          "ui_infrastructure": 23
+        }
+      },
+      "evidence_sha256": {
+        "result": "dc65884d60d2bc776e3b3a25da50b5378dc2cc8d13f73ad460a8f10a6fd3aa56",
+        "contract": "1b269152f5b773e883a2e911798014dd49ec5b1bbe6cceacfe9859a689891079",
+        "objects": "86416218909988b131c9119281dc3521556a387b3c409596ce00ee1766e3c959",
+        "unknowns": "ae3b8b0d8ce93981afde82de2b29e68c7e229659aca62e9e8666d689e21a17ae"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem object (UnityEngine.EventSystems.EventSystem + StandaloneInputModule) classified auxiliary_data with boilerplate rationale 'Carries only light-response, rig, or PD*/CShapes marker components'; should be ui_infrastructure. Same systemic table-rule error as scenes 228-230.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 243, gameplay_logic 382, ui_infrastructure 24, gameplay_ui 40. Replace the nonexistent-file citations in scene-contract.json. Add/reconcile scene_authors. Close U1: record that the full object tree contains no zone-prefixed "
+        },
+        {
+          "code": "persistentdatamanager_misclassified",
+          "summary": "PersistentDataManager object (PWC.PersistentData.PersistentDataManager) classified auxiliary_data with the same boilerplate rationale; should be gameplay_logic. Same systemic table-rule error as scenes 228-230.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 243, gameplay_logic 382, ui_infrastructure 24, gameplay_ui 40. Replace the nonexistent-file citations in scene-contract.json. Add/reconcile scene_authors. Close U1: record that the full object tree contains no zone-prefixed "
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract.json cites nonexistent provenance: source.container.path assets/split_UnityDataAssetPack.apk (verified absent) and base_script_metadata out/scene-extract/base/globalgamemanagers.assets (verified absent), including a SHA-256 for the latter.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 243, gameplay_logic 382, ui_infrastructure 24, gameplay_ui 40. Replace the nonexistent-file citations in scene-contract.json. Add/reconcile scene_authors. Close U1: record that the full object tree contains no zone-prefixed "
+        },
+        {
+          "code": "provenance_missing",
+          "summary": "scene_authors absent / not reconciled: no such field in result.json.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 243, gameplay_logic 382, ui_infrastructure 24, gameplay_ui 40. Replace the nonexistent-file citations in scene-contract.json. Add/reconcile scene_authors. Close U1: record that the full object tree contains no zone-prefixed "
+        },
+        {
+          "code": "secrets_count_wrong",
+          "summary": "U1 left open unnecessarily: it says it is unclear whether zone badges are 'nested deeper in the hierarchy (not captured among the 238 root objects inspected)'. A full-tree check of the shipped objects.jsonl shows there are genuinely no zone-prefixed badges anywhere (only 8 generic NewSecretBadge/NewSecret_Holder objects); U1 could have been closed from the evidence file itself.",
+          "detail": "",
+          "fix": "Reclassify EventSystem -> ui_infrastructure and PersistentDataManager -> gameplay_logic (correct the table rules, as in scene 228); corrected breakdown would be auxiliary_data 243, gameplay_logic 382, ui_infrastructure 24, gameplay_ui 40. Replace the nonexistent-file citations in scene-contract.json. Add/reconcile scene_authors. Close U1: record that the full object tree contains no zone-prefixed "
+        }
+      ],
+      "next_action": "Fix batch: reclassify EventSystem + PersistentDataManager (table + objects.jsonl + breakdown), drop/replace nonexistent provenance citations, add scene_authors, close U1 with the full-tree finding, then re-review."
+    },
+    {
+      "scene": 232,
+      "task_id": "T015/SCENE/232-2585f852a8119f52",
+      "title": "AWCloud",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-232",
+      "counts_recounted": {
+        "lines": 136,
+        "roots": 3,
+        "components": 498,
+        "distinct_scripts": 23,
+        "unknowns": 2,
+        "classification_breakdown": {
+          "auxiliary_data": 10,
+          "gameplay_logic": 4,
+          "gameplay_ui": 67,
+          "ui_infrastructure": 55
+        }
+      },
+      "evidence_sha256": {
+        "result": "1c848c97e3c0932f6c232471807a4796d4de2dd633cd1f9493ae2483357cebf6",
+        "contract": "b6361535ce24f4d7dacf46b2efe610cdf6da90b40c811507042121c2dd3b8c66",
+        "objects": "ff0066a5ac73256568b8fa0fe9a9ec1dfe6f9cf6701295a1fb5a1a0e223d4197",
+        "unknowns": "62b7a9284c9ffb9a260db08443ef9d28bbfb3ef7a9a4e686c0a168020529cdb6"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como gameplay_logic; deveria ser ui_infrastructure.",
+          "detail": "O GO raiz 'EventSystem' (componentes EventSystem, StandaloneInputModule, DragThresholdFixer) esta como gameplay_logic em objects.jsonl. A justificativa e copia-cola generica ('Feature logic: PWC.DragThresholdFixer drives real gameplay/level behaviour; any co-occurring LightSystem.Lit*/marker component is incidental') e menciona componentes LightSystem.Lit*/marker que NAO existem nesta cena. A classificacao veio do voto majoritario puxado pela entrada PWC.DragThresholdFixer=gameplay_logic na tabela, sobrepondo-se a EventSystem/StandaloneInputModule (tabela: auxiliary_data — a propria entrada da tabela e o defeito sistemico conhecido). Breakdown correto: ui_infrastructure 56, gameplay_logic 3, gameplay_ui 67, auxiliary_data 10.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 56 / gameplay_logic 3 (e corrigir a entrada UnityEngine.EventSystems.EventSystem na tabela de regras de auxiliary_data para ui_infrastructure, com StandaloneInputModule junto); (2) reescrever classification_method_detail com a reparticao real dos 5 scripts (2 gameplay_logic + 3 ui_i"
+        },
+        {
+          "code": "classification_method_detail_wrong",
+          "summary": "classification_method_detail descreve incorretamente o resultado das 5 decisoes manuais.",
+          "detail": "O texto alega '2 auxiliary_data (ajustes cosmeticos de layout por tela/idioma)' para AFCCanvasScalerRangeToScreen e AFCChangePositionWIthLanguageCode, mas em objects.jsonl os GOs com esses scripts (Canvas x3, AvatarID_TextImage) estao classificados ui_infrastructure; os 10 GOs auxiliary_data sao todos paineis sem nenhum MonoBehaviour ('No MonoBehaviour component at all'). Aritmetica 131+5=136 confere, mas a reparticao real dos 5 scripts e 2 gameplay_logic (AWCloudSceneManager, AWCloudUserLinkWindow) + 3 ui_infrastructure (AFCCanvasScalerRangeToScreen, AFCChangePositionWIthLanguageCode, InputField), 0 auxiliary_data.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 56 / gameplay_logic 3 (e corrigir a entrada UnityEngine.EventSystems.EventSystem na tabela de regras de auxiliary_data para ui_infrastructure, com StandaloneInputModule junto); (2) reescrever classification_method_detail com a reparticao real dos 5 scripts (2 gameplay_logic + 3 ui_i"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract cita arquivos inexistentes como fonte de proveniencia.",
+          "detail": "source.container.path 'assets/split_UnityDataAssetPack.apk' verificado inexistente no repo (API retorna erro) e base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' segue o padrao de arquivo inexistente. O payload level232 (sha 7b6a771d..., 104628 bytes) e o crosscheck de raizes (3/3, out/scene_roots.json com SHA conferido) estao corretos; o defeito e a citacao do container/base.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 56 / gameplay_logic 3 (e corrigir a entrada UnityEngine.EventSystems.EventSystem na tabela de regras de auxiliary_data para ui_infrastructure, com StandaloneInputModule junto); (2) reescrever classification_method_detail com a reparticao real dos 5 scripts (2 gameplay_logic + 3 ui_i"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para AWCloud/level232.",
+          "detail": "Verificado por busca no arquivo em HEAD: nem 'AWCloud' nem 'level232' ocorrem em out/recon/building_scenes.json.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 56 / gameplay_logic 3 (e corrigir a entrada UnityEngine.EventSystems.EventSystem na tabela de regras de auxiliary_data para ui_infrastructure, com StandaloneInputModule junto); (2) reescrever classification_method_detail com a reparticao real dos 5 scripts (2 gameplay_logic + 3 ui_i"
+        }
+      ],
+      "next_action": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 56 / gameplay_logic 3 (e corrigir a entrada UnityEngine.EventSystems.EventSystem na tabela de regras de auxiliary_data para ui_infrastructure, com StandaloneInputModule junto); (2) reescrever classification_method_detail com a reparticao real dos 5 scripts (2 gameplay_logic + 3 ui_infrastructure); (3) remover/corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes, indicando a fonte real do payload; (4) adicionar entrada de AWCloud/level232 em b"
+    },
+    {
+      "scene": 233,
+      "task_id": "T015/SCENE/233-898bdbe6690ed1a5",
+      "title": "AvatarMakerLobby",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-233",
+      "counts_recounted": {
+        "lines": 19,
+        "roots": 7,
+        "components": 67,
+        "distinct_scripts": 17,
+        "unknowns": 1,
+        "classification_breakdown": {
+          "auxiliary_data": 4,
+          "gameplay_logic": 1,
+          "gameplay_ui": 7,
+          "ui_infrastructure": 7
+        }
+      },
+      "evidence_sha256": {
+        "result": "5d8794093b169a0b45d05962d7761d77af389b58fcb8a399a1c08d0aa9f45bf1",
+        "contract": "0ef11a062f561eca56b4138d1efc9116f96168053dfb8a0713f1f355c4a25180",
+        "objects": "7179cc9fc2c81728285b4e204170f41a7dd5a9c5117478f4ca724910c7c8989b",
+        "unknowns": "96753a2d02c12af6a6f981db49a6874ccc9e0e19c7ae8fb38e580cf2c3b5f5b8"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; deveria ser ui_infrastructure (defeito sistemico conhecido).",
+          "detail": "O GO raiz 'EventSystem' (EventSystem + StandaloneInputModule) esta como auxiliary_data em objects.jsonl, reproduzindo a entrada errada da tabela (UnityEngine.EventSystems.EventSystem=auxiliary_data, purity 0.815). Breakdown correto: ui_infrastructure 8, auxiliary_data 3, gameplay_ui 7, gameplay_logic 1.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 8 / auxiliary_data 3 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMakerLobby/level233 em building_scenes.json (ou registrar excecao para System/Feature); (4) inclui"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract cita arquivos inexistentes como fonte de proveniencia.",
+          "detail": "source.container.path 'assets/split_UnityDataAssetPack.apk' (verificado inexistente) e base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (padrao de arquivo inexistente). Payload level233 (sha b964ca9a..., 12960 bytes) e crosscheck de raizes (7/7) corretos.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 8 / auxiliary_data 3 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMakerLobby/level233 em building_scenes.json (ou registrar excecao para System/Feature); (4) inclui"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para AvatarMakerLobby/level233.",
+          "detail": "Verificado por busca no arquivo em HEAD: nem 'AvatarMakerLobby' nem 'level233' ocorrem.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 8 / auxiliary_data 3 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMakerLobby/level233 em building_scenes.json (ou registrar excecao para System/Feature); (4) inclui"
+        }
+      ],
+      "next_action": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 8 / auxiliary_data 3 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMakerLobby/level233 em building_scenes.json (ou registrar excecao para System/Feature); (4) incluir na tabela de regras os 6 scripts decididos manualmente neste lote (AvatarMakerLobbyManager=gameplay_logic, AvatarMakerLobbyPlatform=auxiliary_data, AvatarMakerLobbyAvatarTypeButton=gameplay_ui, Ease"
+    },
+    {
+      "scene": 234,
+      "task_id": "T015/SCENE/234-c76805c282f547e3",
+      "title": "AvatarMaker",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-234",
+      "counts_recounted": {
+        "lines": 9,
+        "roots": 5,
+        "components": 30,
+        "distinct_scripts": 8,
+        "unknowns": 1,
+        "classification_breakdown": {
+          "auxiliary_data": 3,
+          "gameplay_logic": 1,
+          "gameplay_ui": 4,
+          "ui_infrastructure": 1
+        }
+      },
+      "evidence_sha256": {
+        "result": "e5e44cb3bae621c8f7cc8422847959b3d7fb1830c000617174ef904eff3900a5",
+        "contract": "0278c919ee38f9afc98d9a0076fcaf53cd3e607ca47d51a6b2e629107191bbf6",
+        "objects": "4f0db1f1667c03a50c603ce70c802c315a1d204f1b8656178819b17b3874b14f",
+        "unknowns": "4a613eb678eb028e40d15466548bb3e6a63e1521fff319d65918c01c617dc4cc"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; deveria ser ui_infrastructure (defeito sistemico conhecido).",
+          "detail": "O GO raiz 'EventSystem' (EventSystem + StandaloneInputModule) esta como auxiliary_data em objects.jsonl. Breakdown correto: ui_infrastructure 2, auxiliary_data 2, gameplay_ui 4, gameplay_logic 1.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMaker/level234 em building_scenes.json (ou registrar excecao para System/Feature). classification_"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract cita arquivos inexistentes como fonte de proveniencia.",
+          "detail": "source.container.path 'assets/split_UnityDataAssetPack.apk' (verificado inexistente) e base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (padrao de arquivo inexistente). Payload level234 (sha 8276c102..., 6948 bytes) e crosscheck de raizes (5/5) corretos.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMaker/level234 em building_scenes.json (ou registrar excecao para System/Feature). classification_"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para AvatarMaker/level234.",
+          "detail": "Verificado por busca no arquivo em HEAD: nem 'AvatarMaker' nem 'level234' ocorrem.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMaker/level234 em building_scenes.json (ou registrar excecao para System/Feature). classification_"
+        }
+      ],
+      "next_action": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de AvatarMaker/level234 em building_scenes.json (ou registrar excecao para System/Feature). classification_method_detail (8+1=9, AvatarMakerManager=gameplay_logic) confere e nao precisa de ajuste; AvatarMakerManager ja consta na tabela em HEAD (gameplay_logic)."
+    },
+    {
+      "scene": 235,
+      "task_id": "T015/SCENE/235-e1621cd49abf2809",
+      "title": "CarMaker",
+      "verdict": "reject",
+      "reviewer": "muse-api-review-235",
+      "counts_recounted": {
+        "lines": 11,
+        "roots": 6,
+        "components": 38,
+        "distinct_scripts": 11,
+        "unknowns": 1,
+        "classification_breakdown": {
+          "auxiliary_data": 3,
+          "gameplay_logic": 2,
+          "gameplay_ui": 5,
+          "ui_infrastructure": 1
+        }
+      },
+      "evidence_sha256": {
+        "result": "5f5c4208060b4fcf635d8af50614e3e22deee8eb31f45c75ef32ecfb705cb6a6",
+        "contract": "fbf59135e0774bf215d5a4dc30fc35c79f46e79a5b3333055dfa260b383f030e",
+        "objects": "ff94e55ac703b723d138aba2c3bf7b96f37838991dd6e2997164fe981b2d5842",
+        "unknowns": "261d3bcce0ae93e0014c243b9bbdddd4d9c27e646b3cca74790e6fa6c2807f5a"
+      },
+      "sha_match": {
+        "result": true,
+        "contract": true,
+        "objects": true,
+        "unknowns": true
+      },
+      "defects": [
+        {
+          "code": "eventsystem_misclassified",
+          "summary": "EventSystem classificado como auxiliary_data; deveria ser ui_infrastructure (defeito sistemico conhecido).",
+          "detail": "O GO raiz 'EventSystem' (EventSystem + StandaloneInputModule) esta como auxiliary_data em objects.jsonl. Breakdown correto: ui_infrastructure 2, auxiliary_data 2, gameplay_ui 5, gameplay_logic 2.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de CarMaker/level235 em building_scenes.json (ou registrar excecao para System/Feature); (4) incluir na tab"
+        },
+        {
+          "code": "cited_files_missing",
+          "summary": "scene-contract cita arquivos inexistentes como fonte de proveniencia.",
+          "detail": "source.container.path 'assets/split_UnityDataAssetPack.apk' (verificado inexistente) e base_script_metadata 'out/scene-extract/base/globalgamemanagers.assets' (padrao de arquivo inexistente). Payload level235 (sha 1633cb09..., 8564 bytes) e crosscheck de raizes (6/6) corretos.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de CarMaker/level235 em building_scenes.json (ou registrar excecao para System/Feature); (4) incluir na tab"
+        },
+        {
+          "code": "building_scenes_missing_entry",
+          "summary": "building_scenes.json nao tem entrada para CarMaker/level235.",
+          "detail": "Verificado por busca no arquivo em HEAD: nem 'CarMaker' nem 'level235' ocorrem.",
+          "fix": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de CarMaker/level235 em building_scenes.json (ou registrar excecao para System/Feature); (4) incluir na tab"
+        }
+      ],
+      "next_action": "next_action: (1) reclassificar o GO EventSystem para ui_infrastructure e corrigir o breakdown para ui_infrastructure 2 / auxiliary_data 2 (mesma correcao de tabela de D232-1); (2) corrigir no scene-contract as citacoes ao APK e ao globalgamemanagers.assets inexistentes; (3) adicionar entrada de CarMaker/level235 em building_scenes.json (ou registrar excecao para System/Feature); (4) incluir na tabela de regras os 4 scripts decididos manualmente neste lote (CarMakerManager=gameplay_logic, CarMakerCameraFocus=gameplay_logic, CarMakerDoorOpener=auxiliary_data, CarMakerZoomOutInButton=gameplay_ui)"
+    }
+  ]
+}
