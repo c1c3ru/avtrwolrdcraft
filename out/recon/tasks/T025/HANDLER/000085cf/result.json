@@ -1,0 +1,19 @@
+{
+  "task_id": "T025/HANDLER/000085cf",
+  "status": "partial",
+  "semantic_completion": false,
+  "method_body_fully_bounded": false,
+  "method": "PWC.Level.LevelNewAvatarManager.OnBeforeSceneLoadStage1: if GameSceneManager.CurrentlyLoadingSceneName == this.gameObject.scene.name, calls this.RestoreDoneButtonFlagsIfReloadedBeforePostInit(); otherwise no effect. Throws (via a native fault helper) if this.gameObject is null.",
+  "contract": "out/recon/tasks/T025/HANDLER/000085cf/method-contract.json",
+  "control_flow": "out/recon/tasks/T025/HANDLER/000085cf/control-flow.json",
+  "unknowns": "out/recon/tasks/T025/HANDLER/000085cf/unknowns.jsonl",
+  "assembly": "out/recon/tasks/T025/HANDLER/000085cf/handler.asm.txt",
+  "method_used": "fresh llvm-objdump disassembly (not Hopper/Ghidra/REA, both confirmed blocked in this environment this session) over the 172-byte bounded window, cross-checked against out/recon/method-extents.jsonl and metadata_methods.jsonl for every named call target",
+  "verification": {
+    "disassembly_bytes_match_extent": "passed (172 bytes, matches out/recon/method-extents.jsonl proven=true entry)",
+    "named_call_targets_resolved_against_current_metadata": "passed (5 of 7 call sites resolved to named MethodDefs: get_gameObject, get_scene, get_name, op_Inequality, RestoreDoneButtonFlagsIfReloadedBeforePostInit; 2 native-only helpers at 0x1b886e8/0x1b8885c/0x1b88980 remain unresolved to a symbol -- see unknowns)",
+    "static_field_identity_cross_checked": "passed by GOT-slot match (0x41b4e60) against the independently pinned GameSceneManager class pointer in task 0000849c's method-contract.json, not re-derived from metadata from scratch",
+    "runtime_or_device": false
+  },
+  "next_action": "Preserve open callee/runtime unknowns (two unresolved native helpers, RestoreDoneButtonFlagsIfReloadedBeforePostInit's own body); do not mark done without independent review."
+}
