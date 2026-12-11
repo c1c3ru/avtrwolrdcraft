@@ -20,38 +20,52 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
-    }
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 17 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Pizza_L3.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "level_emptybase_family_membership",
       "detail": "LevelManagers/LevelCamera/LevelCanvas roots and PWC.Level.LevelManager in the scene graph match the 225-scene 'Level' EmptyBase family already established in T015/SCENE/247 -- a real decorated level built on that scaffold, not independently distinguishing on its own.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "own_authoring_path_dominance",
       "detail": "The PDPrefab asset path prefix 'Level/SceneItems/Level_Pizza_L3/' appears 35 of 50 times in this scene's own PDPrefab records and 35 times in the full corpus grep of that exact string; the only other matches are 3 in level16 and 1 in level6 (small, already-expected cross-level prop reuse), confirming this scene as the clear authoring home of the vast majority of its own props.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "scene_unique_sceneguid",
       "detail": "The PDSceneObject.sceneGuid of the 'Door' GameObject (d7b5c9cd-12e1-4d06-b2ea-f3cc6f010f47) appears in exactly 1 of 253 cached scenes (this one) -- a real, scene-unique instance identity, not a shared template-constant GUID.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "prefabguidpaths_positive_on_own_prefab_guid",
       "detail": "The Squeezer_01_L3 object's PDPrefab.prefab_guid (8afa1a8d-77c1-4891-a676-b818cceb3f99) resolves correctly via PrefabGuidPaths.jsonl.gz to its own authoring path 'Level/SceneItems/Level_Pizza_L3/Squeezer_01_L3', consistent with the established finding (005-009/010/011/014) that PrefabGuidPaths resolves PDPrefab.prefab_guid (prefab-asset identifiers), never PDSceneObject.sceneGuid (scene-instance identifiers) -- two separate GUID namespaces.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -129,5 +143,13 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (693 objects, 2894 components)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities and the exact squeezer/drink-dispenser/cashier native method behaviour are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities and the exact squeezer/drink-dispenser/cashier native method behaviour are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": true,
+    "matched_building": "Pizza_Shop_T1S4",
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }
