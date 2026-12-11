@@ -1,0 +1,763 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "08a0ac61",
+  "queue_revision": 2087,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x2092734",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper (1 of 2 init sites in this window); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x2092740",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper (2 of 2 init sites in this window); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x2092768",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Street.StreetVehiclesSpawner",
+    "name": "SpawnVehicle",
+    "token": "0x06005989",
+    "method_definition_index": 22920,
+    "parameter_count": 0,
+    "vaddr": "0x209249c",
+    "file_offset": "0x208e49c"
+   },
+   "note": "PWC.Street.StreetVehiclesSpawner.SpawnVehicle (Assembly-CSharp.dll, token 0x06005989, 0 parameter(s)); Spawns one vehicle; body and effects outside this window (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x2092780",
+   "target": "0x1b8885c",
+   "note": "Runtime guard helper (null/type-check path); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x209278c",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.PWCUtils",
+    "name": "GetRandomNumberInRange",
+    "token": "0x0600584f",
+    "method_definition_index": 22606,
+    "parameter_count": 2,
+    "vaddr": "0x2083e3c",
+    "file_offset": "0x207fe3c"
+   },
+   "note": "PWC.PWCUtils.GetRandomNumberInRange (Assembly-CSharp.dll, token 0x0600584f, 2 parameter(s)); Random float in [1.5, 4.0] (bounds measured as fmov immediates at 0x2092784/0x2092788); RNG source and bound inclusivity unknown (U3)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20927a0",
+   "target": "0x1b88970",
+   "note": "Allocation helper (result in x0); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20927b0",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "name": ".ctor",
+    "token": "0x060007e5",
+    "method_definition_index": 87101,
+    "parameter_count": 1,
+    "vaddr": "0x3cd11cc",
+    "file_offset": "0x3ccd1cc"
+   },
+   "note": "UnityEngine.WaitForSeconds..ctor (UnityEngine.CoreModule.dll, token 0x060007e5, 1 parameter(s)); Creates the fresh wait object yielded as Current; the wait is scaled-time (scheduler behavior, U2).."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20927c0",
+   "target": "0x1b88694",
+   "note": "Write barrier after the store at 0x20927b4 (str x20, [x19, #0x18]!); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20927e4",
+   "target": "0x1b88980",
+   "note": "Null-sink helper (converging cbz target at window end); effect unknown (U1)."
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18), onComplete (+0x38) or anything else (U7).",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-02-sub-batch-10"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the yield path (fresh WaitForSeconds, every resume); it is never cleared on the terminal path. No other value is ever stored in Current.",
+ "divergences": [
+  "State dispatch is cmp #1 + b.hi to a terminal check returning (state<2) via cset w0,lo at 0x20927d8 — same shape as 02000f1f, not the cmp/b.eq per-state dispatch of the other children. States 0 and 1 share one body."
+ ],
+ "evidence_provenance": [
+  {
+   "bytes": 13354,
+   "file": "batch-02/sub-batch-10/02000f68/census.json",
+   "note": "54 reachable instructions, 216-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly produced in this run",
+   "sha256": "16ead46c06eceadd8141e994d4dcdec2dec8e46bd555dfaf991a6e5f50f5f311"
+  },
+  {
+   "bytes": 216,
+   "file": "batch-02/sub-batch-10/02000f68/census.bin",
+   "note": "MoveNext window 0x2092710..0x20927e8; disassembled in this run with capstone 5.0.7",
+   "sha256": "92605d145ce2c42ca405582d2c8a390f0ac5916564932ede14d30e579e8d04b2"
+  },
+  {
+   "bytes": 1812,
+   "file": "batch-02/sub-batch-10/02000f68/owner.cs",
+   "note": "<SpawnVehicles>d__8 class lines 6–41; 3 fields, factory line 66; confirmed by read",
+   "sha256": "d4b735fbd0c2557b223908ffc7083bcd34050e30f0ff1a423757649070e1f2de"
+  },
+  {
+   "bytes": 1927,
+   "file": "batch-02/sub-batch-10/02000f68/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "f5669d57c189a46ef450888d7d7e30a9100020c446875f4e4c9d890126d565ec"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "02000f68 entry: bounded_flow_only, 54 reachable instructions, 216 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "reports/recon/tasks.json (main HEAD 08a0ac61, rev 2087, downloaded in this run)",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run. SHA verified against the batch base.",
+   "sha256": "dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02000f68/**), batch 10, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If SpawnVehicle, GetRandomNumberInRange, WaitForSeconds..ctor or a helper throws, MoveNext propagates it (no catch/finally in the pinned 216-byte window); state is already -1 on every path that reaches those calls.",
+  "exception_order": "state=-1 store precedes every allocation/callback on all state paths: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, allocation, constructors, write barriers and the managed callees listed in memory_callback_dependency_effects return normally unless an error path is explicitly described.",
+  "null_checks": "1 cbz site converges on helper 0x1b88980 at 0x20927e4 (T4): null <>4__this at 0x2092764. Whether that helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run — the Reset body is unknown (U7); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (line 66); allocation, .ctor call site and argument stores NOT measured in this run — no factory .bin/.asm.txt exists (U7).",
+  "owner": "<SpawnVehicles>d__8",
+  "signature": "private IEnumerator SpawnVehicles() { }",
+  "typedef_index": 3942
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public StreetVehiclesSpawner <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "bin_sha256": "92605d145ce2c42ca405582d2c8a390f0ac5916564932ede14d30e579e8d04b2",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "Lazy class-init guard helper (1 of 2 init sites in this window); exact internals unknown (U5).",
+    "site": "0x2092734",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "Lazy class-init guard helper (2 of 2 init sites in this window); exact internals unknown (U5).",
+    "site": "0x2092740",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "PWC.Street.StreetVehiclesSpawner.SpawnVehicle (Assembly-CSharp.dll, token 0x06005989, 0 parameter(s)); Spawns one vehicle; body and effects outside this window (U4).",
+    "site": "0x2092768",
+    "target": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Street.StreetVehiclesSpawner",
+     "name": "SpawnVehicle",
+     "token": "0x06005989",
+     "method_definition_index": 22920,
+     "parameter_count": 0,
+     "vaddr": "0x209249c",
+     "file_offset": "0x208e49c"
+    }
+   },
+   {
+    "kind": "BL",
+    "role": "Runtime guard helper (null/type-check path); exact internals unknown (U5).",
+    "site": "0x2092780",
+    "target": "0x1b8885c"
+   },
+   {
+    "kind": "BL",
+    "role": "PWC.PWCUtils.GetRandomNumberInRange (Assembly-CSharp.dll, token 0x0600584f, 2 parameter(s)); Random float in [1.5, 4.0] (bounds measured as fmov immediates at 0x2092784/0x2092788); RNG source and bound inclusivity unknown (U3).",
+    "site": "0x209278c",
+    "target": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.PWCUtils",
+     "name": "GetRandomNumberInRange",
+     "token": "0x0600584f",
+     "method_definition_index": 22606,
+     "parameter_count": 2,
+     "vaddr": "0x2083e3c",
+     "file_offset": "0x207fe3c"
+    }
+   },
+   {
+    "kind": "BL",
+    "role": "Allocation helper (result in x0); exact internals unknown (U5).",
+    "site": "0x20927a0",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "UnityEngine.WaitForSeconds..ctor (UnityEngine.CoreModule.dll, token 0x060007e5, 1 parameter(s)); Creates the fresh wait object yielded as Current; the wait is scaled-time (scheduler behavior, U2)..",
+    "site": "0x20927b0",
+    "target": {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.WaitForSeconds",
+     "name": ".ctor",
+     "token": "0x060007e5",
+     "method_definition_index": 87101,
+     "parameter_count": 1,
+     "vaddr": "0x3cd11cc",
+     "file_offset": "0x3ccd1cc"
+    }
+   },
+   {
+    "kind": "BL",
+    "role": "Write barrier after the store at 0x20927b4 (str x20, [x19, #0x18]!); exact internals unknown (U5).",
+    "site": "0x20927c0",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "Null-sink helper (converging cbz target at window end); effect unknown (U1).",
+    "site": "0x20927e4",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "54/54",
+   "calls_match_census": "9/9",
+   "taken_edges_match_census": "4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x2092710..0x20927e8 (216 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x209274c ldr w21,[x19,#0x10] (state); 0x2092750 cmp w21,#1; 0x2092754 b.hi 0x20927cc (state>1 unsigned -> terminal check)",
+   "0x20927cc cmp w21,#2; 0x20927d8 cset w0,lo (return state<2 unsigned)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/02000f68.json",
+  "reachable_instructions": 54,
+  "sha256": "16ead46c06eceadd8141e994d4dcdec2dec8e46bd555dfaf991a6e5f50f5f311",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x2092710..0x20927e8 (216 bytes, next metadata start, capped=False)"
+ },
+ "inspection_windows": {
+  "move": {
+   "bytes": 216,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x20927e8",
+   "sha256": "92605d145ce2c42ca405582d2c8a390f0ac5916564932ede14d30e579e8d04b2",
+   "start": "0x2092710"
+  },
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "machine": "<SpawnVehicles>d__8",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "site": "0x2092768",
+    "shape": "BL 0x209249c at 0x2092768",
+    "receiver": "PWC.Street.StreetVehiclesSpawner.SpawnVehicle (x0=<>4__this)",
+    "effect": "Spawns one vehicle; body and effects outside this window (U4). Called on EVERY resume (states 0 and 1)."
+   },
+   {
+    "site": "0x209278c",
+    "shape": "BL 0x2083e3c at 0x209278c",
+    "receiver": "PWC.PWCUtils.GetRandomNumberInRange (s0=1.5, s1=4.0)",
+    "effect": "Random float in [1.5, 4.0] (bounds measured as fmov immediates at 0x2092784/0x2092788); RNG source and bound inclusivity unknown (U3). Result becomes the WaitForSeconds duration."
+   },
+   {
+    "site": "0x20927b0",
+    "shape": "BL 0x3cd11cc at 0x20927b0",
+    "receiver": "UnityEngine.WaitForSeconds..ctor (x0=new object, s0=random seconds, x1=0)",
+    "effect": "Creates the fresh wait object yielded as Current; the wait is scaled-time (scheduler behavior, U2)."
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: PWC.Street.StreetVehiclesSpawner.SpawnVehicle, PWC.PWCUtils.GetRandomNumberInRange, UnityEngine.WaitForSeconds..ctor. All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b8885c, 0x1b88694, 0x1b88970, 0x1b88980). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U8).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x2092760 (states 0 and 1 alike), before any allocation/callback work",
+   "<>2__current (+0x18) = fresh WaitForSeconds at 0x20927b4 (every yield), with write barrier at 0x20927c0",
+   "state (+0x10) = 1 at 0x20927c8 (every yield; stur [x19,#-8] after the pre-indexed Current store advanced x19 by +0x18)"
+  ],
+  "no_writes_on_completion": "On the terminal path and the other-state path, Current is never cleared and no field other than state=-1 (already written at entry) is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "file_offset": "0x2052710",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 22924,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x0600598d",
+   "vaddr": "0x2092710"
+  },
+  "ctor": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 25); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 33); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 30); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "reset": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 36); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<SpawnVehicles>d__8",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 39); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.Street.StreetVehiclesSpawner",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census; fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null (verified against reports/recon/tasks.json rev 2087, downloaded in this run). This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c",
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured."
+  },
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/callback targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/02000f68",
+ "temporal_boundaries": {
+  "first_yield": "State 0 spawns a vehicle BEFORE the first yield; there is no setup phase before the first spawn.",
+  "loop_yield": "States 0 and 1 execute the SAME body: SpawnVehicle, random wait 1.5-4.0s, yield with state=1. Every resume spawns exactly one vehicle.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; MoveNext never writes state 2, so no internal termination exists.",
+  "terminal": "Return false happens only if MoveNext is entered with state==2 (or state==-1, which takes the unsigned-hi path and fails the cset lo test); neither value is ever produced by this MoveNext. Termination is external (StopCoroutine/host destruction, U2/U6).",
+  "wait_durations_unknown": "WaitForSeconds durations are random per iteration (GetRandomNumberInRange(1.5, 4.0), bounds measured); the exact per-iteration value is unknowable statically. Actual scaled-time scheduling is a Unity behavior (U2).",
+  "yield_value": "Current on every yield is a freshly created WaitForSeconds object with the random duration (stored +0x18 with a write barrier immediately before state is set to 1)."
+ },
+ "title": "Contrato temporal de <SpawnVehicles>d__8 — recorte local condicionado",
+ "transitions": [
+  {
+   "id": "T0",
+   "operation": "factory SpawnVehicles (start)",
+   "state_after": "0 (presumed, not measured)",
+   "result": "new iterator (presumed state 0)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:65",
+    "owner.cs:66"
+   ],
+   "steps": [
+    "factory signature only, from owner.cs lines 65-66"
+   ],
+   "note": "Factory is [IteratorStateMachine(typeof(<SpawnVehicles>d__8))] private IEnumerator SpawnVehicles(). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U7). State 0 after construction is presumed per C# iterator convention, NOT measured."
+  },
+  {
+   "id": "T1",
+   "operation": "MoveNext (state 0 or 1: spawn one vehicle, yield random wait)",
+   "state_after": "1",
+   "result": "True",
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x209274c",
+    "0x2092750",
+    "0x2092754",
+    "0x2092758",
+    "0x209275c",
+    "0x2092760",
+    "0x2092764",
+    "0x2092768",
+    "0x209276c",
+    "0x2092770",
+    "0x2092774",
+    "0x2092778",
+    "0x209277c",
+    "0x2092780",
+    "0x2092784",
+    "0x2092788",
+    "0x209278c",
+    "0x2092790",
+    "0x2092794",
+    "0x2092798",
+    "0x209279c",
+    "0x20927a0",
+    "0x20927a4",
+    "0x20927a8",
+    "0x20927ac",
+    "0x20927b0",
+    "0x20927b4",
+    "0x20927b8",
+    "0x20927bc",
+    "0x20927c0",
+    "0x20927c4",
+    "0x20927c8",
+    "0x20927cc",
+    "0x20927d0",
+    "0x20927d4",
+    "0x20927d8",
+    "0x20927dc",
+    "0x20927e0"
+   ],
+   "steps": [
+    "state 0 or 1 (b.hi not taken): state=-1 at 0x2092760",
+    "SpawnVehicle at 0x2092768",
+    "random = GetRandomNumberInRange(1.5, 4.0) at 0x209278c (fmov bounds at 0x2092784/0x2092788)",
+    "fresh WaitForSeconds(random) at 0x20927b0; Current=wait, state=1, return true (cset lo at 0x20927d8)"
+   ],
+   "note": "States 0 and 1 are NOT distinguished: both fall through the same body and both yield with state=1, so the spawner re-runs on every resume indefinitely — one vehicle per wait cycle."
+  },
+  {
+   "id": "T2",
+   "operation": "MoveNext (state 2 or -1 on entry: terminal check)",
+   "state_after": "unchanged",
+   "result": "False",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x209274c",
+    "0x2092750",
+    "0x2092754",
+    "0x20927cc",
+    "0x20927d0",
+    "0x20927d4",
+    "0x20927d8",
+    "0x20927dc",
+    "0x20927e0"
+   ],
+   "steps": [
+    "state>1 unsigned (b.hi at 0x2092754) jumps to the terminal check at 0x20927cc",
+    "cmp w21,#2 then cset w0,lo: state==2 -> false; state==-1 (0xFFFFFFFF) -> also false"
+   ],
+   "note": "This path is unreachable from within the machine: MoveNext never writes state 2 or -1-on-entry-then-return (it writes -1 only as a transient before work). It exists so the scheduler's false return is defined for foreign states."
+  },
+  {
+   "id": "T3",
+   "operation": "MoveNext (null check)",
+   "state_after": "-1",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2092764",
+    "0x20927e4"
+   ],
+   "steps": [
+    "cbz <>4__this at 0x2092764 -> BL 0x1b88980 at 0x20927e4 (last instruction of the window)"
+   ],
+   "note": "Whether helper 0x1b88980 throws, returns, or never returns is UNKNOWN (U1); the modeled path treats it as not returning."
+  },
+  {
+   "id": "T4",
+   "operation": "Dispose / get_Current / Reset / .ctor (unmeasured)",
+   "state_after": "unknown",
+   "result": "UNKNOWN — bodies not in evidence",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:25",
+    "owner.cs:27",
+    "owner.cs:30",
+    "owner.cs:33",
+    "owner.cs:36",
+    "owner.cs:39"
+   ],
+   "steps": [
+    "identities only, from the owner .cs stubs"
+   ],
+   "note": "Factory, .ctor, Dispose, get_Current (x2) and Reset were NOT measured in this run — no .bin/.asm.txt exists for them (U7). In particular Dispose CANNOT be claimed to be a noop here. The owner fields _endPoint/_isFacingRight/_vehiclePrefab/_vehicleTypes/_vehicleSprites/_vehicleLightsSprites (+0x20..+0x48, lines 51-57) are never touched in MoveNext — SpawnVehicle reads them, unmeasured."
+  }
+ ],
+ "type_definition_index": 3942,
+ "type_token": "0x02000f68",
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 — exact semantics on the null path in this machine (null <>4__this).",
+   "evidence": "1 cbz site (0x2092764) converges on BL 0x1b88980 at 0x20927e4, the last instruction of the window; no metadata target in the census.",
+   "what_would_resolve_it": "A disassembly/identification of helper 0x1b88980 (T024/T025 scope) plus the null-path behavior it implements."
+  },
+  {
+   "id": "U2",
+   "unknown": "Unity scheduler semantics of the WaitForSeconds yield and StartCoroutine — resumption timing, scaled-time behavior, pause/timescale, host destruction and StopCoroutine dispatch unobserved; termination of this spawner is entirely external.",
+   "evidence": "Only the yield (Current=wait, state=1, return true) is measured; no scheduler body is in this window.",
+   "what_would_resolve_it": "Scheduler contract from T022/T023/T024 (or a Unity-side observation); the wrapper identities in inputs/t026_scheduler.json are KNOWN-BUT-EXTERNAL only."
+  },
+  {
+   "id": "U3",
+   "unknown": "GetRandomNumberInRange semantics (RNG source, bound inclusivity, float vs int rounding).",
+   "evidence": "Only the call site at 0x209278c (token 0x0600584f, 2 parameters) with fmov bounds 1.5/4.0 is measured; the callee body is outside the window.",
+   "what_would_resolve_it": "A contract for PWCUtils.GetRandomNumberInRange (0x2083e3c)."
+  },
+  {
+   "id": "U4",
+   "unknown": "Body and effects of SpawnVehicle (which prefab/type/sprite is chosen, where the vehicle is placed, what happens when the prefab list is empty).",
+   "evidence": "Only the call site at 0x2092768 (token 0x06005989) is measured; the callee body is outside the window.",
+   "what_would_resolve_it": "A disassembly/contract of StreetVehiclesSpawner.SpawnVehicle (0x209249c)."
+  },
+  {
+   "id": "U5",
+   "unknown": "Helper initialization/allocation/write-barrier internals (0x1b886e8 lazy class init, 0x1b8885c guard, 0x1b88694 write barrier, 0x1b88970 allocation).",
+   "evidence": "BL 0x1b886e8 at 0x2092734, 0x2092740; BL 0x1b8885c at 0x2092780; BL 0x1b88694 at 0x20927c0; BL 0x1b88970 at 0x20927a0; no metadata targets in the census.",
+   "what_would_resolve_it": "Identification of the IL2CPP runtime helpers (T024/T025 scope)."
+  },
+  {
+   "id": "U6",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Dispose CANNOT be claimed to be a single RET here.",
+   "evidence": "No Dispose .bin/.asm.txt exists for this child; only the .cs stub (line 39).",
+   "what_would_resolve_it": "A measured Dispose body (out of scope for this child)."
+  },
+  {
+   "id": "U7",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started (StartCoroutine call site, host-null behavior).",
+   "evidence": "Owner.cs stubs only (lines 25, 27, 30, 33, 36, 39, 65-66); no .bin/.asm.txt exists for these methods.",
+   "what_would_resolve_it": "Measured bodies for .ctor/Dispose/get_Current/Reset and the StartCoroutine call site (out of scope for this child)."
+  },
+  {
+   "id": "U8",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "evidence": "Parent acceptance inputs/t026_acceptance.json; queue record dependencies T022/T023/T024/T025.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U5 and scheduler semantics U2)."
+  },
+  {
+   "id": "U9",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}
