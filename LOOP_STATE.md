@@ -1,5 +1,25 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## #103 item 2: contrato do `GameSoundPlayer` (volume, loop, distância, mute) pelos BYTES (2026-12-11)
+Pedido do usuário: concluir uma issue. Escolhido o item 2 da #103 (intocado; os outros itens abertos
+das issues pedem Unity/aparelho). Capstone só nos 15 métodos de `PWC.GameSoundPlayer` +
+`PWCUtils.SyncMuteStateForSound` + getters de `AWGameSettings` (~2 s, sem OOM).
+`tools/recon_game_sound_player_bytes.py` normaliza cada corpo (alvos de `bl` por
+`metadata_methods.jsonl`; stub de PLT pela relocação JUMP_SLOT → `powf`; `ldr` após `adrp` vira
+constante do .rodata ou slot GOT) e exige uma subsequência fixa de instruções por método; forma
+diferente = `Refused`. Resultado em `out/recon/game_sound_player/contract.json` (comitado):
+- `GetVolumeFactorForDistance`@0x2074e54: `1 − powf(|cam.x − src.x| · _distanceFactor / _screenExtent · 0.6, 4)`,
+  `dx==0` → `1e-4`; só eixo X. `Awake`: `_screenExtent = GetScreenAspectRatio() · 10.24 · 0.5`.
+- `SyncVolumeToCameraPosition`: só se tocando e `!_ignoreDistance`; volume = `clamp(fator,0,1)·_baseVolume`.
+  Slots de vtable conferidos (OnPlay 8, OnStop 9, GetVolumeFactorForDistance 10).
+- `Play`: nome em branco/clipe ausente → erro e 0; ordem loop→clip→mute global→Play→SetVolume(clamp01);
+  devolve `AudioClip.length`. `OnEnable` retoma se `_isPlaying` e a fonte parou.
+- Mute global: o slot GOT lido em `SyncMuteStateForSound` é o mesmo de `AWGameSettings.get_IsMusicMute`/
+  `get_IsSFXMute` (bytes 0/1): música → `IsMusicMute`, demais → `IsSFXMute`; se nenhum mudo, não mexe.
+- Testes: `tools/test_recon_game_sound_player_bytes.py` (16: constantes, fórmula de referência, JSON comitado
+  = extração, 6 negativos com bytes adulterados → `Refused`). Precisa de `out/recon/il2cpp` (ignorado no git).
+- Não feito: aplicar no cliente Unity (itens 3–5 da #103); textos de erro e args extras de `GetAudioClip`.
+
 ## CA "hardcoded" (DropAreaHandler) resolvida pelos BYTES de libil2cpp.so, sem Ghidra (2026-12-04)
 Pendência da seção 11, item 1, do plano de paridade (os 28 `DropAreaHandler` sem pasta, ver
 entradas de 2026-12-01). Desmontagem leve com capstone, só os métodos de cada classe (~1 s, sem OOM):

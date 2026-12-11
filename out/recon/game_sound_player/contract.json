@@ -1,0 +1,91 @@
+{
+  "class": "PWC.GameSoundPlayer",
+  "source": {
+    "elf_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "method_vaddrs": {
+      "GetVolumeFactorForDistance": "0x2074e54",
+      "Awake": "0x2074168",
+      "Start": "0x20742b8",
+      "OnGameCameraChangePosition": "0x2074878",
+      "SyncVolumeToCameraPosition": "0x2074c4c",
+      "SetVolume": "0x2074ae8",
+      "SetDistanceFactor": "0x2074d88",
+      "Play": "0x207487c",
+      "Stop": "0x2074b7c",
+      "IsPlaying": "0x2074bc0",
+      "OnEnable": "0x20743e4",
+      "SetMute": "0x2074cec",
+      "SetPersistentData": "0x2075054",
+      ".ctor": "0x207510c",
+      "PWCUtils.SyncMuteStateForSound": "0x2084a44",
+      "AWGameSettings.get_IsMusicMute": "0x20654f4",
+      "AWGameSettings.get_IsSFXMute": "0x206558c"
+    },
+    "status": "sourced_from_bytes"
+  },
+  "fields": {
+    "_ignoreDistance": "0x20",
+    "_ignorePD": "0x21",
+    "_distanceFactor": "0x24",
+    "_audioSource": "0x28",
+    "_screenWidth": "0x30",
+    "_screenExtent": "0x34",
+    "_isPlaying": "0x38",
+    "_isLoop": "0x39",
+    "_isMuted": "0x3a",
+    "_baseVolume": "0x3c"
+  },
+  "defaults": {
+    "_distanceFactor": 1.0
+  },
+  "constants": {
+    "min_distance": 9.999999747378752e-05,
+    "falloff_scale": 0.6000000238418579,
+    "exponent": 4.0,
+    "pow_fn": "powf",
+    "screen_width_per_aspect": 10.239999771118164,
+    "extent_ratio": 0.5
+  },
+  "volume": {
+    "screen_extent": "Awake: _screenWidth = Utils.GetScreenAspectRatio() * screen_width_per_aspect; _screenExtent = _screenWidth * extent_ratio",
+    "distance_factor": "dx = |camera.x - source.x| (só eixo X; dx==0 vira min_distance); factor = 1 - powf(dx * _distanceFactor / _screenExtent * falloff_scale, exponent)",
+    "applied": "AudioSource.volume = clamp(factor, 0, 1) * _baseVolume, só se IsPlaying() e !_ignoreDistance",
+    "ignore_distance": "SetVolume com _ignoreDistance: AudioSource.volume = volume direto (sem fator)",
+    "set_volume": "SetVolume(v): _baseVolume = v; sem _ignoreDistance re-sincroniza pela posição da câmera",
+    "camera_updates": "Start assina CameraMovementClampper.OnChangePositionAction -> OnGameCameraChangePosition -> SyncVolumeToCameraPosition"
+  },
+  "play": {
+    "signature": "float Play(string clipName, bool loop = false, float volume = 1)",
+    "invalid_name": "IsNullOrWhiteSpace(clipName) -> Debug.LogError, retorna 0, não toca",
+    "missing_clip": "SoundManager.GetAudioClip(clipName) nulo -> LogErrorWithInfo, retorna 0",
+    "order": [
+      "volume = clamp01(volume)",
+      "AudioSource.loop = loop",
+      "AudioSource.clip = clip",
+      "PWCUtils.SyncMuteStateForSound(AudioSource)",
+      "AudioSource.Play()",
+      "SetVolume(volume)",
+      "_isLoop = loop",
+      "_isPlaying = true",
+      "OnPlay() (virtual, slot 8; vazio na base)"
+    ],
+    "returns": "AudioClip.length (segundos)"
+  },
+  "stop": "Stop: só se IsPlaying(); AudioSource.Stop(); _isPlaying = false; OnStop() (slot 9; vazio na base)",
+  "is_playing": "IsPlaying: AudioSource nulo -> false; senão AudioSource.isPlaying",
+  "resume_on_enable": "OnEnable: se AudioSource existe, _isPlaying e !AudioSource.isPlaying -> Play() + OnPlay()",
+  "mute": {
+    "per_instance": "SetMute(m): _isMuted = m; se AudioSource existe, AudioSource.mute = _isMuted",
+    "global": "PWCUtils.SyncMuteStateForSound (chamado em todo Play): se nem música nem SFX estão mudos, não toca no mute; senão AudioSource.mute = IsSoundNameMusic(clip.name) ? AWGameSettings.IsMusicMute : AWGameSettings.IsSFXMute",
+    "settings_class_getters": {
+      "IsMusicMute": "0x20654f4",
+      "IsSFXMute": "0x206558c"
+    },
+    "music_rule": "PWCUtils.IsSoundNameMusic: prefixo \"Sound/Music/\" (ver PLANO_PARIDADE seção 12)"
+  },
+  "persistence": "SetPersistentData: se !_ignorePD e PD.isPlayingLoop -> Play(PD.clipName, loop=true, PD.volume); se PD.pitch > 0 -> SetPitch(PD.pitch)",
+  "unknown": [
+    "semântica fina de SoundManager.GetAudioClip (3º/4º argumentos) não decodificada",
+    "textos exatos das mensagens de erro (literais) não lidos"
+  ]
+}
