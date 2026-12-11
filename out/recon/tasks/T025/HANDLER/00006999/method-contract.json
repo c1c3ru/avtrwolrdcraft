@@ -1,0 +1,61 @@
+{
+  "schema": "avtr-recon-method-contract/v1",
+  "task": "T025/HANDLER/00006999",
+  "status": "partial",
+  "semantic_completion": false,
+  "method": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.AvatarSpeech.AvatarSpeechUIMenu",
+    "name": "OnBeforeSceneLoadStage1",
+    "token": "0x0600699a",
+    "method_definition_index": 27033,
+    "parameter_count": 0,
+    "return_type": "void (Cpp2IL signature; raw return signature not independently decoded during this pass)",
+    "vaddr": "0x2194904",
+    "file_offset": "0x2190904",
+    "extent": {
+      "bytes": 4,
+      "last_instruction": "B (tail branch)",
+      "target": "0x2194864",
+      "target_method": "PWC.AvatarSpeech.AvatarSpeechUIMenu.TrySaveUserDataToFile",
+      "target_token": "0x060069a2",
+      "target_method_definition_index": 27041,
+      "extent_source": "out/recon/method-extents.jsonl (proven=true) and direct byte decode performed this pass; both agree"
+    }
+  },
+  "static_observations": [
+    "Direct byte read at file_offset 0x2190904 (this pass, from out/recon/il2cpp/libil2cpp.so) returns the 4-byte little-endian word 0x17ffffd8.",
+    "Decoded as AArch64 unconditional branch B: opcode bits[31:26]=0b000101; imm26 (two's complement, 26-bit) = -40, offset = imm26<<2 = -160 bytes, target = 0x2194904 - 160 = 0x2194864.",
+    "0x2194864 is not the immediately-following MethodDef (that is at 0x2194908, per metadata_methods.jsonl); it is a backward branch to a distinct sibling MethodDef, PWC.AvatarSpeech.AvatarSpeechUIMenu.TrySaveUserDataToFile (token 0x060069a2), confirmed as an exact MethodDef entry vaddr, not a mid-function address.",
+    "out/recon/method-extents.jsonl independently records this method's own vaddr with bytes=4, last='b', proven=true, and separately records TrySaveUserDataToFile's vaddr (0x2194864) with bytes=160, last='ret', proven=true -- confirming the branch lands exactly on another method's entry point, not into its middle.",
+    "cpp2il's DiffableCs stub shows both 'private void OnBeforeSceneLoadStage1() { }' and 'private void TrySaveUserDataToFile() { }' as empty bodies (generator convention, not evidence of no-op); the recovered bytes show the real body of OnBeforeSceneLoadStage1 is a single unconditional tail branch to TrySaveUserDataToFile, not an empty method.",
+    "This is a plain B (not BL/CBZ/TBZ), so there is no conditional guard and no return address is pushed by this instruction itself; unlike the two previously resolved thunks in this session (T025/HANDLER/000084fe, T025/HANDLER/00006e43), the branch target is not the adjacent MethodDef, so the extent tool's 'next metadata start' heuristic would have been wrong here -- the byte decode was necessary to establish the true target, not just convenient."
+  ],
+  "effects_recovered_for_callback": [
+    "Unconditionally tail-transfers control to TrySaveUserDataToFile() on the same receiver (x0 unmodified by this instruction) and returns whatever TrySaveUserDataToFile returns when it returns.",
+    "This callback itself performs no other load/store, call, branch, or state mutation: the entire recovered body is the one branch instruction."
+  ],
+  "helper_effects_status": "TrySaveUserDataToFile not resolved in this pass; out/recon/method-extents.jsonl reports its own extent as 160 bytes ending in 'ret' (proven=true), i.e. a nontrivial body, left open as a separate MethodDef/task boundary",
+  "registration_context": [
+    "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json records a full byte-level DERIVED_static_registration_edge_not_runtime_observed from PWC.AvatarSpeech.AvatarSpeechUIMenu.Awake (token 0x06006997) at call site 0x2194518, constructing a delegate bound to this method (receiver x19/this preserved into the Action ctor at 0x21944fc via GOT metadata usage index 27033 matching this method exactly) and passing it (via BL, not inline) to PWC.GameSceneManager.add_OnBeforeSceneLoadStage1Action (token 0x060056f0).",
+    "This is a static registration edge only (bytes-level), not a runtime-observed subscription; classification carried forward unchanged from that prior analysis."
+  ],
+  "field_context_from_cpp2il": [
+    "AvatarSpeechUIMenu's field list was not re-enumerated in this pass; only the two methods directly involved (OnBeforeSceneLoadStage1, TrySaveUserDataToFile) were inspected."
+  ],
+  "evidence": [
+    {"path": "out/recon/il2cpp/libil2cpp.so", "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728", "claim": "native image identity and raw method bytes (direct read at file_offset 0x2190904 this pass)"},
+    {"path": "out/recon/il2cpp/global-metadata.dat", "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6", "claim": "managed MethodDef metadata identity"},
+    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "MethodDef indexes and native addresses for this method and TrySaveUserDataToFile"},
+    {"path": "out/recon/method-extents.jsonl", "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717", "claim": "independently reported bounded extent for this method (4 bytes, last=b, proven=true) and for TrySaveUserDataToFile (160 bytes, last=ret, proven=true)"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/AvatarSpeech/AvatarSpeechUIMenu.cs", "sha256": "520fa0e89ad1a4190634ac7d8ed4108ee83eba80835e94a547f1748b3e39ac34", "claim": "method names and class structure (generated output)"},
+    {"path": "reports/recon/scene_subscribers.json", "sha256": "e1654deafc615dfeed02e1d047d0f154f06e0a58a1a1b1c0c104cb78fbb3d38e", "claim": "static registration candidate context"},
+    {"path": "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json", "sha256": "efe164be13ed7519a95b9fcef309e6a4bdeb9687fbf49bda0954a41c929d7088", "claim": "prior bounded Stage callback candidate analysis; full byte-level Awake registration edge for this method"}
+  ],
+  "limits": [
+    "REA analyze_function/procedure_assembly was not attempted in this pass (Hopper/Ghidra already shown blocked against this native image earlier in this session: Hopper waits on a loader/license dialog; Ghidra exceeds a usable foreground window per call). The direct byte decode independently settles the extent/semantics for this 4-byte body without needing them.",
+    "TrySaveUserDataToFile's own body (160 bytes) was not disassembled or decompiled in this pass; its semantics, file I/O effects, and any guard/exception paths remain unresolved and are a separate MethodDef/task boundary.",
+    "No raw metadata field-offset corroboration was performed.",
+    "No runtime observation was collected."
+  ]
+}
