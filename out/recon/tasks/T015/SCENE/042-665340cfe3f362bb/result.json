@@ -24,12 +24,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -74,12 +68,6 @@
       "sha256": "2569a1f0ed480ae2231030e58aa4909f8fd8e1e6eff059c7a3db2b430f86a70a"
     },
     {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/recon/tasks/T042/scene-contracts/level41/objects.jsonl",
       "sha256": "d0e6b29123cd67f1cefb564f27567faf5c0ef0fb10703e6318eaae33f2b81650"
     }
@@ -97,13 +85,14 @@
     "unknowns_recorded": 3
   },
   "classification_breakdown": {
-    "gameplay_logic": 102,
-    "auxiliary_data": 80,
+    "gameplay_logic": 103,
     "gameplay_ui": 102,
-    "ui_infrastructure": 326
+    "ui_infrastructure": 325,
+    "auxiliary_data": 80,
+    "editor_only": 0
   },
   "classification_method_detail": "Cada componente recebe a categoria declarada em classification_by_component_type. Nos objetos, a classificação da feature prevalece sobre Lit* e demais componentes auxiliares. UI específica prevalece quando coexistem scripts de UI específica e lógica. No Level Maker, os scripts de menu e controle de vista são UI. Gerenciadores do mundo, encaixes, personalização de elementos da cena e delimitação interativa por flag são lógica. Sem feature, componentes de UI nativa/câmera na hierarquia identificam infraestrutura e os objetos de suporte restantes ficam em auxiliary_data. A atividade usa active_self serializado.",
-  "finding": "O piso 2 configura retorno ao piso 1 e acesso ao terceiro piso. O mapa registra os destinos no mesmo edifício. O nível tem modo de edição e visão dividida e referencia um pacote de quartos por GUID, mesmo com zero instâncias de PDPrefab no inventário local.",
+  "finding": "O piso 2 configura retorno ao piso 1 e acesso ao terceiro piso. Os switchers recíprocos registram os destinos no mesmo edifício. O nível tem modo de edição e visão dividida e referencia um pacote de quartos por GUID, mesmo com zero instâncias de PDPrefab no inventário local.",
   "outputs": [
     "out/recon/tasks/T015/SCENE/042-665340cfe3f362bb/scene-contract.json",
     "out/recon/tasks/T015/SCENE/042-665340cfe3f362bb/objects.jsonl",
@@ -112,11 +101,13 @@
   ],
   "new_verification_performed_this_task": [
     "Comparação das raízes com as tuplas extraídas anteriormente e recontagem por ID e tipo.",
-    "Comparação de scripts e GUIDs em 253 payloads, confirmação de destinos no mapa e resolução dos pacotes por GUID.",
+    "Comparação de scripts e GUIDs em 253 payloads, confirmação de destinos nos exports LevelLevelSwitcher, LevelSpawnPrefabForInventoryFlag, GameCameraScrollAreaSizeForInventoryFlag e LevelMakerSplitLevelView e em level41/objects.jsonl, e resolução dos pacotes por GUID.",
     "Junção dos 0 broadcasters e 0 chamadas locais aos componentes de segredo pela exportação tipada."
   ],
   "reconciliation_notes": [
-    "A contagem de instâncias de PDPrefab e a contagem de GUIDs distintos estão discriminadas no contrato."
+    "A contagem de instâncias de PDPrefab e a contagem de GUIDs distintos estão discriminadas no contrato.",
+    "out/recon/building_scenes.json has no entry for level42 (only the floor-1 entry, level41).",
+    "out/recon/building_scenes.json declares sceneCount 254 (BuildSettings scenes 0-253) while the corpus holds 253 serialized level payloads (level1-level253; level0/PreStart has no payload -- see T015/SCENE/000)."
   ],
   "recommended_next_step": "Revisão independente dos artefatos antes da promoção para done.",
   "scene_authors": null,
