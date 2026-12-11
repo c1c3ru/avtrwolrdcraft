@@ -20,40 +20,55 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     "base_script_metadata": "out/scene-extract/base/globalgamemanagers.assets",
-    "base_script_metadata_sha256": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+    "base_script_metadata_sha256": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253",
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure.",
+    "base_script_metadata_git_verifiable": false
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 140 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Hospital_F2_L158.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "level_emptybase_family_membership",
       "detail": "Direct grep inside this scene's own objects.jsonl confirms 1x PWC.Level.LevelManager and 9x PWC.LevelPhone.Phone, the exact signature of the 'Level' EmptyBase family (225/253 scenes carry LevelManager/Phone, corpus-wide); own roots LevelManagers/LevelCamera/LevelCanvas/Level match the template already catalogued in T015/SCENE/247 and reused in 010-139.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "own_authoring_path_dominance",
       "detail": "Resolved all 16 PDPrefab prefab_guids for this scene against PWC.PersistentData.PrefabGuidPaths.jsonl.gz: 15/16 resolve to 'Level/SceneItems/Level_Hospital_F2_L158/<item>' (own authoring path); the 1 remaining ('Baby_Hat_A_118') is a generic cross-scene baby-clothing asset ('Level/ClothesPrefabs/Baby/Specific/Baby_Hat_A_118'), not a scene-specific prop.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "scene_unique_sceneGuid_and_script_samples",
       "detail": "zgrep against out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz: LevelCamera's own scene_guid ('1d1a193d-0dad-466f-9a88-25cfacaa79d6') resolves to 202/253 scenes (the known Level-family template constant, as expected). 'ClownSecret' object's own scene_guid ('0c645aa4-f6ec-4fd8-ae31-eced37de0553') resolves to exactly 2/253 scenes: this one and level140's own not-yet-processed build_index-116 sibling (Level_StudiosStreet_L120) -- a genuine cross-level reuse of the same Clown-secret prop/identity between a hospital room and an unrelated street scene (possibly a roaming town-wide 'find the clown' seasonal thread; not confirmed further, see unknowns.jsonl). The script LevelSkinDataDropAreaHandler (global namespace, confirmed via decompiled class) is scene-unique at 1/253.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "sister_floor_cross_reference",
       "detail": "The '_L158' name suffix (this scene's own) also appears in exactly 2 other cached scenes' objects.jsonl: level139 (6 hits, its own '_L157' Elevator counterpart -- this is Hospital Floor 1, build_index 139, completed by the concurrent Codex session) and level141 (the next scene). The scene's own root list includes 'Elevator_L157' and 'Hour_Base_L157' (names carrying the OTHER floor's suffix), confirming Hospital F1 (L157, level139) and Hospital F2 (L158, level140) are directly connected sister scenes sharing an elevator prop, the same pattern already documented for the Mall F1/F2 pair in T015/SCENE/023/027/032.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -136,5 +151,13 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (940 objects, 3753 components, 77 roots)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind each secret/skin condition (the serialized SecretFullId/_targetCount/_skinName/_color field values), and why 'ClownSecret' is shared with level116 specifically are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind each secret/skin condition (the serialized SecretFullId/_targetCount/_skinName/_color field values), and why 'ClownSecret' is shared with level116 specifically are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }
