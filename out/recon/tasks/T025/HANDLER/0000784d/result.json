@@ -1,0 +1,19 @@
+{
+  "task_id": "T025/HANDLER/0000784d",
+  "status": "partial",
+  "semantic_completion": false,
+  "method_body_fully_bounded": false,
+  "method": "PWC.Level.LevelKillArea.OnBeforeSceneLoadStage1: if MPManager.IsMultiplayerGame, returns immediately with no effect. Otherwise, for each non-null item in this._itemsToDestroy, calls LevelUtils.DestroyLevelItem(item, !LevelMakerItemsCategoriesData.IsMenuContainsPrefab(LevelMakerItemsCategoriesData.GetData(1), item.GetPDPrefabGuid())), then clears this._itemsToDestroy. Any exception raised during the loop is caught only long enough to dispose the enumerator, then unconditionally rethrown.",
+  "contract": "out/recon/tasks/T025/HANDLER/0000784d/method-contract.json",
+  "control_flow": "out/recon/tasks/T025/HANDLER/0000784d/control-flow.json",
+  "unknowns": "out/recon/tasks/T025/HANDLER/0000784d/unknowns.jsonl",
+  "assembly": "out/recon/tasks/T025/HANDLER/0000784d/handler.asm.txt",
+  "method_used": "fresh llvm-objdump disassembly (not Hopper/Ghidra/REA, both confirmed blocked in this environment this session) over the 648-byte bounded window, cross-checked against out/recon/method-extents.jsonl and metadata_methods.jsonl for every named call target, plus one cross-task GOT-slot corroboration (MPManager.IsMultiplayerGame) against an independently pinned task",
+  "verification": {
+    "disassembly_bytes_match_extent": "passed in length (648 bytes, matches out/recon/method-extents.jsonl proven=true entry); boundary semantics of the final ~24 bytes left explicitly open, see unknowns",
+    "named_call_targets_resolved_against_current_metadata": "passed for 7 of roughly 26 call sites (GetData, op_Equality, GetPDPrefabGuid, IsMenuContainsPrefab, DestroyLevelItem, __cxa_begin_catch@plt, __cxa_end_catch@plt); the remaining sites are native-only helpers or generic-instantiation stubs documented as unresolved in unknowns.jsonl, not guessed",
+    "static_field_identity_cross_checked": "passed by GOT-slot match (0x41b5350) against the independently pinned MPManager.IsMultiplayerGame binding in task T025/METHOD/e579655ba8e57adf; the other 7 pre-initialized class pointers in this method were NOT independently identified",
+    "runtime_or_device": false
+  },
+  "next_action": "Preserve open callee/runtime unknowns (several native-only generic-instantiation and exception-handling helpers, the next-method boundary ambiguity at the tail of the window, and the un-cross-checked EH-table interpretation); do not mark done without independent review."
+}
