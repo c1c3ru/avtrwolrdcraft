@@ -1,0 +1,962 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (prologue): the single init call under the flag byte at [0x44fb000,#0x16b] — type at GOT 0x41ac000+0xf80 (the WaitForSeconds type, used by the allocation at 0x1e73b5c). Exact internals unknown (U6).",
+   "site": "0x1e73abc",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Game.Level.FireworkEffectManager.GetPrefabToSpawn(<>4__this) — x0=<>4__this (+0x20); returns the prefab (LevelSpawn) in x0, saved to x22 at 0x1e73b08 and passed as x1 to TryInstantiate. Body unknown (U4).",
+   "site": "0x1e73b04",
+   "target": {
+    "declaring_type": "Game.Level.FireworkEffectManager",
+    "file_offset": "0x1e6f9cc",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 13264,
+    "name": "GetPrefabToSpawn",
+    "parameter_count": 0,
+    "token": "0x060033d1",
+    "vaddr": "0x1e739cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Game.Level.FireworkEffectManager.RandomizeVector2(<>4__this) — x0=<>4__this (+0x20); returns a Vector2 in v0/v1 that rides untouched into TryInstantiate (no FP register is written between 0x1e73b10 and the TryInstantiate call at 0x1e73b3c). Presumably reads _minSpawnPosition (+0x38) / _maxSpawnPosition (+0x40), but that is inside its unmeasured body (U4).",
+   "site": "0x1e73b10",
+   "target": {
+    "declaring_type": "Game.Level.FireworkEffectManager",
+    "file_offset": "0x1e6fa3c",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 13265,
+    "name": "RandomizeVector2",
+    "parameter_count": 0,
+    "token": "0x060033d2",
+    "vaddr": "0x1e73a3c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.Level.LevelSpawner.TryInstantiate(_spawner, prefab, ...) — x0 = _spawner (+0x20, x21), x1 = prefab (x22), x2 = xzr, w3 = 20 (0x14), w4 = 0, x5 = sp+8 (the stack slot zeroed in the prologue at 0x1e73ac8, an out/ref parameter), w6 = 0, x7 = xzr, [sp] = 0; the Vector2 from RandomizeVector2 rides in v0/v1. That is 8 parameter slots after `this`, matching the census parameter_count 8 — but the parameter NAMES and roles are unknown (U4). The return value is never checked and the out slot at [sp,#8] is never read after the call; spawn failure is ignored in this window.",
+   "site": "0x1e73b3c",
+   "target": {
+    "declaring_type": "PWC.Level.LevelSpawner",
+    "file_offset": "0x22b4c3c",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 31935,
+    "name": "TryInstantiate",
+    "parameter_count": 8,
+    "token": "0x06007cc0",
+    "vaddr": "0x22b8c3c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Random.Range(_minTimePeriod, _maxTimePeriod) — s0 = [<>4__this,#0x30] (_minTimePeriod), s1 = [<>4__this,#0x34] (_maxTimePeriod), x0=xzr; returns a float in s0 (saved to v8 at 0x1e73b58). Body unknown (U4).",
+   "site": "0x1e73b50",
+   "target": {
+    "declaring_type": "UnityEngine.Random",
+    "file_offset": "0x3cc1fe8",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86756,
+    "name": "Range",
+    "parameter_count": 2,
+    "token": "0x0600068c",
+    "vaddr": "0x3cc5fe8"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation helper for the WaitForSeconds object (x0 = first word of the type at GOT 0x41ac000+0xf80, loaded at 0x1e73b54); exact internals unknown (U6).",
+   "site": "0x1e73b5c",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor, s0 = the Random.Range result (saved to v8 at 0x1e73b58, moved to v0 at 0x1e73b60); x0 = allocated object; x1=xzr.",
+   "site": "0x1e73b6c",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing the WaitForSeconds object into Current (+0x18) on the yield path (x1 = the wait object).",
+   "site": "0x1e73b7c",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper 0x1b88980 — reached from every null guard in the window: <>4__this null (state 0: b at 0x1e73aec after cbnz 0x1e73ae8; state 1: cbz at 0x1e73af8) and _spawner null (cbz x21 at 0x1e73b14, checked only AFTER GetPrefabToSpawn and RandomizeVector2 have already run). The call site 0x1e73ba8 is the LAST instruction of the measured window; no ret follows it in the window. Same helper address as the pilot's U1; exact semantics unknown (U1).",
+   "site": "0x1e73ba8",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "dispose_not_measured": "Dispose's native body was NOT measured in this run (no .bin/.asm.txt for the Dispose window; Cpp2IL lists it only as '[DebuggerHidden] private override void System.IDisposable.Dispose()' in FireworkEffectManager.cs line 39). Whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). The pilot's single-RET Dispose body for a different machine must NOT be assumed here.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window. The loop ends only via the state dispatch — and no guard can end it: there is no _isOn-style flag in this window, so the coroutine repeats forever until stopped externally (U3/U7).",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract (MoveNext recut); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-3-child-12-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only with the freshly allocated WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)) object (0x1e73b70). No other Current write exists in the measured MoveNext window. The two get_Current bodies were NOT measured in this run (Cpp2IL reports Length: 8 for both in FireworkEffectManager.cs lines 12-23; body bytes unknown, U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 16879,
+   "file": "02000918/census.json",
+   "note": "71 reachable instructions, 284-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "40311bd2aa36582fdbeef889f8b9e0093f1777c0bb5d6b5cb17d52928ac4cb17"
+  },
+  {
+   "bytes": 284,
+   "file": "02000918/census.bin",
+   "note": "MoveNext window 0x1e73a90..0x1e73bac; disassembled in this run with capstone 5.0.7",
+   "sha256": "5f769c5a82d05bdae128f951ed50d6cb254941ddf5dd52078b7a15cf065e8682"
+  },
+  {
+   "bytes": 1916,
+   "file": "owner_cs/FireworkEffectManager.cs",
+   "note": "d__9 class lines 6-40 (3 fields only, no display class; offsets match the disassembly); factory PeriodicSpawnCoroutine lines 66-67; owner fields _spawner (+0x20) line 44, _minTimePeriod (+0x30) line 48, _maxTimePeriod (+0x34) line 50; all line numbers measured directly",
+   "sha256": "bdc8f234b3485dc694b5ae87fd32528fa84b5020adddc44d88abf6455a000f86"
+  },
+  {
+   "bytes": 1969,
+   "file": "02000918/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "456d8121e6f22a21cd68670f5e7d59e66d9ade31b23abb82d104ce93d894d7c3"
+  },
+  {
+   "file": "batch-01/sub-batch-3/tasks_rev1919.json",
+   "note": "Child record at queue rev 1919: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run",
+   "sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02000918/**), batch 3, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "02000918 entry: bounded_flow_only, 71 reachable instructions, 284 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json",
+   "note": "Helper 0x1b88980 outside the managed MethodDef vaddr range (evidence reused for U1 — same helper address)",
+   "sha256": "ac14ebefa11e96ed85339249e7d97856dcf40e5de35d8cb6c7027cd222227033"
+  },
+  {
+   "file": "pilot-results/02000278/result.json (child 2 of pilot)",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. No content copied.",
+   "sha256": "f90b96c323d44afc43fd1a31b8c7f07386ad2bbb68f1d8823fc3439885d7ff5c"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If GetPrefabToSpawn, RandomizeVector2, TryInstantiate, Random.Range, the allocation helper or WaitForSeconds..ctor throws, MoveNext propagates it (no catch/finally in the measured 284-byte window); state is already -1 (stored at 0x1e73ae4 / 0x1e73af4), so a later MoveNext takes the other-states path (return false) — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes the guard reads and all calls on every path: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven for the MoveNext window; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, write barriers, the allocation helper, GetPrefabToSpawn, RandomizeVector2, TryInstantiate, Random.Range and WaitForSeconds..ctor return normally unless an error path is explicitly described.",
+  "null_guards": "Every null guard in the window branches to the shared null-failure helper 0x1b88980 (0x1e73ba8): <>4__this null (state 0: b at 0x1e73aec after the cbnz at 0x1e73ae8; state 1: cbz at 0x1e73af8) and _spawner null (cbz x21 at 0x1e73b14, after GetPrefabToSpawn and RandomizeVector2 have already run). Whether that helper throws, returns, or never returns is UNKNOWN (U1); its call site is the last instruction of the window, with no ret after it.",
+  "reset": "NOT measured in this run: Reset's native body has no .bin/.asm.txt here; Cpp2IL lists it only as '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (FireworkEffectManager.cs line 36). No throw is certified for this machine (U8)."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; factory/ctor/Dispose/Current/Reset claims are Cpp2IL-signature-only, cited as such)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the queue excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory identified by Cpp2IL signature ONLY: 'private IEnumerator PeriodicSpawnCoroutine()' with [IteratorStateMachine(typeof(<PeriodicSpawnCoroutine>d__9))] (FireworkEffectManager.cs lines 66-67, body empty in the decompilation). No native window, token, vaddr or call sites measured in this run (U8).",
+  "owner": "<PeriodicSpawnCoroutine>d__9",
+  "typedef_index": 2326
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "field_index": null,
+   "name": "<>1__state",
+   "offset": 16,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "field_index": null,
+   "name": "<>2__current",
+   "offset": 24,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 10: 'public FireworkEffectManager <>4__this; //Field offset: 0x20'",
+   "field_index": null,
+   "name": "<>4__this",
+   "offset": 32,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 44: 'private LevelSpawner _spawner; //Field offset: 0x20' (owner field, the TryInstantiate receiver loaded into x21 at 0x1e73afc, null-checked at 0x1e73b14)",
+   "field_index": null,
+   "name": "<>4__this._spawner",
+   "offset": 32,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 48: 'private float _minTimePeriod; //Field offset: 0x30' (owner field, the Random.Range min, loaded into s0 at 0x1e73b40)",
+   "field_index": null,
+   "name": "<>4__this._minTimePeriod",
+   "offset": 48,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 50: 'private float _maxTimePeriod; //Field offset: 0x34' (owner field, the Random.Range max, loaded into s1 at 0x1e73b40)",
+   "field_index": null,
+   "name": "<>4__this._maxTimePeriod",
+   "offset": 52,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 46: 'private PDPrefabReference[] _prefabReferences; //Field offset: 0x28' (owner field, not touched in MoveNext; presumably read inside GetPrefabToSpawn, whose body is unmeasured)",
+   "field_index": null,
+   "name": "<>4__this._prefabReferences",
+   "offset": 40,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 52: 'private Vector2 _minSpawnPosition; //Field offset: 0x38' (owner field, not touched in MoveNext; presumably read inside RandomizeVector2, whose body is unmeasured)",
+   "field_index": null,
+   "name": "<>4__this._minSpawnPosition",
+   "offset": 56,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "FireworkEffectManager.cs line 54: 'private Vector2 _maxSpawnPosition; //Field offset: 0x40' (owner field, not touched in MoveNext; presumably read inside RandomizeVector2, whose body is unmeasured)",
+   "field_index": null,
+   "name": "<>4__this._maxSpawnPosition",
+   "offset": 64,
+   "offset_address": null,
+   "token": null
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior per-child contract exists for this machine; the cross-check is census vs the independent disassembly produced in this run. Every census edge/call is consistent with the disassembly; the disassembly adds the per-site transition structure (state 0 waits without spawning, state 1 spawns then waits, one random WaitForSeconds yield, no termination guard).",
+  "bin_sha256": "5f769c5a82d05bdae128f951ed50d6cb254941ddf5dd52078b7a15cf065e8682",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init helper (prologue, one call, one flag byte)",
+    "site": "0x1e73abc",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "FireworkEffectManager.GetPrefabToSpawn",
+    "site": "0x1e73b04",
+    "target": "0x1e739cc"
+   },
+   {
+    "kind": "BL",
+    "role": "FireworkEffectManager.RandomizeVector2",
+    "site": "0x1e73b10",
+    "target": "0x1e73a3c"
+   },
+   {
+    "kind": "BL",
+    "role": "LevelSpawner.TryInstantiate",
+    "site": "0x1e73b3c",
+    "target": "0x22b8c3c"
+   },
+   {
+    "kind": "BL",
+    "role": "Random.Range",
+    "site": "0x1e73b50",
+    "target": "0x3cc5fe8"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation helper (WaitForSeconds)",
+    "site": "0x1e73b5c",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds..ctor",
+    "site": "0x1e73b6c",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier (WaitForSeconds yield)",
+    "site": "0x1e73b7c",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper (last instruction of the window)",
+    "site": "0x1e73ba8",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "71/71",
+   "calls_match_census": "9/9",
+   "taken_edges_match_census": "8/8",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1e73a90..0x1e73bac (284 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x1e73acc ldr w8,[x19,#0x10] (state)",
+   "0x1e73ad0 ldr x20,[x19,#0x20] (<>4__this)",
+   "0x1e73ad4 cmp w8,#1",
+   "0x1e73ad8 b.eq 0x1e73af0 (state 1 -> state-1 path)",
+   "0x1e73adc cbnz w8,0x1e73b8c (any state except 0 and 1 -> return false)",
+   "0x1e73ae0 state=-1 (state-0 path, fall-through)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/02000918.json",
+  "reachable_instructions": 71,
+  "sha256": "40311bd2aa36582fdbeef889f8b9e0093f1777c0bb5d6b5cb17d52928ac4cb17",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1e73a90..0x1e73bac (284 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: 'public <PeriodicSpawnCoroutine>d__9(int <>1__state)' (FireworkEffectManager.cs line 25).",
+   "sha256": null,
+   "start": null
+  },
+  "current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (FireworkEffectManager.cs lines 18-23).",
+   "sha256": null,
+   "start": null
+  },
+  "dispose": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()' (FireworkEffectManager.cs line 39).",
+   "sha256": null,
+   "start": null
+  },
+  "factory": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[IteratorStateMachine(typeof(<PeriodicSpawnCoroutine>d__9))] private IEnumerator PeriodicSpawnCoroutine()' (FireworkEffectManager.cs lines 66-67).",
+   "sha256": null,
+   "start": null
+  },
+  "generic_current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (FireworkEffectManager.cs lines 12-17).",
+   "sha256": null,
+   "start": null
+  },
+  "move": {
+   "bytes": 284,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1e73bac",
+   "sha256": "5f769c5a82d05bdae128f951ed50d6cb254941ddf5dd52078b7a15cf065e8682",
+   "start": "0x1e73a90"
+  },
+  "reset": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (FireworkEffectManager.cs line 36).",
+   "sha256": null,
+   "start": null
+  },
+  "start": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run; the scheduler identities are known-only-external (see scheduler_boundary).",
+   "sha256": null,
+   "start": null
+  }
+ },
+ "machine": "<PeriodicSpawnCoroutine>d__9",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns the prefab (LevelSpawn) in x0",
+    "receiver": "<>4__this (+0x20)",
+    "shape": "BL GetPrefabToSpawn: x0=<>4__this",
+    "site": "0x1e73b04 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns a Vector2 in v0/v1",
+    "receiver": "<>4__this (+0x20)",
+    "shape": "BL RandomizeVector2: x0=<>4__this",
+    "site": "0x1e73b10 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); instantiates the prefab at the randomized position; return value unchecked, out slot at [sp,#8] never read after the call",
+    "receiver": "_spawner (+0x20)",
+    "shape": "BL TryInstantiate: x0=_spawner, x1=prefab, x2=xzr, w3=20, w4=0, x5=sp+8, w6=0, x7=xzr, [sp]=0, v0/v1 = position",
+    "site": "0x1e73b3c BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns a float in s0",
+    "receiver": "Random (static)",
+    "shape": "BL Range: s0=_minTimePeriod, s1=_maxTimePeriod, x0=xzr",
+    "site": "0x1e73b50 BL"
+   }
+  ],
+  "dependency_effects": "Managed callees resolved by the census: FireworkEffectManager.GetPrefabToSpawn/RandomizeVector2, LevelSpawner.TryInstantiate, UnityEngine.Random.Range, UnityEngine.WaitForSeconds..ctor. All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b88694, 0x1b88970, 0x1b88980). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1e73ae4 (state 0) and at 0x1e73af4 (state 1), before any guard read or call",
+   "Current (+0x18) = the freshly allocated WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)) object at 0x1e73b70 (the single yield path, shared by states 0 and 1), with write barrier at 0x1e73b7c",
+   "state (+0x10) = 1 at 0x1e73b84 (stur [x19,#-8], x19 = object+0x18 after the pre-indexed store) on the yield",
+   "No owner field is written by MoveNext: _spawner, _minTimePeriod and _maxTimePeriod are only read; the spawn is a call into LevelSpawner.TryInstantiate, not a field write"
+  ],
+  "no_writes_on_completion": "On the dispatch other-states path (return false) Current is never written and no owner field is written; no state write occurs on that path (state is read only)."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": ".ctor",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs line 25); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 1,
+   "token": null,
+   "vaddr": null
+  },
+  "current": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs line 33); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "dispose": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.IDisposable.Dispose",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs line 39); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "factory": {
+   "declaring_type": "Game.Level.FireworkEffectManager",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "PeriodicSpawnCoroutine",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs lines 66-67); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "generic_current": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs line 30); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "move": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": "0x1e33a90",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 13269,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x060033d6",
+   "vaddr": "0x1e73a90"
+  },
+  "reset": {
+   "declaring_type": "<PeriodicSpawnCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Cpp2IL signature only (FireworkEffectManager.cs line 36); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "start": {
+   "declaring_type": null,
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run (U8).",
+   "parameter_count": null,
+   "token": null,
+   "vaddr": null
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "Game.Level.FireworkEffectManager",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [
+   "Field offsets in the Cpp2IL decompilation match every field access observed in the disassembly: state machine fields +0x10/+0x18/+0x20 (FireworkEffectManager.cs lines 8-10), owner fields +0x20/+0x30/+0x34 (lines 44-50).",
+   "Census call targets match the disassembly at all 9 sites; the census metadata_targets resolve the five managed callees and leave the runtime helpers unresolved, exactly as recorded here."
+  ],
+  "prior_contract": null,
+  "verdict": "RECONCILED — no prior per-child contract exists for this machine. The flow census (71/71 addresses, 9/9 calls, 8/8 taken edges) is confirmed by an independent capstone disassembly of the verified MoveNext .bin, and the Cpp2IL field/class structure matches the observed accesses. No state, transition or effect was invented; the factory/ctor/Dispose/Current/Reset/start windows were NOT measured and are carried as explicit unknowns, not as claims.",
+  "what_changed_vs_prior_contract": [
+   "First contract for this machine (no prior contract to change). Added: full MoveNext transition table T0–T8 with per-site evidence from the capstone disassembly produced in this run; flow-census cross-check (71/71, 9/9, 8/8); memory/callback/dependency effects with field writes and sites; temporal boundaries (two states, one random WaitForSeconds yield, state 0 waits without spawning, no termination guard); scheduler boundary from t026_scheduler.json; explicit unknowns U1–U11."
+  ]
+ },
+ "review_gate": {
+  "note": "No independent review exists for this child; the queue record has attempts=[], review=null. The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, expanded unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": null,
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY (MoveNext recut): every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Factory/ctor/Dispose/Current/Reset/start native bodies were NOT measured in this run and are Cpp2IL-signature-only. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/virtual targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/02000918",
+ "temporal_boundaries": {
+  "loop_shape": "Two states sharing one yield: state 0 waits WITHOUT spawning (first tick only), state 1 spawns one firework and then waits. Both paths yield WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)) with state = 1, so the coroutine cycles 0 -> 1 -> 1 -> 1 ... spawning once per random interval.",
+  "guards": "No termination guard exists in the measured window: the only return-false path is the dispatch for states other than 0 and 1 (cbnz 0x1e73adc). The coroutine repeats forever until stopped externally (U3/U7).",
+  "wait_objects": "A single yield kind exists in this window: WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)) (0x1e73b70), a fresh random duration on every tick. There is no null yield in this machine.",
+  "timer": "No timer accumulation exists in this window: the only duration is the fresh Random.Range(_minTimePeriod, _maxTimePeriod) float passed to WaitForSeconds on each yield; there is no countdown.",
+  "yield_value": "Current is WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)) on the only yield. The actual resumption timing is a Unity engine behavior, not measured here (U3).",
+  "spawn": "One spawn per state-1 tick: TryInstantiate(_spawner, prefab, null, 20, 0, out slot, 0, null, 0) with the Vector2 from RandomizeVector2 in v0/v1. The return value is unchecked and the out slot is never read, so spawn failure is ignored in this window."
+ },
+ "title": "Contrato temporal de <PeriodicSpawnCoroutine>d__9 — recorte local condicionado (MoveNext)",
+ "transitions": [
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/FireworkEffectManager.cs"
+   ],
+   "evidence_sites": [
+    "FireworkEffectManager.cs:66-67"
+   ],
+   "id": "T0",
+   "note": "Cpp2IL signature only: 'private IEnumerator PeriodicSpawnCoroutine()' with [IteratorStateMachine(typeof(<PeriodicSpawnCoroutine>d__9))]. No native window, token, vaddr or call sites measured in this run (U8). The factory is expected to allocate the d__9 iterator in state 0, but that is NOT certified here.",
+   "operation": "factory PeriodicSpawnCoroutine",
+   "precondition": "unknown (U8)",
+   "result": "new iterator (expected, not certified)",
+   "state_after": "0 (expected, not certified)"
+  },
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/FireworkEffectManager.cs"
+   ],
+   "evidence_sites": [
+    "FireworkEffectManager.cs:25"
+   ],
+   "id": "T1",
+   "note": "Cpp2IL signature only: 'public <PeriodicSpawnCoroutine>d__9(int <>1__state)'. No native window measured in this run (U8).",
+   "operation": ".ctor",
+   "precondition": "unknown (U8)",
+   "result": "iterator with supplied state (expected, not certified)",
+   "state_after": "supplied state (expected, not certified)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "02000918/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e73ad4",
+    "0x1e73ad8",
+    "0x1e73adc",
+    "0x1e73ae0",
+    "0x1e73ae4",
+    "0x1e73ae8",
+    "0x1e73aec",
+    "0x1e73b40"
+   ],
+   "id": "T2",
+   "note": "State-0 path: dispatch cmp #1 / b.eq (state 1 goes to T3) / cbnz w8 (other states go to T4); state 0 falls through at 0x1e73ae0. state=-1 stored at 0x1e73ae4; cbnz x20,0x1e73b40 at 0x1e73ae8 (if <>4__this is nonnull, jump straight to the shared yield at 0x1e73b40); if null, b 0x1e73ba8 at 0x1e73aec (null-failure helper). No spawn happens on this path: the first tick only waits.",
+   "operation": "MoveNext (state 0)",
+   "result": "WaitForSeconds yield (shared yield, T3 tail)",
+   "state_after": 1,
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "no spawn",
+    "yield WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)), state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "02000918/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e73af0",
+    "0x1e73af4",
+    "0x1e73af8",
+    "0x1e73afc",
+    "0x1e73b00",
+    "0x1e73b04",
+    "0x1e73b08",
+    "0x1e73b0c",
+    "0x1e73b10",
+    "0x1e73b14",
+    "0x1e73b18",
+    "0x1e73b1c",
+    "0x1e73b20",
+    "0x1e73b24",
+    "0x1e73b28",
+    "0x1e73b2c",
+    "0x1e73b30",
+    "0x1e73b34",
+    "0x1e73b38",
+    "0x1e73b3c",
+    "0x1e73b40",
+    "0x1e73b44",
+    "0x1e73b48",
+    "0x1e73b4c",
+    "0x1e73b50",
+    "0x1e73b54",
+    "0x1e73b58",
+    "0x1e73b5c",
+    "0x1e73b60",
+    "0x1e73b64",
+    "0x1e73b68",
+    "0x1e73b6c",
+    "0x1e73b70",
+    "0x1e73b74",
+    "0x1e73b78",
+    "0x1e73b7c",
+    "0x1e73b80",
+    "0x1e73b84",
+    "0x1e73b88"
+   ],
+   "id": "T3",
+   "note": "State-1 path: dispatch b.eq 0x1e73af0 (state == 1). state=-1 stored at 0x1e73af4; <>4__this null -> helper (cbz 0x1e73af8). _spawner (+0x20) loaded into x21 at 0x1e73afc; GetPrefabToSpawn(<>4__this) at 0x1e73b04 -> prefab in x22; RandomizeVector2(<>4__this) at 0x1e73b10 -> Vector2 in v0/v1; cbz x21,0x1e73ba8 at 0x1e73b14 (_spawner null -> helper, AFTER both helper calls have already run). TryInstantiate at 0x1e73b3c: x0=_spawner, x1=prefab, x2=xzr, w3=20, w4=0, x5=sp+8 (out slot zeroed in the prologue), w6=0, x7=xzr, [sp]=0, v0/v1 = the randomized position; return value unchecked, out slot never read. Shared yield at 0x1e73b40: Random.Range(_minTimePeriod (+0x30) in s0, _maxTimePeriod (+0x34) in s1) at 0x1e73b50 -> float in s0 (saved to v8); WaitForSeconds(random duration) allocated via the 0x1b88970 helper (type at GOT 0x41ac000+0xf80) with ..ctor at 0x1e73b6c; Current = the wait object (str x20,[x19,#0x18]! at 0x1e73b70) with write barrier at 0x1e73b7c; state = 1 (stur [x19,#-8] at 0x1e73b84, w0=1); return true.",
+   "operation": "MoveNext (state 1)",
+   "result": true,
+   "state_after": 1,
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "prefab = GetPrefabToSpawn(<>4__this); position = RandomizeVector2(<>4__this)",
+    "TryInstantiate(_spawner, prefab, ..., position) (result unchecked)",
+    "Current = WaitForSeconds(Random.Range(_minTimePeriod, _maxTimePeriod)), state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "02000918/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e73adc",
+    "0x1e73b8c",
+    "0x1e73b90"
+   ],
+   "id": "T4",
+   "note": "Dispatch: cbnz w8,0x1e73b8c at 0x1e73adc (any state except 0 and 1): mov w0,wzr, return false. No state write, no callback, no field write. This is the terminal behavior after completion, after a callback throw, and after Dispose.",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "BL to the null-failure helper; no state/field stores at the call site itself",
+   "evidence_files": [
+    "move-next.asm.txt",
+    "02000918/census.json",
+    "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json"
+   ],
+   "evidence_sites": [
+    "0x1e73ba8"
+   ],
+   "id": "T5",
+   "note": "Shared null-failure path: every null guard in the window branches here (<>4__this at 0x1e73ae8/0x1e73af8, _spawner at 0x1e73b14). Helper 0x1b88980 is outside the managed MethodDef vaddr range (same helper as the pilot's U1); exact effect unknown (U1). The call site is the last instruction of the window, with no ret after it. State is already -1 on every path that reaches it.",
+   "operation": "MoveNext (null guard failure)",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "state_after": -1,
+   "state_before": "0 or 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "NOT measured in this run",
+   "evidence_files": [
+    "owner_cs/FireworkEffectManager.cs"
+   ],
+   "evidence_sites": [
+    "FireworkEffectManager.cs:39"
+   ],
+   "id": "T6",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()'. Native body not measured; whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). Do NOT assume the pilot's single-RET Dispose body for this machine.",
+   "operation": "Dispose",
+   "state_after": "unknown (U7/U8)",
+   "state_before": "any"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/FireworkEffectManager.cs"
+   ],
+   "evidence_sites": [
+    "FireworkEffectManager.cs:12-23"
+   ],
+   "id": "T7",
+   "note": "Cpp2IL signature only: both get_Current report Length: 8. Body bytes not measured; the pilot's ldr-ret SHA must NOT be assumed here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "read reference at +0x18 (expected, not certified)",
+   "state_after": "unknown (U8)"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/FireworkEffectManager.cs"
+   ],
+   "evidence_sites": [
+    "FireworkEffectManager.cs:36"
+   ],
+   "id": "T8",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()'. Native body not measured; no throw is certified for this machine (U8).",
+   "operation": "Reset",
+   "result": "unknown (U8)",
+   "state_after": "unknown (U8)"
+  }
+ ],
+ "type_definition_index": 2326,
+ "type_token": "0x02000918",
+ "unknowns": [
+  {
+   "evidence": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json: address and all branch targets fall outside every Assembly-CSharp.dll MethodDef vaddr range in metadata_methods.jsonl; shape is two small call wrappers + five unconditional B branches to 0x1b499f0-0x1b4a234, consistent with a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code. Same helper address as the pilot's U1.",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 — exact semantics on every null-guard path in this window (MoveNext, both states).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "No call to the type-flag helper 0x1b8885c exists anywhere in the measured window (9 calls: lazy init, GetPrefabToSpawn, RandomizeVector2, TryInstantiate, Random.Range, allocation helper, WaitForSeconds..ctor, write barrier, null-failure helper). The helpers-byte-exploration.json table (one wrapper + six unconditional B branches in the 0x1b8884c range) was re-read for this run but is not used by this machine.",
+   "id": "U2",
+   "unknown": "Not applicable as a measured question for this machine: the type-flag check helper 0x1b8885c is not called here. Carried for the reviewer only.",
+   "what_would_resolve_it": "Nothing local — the helper is simply not part of this machine's measured window."
+  },
+  {
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed. The only yield is WaitForSeconds with a fresh random duration; resuming after the wait is Unity engine behavior, not observed here.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the WaitForSeconds yield and StartCoroutine — no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Only the call shapes are measured: GetPrefabToSpawn/RandomizeVector2/TryInstantiate/Random.Range (identities resolved, bodies unknown), the 8 TryInstantiate parameter slots (x1=prefab, x2=xzr, w3=20, w4=0, x5=sp+8 out slot, w6=0, x7=xzr, [sp]=0) whose names/roles are unknown, the Vector2 from RandomizeVector2 riding in v0/v1 into TryInstantiate, the unchecked return value and the never-read out slot. No target execution or reentrancy experiment.",
+   "id": "U4",
+   "unknown": "Body, side effects, exceptions and thread behavior of GetPrefabToSpawn/RandomizeVector2/TryInstantiate/Random.Range; the names/roles of the 8 TryInstantiate parameters (in particular the w3=20 constant, the x2/x7 nulls, the w4/w6 zeros, the [sp]=0 stack argument and the x5 out slot); whether the Vector2 in v0/v1 is the spawn position; whether spawn failure (unchecked return, unread out slot) has any observable effect; whether _minTimePeriod/_maxTimePeriod/_spawner can change between resumes (another coroutine or the host) in a way that alters the outcome; whether _minSpawnPosition/_maxSpawnPosition are read inside RandomizeVector2.",
+   "what_would_resolve_it": "The TryInstantiate signature and the GetPrefabToSpawn/RandomizeVector2 bodies (libil2cpp.so absent locally) and observation of the host's writes to the owner fields; reentrancy experiment."
+  },
+  {
+   "evidence": "The MoveNext inspection window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for MoveNext and for all 7 unmeasured windows (factory, ctor, Dispose, Current x2, Reset, start).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper initialization/allocation/write-barrier internals (0x1b88694 write barrier, 0x1b886e8 lazy class init, 0x1b88970 allocation).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1/U2."
+  },
+  {
+   "evidence": "Dispose's native body was NOT measured in this run (U8); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved. There is no in-window termination guard, so external stopping is the only way this coroutine ends.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Whether Dispose marks the iterator cancelled is unknown for THIS machine (unlike the pilot child, whose Dispose was a measured single RET).",
+   "what_would_resolve_it": "A measured Dispose window for this machine plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Current (x2), Reset or start windows; only Cpp2IL signatures and line numbers from FireworkEffectManager.cs. The factory's state-0 supply, the ctor's state store, the Dispose body, the get_Current bodies and the Reset behavior are all unmeasured.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, ctor, Dispose, get_Current (x2), Reset and start beyond the Cpp2IL signatures; in particular whether the factory supplies state 0, whether Dispose cancels, what get_Current returns, and whether Reset throws.",
+   "what_would_resolve_it": "Fresh narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Current/Reset windows (libil2cpp.so absent locally; the method vaddrs need metadata_methods.jsonl, also absent)."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (tasks_rev1919.json): this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U2/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "The Vector2 from RandomizeVector2 rides in v0/v1 into TryInstantiate; Random.Range takes its two floats in s0/s1 and returns in s0; the WaitForSeconds duration is passed in s0/v0. All follow the successive-FP-register layout as read here. The sibling contracts record the same layout question for LeanTween.move (v0/v1/v2), where the third float is a duration rather than a z-coordinate — the two readings are consistent only if Vector3 occupies v0/v1/v2 and the duration is a separate argument in a further register, which was NOT observed for LeanTween.move.",
+   "id": "U10",
+   "unknown": "The exact Vector2/Vector3 register layout convention used by this build (successive FP registers, as read here) and its consistency with the LeanTween.move call layout in the sibling contracts; whether the Vector2 in v0/v1 is the TryInstantiate position argument.",
+   "what_would_resolve_it": "A resolved method signature with its parameter registers for TryInstantiate/RandomizeVector2 and LeanTween.move from their metadata (absent locally), or a second independent disassembly of a known Vector2 call."
+  },
+  {
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}
