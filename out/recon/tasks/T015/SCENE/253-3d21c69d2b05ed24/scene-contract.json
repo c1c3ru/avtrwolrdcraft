@@ -8,10 +8,13 @@
   "binding_status": "INFERRED_build_index_convention_not_independently_verified",
   "binding_status_note": "Baseline, as for every T015/SCENE task, but here the content-uniqueness signal is very strong (comparable to T015/SCENE/246): this is a genuinely unique, standalone screen, not a shared template.",
   "evidence_class": "STATIC_local_serialized_payload_inspection",
+  "local_artifact_provenance_disclosure": "The source/container paths below (assets/split_UnityDataAssetPack.apk, and out/navigation-map/scenes.json cited in binding_evidence[0]) are deliberately excluded from this git repository per .gitignore's own stated policy ('Derived reconstruction evidence ... ; keep source/manifests in Git' / 'Extracoes brutas de cenas sao regeneraveis e pesadas'): they are large, regenerable local build artifacts derived from the shipped APK, not canonical source. Their SHA256 hashes here are reproducible by anyone re-running the same extraction against the same APK, but a reviewer limited to a git checkout at a fixed commit cannot fetch them to independently confirm the citation -- this is a structural property of this evidence class, not an error in this task's analysis. The binding conclusion for this scene does NOT rely on these two signals alone: see binding_evidence[1] and [2] below, both fully self-contained in files committed to this repository (git_verifiable: true).",
   "source": {
     "path": "UnityFS entry level253",
     "sha256": "a3e7fa7f6b6e056ae687731f12ff29d7a98c3dfc46b0a4a8fbfe6b7ce43b0316",
     "bytes": 166136,
+    "git_verifiable": false,
+    "git_verifiable_note": "Not committed; see local_artifact_provenance_disclosure above.",
     "container": {
       "path": "assets/split_UnityDataAssetPack.apk",
       "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
@@ -20,26 +23,33 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false
     }
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 253 states scene_path Assets/Game/Store/Scenes/StarsPass.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "out/navigation-map/scenes.json is gitignored (deliberately, per .gitignore's 'derived reconstruction evidence' policy), not present in this repository at any commit; retained only as the conventional build_index/path label, not as independently checkable proof. Do not treat this signal alone as settling scene binding -- see binding_evidence[1]/[2]."
     },
     {
       "signal": "cross_corpus_name_uniqueness_strong",
       "detail": "'StarsPassViewManager' (the scene's own root manager) is present in exactly 1 of 253 cached level objects.jsonl -- this scene itself. The broader 'StarsPass.' script prefix is present in only 3 of 253 cached scenes total: level253 (this scene, the full-screen pass view), level237 ('Store', Assets/Game/Store/Scenes/Store.unity) and level239 ('StoreBundle', Assets/Game/Store/Scenes/StoreBundle.unity) -- both of which carry only a small embedded StarsPassBarManager/StarsAnimationManager progress-bar widget, not the full screen.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained: computed from this task's own committed objects.jsonl plus the committed T042 cached level objects.jsonl corpus."
     },
     {
       "signal": "declared_external_files_corroborate_the_grep_finding",
       "detail": "This scene's own external_files_declared_by_scene list (from T042's extraction) includes sharedassets239.assets and sharedassets237.assets by name -- i.e. the scene's serialized dependency list independently points at exactly the same two other scenes (StoreBundle, Store) that the cross-corpus grep found referencing StarsPass classes. Two independent evidence paths (declared dependencies vs. script-vocabulary grep) agree.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained: both the declared-files list and the grep corpus are committed (this task's scene-contract.json and T042's cached objects.jsonl corpus)."
     }
   ],
   "cached_root_crosscheck": {
@@ -62,7 +72,17 @@
     "MonoBehaviour": 446, "RectTransform": 384, "Transform": 3
   },
   "component_instance_count_total": 921,
-  "classification_method": "rule_based_on_monobehaviour_script_signature; new ruleset for this scene's unique StarsPass/Store vocabulary. Taxonomy extended (with explicit disclosure, see unknowns.jsonl U2) to place 279 Spine skeleton-rig bone/utility objects into auxiliary_data, since no bucket literally covers animation-rig structural data.",
+  "distinct_monobehaviour_script_type_count": 39,
+  "distinct_component_type_count_including_builtins": 45,
+  "distinct_component_type_count_note": "39 distinct MonoBehaviour qualified_type values (independently recounted from this task's own committed objects.jsonl) plus 6 distinct non-MonoBehaviour built-in unity_type values (AudioListener, Camera, Canvas, CanvasRenderer, RectTransform, Transform) = 45 total distinct component types.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field, and no accompanying VCS history for the shipped scene file is available to this inspector. Recorded as null rather than omitted, per review feedback that an absent field is itself a gap worth disclosing explicitly.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "note": "Scope-expected, not a gap: out/recon/building_scenes.json (committed, inventories building-interior scenes only) has no entry for StarsPass because this is a Store/Battle-Pass overlay screen, not a building interior. Checked explicitly this pass rather than left silent, per independent-review feedback."
+  },
+  "taxonomy_extension_disclosure": "This task extends the project's 5-category taxonomy (gameplay_logic/gameplay_ui/ui_infrastructure/editor_only/auxiliary_data) to place 279 Spine.Unity skeleton-rig bone/utility objects into auxiliary_data, since no existing bucket names animation-rig structural data (see unknowns.jsonl U2). This disclosure is recorded per-task (here, in each affected row's classification_method field, and in unknowns.jsonl) but has NOT been elevated to a project-level taxonomy registry or shared doc -- that would require a cross-task decision out of scope for a single scene's fix. If this pattern recurs in other Spine-heavy scenes, a project-level taxonomy update should be considered then.",
+  "classification_method": "rule_based_on_monobehaviour_script_signature; new ruleset for this scene's unique StarsPass/Store vocabulary. Taxonomy extended (with explicit disclosure, see unknowns.jsonl U2 and taxonomy_extension_disclosure above) to place 279 Spine skeleton-rig bone/utility objects into auxiliary_data, since no bucket literally covers animation-rig structural data.",
   "classification_breakdown_by_gameobject": {
     "gameplay_logic": 3,
     "gameplay_ui": 29,
