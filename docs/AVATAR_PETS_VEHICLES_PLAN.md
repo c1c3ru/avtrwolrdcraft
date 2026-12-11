@@ -27,7 +27,37 @@ Data: 2026-11-06. Estado: **pets simples, cão, gato, cavalo e vaca implementado
 - **O esqueleto, o atlas e as texturas desse carro não estão no APK extraído**: nenhum TextAsset/Texture2D contém `Hub_Caps`/`CM03`; só existem 22 ícones de UI (`CM_Icon_*`) e as configurações. Os `Car_*.skel` encontrados são carros de cenário (outros esqueletos). O conteúdo do car maker provavelmente chega por download (pacotes P232/P235/P246/P240, build 228) e não faz parte do que foi extraído.
 - Sem essa arte não dá para renderizar nem editar o veículo. Próximo passo possível: obter o pacote/asset bundle do carro (ou o dump do jogo com os downloads) e só então repetir o pipeline (esqueleto -> skins -> paletas).
 
+### Atualização 2026-12-11: onde o carro-maker está, e por que ainda não dá pra extrair aqui
+
+Reexaminando a pedido do usuário: `out/recon/tasks/T042/resource-container-index.json.gz` (índice de
+154.446 entradas do `ResourceManager`, construído numa sessão anterior) **lista, sim**, as peças do
+car-maker como caminhos reais em `file: "resources.assets"`:
+`carsmaker/parts/hub_caps/hub_caps_01`, `carsmaker/parts/car_charm/car_charm_01`,
+`carsmaker/parts/sticker_f/sticker_f_01`, `avatarmaker/thumbs/car/car_charm`, etc. (143 entradas no
+total, path_ids confirmados, ex. `car_charm_01` → path_id 70545/179463 em `resources.assets`).
+Isso contradiz a frase acima ("nenhum TextAsset/Texture2D contém Hub_Caps/CM03") — a referência
+existe no índice; o que não foi confirmado antes é se o **payload binário** (pixels) daquele
+`resources.assets` específico está disponível para extrair de novo.
+
+Tentei reextrair agora e **não dá**, por um motivo concreto e verificável: o único `.apk` presente
+neste ambiente (`apk/base.apk`, 29 MB) tem, dentro de `assets/bin/Data/data.unity3d`, só **5642
+objetos** — exclusivamente `MonoScript` (código), `Shader` e managers globais (PlayerSettings,
+InputManager etc.). Não tem nenhum `Texture2D`/`Sprite`/`TextAsset`. Confirmado carregando esse
+`data.unity3d` com UnityPy e checando os path_ids do índice (70545, 179463, 721608, 721610, 721614,
+721615) — todos ausentes. Ou seja, o `resources.assets` grande (que já tinha os pets, o avatar e o
+Home extraídos, e que gerou o índice acima) **não é o mesmo arquivo que está dentro de
+`apk/base.apk` hoje**; veio de outra fonte numa sessão anterior (talvez um pull de aparelho real, ou
+a pasta do Google Drive citada no guia de evidência de gameplay) que não está disponível agora.
+
+**Para avançar de verdade**: precisa da fonte mais completa — ou o APK/split completo instalado
+(com os pacotes de conteúdo, não só o split base), ou um `adb pull` do app rodando num aparelho
+real, ou o `resources.assets` já extraído em sessão anterior (se ainda existir em algum backup; não
+está em `out/assets/` neste ambiente, que está vazio porque é ignorado pelo Git). Sem isso, qualquer
+"carro do avatar" aqui seria um carro de cenário reaproveitado (aproximação, não reconstrução) —
+ver pergunta feita ao usuário antes desta atualização.
+
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
-3. Veículos: só com o esqueleto/arte do car maker (ver acima).
+3. Veículos: a referência ao car-maker existe no índice de recursos, mas falta a fonte completa
+   (resources.assets com o payload binário) para extrair de fato — ver atualização 2026-12-11 acima.
