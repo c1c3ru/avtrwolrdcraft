@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -133,20 +121,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -160,10 +134,11 @@
     "prefab_instances_authored_in_scene": 28
   },
   "classification_breakdown": {
-    "gameplay_logic": 325,
+    "gameplay_logic": 326,
     "auxiliary_data": 138,
     "gameplay_ui": 89,
-    "ui_infrastructure": 255
+    "ui_infrastructure": 254,
+    "editor_only": 0
   },
   "finding": "Walkway L128 tem seis broadcasters serializados e dois listeners locais com identidades distintas: GO76 exige IDs11/12/13 type121; GO677 exige ID10102/type187 e executa ForceClick. O broadcaster no mesmo GO677 é ID10101/type187, portanto não é correspondência automática. Cinco switchers, 12 LightSource, LevelBird e recorder. Callbacks são apenas serializados.",
   "features": [
@@ -522,11 +497,11 @@
     "light_source_count": 12,
     "screen_recorder": 737
   },
-  "acceptance_coverage": "BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
+  "acceptance_coverage": "BuildSettings e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
     "Classified every component and object with the canonical LightSystem priority; separately reviewed BackgroundPlanetEvents follows its day/night event role; LightSystem managers/areas/sources are gameplay_logic and Lit* without feature scripts are auxiliary_data."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
@@ -543,5 +518,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json has no entry for level129."
+  ]
 }
