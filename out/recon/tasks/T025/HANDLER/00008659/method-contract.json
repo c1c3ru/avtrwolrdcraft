@@ -1,0 +1,95 @@
+{
+  "schema": "avtr-recon-method-contract/v1",
+  "task": "T025/HANDLER/00008659",
+  "status": "partial",
+  "semantic_completion": false,
+  "method": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Level.LevelMakerSwitcher",
+    "name": "OnBeforeSceneLoadStage3",
+    "token": "0x0600865a",
+    "method_definition_index": 34393,
+    "parameter_count": 0,
+    "return_type": "void",
+    "vaddr": "0x233d360",
+    "file_offset": "0x2339360",
+    "extent": {
+      "bytes": 380,
+      "start": "0x233d360",
+      "end_exclusive": "0x233d4dc",
+      "extent_source": "out/recon/method-extents.jsonl (bytes=380, last=b, proven=true); fully re-disassembled this pass with real llvm-objdump (handler.asm.txt). The window's last instruction (0x233d4d8: b 0x1b88694) matches the proven 'last': 'b' field exactly."
+    }
+  },
+  "disassembly_command": [
+    "/home/c1c3ru/Unity/Hub/Editor/6000.6.6f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objdump",
+    "-d", "--start-address=0x233d360", "--stop-address=0x233d4dc",
+    "out/recon/il2cpp/libil2cpp.so"
+  ],
+  "assembly_path": "out/recon/tasks/T025/HANDLER/00008659/handler.asm.txt",
+  "pseudocode": [
+    "// ensure GameSceneManager static init (lazy guard, byte flag at 0x44fe233)",
+    "switch (this._directionType) {",
+    "  case Down /* = 2 */:",
+    "    // ensure WorldMakerDataManager static init (lazy guard, byte flag at 0x44fe274)",
+    "    WorldMakerDataManager.CurrentMakerLevelID -= 1;  // (plus a second, call-site-local init guard at byte 0x44fc86a before the store)",
+    "    break;",
+    "  case Up /* = 1 */:",
+    "    // ensure WorldMakerDataManager static init (lazy guard, byte flag at 0x44fe274)",
+    "    WorldMakerDataManager.CurrentMakerLevelID += 1;  // (plus the same second init guard at 0x44fc86a before the store)",
+    "    break;",
+    "  default /* None = 0, or any other value */:",
+    "    // no change to CurrentMakerLevelID",
+    "    break;",
+    "}",
+    "// a third, independent call-site-local init guard for WorldMakerDataManager (byte flag at 0x44fc86d)",
+    "// a fourth, independent call-site-local init guard for WorldMakerDataManager (byte flag at 0x44fe274, same flag as above, re-checked)",
+    "string suffix = WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix(WorldMakerDataManager.CurrentMakerHouseID, WorldMakerDataManager.CurrentMakerLevelID);",
+    "// ensure GameSceneManager's secondary init check (int flag at class-ptr offset 0xe0, same pattern as T025/HANDLER/000085cf)",
+    "GameSceneManager.CurrentSceneSuffix = suffix;  // with GC write barrier"
+  ],
+  "effects": [
+    "Ensures GameSceneManager's class is statically initialized (lazy guard byte at 0x44fe233; call to the generic init helper 0x1b886e8 with GameSceneManager's cached class-info pointer -- same GOT slot 0x41b4e60 already independently pinned in task 0000849c, confirming class identity by address match).",
+    "Reads this._directionType (instance field, offset 0x48 of PWC.Level.LevelMakerSwitcher, enum LevelMakerSwitcherDirectionType { None=0, Up=1, Down=2 }, confirmed verbatim in cpp2il source).",
+    "If _directionType == Down (2): decrements the static field WorldMakerDataManager.<CurrentMakerLevelID>k__BackingField (offset 0x10 of WorldMakerDataManager's static-fields block) by 1.",
+    "If _directionType == Up (1): increments the same static field by 1.",
+    "If _directionType is None (0) or any other value: the counter is left unchanged.",
+    "Regardless of branch taken, re-reads WorldMakerDataManager.<CurrentMakerHouseID>k__BackingField (static string, offset 0x0) and the (possibly just-updated) WorldMakerDataManager.<CurrentMakerLevelID>k__BackingField (static int, offset 0x10), then calls the static method WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix(houseID, levelID) to compute a scene-ID suffix string.",
+    "Writes the returned string to the static field GameSceneManager.CurrentSceneSuffix (offset 0x18 of GameSceneManager's static-fields block, with GC write barrier) -- this is the SAME field that T025/HANDLER/0000849c (LevelManager.OnBeforeSceneLoadStage3) sets to a fixed empty-string literal; this handler instead computes a dynamic, maker-level-dependent suffix.",
+    "No instance state of `this` (LevelMakerSwitcher) is written in this window; only _directionType (offset 0x48) is read.",
+    "Four separate IL2CPP class-static-init lazy guards are observed (byte flags at 0x44fe233, 0x44fe274 [checked 3 times across the method], 0x44fc86a, 0x44fc86d), all guarding calls to the same generic init helper 0x1b886e8; all four except the first (which targets GameSceneManager) pass the identical GOT-cached class-info value for WorldMakerDataManager (0x41c8f18), consistent with IL2CPP codegen inserting one independent per-call-site init check rather than a single shared flag -- this is inferred from the identical x0 argument at each site, not from an external doc."
+  ],
+  "calls": [
+    {"site": "0x233d384", "target": "0x1b886e8", "identity": "native-only; generic IL2CPP class-static-init helper, same call idiom pinned in T025/HANDLER/000085cf and documented elsewhere in this repo's CA DropAreaHandler bytes work", "args_x0": "GameSceneManager class-info GOT value (0x41b4e60)", "resolved": false},
+    {"site": "0x233d3c0", "target": "0x1b886e8", "identity": "same helper as above", "args_x0": "WorldMakerDataManager class-info GOT value (0x41c8f18)", "resolved": false},
+    {"site": "0x233d3fc", "target": "0x1b886e8", "identity": "same helper as above", "args_x0": "WorldMakerDataManager class-info GOT value (0x41c8f18)", "resolved": false},
+    {"site": "0x233d428", "target": "0x1b886e8", "identity": "same helper as above", "args_x0": "WorldMakerDataManager class-info GOT value (0x41c8f18), passed as the undereferenced x19 slot", "resolved": false},
+    {"site": "0x233d454", "target": "0x1b886e8", "identity": "same helper as above", "args_x0": "WorldMakerDataManager class-info GOT value (0x41c8f18)", "resolved": false},
+    {"site": "0x233d480", "target": "0x1b886e8", "identity": "same helper as above", "args_x0": "WorldMakerDataManager class-info GOT value (0x41c8f18), passed as the undereferenced x19 slot", "resolved": false},
+    {"site": "0x233d4a0", "target": "0x2089064", "identity": "PWC.WorldMakerData.WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix(string houseID, int levelID), token 0x060058d8, static method (no implicit this; parameter_count=2 matches exactly)", "args": "x0=CurrentMakerHouseID (static string, offset 0x0), x1=CurrentMakerLevelID (static int, offset 0x10, post-update), x2=null (MethodInfo*, devirtualized direct-call convention)", "resolved": true},
+    {"site": "0x233d4b8", "target": "0x1b8885c", "identity": "native-only; same secondary class-init-check helper already seen (unresolved) in T025/HANDLER/000085cf, guarded by the same int-flag-at-offset-0xe0 pattern on GameSceneManager's class pointer", "resolved": false},
+    {"site": "0x233d4d8", "target": "0x1b88694", "identity": "native-only; GC write-barrier tail-branch helper, same target already pinned (as a required assertion, not just observed) in T025/HANDLER/0000849c's analyze_level_manager_stage3 and in T025/HANDLER/000056fb's analyze_on_active_scene_changed for an identical static-string-field write pattern", "resolved": false}
+  ],
+  "field_context_from_cpp2il": [
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelMakerSwitcher.cs", "name": "_directionType", "offset": "0x48", "type": "private LevelMakerSwitcherDirectionType (enum: None=0, Up=1, Down=2)", "role": "read (switch discriminant)"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/WorldMakerData/WorldMakerDataManager.cs", "name": "<CurrentMakerHouseID>k__BackingField", "offset": "0x0", "type": "private static string", "role": "read (passed as houseID argument)"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/WorldMakerData/WorldMakerDataManager.cs", "name": "<CurrentMakerLevelID>k__BackingField", "offset": "0x10", "type": "private static int", "role": "read, conditionally incremented/decremented, read again"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/GameSceneManager.cs", "name": "CurrentSceneSuffix", "offset": "0x18", "type": "public static string", "role": "write (final effect of this method)"}
+  ],
+  "evidence": [
+    {"path": "out/recon/il2cpp/libil2cpp.so", "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728", "claim": "native image identity and raw method bytes; fresh llvm-objdump run this pass"},
+    {"path": "out/recon/il2cpp/global-metadata.dat", "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6", "claim": "managed MethodDef metadata identity"},
+    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "resolution of the one named managed call target (GetUniqueMakerLevelSceneIDSuffix) by exact vaddr match in this pass"},
+    {"path": "out/recon/method-extents.jsonl", "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717", "claim": "independently reported bounded extent (380 bytes, last=b, proven=true), matching the re-disassembled window exactly, including the final instruction mnemonic"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelMakerSwitcher.cs", "sha256": null, "claim": "_directionType field name/offset/enum values (generated output); sha256 not computed in this pass"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/WorldMakerData/WorldMakerDataManager.cs", "sha256": null, "claim": "CurrentMakerHouseID/CurrentMakerLevelID field names/offsets and GetUniqueMakerLevelSceneIDSuffix signature (generated output); sha256 not computed in this pass"},
+    {"path": "out/recon/tasks/T025/HANDLER/0000849c/method-contract.json", "sha256": null, "claim": "cross-validates the GOT vaddr 0x41b4e60 as GameSceneManager's cached class pointer, and the GC write-barrier target 0x1b88694 for the same CurrentSceneSuffix field (same offset 0x18), both independently pinned there with required assertions"},
+    {"path": "out/recon/tasks/T025/HANDLER/000085cf/method-contract.json", "sha256": null, "claim": "cross-validates the secondary native helper at 0x1b8885c and its offset-0xe0 guard pattern on GameSceneManager's class pointer, independently observed in that task"},
+    {"path": "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json", "sha256": "efe164be13ed7519a95b9fcef309e6a4bdeb9687fbf49bda0954a41c929d7088", "claim": "prior bounded Stage callback candidate analysis; Awake registration edge for this handler (not re-pasted here in full; see lines ~1471-1620 of that file)"}
+  ],
+  "limits": [
+    "Three native-only helper addresses (0x1b886e8, 0x1b8885c, 0x1b88694) are not resolved to a named runtime function; their roles are inferred from control-flow position and argument values, and from cross-corroboration against other tasks in this repo that already pinned the same addresses as required assertions -- this is not as strong as a resolved MethodDef.",
+    "WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix's own body was not disassembled in this pass; it is a separate MethodDef/task boundary. Its exact string-composition logic (e.g. whether it concatenates houseID and levelID, applies formatting, etc.) is not observed.",
+    "The claim that flags at 0x44fe274, 0x44fc86a and 0x44fc86d are all 'the same class, different call sites' rests on all three guard calls passing the identical GOT-derived value (0x41c8f18) to the same helper (0x1b886e8); this is strong circumstantial evidence from this pass alone, not a resolution of the helper's own semantics.",
+    "No runtime observation was collected; no Hopper/Ghidra (REA) involvement in this pass -- entirely llvm-objdump plus manual AArch64 decode and metadata/source-stub lookups."
+  ]
+}
