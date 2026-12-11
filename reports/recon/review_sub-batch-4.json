@@ -1,0 +1,433 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+ },
+ "date": "2026-12-11",
+ "divergences_workers_missed": [
+  "Shared systematic cause 1: in 15 of 20 children the methods.dispose/reset notes cite the [DebuggerHidden] attribute line (or the blank line above it) instead of the declaration line — e.g. 020009ce dispose cited 71 (blank) vs actual 73, reset cited 69 ([DebuggerHidden]) vs actual 70; 020009f8 dispose cited 267 (blank) vs actual 269, reset cited 264 (blank) vs actual 266. The cited lines do not contain the method name, so the 'Name confirmed from owner.cs line N' claim is false in each case. The 5 children without the error either cite no line numbers for these methods (020009d6, 020009e8, 020009f3, 020009f4) or cite them correctly (02000a1e). Same error class as the pilot reject (field lines 337/338/339 vs 338/339/340).",
+  "Shared systematic cause 2: full-window taken-edge totals are +1 in 02000a00 ('44 taken + 1 RET' vs 43 measured), 02000a1e ('22 taken + 1 RET' vs 21) and 02000a5e ('11 taken + 1 RET' vs 10). In each case the author's own delta is correct (31+12=43, 17+4=21, 3+7=10) but the stated total adds one more; the totals appear in both notes.md and the result.json reconciliation. The '+1 RET' convention used elsewhere in the sub-batch ('24/25 taken edges (+1 RET)', '98/98 taken edges + 1 RET edge') is consistent and reproduces, which is what makes these three totals wrong rather than conventional.",
+  "U4 header counts wrong in three children, each time contradicted by the author's own enumeration: 020009f6 '8 distinct (9 BL sites)' vs 7 distinct / 10 sites listed and measured; 020009f7 '20 distinct (39 BL sites)' vs 20 distinct / 29 sites listed and measured (39 vs 29 looks like a digit transposition); 02000a3b 'ALL 5 non-helper call targets' (repeated in scope) vs 4 distinct listed and measured.",
+  "020009f7 reconciliation 'misses 464 instructions and 45 call sites' is wrong on call sites: 59 result calls - 13 census calls = 46 missed (the 464 missed instructions are correct; the sibling D1 children count BL+BLR the same way: e8 19, f6 15, f8 13).",
+  "02000a5e '3/5 taken edges' (notes.md cross-check and D1 divergence note) is ambiguous/wrong as written: the census has 3 taken edges; '5' is the non-fallthrough total in the census-reachable set (3 taken + BR 0x1ef6f38 + RET 0x1ef6f6c, both verified present in the reachable set). Reword as '3 taken of 5 non-fallthrough (3 taken + BR + RET)' to match the 02000a3b convention ('5/5 non-fallthrough edges present').",
+  "Current-property range errors in three children: 020009ce cited 51-54/45-48 (declaration inside the range at 52/46, but the ranges start at a blank line and exclude the 'private get' lines 55/49 the notes cite for 'Length: 8'; correct 52-56/46-50); 02000a00 cited 20-23 but the declaration is line 19 (outside the range); 02000a07 cited 19-22 but the declaration is line 18 (outside the range)."
+ ],
+ "method": "Independent re-measurement: SHA-256 recomputed for every local evidence file (census.json, movenext.bin, owner.cs, move-next.asm.txt) and every SHA cited in the 20 result.json evidence_provenance blocks, claim.json evidence_sha256, and the t026_proposed_tasks.json spec (census SHAs match the spec; the spec file itself is base c353c918/rev 1918 while the contracts use base 9491571f/rev 1919); independent AArch64 disassembly of all 20 .bin files with capstone 5.0.7 (system tool, not repo code) and line-by-line comparison with each move-next.asm.txt (0 mismatches in all 20); calls (BL sites/targets) and taken edges (target-bearing branches + RET) recounted from the fresh disassembly and compared with result.calls, flow_census_crosscheck full_window_call_sites/target histograms, and the census instruction_edges subset; guard counts (branches to the 0x1b88980/0x1b88988 sink entries) recounted; every integer state_after in every transition checked against measured state stores (mov #N -> str/stur to <>1__state, including shared yield epilogues and w21-carried states); U4 resolved/unresolved counts recomputed from census metadata_targets against the measured per-target BL histogram; every .cs line citation checked against the actual owner.cs lines with a class-scoped search (machine class block only); D1/D2 gap numbers recomputed (census reachable vs window instructions, census vs window calls); jump-table dispatch (adrp/add/adr/ldrb/br) and landing-pad dispatch re-read from the disassembly; spot checks on the brief's focus items (a5e 3 blocks/4 states with state-3 UNKNOWN, a3d first BLRs with slot-7 helper calls, a60 shared pre-allocated WaitForSeconds yield, e8 4x WaitForSeconds(0.25f), f7 cmp #9). No GitHub write, no clone, no repo code executed, no contract modified; nothing essential in /tmp.",
+ "recommendation": "Accept 4 children as scoped: 020009d6, 020009e8, 020009f3, 020009f4. Return the other 16 to their workers for the narrow numeric fixes listed in each reason (020009ce: dispose/reset lines + current ranges; 020009f5/f6/f7/f8/f9, 02000a00/a07/a0f/a10/a3b/a3d/a53/a5e/a60: dispose/reset lines, plus the per-child count fixes for f6, f7, a00, a3b, a5e; 02000a1e: taken-edge total only). Then re-review only the corrected lines/numbers — no transition rework is needed for any child. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "review": "independent-review-sub-batch-4",
+ "reviewer": "independent-review-sub-batch-4",
+ "shared_checks": [
+  "SHA-256 of all 20 census.json files recomputed == spec evidence SHAs and == evidence_provenance; all 20 movenext.bin SHAs == census inspection.sha256; all 20 owner.cs and move-next.asm.txt SHAs == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation. (Note: the spec's flow_census 'bytes' field is the MoveNext window byte count, not the census.json file size — not a divergence.)",
+  "Capstone 5.0.7 re-disassembly of all 20 .bin files: every window is fully 4-byte and contiguous; every move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); every result.calls list == measured BL sites/targets plus BLR entries at verified sites (a3d: 2 BLR; e8/f6/f7/f8: 1 BLR each; all others 0 BLR); every flow_census_crosscheck census-subset figure (addresses/calls/taken) reproduces exactly.",
+  "All 20 claim.json files state 'contract_complete_for_scope; awaiting independent review before done' (or equivalent); all 20 result.json files have semantic_completion=false, queue_modified=false, github_modified=false; all 20 unknowns include the T024/T025 dependency unknowns (U9); all 20 contracts are base main_head 9491571f / queue_revision 1919 / state pending.",
+  "D1/D2 gaps are honestly quantified in every affected child (e8 26/186, f4 50/230, f6 29/136, f7 72/536, f8 38/152, a3b 37/277, a5e 29/102; a00 260/296, a1e 128/132) and the census is a consistent subset in all 9 (no census-only addresses, no false bytes). In all 7 D1 children the state->block mapping is explicitly marked inferred (U10) with the resolution path (table bytes in libil2cpp.so, not read); per-block behaviors are measured with sites. No state, transition or effect was found invented in any of the 20 children."
+ ],
+ "totals": {
+  "children": 20,
+  "accept": 4,
+  "reject": 16,
+  "accepted": [
+   "020009d6",
+   "020009e8",
+   "020009f3",
+   "020009f4"
+  ],
+  "rejected": [
+   "020009ce",
+   "020009f5",
+   "020009f6",
+   "020009f7",
+   "020009f8",
+   "020009f9",
+   "02000a00",
+   "02000a07",
+   "02000a0f",
+   "02000a10",
+   "02000a1e",
+   "02000a3b",
+   "02000a3d",
+   "02000a53",
+   "02000a5e",
+   "02000a60"
+  ]
+ },
+ "verdicts": [
+  {
+   "child": "T026/STATE_MACHINE/020009ce",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (721 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 113 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (721/721 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 98 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 56 null-guard branches to the 0x1b88980 sink and 3 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 36 distinct non-helper (29 resolved / 7 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 71' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 73.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 69' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 70.",
+    "FAIL: current cited lines 51-54 and generic_current 45-48: declaration is inside the range (52/46) but the ranges start at a blank line and exclude the 'private get' lines (55/49) the notes themselves cite for 'Length: 8'; correct ranges are 52-56 and 46-50.",
+    "PASS: full census coverage (721/721); U4 36 non-helper (29 resolved / 7 unresolved) with per-target site counts verified."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 71 vs 73; reset 69 vs 70. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) current cited lines 51-54 and generic_current 45-48: declaration is inside the range (52/46) but the ranges start at a blank line and exclude the 'private get' lines (55/49) the notes themselves cite for 'Length: 8'; correct ranges are 52-56 and 46-50. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); current cited lines 51-54 and generic_current 45-48: declaration is inside the range (52/46) but the ranges start at a blank line and exclude the 'private get' lines (55/49) the notes themselves cite for 'Length: 8'; correct ranges are 52-56 and 46-50"
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009d6",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (64 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 8 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (64/64 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 7 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 3 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 3 distinct (4 sites), all resolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "PASS: methods.dispose/reset/current/generic_current notes claim confirmation from owner.cs with NO line numbers (no false numeric citation); factory + ctor lines correct."
+   ],
+   "reason": "Accept as scoped. All measured numbers reproduce; no numeric divergence found. Proposes done within the stated scope/unknowns.",
+   "scope_notes": "Direct-dispatch machine, 64 instructions, full census coverage."
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009e8",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (186 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 19 BL sites (+1 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (26/26 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 34 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 14 null-guard branches to the 0x1b88980 sink and 4 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 0x22b6b44 x4 + BLR delegate; 0x3cd11cc x4 (WaitForSeconds..ctor); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "PASS: D1 gap honestly quantified and bounded: census 26/186 instructions (14.0%) and 1/20 call sites; jump-table dispatch verified in-window (adrp x10,#0xb55000 + add #0xa20 = table 0xb55a20; adr x11,#0x1ed4f00 base; ldrb + add x11,x12,lsl #2; br x11); state->block mapping explicitly INFERRED (U10), per-block behaviors measured; 4x WaitForSeconds(0.25f) yields verified (4x bl 0x1b88970, 4x fmov s0,#0.25).",
+    "PASS: methods.dispose/reset/current/generic_current notes claim confirmation from owner.cs with NO line numbers (no false numeric citation); factory + ctor lines correct."
+   ],
+   "reason": "Accept as scoped. All measured numbers reproduce; the census jump-table gap (D1) is quantified, the state->block mapping is explicitly marked inferred (U10) with the resolution path (table bytes at 0xb55a50 in libil2cpp.so), and no state, transition or effect is invented. Proposes done within the stated scope/unknowns.",
+   "scope_notes": "Jump-table machine; census subset 26/186; mapping inferred (U10); 5 states, 4 WaitForSeconds(0.25f) yields, countdown, onAnimationEnd callback."
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f3",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (211 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 35 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (211/211 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 22 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 11 null-guard branches to the 0x1b88980 sink and 1 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 11 distinct (9 resolved / 2 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "PASS: methods.dispose/reset/current/generic_current notes claim confirmation from owner.cs with NO line numbers (no false numeric citation); factory + ctor lines correct; '12 guard edges' in the notes = 11 null + 1 bounds, re-measured."
+   ],
+   "reason": "Accept as scoped. All measured numbers reproduce; no numeric divergence found. Proposes done within the stated scope/unknowns.",
+   "scope_notes": "Direct-dispatch machine, 211 instructions, full census coverage."
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f4",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (230 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 34 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (50/50 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 28 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 16 null-guard branches to the 0x1b88980 sink and 2 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 17 distinct, all unresolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "PASS: D1 gap honestly quantified and bounded: census 50/230 instructions (21.7%) and 8/34 call sites; state->block mapping explicitly INFERRED (U10), per-block behaviors measured; methods.dispose/reset/current/generic_current notes claim confirmation with NO line numbers (no false numeric citation)."
+   ],
+   "reason": "Accept as scoped. All measured numbers reproduce; the census jump-table gap (D1) is quantified, the state->block mapping is explicitly marked inferred (U10), and no state, transition or effect is invented. Proposes done within the stated scope/unknowns.",
+   "scope_notes": "Jump-table machine; census subset 50/230; mapping inferred (U10); linear chain 0->1->2->3->done, 3 yields."
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (127 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 16 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (127/127 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 24 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 10 null-guard branches to the 0x1b88980 sink and 3 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 5 distinct, all resolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 148' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 149.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 145' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 146."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 148 vs 149; reset 145 vs 146. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f6",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (136 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 16 BL sites (+1 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (29/29 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 20 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 12 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: MEASURED 7 distinct / 10 sites; claimed 8 distinct / 9 sites; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 187' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 188.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 184' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 185.",
+    "FAIL: U4 header counts are wrong: '8 distinct non-helper call targets (9 BL sites)' vs re-measured 7 distinct / 10 BL sites; the U4 enumeration itself lists exactly 7 targets summing to 10 sites (0x3cd11cc x2, 0x1e48634 x2, 0x3cd6428 x1, 0x3354594 x1, 0x3da3d74 x2, 0x1e536dc x1, 0x1ed76e0 x1). Correct the header to 7 distinct / 10 sites.",
+    "PASS: D1 gap honestly quantified: census 29/136 instructions (21.3%); T1 note is explicit that the state-0 block contains no yield and the yield happens in T5; '3 yields' = 3 Current-yield stores (0x1ed8cd0, 0x1ed8d84, 0x1ed8e28)."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 187 vs 188; reset 184 vs 185. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) U4 header 8 distinct / 9 sites vs measured 7 / 10. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); U4 header 8 distinct / 9 sites vs measured 7 / 10"
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f7",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (536 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 58 BL sites (+1 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (72/72 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 78 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 37 null-guard branches to the 0x1b88980 sink and 8 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: MEASURED 20 distinct / 29 sites; claimed 20 distinct / 39 sites; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 229' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 230.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 226' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 227.",
+    "FAIL: U4 header site count is wrong: '20 distinct non-helper call targets (39 BL sites)' vs re-measured 20 distinct / 29 BL sites; the U4 enumeration itself lists 20 targets summing to 29 sites. Correct 39 -> 29.",
+    "FAIL: reconciliation 'misses 464 instructions and 45 call sites' is wrong on call sites: re-measured missed call sites = 59 result calls - 13 census calls = 46 (the 464 missed instructions are correct; sibling D1 children use the same BL+BLR convention: e8 19, f6 15, f8 13). Correct 45 -> 46.",
+    "PASS: D1 gap honestly quantified: census 72/536 instructions (13.4%); '9 rounds' verified (cmp w8,#9 at 0x1ed90f0)."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 229 vs 230; reset 226 vs 227. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) U4 header 39 sites vs measured 29; missed call sites 45 vs 46. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); U4 header 39 sites vs measured 29; missed call sites 45 vs 46"
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f8",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (152 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 16 BL sites (+1 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (38/38 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 17 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 6 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 5 distinct / 6 sites; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 267' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 269.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 264' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 266."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 267 vs 269; reset 264 vs 266. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/020009f9",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (234 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 23 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (234/234 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 37 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 13 null-guard branches to the 0x1b88980 sink and 5 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 12 distinct (10 resolved / 2 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 307' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 309.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 304' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 306."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 307 vs 309; reset 304 vs 306. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a00",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (296 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 57 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (260/260 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 43 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 10 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 14 non-helper excl. 0x1b88978 (5 resolved / 9 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 38' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 40.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 35' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 37.",
+    "FAIL: current cited lines 20-23, but the property declaration is line 19 (outside the cited range); correct range is 19-23.",
+    "FAIL: full-window taken-edge total is wrong: notes.md and reconciliation claim '44 taken + 1 RET'; re-measured 43 target-bearing taken edges + 1 RET (census 31 + 12 extra in the finally region = 43, and the '12 edges a mais' delta itself is correct). Correct the total to 43 taken + 1 RET in both places.",
+    "PASS: D2 gap honestly quantified: census 260/296 instructions (87.8%); landing-pad dispatch verified (8x b at 0x1edc660..0x1edc67c: 3->0x1edc6e8, 3->0x1edc754, 2->0x1edc680); 36 instructions outside the census reachable set recount to 8 b + 26 finally sub-block + 2 mov x21,x0."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 38 vs 40; reset 35 vs 37. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) current cited lines 20-23, but the property declaration is line 19 (outside the cited range); correct range is 19-23; taken-edge total 44 vs measured 43 (notes.md + reconciliation). No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); current cited lines 20-23, but the property declaration is line 19 (outside the cited range); correct range is 19-23; taken-edge total 44 vs measured 43 (notes.md + reconciliation)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a07",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (49 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 6 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (49/49 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 7 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 2 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 2 distinct, both resolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 37' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 39.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 34' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 36.",
+    "FAIL: current cited lines 19-22, but the property declaration is line 18 (outside the cited range); correct range is 18-22.",
+    "PASS: full census coverage (49/49); U4 both targets resolved."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 37 vs 39; reset 34 vs 36. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) current cited lines 19-22, but the property declaration is line 18 (outside the cited range); correct range is 18-22. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); current cited lines 19-22, but the property declaration is line 18 (outside the cited range); correct range is 18-22"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a0f",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (49 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 6 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (49/49 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 7 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 2 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 2 distinct, both resolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 52' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 53.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 49' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 50."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 52 vs 53; reset 49 vs 50. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a10",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (63 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 10 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (63/63 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 6 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 2 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 3 distinct (2 resolved / 1 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 90' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 91.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 87' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 88."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 90 vs 91; reset 87 vs 88. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a1e",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (132 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 20 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (128/128 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 21 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 1 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 8 non-helper excl. 0x1b88978 (1 resolved / 7 unresolved); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: full-window taken-edge total is wrong: notes.md and reconciliation claim '22 taken + 1 RET'; re-measured 21 target-bearing taken edges + 1 RET (census 17 + 4 landing-pad edges = 21, and the '4 edges a mais' delta itself is correct). Correct the total to 21 taken + 1 RET in both places.",
+    "PASS: D2 gap honestly quantified: census 128/132 instructions (97.0%); 5 landing pads b #0x1ee4fbc at 0x1ee4fa8..0x1ee4fb8 verified (census holds only the first); all .cs line citations correct (dispose 108, reset 105, current 79-83, generic_current 73-77)."
+   ],
+   "reason": "Reject — narrow numeric fix required. (R1) Full-window taken-edge total is wrong: '22 taken + 1 RET' vs re-measured 21 target-bearing taken edges + 1 RET (census 17 + 4 landing-pad edges = 21). Correct the total to 21 taken + 1 RET in notes.md and in the reconciliation verdict. No transition rework is needed: all other measured content reproduces, including the D2 gap and the .cs citations. Re-review only the corrected number after the fix.",
+   "scope_notes": "Taken-edge total 22 vs measured 21 (notes.md + reconciliation); .cs citations clean."
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a3b",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (277 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 30 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (37/37 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 51 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 21 null-guard branches to the 0x1b88980 sink and 6 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: MEASURED 4 distinct / 14 sites; claimed 5 distinct; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 40' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 41.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 37' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 38.",
+    "FAIL: U4 header count is wrong: 'ALL 5 non-helper call targets' vs re-measured 4 distinct (0x207487c x3, 0x3cd11cc x5, 0x1ec0d54 x3, 0x1ec0d88 x3 = 14 sites); the U4 enumeration itself lists exactly 4 targets. The scope repeats the error ('all 5 non-helper targets are unresolved'). Correct 5 -> 4 in both places.",
+    "PASS: D1 gap honestly quantified (largest in the sub-batch): census 37/277 instructions (13.4%); 5 distinct wait yields verified (5x bl 0x1b88970, 5x WaitForSeconds..ctor 0x3cd11cc)."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 40 vs 41; reset 37 vs 38. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) U4/scope '5 non-helper targets' vs measured 4. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); U4/scope '5 non-helper targets' vs measured 4"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a3d",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (167 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 17 BL sites (+2 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (167/167 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 27 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 9 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 0x1b7ba44 x2 (slot 7) + 2 BLR, targets unknown; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 38' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 39.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 35' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 36.",
+    "PASS: BLR handling correct and explicitly unknown: 2 BLR sites (blr x8 at 0x1ef1a30, 0x1ef1b34) with target null in result.calls; interface-resolution helper 0x1b7ba44 called twice with slot 7 verified (mov w2,#7 at 0x1ef1994 and 0x1ef1b0c)."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 38 vs 39; reset 35 vs 36. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a53",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (71 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 11 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (71/71 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 8 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 3 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 3 distinct, all resolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 39' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 40.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 36' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 37."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 39 vs 40; reset 36 vs 37. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a5e",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (102 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 13 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (29/29 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 10 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 4 null-guard branches to the 0x1b88980 sink and no 0x1b88988 bounds-guard sink (absence explicit in U2); counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 4 distinct, all unresolved; per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 39' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 40.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 36' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 37.",
+    "FAIL: full-window taken-edge total is wrong: notes.md and reconciliation claim '11 taken + 1 RET'; re-measured 10 target-bearing taken edges + 1 RET (census 3 + 7 missing jump-table-block edges = 10; the 7 listed missing sites are correct). Correct the total to 10 taken + 1 RET in both places.",
+    "FAIL: '3/5 taken edges' (notes.md cross-check + D1 divergence note) is ambiguous/wrong as written: the census has 3 taken edges; '5' is the non-fallthrough total in the census-reachable set (3 taken + BR 0x1ef6f38 + RET 0x1ef6f6c, both verified present in the reachable set). Reword as '3 taken of 5 non-fallthrough (3 taken + BR + RET)' to match the a3b convention.",
+    "PASS: D1 gap honestly quantified and bounded: census 29/102 instructions (28.4%) and 2/13 call sites; 3 blocks measured for 4 states with the state-3 target explicitly UNKNOWN (U10); yield state stores verified via the shared epilogue (w21 = 2/1/3 -> str w21,[x19,#0x10] at 0x1ef7060)."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 39 vs 40; reset 36 vs 37. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. (R2) taken-edge total 11 vs measured 10; '3/5 taken edges' wording. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later); taken-edge total 11 vs measured 10; '3/5 taken edges' wording"
+  },
+  {
+   "child": "T026/STATE_MACHINE/02000a60",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed: census.json == spec evidence SHA and == evidence_provenance; movenext.bin == census inspection.sha256; owner.cs and move-next.asm.txt == evidence_provenance and claim.json evidence_sha256; t026_proposed_tasks.json SHA recomputed matches the provenance citation (60d8cd7ae6002d08...). No SHA or byte mismatch in this child.",
+    "PASS: independent capstone 5.0.7 disassembly of movenext.bin (54 instructions, all 4-byte, contiguous): move-next.asm.txt matches the fresh disassembly exactly (0 mnemonic/address mismatches); 5 BL sites (+0 BLR) identical to result.calls and to flow_census_crosscheck full_window_call_sites; census subset cross-check exact (54/54 addresses, census calls, census taken edges).",
+    "PASS: taken edges re-measured: 12 target-bearing branch edges + 1 RET in the full window; census taken edges are a consistent subset of the fresh disassembly.",
+    "PASS: guard counts re-measured: 4 null-guard branches to the 0x1b88980 sink and 1 bounds-guard branches to the 0x1b88988 sink; counts match U1/U2 and the transition notes.",
+    "PASS: U4 re-measured: 1 distinct, resolved (SpriteRenderer.set_sprite); per-target BL site counts match the census metadata_targets resolution (resolved vs unresolved) as claimed.",
+    "PASS: every transition evidence_site is inside the .bin window disassembly; every integer state_after claimed is a measured stored value (mov #N -> str/stur to <>1__state at +0x10 / [x19,#-8], including shared yield epilogues and w21-carried states). No state, transition or effect is invented.",
+    "PASS: fields[] cpp2il line citations all correct (name and offset on the cited line, inside the machine class); factory name + [IteratorStateMachine] verified on the cited lines; ctor line correct.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false, queue_modified=false, github_modified=false in result.json and claim.json; unknowns include the T024/T025 dependency unknowns (U9).",
+    "FAIL: methods.dispose note claims 'Name confirmed from owner.cs line 40' but that line is a [DebuggerHidden] attribute line (or blank); the Dispose declaration is line 41.",
+    "FAIL: methods.reset note claims 'Name confirmed from owner.cs line 37' but that line is a [DebuggerHidden] attribute line (or blank); the Reset declaration is line 38.",
+    "PASS: shared-object yield verified: Current = [x20,#0xa0] (_waitBetweenFrames) stored at 0x1ef7e1c; no 0x1b88970 allocation and no WaitForSeconds..ctor in the window; state 1 (mov w8,#1 at 0x1ef7e24) and state 2 (mov w8,#2 at 0x1ef7e3c) both stored at 0x1ef7e44; null-yield path stores xzr to Current at 0x1ef7e30."
+   ],
+   "reason": "Reject — narrow numeric fixes required (same class as the pilot rejects: wrong line numbers / wrong counts). (R1) methods.dispose/reset line citations are off by one/two: dispose 40 vs 41; reset 37 vs 38. The cited lines are [DebuggerHidden] attribute lines (or blank lines), not the declarations; correct them to the actual declaration lines. No transition rework is needed: all measured content (SHAs, disassembly, calls, guards, state stores, D1/D2 gaps) reproduces. Re-review only the corrected lines/numbers after the fix.",
+   "scope_notes": "Dispose/Reset .cs line citations wrong (cited [DebuggerHidden]/blank line, declaration 1-2 lines later)"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+ },
+ "date": "2026-12-11",
+ "review": "independent-review-sub-batch-6",
+ "reviewer": "independent-review-sub-batch-6",
+ "method": "Independent re-measurement: SHA-256 recomputed for all local evidence files of the 20 children (census .json/.bin, owner .cs, move-next.asm.txt) and checked against t026_proposed_tasks.json and each result.json evidence_provenance; independent AArch64 disassembly of every .bin with capstone 5.0.7 and cross-check against census reachable_addresses/calls/taken edges and the contract claims (addresses, counts, transitions re-counted, not copied); every hex address and .cs line citation in result.json/notes.md checked against the measured disassembly and the owner .cs (including fields[].cpp2il_confirmation line+content); claim.json checked against the contract scope; queue records for all 20 children compared between the rev-1918 local snapshot and rev-1919 main tasks.json (reports/recon/tasks.json, pinned to 9491571f, SHA 860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502). FCMP/B.PL NaN semantics re-derived from AArch64 flag rules (FCMP with a NaN operand sets NZCV=0011, so B.PL is NOT taken for unordered/NaN; B.LE/B.LT ARE taken). No clone, no GitHub write, no repo code executed, no contract or queue file modified, nothing inside ~/workspace/avtrwolrdcraft read or executed.",
+ "shared_checks": [
+  "SHA-256 of all local evidence files recomputed for all 20 children: all match the spec and the evidence_provenance in each result.json (no SHA divergence in this sub-batch).",
+  "Independent capstone 5.0.7 disassembly of all 20 .bin files: each matches its move-next.asm.txt; census reachable counts reproduce (be4 27, c29 433, c8b 170, d07 55, d54 44 census / 220 linear, d55 census / linear extras disclosed, d57 44 census / 220 linear, d58 census / linear extras disclosed, d5b 80, d60 80, d64 55, d66 55, e10 95 census / 537 linear, e11 360, e6d 439, e70 232, e75 502, e7e 125, e80 96, e82 177).",
+  "Queue records for all 20 children are identical between the rev-1918 snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) and rev-1919 main (tasks_rev1919_main.json, SHA 860d3e96b154...): state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169 in record[scope][disposition]. All 20 contracts cite the rev-1918 snapshot with an explicit note about the base mismatch; the cited fields are the same in rev 1919, so this is a systematic NOTE, not a reject.",
+  "Helper 0x1b88980 correctly described as five unconditional B branches (not six) in all 20 contracts - no repeat of the pilot 'four vs six' error; the six-B helper is the different 0x1b8884c pilot Reset helper.",
+  "All 20 claim.json files: status 'contract_complete_for_scope; awaiting independent review before done' (or equivalent), semantic_completion=false, queue_modified=false; nothing marked done.",
+  "All 20 contracts carry explicit unknowns U1-U11 (helpers, scheduler, exception regions, StopCoroutine, dependency unknowns T022/T023/T024/T025, global coverage); no lifecycle, state, transition or effect was found invented beyond the specific errors listed in the rejected verdicts.",
+  "Verifier totals (verify_sub-batch-6.py, run3): 1263 PASS, 6 FAIL across the sub-batch; the 6 FAILs are the 02000c29/02000c8b stub-count errors (3 occurrences each: result.json x2 + notes.md x1). All other mechanical checks pass; the remaining 5 rejects come from semantic re-measurement of the disassembly (branch semantics, cited addresses, formula operand).",
+  "A prior reviewer's batch-01/review/tasks_rev1919.json is a 14-byte '404: Not Found' placeholder (tasks.json is NOT at the repo root or out/recon/tasks/); the rev-1919 queue file used here was fetched pinned to 9491571f from reports/recon/tasks.json and saved as batch-01/review/tasks_rev1919_main.json (4,125,608 bytes, SHA verified against the pilot review)."
+ ],
+ "divergences_workers_missed": [
+  "Systematic stub-count error (c29, c8b): workers equated the linear-only instruction count with the stub count. In both cases the range holds one fewer 'b <shared-routine>' stub than claimed; the extra linear-only instruction is a 'mov' inside the shared routine (c29: mov x22,x0 at 0x1f71e64; c8b: mov x20,x0 at 0x1f922a0).",
+  "Systematic NaN/b.pl error (c29, e10): workers wrote 'b.pl -> <path> when ... (or unordered/NaN)'. For NaN, B.PL is NOT taken (FCMP sets NZCV=0011, N!=V), so execution falls through to the other path. The fall-through path, not the claimed branch target, is taken for unordered/NaN.",
+  "Systematic off-by-one-instruction citation in jump-table twins d54/d57 T6: the worker cited the instruction BEFORE the intended one (PlaySound BL instead of the ramp load; adrp instead of the ldp) and inverted the s9/s10 register mapping of 'ldp s10, s9'. Same template error in both twins, shifted addresses.",
+  "d54/d57 T8 note is self-contradictory on state -1 (first sentence wrong, second half correct) - the worker pasted both readings instead of resolving them.",
+  "d55 U4 carries d58-only facts (+0x1a8 vtable slot, +0x60 handler field) copied from a shared template and not cleaned.",
+  "e70 flightTime formula error: the worker read 'fmul s0, s0, s1' as if it multiplied by s2 (2*minDist); s2 goes to dogArcFactor. The multiply operand is s1 (minDist).",
+  "e75 clamp prose omits the NaN edge (clamp also runs for NaN since b.pl is not taken) - recorded as a NOTE, not a reject, because no false branch target is asserted."
+ ],
+ "recommendation": "Accept 13 children as scoped (02000be4, 02000d07, 02000d58, 02000d5b, 02000d60, 02000d64, 02000d66, 02000e11, 02000e6d, 02000e75, 02000e7e, 02000e80, 02000e82). Return 7 children to their workers for the narrow fixes listed in their reasons (c29: stub count 11->10 in 3 places + T5 NaN target; c8b: stub count 12->11 in 3 places; d54: T6 three citations + T8 first sentence; d55: U4 d58 references + T5 state-store citation; d57: T6 three citations + T8 first sentence; e10: T5 NaN target; e70: flightTime formula in 4 places), then re-review only the corrected lines - no transition rework is needed for any of them. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "verdicts": [
+  {
+   "child": "02000be4",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <HideBubble>d__5: 27 insns, 3 calls, 5 taken; yield is the owner's pre-existing readonly _bubbleShowDuration (owner+0x90), no WaitForSeconds allocated; state=-1 stored before the null checks on both paths; T6 null-helper 0x1b88980 unknown (U1).",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 0 notes (SHA-256 of all local evidence recomputed; independent capstone 5.0.7 disassembly of move-next.bin matches move-next.asm.txt, census reachable addresses/calls/taken edges, and every hex address/.cs line citation in result.json/notes.md).",
+    "PASS: dispatch, both case blocks, state stores and yield path reproduce from the measured disassembly; no lifecycle, state, transition or effect invented; unknowns U1-U11 explicit (incl. T022-T025 dependency unknowns).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000c29",
+   "verdict": "reject",
+   "reason": "R1: stub count wrong in 3 places (result.json x2 + notes.md x1): claims '11 linear-only b 0x1f71e20 stubs (0x1f71df8..0x1f71e1c)' but the range holds 10 stubs; the 11th linear-only instruction is 'mov x22, x0' at 0x1f71e64 inside the shared routine, not a stub. Fix: '11' -> '10' in all 3 places. R2: T5 NaN/b.pl wrong: claims 'b.pl -> loop head when distance >= best (or unordered/NaN)' at 0x1f71a7c (after fcmp s8,s12 at 0x1f71a78). For NaN, FCMP sets NZCV=0011 so B.PL (N==V) is NOT taken; execution falls through to the nearer-item path at 0x1f71a80, not the loop head. Fix the T5 step to state the fall-through.",
+   "checks": [
+    "FAIL: range-count claim wrong: says 11 stubs but range 0x1f71df8..0x1f71e1c holds 10 instructions (result.json x2 + notes.md x1; verifier run3: 64 pass, 3 fail, 2 notes).",
+    "FAIL: T5 step at 0x1f71a7c misstates the NaN branch target (b.pl not taken for unordered/NaN; fall-through is 0x1f71a80, verified by independent capstone re-disassembly).",
+    "PASS: otherwise verified: 15 lazy-init BLs 0x1b886e8 at 0x1f717e0-0x1f71888; 6 null pads 0x1f71ddc..0x1f71df0; U10 literal 0xb2fc8c (adrp x9,#0xb2f000 + ldr s8,[x9,#0xc8c]); 0.5f fmov pinned.",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000c8b",
+   "verdict": "reject",
+   "reason": "R1: stub count wrong in 3 places (result.json x2 + notes.md x1): claims '12 linear-only b 0x1f9225c stubs (0x1f92230..0x1f92258)' but the range holds 11 stubs; the 12th linear-only instruction is 'mov x20, x0' at 0x1f922a0. Same systematic error as 02000c29 (worker equated the linear-only count with the stub count). Fix: '12' -> '11' in all 3 places.",
+   "checks": [
+    "FAIL: range-count claim wrong: says 12 stubs but range 0x1f92230..0x1f92258 holds 11 instructions (result.json x2 + notes.md x1; verifier run3: 64 pass, 3 fail, 2 notes).",
+    "PASS: otherwise verified: 8 lazy-init BLs; 6 null pads 0x1f92214..0x1f92228; 'CanAffectCharactger' typo confirmed in census metadata target AND owner.cs L55; ForceEnter/ForceExit targets 0x1e5bc1c/0x1e5bc2c match census metadata; _affectingCharacters owner+0x98 (owner.cs L46), _hairColorSpray +0x88 (L44); HashSet Add/Remove framed as hypothesis only (U4). States 0/1 share one block, always ends state=1, Current=null, return true; never terminates by itself.",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000d07",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <FallCoroutine>d__28: 55 insns; 1.0f fmov pinned; _isFalling owner+0xd8 (owner.cs L57), helper +0xd0 (L56); return value carried in w20.",
+   "checks": [
+    "PASS: verifier run3: 62 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, both case blocks, state stores and yield path reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000d54",
+   "verdict": "reject",
+   "reason": "R1: T6 step mis-cites three measured facts (block C, inferred state 2): 'ramp loaded from +0x28 (0x1fe98ac)' is wrong - 0x1fe98ac is the PlaySound BL (bl #0x2251be8); the ramp load is 'ldr x8,[x19,#0x28]' at 0x1fe98b0. 's9/s10 = <timeTillLandOnRail>/<timeTillEndRail> (ldp 0x1fe98bc)' is wrong twice: 0x1fe98bc is 'adrp x8, #0x41ac000'; the ldp is at 0x1fe98c0, and 'ldp s10, s9, [x19,#0x30]' loads s10<-[0x30]=<timeTillLandOnRail> and s9<-[0x34]=<timeTillEndRail>, i.e. the mapping is inverted (result unaffected since both fields are 0.6f, but the prose mis-cites measured evidence). Fix all three citations. R2: T8 note is self-contradictory: its first sentence wrongly claims state -1 'is NOT > 3, so a post-completion MoveNext re-enters the jump table with state -1 ... UNKNOWN', while its second half correctly states -1 unsigned is 0xFFFFFFFF > 3 so it returns false via b.hi (cmp w8,#3 then b.hi). Delete the wrong first sentence and keep the correct unsigned reading.",
+   "checks": [
+    "FAIL: T6 step cites ramp load at 0x1fe98ac (actually the PlaySound BL) and ldp at 0x1fe98bc (actually the adrp); correct addresses are 0x1fe98b0 and 0x1fe98c0 (verified by independent capstone re-disassembly).",
+    "FAIL: T6 step inverts the s9/s10 mapping (ldp s10, s9 loads s10 from [0x30], s9 from [0x34]).",
+    "FAIL: T8 note contradicts itself on state -1 (first sentence wrong, second half right).",
+    "PASS: otherwise verified: dispatch adrp 0xb55000 + 0xaa1 = table 0xb55aa1; 0.6f mov/movk 0x3f19999a; U10 literal 0xb2fdc4 (adrp 0xb2f000 + ldr s0,[x8,#0xdc4]); block-D vtable slots +0x198/+0x208; verifier run3: 65 pass, 0 fail, 3 notes (notes are the expected linear-only jump-table extras, disclosed in crosscheck.json).",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000d55",
+   "verdict": "reject",
+   "reason": "R1: U4 cross-child contamination: cites 'vtable slots +0x1a8 (d58 block B only)' and 'the handler field at +0x60 (d58 block-B virtual-call argument)' - neither exists in d55's window (its only virtual call is block E, slots +0x188/+0x178). Text was copied from a shared template (d58) and not cleaned. Remove both d58 references. R2: T5 step cites 'state=-1 (0x1fe9a70)' - 0x1fe9a70 is 'ldr x1,[x19,#0x28]' (the ramp load, correctly cited as such in the same step); the state store is 'mov w8,#-1' at 0x1fe9a74 + 'str w8,[x19,#0x10]' at 0x1fe9a78. Fix the citation to 0x1fe9a74/0x1fe9a78.",
+   "checks": [
+    "FAIL: U4 cites d58-only facts (+0x1a8 vtable slot, +0x60 handler field) that do not exist in this window (verified: no +0x1a8 slot and no +0x60 field load in the measured disassembly).",
+    "FAIL: T5 step cites state=-1 at 0x1fe9a70, which is the ramp load; the state store is at 0x1fe9a74/0x1fe9a78 (verified by independent capstone re-disassembly).",
+    "PASS: otherwise verified: dispatch table 0xb55aa5; block-E virtual call cmp w9,#3 -> slots +0x188/+0x178; U10 0xb30110 (adrp 0xb30000 + ldr s0,[x8,#0x110]); verifier run3: 63 pass, 0 fail, 3 notes (expected linear-only jump-table extras, disclosed in crosscheck.json).",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000d57",
+   "verdict": "reject",
+   "reason": "Same two errors as 02000d54, shifted addresses (twin machine, same table 0xb55aa1). R1: T6 step cites 'ramp loaded from +0x28 (0x1fea430)' - 0x1fea430 is the PlaySound BL (bl #0x2251be8); the ramp load is 'ldr x8,[x19,#0x28]' at 0x1fea434. It cites '(ldp 0x1fea440)' - 0x1fea440 is 'adrp x8, #0x41ac000'; the ldp is at 0x1fea444, and 'ldp s10, s9, [x19,#0x30]' loads s10<-[0x30]=<timeTillLandOnRail>, s9<-[0x34]=<timeTillEndRail>, so the s9/s10 mapping in the step is inverted. Fix all three citations. R2: T8 note has the identical self-contradictory state -1 sentences as d54 (first sentence wrong, second half correct). Delete the wrong first sentence and keep the correct unsigned reading (state -1 as unsigned is 0xFFFFFFFF > 3, returns false via b.hi).",
+   "checks": [
+    "FAIL: T6 step cites ramp load at 0x1fea430 (actually the PlaySound BL) and ldp at 0x1fea440 (actually the adrp); correct addresses are 0x1fea434 and 0x1fea444 (verified by independent capstone re-disassembly).",
+    "FAIL: T6 step inverts the s9/s10 mapping (ldp s10, s9 loads s10 from [0x30], s9 from [0x34]).",
+    "FAIL: T8 note contradicts itself on state -1 (first sentence wrong, second half right).",
+    "PASS: otherwise verified: dispatch table 0xb55aa1; 0.6f literals; U10 literal; verifier run3: 65 pass, 0 fail, 3 notes (expected linear-only jump-table extras, disclosed in crosscheck.json).",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000d58",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <StartRail>d__7, jump table 0xb55aa9: block-B virtual call slot +0x1a8 (ldp x8,x2,[x9,#0x1a8]; blr x8) verified; U4 '(d58 block B only)' is correct here (this IS d58); T9 note has the correct state -1 version only, no contradiction.",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 3 notes (notes are the expected linear-only jump-table extras, disclosed in crosscheck.json). SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line.",
+    "PASS: dispatch, all case blocks, state stores and yield paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000d5b",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <RouteCoroutine>d__8: PlaySound 0x2251be8 (census metadata token 0x060073f8, idx 29687) and StartRoute 0x2253570 (token 0x06007429, idx 29736) verified against census; optional delegate invoke via static-field chain (x9=[x8,#0x18], x0=[x8,#0x40], x1=[x8,#0x28], BLR) correctly framed as unknown (U4); U10 0xb30110 verified.",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, case blocks, state stores and yield path reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000d60",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <RouteCoroutine>d__9, twin of d5b: same PlaySound/StartRoute census verification, same delegate-invoke U4 framing, U10 0xb30110 verified.",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, case blocks, state stores and yield path reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000d64",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <FallCoroutine>d__17, twin of d07: helper +0x98 (owner.cs L56), _isFalling +0xb0 (L60) verified.",
+   "checks": [
+    "PASS: verifier run3: 62 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, case blocks, state stores and yield path reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000d66",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <FallCoroutine>d__17, twin of d07/d64: helper +0x98, _isFalling +0xb0 verified.",
+   "checks": [
+    "PASS: verifier run3: 62 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, case blocks, state stores and yield path reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e10",
+   "verdict": "reject",
+   "reason": "R1: T5 NaN/b.pl wrong: claims 'b.pl -> loop head when distance >= 15.5 (or unordered/NaN)' at 0x20298e8 (after fcmp s0,s11 at 0x20298e4, s11=15.5f fmov). For NaN, FCMP sets NZCV=0011 so B.PL (N==V) is NOT taken; execution falls through to the near-avatar path at 0x20298ec, not the loop head. Same error as 02000c29. Fix the T5 step to state the fall-through for unordered/NaN.",
+   "checks": [
+    "FAIL: T5 step at 0x20298e8 misstates the NaN branch target (b.pl not taken for unordered/NaN; fall-through is 0x20298ec, verified by independent capstone re-disassembly).",
+    "PASS: otherwise verified: 18 lazy-init BLs 0x2029594-0x2029660; 18 null pads 0x2029c68..0x2029cac; 37 'b 0x2029d44' stubs 0x2029cb0..0x2029d40 (37 = (0xd40-0xcb0)/4+1); distance math sqrt((s9-s8)^2+(s10+s12)^2), s12 literal 0xb30048; durations 3.0f/1.0f/2.0f fmov pinned; cycle 0->1->3->2->complete (state 3 yields 2.0s back to state 2); U12 mapping explicitly inferred; verifier run3: 64 pass, 0 fail, 3 notes (expected linear-only jump-table extras, disclosed in crosscheck.json).",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000e11",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <WaitForReaction>d__14: 360 reachable, 56 calls, 43 taken, 0 linear extras; seventeen BLs 0x1b886e8 at 0x2029e28-0x2029ee8; 3.5f fmov pinned; display classes 14_0/14_1; _currentPlayAnimationName owner+0xa0 (owner.cs L147), DUCK/HUPPY_ACCIDENT_FACE/HUPPY_ACCIDENT_CHEST constants (L136/L137/L138); String.op_Equality GOT slots +0x168/+0x178/+0x158/+0x170 framed as unknown (U4); T6 op_Equality +0x170 path (tbnz w0,#0 at 0x202a264 -> return false when equal) verified.",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, both case blocks, state stores, yield (WaitForSeconds 3.5f) and both completion paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e6d",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <LobTennisBall>d__35: 439 reachable, 70 calls, 58 taken, 0 linear extras; 15 lazy-init BLs 0x1b886e8 at 0x204f394-0x204f43c; WaitForSeconds(delay) with delay = machine field +0x28 (factory parameter, not a literal); _passNumber++ (owner+0xd0); distance sqrt((target.x-current.x)^2 + (target.y-current.y)^2); flightTime = fminnm(distance/_flightSpeed, .rodata 0xb30018) verified; practicing literal 0xb2fc8c (same address as c29) value unknown (U10); LeanTween onUpdate/onComplete delegate GOT slots (+0x7d0/+0x7d8) correctly unmapped (U4).",
+   "checks": [
+    "PASS: verifier run3: 64 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, both case blocks, state stores, yield and both completion paths (LeanTween / PerformBasicDrop fallback) reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e70",
+   "verdict": "reject",
+   "reason": "R1: flightTime formula wrong in 4 places (result.json T4 step, time_fields, effects line + notes.md): claims 'flightTime = (1.0f / _dogThrowFlightSpeed) * (2 * _minDistanceToDog)'. The measured instructions are: ldr s0,[x20,#0xe4] (speed, 0x20506c0); ldr s1,[x20,#0xf8] (_minDistanceToDog, 0x20506c4); fmov s2,#1.0 (0x20506c8); fdiv s0, s2, s0 (0x20506d0, = 1.0/speed); fadd s2, s1, s1 (0x20506d4, = 2*minDist); fmul s0, s0, s1 (0x20506d8) - the multiply uses s1 (minDist), NOT s2 (2*minDist); str s0,[x19,#0x30] (0x20506e0, flightTime). So flightTime = (1.0f / _dogThrowFlightSpeed) * _minDistanceToDog. The 2*minDist value (s2) goes to dogArcFactor (str s2,[x19,#0x20] at 0x20506e4), which the contract states correctly. Fix the flightTime formula in all 4 places. The 1-state / no-yield / completes-on-1st-call finding itself is verified correct.",
+   "checks": [
+    "FAIL: flightTime formula contradicts the measured fmul operand (fmul s0, s0, s1 at 0x20506d8; s1 = _minDistanceToDog, s2 = 2*_minDistanceToDog is stored to dogArcFactor, not flightTime). Verified by independent capstone 5.0.7 re-disassembly of move-next.bin at 0x20506c0-0x20506e4.",
+    "PASS: otherwise verified: single cbnz dispatch (any non-zero state returns false); 8 lazy-init BLs; op_Equality(_closestDog, null) -> early exit T5; fcmp s0,#0.0 + b.ls at 0x2050620/0x2050624 (speed <= 0.0f -> early exit; no NaN claim made, correct for ordered values); ReturnToIdleAnimation 0x2266a1c; SetSortingOrder(100); LeanTween.value(0, 1, flightTime) + onUpdate/onComplete delegates; _isThrowing=false only on the early-exit path; verifier run3: 62 pass, 0 fail, 0 notes.",
+    "PASS: claim.json matches scope; semantic_completion=false; nothing marked done."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false. Re-review only the corrected lines after the narrow fix; no transition rework needed."
+  },
+  {
+   "child": "02000e75",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <ThrowBeachBall>d__17: 502 reachable, 76 calls, 61 taken, 0 linear extras; 16 lazy-init BLs; WaitForSeconds(delay), delay = machine field +0x28; _passNumber==1 selects GetAllOpponentCharacters vs GetAllRelevantCharacters; flightTime = (distance/_flightSpeed)*1.5 and arcFactor = distance*3.0 from fmov immediates (pinned); clamp: fcmp flightTime,1.0 + b.pl skips when >= 1.0f, otherwise flightTime := 1.0f and arcFactor := arcFactor/flightTime_old (the == case is a no-op); dst.y += 1.5f if useUnderhand else += 1.0f; dst.x += 1.0f if [target,#0x280] set else -= 1.0f.",
+   "checks": [
+    "PASS: verifier run3: 64 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, both case blocks, state stores, yield and both completion paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "NOTE (not a reject): the clamp prose states the condition as 'flightTime <= 1.0f' without naming NaN; for NaN b.pl is also not taken so the clamp runs too, which is the same fall-through path the prose describes - no false branch target is asserted, unlike the 02000c29/02000e10 rejections.",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e7e",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <Start>d__5 (GameAchievementsButton): 125 reachable, 16 calls, 23 taken, 0 linear extras; state 0 hides the graphic (SetActive false) and disables interaction, then joins the shared tail in the same call; poll: IsDataReady false -> yield null state=1 (unbounded, frame-driven); remote string empty -> return false; hunt match via op_Inequality(element +0x18 string, remote string) == false, then _targetHunt = element, _targetLevel = [element,#0x40], show + enable; two helper pads (null BL 0x1b88980, bounds BL 0x1b88988) correctly distinguished.",
+   "checks": [
+    "PASS: verifier run3: 62 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, both case blocks, shared tail, loop head/bounds and all completion paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e80",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <Start>d__4 (HomeClothesWidget): 96 reachable, 11 calls, 16 taken, 0 linear extras; 3 states (0/1/2); state 0 branches on get_IsEditor (editor -> singleton wait, non-editor -> server-time tail with tryCounter=0); state 1 yields null while the singleton is null; state 2 increments tryCounter then TryGetServerTime(source, &owner._currentTime +0x30, null): success or tryCounter >= 100 -> Init and return false, else yield null state=2. Retry budget verified: at most 101 attempts (1 initial + 100 retries).",
+   "checks": [
+    "PASS: verifier run3: 63 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, all three case blocks, shared tails, state stores and both yield paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  },
+  {
+   "child": "02000e82",
+   "verdict": "accept",
+   "reason": "All mechanical and semantic checks pass. <Start>d__1 (HomeManager): 177 reachable, 24 calls, 27 taken, 0 linear extras; 3 states (0/1/2); state 0 always calls ExitResetMode first, then editor+null-singleton loads the scene and yields null state=1, otherwise runs the full tail synchronously; state 1 unloads the scene then runs the tail; tail: Play theme sound unless already playing the theme (IsPlaying 1001, GetCurrentClipPlayingName, op_Inequality vs _themeSoundName owner+0x20); EnsureBackup; state 2 polls the remote byte at [#0x50]: clear -> yield null state=2, set -> ShouldShowWindow -> Show or return false. Return value carried in w20 verified.",
+   "checks": [
+    "PASS: verifier run3: 62 pass, 0 fail, 0 notes (SHAs recomputed; capstone 5.0.7 disassembly matches asm.txt, census reachable/calls/taken, and every cited address/.cs line).",
+    "PASS: dispatch, all three case blocks, shared tail, state stores and both yield paths reproduce from the measured disassembly; no invented lifecycle/state/transition/effect; unknowns explicit (incl. T022-T025).",
+    "PASS: claim.json matches the contract scope; nothing marked done; semantic_completion=false."
+   ],
+   "scope_notes": "Contracts cite the rev-1918 tasks.json snapshot (inputs/tasks.json, SHA 9a5a2c2f7453...) while the task base is rev 1919 (main HEAD 9491571f); the queue records for this child are byte-identical between rev 1918 and rev 1919 (state pending, deps T022/T023/T024/T025, attempts=[], lease=null, review=null, disposition required_historical_169), so the base citation is a systematic NOTE, not a reject. claim.json: contract_complete_for_scope; awaiting independent review before done; semantic_completion=false; queue_modified=false."
+  }
+ ]
+}
