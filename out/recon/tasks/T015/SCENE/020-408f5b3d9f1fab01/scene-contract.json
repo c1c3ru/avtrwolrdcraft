@@ -20,32 +20,44 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
-    }
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 20 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Shoeshop_L6.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "level_emptybase_family_membership",
       "detail": "225/253 cached scenes carry PWC.Level.LevelManager/PWC.LevelPhone.Phone (the 'Level' EmptyBase family signature); this scene is one of them, consistent with the established 'Level' template already catalogued in T015/SCENE/247.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "own_authoring_path_dominant",
       "detail": "Of 52 PDPrefab records in this scene (resolved via _file=='level20' join against out/mb/PWC.PersistentData.PDPrefab.jsonl.gz, 27 distinct prefab_guids, then resolved against PrefabGuidPaths.jsonl.gz's embedded 'paths' array), 23/27 distinct guids carry the own-authoring path prefix 'Level/SceneItems/Level_Shoeshop_L6/' (boxes, bags, a toy bag); the remainder are a small shared shoe-clothing prefab ('Level/ClothesPrefabs/Character/Clothing_Character_Shoes') and other generic cross-items, not scene-specific.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "unique_script_and_corpus_frequency_check",
       "detail": "Game.Level.CashRegister.LevelStoreAlarm (anti-theft trigger, confirmed via cpp2il class Game/Level/CashRegister/LevelStoreAlarm.cs extending LevelActionOnItemEnter) appears in only 7/253 cached scenes -- a shared but uncommon shop-security module, not scene-specific by itself. Game.Level.ContextualAnimation.LevelCAShoesClothingItemHandler (shoe try-on contextual animation) appears in 23/253 scenes, consistent with a shoe-specific feature shared across several shoe-themed levels (not unique to this scene but strongly on-theme). Own scene tag 'Level_Shoeshop_L6' appears in only 2/253 cached objects.jsonl files (this scene plus 1 reused prop elsewhere).",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -124,5 +136,13 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (661 objects, 2793 components, 105 roots)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind the alarm/checkout/try-on handlers, the serialized field values of the Card_Machine secret trigger, and the reason for the cross-level DropArea scene_guid duplicate are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind the alarm/checkout/try-on handlers, the serialized field values of the Card_Machine secret trigger, and the reason for the cross-level DropArea scene_guid duplicate are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": true,
+    "matched_building": "Shoes_Shop_T1S4",
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }

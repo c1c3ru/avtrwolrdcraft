@@ -267,7 +267,6 @@ def main():
         t for t in tasks_data["tasks"]
         if t["id"].startswith("T015/SCENE/")
         and t["state"] == "rejected"
-        and "navigation-map" in (t.get("review") or {}).get("note", "")
     ]
     if args.only:
         targets = [t for t in targets if t["id"] in args.only]
