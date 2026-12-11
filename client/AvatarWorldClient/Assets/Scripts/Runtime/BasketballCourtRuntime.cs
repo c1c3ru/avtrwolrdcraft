@@ -1,6 +1,7 @@
 using AvatarWorld.Core.Localization;
 using System;
 using AvatarWorld.Core.Economy;
+using AvatarWorld.Core.World;
 using UnityEngine;
 
 namespace AvatarWorld.Runtime
@@ -22,12 +23,14 @@ namespace AvatarWorld.Runtime
         // Centro do aro em relacao ao centro do sprite da cesta (ja na escala 0,8), medido no aparelho.
         static readonly Vector2 RingOffset = new Vector2(0.65f, 1.57f);
         const float HoopX = 6.25f, HoopY = -0.4f, FallSeconds = 0.45f, FallDistance = 1.0f;
-        int _score;
+        const float SecretMessageSeconds = 2.5f; // tempo de exibicao do aviso de segredo revelado
+        readonly BasketballCourtState _court = new BasketballCourtState();
+        float _secretMessageUntil;
         bool _dragging;
         bool _shooting;
         string _messageKey = "court.hint"; // chave de Loc, resolvida a cada quadro (o idioma pode mudar)
 
-        public int Score => _score;
+        public int Score => _court.Score;
         public bool IsDragging => _dragging;
 
         public void Begin(SaveStore saves, PlayerState state, Action onExit)
@@ -110,8 +113,14 @@ namespace AvatarWorld.Runtime
                 _ball.transform.position = p;
                 if (t >= 1f)
                 {
-                    _score++;
-                    _messageKey = "court.scored";
+                    bool revealedNow = _court.RegisterBasket();
+                    if (revealedNow)
+                    {
+                        _messageKey = "court.secret";
+                        _secretMessageUntil = Time.time + SecretMessageSeconds;
+                    }
+                    else if (Time.time >= _secretMessageUntil)
+                        _messageKey = "court.scored";
                     _falling = true;
                     _fallTime = 0f;
                 }
@@ -212,9 +221,24 @@ namespace AvatarWorld.Runtime
             GUIStyle label = new GUIStyle(GUI.skin.label) { fontSize = Mathf.Max(18, Screen.height / 32), alignment = TextAnchor.MiddleCenter };
             label.normal.textColor = Color.white;
             GUI.Box(new Rect(Screen.width * 0.38f, 12, Screen.width * 0.24f, 100), "");
-            GUI.Label(new Rect(Screen.width * 0.38f, 16, Screen.width * 0.24f, 42), Loc.Format("court.score", _score), label);
+            GUI.Label(new Rect(Screen.width * 0.38f, 16, Screen.width * 0.24f, 42), Loc.Format("court.score", _court.Score), label);
             GUI.Label(new Rect(Screen.width * 0.2f, 62, Screen.width * 0.6f, 40), Loc.Get(_messageKey), label);
             if (GUI.Button(new Rect(16, 16, Mathf.Max(120, Screen.width * 0.12f), 56), Loc.Get("court.back"))) _onExit?.Invoke();
+            if (GUI.Button(new Rect(Screen.width - Mathf.Max(136, Screen.width * 0.14f) - 16, 16, Mathf.Max(136, Screen.width * 0.14f), 56), Loc.Get("court.reset")))
+                ResetCourt();
+        }
+
+        /// <summary>Modo de reinicio da cena (evidencia do PDF): bola e placar voltam ao comeco, sem sair da quadra.</summary>
+        void ResetCourt()
+        {
+            UiSound.PlayClick();
+            _dragging = false;
+            _shooting = false;
+            _falling = false;
+            _ball.transform.position = _ballHome;
+            _court.Reset();
+            _messageKey = "court.hint";
+            _secretMessageUntil = 0f;
         }
     }
 }

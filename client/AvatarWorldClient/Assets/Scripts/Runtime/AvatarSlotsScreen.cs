@@ -297,8 +297,9 @@ namespace AvatarWorld.Runtime
         }
 
         // Botão lixeira (central, uma única para os três slots - "lixeira central" do original): abre um
-        // seletor com os slots ocupados da aba atual; tocar num remove na hora (cancelar fecha sem apagar).
-        // Carro não tem avatar/pet salvo para remover (a vaga comprada não é reembolsável aqui).
+        // seletor com os slots ocupados da aba atual; tocar numa entrada abre o diálogo ERASE de confirmação
+        // (evidência de vídeo) antes de apagar de fato. Carro não tem avatar/pet salvo para remover
+        // (a vaga comprada não é reembolsável aqui).
         void OnDeletePressed()
         {
             if (Tab == TabHuman) ShowDeleteHumanPicker();
@@ -359,8 +360,9 @@ namespace AvatarWorld.Runtime
             for (int i = 0; i < entries.Count; i++)
             {
                 int slot = entries[i].slot;
+                string entryLabel = entries[i].label;
                 var card = Button("Entry_" + slot, _picker.transform, null, new Vector2(0.5f, 0.5f), new Vector2(startX + i * 440f, 20f), new Vector2(390f, 330f),
-                    () => { UiSound.PlayClick(); HidePicker(); onPick(slot); });
+                    () => { UiSound.PlayClick(); HidePicker(); ShowEraseConfirm(entryLabel, () => onPick(slot)); });
                 card.color = new Color(0.98f, 0.78f, 0.78f);
                 var label = NewText("Label", card.transform, 52, new Color(0.55f, 0.1f, 0.15f));
                 Stretch(label.rectTransform);
@@ -372,6 +374,48 @@ namespace AvatarWorld.Runtime
             var cancelLabel = NewText("Label", cancel.transform, 46, Color.white);
             Stretch(cancelLabel.rectTransform);
             cancelLabel.text = Loc.Get("store.cancel");
+        }
+
+        // Dialogo "ERASE" (evidencia de video, assets/exemplo_jogo_original): fundo rosa, titulo ERASE,
+        // lixeira e um aviso; "X" vermelho cancela sem apagar, "check" verde confirma a exclusao. So depois
+        // dessa confirmacao e que o slot escolhido no seletor acima e de fato apagado.
+        void ShowEraseConfirm(string entryLabel, Action confirmedDelete)
+        {
+            if (_picker != null) return;
+            _picker = new GameObject("ErasePicker", typeof(RectTransform));
+            _picker.transform.SetParent(_frontCanvas.transform, false);
+            Stretch((RectTransform)_picker.transform);
+            var dim = NewImage("Dim", _picker.transform, null, new Color(0f, 0f, 0f, 0.5f));
+            Stretch(dim.rectTransform);
+            dim.raycastTarget = true;
+            var card = NewImage("Card", _picker.transform, null, new Color(0.98f, 0.82f, 0.86f));
+            Place(card.rectTransform, new Vector2(0f, 0f), new Vector2(900f, 560f));
+            card.raycastTarget = true;
+            var title = NewText("Title", card.transform, 64, new Color(0.55f, 0.1f, 0.15f));
+            Place(title.rectTransform, new Vector2(0f, 210f), new Vector2(800f, 100f));
+            title.text = Loc.Get("slots.erase.title");
+            var trash = NewImage("Trash", card.transform, Art("Slots/delete"), Color.white);
+            Place(trash.rectTransform, new Vector2(-180f, 20f), new Vector2(146f, 143f));
+            // Triangulo de aviso sem arte extraida: aproximacao textual (glifo de alerta), como outras telas do
+            // projeto usam texto onde nao ha sprite do original.
+            var warn = NewText("Warning", card.transform, 90, new Color(0.85f, 0.35f, 0.1f));
+            Place(warn.rectTransform, new Vector2(180f, 30f), new Vector2(160f, 160f));
+            warn.text = "⚠";
+            var label = NewText("Label", card.transform, 40, new Color(0.45f, 0.2f, 0.6f));
+            Place(label.rectTransform, new Vector2(0f, -110f), new Vector2(800f, 90f));
+            label.text = entryLabel;
+            var cancel = Button("Cancel", card.transform, null, new Vector2(0.5f, 0.5f), new Vector2(-180f, -220f), new Vector2(220f, 110f),
+                () => { UiSound.PlayClick(); HidePicker(); });
+            cancel.color = new Color(0.85f, 0.2f, 0.25f);
+            var cancelLabel = NewText("Label", cancel.transform, 58, Color.white);
+            Stretch(cancelLabel.rectTransform);
+            cancelLabel.text = "✕";
+            var confirm = Button("Confirm", card.transform, null, new Vector2(0.5f, 0.5f), new Vector2(180f, -220f), new Vector2(220f, 110f),
+                () => { UiSound.PlayClick(); HidePicker(); confirmedDelete(); });
+            confirm.color = new Color(0.25f, 0.65f, 0.35f);
+            var confirmLabel = NewText("Label", confirm.transform, 58, Color.white);
+            Stretch(confirmLabel.rectTransform);
+            confirmLabel.text = "✓";
         }
 
         void OpenEditor(int slot, AvatarKind kind = AvatarKind.Adult)
