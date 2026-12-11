@@ -443,15 +443,23 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(sorted(outcomes), ["claimed", "denied"])
         self.assertEqual(len(self.q.load()["tasks"][-1]["attempts"]), 1)
 
+    def submit_review_child(self, task_id, owner):
+        child = self.q.claim(task_id, owner)
+        report = child["outputs"][-1]
+        path = self.root / report
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('{"observed":"contract evidence"}\n')
+        self.q.checkpoint(task_id, owner, child["lease"]["id"], "evidence_ready",
+                          "Bounded child contract ready for review", [report])
+        return path
+
     def test_independent_child_review_required_before_parent_can_close(self):
         name = "A/SCENE/one"
         self.import_specs([self.child(name)])
         self.submit("A", "parent-worker")
         with self.assertRaisesRegex(QueueError, "children"):
             self.q.review("A", "parent-reviewer", True, "Parent must await every child")
-        child = self.q.claim(name, "child-worker")
-        self.q.checkpoint(name, "child-worker", child["lease"]["id"], "evidence_ready",
-                          "Bounded child contract ready for review", ["result.json"])
+        self.submit_review_child(name, "child-worker")
         with self.assertRaisesRegex(QueueError, "independent"):
             self.q.review(name, "child-worker", True, "Self-review prohibited")
         self.q.review(name, "child-reviewer", True, "Verified child contract against evidence")
@@ -459,6 +467,42 @@ class QueueTests(unittest.TestCase):
                                       "Reconciled all discovered child acceptance")["state"], "done")
         with self.assertRaisesRegex(QueueError, "idle"):
             self.import_specs([self.child("A/SCENE/new")])
+
+    def test_parent_rechecks_approved_child_evidence_before_closing(self):
+        name = "A/SCENE/one"
+        self.import_specs([self.child(name)])
+        self.submit("A", "parent-worker")
+        report = self.submit_review_child(name, "child-worker")
+        self.q.review(name, "child-reviewer", True, "Verified child contract")
+        original = report.read_bytes()
+        before = self.path.read_bytes()
+        report.write_text("Changed after review")
+        with self.assertRaisesRegex(QueueError, r"stale reference: out/child/result.json"):
+            self.q.review("A", "parent-reviewer", True, "Reconcile child evidence")
+        self.assertEqual(before, self.path.read_bytes())
+        report.write_bytes(original)
+        self.assertEqual(self.q.review("A", "parent-reviewer", True,
+                                      "Reconciled child evidence")["state"], "done")
+
+    def test_dependency_includes_evidence_of_discovered_descendants(self):
+        child = "A/SCENE/one"
+        grandchild = child + "/DETAIL/two"
+        self.import_specs([self.child(child)])
+        spec = self.child(grandchild, parent=child)
+        spec["outputs"] = ["out/grandchild/result.json"]
+        self.import_specs([spec])
+        report = self.submit_review_child(grandchild, "detail-worker")
+        self.q.review(grandchild, "detail-reviewer", True, "Verified detail contract")
+        self.submit_review_child(child, "child-worker")
+        self.q.review(child, "child-reviewer", True, "Verified child contract")
+        self.submit("A", "parent-worker")
+        self.q.review("A", "parent-reviewer", True, "Verified parent contract")
+        self.configured("B")
+        before = self.path.read_bytes()
+        report.write_text("Changed after all approvals")
+        with self.assertRaisesRegex(QueueError, r"stale reference: out/grandchild/result.json"):
+            self.q.claim("B", "dependent-worker")
+        self.assertEqual(before, self.path.read_bytes())
 
 
 if __name__ == "__main__":
