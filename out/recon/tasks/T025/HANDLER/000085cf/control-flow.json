@@ -1,0 +1,40 @@
+{
+  "schema": "avtr-recon-control-flow/v1",
+  "task": "T025/HANDLER/000085cf",
+  "method": "PWC.Level.LevelNewAvatarManager.OnBeforeSceneLoadStage1",
+  "method_token": "0x060085d0",
+  "method_vaddr": "0x2336b68",
+  "status": "partial",
+  "extent": {"start": "0x2336b68", "end_exclusive": "0x2336c14", "bytes": 172, "basis": "fresh llvm-objdump this pass; matches out/recon/method-extents.jsonl (172, last=bl, proven=true)"},
+  "blocks": [
+    {"id": "B0", "range": {"start": "0x2336b68", "end_exclusive": "0x2336b88"}, "instructions": ["prologue (sub sp; stp x30/x21; stp x20/x19); adrp/ldrb class-init-flag check; mov x19,x0 (this)"], "successors": ["B1", "B2"], "interpretation": "lazy static-init guard for this class via a per-class byte flag"},
+    {"id": "B1", "range": {"start": "0x2336b8c", "end_exclusive": "0x2336ba0"}, "instructions": ["bl 0x1b886e8 (unresolved native init helper); set init flag=1"], "successors": ["B2"], "interpretation": "runs once when the class-init flag was clear"},
+    {"id": "B2", "range": {"start": "0x2336ba0", "end_exclusive": "0x2336ba8"}, "instructions": ["ldr x0,[x20]; ldr w8,[x0,#0xe0]; cbnz w8 -> B4"], "successors": ["B3", "B4"], "interpretation": "second, narrower lazy-init check on GameSceneManager's class pointer"},
+    {"id": "B3", "range": {"start": "0x2336bac", "end_exclusive": "0x2336bb4"}, "instructions": ["bl 0x1b8885c (unresolved); reload x0=[x20]"], "successors": ["B4"], "interpretation": "runs once when the secondary init flag was clear"},
+    {"id": "B4", "range": {"start": "0x2336bb4", "end_exclusive": "0x2336bc8"}, "instructions": ["ldr x8,[x0,#0xb8] (static_fields); mov x0,x19; mov x1,xzr; ldr x20,[x8,#0x28] (GameSceneManager.CurrentlyLoadingSceneName); bl get_gameObject"], "successors": ["B5", "B9"], "interpretation": "fetch this.gameObject and the cached static field"},
+    {"id": "B5", "range": {"start": "0x2336bc8", "end_exclusive": "0x2336bcc"}, "instructions": ["cbz x0 -> B9 (null gameObject)"], "successors": ["B6", "B9"], "interpretation": "null-check on gameObject"},
+    {"id": "B6", "range": {"start": "0x2336bcc", "end_exclusive": "0x2336bf4"}, "instructions": ["get_scene; get_name (Scene passed by stack pointer); mov x1,x0; mov x0,x20; mov x2,xzr; bl op_Inequality; tbnz w0,#0 -> B8"], "successors": ["B7", "B8"], "interpretation": "compare GameSceneManager.CurrentlyLoadingSceneName != this.gameObject.scene.name"},
+    {"id": "B7", "range": {"start": "0x2336bf8", "end_exclusive": "0x2336c00"}, "instructions": ["mov x0,x19; bl RestoreDoneButtonFlagsIfReloadedBeforePostInit"], "successors": ["B8"], "interpretation": "runs only when the two scene names are equal (strings not-unequal)"},
+    {"id": "B8", "range": {"start": "0x2336c00", "end_exclusive": "0x2336c10"}, "instructions": ["ldp x20/x19; ldp x30/x21; add sp,sp,#0x30; ret"], "successors": [], "interpretation": "normal epilogue/return"},
+    {"id": "B9", "range": {"start": "0x2336c10", "end_exclusive": "0x2336c14"}, "instructions": ["bl 0x1b88980 (unresolved, no instruction follows in-window)"], "successors": [], "interpretation": "reached only when this.gameObject is null; treated as a non-returning native fault path, not independently proven by reading its body"}
+  ],
+  "edges": [
+    {"from": "B0", "to": "B1", "kind": "conditional_fallthrough_tbnz_not_taken"},
+    {"from": "B0", "to": "B2", "kind": "conditional_tbnz_taken"},
+    {"from": "B1", "to": "B2", "kind": "fallthrough"},
+    {"from": "B2", "to": "B3", "kind": "conditional_fallthrough_cbnz_not_taken"},
+    {"from": "B2", "to": "B4", "kind": "conditional_cbnz_taken"},
+    {"from": "B3", "to": "B4", "kind": "fallthrough"},
+    {"from": "B4", "to": "B5", "kind": "fallthrough"},
+    {"from": "B5", "to": "B9", "kind": "conditional_cbz_taken_null_gameobject"},
+    {"from": "B5", "to": "B6", "kind": "conditional_fallthrough_cbz_not_taken"},
+    {"from": "B6", "to": "B8", "kind": "conditional_tbnz_taken_strings_unequal"},
+    {"from": "B6", "to": "B7", "kind": "conditional_fallthrough_tbnz_not_taken_strings_equal"},
+    {"from": "B7", "to": "B8", "kind": "fallthrough"}
+  ],
+  "limits": [
+    "All blocks decoded directly from a fresh llvm-objdump run in this pass, not inferred or copied from elsewhere.",
+    "B1, B3 and B9 end in calls to native-only addresses (0x1b886e8, 0x1b8885c, 0x1b88980) whose own bodies/exception behavior were not disassembled in this pass.",
+    "This is the complete control-flow graph for the 172-byte bounded window, but not proof that no non-contiguous/exception region exists beyond that window."
+  ]
+}

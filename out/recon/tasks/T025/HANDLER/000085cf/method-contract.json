@@ -1,0 +1,78 @@
+{
+  "schema": "avtr-recon-method-contract/v1",
+  "task": "T025/HANDLER/000085cf",
+  "status": "partial",
+  "semantic_completion": false,
+  "method": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Level.LevelNewAvatarManager",
+    "name": "OnBeforeSceneLoadStage1",
+    "token": "0x060085d0",
+    "method_definition_index": 34255,
+    "parameter_count": 0,
+    "return_type": "void (Cpp2IL signature; raw return signature not independently decoded during this pass)",
+    "vaddr": "0x2336b68",
+    "file_offset": "0x2332b68",
+    "extent": {
+      "bytes": 172,
+      "start": "0x2336b68",
+      "end_exclusive": "0x2336c14",
+      "extent_source": "out/recon/method-extents.jsonl (bytes=172, last=bl, proven=true); fully re-disassembled this pass with real llvm-objdump (handler.asm.txt), not inferred"
+    }
+  },
+  "disassembly_command": [
+    "/home/c1c3ru/Unity/Hub/Editor/6000.6.6f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objdump",
+    "-d", "--start-address=0x2336b68", "--stop-address=0x2336c14",
+    "out/recon/il2cpp/libil2cpp.so"
+  ],
+  "assembly_path": "out/recon/tasks/T025/HANDLER/000085cf/handler.asm.txt",
+  "pseudocode": [
+    "// lazy static-init guard for this class (byte flag at 0x44fe1e1); calls generic class-init helper (0x1b886e8) once",
+    "// lazy secondary init check on GameSceneManager's Il2CppClass* (int flag at offset 0xe0); calls a second init-related helper (0x1b8885c) if not yet set",
+    "GameObject go = this.gameObject;",
+    "if (go == null) throw /* native fault helper 0x1b88980, reached via cbz->bl, no return */;",
+    "string sceneName = go.scene.name;",
+    "if (GameSceneManager.CurrentlyLoadingSceneName != sceneName) { /* skip */ }",
+    "else { this.RestoreDoneButtonFlagsIfReloadedBeforePostInit(); }"
+  ],
+  "effects": [
+    "Reads this.gameObject (Component.get_gameObject); if null, control transfers to a native fault helper at 0x1b88980 that does not return within this window (no instructions after it in the 172-byte bound).",
+    "Reads this.gameObject.scene.name (GameObject.get_scene then Scene.get_name, the latter called with the Scene struct passed by pointer on the stack: str w0,[sp,#0x8]; add x0,sp,#0x8).",
+    "Reads the static field GameSceneManager.CurrentlyLoadingSceneName (offset 0x28 of GameSceneManager's static-fields block) via a cached Il2CppClass** at GOT 0x41b4e60, dereferenced to the class pointer then to its static_fields pointer (offset 0xb8) -- this is the exact same GOT slot (0x41b4e60) independently pinned in T025/HANDLER/0000849c's analyze_level_manager_stage3 for 'GameSceneManager class ptr', confirmed here by address match, not re-derived from scratch.",
+    "Compares GameSceneManager.CurrentlyLoadingSceneName != this.gameObject.scene.name via System.String.op_Inequality(x0=staticField, x1=sceneName, x2=null).",
+    "If the strings are NOT equal (tbnz branches past the call when the inequality result bit is 1/true), the method falls straight to the epilogue with no further effect.",
+    "If the strings ARE equal (op_Inequality returns false/0, so tbnz does not branch), calls this.RestoreDoneButtonFlagsIfReloadedBeforePostInit() before the epilogue.",
+    "Net semantics: when the scene GameSceneManager currently reports as 'loading' matches the scene this object's GameObject actually lives in, restore the done-button flags that a reload-before-post-init would otherwise have lost; otherwise do nothing."
+  ],
+  "calls": [
+    {"site": "0x2336b94", "target": "0x1b886e8", "identity": "native-only (no Assembly-CSharp MethodDef at this vaddr); generic IL2CPP class-static-init helper by observed usage pattern (adrp/ldr class-ptr GOT -> bl this address -> set per-class init byte), same call pattern independently documented in this repo's CA DropAreaHandler bytes work (tools/recon_ca_droparea_bytes.py / LOOP_STATE 2026-12-04 entry) for the identical 'bl 0x1b886e8' idiom", "resolved": false},
+    {"site": "0x2336bac", "target": "0x1b8885c", "identity": "native-only; purpose inferred only from control-flow position (second, narrower lazy-init check gated on a different int flag at class-ptr offset 0xe0, distinct from the generic 0x1b886e8 path) -- not independently confirmed against any documented call site elsewhere in this repo", "resolved": false},
+    {"site": "0x2336bc4", "target": "0x3cc84e4", "identity": "UnityEngine.Component.get_gameObject, token 0x060006e7", "resolved": true},
+    {"site": "0x2336bd0", "target": "0x3ccb244", "identity": "UnityEngine.GameObject.get_scene, token 0x06000745", "resolved": true},
+    {"site": "0x2336be0", "target": "0x3cdad18", "identity": "UnityEngine.SceneManagement.Scene.get_name, token 0x060009a1", "resolved": true},
+    {"site": "0x2336bf0", "target": "0x31df55c", "identity": "System.String.op_Inequality, token 0x06000234", "resolved": true},
+    {"site": "0x2336bfc", "target": "0x2336ac0", "identity": "PWC.Level.LevelNewAvatarManager.RestoreDoneButtonFlagsIfReloadedBeforePostInit, token 0x060085d1 (sibling MethodDef, body not resolved in this pass)", "resolved": true},
+    {"site": "0x2336c10", "target": "0x1b88980", "identity": "native-only; reached only via the cbz-on-null branch from the get_gameObject result; no instruction follows it within the 172-byte bound, consistent with a non-returning fault/exception helper -- same address family (0x1b88980) already referenced as 'native, outside managed vaddr range' in this repo's prior T026 state-machine notes, though its exact runtime function identity is not independently re-derived here", "resolved": false}
+  ],
+  "field_context_from_cpp2il": [
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/GameSceneManager.cs", "name": "CurrentlyLoadingSceneName", "offset": "0x28", "type": "public static string", "role": "read (compared against this.gameObject.scene.name)"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelNewAvatarManager.cs", "note": "cpp2il's visible static-field list for this class (IsNewAvatarFromDoneButton 0x0, IsNewAvatarFromBackButton 0x1, SpineTypeFromMaker 0x4) does not include an offset-0x28 entry, confirming the 0x28-offset static field belongs to GameSceneManager (via the separately-cached class pointer at GOT 0x41b4e60), not to LevelNewAvatarManager's own statics"}
+  ],
+  "evidence": [
+    {"path": "out/recon/il2cpp/libil2cpp.so", "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728", "claim": "native image identity and raw method bytes; fresh llvm-objdump run this pass"},
+    {"path": "out/recon/il2cpp/global-metadata.dat", "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6", "claim": "managed MethodDef metadata identity"},
+    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "resolution of all 6 named call targets by exact vaddr match in this pass"},
+    {"path": "out/recon/method-extents.jsonl", "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717", "claim": "independently reported bounded extent (172 bytes, last=bl, proven=true), matching the re-disassembled window exactly"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelNewAvatarManager.cs", "sha256": null, "claim": "method/field names (generated output); sha256 not computed in this pass"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/GameSceneManager.cs", "sha256": null, "claim": "CurrentlyLoadingSceneName field name/offset/type (generated output); sha256 not computed in this pass"},
+    {"path": "out/recon/tasks/T025/HANDLER/0000849c/method-contract.json", "sha256": null, "claim": "cross-validates GOT vaddr 0x41b4e60 as GameSceneManager's cached class pointer (same slot, independently pinned there with required assertion)"},
+    {"path": "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json", "sha256": "efe164be13ed7519a95b9fcef309e6a4bdeb9687fbf49bda0954a41c929d7088", "claim": "prior bounded Stage callback candidate analysis; Awake registration edge for this handler (not re-pasted here in full; see lines ~1273-1449 of that file)"}
+  ],
+  "limits": [
+    "Two native-only call targets (0x1b886e8, 0x1b8885c) are not resolved to a named runtime function; their exact semantics are inferred only from control-flow position and, for 0x1b886e8, cross-referenced against an independently documented identical call idiom elsewhere in this repo (CA DropAreaHandler bytes work). This is weaker evidence than a resolved MethodDef and should not be treated as certain.",
+    "RestoreDoneButtonFlagsIfReloadedBeforePostInit's own body was not disassembled in this pass; it is a separate MethodDef/task boundary.",
+    "The native fault helper at 0x1b88980 is assumed non-returning (nothing follows it in the 172-byte bound) but this was not independently proven by reading its own body in this pass.",
+    "No raw metadata field-offset corroboration was performed for GameSceneManager.CurrentlyLoadingSceneName beyond matching the already-pinned GOT slot from a sibling task; the field offset (0x28) itself was taken from the cpp2il source comment, not independently decoded from global-metadata.dat in this pass.",
+    "No runtime observation was collected; no Hopper/Ghidra (REA) involvement in this pass -- entirely llvm-objdump plus manual AArch64 decode and metadata lookups."
+  ]
+}
