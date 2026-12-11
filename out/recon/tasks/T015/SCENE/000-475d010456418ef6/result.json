@@ -5,7 +5,7 @@
   "unknowns": "unknowns.jsonl",
   "question_1_serialized_binding": {
     "answer": "NO. Independently refuted, not merely unverified.",
-    "evidence": "Four independent locally-cached sources (raw UnityFS TOC of the split asset pack, T042's per-level extraction directory listing, T042's scene-child-index.json LevelSceneInfo/SceneItemGroup joins, and out/scene_roots.json's cached-root inventory) all agree: a 'level0' serialized payload does not exist anywhere in the inspected artifacts, while level1 through level253 are all directly present and extracted. PreStart (build_index 0) is the single exception to an otherwise fully consistent build_index->levelN convention across the other 253 BuildSettings scene paths.",
+    "evidence": "Four independent sources all agree: two verifiable in the repo at HEAD 835819fe (T042's scene-child-index.json LevelSceneInfo/SceneItemGroup joins and out/scene_roots.json's cached-root inventory), the T042/scene-contracts per-level extraction directory listing, and one local-cache-only source (the raw UnityFS TOC of the split asset pack, out/assets/avatar-bundle-directory.json, which returns HTTP 404 in the repo at HEAD 835819fe and cannot be re-verified there): a 'level0' serialized payload does not exist anywhere in the inspected artifacts, while level1 through level253 are all directly present and extracted. PreStart (build_index 0) is the single exception to an otherwise fully consistent build_index->levelN convention across the other 253 BuildSettings scene paths.",
     "open_followup": "Whether PreStart's scene data instead lives inside the base APK's own data.unity3d (present locally, not yet opened) remains unresolved; see unknowns.jsonl U1."
   },
   "question_2_object_inventory": {
@@ -19,13 +19,9 @@
   "unknown_record_count": 5,
   "source_sha256_inputs": {
     "reports/recon/baseline.json": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
-    "out/navigation-map/scenes.json": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-    "out/assets/avatar-bundle-directory.json": "7524ae207b42f19ca9bbb0dbddd798855593c552f149d841cbc5d3d5ce5947b2",
     "out/scene_roots.json": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da",
     "out/recon/tasks/T042/scene-child-index.json": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5",
-    "out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PreStart/PreStartManager.cs": "2fe1f23109bd55c21c287547d0f8b8987af6dbdc83aef33f16e2c268eeebc4ed",
-    "out/recon/il2cpp/metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
-    "out/scene-extract/base/globalgamemanagers.assets": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+    "out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PreStart/PreStartManager.cs": "2fe1f23109bd55c21c287547d0f8b8987af6dbdc83aef33f16e2c268eeebc4ed"
   },
   "acceptance_assessment": "PARTIAL. Question 1 (independent scene-binding justification) is fully and rigorously answered with cross-source evidence: the hypothesis is refuted, which is itself a valid, honest answer. Question 2 (complete object/component/reference inventory) cannot be met because no serialized scene payload exists locally to inventory; this is reported as a genuine data gap in unknowns.jsonl rather than invented coverage.",
   "scene_authors": null,
@@ -34,5 +30,12 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "source_sha256_inputs_local_cache_only_unverifiable_in_repo": {
+    "out/navigation-map/scenes.json": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
+    "out/assets/avatar-bundle-directory.json": "7524ae207b42f19ca9bbb0dbddd798855593c552f149d841cbc5d3d5ce5947b2",
+    "out/recon/il2cpp/metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+    "out/scene-extract/base/globalgamemanagers.assets": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253"
+  },
+  "source_sha256_inputs_note": "The four entries moved to source_sha256_inputs_local_cache_only_unverifiable_in_repo were measured on local cache and return HTTP 404 in the repo at HEAD 835819fe, so their SHAs cannot be re-verified from the repo; the remaining source_sha256_inputs entries are verifiable in the repo at that HEAD."
 }
