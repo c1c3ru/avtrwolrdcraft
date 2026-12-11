@@ -166,6 +166,20 @@ Detalhes completos: `LOOP_STATE.md`, entradas de 2026-12-02 "D5 (música)" e 202
 
 **Atualização 2026-12-04 — item 3 feito para as caixas ligadas** (branch `par-music-play`): `InteriorRuntime` lê `<chave>_music.json` e, quando `autoplay` é verdadeiro (caixa `_isOn=1` no original, 14 interiores), toca `Sound/Music/<track>` via `BackgroundMusic`; ao sair do interior volta a trilha anterior. Caixa desligada (30) e farmácia (ciclo) não mudam a música — tocar ao ligar a caixa precisa saber qual sprite é a caixa (próxima rodada). Testes reais no Unity: EditMode `SceneMusicTests` 3/3 (os 14 têm `.ogg` em `Resources/Sound/Music`), PlayMode `InteriorMusicPlayTests` 2/2.
 
+**Atualização 2026-12-11 — contrato do `GameSoundPlayer` (volume, loop, distância, mute) lido dos bytes**
+(`tools/recon_game_sound_player_bytes.py`, 16 testes; saída `out/recon/game_sound_player/contract.json`):
+- Volume por distância só no eixo X: `fator = 1 − powf(|câmera.x − som.x| · _distanceFactor / _screenExtent · 0,6; 4)`
+  (`dx == 0` vira `1e-4`); `_screenExtent = aspecto · 10,24 · 0,5` (Awake). Volume aplicado =
+  `clamp(fator, 0, 1) · _baseVolume`, recalculado a cada movimento da câmera (`CameraMovementClampper`);
+  com `_ignoreDistance` o volume é o valor direto. `_distanceFactor` padrão 1,0.
+- `Play(nome, loop=false, volume=1)`: nome vazio ou clipe ausente → log de erro e retorna 0; senão
+  `loop`/`clip`, mute global, `Play()`, `SetVolume(clamp01)`, retorna a duração do clipe.
+- Mute: por instância (`SetMute`) e global em todo `Play` (`PWCUtils.SyncMuteStateForSound`): clipe de
+  música (`Sound/Music/`) segue `AWGameSettings.IsMusicMute`, o resto segue `IsSFXMute`.
+- Persistência: restaura só loops (`isPlayingLoop`), com `volume` e `pitch` salvos, se `!_ignorePD`.
+- Não decodificado: argumentos extras de `SoundManager.GetAudioClip` e os textos das mensagens de erro.
+  Nada mudou no cliente Unity ainda (o `BackgroundMusic`/`UiSound` atuais não aplicam distância).
+
 ## 13. Backlog — D3 (seletor de fala), aberto em 2026-12-02
 Investigação do seletor de fala (`PWC.AvatarSpeech`, issue #101). O catálogo estático existe como
 texto legível já extraído (`assets/spine_textasset/TextAsset/AvatarSpeech_Character_109775.txt`,

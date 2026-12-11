@@ -32,7 +32,7 @@ Por categoria: Ambience 80/80, Music 168/174, SFX 2.093/2.513, `PazuCore/Sound` 
 **No cliente hoje:** só o `Avatar_Spine` está em `Resources`; os outros 586 esqueletos só existem como fixtures de teste (Toddler, Dog, Cat). Comportamento implementado: locomoção das 3 famílias, idle apropriado, spawn, e a CA de item do Character (catálogo de 974 handlers, 3.150 configs). Faltam: CA de roupa, drop area, brinquedo etc., e todos os esqueletos de objetos, ambiente e pets restantes.
 
 ## 3. O que ainda é só "existe", não "comportamento provado"
-- Seleção de som por contexto (quem toca o quê e quando): mapeada para os handlers de som por nome; o `GameSoundPlayer` (volume por distância, `_ignoreDistance`, `_distanceFactor`, `_ignorePD`, loop) não foi decodificado.
+- Seleção de som por contexto (quem toca o quê e quando): mapeada para os handlers de som por nome; o `GameSoundPlayer` (volume por distância, `_ignoreDistance`, `_distanceFactor`, `_ignorePD`, loop) não foi decodificado. **Atualização 2026-12-11 — `GameSoundPlayer` decodificado pelos bytes** (issue #103, item 2): ver `out/recon/game_sound_player/contract.json` e `tools/recon_game_sound_player_bytes.py`.
 - Música por cena (`BackgroundMusic`, `BackgroundPlanetSoundHandler` dia/pôr do sol/noite) e mixer/mute: só inventariados.
 - Eventos Spine com `string` (4 payloads: `Ceiling_Tube_Working`, `Shooting_Stars`, `Manta_Flying`, `cat treat`): sem consumidor identificado.
 
@@ -57,7 +57,7 @@ Tudo no cliente: ~190–213 MB de som + ~200 MB de animações (texto + texturas
 **Código:** `Core/Audio/SoundRegistry.cs` (consulta por nome, sem diferenciar maiúsculas; nomes de handler com pasta, extensão e pares `A^B`), `Runtime/GameSoundLibrary.cs` (`GetClip(nome)`), `Editor/SoundImportPostprocessor.cs` (Music e Ambience em Streaming, SFX em Decompress On Load, Vorbis qualidade máxima; FLAC como PCM).
 **Verificação (Unity 6000.6.6f1):** EditMode 8 testes novos (2.781 entradas, cada arquivo existe, 2.654 + 127, categorias 2.514/174/80/13); PlayMode 3 testes novos (mais de 200 clipes reais carregam pelo caminho do registro com a duração e os canais do original; música em streaming; FLAC como PCM).
 **Ressalva honesta sobre "sem perda":** o repositório guarda o fluxo original bit a bit. O Unity recodifica os `.ogg` no build (Vorbis qualidade máxima), que é uma geração a mais; o jogo original fez o mesmo a partir dos seus masters. Se for preciso zero geração em runtime, a alternativa é carregar os `.ogg` de `StreamingAssets` por `UnityWebRequestMultimedia`.
-**Não coberto:** o `GameSoundPlayer` (volume por distância, loop, mute) continua sem decodificar; o registro só resolve nome → clipe.
+**Não coberto:** o `GameSoundPlayer` (volume por distância, loop, mute) continua sem decodificar; o registro só resolve nome → clipe. **Atualização 2026-12-11 — `GameSoundPlayer` decodificado pelos bytes** (issue #103, item 2): ver `out/recon/game_sound_player/contract.json` e `tools/recon_game_sound_player_bytes.py`.
 
 ## Atualização L04 (2026-11-09): nomes de animação sem referência 9,5% -> 4,95%
 Os 480 nomes sem referência incluíam nomes guardados por 126 classes que o dumper tipado não decodifica. `tools/recon_undecoded_strings.py` recupera as strings brutas desses objetos e `tools/recon_animation_orphans.py` reclassifica: evidência exata de uso 58,24%, algum vínculo 92,6%, classificado 95,05% (inclui 124 nomes de provável não uso, que não são evidência). Detalhes, ressalvas e a lista em `docs/loops/results/L04.md` e `reports/recon/animation_orphans.json`.
