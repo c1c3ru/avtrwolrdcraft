@@ -46,7 +46,9 @@
   "base_shared_metadata": {
     "path": "out/scene-extract/base/globalgamemanagers.assets",
     "sha256": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253",
-    "note": "Engine-wide singleton manager file shared by every scene in the project; its presence says nothing about whether a per-scene level0 payload exists."
+    "note": "Engine-wide singleton manager file shared by every scene in the project; its presence says nothing about whether a per-scene level0 payload exists.",
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "managed_script_candidates_for_this_scene": [
     {
@@ -54,11 +56,18 @@
       "unity_type": "MonoBehaviour",
       "source_decompiled": "out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PreStart/PreStartManager.cs",
       "source_decompiled_sha256": "2fe1f23109bd55c21c287547d0f8b8987af6dbdc83aef33f16e2c268eeebc4ed",
-      "methods": ["Awake", ".ctor"],
+      "methods": [
+        "Awake",
+        ".ctor"
+      ],
       "il2cpp_metadata": {
         "path": "out/recon/il2cpp/metadata_methods.jsonl",
         "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
-        "Awake": {"token": "0x06001360", "vaddr": "0x1ccab3c", "file_offset": "0x1cc6b3c"}
+        "Awake": {
+          "token": "0x06001360",
+          "vaddr": "0x1ccab3c",
+          "file_offset": "0x1cc6b3c"
+        }
       },
       "decompiled_body_status": "NOT_RELIABLE_diffable_output_elides_bodies",
       "note": "The 'DiffableCs' decompiler output shows an EMPTY Awake() body by convention of that output mode (signature-only, intended for cross-version diffing), not because the real method does nothing. The il2cpp method dump confirms Awake has a real native implementation at vaddr 0x1ccab3c with semantic_status=UNKNOWN_not_decompiled_or_executed; its actual behaviour was NOT decompiled or disassembled in this task (no Hopper/Ghidra/libil2cpp.so per task constraints).",
@@ -83,5 +92,13 @@
     "The base APK's own data.unity3d (out/assets/avatar-base-data.unity3d) was not opened in this task; it is the most plausible remaining location for this scene's actual serialized data and is left as an open item in unknowns.jsonl.",
     "PreStartManager's real Awake() behaviour was not decompiled or disassembled (native vaddr only); its role cannot be confirmed as gameplay, editor, or auxiliary beyond the namespace-name convention.",
     "No runtime observation was attempted (forbidden by task scope: no Unity, no APK install/execution)."
-  ]
+  ],
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }

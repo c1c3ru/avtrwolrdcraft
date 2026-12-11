@@ -15,11 +15,10 @@
     "unknowns_recorded": 5
   },
   "classification_breakdown": {
-    "gameplay_logic": 342,
+    "auxiliary_data": 264,
     "gameplay_ui": 98,
-    "ui_infrastructure": 220,
-    "auxiliary_data": 265,
-    "editor_only": 0
+    "gameplay_logic": 342,
+    "ui_infrastructure": 221
   },
   "classification_method_detail": "Rule-based on 233 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_029.py, adapted from classify_024.py; added Game.World. and PWC.PSDToLevel.LevelContextualAnimation. to the feature-logic prefixes plus two exact-match overrides -- LevelInitAchievementDictionary and PWC.UGC.LevelChangeAmbienceByMapArea -- all confirmed by reading their decompiled classes first, and a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start. New this task: PWC.SortingElement/PWC.TransformChangedHandler (confirmed via decompiled class to be a pure 2D render-order utility pair, no gameplay behaviour) treated the same way as Lit* -- auxiliary_data only when no feature script is present, verified by recount: zero auxiliary_data objects carry any script outside Lit*/SortingElement-pair/CShapes.CShape/Spine-rig/PD*-marker components.",
   "finding": "Level_SchoolYard_L13 (SunriseHills town, build_index 29) is the single dedicated schoolyard/sports-day level (confirmed scene-unique via Game.Level.LevelSoccerScoreBoard and Game.Level.LevelTrackFieldFinishLine, each 1/253): soccer field with goals/goalkeeper/penalty-kick areas, a running track with starting/finish lines, a garden, chalk-drawing areas, podiums with trophies/medals, and referee gear. This is the richest Secret-system scene confirmed so far: 8 LevelSecretSolveBroadcaster instances across 5 distinct trigger kinds, each confirmed by reading its co-located decompiled class rather than assumed from the object's name. (1) 'SecretBushManager' -- the generic hide-and-seek-bush manager already documented in T015/SCENE/007 (Game.Level.LevelSecretBushManager: tracks a set of LevelSlider/LevelToggleableSprite bushes plus a dedicated LevelDropArea, blinks them, fires an _onSecretSolved UnityEvent), shared with exactly one other scene (level38, not yet processed, 2/253 total). (2) 'Football_Secret_Court_Bush_L13' -- a one-time clickable bush near the soccer field: Game.Level.LevelOnPointerClickEvent -> Game.Level.OneTimeEvent.FireEvent() -> Game.Level.LevelDestroyableObjectHandler.Destroy(), a trigger kind not seen in any prior task (007-024). (3) Four anonymous path-id-only GameObjects pairing LevelSecretSolveBroadcaster with Game.Level.LevelCAAnimationBeginAndEndEventsByArguments -- solved by a specific contextual-animation begin/end event matched by name/index/avatar-ID (the serialized EventWithArguments[] array itself was not captured; see unknowns.jsonl). (4) 'Referee_Whistle_L13' -- blowing the whistle (Game.Level.ContextualAnimation.LevelCARefWhistleItemHandler) while enough nearby avatars react (Game.Level.LevelReactionOfAvatarsOnCAAnimationHandler.OnMinReactingAvatarCountReached) solves it, a new crowd-reaction trigger kind. (5) 'Favorite_Plushie_04_L25' -- a cross-level item (authored for Level_Daycare_L25) using Game.Level.LevelMultiGivenToCharacterForExchangeItemHandlerBasedOnGUID, solved by giving the right item to the right character as part of a multi-item exchange set. A sixth object, 'Secret_Clue_03_L39', is physically in this scene but authored for Level_SchoolStreet_L39 and carries no Secret* script itself -- it is the clue prop, not the broadcaster, consistent with the cross-level fetch-quest pattern already seen in 018/019/022. The LightSystem priority rule was applied from the start; a new render-order-only utility pair (PWC.SortingElement/PWC.TransformChangedHandler) was confirmed via its decompiled class and folded into the same auxiliary_data treatment as Lit* when no feature script is present.",
@@ -52,5 +51,12 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (925 objects, 3940 components, 166 roots)."
   ],
   "reconciliation_notes": [],
-  "recommended_next_step": "Independent review (different actor from claude-t015-scene-029) before marking done. A future task cross-diffing level38 against this scene could confirm whether the two LevelSecretBushManager instances share one SecretFullId; likewise for the 7-scene LevelStaticSignRobot family already flagged open in T015/SCENE/024."
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-029) before marking done. A future task cross-diffing level38 against this scene could confirm whether the two LevelSecretBushManager instances share one SecretFullId; likewise for the 7-scene LevelStaticSignRobot family already flagged open in T015/SCENE/024.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }

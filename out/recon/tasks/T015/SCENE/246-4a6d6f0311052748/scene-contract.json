@@ -19,26 +19,36 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
-    }
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 246 states scene_path Assets/TmpWork/Eyal/LevelMakerSplitLevelScene.unity, scene_name LevelMakerSplitLevelScene, serialized_candidate level246; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "cross_corpus_name_uniqueness",
       "detail": "grep for the literal string 'LevelMakerSplitLevelManager' across out/recon/tasks/T042/scene-contracts/*/objects.jsonl (all 253 cached levels) returns exactly one match: level246.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "field_to_gameobject_correspondence",
       "detail": "out/cpp2il/DiffableCs/.../PWC/Level/Maker/LevelMakerSplitLevelManager.cs declares _splitLevelCamera (type LevelMakerSplitLevelCamera) and _canvas (type Canvas). level246 contains exactly one Camera object (OtherLevelCamera, carrying a LevelMakerSplitLevelCamera component) and exactly one Canvas object (OtherLevelCanvas, carrying a LevelMakerSplitLevelCanvas component), so both fields resolve uniquely by type. A third field, LevelMakerSplitLevelCanvas._dataButton (type LevelMakerSplitLevelDataButton), has 3 candidate targets in this scene and does not resolve uniquely (see unknowns.jsonl U2).",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -103,7 +113,9 @@
     },
     {
       "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "new_verification_performed_this_task": [
@@ -114,5 +126,13 @@
     "Independent recount of game_object_count (24), root_game_object_count (1) and per-type component counts (80 total) against T042's cached figures (exact match)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory plus field-to-object binding corroboration and classification; which of the 3 OtherLevelPackButton objects a given serialized PPtr targets, WarehouseType enum values per button, PDSceneObject.sceneGuid semantics, and LevelMaker method bodies are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory plus field-to-object binding corroboration and classification; which of the 3 OtherLevelPackButton objects a given serialized PPtr targets, WarehouseType enum values per button, PDSceneObject.sceneGuid semantics, and LevelMaker method bodies are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }
