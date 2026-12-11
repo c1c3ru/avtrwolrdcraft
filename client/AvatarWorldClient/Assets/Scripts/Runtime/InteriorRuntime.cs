@@ -62,8 +62,7 @@ namespace AvatarWorld.Runtime
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
         SceneCAInstancesFile _caFile;
-        bool _musicChanged;
-        string _musicBefore;
+        SceneMusicSession _music;
 
         public WorldMapData Data => _data;
 
@@ -93,10 +92,22 @@ namespace AvatarWorld.Runtime
         {
             var musicText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_music");
             if (musicText == null) return;
-            var music = JsonUtility.FromJson<SceneMusicFile>(musicText.text);
-            _musicBefore = BackgroundMusic.CurrentTrack;
+            SceneMusicFile music;
+            try
+            {
+                music = JsonUtility.FromJson<SceneMusicFile>(musicText.text);
+            }
+            catch (ArgumentException)
+            {
+                Debug.LogWarning("InteriorRuntime: manifesto de música inválido para " + key);
+                return;
+            }
+            if (music == null) return;
+
+            _music = new SceneMusicSession(() => BackgroundMusic.Snapshot, BackgroundMusic.TryPlay, BackgroundMusic.Stop);
             foreach (var data in music.speakers ?? new SceneSpeakerData[0])
             {
+                if (data == null) continue;
                 var speaker = new SceneSpeakerState(data);
                 _speakers.Add(speaker);
                 foreach (int index in data.renderers ?? new int[0])
@@ -104,36 +115,12 @@ namespace AvatarWorld.Runtime
             }
             if (_speakers.Count > 0) { SyncSpeakerMusic(); return; }
             // Compatibilidade com os exports anteriores, sem controles por caixa.
-            var track = SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay);
-            if (track == null) return;
-            BackgroundMusic.Play(track);
-            _musicChanged = BackgroundMusic.CurrentTrack == track;
+            _music.TryPlay(SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay), true);
         }
 
-        void SyncSpeakerMusic()
-        {
-            foreach (var speaker in _speakers)
-            {
-                if (string.IsNullOrEmpty(speaker.Track)) continue;
-                var track = "Sound/Music/" + speaker.Track;
-                BackgroundMusic.Play(track);
-                _musicChanged |= BackgroundMusic.CurrentTrack == track;
-                return;
-            }
-            // O cliente tem um canal global: sem caixas tocando, restaura o fundo anterior.
-            if (_musicChanged) RestoreMusic();
-        }
+        void SyncSpeakerMusic() => _music?.SyncSpeakers(_speakers);
 
-        void RestoreMusic()
-        {
-            if (_musicBefore != null) BackgroundMusic.Play(_musicBefore); else BackgroundMusic.Stop();
-        }
-
-        void OnDestroy()
-        {
-            if (!_musicChanged) return;
-            RestoreMusic();
-        }
+        void OnDestroy() => _music?.Restore();
 
         /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já
         /// resolvido (sem desmontagem - ver tools/export_scene_ca_instances.py). Só informativo: o avatar
