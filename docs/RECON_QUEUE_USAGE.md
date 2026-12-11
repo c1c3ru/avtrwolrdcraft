@@ -130,7 +130,7 @@ python3 tools/recon_queue.py review T001 --actor agente-validador \
 
 Submissão exige pelo menos um arquivo de evidência, revalida inputs e grava seu hash. O estado persistido passa diretamente a `review`, liberando o lease de execução. Existência de arquivo **não** marca `done`.
 
-Revisão aceita somente tarefa em `review`; o reviewer não pode ser nenhum autor registrado nas tentativas. Para aceitar, revalida hashes de inputs, evidências e dependências transitivas; pais com filhos descobertos ainda não `done` são recusados. A conclusão resulta de um veredito explícito, acompanhado de justificativa.
+Revisão aceita somente tarefa em `review`; o reviewer não pode ser nenhum autor registrado nas tentativas. Para aceitar, revalida hashes de inputs e evidências da tarefa, suas dependências transitivas e toda a árvore de filhos descobertos. O mesmo grafo é verificado antes de liberar um novo claim que dependa de uma tarefa concluída. Se uma evidência aprovada mudou, a operação falha sem alterar a fila. Um pai ainda pode receber claim antes dos filhos: o aceite dos filhos é requisito para aprovar o pai, não para começar a trabalhá-lo. A conclusão resulta de um veredito explícito com justificativa.
 
 Uma revisão rejeitada (`--verdict reject`) passa a `rejected`, permitindo nova tentativa. A rejeição pode registrar evidências stale sem aprová-las; depois, o coordenador reconfigura os inputs corretos. Aprovação de evidência stale sempre falha.
 
