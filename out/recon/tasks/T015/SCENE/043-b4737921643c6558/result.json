@@ -24,10 +24,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+      "path": "out/recon/building_scenes.json",
+      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
     },
     {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
@@ -99,10 +97,11 @@
     "unknowns_recorded": 3
   },
   "classification_breakdown": {
+    "gameplay_logic": 494,
+    "gameplay_ui": 84,
+    "ui_infrastructure": 263,
     "auxiliary_data": 396,
-    "gameplay_logic": 493,
-    "ui_infrastructure": 264,
-    "gameplay_ui": 84
+    "editor_only": 0
   },
   "classification_method_detail": "Cada componente recebe a categoria declarada em classification_by_component_type. Nos objetos, a classificação da feature prevalece sobre Lit* e demais componentes auxiliares. UI específica prevalece quando coexistem scripts de UI específica e lógica. No Level Maker, os scripts de menu e controle de vista são UI. Gerenciadores do mundo, encaixes, personalização de elementos da cena e delimitação interativa por flag são lógica. Sem feature, componentes de UI nativa/câmera na hierarquia identificam infraestrutura e os objetos de suporte restantes ficam em auxiliary_data. A atividade usa active_self serializado.",
   "finding": "A loja de skate configura 14 componentes de rampa e quatro broadcasters, todos do tipo SkaterShopBrand_L28, IDs 10005–10008. Os IDs do tipo 45 começam em 048 com 10001–10004, passam por 043 e continuam em 037 e 040 até 10017. O espelho compartilha GUID e sequência de métodos com a cena 037, com um ID de segredo próprio.",
@@ -118,7 +117,8 @@
     "Junção dos 4 broadcasters e 4 chamadas locais aos componentes de segredo pela exportação tipada."
   ],
   "reconciliation_notes": [
-    "A contagem de instâncias de PDPrefab e a contagem de GUIDs distintos estão discriminadas no contrato."
+    "A contagem de instâncias de PDPrefab e a contagem de GUIDs distintos estão discriminadas no contrato.",
+    "out/recon/building_scenes.json declares sceneCount 254 (BuildSettings scenes 0-253) while the corpus holds 253 serialized level payloads (level1-level253; level0/PreStart has no payload -- see T015/SCENE/000)."
   ],
   "recommended_next_step": "Revisão independente dos artefatos antes da promoção para done.",
   "scene_authors": null,
