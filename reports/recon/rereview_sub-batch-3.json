@@ -1,0 +1,758 @@
+{
+ "review": "independent-rereview-sub-batch-3",
+ "reviewer": "independent-rereview-sub-batch-3",
+ "date": "2026-12-11",
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+ },
+ "method": "Independent re-measurement of ONLY the corrected lines: SHA-256 of result.json/notes.md for all 20 children checked against fixup_sub-batch-3.md; independent AArch64 disassembly of all 20 .bin files with capstone 5.0.7 (system tool, not repo code) from the SHA-verified census.bin, base = census.json inspection.start; every resolved call in result.json calls[] compared field-by-field (image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset) against census.json flow.calls[].metadata_targets; every evidence_provenance 'bytes' value compared against the real file size on disk and crosscheck.json; corrected prose spots re-read in result.json and notes.md with residual-string counts; owner .cs lines read by line number. No GitHub write, no clone, no repo code executed, no queue or contract modified, nothing read in ~/workspace/avtrwolrdcraft.",
+ "scope": "Re-review of ONLY the corrected lines in the 8 previously rejected children (020007e4, 020007e5, 020007f5, 02000802, 02000858, 020008ca, 0200095e, 020009c3) plus the systematic evidence_provenance 'bytes' correction in all 20 children. Nothing else re-opened: no transitions, states, unknowns, disassembly, D1s (0200092b, 0200095e) or other contract content.",
+ "note": "This re-review covers only the corrected lines. The rest of all 20 contracts stands as reviewed before (review_sub-batch-3.json). No GitHub write, no queue or contract change was made in this run. One new finding, in the fix-up report prose only (not in any contract): the report justifies the 020007e4 file_offset corrections as 'vaddr - 0x40000', but the measured convention in every Assembly-CSharp target of that child is vaddr - 0x4000 (e.g. TryCancelTween 0x2082868 - 0x207e868 = 0x4000); the contract values themselves are correct and equal to the census.",
+ "caveat": "The fix-up report's 'vaddr - 0x40000' is a prose slip (measured 0x4000); the contracts are unaffected. Also: 02000858 T2/T3 evidence_sites still contain the mov addresses 0x1e3a0c8/0x1e39f3c as block ranges and notes.md line 25 still cites 0x1e39f3c as the shared-body entry — both deliberate per the fix-up report, neither is a store citation.",
+ "totals": {
+  "accept": 20,
+  "reject": 0
+ },
+ "verdicts": [
+  {
+   "child": "020007e4",
+   "token": "020007e4",
+   "verdict": "accept",
+   "reason": "As 25 correções de calls[] conferem com o censo (19 method_definition_index, 4 parameter_count, 2 file_offset), TryCancelTween parameter_count 4 com os 5 registradores medidos e a D1 nova registrada corretamente; bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original. Caveat: a justificativa em prosa do relatório de fix-up escreve a convenção de file_offset como vaddr-0x40000, mas o valor medido em todos os alvos Assembly-CSharp deste filho é vaddr-0x4000 (ex. TryCancelTween 0x2082868-0x207e868=0x4000); os valores do contrato estão certos e iguais ao censo — o erro é só na prosa do relatório, não no contrato.",
+   "checks": [
+    {
+     "item": "calls[] TryCancelTween site 0x1e15a9c target metadata",
+     "corrected_value": "parameter_count 4, method_definition_index 22583",
+     "measured": "census metadata_targets token 0x06005838: parameter_count 4, method_definition_index 22583, vaddr 0x2082868, file_offset 0x207e868; result.json target identical on all 8 fields",
+     "result": "match"
+    },
+    {
+     "item": "TryCancelTween 5 argument registers (D1 evidence_sites)",
+     "corrected_value": "mov x0,x22 / mov x1,x21 / mov w2,wzr / mov w3,wzr / mov x4,xzr + bl",
+     "measured": "capstone 5.0.7 on SHA-verified .bin: 0x1e15a88 mov x0, x22; 0x1e15a8c mov x1, x21; 0x1e15a90 mov w2, wzr; 0x1e15a94 mov w3, wzr; 0x1e15a98 mov x4, xzr; 0x1e15a9c bl #0x2082868",
+     "result": "match"
+    },
+    {
+     "item": "calls[] PreParking site 0x1e15920",
+     "corrected_value": "method_definition_index 12335, parameter_count 1, file_offset 0x1e45364",
+     "measured": "census metadata_targets: 12335 / 1 / 0x1e45364 (vaddr 0x1e49364); result.json identical",
+     "result": "match"
+    },
+    {
+     "item": "calls[] PostParking site 0x1e15bc4",
+     "corrected_value": "method_definition_index 12336, parameter_count 1, file_offset 0x1e454a8",
+     "measured": "census metadata_targets: 12336 / 1 / 0x1e454a8 (vaddr 0x1e494a8); result.json identical",
+     "result": "match"
+    },
+    {
+     "item": "calls[] vs census metadata_targets (all 8 fields: image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset)",
+     "corrected_value": "0 mismatches",
+     "measured": "21 resolved calls compared field-by-field against census.json flow.calls[].metadata_targets; mismatches: []",
+     "result": "match"
+    },
+    {
+     "item": "D1 registered in divergences[]",
+     "corrected_value": "prior_statement 'TryCancelTween parameter_count 5'; correction states both censuses record 4, 5 was the register count, open question is 5 registers vs metadata 4",
+     "measured": "divergences[0] id D1 present with that prior_statement/correction and evidence_sites 0x1e15a88, 0x1e15a8c, 0x1e15a90, 0x1e15a94, 0x1e15a98, 0x1e15a9c; TryCancelTween call note references DIVERGENCE D1; notes.md has D1 section and '25 campos'",
+     "result": "match"
+    },
+    {
+     "item": "residual parameter_count 5",
+     "corrected_value": "none",
+     "measured": "0 occurrences of '\"parameter_count\": 5' in result.json",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "71562",
+     "measured": "disk 71562 bytes; crosscheck.json census_json_bytes 71562",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "8596",
+     "measured": "disk 8596 bytes; crosscheck.json move_next_asm_bytes 8596",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json de238597af12..., notes.md a653d7b88e3e... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020007e5",
+   "token": "020007e5",
+   "verdict": "accept",
+   "reason": "Os 14 method_definition_index conferem com o censo e a D1 foi reescrita com a premissa correta nos 6 lugares (divergences, call note, agreement_with_prior_contract, nota de transição, provenance do irmão, notes.md); bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original.",
+   "checks": [
+    {
+     "item": "calls[] TryCancelTween site 0x1e15ec0 target metadata",
+     "corrected_value": "method_definition_index 22583, parameter_count 4",
+     "measured": "this census and the 020007e4 census both record parameter_count 4, method_definition_index 22583 for token 0x06005838, vaddr 0x2082868; result.json target identical",
+     "result": "match"
+    },
+    {
+     "item": "TryCancelTween 5 argument registers in this window",
+     "corrected_value": "mov x0,x22 / mov x1,x21 / mov w2,wzr / mov w3,wzr / mov x4,xzr + bl",
+     "measured": "capstone 5.0.7: 0x1e15eac mov x0, x22; 0x1e15eb0 mov x1, x21; 0x1e15eb4 mov w2, wzr; 0x1e15eb8 mov w3, wzr; 0x1e15ebc mov x4, xzr; 0x1e15ec0 bl #0x2082868",
+     "result": "match"
+    },
+    {
+     "item": "calls[] PreLeaving / PostLeaving / ResumeDraggingAfterLeavingParking",
+     "corrected_value": "PreLeaving 12337, PostLeaving 12338, ResumeDraggingAfterLeavingParking 11288",
+     "measured": "result.json targets at 0x1e15e44 / 0x1e15fc0 / 0x1e15fcc read 12337 / 12338 / 11288, matching census metadata_targets",
+     "result": "match"
+    },
+    {
+     "item": "calls[] vs census metadata_targets (all 8 fields: image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset)",
+     "corrected_value": "0 mismatches",
+     "measured": "16 resolved calls compared field-by-field against census.json flow.calls[].metadata_targets; mismatches: []",
+     "result": "match"
+    },
+    {
+     "item": "D1 divergences[0] correction + reason",
+     "corrected_value": "both censuses record 4; the 5 existed only in the 020007e4 result.json; open question is 5 registers vs metadata 4",
+     "measured": "divergences[0].correction and .reason state exactly that; evidence_sites 0x1e15eac-0x1e15ec0",
+     "result": "match"
+    },
+    {
+     "item": "D1 premise in the 4 other places (call note, agreement_with_prior_contract, transition note, sibling provenance note)",
+     "corrected_value": "same corrected premise in all 4",
+     "measured": "TryCancelTween call note (0x1e15ec0): 'both censuses record parameter_count 4; the 5 existed only in the sibling result.json'; flow_census_crosscheck.agreement_with_prior_contract: same; transition note: same; evidence_provenance[11] sibling note: 'TryCancelTween parameter_count 4 vs 5 was listed here as a difference, but it was only a metadata error in the sibling result.json — both censuses record 4'",
+     "result": "match"
+    },
+    {
+     "item": "notes.md D1 section rewritten",
+     "corrected_value": "os dois censos registram parameter_count 4; o 5 existia só no result.json do filho 1",
+     "measured": "notes.md D1 section states exactly that, with the 5-register measurement and the open question 5 registers vs metadata 4",
+     "result": "match"
+    },
+    {
+     "item": "residual false premise ('records 5' / 'discordam' / 'registra 5' / '4 vs 5 in the sibling census' as an affirmation)",
+     "corrected_value": "none",
+     "measured": "0 occurrences of each in result.json + notes.md; the single remaining 'parameter_count 4 vs 5' is the corrected explanatory sentence quoted above, which explicitly says it was only a metadata error",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "51614",
+     "measured": "disk 51614 bytes; crosscheck.json census_json_bytes 51614",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "6085",
+     "measured": "disk 6085 bytes; crosscheck.json move_next_asm_bytes 6085",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 88b136c38197..., notes.md c9932aad01d9... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020007f5",
+   "token": "020007f5",
+   "verdict": "accept",
+   "reason": "Os 6 method_definition_index conferem com o censo; bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original.",
+   "checks": [
+    {
+     "item": "calls[] 6 method_definition_index",
+     "corrected_value": "op_Inequality 87071, get_transform 86846 (x2), get_position 87245, EvaluateYPosition 22207, set_position 87246",
+     "measured": "result.json targets at 0x1e20494 / 0x1e204a8 / 0x1e204b4 / 0x1e204d0 / 0x1e204e4 / 0x1e204fc read exactly those values, matching census metadata_targets",
+     "result": "match"
+    },
+    {
+     "item": "calls[] vs census metadata_targets (all 8 fields: image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset)",
+     "corrected_value": "0 mismatches",
+     "measured": "6 resolved calls compared field-by-field against census.json flow.calls[].metadata_targets; mismatches: []",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "18081",
+     "measured": "disk 18081 bytes; crosscheck.json census_json_bytes 18081",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2030",
+     "measured": "disk 2030 bytes; crosscheck.json move_next_asm_bytes 2030",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json dbcfd0bc1430..., notes.md 4b3419240298... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000802",
+   "token": "02000802",
+   "verdict": "accept",
+   "reason": "Os 7 method_definition_index conferem com o censo, incluindo SoundManager.Play 4292→4299; bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original. A tensão 9-slots-vs-7-parâmetros do Play continua como estava (U4/U10), sem afirmação alterada.",
+   "checks": [
+    {
+     "item": "calls[] 7 method_definition_index",
+     "corrected_value": "DestroyGeneric 22578, Spawn 28157, op_Inequality 87071, PlayVanishEffect 22570, IsNullOrWhiteSpace 37109, Play 4299, Invoke 87502",
+     "measured": "result.json targets at 0x1e25858 / 0x1e25890 / 0x1e258dc / 0x1e25964 / 0x1e25970 / 0x1e259b0 / 0x1e259c0 read exactly those values, matching census metadata_targets; census confirms Play token 0x060010cc parameter_count 7, method_definition_index 4299",
+     "result": "match"
+    },
+    {
+     "item": "calls[] vs census metadata_targets (all 8 fields: image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset)",
+     "corrected_value": "0 mismatches",
+     "measured": "8 resolved calls compared field-by-field against census.json flow.calls[].metadata_targets; mismatches: []",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "35421",
+     "measured": "disk 35421 bytes; crosscheck.json census_json_bytes 35421",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "4339",
+     "measured": "disk 4339 bytes; crosscheck.json move_next_asm_bytes 4339",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json e0cc14bee3fd..., notes.md 940db124e53f... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000858",
+   "token": "02000858",
+   "verdict": "accept",
+   "reason": "As 7 citações 'state=-1 stored at' em result.json + 1 em notes.md agora apontam os sites str (0x1e39f40 / 0x1e3a0cc), confirmados por desassembly independente; bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original. As listas evidence_sites de T2/T3 ainda contêm 0x1e3a0c8 e 0x1e39f3c (faixas de bloco mov+str, deliberado) e notes.md linha 25 ainda cita 0x1e39f3c como entrada do corpo — nenhum dos dois é citação do store.",
+   "checks": [
+    {
+     "item": "disassembly at the two sites",
+     "corrected_value": "0x1e39f3c mov w8, #-1 then 0x1e39f40 str; 0x1e3a0c8 mov w8, #-1 then 0x1e3a0cc str",
+     "measured": "capstone 5.0.7: 0x1e39f3c mov w8, #-1; 0x1e39f40 str w8, [x19, #0x10]; 0x1e3a0c8 mov w8, #-1; 0x1e3a0cc str w8, [x19, #0x10]",
+     "result": "match"
+    },
+    {
+     "item": "7 corrected 'state=-1 stored at' spots in result.json",
+     "corrected_value": "stored at 0x1e39f40 / 0x1e3a0cc",
+     "measured": "exception_and_error.callback_throw, exception_order, flow_census_crosscheck.dispatch_edges_confirmed (x2), memory_callback_dependency_effects.field_writes_in_movenext[0], T2 note, T3 note all cite 0x1e39f40 / 0x1e3a0cc; 0 occurrences of 'stored at 0x1e39f3c' / 'stored at 0x1e3a0c8' / '=-1 at 0x1e39f3c' / '=-1 at 0x1e3a0c8' in result.json",
+     "result": "match"
+    },
+    {
+     "item": "notes.md corrected store citation",
+     "corrected_value": "state=-1 em 0x1e39f40",
+     "measured": "notes.md has 'state=-1 em 0x1e39f40'; the single remaining 0x1e39f3c in notes.md is line 25, citing it as the shared-body entry address (the mov is the body's first instruction), not as a store",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "47384",
+     "measured": "disk 47384 bytes; crosscheck.json census_json_bytes 47384",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "6717",
+     "measured": "disk 6717 bytes; crosscheck.json move_next_asm_bytes 6717",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json cb755495b215..., notes.md d286de38a1e2... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020008ca",
+   "token": "020008ca",
+   "verdict": "accept",
+   "reason": "get_mousePosition image corrigida para UnityEngine.InputLegacyModule.dll, conforme o censo; bytes corrigidos.",
+   "scope_notes": "Accept é só pela linha corrigida re-revisada aqui; o resto do contrato permanece como verificado na revisão original.",
+   "checks": [
+    {
+     "item": "calls[] get_mousePosition site 0x1e5af70 image",
+     "corrected_value": "UnityEngine.InputLegacyModule.dll",
+     "measured": "result.json target: image UnityEngine.InputLegacyModule.dll, declaring_type UnityEngine.Input, token 0x06000025, method_definition_index 119615, parameter_count 0, vaddr 0x3d0c638; census metadata_targets identical on all 8 fields",
+     "result": "match"
+    },
+    {
+     "item": "calls[] vs census metadata_targets (all 8 fields: image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset)",
+     "corrected_value": "0 mismatches",
+     "measured": "10 resolved calls compared field-by-field against census.json flow.calls[].metadata_targets; mismatches: []",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "47430",
+     "measured": "disk 47430 bytes; crosscheck.json census_json_bytes 47430",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "6042",
+     "measured": "disk 6042 bytes; crosscheck.json move_next_asm_bytes 6042",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json b1fa592d742b..., notes.md d55024ff978b... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "0200095e",
+   "token": "0200095e",
+   "verdict": "accept",
+   "reason": "A 5ª init-call agora está no site do BL (0x1e8afec) em calls[] e em flow_census_crosscheck.calls_confirmed[4], com 0 ocorrências restantes de 0x1e8afe4; bytes corrigidos.",
+   "scope_notes": "Accept é só pela linha corrigida re-revisada aqui; o resto do contrato permanece como verificado na revisão original. D1 (4 stubs de landing-pad) intacta, conforme a tarefa.",
+   "checks": [
+    {
+     "item": "disassembly at 0x1e8afe4 / 0x1e8afe8 / 0x1e8afec",
+     "corrected_value": "adrp, ldr, bl",
+     "measured": "capstone 5.0.7: 0x1e8afe4 adrp x0, #0x41bd000; 0x1e8afe8 ldr x0, [x0, #0x600]; 0x1e8afec bl #0x1b886e8",
+     "result": "match"
+    },
+    {
+     "item": "calls[] fifth init-call site",
+     "corrected_value": "0x1e8afec",
+     "measured": "calls[] has a BL to 0x1b886e8 at site 0x1e8afec (fifth init call, GOT 0x41bd000+0x600); no call at 0x1e8afe4; census flow.calls has 0x1e8afec (BL to 0x1b886e8) and no 0x1e8afe4; crosscheck asm_calls agrees (0x1e8afec present, 0x1e8afe4 absent)",
+     "result": "match"
+    },
+    {
+     "item": "flow_census_crosscheck.calls_confirmed[4]",
+     "corrected_value": "site 0x1e8afec",
+     "measured": "calls_confirmed[4] is the lazy class-init helper at site 0x1e8afec, target 0x1b886e8, between 0x1e8afe0 and 0x1e8aff8",
+     "result": "match"
+    },
+    {
+     "item": "residual 0x1e8afe4",
+     "corrected_value": "none",
+     "measured": "0 occurrences of 0x1e8afe4 in result.json",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "33883",
+     "measured": "disk 33883 bytes; crosscheck.json census_json_bytes 33883",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "4322",
+     "measured": "disk 4322 bytes; crosscheck.json move_next_asm_bytes 4322",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 4c9e5516ff1d..., notes.md f7bcd5eadf3e... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020009c3",
+   "token": "020009c3",
+   "verdict": "accept",
+   "reason": "_counter agora citado na linha 48 nos 3 lugares (fields[], nota de provenance do owner_cs, notes.md), com a linha 48 lida direto do .cs; bytes corrigidos.",
+   "scope_notes": "Accept é só pelas linhas corrigidas re-revisadas aqui; o resto do contrato permanece como verificado na revisão original.",
+   "checks": [
+    {
+     "item": "LevelTimeBoard.cs lines 45-49 read directly",
+     "corrected_value": "line 48 = 'private int _counter; //Field offset: 0x30', line 49 blank",
+     "measured": "owner_cs/LevelTimeBoard.cs: line 45 _row, line 47 _sprites, line 48 'private int _counter; //Field offset: 0x30', line 49 empty, line 50 'public LevelTimeBoard() { }'",
+     "result": "match"
+    },
+    {
+     "item": "fields[] <>4__this._counter cpp2il_confirmation",
+     "corrected_value": "line 48",
+     "measured": "fields[] _counter entry: \"LevelTimeBoard.cs line 48: 'private int _counter; //Field offset: 0x30' ...\"; 2 occurrences of 'line 48' in result.json",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance owner_cs note",
+     "corrected_value": "_counter (+0x30) line 48",
+     "measured": "provenance owner_cs note lists '_row (+0x20) line 45, _sprites (+0x28) line 47, _counter (+0x30) line 48'",
+     "result": "match"
+    },
+    {
+     "item": "notes.md touched-fields line",
+     "corrected_value": "_counter (+0x30) linha 48",
+     "measured": "notes.md has 1 occurrence of 'linha 48' for _counter",
+     "result": "match"
+    },
+    {
+     "item": "residual line 49 for _counter",
+     "corrected_value": "none",
+     "measured": "0 occurrences of 'line 49' in result.json and 0 of 'linha 49' in notes.md",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "18152",
+     "measured": "disk 18152 bytes; crosscheck.json census_json_bytes 18152",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2246",
+     "measured": "disk 2246 bytes; crosscheck.json move_next_asm_bytes 2246",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json a2354f3fb3d2..., notes.md 6237e3ceb3af... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000880",
+   "token": "02000880",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "20300",
+     "measured": "disk 20300 bytes; crosscheck.json census_json_bytes 20300",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2316",
+     "measured": "disk 2316 bytes; crosscheck.json move_next_asm_bytes 2316",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 6258f92ca76a..., notes.md 84d281a43789... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020008ad",
+   "token": "020008ad",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "11773",
+     "measured": "disk 11773 bytes; crosscheck.json census_json_bytes 11773",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1349",
+     "measured": "disk 1349 bytes; crosscheck.json move_next_asm_bytes 1349",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 91fde05fb78d..., notes.md f47868a0e518... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020008b6",
+   "token": "020008b6",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "15606",
+     "measured": "disk 15606 bytes; crosscheck.json census_json_bytes 15606",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1889",
+     "measured": "disk 1889 bytes; crosscheck.json move_next_asm_bytes 1889",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 2a97c41cf058..., notes.md d7651c8ac79d... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020008bd",
+   "token": "020008bd",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "22723",
+     "measured": "disk 22723 bytes; crosscheck.json census_json_bytes 22723",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2744",
+     "measured": "disk 2744 bytes; crosscheck.json move_next_asm_bytes 2744",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 021486ebe9a4..., notes.md e622c32f3890... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020008ef",
+   "token": "020008ef",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "17390",
+     "measured": "disk 17390 bytes; crosscheck.json census_json_bytes 17390",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2204",
+     "measured": "disk 2204 bytes; crosscheck.json move_next_asm_bytes 2204",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 5c62e7a8e144..., notes.md 2b7ec34551d3... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000918",
+   "token": "02000918",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "16879",
+     "measured": "disk 16879 bytes; crosscheck.json census_json_bytes 16879",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1969",
+     "measured": "disk 1969 bytes; crosscheck.json move_next_asm_bytes 1969",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 81c008d25f6e..., notes.md a680894e4030... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "0200092a",
+   "token": "0200092a",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "12192",
+     "measured": "disk 12192 bytes; crosscheck.json census_json_bytes 12192",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1444",
+     "measured": "disk 1444 bytes; crosscheck.json move_next_asm_bytes 1444",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json f6b0d6aacaa7..., notes.md 35ce01740c5e... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "0200092b",
+   "token": "0200092b",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "65529",
+     "measured": "disk 65529 bytes; crosscheck.json census_json_bytes 65529",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "8479",
+     "measured": "disk 8479 bytes; crosscheck.json move_next_asm_bytes 8479",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 3494cab9828f..., notes.md 5e860ca3ab8f... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000940",
+   "token": "02000940",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "14875",
+     "measured": "disk 14875 bytes; crosscheck.json census_json_bytes 14875",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1681",
+     "measured": "disk 1681 bytes; crosscheck.json move_next_asm_bytes 1681",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json da4e4f70e4b3..., notes.md 5b35eb5a53f1... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "0200098b",
+   "token": "0200098b",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "12743",
+     "measured": "disk 12743 bytes; crosscheck.json census_json_bytes 12743",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1462",
+     "measured": "disk 1462 bytes; crosscheck.json move_next_asm_bytes 1462",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 88c36baf73ee..., notes.md a654451f8b22... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020009bb",
+   "token": "020009bb",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "22389",
+     "measured": "disk 22389 bytes; crosscheck.json census_json_bytes 22389",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "2744",
+     "measured": "disk 2744 bytes; crosscheck.json move_next_asm_bytes 2744",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 7e2d3fc07036..., notes.md 34b59c77bdea... — both equal the report",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020009bd",
+   "token": "020009bd",
+   "verdict": "accept",
+   "reason": "Correção sistemática de evidence_provenance bytes verificada: census.json e move-next.asm.txt conferem com o tamanho real em disco e com crosscheck.json; SHAs de result.json/notes.md conferem com o relatório de fix-up.",
+   "scope_notes": "Accept é só pela correção de bytes re-revisada aqui; o resto do contrato permanece como aceito na revisão original (review_sub-batch-3.json).",
+   "checks": [
+    {
+     "item": "evidence_provenance bytes census.json",
+     "corrected_value": "12532",
+     "measured": "disk 12532 bytes; crosscheck.json census_json_bytes 12532",
+     "result": "match"
+    },
+    {
+     "item": "evidence_provenance bytes move-next.asm.txt",
+     "corrected_value": "1406",
+     "measured": "disk 1406 bytes; crosscheck.json move_next_asm_bytes 1406",
+     "result": "match"
+    },
+    {
+     "item": "result.json / notes.md SHAs vs fix-up report",
+     "corrected_value": "SHAs listed in fixup_sub-batch-3.md",
+     "measured": "result.json 22587369537c..., notes.md a13ee2223cc7... — both equal the report",
+     "result": "match"
+    }
+   ]
+  }
+ ]
+}

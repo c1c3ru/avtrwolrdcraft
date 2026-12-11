@@ -1,0 +1,487 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+ },
+ "date": "2026-12-11",
+ "review": "independent-rereview-sub-batch-7",
+ "reviewer": "independent-rereview-sub-batch-7",
+ "scope": "Re-review of ONLY the corrected lines in sub-batch-7: (a) 020010c1 route sentence + tail-call hedge (T10 note, T11 note, T11 steps[0]/steps[1], divergences[0], notes.md item 2 + Divergências section) and (b) the .cs class-range end correction in 16 contracts (result.json evidence_provenance note + notes.md Cpp2IL item). 17 records: 1 route record for 020010c1 + 16 range records (020010c1's range is its own record, so the token appears twice with distinct scopes). Nothing else re-opened: 02001102 T7 wording ('store result to x21') was NOT corrected and is out of scope, as instructed. No GitHub write, no clone, no repo code executed, no contract/verdict/fix-up file modified.",
+ "method": "Independent re-measurement: capstone 5.0.7 linear decode of flow-census/020010c1.bin (SHA recomputed, matches census inspection.sha256) crossed with census flow.reachable_addresses and flow.instruction_edges; every owner .cs read directly by line number with brace-counting from the class declaration line (SHA recomputed vs evidence_provenance for all 16); corrected text read from result.json/notes.md and residual old phrasing searched; post-fix-up SHAs re-verified with sha256sum -c against fixup/shas_post_fixup_sub-batch-7.txt (all 60 match). One early false FAIL in my own script (reachable_addresses read at the wrong JSON level) was identified as a script bug, fixed, and re-run to 0 FAILs before verdicting. Script + log kept at batch-01/review/rereview_measure_sub-batch-7.py/.log.",
+ "note": "All 17 records accept. No new error was found in any corrected line. This re-review covers only the corrected lines; the rest of each contract stands as reviewed before. Nothing here authorizes any GitHub write, queue change, or done marking by itself; all contracts keep semantic_completion=false and parent T026 acceptance remains NOT MET (blocked by T022/T023/T024/T025).",
+ "verdicts": [
+  {
+   "child": "020010c1",
+   "verdict": "accept",
+   "reason": "Corrected route sentence is now exactly the measured route in all five corrected places (T10 note, T11 note, T11 steps[0]/steps[1], divergences[0], notes.md x2). Independent capstone 5.0.7 decode of the SHA-verified .bin plus the census edges confirm 0x2105fec -> fallthrough -> 0x2105ff0 (b #0x2106018, reachable) -> taken -> 0x2106018, the nine stubs 0x2105ff4-0x2106014 unreachable with no census edge entering them, and BL 0x1914dc0 at 0x2106088 as the last word of the window with the only ret in the window at 0x2105fcc. No residual wrong phrasing ('through nine', 'b-stub chain', 'tail-call', 'via os stubs') remains in result.json or notes.md. No new error found in any corrected line.",
+   "scope_notes": "Re-review of ONLY the corrected lines of 020010c1 (route sentence + tail-call hedge), per the original reject R1/R2. The rest of the contract stands as reviewed before (15 transitions, T10/T11 still UNKNOWN, semantic_completion=false). The .cs class-range correction for this same child (6-25 -> 6-41) is re-reviewed in its own separate record below; this record's accept does not depend on it. Accept here means this child may go to done on the corrected lines; it does not certify lifecycle, scheduler, or parent T026 acceptance (still NOT MET, blocked by T022/T023/T024/T025).",
+   "checks": [
+    {
+     "item": "T10 note route",
+     "corrected_value": "falls through to 0x2105ff0 — the single reachable b #0x2106018 stub — whose taken edge reaches the tail handler at 0x2106018-0x2106088; nine stubs 0x2105ff4-0x2106014 NOT census-reachable and not on this route",
+     "measured": "capstone 5.0.7 on flow-census/020010c1.bin (1320 bytes, SHA 17a8b64cb4b9... verified against census inspection.sha256): 0x2105fec = bl #0x1b88980, 0x2105ff0 = b #0x2106018; census flow.instruction_edges: {site 0x2105fec, target 0x2105ff0, kind fallthrough} and {site 0x2105ff0, target 0x2106018, kind taken}; 0x2105ff0 in census reachable_addresses (320/320), nine stubs not in it, zero edges entering any stub",
+     "result": "match"
+    },
+    {
+     "item": "T11 note route",
+     "corrected_value": "fall-through from helper calls 0x2105fd0-0x2105fec to 0x2105ff0 — single reachable b #0x2106018 stub — and its taken edge 0x2105ff0 -> 0x2106018; nine stubs NOT in census reachable set and not the route",
+     "measured": "Same disassembly + census edges as above; taken edges total 47/47 recount (362 instruction_edges: 314 fallthrough + 47 taken + 1 RET); linear decode 330 instructions vs 320 reachable, 10 extras = 9 stubs (0x2105ff4-0x2106014, all b #0x2106018) + 0x210605c (mov x19,x0), all excluded from reachable set",
+     "result": "match"
+    },
+    {
+     "item": "T11 steps[0] route",
+     "corrected_value": "0x2105fd0-0x2105fec -> fall-through -> 0x2105ff0 (b #0x2106018) -> taken -> 0x2106018; nine stubs unreachable duplicates, not the route",
+     "measured": "Census edges verbatim: 0x2105fec -> fallthrough -> 0x2105ff0; 0x2105ff0 -> taken -> 0x2106018; no edge with target in 0x2105ff4-0x2106014 or 0x210605c and no edge sourced from them",
+     "result": "match"
+    },
+    {
+     "item": "T11 note + steps[1] 'tail-call' hedge",
+     "corrected_value": "BL 0x1914dc0 at 0x2106088, the last word of the window; whether it returns is unknown (no ret follows it inside the window)",
+     "measured": "Capstone: last decoded instruction of the window is 0x2106088 bl #0x1914dc0 (exclusive stop 0x210608c); only ret in the whole 330-instruction window is at 0x2105fcc, outside the tail-handler region; no ret follows the BL inside the window",
+     "result": "match"
+    },
+    {
+     "item": "divergences[0] description",
+     "corrected_value": "reachable only via fall-through to 0x2105ff0 — single reachable b #0x2106018 stub — whose taken edge reaches 0x2106018; nine stubs NOT census-reachable (10 extra unreachable together with 0x210605c) and not on the route",
+     "measured": "Same census edges + reachable set as above; divergences evidence text (320/320, 47/47, 10 extras) matches my recount exactly",
+     "result": "match"
+    },
+    {
+     "item": "notes.md corrected passages (item 2 + Divergências section)",
+     "corrected_value": "fall-through to 0x2105ff0 — only reachable b #0x2106018 stub — taken edge to 0x2106018; 9 stubs unreachable, not part of the route",
+     "measured": "notes.md read directly: both passages state the measured route verbatim; item 1 (10 extras = 9 stubs + 0x210605c) unchanged and correct",
+     "result": "match"
+    },
+    {
+     "item": "residual wrong phrasing",
+     "corrected_value": "none",
+     "measured": "Case-insensitive search in 020010c1/result.json and notes.md: 'through nine' 0, 'b-stub chain' 0, 'tail-call' 0, 'via os stubs' 0, 'through nine consecutive' 0",
+     "result": "match"
+    },
+    {
+     "item": "files unchanged since fix-up",
+     "corrected_value": "result.json b7117a07947b... / notes.md 10d5d24d3748... / claim.json 76fa13f12346... (post-fix-up SHAs)",
+     "measured": "sha256sum -c ../fixup/shas_post_fixup_sub-batch-7.txt: all 60 SHAs (20 children x result.json/notes.md/claim.json) match; claim.json of 020010c1 unaltered",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000e84",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__1 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-40 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (HomeNewBadge.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__1 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__1 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-40 removed",
+     "measured": "String '6-40' occurs 0 times in 02000e84/result.json and 0 times in 02000e84/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000fba",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <PreviewControllerCoroutine>d__41 declared at line 73 closes at line 108 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 73-108 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 73-92 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 73-108",
+     "measured": "Owner .cs read directly (ScreenRecordingManager.cs, SHA matches evidence_provenance, bytes match provenance): line 73 = 'private sealed class <PreviewControllerCoroutine>d__41 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 73 returns to depth 0 at line 108; line 108 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <PreviewControllerCoroutine>d__41 nas linhas 73–108",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 73–108, matching the brace-count close at line 108",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 73-92 removed",
+     "measured": "String '73-92' occurs 0 times in 02000fba/result.json and 0 times in 02000fba/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000fbb",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Timer>d__34 declared at line 111 closes at line 147 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 111-147 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 111-131 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 111-147",
+     "measured": "Owner .cs read directly (ScreenRecordingManager.cs, SHA matches evidence_provenance, bytes match provenance): line 111 = 'private sealed class <Timer>d__34 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 111 returns to depth 0 at line 147; line 147 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Timer>d__34 nas linhas 111–147",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 111–147, matching the brace-count close at line 147",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 111-131 removed",
+     "measured": "String '111-131' occurs 0 times in 02000fbb/result.json and 0 times in 02000fbb/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02000fbc",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <WaitForRecordingToBeAvailableForPreview>d__40 declared at line 150 closes at line 186 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 150-186 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 150-170 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 150-186",
+     "measured": "Owner .cs read directly (ScreenRecordingManager.cs, SHA matches evidence_provenance, bytes match provenance): line 150 = 'private sealed class <WaitForRecordingToBeAvailableForPreview>d__40 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 150 returns to depth 0 at line 186; line 186 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <WaitForRecordingToBeAvailableForPreview>d__40 nas linhas 150–186",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 150–186, matching the brace-count close at line 186",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 150-170 removed",
+     "measured": "String '150-170' occurs 0 times in 02000fbc/result.json and 0 times in 02000fbc/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010b4",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__27 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldManager.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__27 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__27 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010b4/result.json and 0 times in 020010b4/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010b7",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <TryShowRefundPopup>d__3 declared at line 20 closes at line 55 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 20-55 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 20-39 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 20-55",
+     "measured": "Owner .cs read directly (WorldPackRefundPopupManager.cs, SHA matches evidence_provenance, bytes match provenance): line 20 = 'private sealed class <TryShowRefundPopup>d__3 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 20 returns to depth 0 at line 55; line 55 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <TryShowRefundPopup>d__3 nas linhas 20–55",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 20–55, matching the brace-count close at line 55",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 20-39 removed",
+     "measured": "String '20-39' occurs 0 times in 020010b7/result.json and 0 times in 020010b7/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010bc",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__5 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldTrain.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__5 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__5 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010bc/result.json and 0 times in 020010bc/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010be",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <SetTime>d__7 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldTrainStationClock.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <SetTime>d__7 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <SetTime>d__7 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010be/result.json and 0 times in 020010be/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010c1",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__6 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldBuildingRetroHuntNewBadge.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__6 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__6 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010c1/result.json and 0 times in 020010c1/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010c5",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__23 declared at line 23 closes at line 58 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 23-58 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 23-42 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 23-58",
+     "measured": "Owner .cs read directly (WorldBuilding.cs, SHA matches evidence_provenance, bytes match provenance): line 23 = 'private sealed class <Start>d__23 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 23 returns to depth 0 at line 58; line 58 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__23 nas linhas 23–58",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 23–58, matching the brace-count close at line 58",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 23-42 removed",
+     "measured": "String '23-42' occurs 0 times in 020010c5/result.json and 0 times in 020010c5/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010cb",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__3 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldBuildingNewBadge.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__3 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__3 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010cb/result.json and 0 times in 020010cb/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010ce",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__8 declared at line 6 closes at line 42 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-42 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-26 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-42",
+     "measured": "Owner .cs read directly (WorldBuildingNewShopDrop.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__8 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 42; line 42 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__8 nas linhas 6–42",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–42, matching the brace-count close at line 42",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-26 removed",
+     "measured": "String '6-26' occurs 0 times in 020010ce/result.json and 0 times in 020010ce/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010d0",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__8 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (WorldBuildingRemoteConfigView.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__8 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__8 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 020010d0/result.json and 0 times in 020010d0/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "020010d4",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__4 declared at line 6 closes at line 42 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-42 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-26 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-42",
+     "measured": "Owner .cs read directly (WorldBuildingStorageUnitIndicator.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <Start>d__4 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 42; line 42 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__4 nas linhas 6–42",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–42, matching the brace-count close at line 42",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-26 removed",
+     "measured": "String '6-26' occurs 0 times in 020010d4/result.json and 0 times in 020010d4/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02001102",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <Start>d__38 declared at line 88 closes at line 124 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 88-124 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 88-108 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 88-124",
+     "measured": "Owner .cs read directly (VehicleContent.cs, SHA matches evidence_provenance, bytes match provenance): line 88 = 'private sealed class <Start>d__38 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 88 returns to depth 0 at line 124; line 124 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <Start>d__38 nas linhas 88–124",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 88–124, matching the brace-count close at line 124",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 88-108 removed",
+     "measured": "String '88-108' occurs 0 times in 02001102/result.json and 0 times in 02001102/notes.md",
+     "result": "match"
+    }
+   ]
+  },
+  {
+   "child": "02001125",
+   "verdict": "accept",
+   "reason": ".cs class-range end correction verified by independent brace-count from the class declaration line: class <DisplayTime>d__2 declared at line 6 closes at line 41 (closing line is a lone tab + '}' followed by a blank line and an outer-class member), so the corrected range 6-41 is exact. The corrected range appears in both result.json evidence_provenance and notes.md, the old range 6-25 appears in neither, and the owner .cs SHA matches evidence_provenance. No new error found in the corrected lines.",
+   "scope_notes": "Range-only re-review: ONLY the corrected class-range end in result.json (evidence_provenance note) and notes.md (Cpp2IL item). Nothing else in this contract was re-opened; the rest stands as reviewed before (original verdict accept). Accept here means the range correction may go to done; it does not certify lifecycle or parent T026 acceptance.",
+   "checks": [
+    {
+     "item": "result.json evidence_provenance class range",
+     "corrected_value": "class lines 6-41",
+     "measured": "Owner .cs read directly (PhoneTime.cs, SHA matches evidence_provenance, bytes match provenance): line 6 = 'private sealed class <DisplayTime>d__2 : IEnumerator<Object>, IEnumerator, IDisposable'; brace-count from line 6 returns to depth 0 at line 41; line 41 is '\\t}' followed by a blank line, then an outer-class member",
+     "result": "match"
+    },
+    {
+     "item": "notes.md Cpp2IL item class range",
+     "corrected_value": "classe <DisplayTime>d__2 nas linhas 6–41",
+     "measured": "notes.md read directly: first 'linhas N–M' range is 6–41, matching the brace-count close at line 41",
+     "result": "match"
+    },
+    {
+     "item": "old range absent",
+     "corrected_value": "old range 6-25 removed",
+     "measured": "String '6-25' occurs 0 times in 02001125/result.json and 0 times in 02001125/notes.md",
+     "result": "match"
+    }
+   ]
+  }
+ ]
+}

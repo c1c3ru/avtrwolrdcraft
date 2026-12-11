@@ -1,0 +1,850 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256_note": "No rev-1919 tasks.json was read locally in this review; base head/revision come from the coordinator's task and from the contracts' own base records, which all agree (9491571f / 1919)."
+ },
+ "date": "2026-12-11",
+ "method": "Independent re-measurement: SHA-256 recomputed for every census .json/.bin, every owner .cs and every move-next.asm.txt cited in the 20 contracts, and against t026_proposed_tasks.json (batch==5 filter); independent AArch64 linear disassembly of all 20 .bin files with capstone 5.0.7 (system tool, not repo code); every census call/edge and every contract call/transition evidence_site checked against the fresh disassembly; every .cs line/range/factory citation checked against the real file; every dispatch re-read instruction by instruction; the flagged special claims re-derived (02000aa6/02000aa8 landing pads and null-yield state values, 02000aff +Inf/NaN guards instruction by instruction, 02000b1b/02000b24 jump-table bodies and yield-next chains traced through the shared fragments, 02000a66/02000ab4 texture-offset y-components compared). No GitHub write, no clone, no repo code executed, no queue or contract modified. Supporting scripts and raw outputs: review_sub-batch-5_check.py, review_sub-batch-5_check2.py, review_sub-batch-5_check3.py, review_sub-batch-5_check4.py, review_sub-batch-5_build_verdicts.py, review_sub-batch-5_raw.json, review_sub-batch-5_raw2.json, review_sub-batch-5_raw3.json.",
+ "recommendation": "Accept 16 children as scoped (02000aa6, 02000aa8, 02000aad, 02000ab4, 02000ab7, 02000ae2, 02000ae8, 02000afc, 02000afe, 02000aff, 02000b13, 02000b18, 02000b1b, 02000b1f, 02000b8d, 02000bc4). Return 4 children to their workers for the narrow fixes in their reasons (02000a66: y-component 'y=0' -> 'y preserved'; 02000a9c: T1 dispatch branch shape + evidence_sites; 02000b08: SDIV-by-zero 'would fault' -> 'returns 0'; 02000b24: T1 jump-table branch address 0x1f24e70 -> 0x1f24e64 + evidence_sites), then re-review only the corrected lines \u2014 no transition rework is needed for any of the four. Also fix the systematic label/count convention for taken edges and the minor locator notes listed in the scope_notes. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "review": "independent-review-t026-batch-01-sub-batch-5",
+ "reviewer": "independent-review-sub-batch-5",
+ "shared_checks": [
+  "SHA-256 of all 20 census .json files recomputed: 20/20 match t026_proposed_tasks.json (batch==5); all 20 .bin SHAs/bytes match their census .json inspection records and the spec byte counts.",
+  "Every SHA cited in each result.json evidence_provenance recomputed against the local file: all OK (census .json/.bin, owner .cs, move-next.asm.txt, t026_proposed_tasks.json 60d8cd7ae600...).",
+  "All 20 move-next.asm.txt files are byte-identical to the fresh capstone 5.0.7 disassembly (0 mnemonic/operand diffs across 3,062 instructions).",
+  "All 20 contracts state semantic_completion=false, review_gate NOT YET DONE, claim status 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; none presents the start function as certification of the coroutine.",
+  "All 20 class line ranges resolve declaration->closing '}' exactly in the owner .cs (no pilot-style off-by-one); all field line citations and factory lines resolve to the claimed content.",
+  "Systematic taken-edge label: every worker 'taken_edges_match_census' value equals census taken+RET (BR excluded for 02000b1b/02000b24); all census edges are matched, only the label/count convention differs from the pilot (strict taken). See scope_notes."
+ ],
+ "verdicts": [
+  {
+   "child": "02000a66",
+   "machine": "<Animate>d__2",
+   "verdict": "reject",
+   "reason": "One wrong cited fact, in two places. T2 step and the set_mainTextureOffset calls[] note both state the new texture offset is '(new x, y=0)'. The bytes say otherwise: after get_mainTextureOffset (0x1ef84d8) the code copies v0->v8 and v1->v9 (0x1ef84e0/0x1ef84e4), then fmul s0,s0,s1 (dt*0.5, 0x1ef84f4), fadd s0,s8,s0 (new x = old x + dt*0.5, 0x1ef84f8) and fadd s1,s9,s2 with s2=0.0 (0x1ef84fc) \u2014 so the y-component passed to set_mainTextureOffset (0x1ef8508) is s9, the old y from the getter return, preserved through +0.0. No instruction sets s1 to 0 (contrast 02000ab4, where fmov s1,wzr at 0x1f07094 makes 'y=0' correct). The IL2CPP vector convention here is one float per register (x->v0/s0, y->v1/s1), confirmed by the LeanTween.scale v0-v3 argument setup in 02000aad. Fix: 'new x = old x + dt*0.5, y preserved (old y)' in both places; nothing else needs rework.",
+   "scope_notes": "Rejection is narrow: correct the y-component claim in the T2 step and in the set_mainTextureOffset calls[] note. All other transitions, SHAs, counts and unknowns are verified; no transition needs rework.",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 41 instructions (every 4-byte word decoded), census reachable 41 all present, 0 disasm-only addresses; census calls 5 all reproduce (site+kind+target); contract calls[] 5 all reproduce (site+kind+target); worker's addresses/calls counts 41/41/5/5 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 41 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 9), ('<>2__current', 10), ('<>4__this', 11)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified instruction by instruction: ldr w21,[x0,#0x10] 0x1ef84a8, cmp #1 0x1ef84ac, b.hi 0x1ef8524; epilogue cmp w21,#2 0x1ef8524 + cset w0,lo 0x1ef8530, so MoveNext returns true iff entry state < 2 (unsigned).",
+    "PASS: state=-1 store (mov w9,#-1 0x1ef84bc, str 0x1ef84c0), null checks on <>4__this and _material (cbz 0x1ef84c4/0x1ef84cc -> helper 0x1b88980), get_mainTextureOffset 0x1ef84d8, get_deltaTime 0x1ef84e8, fmul dt*0.5 + fadd old-x (0x1ef84f4/0x1ef84f8), set_mainTextureOffset 0x1ef8508, Current=null str xzr,[x19,#0x18]! 0x1ef850c, state=1 stur 0x1ef8520.",
+    "FAIL: y-component of the set_mainTextureOffset argument is NOT 0 (see reason R1)."
+   ],
+   "measured": {
+    "disasm_instructions": 41,
+    "census_reachable": 41,
+    "disasm_only_addresses": 0,
+    "census_calls": 5,
+    "disassembly_calls": 5,
+    "contract_calls": 5,
+    "census_taken_edges_strict": 3,
+    "census_nonfallthrough_edges": 4,
+    "worker_claimed_taken_edges": "4/4",
+    "transitions": 4,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000a9c",
+   "machine": "<ChangeToNextAnimationAfterIdle>d__11",
+   "verdict": "reject",
+   "reason": "One wrong cited fact in the dispatch row. T1 step 2 claims 'cmp w21,#1; b.eq state-1 body; cbnz other -> return false', but the disassembly has a single 'b.hi #0x1f000e4' at 0x1effff0 after the cmp at 0x1efffec \u2014 there is no b.eq and no cbnz anywhere in the dispatch (states 0/1 both fall through to the shared body; any other state takes b.hi to the epilogue at 0x1f000e4, where cmp w21,#2 + cset w0,lo returns false). T1's evidence_sites are also wrong: ['0x1efffec','0x1efffb4'] \u2014 0x1efffb4 is the window-start prologue 'str d8,[sp,#-0x30]!', unrelated to dispatch, and the sites omit the state load (ldr w21,[x19,#0x10] at 0x1efffe8, cited in the step text itself) and the branch (b.hi at 0x1effff0). The transition RESULT (0/1 -> shared body, other -> false) is correct; only the mechanism description and pins are wrong. Fix: rewrite the step as 'cmp w21,#1; b.hi 0x1f000e4 (state>1 -> return false)' and set evidence_sites to ['0x1efffe8','0x1efffec','0x1effff0'].",
+   "scope_notes": "Rejection is narrow: correct the T1 step text and its evidence_sites. All other transitions (including the sdiv/msub pick logic, Spine calls and WaitForSeconds yield), SHAs, counts and unknowns are verified; no transition needs rework.",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 84 instructions (every 4-byte word decoded), census reachable 84 all present, 0 disasm-only addresses; census calls 10 all reproduce (site+kind+target); contract calls[] 10 all reproduce (site+kind+target); worker's addresses/calls counts 84/84/10/10 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 84 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: shared-body mechanics verified: Random.Range floats at 0x1f0000c, pick logic with sdiv/msub at 0x1f0006c/0x1f00070 ((pick+1)%length / (current+1)%length), SetAnimation 0x1f0007c, get_AnimationState 0x1f0008c, AddAnimation(track 0, idle, loop=1, delay=0.0) 0x1f000ac, WaitForSeconds alloc/.ctor 0x1f000bc/0x1f000cc, Current 0x1f000d0, state=1 stur w22 (w22=1 set 0x1f000a8) 0x1f000e0; epilogue cmp w21,#2 + cset lo returns true iff state < 2.",
+    "FAIL: T1 dispatch branch shape misstated and its evidence_sites are wrong (see reason R1)."
+   ],
+   "measured": {
+    "disasm_instructions": 84,
+    "census_reachable": 84,
+    "disasm_only_addresses": 0,
+    "census_calls": 10,
+    "disassembly_calls": 10,
+    "contract_calls": 10,
+    "census_taken_edges_strict": 11,
+    "census_nonfallthrough_edges": 12,
+    "worker_claimed_taken_edges": "12/12",
+    "transitions": 4,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000aa6",
+   "machine": "<SlideItems>d__7",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 240 instructions (every 4-byte word decoded), census reachable 233 all present, 7 disasm-only addresses; census calls 43 all reproduce (site+kind+target); contract calls[] 43 all reproduce (site+kind+target); worker's addresses/calls counts 233/233/43/43 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 240 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<PDPrefabs>5__2', 11), ('<i>5__3', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f0268c, cmp #1 b.eq 0x1f025e4, cbnz 0x1f02778. T2 null-yield resolved: mov w21,#1 0x1f025c0 before the TrySpawn call, tbnz 0x1f025c8, Current=null 0x1f025cc, state=1 stur w21 0x1f025dc.",
+    "PASS: landing pads verified: seven b stubs 0x1f027a8..0x1f027c0 (all b #0x1f027c4); handler body 0x1f027c4..0x1f02834 in census; disasm-only addresses are exactly the six stubs 0x1f027ac..0x1f027c0 plus 0x1f02808 (mov x21,x0) = 7, as the contract states; semantics NOT claimed (U5/U13).",
+    "PASS: T3 loop-back b #0x1f02620 at 0x1f02668; enumerator Dispose 0x1f0267c; counter reset 0x1f02680/0x1f02684. T4 WaitForSeconds(2.0) fmov 0x1f02748, state=2 stur w8 (w8=2 at 0x1f02768) 0x1f0276c; FocusOnXPosition 0x1f02734."
+   ],
+   "measured": {
+    "disasm_instructions": 240,
+    "census_reachable": 233,
+    "disasm_only_addresses": 7,
+    "census_calls": 43,
+    "disassembly_calls": 43,
+    "contract_calls": 43,
+    "census_taken_edges_strict": 29,
+    "census_nonfallthrough_edges": 30,
+    "worker_claimed_taken_edges": "30/30",
+    "transitions": 7,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000aa8",
+   "machine": "<SlideItems>d__9",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 301 instructions (every 4-byte word decoded), census reachable 282 all present, 19 disasm-only addresses; census calls 51 all reproduce (site+kind+target); contract calls[] 54 all reproduce (site+kind+target); worker's addresses/calls counts 282/282/51/51 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 301 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<PDPrefabs>5__2', 11), ('<i>5__3', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f031a8, cmp #1 b.eq 0x1f0319c, cbnz 0x1f03358. T3 null-yield RESOLVED and verified: mov w21,#1 0x1f03238 before the TrySpawn call, tbz w0,#0 0x1f03240 -> 0x1f0337c, Current=null str xzr,[x19,#0x18]! 0x1f0337c, write barrier, stur w21,[x19,#-8] 0x1f0338c (state=1).",
+    "PASS: landing pads verified: first handler b #0x1f03174 at 0x1f03170, cmp w1,#1 0x1f03174, calls 0x3f939e0/0x3f939f0/0x29c0b1c at 0x1f0317c/0x1f03184/0x1f03190; second region 0x1f033ac..0x1f03460 with b #0x1f033f0 stubs; 19 disasm-only addresses and 3 landing-pad calls absent from the census call list (51 census vs 54 disassembly) exactly as stated; semantics NOT claimed (U5/U13).",
+    "NOTE (minor): T7 stub range is written '0x1f033d8..0x1f033ec' but the seven stubs start at 0x1f033d4 (d4,d8,dc,e0,e4,e8,ec); the count 'seven' is correct, the range start is off by one instruction."
+   ],
+   "measured": {
+    "disasm_instructions": 301,
+    "census_reachable": 282,
+    "disasm_only_addresses": 19,
+    "census_calls": 51,
+    "disassembly_calls": 54,
+    "contract_calls": 54,
+    "census_taken_edges_strict": 37,
+    "census_nonfallthrough_edges": 38,
+    "worker_claimed_taken_edges": "38/38",
+    "transitions": 8,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000aad",
+   "machine": "<AnimateExplosion>d__9",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 225 instructions (every 4-byte word decoded), census reachable 225 all present, 0 disasm-only addresses; census calls 36 all reproduce (site+kind+target); contract calls[] 36 all reproduce (site+kind+target); worker's addresses/calls counts 225/225/36/36 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 225 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 32), ('<>2__current', 33), ('<>4__this', 34), ('<i>5__2', 35)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #1 0x1f03e8c, b.eq 0x1f03f3c, cbnz 0x1f0413c. T2: GetRandomNumberInRange(w0=1,w1=4) 0x1f03ec4, ToString 0x1f03ed4, Concat 0x1f03ef0, Play(s0=s1=1.0) 0x1f03f30, counter=0 0x1f03f34.",
+    "PASS: T3 iteration count re-derived: state-0 call runs iteration 1 (i=0); each state-1 resume increments i (add 0x1f03f4c), cmp #0x10 0x1f03f50, b.ge 0x1f03f58 -> return false; body runs for i=0..15 = 16 iterations, 17th resume (i==16) returns false, exactly as claimed.",
+    "PASS: T4 doubling fadd s11/s10/s9 at 0x1f03ff0/0x1f03ff4/0x1f03ff8, literal 0xb30054 ldr s8 0x1f04008 (value unknown, U10), LeanTween.scale 0x1f04024.",
+    "NOTE (minor): T1 says 'b.eq state-1 body at 0x1f03f44'; the branch target is 0x1f03f3c (ldr i) and 0x1f03f44 is the state=-1 store inside the body. Reword or cite the target."
+   ],
+   "measured": {
+    "disasm_instructions": 225,
+    "census_reachable": 225,
+    "disasm_only_addresses": 0,
+    "census_calls": 36,
+    "disassembly_calls": 36,
+    "contract_calls": 36,
+    "census_taken_edges_strict": 18,
+    "census_nonfallthrough_edges": 19,
+    "worker_claimed_taken_edges": "19/19",
+    "transitions": 6,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000ab4",
+   "machine": "<Movement>d__35",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 61 instructions (every 4-byte word decoded), census reachable 61 all present, 0 disasm-only addresses; census calls 7 all reproduce (site+kind+target); contract calls[] 7 all reproduce (site+kind+target); worker's addresses/calls counts 61/61/7/7 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 61 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<bgMaterial>5__2', 11), ('<xOffset>5__3', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified: cmp #1 0x1f06ff8, b.eq 0x1f0704c, cbnz 0x1f070bc. T3: fcsel sign select, deltaTime 0x1f07064, xOffset+=delta, set_mainTextureOffset 0x1f0709c with s1 explicitly zeroed by fmov s1,wzr at 0x1f07094 \u2014 the 'y=0' claim is CORRECT here (contrast 02000a66).",
+    "PASS: Current=null 0x1f070a0, state=1 stur 0x1f070b4, return true."
+   ],
+   "measured": {
+    "disasm_instructions": 61,
+    "census_reachable": 61,
+    "disasm_only_addresses": 0,
+    "census_calls": 7,
+    "disassembly_calls": 7,
+    "contract_calls": 7,
+    "census_taken_edges_strict": 9,
+    "census_nonfallthrough_edges": 10,
+    "worker_claimed_taken_edges": "10/10",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000ab7",
+   "machine": "<BlinkLight>d__20",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 137 instructions (every 4-byte word decoded), census reachable 137 all present, 0 disasm-only addresses; census calls 19 all reproduce (site+kind+target); contract calls[] 19 all reproduce (site+kind+target); worker's addresses/calls counts 137/137/19/19 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 137 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<buttonsState>5__2', 11)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f083b8, cmp #1 b.eq 0x1f08468, cbnz 0x1f08514. T2/T3/T4 next-states verified at the shared tail: w21=1 (0x1f08460, T2/T4) and w21=2 (0x1f084fc, T3), stored str w21,[x19,#0x10] 0x1f0850c.",
+    "PASS: T3 white color fmov s0-s3 #1.0 + w1=1,w2=1 at 0x1f08490-0x1f084ac, SetActive(false) 0x1f084d0 (w1=wzr); T4 color read (ldp s11,s8/s9,s10 + ldr w21) and SetActive(true) 0x1f08434."
+   ],
+   "measured": {
+    "disasm_instructions": 137,
+    "census_reachable": 137,
+    "disasm_only_addresses": 0,
+    "census_calls": 19,
+    "disassembly_calls": 19,
+    "contract_calls": 19,
+    "census_taken_edges_strict": 18,
+    "census_nonfallthrough_edges": 19,
+    "worker_claimed_taken_edges": "19/19",
+    "transitions": 6,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12"
+    ]
+   }
+  },
+  {
+   "child": "02000ae2",
+   "machine": "<Timer>d__25",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 62 instructions (every 4-byte word decoded), census reachable 62 all present, 0 disasm-only addresses; census calls 9 all reproduce (site+kind+target); contract calls[] 9 all reproduce (site+kind+target); worker's addresses/calls counts 62/62/9/9 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 62 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 29), ('<>2__current', 30), ('<>4__this', 31), ('<wait>5__2', 32)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified: cmp #1 0x1f13068, b.eq 0x1f130c0, cbnz 0x1f13118. T2: single WaitForSeconds(1.0) created once (fmov 1.0), stored +0x28, reused as Current 0x1f130f8. T3 verified: _isGameRunning +0x74 check (cbz -> return false 0x1f13118), _timeLeft-- (sub/str 0x1f130dc/0x1f130e0), OnTimeLeftChanged 0x1f130e4, cmp #0 + b.le 0x1f130f0 -> OnTimeUp 0x1f13114 then return false; else yield state=1 0x1f13108.",
+    "NOTE (minor): T1 says 'b.eq state-1 body at 0x1f130c4'; the branch target is 0x1f130c0 (mov #-1) and 0x1f130c4 is the state=-1 store inside the body."
+   ],
+   "measured": {
+    "disasm_instructions": 62,
+    "census_reachable": 62,
+    "disasm_only_addresses": 0,
+    "census_calls": 9,
+    "disassembly_calls": 9,
+    "contract_calls": 9,
+    "census_taken_edges_strict": 9,
+    "census_nonfallthrough_edges": 10,
+    "worker_claimed_taken_edges": "10/10",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000ae8",
+   "machine": "<UpdateTimer>d__12",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 87 instructions (every 4-byte word decoded), census reachable 87 all present, 0 disasm-only addresses; census calls 16 all reproduce (site+kind+target); contract calls[] 16 all reproduce (site+kind+target); worker's addresses/calls counts 87/87/16/16 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 87 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified: cmp #2 0x1f13e3c, b.hs 0x1f13f34 (state>=2 -> done). T2 verified: _isTimerRunning +0x48 check, get_Now 0x1f13e78, op_Subtraction 0x1f13e84, get_TotalSeconds 0x1f13eb0, fcmp d0,d1 (elapsed vs scvtf interval) 0x1f13ebc + b.le 0x1f13ec0, flag cleared (strb wzr +0x48) 0x1f13ec4 only when elapsed > interval; DisplayTime 0x1f13ef4; WaitForSeconds(1.0) 0x1f13f14, state=1 0x1f13f2c."
+   ],
+   "measured": {
+    "disasm_instructions": 87,
+    "census_reachable": 87,
+    "disasm_only_addresses": 0,
+    "census_calls": 16,
+    "disassembly_calls": 16,
+    "contract_calls": 16,
+    "census_taken_edges_strict": 9,
+    "census_nonfallthrough_edges": 10,
+    "worker_claimed_taken_edges": "10/10",
+    "transitions": 4,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000afc",
+   "machine": "<InstructionsAnimation>d__7",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 52 instructions (every 4-byte word decoded), census reachable 52 all present, 0 disasm-only addresses; census calls 7 all reproduce (site+kind+target); contract calls[] 7 all reproduce (site+kind+target); worker's addresses/calls counts 52/52/7/7 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 52 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified: cmp #1 0x1f19244, b.eq 0x1f1925c, cbnz 0x1f192d0. T3 toggle verified: get_activeSelf 0x1f1927c, mvn w8,w0 0x1f19280, and w1,w8,#1 0x1f19284, SetActive(!activeSelf) 0x1f19290; WaitForSeconds(1.0) 0x1f192b0, state=1 0x1f192c8.",
+    "NOTE (minor): T1 says 'b.eq state-1 body at 0x1f19264'; the branch target is 0x1f1925c (ldr <>4__this) and 0x1f19264 is the state=-1 store inside the body."
+   ],
+   "measured": {
+    "disasm_instructions": 52,
+    "census_reachable": 52,
+    "disasm_only_addresses": 0,
+    "census_calls": 7,
+    "disassembly_calls": 7,
+    "contract_calls": 7,
+    "census_taken_edges_strict": 7,
+    "census_nonfallthrough_edges": 8,
+    "worker_claimed_taken_edges": "8/8",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000afe",
+   "machine": "<CountdownToRace>d__62",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 336 instructions (every 4-byte word decoded), census reachable 336 all present, 0 disasm-only addresses; census calls 57 all reproduce (site+kind+target); contract calls[] 57 all reproduce (site+kind+target); worker's addresses/calls counts 336/336/57/57 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 336 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('onCountdownEnd', 11), ('<i>5__2', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f1c6d0, cmp #1 b.eq 0x1f1c7dc, cbnz 0x1f1c7d4. T2: count=3 (mov w8,#3 0x1f1c6bc). T3 verified: count-- (sub 0x1f1c7e8, str 0x1f1c7ec), cmp #0 0x1f1c7fc + b.le 0x1f1c9a0 -> finished branch; T4 state=1 stur w0 0x1f1c984; T5 state=2 stur w8 0x1f1ca4c.",
+    "PASS: cross-reference used by 02000b1b verified: 0x3da3d74 is UnityEngine.TextMesh.set_text in this child's census/result (two call sites)."
+   ],
+   "measured": {
+    "disasm_instructions": 336,
+    "census_reachable": 336,
+    "disasm_only_addresses": 0,
+    "census_calls": 57,
+    "disassembly_calls": 57,
+    "contract_calls": 57,
+    "census_taken_edges_strict": 48,
+    "census_nonfallthrough_edges": 49,
+    "worker_claimed_taken_edges": "49/49",
+    "transitions": 8,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12"
+    ]
+   }
+  },
+  {
+   "child": "02000aff",
+   "machine": "<PrintTickets>d__71",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 108 instructions (every 4-byte word decoded), census reachable 108 all present, 0 disasm-only addresses; census calls 12 all reproduce (site+kind+target); contract calls[] 12 all reproduce (site+kind+target); worker's addresses/calls counts 108/108/12/12 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 108 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 48), ('<>2__current', 49), ('<>4__this', 50), ('timer', 51), ('<i>5__2', 52)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #1 0x1f1cb04, b.eq 0x1f1cb20, cbnz 0x1f1cc3c. T4 loop head verified instruction by instruction: ldr s0 timer 0x1f1cb34, mov w9,#0x7f800000 (+Inf bits) 0x1f1cb38, fmov s1,#10.0, fmov s2,w9, fdiv timer/10 0x1f1cb44, fcvtzs 0x1f1cb48, fcmp vs +Inf 0x1f1cb4c, mov w10,#INT_MIN 0x1f1cb50, csel eq 0x1f1cb54, cmp i,count 0x1f1cb58, b.ge 0x1f1cb5c.",
+    "PASS: NaN/negative/+Inf semantics re-derived from AArch64 rules: NaN -> fcvtzs 0, fcmp unordered (EQ false) -> count 0 -> 0 iterations; negative -> negative count -> 0 iterations; timer/10 == +Inf -> count INT_MIN -> 0 iterations. All match the steps.",
+    "PASS: T5 yield verified: w20=1 set at 0x1f1cbf8, state=w20 stur 0x1f1cc34; return-false path mov w20,wzr 0x1f1cc3c.",
+    "NOTE (minor): T4's result sentence ('loop runs exactly trunc(timer/10) times for timer >= 10') is loose for timer=+Inf, where the count is INT_MIN and the loop runs 0 times; the steps document the +Inf rule correctly. Reword to 'for finite timer >= 10'."
+   ],
+   "measured": {
+    "disasm_instructions": 108,
+    "census_reachable": 108,
+    "disasm_only_addresses": 0,
+    "census_calls": 12,
+    "disassembly_calls": 12,
+    "contract_calls": 12,
+    "census_taken_edges_strict": 13,
+    "census_nonfallthrough_edges": 14,
+    "worker_claimed_taken_edges": "14/14",
+    "transitions": 7,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000b08",
+   "machine": "<SpawnTickets>d__51",
+   "verdict": "reject",
+   "reason": "One wrong ISA-semantics claim, in two places. T4 step 4 and temporal_boundaries.bounds both state 'division by zero would fault at the sdiv' / 'A zero _pointsPerTicket would fault at the sdiv'. AArch64 SDIV by zero does NOT fault: the architecture specifies SDIV with a zero divisor returns 0 with no exception, and the disassembly has no divisor zero-check before the sdiv at 0x1f1e688 (only the <>4__this null check cbz x22 at 0x1f1e67c). With _pointsPerTicket == 0 the count is therefore 0, the loop runs 0 iterations and MoveNext returns false cleanly (cmp w8,w9 0x1f1e68c, b.ge 0x1f1e76c) \u2014 the same outcome as a zero or negative score, not a fault. The 'assumed nonzero (not verified)' framing misstates the consequence. Fix: 'SDIV by zero returns 0 (AArch64, no fault), so a zero _pointsPerTicket yields count 0 and 0 iterations; the value is not verified (U12) but is safe'.",
+   "scope_notes": "Rejection is narrow: correct the division-by-zero claim in the T4 step and in temporal_boundaries.bounds. All other transitions, SHAs, counts and unknowns are verified; no transition needs rework.",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 102 instructions (every 4-byte word decoded), census reachable 102 all present, 0 disasm-only addresses; census calls 12 all reproduce (site+kind+target); contract calls[] 12 all reproduce (site+kind+target); worker's addresses/calls counts 102/102/12/12 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 102 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('score', 11), ('<i>5__2', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #1 0x1f1e64c, b.eq 0x1f1e668, cbnz 0x1f1e76c. T4 count check verified: sdiv w9,w9,w10 (score/_pointsPerTicket) 0x1f1e688, cmp w8,w9 0x1f1e68c, b.ge 0x1f1e76c; no divisor zero-check precedes the sdiv (only the <>4__this null check cbz x22 0x1f1e67c). T5 yield verified: w20=1 set 0x1f1e728, state=w20 stur 0x1f1e764.",
+    "FAIL: the division-by-zero claim is wrong (see reason R1)."
+   ],
+   "measured": {
+    "disasm_instructions": 102,
+    "census_reachable": 102,
+    "disasm_only_addresses": 0,
+    "census_calls": 12,
+    "disassembly_calls": 12,
+    "contract_calls": 12,
+    "census_taken_edges_strict": 13,
+    "census_nonfallthrough_edges": 14,
+    "worker_claimed_taken_edges": "14/14",
+    "transitions": 7,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000b13",
+   "machine": "<TurnOffDispenser>d__7",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 60 instructions (every 4-byte word decoded), census reachable 60 all present, 0 disasm-only addresses; census calls 7 all reproduce (site+kind+target); contract calls[] 7 all reproduce (site+kind+target); worker's addresses/calls counts 60/60/7/7 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 60 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('seconds', 10), ('<>4__this', 11)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #1 0x1f205c4, b.eq 0x1f20618, cbnz 0x1f20668. T2: WaitForSeconds(seconds) with s0 from field +0x20 (ldr s8 0x1f205dc), state=1 0x1f20610. T3 verified instruction by instruction: eor w8,w8,#1 ([this+0x90]) 0x1f20638 + strb, eor w9,w9,#1 (+0xa4) 0x1f2063c + strb, BLR x8 0x1f20650 (x8=[x10,#0x268], x1=[x10,#0x270]), BLR x9 0x1f20664 (x9=[x8,#0x278], x1=[x8,#0x280]); fall to return false 0x1f20668. Virtual targets honestly unknown (U12)."
+   ],
+   "measured": {
+    "disasm_instructions": 60,
+    "census_reachable": 60,
+    "disasm_only_addresses": 0,
+    "census_calls": 7,
+    "disassembly_calls": 7,
+    "contract_calls": 7,
+    "census_taken_edges_strict": 5,
+    "census_nonfallthrough_edges": 6,
+    "worker_claimed_taken_edges": "6/6",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U4",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000b18",
+   "machine": "<StartGameCorotine>d__24",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 325 instructions (every 4-byte word decoded), census reachable 325 all present, 0 disasm-only addresses; census calls 48 all reproduce (site+kind+target); contract calls[] 48 all reproduce (site+kind+target); worker's addresses/calls counts 325/325/48/48 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 325 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 23), ('<>2__current', 24), ('<>4__this', 25), ('songIndex', 26), ('<>8__1', 27), ('<i>5__2', 28)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f21b84, cmp #1 b.eq 0x1f21bc0, cbnz 0x1f21bb8. T5 verified: state=1 (mov w0,#1 0x1f21e54, stur 0x1f21e58) on the note-interval wait; final wait WaitForSeconds(5.0) fmov 0x1f21e70, state=2 (mov w8,#2 0x1f21e90, stur 0x1f21e94).",
+    "PASS: T4 static-delegate invoke via BLR 0x1f21bb4, return false 0x1f21bb8; T2/T3 unnamed-call sites and delay computation sites exist as cited (spot-checked)."
+   ],
+   "measured": {
+    "disasm_instructions": 325,
+    "census_reachable": 325,
+    "disasm_only_addresses": 0,
+    "census_calls": 48,
+    "disassembly_calls": 48,
+    "contract_calls": 48,
+    "census_taken_edges_strict": 33,
+    "census_nonfallthrough_edges": 34,
+    "worker_claimed_taken_edges": "34/34",
+    "transitions": 7,
+    "unknowns": [
+     "U1",
+     "U2",
+     "U3",
+     "U4",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000b1b",
+   "machine": "<CountdownToGame>d__23",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 141 instructions (every 4-byte word decoded), census reachable 37 all present, 104 disasm-only addresses; census calls 5 all reproduce (site+kind+target); contract calls[] 23 all reproduce (site+kind+target); worker's addresses/calls counts 37/37/5/5 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 141 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 20), ('<>2__current', 21), ('<>4__this', 22)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12', 'U13', 'U14'].",
+    "PASS: jump-table dispatch verified: cmp #4 0x1f22e9c, b.hi 0x1f2305c, table at 0xb55a59 (adrp 0xb55000 + 0xa59), base adr x10,#0x1f22ec0, ldrb + add lsl #2, br x10 0x1f22ebc. Census stops at the br (37/141).",
+    "PASS: all five bodies in layout order verified with next-states: body0 0x1f22ec0 -> inline stur w0=1 0x1f22f1c (next 1); body1 0x1f22f24 -> mov w8,#2 0x1f22f7c -> shared tail 0x1f23040 (next 2); body2 0x1f22f84 -> mov w8,#3 0x1f22fdc -> tail (next 3); body3 0x1f22fe4 -> mov w8,#4 0x1f2303c -> tail (next 4); body4 0x1f2304c -> local call 0x1f23058, fall to return false 0x1f2305c.",
+    "PASS: set_text cross-reference verified (0x3da3d74 = UnityEngine.TextMesh.set_text in 02000afe); the four bodies use distinct string GOT slots (0x41ad000+0xad8/+0xae0, 0x41b0000+0xa50, 0x41ac000+0xc98), matching the four lazy-init BLs in the prologue. State->body mapping remains layout-order + yield-chain only (table bytes unread, U12) \u2014 honestly recorded."
+   ],
+   "measured": {
+    "disasm_instructions": 141,
+    "census_reachable": 37,
+    "disasm_only_addresses": 104,
+    "census_calls": 5,
+    "disassembly_calls": 23,
+    "contract_calls": 23,
+    "census_taken_edges_strict": 2,
+    "census_nonfallthrough_edges": 4,
+    "worker_claimed_taken_edges": "3/3",
+    "transitions": 8,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12",
+     "U13",
+     "U14"
+    ]
+   }
+  },
+  {
+   "child": "02000b1f",
+   "machine": "<RandomLightsCoroutine>d__8",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 159 instructions (every 4-byte word decoded), census reachable 159 all present, 0 disasm-only addresses; census calls 21 all reproduce (site+kind+target); contract calls[] 21 all reproduce (site+kind+target); worker's addresses/calls counts 159/159/21/21 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 159 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 22), ('<>2__current', 23), ('<>4__this', 24), ('<randomIndex>5__2', 25), ('<secretIndex>5__3', 26)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13'].",
+    "PASS: dispatch verified: cmp #2 b.eq 0x1f23a44, cmp #1 b.eq 0x1f23aa8, cbnz 0x1f23c2c. T5 random branch verified: count load, sub w1,w8,#1, Random.Range(0, count-1) int 0x1f23ba0, store randomIndex 0x1f23ba4, SetActive(true) 0x1f23bd4, next state 1 (mov w21,#1) 0x1f23bd0; bounds helper bl 0x1b88988 at 0x1f23c44 reached via b.hs 0x1f23a64/0x1f23b0c."
+   ],
+   "measured": {
+    "disasm_instructions": 159,
+    "census_reachable": 159,
+    "disasm_only_addresses": 0,
+    "census_calls": 21,
+    "disassembly_calls": 21,
+    "contract_calls": 21,
+    "census_taken_edges_strict": 26,
+    "census_nonfallthrough_edges": 27,
+    "worker_claimed_taken_edges": "27/27",
+    "transitions": 7,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13"
+    ]
+   }
+  },
+  {
+   "child": "02000b24",
+   "machine": "<PlayLightsSequence>d__19",
+   "verdict": "reject",
+   "reason": "One wrong cited address in the dispatch row. T1 step claims 'br x10 at 0x1f24e70', and T1's evidence_sites list 0x1f24e70 as the branch site \u2014 but the disassembly has 'br x10' at 0x1f24e64 (after add x10,x10,x11,lsl #2 at 0x1f24e60); 0x1f24e70 is 'adrp x21, #0x44fa000', the first instruction of body 0's lazy-init guard. T1's evidence_sites also omit the dispatch sequence itself (adrp 0x1f24e50, add 0x1f24e54, adr 0x1f24e58, ldrb 0x1f24e5c, add 0x1f24e60, br 0x1f24e64). The table address (0xb55a5e), base (0x1f24e68), guard (cmp #0xa, b.hi 0x1f24ef0) and the traced yield chain are all correct. Fix: 'br x10 at 0x1f24e64' and set T1 evidence_sites to include the dispatch sequence.",
+   "scope_notes": "Rejection is narrow: correct the br address in the T1 step and its evidence_sites. All other transitions (including the fragment-traced yield chain), SHAs, counts and unknowns are verified; no transition needs rework.",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 437 instructions (every 4-byte word decoded), census reachable 28 all present, 409 disasm-only addresses; census calls 1 all reproduce (site+kind+target); contract calls[] 30 all reproduce (site+kind+target); worker's addresses/calls counts 28/28/1/1 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 437 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<i>5__2', 11), ('<j>5__3', 12)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14'].",
+    "PASS: jump-table dispatch verified except for one wrong cited address (see reason R1): cmp #0xa 0x1f24e44, b.hi 0x1f24ef0, table at 0xb55a5e (adrp 0xb55000 + 0xa5e), base adr x10,#0x1f24e68, ldrb + add lsl #2, br x10 at 0x1f24e64 (NOT 0x1f24e70 as the contract states). Census stops at the br (28/437).",
+    "PASS: yield next-states re-traced through the shared fragments: WaitForSeconds(literal 0xb2ff08) -> next 2 (0x1f24f68) and next 4 (0x1f2502c); WaitForSeconds(0.5) fmov -> next 6 (0x1f25394); null yields next 1 (0x1f25288), 3 (0x1f252d8), 5 (0x1f253ac), 7 (0x1f253c8, after bounds helper), 8 (0x1f25420), 9 (0x1f25478), 10 (fall-through mov w8,#0xa 0x1f254c4). Shared tail mov w0,#1 + str w8,[x19,#0x10] at 0x1f254c8/0x1f254cc. The traced chain 0 -> 1 <-> 2 -> 3 <-> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 1 matches the fragment graph under the layout-order mapping (U12).",
+    "PASS: bounds helper bl 0x1b88988 0x1f253b4 falls through to the yield-next-7 fragment; whether it returns or throws is honestly unknown (U1/U14). Null-helper block bl 0x1b88980 at 0x1f254e0 is the last window instruction.",
+    "FAIL: T1 cites the jump-table branch at the wrong address (see reason R1).",
+    "NOTE (minor): the contract's memory section says 'one body using stur at 0x1f250d4' \u2014 0x1f250d4 is the body start (mov x21,x19); the stur itself is at 0x1f250e8 (stur w9,[x21,#-0x18], state=-1 at object+0x10). The phrase 'increments the outer counter via a stur state=-1 store shape' is garbled: the counter is incremented by add/str (0x1f250e0/0x1f250ec) and the state by the stur.",
+    "NOTE (minor): T2 omits the flag-guard branch in the prologue (ldrb 0x1f24ea0, cbnz 0x1f25220 0x1f24ea4) that can skip the full-list loop; the result (yields null to state 1) holds on both paths."
+   ],
+   "measured": {
+    "disasm_instructions": 437,
+    "census_reachable": 28,
+    "disasm_only_addresses": 409,
+    "census_calls": 1,
+    "disassembly_calls": 30,
+    "contract_calls": 30,
+    "census_taken_edges_strict": 3,
+    "census_nonfallthrough_edges": 5,
+    "worker_claimed_taken_edges": "4/4",
+    "transitions": 6,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U10",
+     "U11",
+     "U12",
+     "U13",
+     "U14"
+    ]
+   }
+  },
+  {
+   "child": "02000b8d",
+   "machine": "<WaitForSpineBgAnimation>d__5",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 45 instructions (every 4-byte word decoded), census reachable 45 all present, 0 disasm-only addresses; census calls 6 all reproduce (site+kind+target); contract calls[] 6 all reproduce (site+kind+target); worker's addresses/calls counts 45/45/6/6 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 45 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11'].",
+    "PASS: dispatch verified: cmp #1 0x1f4758c, b.eq 0x1f475dc, cbnz 0x1f475fc. T2: WaitForSeconds(3.0) fmov 0x1f475a8/0x1f475bc, state=1 (direct str w0 0x1f475d4, w0=1). T3: trigger call 0x1f475f8, fall to return false 0x1f475fc."
+   ],
+   "measured": {
+    "disasm_instructions": 45,
+    "census_reachable": 45,
+    "disasm_only_addresses": 0,
+    "census_calls": 6,
+    "disassembly_calls": 6,
+    "contract_calls": 6,
+    "census_taken_edges_strict": 6,
+    "census_nonfallthrough_edges": 7,
+    "worker_claimed_taken_edges": "7/7",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11"
+    ]
+   }
+  },
+  {
+   "child": "02000bc4",
+   "machine": "<PlayParticles>d__6",
+   "verdict": "accept",
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete for the recut; parent acceptance stated as NOT MET where applicable.",
+   "scope_notes": "Accept is for the scoped local conditioned contract only (semantic_completion=false), not for lifecycle certification. Systematic (all 20, not rejects): (1) 'taken_edges_match_census' counts taken+RET in every child (e.g. 02000a66 4/4 vs strict-taken 3/3; 02000a9c 12/12 vs 11/11; 02000aa6 30/30 vs 29/29; 02000b1b 3/3 vs 2/2 and 02000b24 4/4 vs 3/3, where the census also has a BR edge the count excludes). The pilot convention counts strict taken and names the RET separately. Every census edge IS matched \u2014 the label/count convention differs, so relabel it (e.g. 'non-fallthrough edges (taken+RET)') or use strict taken counts (a66 3/3, a9c 11/11, aa6 29/29, aa8 37/37, aad 18/18, ab4 9/9, ab7 18/18, ae2 9/9, ae8 9/9, afc 7/7, afe 48/48, aff 13/13, b08 13/13, b13 5/5, b18 33/33, b1b 2/2, b1f 26/26, b24 3/3, b8d 6/6, bc4 6/6). (2) Step-cited addresses missing from evidence_sites in many transitions (e.g. state=-1 stores, WaitForSeconds alloc sites, yield-tail sites) \u2014 every such address was verified real and correctly described; add them to evidence_sites on the next edit. (3) No child marks anything done: all claim.json files read 'contract_complete_for_scope; awaiting independent review before done', all result.json files have semantic_completion=false and review_gate 'NOT YET DONE'. (4) All 20 contracts record the T024/T025 dependency unknowns (U9 or equivalent) and the global-coverage unknown (U11).",
+   "checks": [
+    "PASS: SHAs recomputed \u2014 census .json True, .bin vs census True, .bin bytes vs spec True; owner .cs SHA/bytes vs evidence_provenance OK; move-next.asm.txt SHA/bytes vs provenance OK; t026_proposed_tasks.json SHA vs provenance OK; base main_head 9491571f, queue_revision 1919, state pending, deps T022-T025; identity (machine/owner/type_definition_index/type_token) matches spec batch==5, disposition required_historical_169.",
+    "PASS: independent capstone 5.0.7 linear disassembly of the .bin: 78 instructions (every 4-byte word decoded), census reachable 78 all present, 0 disasm-only addresses; census calls 13 all reproduce (site+kind+target); contract calls[] 13 all reproduce (site+kind+target); worker's addresses/calls counts 78/78/13/13 confirmed.",
+    "PASS: move-next.asm.txt is byte-identical to the fresh capstone disassembly: 78 lines parsed, 0 mnemonic/operand diffs, 0 extra addresses.",
+    "PASS: .cs field line citations re-checked against the real file: [('<>1__state', 8), ('<>2__current', 9), ('<>4__this', 10), ('<emission>5__2', 11)]; class line range resolves declaration->closing '}' exactly; factory line resolves to the [IteratorStateMachine] declaration.",
+    "PASS: every transition evidence_site is in the fresh disassembly (checked in review step 1); dispatch shape re-verified instruction by instruction (see manual checks).",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; semantic_completion=false; review_gate NOT YET DONE; unknowns include the T024/T025 dependency unknown (U9) and global coverage (U11): ['U1', 'U3', 'U5', 'U6', 'U7', 'U8', 'U9', 'U11', 'U12'].",
+    "PASS: dispatch verified: cmp #1 0x1f59d84, b.eq 0x1f59e3c, cbnz 0x1f59e54. T2: emission on (set_enabled w1=1 0x1f59dd4), WaitUntil .ctor 0x1f59e20 with predicate object A, Current=B 0x1f59e24, state=1 (stur w20 0x1f59e34, w20=1); predicate identity honestly unknown (U12). T3: emission off (set_enabled w1=0 0x1f59e50), return false 0x1f59e54."
+   ],
+   "measured": {
+    "disasm_instructions": 78,
+    "census_reachable": 78,
+    "disasm_only_addresses": 0,
+    "census_calls": 13,
+    "disassembly_calls": 13,
+    "contract_calls": 13,
+    "census_taken_edges_strict": 6,
+    "census_nonfallthrough_edges": 7,
+    "worker_claimed_taken_edges": "7/7",
+    "transitions": 5,
+    "unknowns": [
+     "U1",
+     "U3",
+     "U5",
+     "U6",
+     "U7",
+     "U8",
+     "U9",
+     "U11",
+     "U12"
+    ]
+   }
+  }
+ ]
+}

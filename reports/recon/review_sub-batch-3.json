@@ -1,0 +1,344 @@
+{
+ "review": "independent-review-sub-batch-3",
+ "reviewer": "independent-review-sub-batch-3",
+ "date": "2026-12-11",
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+ },
+ "method": "Independent re-measurement: SHA-256 recomputed for census.bin, census.json, move-next.asm.txt and the owner .cs of all 20 children and checked against claim.json evidence_shas, crosscheck.json, result.json evidence_provenance and the spec (t026_proposed_tasks.json batch 3); independent AArch64 disassembly of all 20 .bin files with capstone 5.0.7 (system tool, not repo code) with recounts of instructions, calls (BL/BLR sites and targets), taken edges and address sets against the census; move-next.asm.txt compared line-for-line with the capstone output; every address cited anywhere in each result.json that falls inside the MoveNext window checked against the independent disassembly; every .cs line citation checked for range and (for fields[]) exact content; result.json calls[] target metadata (parameter_count, method_definition_index, token, vaddr, image, declaring_type) compared field-by-field against the census metadata_targets; transition notes spot-checked for mnemonic/site consistency (remaining flags were range/parenthetical citation artifacts, verified by reading the notes); flagged items re-derived by hand (TryCancelTween 5-register shape in both windows, SoundManager.Play 9-register setup, LeanTween.move v-register setup, 0200092b 30 dead instructions, 0200095e 4 landing-pad stubs + T9 region, 020009c3 StartCoroutine call shape). No GitHub write, no clone, no repo code executed, no queue or contract modified.",
+ "shared_checks": [
+  "SHAs: all 80 recomputed file SHAs (20 census.bin + 20 census.json + 20 move-next.asm.txt + 20 owner .cs) match claim.json, crosscheck.json, result.json evidence_provenance and (for census.json) the spec; tasks_rev1919.json SHA 860d3e96b154... matches the provenance citation and its revision field is 1919; census inspection SHA equals the .bin SHA in all 20.",
+  "Spec/queue: all 20 children agree with t026_proposed_tasks.json batch 3 (owner, machine, type_definition_index, type_token, disposition required_historical_169, dependencies T022/T023/T024/T025) and with tasks_rev1919.json (pending, attempts=[], lease=null, review=null); all 20 result.json base records read main_head 9491571f, queue_revision 1919.",
+  "Disassembly: move-next.asm.txt is identical to the independent capstone 5.0.7 output for all 20 children (0 diffs); instruction counts, call sets (site/kind/target) and taken-edge pair sets recount-match the census for 18 children; the 2 exceptions are the registered dead-code extras (0200092b: 308 vs 278; 0200095e: 156 vs 152), both accurately described in their D1.",
+  "All 20 contracts state semantic_completion=false, claim status 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false, review_gate NOT YET DONE; unknowns U1-U11 are explicit and complete in all 20, including the T024/T025 dependency unknowns; parent acceptance is stated as NOT MET where applicable.",
+  "Every in-window address cited anywhere in any result.json exists in the independent disassembly (sweep over all 20 contracts, 0 misses); every .cs line citation is in range; fields[] line contents match the owner .cs exactly except 020009c3 _counter."
+ ],
+ "divergences_workers_missed": [
+  "Systematic, all 20 children: evidence_provenance 'bytes' fields are wrong for census.json (listed with the .bin window byte count, e.g. 1240 instead of the actual 71562-byte file) and, in 020007e4/020007e5/020007f5/02000802, for move-next.asm.txt (listed as insn_count x 10, e.g. 3100 instead of 8596). All SHAs are correct and crosscheck.json records the true file sizes, so this is recorded as a shared fixable metadata defect, not a reject ground alone.",
+  "Systematic, 4 children (020007e4, 020007e5, 020007f5, 02000802): calls[] target metadata (method_definition_index, and in 020007e4 also parameter_count for 4 calls) was resolved from an unsourced, census-contradicting source. The census values are internally coherent (method_definition_index = token rid - 1 + per-image offset: 85080 for every UnityEngine.CoreModule method, 0 for Assembly-CSharp; verified against the pilot's t026_condition.json convention); the result.json values are not (e.g. get_position/set_position differ by 7 while their rids differ by 1). Token, name, vaddr, image and (except 020007e4's 4 calls) parameter_count agree, so method identity is established everywhere; only the index/count fields are wrong, and they appear only in calls[] (no prose claim depends on them). Fix: copy the census metadata_targets values.",
+  "020008ca: one further calls[] metadata error of the same kind (get_mousePosition image UnityEngine.CoreModule.dll vs the census's UnityEngine.InputLegacyModule.dll)."
+ ],
+ "recommendation": "Accept 12 children as scoped (02000880, 020008ad, 020008b6, 020008bd, 020008ef, 02000918, 0200092a, 0200092b, 02000940, 0200098b, 020009bb, 020009bd), each with the shared evidence_provenance bytes fix on the next edit. Return 8 children to their workers for the narrow fixes listed in their reasons (020007e4: calls[] target metadata alignment incl. TryCancelTween parameter_count 5 -> 4; 020007e5: D1 premise correction + index alignment; 020007f5 and 02000802: index alignment; 02000858: 2 state=-1 store citations to the str sites; 020008ca: get_mousePosition image; 0200095e: fifth init-call site 0x1e8afe4 -> 0x1e8afec; 020009c3: _counter line 49 -> 48 in two places), then re-review only the corrected lines. The verified D1s stand: 0200092b's 30 dead instructions and 0200095e's 4 landing-pad stubs are accurate, and the LeanTween.move register puzzle, the SoundManager.Play 9-slots-vs-7-parameters tension and the 020009c3 StartCoroutine self-restart reading are all honestly carried as unknowns/interpretations, not proofs. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "verdicts": [
+  {
+   "child": "020007e4",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020007e4/census.bin: 310 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 310; calls 52/52 and taken edges 37 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 13 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: calls[] TryCancelTween (site 0x1e15a9c, token 0x06005838, vaddr 0x2082868) records parameter_count 5, but this child's own census metadata_targets records 4 for the same token, and this child's own crosscheck.json census_calls records 4. No divergence is registered. The five argument registers (x0,x1,w2,w3,x4 at 0x1e15a88-0x1e15a9c) are measured and real, but the metadata field must say 4.",
+    "FAIL: calls[] target metadata contradicts the pinned census on method_definition_index for 20 of 21 resolved calls (e.g. PreParking 12336 vs census 12335, TryCancelTween 22616 vs 22583, get_transform 86998 vs 86846, get_position 88109 vs 87245, move 579 vs 578, .ctor 25154 vs 101079) and on parameter_count for 4 calls (PreParking 3 vs 1, LockEventSystemToCurrentCShape 2 vs 0, PostParking 2 vs 1, TryCancelTween 5 vs 4). The census values are internally coherent (index = rid-1 + per-image offset, e.g. UnityEngine.CoreModule offset 85080 for every method); the result.json values are not (get_position/set_position differ by 7 while their rids differ by 1). No source for the result.json values is cited in evidence_provenance and no divergence is registered. Token, name, vaddr and image agree everywhere, so method identity is established; only the index/count fields are wrong.",
+    "PASS: LeanTween.move v-register setup verified (v0=v8, v1=v9, v2=v10 at 0x1e15ad4-0x1e15adc, BL 0x1c77f90 at 0x1e15ae4); the parameter binding is honestly recorded as unmodeled (U4/U10)."
+   ],
+   "reason": "Unregistered contradictions between result.json calls[] target metadata and the SHA-pinned census: TryCancelTween parameter_count 5 vs census 4 (its own crosscheck.json agrees with the census), plus PreParking/LockEventSystemToCurrentCShape/PostParking parameter_counts and ~20 method_definition_index values that contradict the census and are internally incoherent (get_position/set_position differ by 7 for rids differing by 1). The five TryCancelTween argument registers are measured and real; the error is presenting the register count as the metadata parameter_count and resolving the target metadata from an unsourced, census-contradicting source.",
+   "scope_notes": "Rejection is narrow and mechanical: align calls[] target metadata (parameter_count and method_definition_index) to the census metadata_targets, and record the 5-register TryCancelTween call shape as an open metadata-vs-codegen question (a divergence entry, as 020007e5 attempted). No transition, unknown or disassembly needs rework; method identity (token/vaddr/name) is verified throughout."
+  },
+  {
+   "child": "020007e5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020007e5/census.bin: 220 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 220; calls 38/38 and taken edges 25 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 13 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: D1's premise is false. D1 states 'the 020007e4 census records parameter_count 5 for it' and 'The two census files disagree'. Both census.json files record parameter_count 4 for TryCancelTween (token 0x06005838, vaddr 0x2082868, method_definition_index 22583) in their metadata_targets. The value 5 appears only in the 020007e4 result.json calls[] (which itself contradicts its own census and crosscheck). The D1's measured facts are correct (five argument registers x0/x1/w2/w3/x4 set before BL 0x2082868 in both windows: 0x1e15eac-0x1e15ec0 here, 0x1e15a88-0x1e15a9c in 020007e4), but the attribution is wrong.",
+    "FAIL: calls[] target metadata contradicts the pinned census on method_definition_index for 14 of 16 resolved calls (e.g. PreLeaving 12338 vs census 12337, TryCancelTween 22616 vs 22583, get_transform 86998 vs 86846, move 579 vs 578, .ctor 14073 vs 37309). Same unsourced, incoherent resolution as 020007e4; no divergence registered. Token, name, vaddr and image agree; method identity is established.",
+    "PASS: LeanTween.move v-register setup verified (v0=v9, v1=v8, v2=v10 at 0x1e15ef8-0x1e15f00, BL 0x1c77f90 at 0x1e15f08); the v-register binding and the extra x2=xzr before PreLeaving/PostLeaving (census parameter_count 1) are honestly recorded as unknown (U4/U10)."
+   ],
+   "reason": "D1 misattributes the sibling's parameter_count 5 to the sibling census: both censuses record 4 for token 0x06005838; the 5 lives only in the 020007e4 result.json. The two census files agree, contrary to what D1 states. Additionally, this contract's calls[] method_definition_index values contradict the pinned census for 14 calls (same unsourced resolution as 020007e4).",
+   "scope_notes": "Rejection is narrow: correct D1 to state that the 5 appears in the 020007e4 result.json (not its census), that both censuses agree on 4, and that the open question is 5 argument registers vs metadata 4; and align calls[] method_definition_index values to the census metadata_targets. No transition or disassembly rework needed."
+  },
+  {
+   "child": "020007f5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020007f5/census.bin: 71 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 71; calls 10/10 and taken edges 12 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: calls[] target metadata contradicts the pinned census on method_definition_index for all 6 resolved calls (op_Inequality 87163 vs census 87071, get_transform 86998 vs 86846, get_position 88109 vs 87245, EvaluateYPosition 22272 vs 22207, set_position 88102 vs 87246). Same unsourced, census-contradicting resolution as 020007e4/020007e5; no divergence registered. Token, name, vaddr, image and parameter_count agree; method identity is established."
+   ],
+   "reason": "calls[] method_definition_index values contradict the SHA-pinned census for all 6 resolved calls (e.g. get_transform 86998 vs 86846, EvaluateYPosition 22272 vs 22207), with no divergence registered and no cited alternative source. The census values are internally coherent (index = rid-1 + per-image offset); the result.json values are not.",
+   "scope_notes": "Rejection is narrow and mechanical: align the 6 method_definition_index values to the census metadata_targets. No transition, unknown or disassembly rework needed; method identity (token/vaddr/name) is verified."
+  },
+  {
+   "child": "02000802",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 02000802/census.bin: 157 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 157; calls 23/23 and taken edges 19 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 11 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: calls[] target metadata contradicts the pinned census on method_definition_index for 7 of 8 resolved calls (DestroyGeneric 22611 vs 22578, Spawn 28158 vs 28157, op_Inequality 87163 vs 87071, PlayVanishEffect 22603 vs 22570, IsNullOrWhiteSpace 689 vs 37109, Play 4292 vs 4299, Invoke 88278 vs 87502). Same unsourced, census-contradicting resolution as 020007e4/020007e5/020007f5; no divergence registered. Token, name, vaddr, image and parameter_count agree; method identity is established.",
+    "PASS: SoundManager.Play 9-slots-vs-7-parameters re-checked: the 9 registers are really written immediately before BL 0x1caea7c at 0x1e259b0 (x0 ldr at 0x1e25988, x1 ldr at 0x1e25990, s0/s1 fmov 1.0f at 0x1e25994/0x1e25998, w2-w5 mov 0 at 0x1e2599c-0x1e259a8, x6 mov 0 at 0x1e259ac); census metadata_targets confirm parameter_count 7 for Play (token 0x060010cc, method_definition_index 4299). The contract does not claim all 9 are parameters: U4 explicitly records 'the exact parameter mappings of Spawn/PlayVanishEffect/SoundManager.Play' as unknown, and U10 records the Play return type as unknown. The tension is honestly carried; no false claim."
+   ],
+   "reason": "calls[] method_definition_index values contradict the SHA-pinned census for 7 of 8 resolved calls (including SoundManager.Play 4292 vs census 4299), with no divergence registered and no cited alternative source. The SoundManager.Play register-vs-parameter tension itself is correctly handled (registers measured, mapping unknown in U4).",
+   "scope_notes": "Rejection is narrow and mechanical: align the 7 method_definition_index values to the census metadata_targets. No transition, unknown or disassembly rework needed; the Play register mapping stays unknown (U4) as recorded."
+  },
+  {
+   "child": "02000858",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 02000858/census.bin: 231 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 231; calls 20/20 and taken edges 31 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 10 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: two 'state=-1 stored at' citations point at the mov that materializes -1 instead of the store: T2 'state=-1 stored at 0x1e3a0c8' (0x1e3a0c8 is 'mov w8, #-1'; the store is 'str w8, [x19, #0x10]' at 0x1e3a0cc) and the shared-body transition 'state=-1 stored at 0x1e39f3c' (0x1e39f3c is 'mov w8, #-1'; the store is at 0x1e39f40). All 18 other children in this sub-batch cite the str site for the same claim. No divergence is registered (divergences []).",
+    "PASS: the '<>4__this null -> helper (0x1e3a0d0)' citation is correct: 0x1e3a0d0 is the cbz guard that branches to the null-failure helper."
+   ],
+   "reason": "Two state=-1 store citations are off by one instruction (they cite the 'mov w8, #-1' instead of the 'str w8, [x19, #0x10]'): 0x1e3a0c8 (store at 0x1e3a0cc) and 0x1e39f3c (store at 0x1e39f40). Same class of error as the pilot's R1/R2 (wrong addresses in the contract body), unregistered.",
+   "scope_notes": "Rejection is narrow: change both citations to the str sites (0x1e3a0cc, 0x1e39f40). No transition rework needed; all other measured claims verified."
+  },
+  {
+   "child": "02000880",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 02000880/census.bin: 83 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 83; calls 12/12 and taken edges 14 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only, not for any lifecycle certification beyond the measured window. The shared evidence_provenance bytes defect (see checks) should be corrected on the next edit."
+  },
+  {
+   "child": "020008ad",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020008ad/census.bin: 48 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 48; calls 6/6 and taken edges 9 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 10 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020008b6",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020008b6/census.bin: 68 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 68; calls 8/8 and taken edges 9 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020008bd",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020008bd/census.bin: 97 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 97; calls 15/15 and taken edges 13 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 10 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020008ca",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020008ca/census.bin: 213 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 213; calls 29/29 and taken edges 36 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 11 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: calls[] get_mousePosition (site 0x1e5af70) records image 'UnityEngine.CoreModule.dll', but the pinned census metadata_targets record 'UnityEngine.InputLegacyModule.dll' for the same call (token/vaddr agree). Input.mousePosition lives in UnityEngine.InputLegacyModule in current Unity; the census value is the coherent one. No divergence is registered."
+   ],
+   "reason": "calls[] records the wrong declaring image for get_mousePosition (UnityEngine.CoreModule.dll vs the census's UnityEngine.InputLegacyModule.dll), unregistered. Method identity (name/token/vaddr) is otherwise established.",
+   "scope_notes": "Rejection is narrow: correct the image field to UnityEngine.InputLegacyModule.dll. No transition or disassembly rework needed."
+  },
+  {
+   "child": "020008ef",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020008ef/census.bin: 78 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 78; calls 7/7 and taken edges 10 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 10 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "02000918",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 02000918/census.bin: 71 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 71; calls 9/9 and taken edges 8 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "0200092a",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 0200092a/census.bin: 51 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 51; calls 7/7 and taken edges 6 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "0200092b",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 0200092b/census.bin: 308 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 278 (30 extra instructions in the .bin, see D1); calls 61/61 and taken edges 60 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 12 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "PASS: D1 re-derived in full. Independent disassembly has 308 instructions vs census 278: the 30 extras are exactly 29 consecutive 'b #0x1e7b2b0' at 0x1e7b23c-0x1e7b2ac plus one 'mov x19, x0' at 0x1e7b2e4 (skipped by 'b #0x1e7b2e8' at 0x1e7b2e0). No census edge targets any of the 30; the in-census entry at 0x1e7b238 branches to the same cleanup block 0x1e7b2b0. Calls 61/61 and taken edges 31/31 match the census; no transition cites the dead code. The D1 description is accurate and the dead-code reading (jump table whose entries all target the same cleanup block) is the best-supported interpretation, recorded as such."
+   ],
+   "reason": "All claims measured and verified; D1 (30 dead instructions) re-derived exactly and correctly registered; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. Caveat carried forward: the census reachable set is NOT the full .bin contents for this child (30 dead instructions exist past the live flow); any consumer that assumes census == disassembly would miss them. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "02000940",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 02000940/census.bin: 60 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 60; calls 8/8 and taken edges 10 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "0200095e",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 0200095e/census.bin: 156 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 152 (4 extra instructions in the .bin, see D1); calls 28/28 and taken edges 23 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set except the 4 D1 addresses in T9, see scope_notes; all 13 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: calls[] fifth lazy class-init call is cited at site 0x1e8afe4, but 0x1e8afe4 is 'adrp x0, #0x41bd000'; the BL to 0x1b886e8 is at 0x1e8afec (census and independent disassembly agree). The other five init calls are cited at their correct BL sites (0x1e8afbc, 0x1e8afc8, 0x1e8afd4, 0x1e8afe0, 0x1e8aff8). The note's GOT description (0x41bd000+0x600) matches the adrp/ldr pair at 0x1e8afe4/0x1e8afe8, so the worker cited the start of the guard sequence instead of the BL site. No divergence is registered for this.",
+    "PASS: D1 re-derived in full. The 4 extra instructions are exactly three 'b #0x1e8b18c' stubs at 0x1e8b180/0x1e8b184/0x1e8b188 (skipped by 'b #0x1e8b18c' at 0x1e8b17c) plus 'mov x21, x0' at 0x1e8b1d0 (skipped by 'b #0x1e8b1d4' at 0x1e8b1cc); no census edge targets any of the four; calls 28/28 match. The landing-pad reading is recorded as interpretation, not proof (U5).",
+    "PASS: T9's remaining claims verified instruction-by-instruction against the measured disassembly: enumerator Dispose BL 0x29c0b1c at 0x1e8b1b8/0x1e8b1e4; 'cbz x22, #0x1e8b0f0' at 0x1e8b1bc resumes into the normal body (0x1e8b0f0 is in the census); 'cbnz x22, #0x1e8b1f4' at 0x1e8b1e8 is never taken (x22 was zeroed at 0x1e8b1c8 and is untouched before 0x1e8b1e8); state=-1 stores at 0x1e8b030/0x1e8b0c0/0x1e8b154 are str sites."
+   ],
+   "reason": "calls[] cites the fifth lazy-init call at 0x1e8afe4, which is the adrp of the guard sequence, not the BL (the BL is at 0x1e8afec per census and independent disassembly). Unregistered wrong call site, same class as the pilot's R2.",
+   "scope_notes": "Rejection is narrow: change the fifth init-call site 0x1e8afe4 to 0x1e8afec. No transition rework needed. CAVEAT carried forward on T9: its evidence_sites include the 4 out-of-census addresses (0x1e8b180/0x1e8b184/0x1e8b188/0x1e8b1d0); those bytes exist in the verified .bin and the landing-pad reading is hedged as interpretation (D1/U5), so this is recorded as a caveat, not a second reject reason — but a later consumer must not cite T9 as proof of exception landing pads without an exception table."
+  },
+  {
+   "child": "0200098b",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 0200098b/census.bin: 52 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 52; calls 7/7 and taken edges 7 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 10 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020009bb",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020009bb/census.bin: 98 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 98; calls 12/12 and taken edges 12 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 11 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020009bd",
+   "verdict": "accept",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020009bd/census.bin: 50 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 50; calls 7/7 and taken edges 7 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match); all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md."
+   ],
+   "reason": "All claims measured and verified; no lifecycle fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the scoped MoveNext contract only. The shared evidence_provenance bytes defect should be corrected on the next edit."
+  },
+  {
+   "child": "020009c3",
+   "verdict": "reject",
+   "checks": [
+    "PASS: independent capstone 5.0.7 disassembly of 020009c3/census.bin: 79 instructions, move-next.asm.txt identical line-for-line (0 diffs); census reachable set 79; calls 11/11 and taken edges 10 recount-match the census.",
+    "PASS: all SHAs recomputed (census.bin, census.json, move-next.asm.txt, owner .cs) and match claim.json evidence_shas, crosscheck.json and result.json evidence_provenance; census.json SHA matches the spec (t026_proposed_tasks.json batch 3) and the census inspection SHA equals the .bin SHA.",
+    "PASS: spec agreement (batch 3, owner/machine/disposition/dependencies T022/T023/T024/T025 match t026_proposed_tasks.json) and queue record in tasks_rev1919.json (pending, attempts=[], lease=null, review=null); result.json base main_head 9491571f, queue_revision 1919.",
+    "PASS: every address cited anywhere in result.json that falls inside the MoveNext window exists in the independent disassembly (sweep, 0 misses); every transition evidence_site is in the reachable set; all 9 transitions checked.",
+    "PASS: fields[] line citations verified against the owner .cs (content match) except _counter, see reason; all .cs line citations in range; unknowns U1-U11 explicit and complete, including the T024/T025 dependency unknowns.",
+    "PASS: claim.json status is 'contract_complete_for_scope; awaiting independent review before done'; semantic_completion=false; github_modified=false; queue_modified=false; review_gate NOT YET DONE.",
+    "FAIL (shared systematic defect, not a reject ground alone): evidence_provenance 'bytes' fields are wrong: census.json is listed with the .bin window byte count (e.g. 1240 instead of the actual file size), and move-next.asm.txt is listed as insn_count x 10 in 020007e4/020007e5/020007f5/02000802. All SHAs are correct and crosscheck.json records the true file sizes. Fix the bytes fields on the next edit; see review_notes_sub-batch-3.md.",
+    "FAIL: fields[] cites <>4__this._counter as 'LevelTimeBoard.cs line 49: private int _counter; //Field offset: 0x30', but line 49 of LevelTimeBoard.cs is blank; _counter is at line 48. The same wrong line ('_counter (+0x30) line 49') appears in the evidence_provenance owner_cs note, which claims 'all line numbers measured directly'. The sibling fields are correct (_row line 45, _sprites line 47, <>1__state 9, <>2__current 10, <>4__this 11). No divergence is registered.",
+    "PASS: StartCoroutine claim verified. T3 sites check out against the measured disassembly: dispatch 'b.eq #0x1e5ae40' at 0x1e5ad98, state=-1 'str w8, [x19, #0x10]' at 0x1e5ae44, 'cbz x20, #0x1e5ae74' at 0x1e5ae48, GOT load adrp/ldr 0x1e5ae4c/0x1e5ae50 (0x41be000+0x728), 'mov x2, xzr' at 0x1e5ae58, BL 0x3ccbde8 at 0x1e5ae60; census metadata_targets confirm StartCoroutine (token 0x0600075a, parameter_count 1, method_definition_index 86962). The method-name VALUE was not read and the self-restart reading is honestly recorded as the best-supported interpretation, not a proof (U4); the extra x2 register is recorded as unknown (U4)."
+   ],
+   "reason": "Field <>4__this._counter is cited at LevelTimeBoard.cs line 49 in two places (fields[] and the provenance owner_cs note), but _counter is at line 48 and line 49 is blank. Same class of error as the pilot's R1 (fields[] line numbers off by one), unregistered.",
+   "scope_notes": "Rejection is narrow: change line 49 to 48 in both places. No transition rework needed; the StartCoroutine self-restart reading stays as a hedged interpretation (U4), not a proof."
+  }
+ ]
+}

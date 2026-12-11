@@ -1,0 +1,261 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+ },
+ "date": "2026-12-11",
+ "method": "Independent re-measurement of ONLY the corrected lines: every corrected .cs line citation read directly from owner.cs (line content checked for the declaration/get/close); independent AArch64 disassembly of all 16 .bin files with capstone 5.0.7 (system tool, not repo code) with taken edges counted as target-bearing branches (b/b.cond/cbz/cbnz/tbz/tbnz with an immediate operand) + 1 RET, BL/BLR sites and non-helper distinct/site counts recomputed from the fresh disassembly; census instruction_edges/calls recounted from census.json; corrected values confirmed present in result.json/notes.md and old values confirmed absent (stale-value sweep); diff of every result.json/notes.md against fixup/backup_pre_fixup to confirm only corrected lines changed; post-fixup SHAs recomputed and compared with the fix-up report table (16/16 match). No contract, original verdict or fix-up report modified; no GitHub write, no clone, no repo code executed, no other sub-batch touched; nothing essential in /tmp.",
+ "review": "independent-rereview-sub-batch-4",
+ "reviewer": "independent-rereview-sub-batch-4",
+ "shared_checks": [
+  "All 16 movenext.bin SHAs == census inspection.sha256; all 16 fresh capstone disassemblies reproduce the window instruction counts and result.calls exactly (BL/BLR per child re-measured).",
+  "Taken-edge totals re-measured for all 16 children and match the corrected values (ce 98, f5 24, f6 20, f7 78, f8 17, f9 37, a00 43, a07 7, a0f 7, a10 6, a1e 21, a3b 51, a3d 27, a53 8, a5e 10, a60 12 — each + 1 RET).",
+  "Diff vs fixup/backup_pre_fixup: in all 16 children ONLY the corrected lines changed (16 result.json + 5 notes.md); claim.json untouched in all 16; the 4 accepted children of the sub-batch untouched.",
+  "Post-fixup SHAs recomputed for all 16 result.json + notes.md: 16/16 match the fix-up report table (including the two rejected children — the table records the as-applied files).",
+  "Stale-value sweep: no old wrong value (old line numbers, 8 distinct/9 sites, 39 sites, 45 call sites, 57 BL, 44/22/11 taken, '5 non-helper'/'5 alvos', '3/5') remains in any result.json or notes.md of the 16."
+ ],
+ "divergences_workers_missed": [
+  "NEW ERROR (fix-up, 02000a00): dispose/reset under-corrected by one — contract now cites [DebuggerHidden] lines 39/36 instead of the declarations at 40/37. The fix-up report prose claims 40/37, but the applied files contain 39/36; the report's SHA table matches the as-applied (wrong) files.",
+  "NEW ERROR (fix-up, 02000a07): dispose/reset under-corrected by one — contract now cites [DebuggerHidden] lines 38/35 instead of the declarations at 39/36. Same prose/file divergence as 02000a00.",
+  "D-F1 confirmed (02000a5e): the original reviewer's 'RET 0x1ef6f6c' is wrong — fresh disassembly shows 0x1ef6f6c = 'cbz x0, #0x1ef7070' and the census RET is at 0x1ef706c (census non-fallthrough set: taken 0x1ef6ef0, taken 0x1ef6f1c, BR 0x1ef6f38, taken 0x1ef6fcc, RET 0x1ef706c). The applied rewording carries no address, so no wrong address survives in the contract; the remaining 0x1ef6f6c citations are legitimate (reachable-address list, T5 cbz note, 7 missing taken-edge list — all 7 verified real branches absent from the census).",
+  "D-F2 confirmed (020009f7): the extra 59/58-BL correction is independently verified — 58 BL + 1 BLR = 59 call sites from fresh disassembly, == result.calls; old '57 BL' absent.",
+  "D-F3 confirmed (02000a3b): the two notes.md '5 alvos' occurrences are corrected to 4, matching the measured 4 distinct / 14 sites.",
+  "D-F4 confirmed (02000a5e): the reconciliation verdict carries the same rewording ('3 taken of 5 census non-fallthrough edges'); consistent with the notes.md cross-check."
+ ],
+ "recommendation": "Accept 14 children as corrected: 020009ce, 020009f5, 020009f6, 020009f7, 020009f8, 020009f9, 02000a0f, 02000a10, 02000a1e, 02000a3b, 02000a3d, 02000a53, 02000a5e, 02000a60. Return 02000a00 and 02000a07 to their workers for the narrow line fixes (a00: dispose 39 -> 40, reset 36 -> 37; a07: dispose 38 -> 39, reset 35 -> 36), then re-review only those two line citations — the other corrections in both children (a00 current 19-23, taken 43; a07 current 18-22) are verified correct. Nothing in this re-review authorizes any GitHub write, queue change, or done marking; all 16 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET.",
+ "totals": {
+  "children": 16,
+  "accept": 14,
+  "reject": 2,
+  "accepted": [
+   "020009ce",
+   "020009f5",
+   "020009f6",
+   "020009f7",
+   "020009f8",
+   "020009f9",
+   "02000a0f",
+   "02000a10",
+   "02000a1e",
+   "02000a3b",
+   "02000a3d",
+   "02000a53",
+   "02000a5e",
+   "02000a60"
+  ],
+  "rejected": [
+   "02000a00",
+   "02000a07"
+  ]
+ },
+ "verdicts": [
+  {
+   "token": "020009ce",
+   "child": "T026/STATE_MACHINE/020009ce",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 73 = 'private override void System.IDisposable.Dispose() { }' (line 71 was blank, as the original review found); line 70 = Reset declaration (line 69 was [DebuggerHidden]); current 52-56 (decl 52, 'private get' 55, close 56) and generic_current 46-50 (decl 46, 'private get' 49, close 50) — all four corrected citations now land on the declaration/get/close lines.",
+    "PASS: T12 transition note now reads 'Dispose line 73, get_Current lines 46-50 and 52-56, Reset line 70' — matches the corrected methods notes and the measured .cs lines.",
+    "PASS: independent capstone 5.0.7 re-disassembly of the SHA-verified movenext.bin: 721 instructions, 113 BL (+0 BLR) == result.calls; taken edges re-measured 98 + 1 RET (unchanged, correct).",
+    "PASS: diff vs fixup/backup_pre_fixup shows ONLY the 5 corrected note lines (dispose/reset/current/generic_current/T12); no other line changed; result.json + notes.md SHAs match the fix-up report table.",
+    "PASS: stale-value sweep: no occurrence of the old values (line 71/69, lines 51-54/45-48) remains in result.json or notes.md."
+   ],
+   "reason": "Accept. All four corrected line citations verified against owner.cs read directly, and the supporting taken-edge total (98 + 1 RET) re-measures exactly. No new error found in any corrected line.",
+   "scope_notes": "Dispose 73, Reset 70, current 52-56, generic_current 46-50 — all verified on the declaration lines; T12 note consistent."
+  },
+  {
+   "token": "020009f5",
+   "child": "T026/STATE_MACHINE/020009f5",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 149 = Dispose declaration; line 146 = Reset declaration (old 148/145 were [DebuggerHidden]/blank).",
+    "PASS: independent capstone 5.0.7 re-disassembly: 127 instructions, 16 BL (+0 BLR) == result.calls; taken edges re-measured 24 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 149, Reset 146 — verified on the declaration lines."
+  },
+  {
+   "token": "020009f6",
+   "child": "T026/STATE_MACHINE/020009f6",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 188 = Dispose declaration; line 185 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 136 instructions, 16 BL + 1 BLR == result.calls (17); non-helper re-measured 7 distinct / 10 sites with histogram 0x3cd11cc x2, 0x1e48634 x2, 0x3cd6428 x1, 0x3354594 x1, 0x3da3d74 x2, 0x1e536dc x1, 0x1ed76e0 x1 — exactly the U4 enumeration; U4 header now reads '7 distinct non-helper call targets (10 BL sites)'.",
+    "PASS: taken edges re-measured 20 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 3 corrected lines (dispose/reset/U4); SHAs match the fix-up report table; stale sweep clean ('8 distinct', '(9 BL sites)' absent)."
+   ],
+   "reason": "Accept. Dispose/Reset lines verified on the declarations and the U4 header (7/10) re-measured independently from fresh disassembly, matching the enumeration. No new error found.",
+   "scope_notes": "Dispose 188, Reset 185; U4 7 distinct / 10 sites verified."
+  },
+  {
+   "token": "020009f7",
+   "child": "T026/STATE_MACHINE/020009f7",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 230 = Dispose declaration; line 227 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 536 instructions, 58 BL + 1 BLR = 59 call sites == result.calls (59); non-helper re-measured 20 distinct / 29 sites — U4 header and dependency_effects now read '(29 BL sites)'.",
+    "PASS: missed call sites re-measured 59 result calls - 13 census calls = 46; reconciliation verdict and notes.md D1 now read '46 call sites' (old '45' absent).",
+    "PASS: the extra fix-up correction (D-F2) verified independently: '59 call sites (58 BL + 1 BLR)' now appears in scope, census_reachable_gap, correction and U4 evidence in result.json and in the D1 + calls sections of notes.md; old '58 call sites (57 BL + 1 BLR)' absent everywhere.",
+    "PASS: taken edges re-measured 78 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the corrected lines (dispose/reset, U4 39->29 in 2 places, 45->46 in reconciliation + notes.md D1, 58/57->59/58 in 5 places); SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Dispose/Reset lines verified on the declarations; U4 (20/29), missed call sites (46) and the extra 59/58-BL correction all re-measured independently from fresh disassembly. No new error found.",
+   "scope_notes": "Dispose 230, Reset 227; U4 20 distinct / 29 sites; missed call sites 46; total 59 call sites (58 BL + 1 BLR) verified."
+  },
+  {
+   "token": "020009f8",
+   "child": "T026/STATE_MACHINE/020009f8",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 269 = Dispose declaration; line 266 = Reset declaration (old 267/264 were blank/[DebuggerHidden]).",
+    "PASS: independent capstone 5.0.7 re-disassembly: 152 instructions, 16 BL + 1 BLR == result.calls; taken edges re-measured 17 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 269, Reset 266 — verified on the declaration lines."
+  },
+  {
+   "token": "020009f9",
+   "child": "T026/STATE_MACHINE/020009f9",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 309 = Dispose declaration; line 306 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 234 instructions, 23 BL (+0 BLR) == result.calls; taken edges re-measured 37 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 309, Reset 306 — verified on the declaration lines."
+  },
+  {
+   "token": "02000a00",
+   "child": "T026/STATE_MACHINE/02000a00",
+   "verdict": "reject",
+   "checks": [
+    "FAIL (NEW ERROR, not in the original review): methods.dispose.note now cites 'owner.cs line 39' and methods.reset.note cites 'owner.cs line 36', but owner.cs read directly shows line 39 = '[DebuggerHidden]' and line 36 = '[DebuggerHidden]'. The declarations are line 40 (Dispose) and line 37 (Reset). The fix-up under-corrected by one (+1 applied, +2 required: 38->39 instead of 38->40; 35->36 instead of 35->37) — the same error class the original review flagged (citing the [DebuggerHidden] line instead of the declaration). The fix-up report prose claims 40/37, but the applied files contain 39/36 (diff vs backup confirms 38->39, 35->36).",
+    "PASS: methods.current.note now reads 'lines 19-23' — verified: line 19 = Current declaration, line 22 = 'private get { } //Length: 8'.",
+    "PASS: taken-edge total corrected and verified: independent capstone 5.0.7 re-disassembly gives 43 target-bearing branches + 1 RET (census 31 + 12 finally-region extras); notes.md and reconciliation.verdict now read '43 taken + 1 RET' (old '44' absent).",
+    "PASS: independent capstone 5.0.7 re-disassembly: 296 instructions, 57 BL (+0 BLR) == result.calls.",
+    "PASS: diff vs backup shows ONLY the corrected lines; SHAs match the fix-up report table (the table records the as-applied, still-wrong files)."
+   ],
+   "reason": "Reject — NEW error introduced by the fix-up (same class as the original rejects). methods.dispose cites line 39 and methods.reset cites line 36, but both lines are '[DebuggerHidden]' in owner.cs; the declarations are line 40 (Dispose) and line 37 (Reset). Correct dispose 39 -> 40 and reset 36 -> 37. The other two corrections in this child (current 19-23, taken total 43) are verified correct and need no further change. Re-review only the two line citations after the fix.",
+   "scope_notes": "Dispose 39 vs 40 and Reset 36 vs 37 — both cited lines are [DebuggerHidden], declarations one line later; current 19-23 and taken total 43 verified correct."
+  },
+  {
+   "token": "02000a07",
+   "child": "T026/STATE_MACHINE/02000a07",
+   "verdict": "reject",
+   "checks": [
+    "FAIL (NEW ERROR, not in the original review): methods.dispose.note now cites 'owner.cs line 38' and methods.reset.note cites 'owner.cs line 35', but owner.cs read directly shows line 38 = '[DebuggerHidden]' and line 35 = '[DebuggerHidden]'. The declarations are line 39 (Dispose) and line 36 (Reset). The fix-up under-corrected by one (+1 applied, +2 required: 37->38 instead of 37->39; 34->35 instead of 34->36) — the same error class the original review flagged. The fix-up report prose claims 39/36, but the applied files contain 38/35 (diff vs backup confirms 37->38, 34->35).",
+    "PASS: methods.current.note now reads 'lines 18-22' — verified: line 18 = Current declaration, line 21 = 'private get { } //Length: 8'.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 49 instructions, 6 BL (+0 BLR) == result.calls; taken edges re-measured 7 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the corrected lines; SHAs match the fix-up report table (the table records the as-applied, still-wrong files)."
+   ],
+   "reason": "Reject — NEW error introduced by the fix-up (same class as the original rejects). methods.dispose cites line 38 and methods.reset cites line 35, but both lines are '[DebuggerHidden]' in owner.cs; the declarations are line 39 (Dispose) and line 36 (Reset). Correct dispose 38 -> 39 and reset 35 -> 36. The current-range correction (18-22) is verified correct and needs no further change. Re-review only the two line citations after the fix.",
+   "scope_notes": "Dispose 38 vs 39 and Reset 35 vs 36 — both cited lines are [DebuggerHidden], declarations one line later; current 18-22 verified correct."
+  },
+  {
+   "token": "02000a0f",
+   "child": "T026/STATE_MACHINE/02000a0f",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 53 = Dispose declaration; line 50 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 49 instructions, 6 BL (+0 BLR) == result.calls; taken edges re-measured 7 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 53, Reset 50 — verified on the declaration lines."
+  },
+  {
+   "token": "02000a10",
+   "child": "T026/STATE_MACHINE/02000a10",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 91 = Dispose declaration; line 88 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 63 instructions, 10 BL (+0 BLR) == result.calls; taken edges re-measured 6 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 91, Reset 88 — verified on the declaration lines."
+  },
+  {
+   "token": "02000a1e",
+   "child": "T026/STATE_MACHINE/02000a1e",
+   "verdict": "accept",
+   "checks": [
+    "PASS: taken-edge total corrected and verified: independent capstone 5.0.7 re-disassembly gives 21 target-bearing branches + 1 RET (census 17 + 4 landing-pad edges); notes.md and reconciliation.verdict now read '21 taken + 1 RET' (old '22' absent).",
+    "PASS: independent capstone 5.0.7 re-disassembly: 132 instructions, 20 BL (+0 BLR) == result.calls.",
+    "PASS: diff vs backup shows ONLY the 2 corrected lines (notes.md + reconciliation verdict); SHAs match the fix-up report table; .cs citations untouched and already correct per the original review (dispose 108, reset 105)."
+   ],
+   "reason": "Accept. The taken-edge total (21 + 1 RET) re-measures exactly from fresh disassembly in both corrected places. No new error found.",
+   "scope_notes": "Taken total 21 + 1 RET verified in notes.md and reconciliation; .cs citations already correct, untouched."
+  },
+  {
+   "token": "02000a3b",
+   "child": "T026/STATE_MACHINE/02000a3b",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 41 = Dispose declaration; line 38 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 277 instructions, 30 BL (+0 BLR) == result.calls; non-helper re-measured 4 distinct / 14 sites with histogram 0x207487c x3, 0x3cd11cc x5, 0x1ec0d54 x3, 0x1ec0d88 x3 — exactly the U4 enumeration; U4 now reads 'ALL 4 non-helper call targets', dependency_effects 'ZERO of 4', scope 'all 4 non-helper targets are unresolved'.",
+    "PASS: the extra fix-up correction (D-F3) verified: notes.md now reads 'Todos os 4 alvos não-helper estão não resolvidos aqui' and 'U4 (4 alvos não resolvidos' (old '5 alvos' absent everywhere).",
+    "PASS: taken edges re-measured 51 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the corrected lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Dispose/Reset lines verified on the declarations; U4/scope 5 -> 4 re-measured independently from fresh disassembly, including the two notes.md occurrences. No new error found.",
+   "scope_notes": "Dispose 41, Reset 38; U4/scope 4 non-helper targets (14 sites) verified."
+  },
+  {
+   "token": "02000a3d",
+   "child": "T026/STATE_MACHINE/02000a3d",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 39 = Dispose declaration; line 36 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 167 instructions, 17 BL + 2 BLR == result.calls (19); taken edges re-measured 27 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 39, Reset 36 — verified on the declaration lines."
+  },
+  {
+   "token": "02000a53",
+   "child": "T026/STATE_MACHINE/02000a53",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 40 = Dispose declaration; line 37 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 71 instructions, 11 BL (+0 BLR) == result.calls; taken edges re-measured 8 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 40, Reset 37 — verified on the declaration lines."
+  },
+  {
+   "token": "02000a5e",
+   "child": "T026/STATE_MACHINE/02000a5e",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 40 = Dispose declaration; line 37 = Reset declaration.",
+    "PASS: taken-edge total corrected and verified: independent capstone 5.0.7 re-disassembly gives 10 target-bearing branches + 1 RET (census 3 + 7 jump-table-block edges); notes.md and reconciliation.verdict now read '10 taken + 1 RET' (old '11' absent).",
+    "PASS: rewording verified: notes.md now reads '3 taken of 5 non-fallthrough (3 taken + BR + RET)'; result.json census_reachable_gap / flow_census_crosscheck note and reconciliation.verdict read '3 taken of 5 non-fallthrough edges' / '3 taken of 5 census non-fallthrough edges' (old '3/5' absent everywhere).",
+    "PASS: D-F1 divergence resolved in the fix-up's favor and confirmed independently: census instruction_edges non-fallthrough set is taken 0x1ef6ef0, taken 0x1ef6f1c, BR 0x1ef6f38, taken 0x1ef6fcc, RET 0x1ef706c. Fresh disassembly confirms 0x1ef706c = 'ret' and 0x1ef6f6c = 'cbz x0, #0x1ef7070' — the original reviewer's 'RET 0x1ef6f6c' was a digit transposition. The applied rewording contains NO address, so no wrong address was kept; the correct RET address (0x1ef706c) is recorded in the notes.",
+    "PASS: remaining '0x1ef6f6c' occurrences are all legitimate: the reachable-addresses list, the T5 note ('cbz x0 at 0x1ef6f6c'), and the list of the 7 census-missing taken edges (0x1ef6f44 cbz, 0x1ef6f54 tbnz, 0x1ef6f6c cbz, 0x1ef6fc4 b, 0x1ef7004 b, 0x1ef7010 cbz, 0x1ef7018 cbz — all 7 verified as real target-bearing branches absent from the census).",
+    "PASS: independent capstone 5.0.7 re-disassembly: 102 instructions, 13 BL (+0 BLR) == result.calls.",
+    "PASS: diff vs backup shows ONLY the corrected lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Dispose/Reset lines verified on the declarations; taken total (10 + 1 RET) and the '3 taken of 5 non-fallthrough' rewording verified; the D-F1 RET-address divergence is confirmed (census RET is 0x1ef706c, 0x1ef6f6c is cbz) and the applied rewording correctly carries no address. No new error found.",
+   "scope_notes": "Dispose 40, Reset 37; taken total 10 + 1 RET; '3 taken of 5 non-fallthrough' rewording verified; census RET confirmed at 0x1ef706c (reviewer's 0x1ef6f6c was a transposition, not carried into the contract)."
+  },
+  {
+   "token": "02000a60",
+   "child": "T026/STATE_MACHINE/02000a60",
+   "verdict": "accept",
+   "checks": [
+    "PASS: owner.cs read directly: line 41 = Dispose declaration; line 38 = Reset declaration.",
+    "PASS: independent capstone 5.0.7 re-disassembly: 54 instructions, 5 BL (+0 BLR) == result.calls; taken edges re-measured 12 + 1 RET (unchanged, correct).",
+    "PASS: diff vs backup shows ONLY the 2 corrected note lines; SHAs match the fix-up report table; stale sweep clean."
+   ],
+   "reason": "Accept. Both corrected line citations verified against owner.cs read directly; taken total re-measures exactly. No new error found.",
+   "scope_notes": "Dispose 41, Reset 38 — verified on the declaration lines."
+  }
+ ]
+}
