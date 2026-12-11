@@ -31,6 +31,22 @@
     {
       "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelCheckIfThereAreAvatarsInScene.cs",
       "sha256": "b3b7bbd13063bf9d840b3911a3ec0be6e3c281305a44e31eb8893f615a195efd"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-child-index.json",
+      "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5"
+    },
+    {
+      "path": "out/mb/PWC.Level.LevelLevelSwitcher.jsonl.gz",
+      "sha256": "83523f5883cf5b08a5e0056f75f5e8f0b5d56ae02bf5ff5cb682b2b054bac15d"
+    },
+    {
+      "path": "out/mb/Game.Level.LevelCheckIfThereAreAvatarsInScene.jsonl.gz",
+      "sha256": "6f4caa19fe87c17f72644f5cf2daff6c3bc46bd30a5dc42fa4466bce059aeb71"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Game/LevelType.cs",
+      "sha256": "ab33c6ca20eb0480f8603b658c21963e23a3f3564c1031ec29ddacce14c4cf65"
     }
   ],
   "counts": {
@@ -38,7 +54,7 @@
     "root_game_object_count": 65,
     "component_instance_count": 3312,
     "unresolved_record_count": 0,
-    "unknowns_recorded": 3,
+    "unknowns_recorded": 2,
     "script_type_count": 134,
     "prefab_instances": 0,
     "prefab_instances_authored_in_scene": 0
@@ -49,22 +65,68 @@
     "ui_infrastructure": 264,
     "gameplay_ui": 124
   },
-  "classification_method_detail": "803/804 objetos classificados automaticamente pela tabela de voto majoritario (tools/classify_t015_objects.py); o outro 1 carrega o script novo desta cena (Game.Level.LevelCheckIfThereAreAvatarsInScene, feature real que verifica presenca/ausencia filtrada de avatares na cena e dispara UnityEvent), lido no C# decompilado e classificado gameplay_logic via --extra-rules.",
+  "classification_method_detail": "O inventário classifica 804 objetos. Um objeto (EmpyRoom, GO 351) contém Game.Level.LevelCheckIfThereAreAvatarsInScene e está em gameplay_logic. EventSystem (327) e PersistentDataManager (661) estão em ui_infrastructure.",
   "family_binding": {
     "family": "Level (cena real College, corredor de dormitorio, hub)",
-    "evidence": "Pasta Assets/Game/Towns/College/Scenes/; scaffold LevelMaker/UGC convivendo com 5 switchers e 8 AvatarDropArea reais (todos roots). [corrected 2026-12: numero de secrets/decoracoes recontado diretamente em objects.jsonl.]"
+    "evidence": "O corredor contém cinco LevelLevelSwitcher e oito objetos AvatarDropArea, todos na raiz. Os destinos serializados abrangem a área comum e os quatro quartos."
   },
   "secret_system_findings": {
-    "character_archetype_secrets": "8 secrets (7 arquetipos/situacao de personagem nomeados + 'Secret_07', que leva broadcaster+LevelOnSecretSolvedEvent+PDSceneObject e foi omitido do enunciado original) ('Social', 'Cheerleader', 'Gymnast', 'Jock', 'FireDrill', 'Door Identification', 'EmpyRoom' -- provavel erro de digitacao de 'Empty Room'), majoritariamente broadcasters soltos. 'EmpyRoom' combina broadcaster com o script novo desta cena (checagem de ausencia de avatares). Nomes de arquetipo batem visualmente com os 4 temas de decoracao dos quartos irmaos 191-194 ('CheerleaderIsLife', 'SocialButterflyIsLife', 'GymnasticIsLife', 'FootballIsLife') -- correlacao plausivel mas nao verificada (unknown U1). [corrected 2026-12: numero de secrets/decoracoes recontado diretamente em objects.jsonl.]"
+    "character_archetype_secrets": "O inventário registra oito LevelSecretSolveBroadcaster, um em cada objeto Social, Cheerleader, Gymnast, Jock, FireDrill, Door Identification, EmpyRoom e Secret_07. Secret_07 também contém LevelOnSecretSolvedEvent e PDSceneObject. EmpyRoom também contém LevelCheckIfThereAreAvatarsInScene. Os acionamentos e possíveis relações com os temas dos quartos permanecem em aberto (U1)."
   },
   "navigation_findings": {
-    "hub_to_dorm_rooms_inferred": "5 LevelLevelSwitcher roots (go 60, 133, 160, 208, 349), plausivelmente roteando para os 4 quartos de dormitorio (191-194) por adjacencia tematica de nome -- destinos nao capturados (unknown U2). [corrected 2026-12: numero de secrets/decoracoes recontado diretamente em objects.jsonl.]"
+    "serialized_switcher_destinations": [
+      {
+        "game_object_path_id": 60,
+        "component_path_id": 2550,
+        "level_type": 206,
+        "scene_name": "Level_DormRoom_04_L202",
+        "build_index": 191
+      },
+      {
+        "game_object_path_id": 133,
+        "component_path_id": 2753,
+        "level_type": 203,
+        "scene_name": "Level_DormRoom_01_L196",
+        "build_index": 192
+      },
+      {
+        "game_object_path_id": 160,
+        "component_path_id": 2841,
+        "level_type": 202,
+        "scene_name": "Level_DormsCommonArea_L195",
+        "build_index": 189
+      },
+      {
+        "game_object_path_id": 208,
+        "component_path_id": 2948,
+        "level_type": 204,
+        "scene_name": "Level_DormRoom_02_L200",
+        "build_index": 194
+      },
+      {
+        "game_object_path_id": 349,
+        "component_path_id": 3356,
+        "level_type": 205,
+        "scene_name": "Level_DormRoom_03_L201",
+        "build_index": 193
+      }
+    ],
+    "note": "Os valores serializados de _levelType foram ligados ao enum LevelType e aos índices de BuildSettings."
   },
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {
     "building_scenes_json_entry_present": false,
     "matched_building": null,
-    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+    "note": "O índice versionado de edifícios não contém o payload level190 nem o caminho de Level_DormHallway_L199.",
+    "source": {
+      "path": "out/recon/building_scenes.json",
+      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
+    }
+  },
+  "object_inventory_provenance": {
+    "path": "out/recon/tasks/T042/scene-contracts/level190/objects.jsonl",
+    "sha256": "83ca545cae64142e4c3f7633c1d17f8fba2b272046989913fa87eb867bb247c7",
+    "note": "Os 804 registros de objects.jsonl reproduzem o inventário T042, com o campo classification acrescentado."
   }
 }
