@@ -25,7 +25,9 @@
     },
     {
       "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
@@ -94,10 +96,9 @@
   },
   "classification_breakdown": {
     "gameplay_logic": 639,
-    "gameplay_ui": 83,
-    "ui_infrastructure": 263,
-    "auxiliary_data": 342,
-    "editor_only": 0
+    "auxiliary_data": 339,
+    "ui_infrastructure": 266,
+    "gameplay_ui": 83
   },
   "classification_method_detail": "Cada componente recebe a categoria declarada em classification_by_component_type. Nos objetos, a classificação da feature prevalece sobre Lit* e demais componentes auxiliares. UI específica prevalece quando coexistem scripts de UI específica e lógica. Sem feature, componentes de UI nativa/câmera na hierarquia identificam infraestrutura e os objetos de suporte restantes ficam em auxiliary_data. A atividade usa active_self serializado.",
   "finding": "Terceiro piso do shopping, com arcade, jogos de dança, corrida, basquete e máquina de bilhetes. Os pisos 23, 27 e 32 compartilham o GUID do elevador e os componentes LevelCrossLevelSlide e LevelBallPitDropArea. Há sete broadcasters. A placa de hambúrguer com LevelStaticSignRobot e o robô com handler de susto são objetos distintos. Os sete broadcasters têm chamadas locais configuradas, incluindo sequência de luzes, sequência da bebida, limite de bilhetes, rotação da placa, surgimento da coroa, desbloqueio e susto do robô.",
@@ -115,5 +116,12 @@
   "reconciliation_notes": [
     "A contagem de instâncias de PDPrefab e a contagem de GUIDs distintos estão discriminadas no contrato."
   ],
-  "recommended_next_step": "Revisão independente dos artefatos antes da promoção para done."
+  "recommended_next_step": "Revisão independente dos artefatos antes da promoção para done.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }

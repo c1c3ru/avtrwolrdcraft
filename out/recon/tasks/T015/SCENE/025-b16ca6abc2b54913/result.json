@@ -17,9 +17,8 @@
   "classification_breakdown": {
     "gameplay_logic": 339,
     "gameplay_ui": 98,
-    "ui_infrastructure": 219,
-    "auxiliary_data": 135,
-    "editor_only": 0
+    "auxiliary_data": 134,
+    "ui_infrastructure": 220
   },
   "classification_method_detail": "Rule-based on 187 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_025.py, adapted from classify_024.py; added Game.World.* to the feature-logic prefixes, confirmed by a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components.",
   "finding": "Level_Icecreamshop_L16 (SunriseHills town, build_index 25): an ice cream shop with a full crafting chain -- ice-cream cone/cup/container item handlers, a waffle machine (Game.Level.LevelWaffleMachine/LevelWaffleMachineButton), a custom-container filler (LevelCustomIceCreamContainerItemHandler), a milk-filler drag item (LevelMilkFillerOnDragItemHandler), a topping display, a squeezer/pouring/gift-box/credit-card/cashier contextual-animation set, and a cash register (Game.Level.CashRegister.LevelCashRegisterMonitor/Scanner). The scene's own secret: 'Statue_L16' (an ice-cream statue) carries two PWC.PersistentData.LevelSecretSolveBroadcaster instances plus Game.Level.AccessableObjects.LevelAOScareIceCreamHandler (Scare() opens a door and gives a gift, via LevelSpineDoor) -- a scare-then-reward gag, confirmed scene-unique (1/253), unlike T015/SCENE/024's reusable 'StaticSkeleton' gag (7/253). A second secret object, 'Ice_Cream_Display_L16', carries LevelUnlockableObject + a broadcaster (label/condition-gated unlock, same pattern as 020-022's stores); a third, 'Ice_Cream_Secret_Button_L16', carries PWC.Level.LevelSecretContentButton (the reward-display toggle side documented in T015/SCENE/007). One decorative prop ('Ice_Cream_Statuette_L20') is physically placed here but authored for a different level (Bakery, L20) -- an ordinary cross-level prop reuse, not a fetch-quest clue (no Secret-system script on it, distinguishing it from the genuine cross-level Secret clues confirmed in 018/019/022). The LightSystem priority rule was applied from the start, no retrofit needed.",
@@ -51,5 +50,12 @@
     "Wrote classify_025.py (rule-based, 187 distinct script types, extending classify_024.py with Game.World.* added to the feature-logic prefixes, confirmed via a zero-unmatched-default run); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script.",
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (791 objects, 3503 components, 64 roots)."
   ],
-  "recommended_next_step": "Independent review (different actor from claude-t015-scene-025) before marking done. A future task could cross-diff the 3 scenes sharing confirmed cross-level Secret clues tied to level59 (018/019/022) to see whether this scene's secrets are part of the same multi-store quest or an unrelated local-only puzzle."
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-025) before marking done. A future task could cross-diff the 3 scenes sharing confirmed cross-level Secret clues tied to level59 (018/019/022) to see whether this scene's secrets are part of the same multi-store quest or an unrelated local-only puzzle.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": true,
+    "matched_building": "Ice_Cream_T1S4",
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }
