@@ -1,0 +1,19 @@
+{
+  "task_id": "T025/HANDLER/00008659",
+  "status": "partial",
+  "semantic_completion": false,
+  "method_body_fully_bounded": false,
+  "method": "PWC.Level.LevelMakerSwitcher.OnBeforeSceneLoadStage3: reads this._directionType; increments or decrements WorldMakerDataManager.CurrentMakerLevelID by 1 (Up/Down) or leaves it unchanged (None/other); recomputes a scene-ID suffix via WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix(CurrentMakerHouseID, CurrentMakerLevelID); writes the result to GameSceneManager.CurrentSceneSuffix.",
+  "contract": "out/recon/tasks/T025/HANDLER/00008659/method-contract.json",
+  "control_flow": "out/recon/tasks/T025/HANDLER/00008659/control-flow.json",
+  "unknowns": "out/recon/tasks/T025/HANDLER/00008659/unknowns.jsonl",
+  "assembly": "out/recon/tasks/T025/HANDLER/00008659/handler.asm.txt",
+  "method_used": "fresh llvm-objdump disassembly (not Hopper/Ghidra/REA, both confirmed blocked in this environment this session) over the 380-byte bounded window, cross-checked against out/recon/method-extents.jsonl, metadata_methods.jsonl and cpp2il source stubs for both involved classes",
+  "verification": {
+    "disassembly_bytes_match_extent": "passed (380 bytes, matches out/recon/method-extents.jsonl proven=true entry, including the exact final mnemonic 'b')",
+    "named_call_targets_resolved_against_current_metadata": "passed for the one managed call (GetUniqueMakerLevelSceneIDSuffix, token 0x060058d8, static, 2 params -- matches exactly); 3 native-only helpers (0x1b886e8, 0x1b8885c, 0x1b88694) remain unresolved to a symbol, consistent with and cross-corroborated against prior tasks (000085cf, 0000849c, 000056fb) that already observed the same addresses",
+    "field_identity_cross_checked_against_cpp2il": "passed: LevelMakerSwitcher._directionType (offset 0x48, enum None/Up/Down), WorldMakerDataManager.<CurrentMakerHouseID>/<CurrentMakerLevelID>k__BackingField (offsets 0x0/0x10), and GameSceneManager.CurrentSceneSuffix (offset 0x18, same field already pinned in task 0000849c) all match the disassembled offsets exactly",
+    "runtime_or_device": false
+  },
+  "next_action": "Preserve open callee/runtime unknowns (three unresolved native helpers, GetUniqueMakerLevelSceneIDSuffix's own body); do not mark done without independent review."
+}
