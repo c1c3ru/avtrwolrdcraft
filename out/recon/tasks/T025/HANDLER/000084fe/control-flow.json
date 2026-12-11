@@ -1,0 +1,20 @@
+{
+  "schema": "avtr-recon-control-flow/v1",
+  "task": "T025/HANDLER/000084fe",
+  "method": "PWC.Level.LevelScreenshotManager.OnBeforeSceneLoad",
+  "method_token": "0x060084ff",
+  "method_vaddr": "0x231979c",
+  "status": "partial",
+  "extent": {"start": "0x231979c", "end_exclusive": "0x23197a0", "bytes": 4, "basis": "direct byte read this pass (word 0x14000001) plus out/recon/method-extents.jsonl reported extent, both agreeing"},
+  "blocks": [
+    {"id": "B0", "range": {"start": "0x231979c", "end_exclusive": "0x23197a0"}, "instructions": ["B 0x23197a0"], "successors": ["H0"], "interpretation": "unconditional tail-call transfer to TakeScreenshot; no local return block observed, no guard, no conditional branch"},
+    {"id": "H0", "range": {"start": "0x23197a0", "end_exclusive": "0x2319c24"}, "instructions": [], "successors": [], "interpretation": "TakeScreenshot body (1156 bytes per out/recon/method-extents.jsonl) not disassembled/recovered in this pass; separate task boundary"}
+  ],
+  "edges": [
+    {"from": "B0", "to": "H0", "kind": "unconditional_tail_branch", "confidence": "high; directly decoded from raw bytes this pass and corroborated by out/recon/method-extents.jsonl"}
+  ],
+  "limits": [
+    "Only B0 was decoded and revalidated from raw bytes in this pass. H0 is only bounded by the extents index; its instructions, calls, loads/stores and exception regions are not recovered here.",
+    "This is not a complete CFG for the logical OnBeforeSceneLoad->TakeScreenshot chain; do not use it as an implementation-ready control-flow contract beyond the 4-byte B0 block, which is complete and exhaustive for this method."
+  ]
+}
