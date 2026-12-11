@@ -1,0 +1,16 @@
+# Notas — T026/STATE_MACHINE/02000b18 (filho 15/20 do sub-lote 5, lote 1)
+
+Máquina: `<StartGameCorotine>d__24`, typedef 2838, token `0x02000b18`, dono `Game.Level.Arcade.RhythmGame.LevelLineRhythmGame`. Base: fila revisão 1919, main HEAD `9491571f`, filho em estado `pending`, disposição `required_historical_169`, dependências `T022, T023, T024, T025`. Trabalho local apenas: nenhuma escrita no GitHub, nenhuma alteração na fila, nenhum clone, nenhum script do repo executado.
+
+## O que foi medido (nesta rodada)
+
+1. **Desassembly independente de MoveNext** — o `.bin` do censo (1300 bytes, SHA `6bbead13ed3891a0b48bdaf440c7a4f4e6f257333c72e4e2cce4c8185f576928`, re-verificado) foi desmontado nesta rodada com **capstone 5.0.7** (ferramenta de sistema instalada via pip — não é código do repo; o `objdump` do sistema não suporta aarch64). Resultado salvo em `move-next.asm.txt` (SHA `5ed547a0bb7d3024d071acb560b5c4426b5ce83416edac264245eb9dd16e2c56`). Cruzamento com o censo: **325/325 endereços alcançáveis, 48/48 calls, 33/33 strict taken edges (+1 RET edge)** idênticos ao `flow-census/02000b18.json` (SHA `21d563285ebabae55d348d6e90fb23d6e0cb42917b636fc374cbe94126942bc4`). Janela `0x1f219b8..0x1f21ecc`, status `bounded_flow_only`, `complete_body_proven=false`, `exception_edges_recovered=false`.
+2. **Tabela de transições** construída sobre esse desassembly: Estado 0 escolhe a música (songs[songIndex], campo +0x20 ou +0x28 conforme bool em +0x50), calcula o atraso da primeira nota e rende. Estado 1 processa a nota i (intervalo, spawn via 0x25bb5d4 sem nome, tween LeanTween.moveY, id em +0x88), incrementa i e rende WaitForSeconds(intervalo). Ao fim das notas, rende WaitForSeconds(5.0) -> estado 2, que invoca um delegate estático e termina.
+3. **Cpp2IL** — `LevelLineRhythmGame.cs` (3587 bytes, SHA `e3d25043bd1cd74b8016b6cd40096d11b485a80dc2a3ac343c731edfd6354140`, re-verificado): classe `<StartGameCorotine>d__24` nas linhas 21–59 (6 campos), factory `StartGameCorotine` na linha 129 com `[IteratorStateMachine]`, `get_Current` com `Length: 8` (linhas 33 e 39). `field_index`/`token`/`offset_address` dos campos NÃO foram recuperados (metadata ausente) — registrados como null em result.json.
+4. **Spec** — `t026_proposed_tasks.json` (SHA `%s`): filho em `pending`, disposição `required_historical_169`, dependências T022/T023/T024/T025. A spec foi construída sobre a base `c353c918`/rev 1918, mas os SHAs do censo conferiram com a base desta rodada (main HEAD `9491571f`, rev 1919). Nenhum `tasks.json` da rev 1919 foi lido localmente nesta rodada; a revisão/cabeça vêm da instrução do coordenador.
+5. **Limites do recorte** — Dispose/Reset/.ctor/factory/get_Current: só as declarações do `.cs` (get_Current `Length: 8`); nenhum corpo, token ou vaddr recuperado (U8). Nenhum SHA de corpo do piloto foi reutilizado para este filho. Unknowns explícitos em result.json: U1, U2, U3, U4, U5, U6, U7, U8, U9, U11, U12, U13 (incluindo T024/T025 em U9).
+
+## Divergências
+
+Nenhuma: não existe contrato anterior deste filho para corrigir. As limitações do censo (conjunto alcançável parcial em jump-tables e landing pads, chamadas sem `metadata_targets`) estão registradas em `flow_census_crosscheck` e nos unknowns, não como divergências.
+

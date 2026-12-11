@@ -1,0 +1,18 @@
+# Notas — T026/STATE_MACHINE/02000aa8 (filho 4/20 do sub-lote 5, lote 1)
+
+Máquina: `<SlideItems>d__9`, typedef 2726, token `0x02000aa8`, dono `Game.Level.WaterSlide.LevelSlideItemsSpawner`. Base: fila revisão 1919, main HEAD `9491571f`, filho em estado `pending`, disposição `required_historical_169`, dependências `T022, T023, T024, T025`. Trabalho local apenas: nenhuma escrita no GitHub, nenhuma alteração na fila, nenhum clone, nenhum script do repo executado.
+
+## O que foi medido (nesta rodada)
+
+1. **Desassembly independente de MoveNext** — o `.bin` do censo (1204 bytes, SHA `bd8f07b7a50caddcac043fa4f2fd6baa4c5e8ef42cd192ef45300707a0f9be1f`, re-verificado) foi desmontado nesta rodada com **capstone 5.0.7** (ferramenta de sistema instalada via pip — não é código do repo; o `objdump` do sistema não suporta aarch64). Resultado salvo em `move-next.asm.txt` (SHA `9ce5f804ed58b8cf0003e2d8ff6e9a6ec748775a34b975691397966d8638640c`). Cruzamento com o censo: **282/282 endereços alcançáveis, 51/51 calls, 37/37 strict taken edges (+1 RET edge)** idênticos ao `flow-census/02000aa8.json` (SHA `4f6a17fa48fdc69f94b0fdcdc27f3dac610db922345fa40e959e515f0c1cf2dd`). Janela `0x1f02fb0..0x1f03464`, status `bounded_flow_only`, `complete_body_proven=false`, `exception_edges_recovered=false`.
+   Endereços só no desassembly (fora do conjunto alcançável do censo): 19 — 0x1f03170, 0x1f03174, 0x1f03178, 0x1f0317c, 0x1f03180, 0x1f03184, 0x1f03188, 0x1f0318c, 0x1f03190, 0x1f03194, 0x1f03198, 0x1f033b8, 0x1f033d8, 0x1f033dc, 0x1f033e0, 0x1f033e4, 0x1f033e8, 0x1f033ec, 0x1f03434.
+   Calls: 54 no desassembly vs 51 na lista de calls do censo (a diferença são chamadas fora do conjunto alcançável — ver `calls[]` em result.json).
+2. **Tabela de transições** construída sobre esse desassembly: Estado 0 destrói os itens imediatos de cada área ([this+0x20]) e obtém a lista de prefabs via TrySpawnObjectsFromBulkData; se a lista vier vazia, rende null e vai ao estado 1 (aqui resolvido: o null-yield grava state=1, pois w21=1 já estava fixado em 0x1f03238 antes do tbz). Estado 1 continua a enumeração, reposicionando itens; ao esgotar, o estado 2 inicializa os itens um a um com WaitForSeconds(2.0). Blocos de landing-pad de exceção fora do conjunto alcançável do censo (19 endereços).
+3. **Cpp2IL** — `LevelSlideItemsSpawner.cs` (2002 bytes, SHA `4d58ccee759c64d709a8b689348a9cf99138618f71db6a4293b5a532f7358851`, re-verificado): classe `<SlideItems>d__9` nas linhas 6–43 (5 campos), factory `SlideItems` na linha 70 com `[IteratorStateMachine]`, `get_Current` com `Length: 8` (linhas 17 e 23). `field_index`/`token`/`offset_address` dos campos NÃO foram recuperados (metadata ausente) — registrados como null em result.json.
+4. **Spec** — `t026_proposed_tasks.json` (SHA `%s`): filho em `pending`, disposição `required_historical_169`, dependências T022/T023/T024/T025. A spec foi construída sobre a base `c353c918`/rev 1918, mas os SHAs do censo conferiram com a base desta rodada (main HEAD `9491571f`, rev 1919). Nenhum `tasks.json` da rev 1919 foi lido localmente nesta rodada; a revisão/cabeça vêm da instrução do coordenador.
+5. **Limites do recorte** — Dispose/Reset/.ctor/factory/get_Current: só as declarações do `.cs` (get_Current `Length: 8`); nenhum corpo, token ou vaddr recuperado (U8). Nenhum SHA de corpo do piloto foi reutilizado para este filho. Unknowns explícitos em result.json: U1, U2, U3, U5, U6, U7, U8, U9, U11, U12, U13 (incluindo T024/T025 em U9).
+
+## Divergências
+
+Nenhuma: não existe contrato anterior deste filho para corrigir. As limitações do censo (conjunto alcançável parcial em jump-tables e landing pads, chamadas sem `metadata_targets`) estão registradas em `flow_census_crosscheck` e nos unknowns, não como divergências.
+
