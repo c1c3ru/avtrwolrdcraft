@@ -27,6 +27,18 @@
       "path": "tools/data/t015_type_category_rules.json",
       "sha256": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
       "sha256_refreshed_note": "Stale hash from a prior version of the rules table; re-measured and updated during the 2026-12 citation/classification fix pass."
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-child-index.json",
+      "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5"
+    },
+    {
+      "path": "out/mb/Game.Store.StoreAvatarPassViewManager.jsonl.gz",
+      "sha256": "f8388b6cb5f7fd696da5e14e211f1c43d25e16f01dc93e0c56f71f7e880d3827"
+    },
+    {
+      "path": "out/mb/Game.Store.StoreAvatarPassPurchaseWindow.jsonl.gz",
+      "sha256": "a46f6f1829fc423213000f14eb0a58e78103dced538cc69842453196579af3df"
     }
   ],
   "counts": {
@@ -40,21 +52,21 @@
     "prefab_instances_authored_in_scene": 0
   },
   "classification_breakdown": {
-    "ui_infrastructure": 25,
+    "ui_infrastructure": 26,
     "auxiliary_data": 5,
     "gameplay_ui": 6,
-    "gameplay_logic": 3
+    "gameplay_logic": 2
   },
-  "classification_method_detail": "39/39 objetos classificados: 34 pela tabela de voto majoritario, 5 scripts novos (StoreAvatarPassPurchaseButton, StoreAvatarPassPurchaseWindow, StoreAvatarPassViewManager, StoreScrollLastItem, RectTransformToScreen, decididos neste lote) classificados manualmente apos leitura do C# decompilado -- 2 gameplay_logic (janela de compra real com IAP e gerente de view), 1 gameplay_ui (botao de compra), 2 auxiliary_data (layout responsivo e marcador vazio sem logica).",
+  "classification_method_detail": "Os cinco tipos de script destacados na análise (StoreAvatarPassPurchaseButton, StoreAvatarPassPurchaseWindow, StoreAvatarPassViewManager, StoreScrollLastItem e RectTransformToScreen) aparecem em seis objetos. As categorias desses objetos são 2 gameplay_logic, 2 auxiliary_data, 1 gameplay_ui e 1 ui_infrastructure. O EventSystem é infraestrutura de entrada da interface. Main Camera reúne componentes nativos de suporte audiovisual.",
   "family_binding": {
     "family": "System/Feature (secao da loja para o 'avatar pass', um passe de recompensas pago)",
-    "evidence": "Pasta Assets/Game/Store/Scenes/; StoreAvatarPassPurchaseWindow lida com IAP real (OnIAPEnded, ClaimReward). Reutiliza sharedassets237.assets, a mesma declarada por 237 (Store)."
+    "evidence": "O índice versionado registra StoreAvatarPass no índice 238. Os exports tipados de level238 confirmam StoreAvatarPassViewManager (componente 170, GameObject 38) e StoreAvatarPassPurchaseWindow (148, 27) no inventário estático."
   },
   "secret_system_findings": {
     "not_applicable": "Nao aplicavel -- cena de infraestrutura de sistema, sem conteudo de gameplay de nivel."
   },
   "navigation_findings": {
-    "not_applicable": "Sem LevelLevelSwitcher. StoreAvatarPassViewManager.Show() sugere abertura programatica desta cena, plausivelmente a partir de 237 (Store) dado o compartilhamento de sharedassets237.assets."
+    "not_applicable": "O inventário não registra LevelLevelSwitcher. A cena de origem da abertura programática permanece em aberto."
   },
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
@@ -62,5 +74,10 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "object_inventory_provenance": {
+    "path": "out/recon/tasks/T042/scene-contracts/level238/objects.jsonl",
+    "sha256": "f0782d48aa0b14b9626db21f93e558f094109c6177ccd7c2ce41c859157bc1e0",
+    "note": "Os 39 registros de objects.jsonl reproduzem o inventário T042, com o campo classification acrescentado."
   }
 }
