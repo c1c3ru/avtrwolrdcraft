@@ -40,6 +40,12 @@ namespace AvatarWorld.Core.Localization
         static readonly Dictionary<string, string[]> Table = new Dictionary<string, string[]>
         {
             ["back"] = new[] { "Voltar", "Back", "Volver", "Kembali" },
+            ["phone.title"] = new[] { "Celular", "Phone", "Móvil", "Ponsel" },
+            ["phone.apps"] = new[] { "Apps offline", "Offline apps", "Apps sin conexión", "Aplikasi offline" },
+            ["phone.contacts"] = new[] { "Contatos", "Contacts", "Contactos", "Kontak" },
+            ["phone.empty"] = new[] { "Nenhum contato nesta cena", "No contacts in this scene", "No hay contactos en esta escena", "Tidak ada kontak di area ini" },
+            ["phone.contact"] = new[] { "Avatar da cena · {0}", "Scene avatar · {0}", "Avatar de la escena · {0}", "Avatar area · {0}" },
+            ["phone.close"] = new[] { "Fechar", "Close", "Cerrar", "Tutup" },
             ["speech.title"] = new[] { "Falas", "Speech", "Diálogos", "Dialog" },
             ["speech.Statement"] = new[] { "Expressões", "Expressions", "Expresiones", "Ekspresi" },
             ["speech.Navigation"] = new[] { "Lugares", "Places", "Lugares", "Tempat" },

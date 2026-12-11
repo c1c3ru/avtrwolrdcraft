@@ -41,6 +41,7 @@ namespace AvatarWorld.Runtime
         AvatarGpuRuntime _avatar;
         float _walkTarget;
         bool _walking;
+        OfflinePhoneOverlay _phone;
         const float WalkSpeed = 3.2f;
         const float AvatarY = -2.45f;
         const float AvatarScale = 0.6f;
@@ -80,7 +81,7 @@ namespace AvatarWorld.Runtime
             var itemIndices = new HashSet<int>(extras != null ? JsonUtility.FromJson<InteriorExtras>(extras.text).items : new List<int>());
             BuildSprites("Interiors/" + key + "/sprites/", itemIndices);
             var npcText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_npcs");
-            if (npcText != null) _npcs = JsonUtility.FromJson<NpcFile>(npcText.text).npcs;
+            if (npcText != null) _npcs = JsonUtility.FromJson<NpcFile>(npcText.text)?.npcs ?? new List<NpcEntry>();
             var caText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_ca");
             _caFile = caText != null ? JsonUtility.FromJson<SceneCAInstancesFile>(caText.text) : null;
             BuildAvatar();
@@ -306,6 +307,12 @@ namespace AvatarWorld.Runtime
             back.GetComponent<Button>().targetGraphic = image;
             back.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); _onBack?.Invoke(); });
             if (_avatar != null) root.AddComponent<AvatarSpeechOverlay>().Begin((RectTransform)root.transform, _camera, _avatar);
+            var contactIds = new List<int>();
+            foreach (var npc in _npcs)
+                if (npc != null) contactIds.Add(npc.id);
+            _phone = root.AddComponent<OfflinePhoneOverlay>();
+            _phone.Begin((RectTransform)root.transform, contactIds);
+
 
             if (_caFile != null && _caFile.handlers != null && _caFile.handlers.Count > 0)
             {
@@ -325,6 +332,14 @@ namespace AvatarWorld.Runtime
 
         void Update()
         {
+            if (_phone != null && _phone.IsOpen)
+            {
+                _walking = false;
+                _pressing = false;
+                _pressedSpeaker = null;
+                EndDrag();
+                return;
+            }
             UpdateWalk();
             if (_camera == null || !TryPointer(out bool down, out bool up, out bool held, out Vector2 pos)) { _pressing = false; _pressedSpeaker = null; EndDrag(); return; }
             if (down && !RectTransformUtility.RectangleContainsScreenPoint(_backRect, pos, null) && !PointerOverUi(pos))
