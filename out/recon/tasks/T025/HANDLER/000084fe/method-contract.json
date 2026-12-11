@@ -1,0 +1,63 @@
+{
+  "schema": "avtr-recon-method-contract/v1",
+  "task": "T025/HANDLER/000084fe",
+  "status": "partial",
+  "semantic_completion": false,
+  "method": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Level.LevelScreenshotManager",
+    "name": "OnBeforeSceneLoad",
+    "token": "0x060084ff",
+    "method_definition_index": 34046,
+    "parameter_count": 0,
+    "return_type": "void (Cpp2IL signature; raw return signature not independently decoded during this pass)",
+    "vaddr": "0x231979c",
+    "file_offset": "0x231579c",
+    "extent": {
+      "bytes": 4,
+      "last_instruction": "B (tail branch)",
+      "target": "0x23197a0",
+      "target_method": "PWC.Level.LevelScreenshotManager.TakeScreenshot",
+      "target_token": "0x06008500",
+      "target_method_definition_index": 34047,
+      "extent_source": "out/recon/method-extents.jsonl (proven=true) and direct byte decode performed this pass; both agree"
+    }
+  },
+  "static_observations": [
+    "Direct byte read at file_offset 0x231579c (this pass, from out/recon/il2cpp/libil2cpp.so) returns the 4-byte little-endian word 0x14000001.",
+    "Decoded as AArch64 unconditional branch B with imm26=1: opcode bits[31:26]=0b000101, offset = imm26<<2 = 4 bytes, target = 0x231979c + 4 = 0x23197a0, which is exactly TakeScreenshot's indexed vaddr.",
+    "out/recon/method-extents.jsonl independently records the same vaddr with bytes=4, last='b', proven=true, corroborating the decode without relying on the next MethodDef boundary alone.",
+    "The next MethodDef (TakeScreenshot) begins exactly 4 bytes after this method's vaddr, consistent with (but not solely the basis for) the recovered 4-byte extent.",
+    "cpp2il's DiffableCs stub shows 'private void OnBeforeSceneLoad() { }' with an empty body (generator convention, not evidence of no-op); the recovered bytes show the real body is a single unconditional tail branch, not an empty method.",
+    "Bits beyond imm26 are zero and the opcode class (000101) admits no condition/link-register semantics; this is a plain B, not BL/CBZ/TBZ, so there is no conditional guard and no return address is pushed by this instruction itself."
+  ],
+  "effects_recovered_for_callback": [
+    "Unconditionally tail-transfers control to TakeScreenshot() on the same receiver (x0 unmodified by this instruction) and returns whatever TakeScreenshot returns when TakeScreenshot returns.",
+    "This callback itself performs no other load/store, call, branch, or state mutation: the entire recovered body is the one branch instruction."
+  ],
+  "helper_effects_status": "TakeScreenshot not resolved in this pass; out/recon/method-extents.jsonl reports its own extent as 1156 bytes ending in 'bl' (proven=true), i.e. a nontrivial body, left open as a separate MethodDef/task boundary",
+  "registration_context": [
+    "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json records a DERIVED_static_registration_edge_not_runtime_observed from PWC.Level.LevelScreenshotManager.Awake (token 0x060084fe) at call site 0x2319798, constructing a delegate bound to this method (receiver x19/this preserved into the Action ctor, GOT metadata usage index 34046 matches this method) and passing it to PWC.GameSceneManager.add_OnBeforeSceneLoadStage2Action (token 0x060056f2).",
+    "This is a static registration edge only (bytes-level), not a runtime-observed subscription; classification carried forward unchanged from that prior analysis."
+  ],
+  "field_context_from_cpp2il": [
+    {"name": "TEXTURE_SUFFIX", "offset": "0x0", "type": "const string", "value": "\"_screenshot\""},
+    {"name": "_camera", "offset": "0x20", "type": "Camera"},
+    {"name": "_screenshotArea", "offset": "0x28", "type": "RectTransform"}
+  ],
+  "evidence": [
+    {"path": "out/recon/il2cpp/libil2cpp.so", "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728", "claim": "native image identity and raw method bytes (direct read at file_offset 0x231579c this pass)"},
+    {"path": "out/recon/il2cpp/global-metadata.dat", "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6", "claim": "managed MethodDef metadata identity"},
+    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "MethodDef indexes and native addresses for this method and its siblings (Awake, TakeScreenshot, WaitForTakeScreenshot, OnDestroy, .ctor)"},
+    {"path": "out/recon/method-extents.jsonl", "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717", "claim": "independently reported bounded extent for this method (4 bytes, last=b, proven=true) and for TakeScreenshot (1156 bytes, last=bl, proven=true)"},
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelScreenshotManager.cs", "sha256": "092e2442d4f24ea8410da4dab20c16c462c49d00fe97c6a5c21e2bda88cd833a", "claim": "method names, field names/offsets/types (generated output)"},
+    {"path": "reports/recon/scene_subscribers.json", "sha256": "e1654deafc615dfeed02e1d047d0f154f06e0a58a1a1b1c0c104cb78fbb3d38e", "claim": "static registration candidate context"},
+    {"path": "out/recon/tasks/T025/METHOD/8e708ca7d06e0b52/stage_candidate_analysis.json", "sha256": "efe164be13ed7519a95b9fcef309e6a4bdeb9687fbf49bda0954a41c929d7088", "claim": "prior bounded Stage callback candidate analysis; Awake registration edge for this method"}
+  ],
+  "limits": [
+    "REA analyze_function/procedure_assembly did not return usable fresh evidence this pass: Hopper timed out waiting for a loader/license dialog (provider_timeout, matches the documented T004 blocker); Ghidra's procedure_assembly request exceeded the 120s foreground window and was cancelled in favor of the direct byte decode, which independently settles the extent/semantics for this 4-byte body.",
+    "TakeScreenshot's own body (1156 bytes) was not disassembled or decompiled in this pass; its semantics, field reads (_camera/_screenshotArea), and any guard/exception paths remain unresolved and are a separate MethodDef/task boundary.",
+    "Field offsets/types come from generated Cpp2IL source; raw metadata field-offset corroboration against global-metadata.dat was not performed in this pass.",
+    "No runtime observation was collected."
+  ]
+}
