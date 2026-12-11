@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import fix_t015_scene_citation_and_classification as fixer  # noqa: E402
 import recon_queue as rq  # noqa: E402
 
-ACTOR = "claude-fix-t015-scene-batch-2026-12"
+ACTOR = "claude-fix-t015-scene-batch-2026-12-round2"
 NOTE_TEMPLATE = (
     "Correcao mecanica em lote (2 camadas seguras, nao a cauda longa de defeitos "
     "unicos por cena -- ver docs/RECON_T015_SCENE_CITATION_FIX.md). Mudancas "
@@ -42,7 +42,6 @@ def main():
         t for t in tasks_data["tasks"]
         if t["id"].startswith("T015/SCENE/")
         and t["state"] == "rejected"
-        and "navigation-map" in (t.get("review") or {}).get("note", "")
     ]
     print(f"{len(targets)} target tasks", file=sys.stderr)
 
@@ -80,7 +79,7 @@ def main():
         "no_change": [r["id"] for r in results if r.get("changed_flags") == []],
     }
     print(json.dumps(summary, indent=2, ensure_ascii=False))
-    (ROOT / "reports/recon/t015_scene_batch_fix_2026-12.json").write_text(
+    (ROOT / "reports/recon/t015_scene_batch_fix_2026-12_round2.json").write_text(
         json.dumps({"results": results, "summary": summary}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
