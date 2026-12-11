@@ -20,38 +20,52 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
-    }
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 21 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_TrainStation_Z1B2.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "level_emptybase_family_membership",
       "detail": "225/253 cached scenes carry PWC.Level.LevelManager/PWC.LevelPhone.DeliveryApp.DeliveryBusinessesManager (the 'Level' EmptyBase family signature, confirmed by direct grep against all 253 cached objects.jsonl); this scene is one of them, consistent with the family already catalogued in T015/SCENE/247.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "own_authoring_path_full_dominance",
       "detail": "All 15/15 PDPrefab records in this scene carry the own-authoring path prefix 'Level/SceneItems/Level_TrainStation_Z1B2/' (Mop_Held, Trolley_01, Bucket, Wheelchair, Travel_Card, and 10 numbered Brochure_* items). No shared-catalog or cross-level PDPrefab records at all, unlike most other Level-family scenes inspected so far -- full self-authored prop set.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "unique_scripts_and_sceneguid_in_corpus",
       "detail": "Game.Level.Locker.LevelLockersManager, Game.Level.LevelGachaponMachineCoinSlot and Game.Level.TimedLocker.LevelLockerDoor each appear in exactly 1/253 cached scenes (grep-confirmed) -- a train-station-specific timed-locker + gachapon-machine signature not seen in any other scene inspected so far. Sampled PDSceneObject.scene_guid values for the locker Door (94c957b9-949c-425f-94e3-e4aba59ba83a) and the gachapon CoinSlot (9a7f603e-350f-4a7d-bb6e-d1c18f8414ae) each resolve to exactly 1/253 scenes in PDSceneObject.jsonl.gz and 0/253 in PrefabGuidPaths.jsonl.gz -- scene-unique identities, not template constants, reconfirming the dual-GUID-namespace finding from T015/SCENE/006-008.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "naming_convention_variant",
       "detail": "This scene's own name and item suffixes use 'Z1B2' with NO trailing 'L<n>' (Level) segment, unlike most other SunriseHills scenes inspected so far which use 'Z<n>B<n>L<n>' (e.g. Z1B1L1, Z1B2L1). Recorded as an open naming-convention unknown (see unknowns.jsonl), not assumed to be a typo or a different numbering scheme.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -129,5 +143,13 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (656 objects, 2504 components, 15 roots)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind the locker/gachapon secret triggers, and the serialized SecretFullId/extraData field values are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind the locker/gachapon secret triggers, and the serialized SecretFullId/extraData field values are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": true,
+    "matched_building": "TrainStation",
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }

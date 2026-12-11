@@ -21,9 +21,8 @@
   "classification_breakdown": {
     "gameplay_logic": 330,
     "gameplay_ui": 32,
-    "ui_infrastructure": 218,
-    "auxiliary_data": 183,
-    "editor_only": 0
+    "auxiliary_data": 182,
+    "ui_infrastructure": 219
   },
   "classification_method_detail": "Priority order per the canonical LightSystem rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md): editor hints > LightSystem managers (gameplay_logic) > real feature script (PWC.Level.*/Game.Level.*/PWC.BackgroundPlanet*/PWC.BackgroundSky/PWC.LevelContextualAnimation.LevelContextualAnimationItem/PWC.LevelScreenRecording.* -> gameplay_logic, with a co-occurring Lit* component always treated as incidental decoration) > feature-specific UI/animation script (Spine.Unity.*/PWC.LevelPhone.*/PWC.FTUE.*/PWC.LevelContextualAnimation.LevelContextualAnimationMenu/etc -> gameplay_ui) > generic engine/UI-infrastructure only (UnityEngine.UI.*/UnityEngine.EventSystems.*/ScreenScripts.*/PWC.GameUIElement, no project feature script -> ui_infrastructure) > Lit*/marker(CShapes.CShape, PD*, PersistentDataManager, DetachChildrenOnAwake)/Spine-rig only, no feature script -> auxiliary_data. Sanity-checked: 0/183 auxiliary_data objects carry any script outside the Lit/marker/rig/generic-infra sets. 0 scripts remained genuinely unmapped after calibrating the ruleset against this scene's own vocabulary (BackgroundPlanet family, ScreenScripts, PersistentDataManager) by cross-checking already-committed classifications from task 029.",
   "finding": "Level_Pasture_L156 is a dedicated farm/pasture level in the Countryside town built on the 225-scene 'Level' EmptyBase template. Its most relevant content finding is a genuine multi-trigger 'Secret' easter egg, 'Secret_Old_Friends_L196' (root object with LevelOnSecretSolvedEvent as listener and two child LevelSecretSolveBroadcaster triggers, one of them a feed-item drop/consumer area), explicitly tied by name to level196 -- a real instance of the project's documented Secret mechanic, distinct from five other 'Secret'/'FindGateTokens'-named spawner objects in the same scene (SecretButterfliesAndFireflies, FindGateTokensButterflySecret, FindGateTokensSecret, SecretFlowerCrownSpawner, SecretTokensCowBellSpawner) which were verified to carry NO LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent and instead use only generic OneTimeEvent/LevelEventCounterHandler/LevelSpawner building blocks -- a separate, informally-named hidden-collectible hunt, not an instance of the formal Secret system nor of the distinct 'Retro Hunt' system from task 028. A second cross-level link was found nested as a child of the scene's own searchable item 'Secret_Note_L156': a bare-sprite child object 'Secret_Clue_01_L59__Open' ties this level into the already-documented level59/ShopBoulevard fetch-quest chain (tasks 018/019/022). A third cross-level prop, 'Trough_01_L150' (LevelFillableHandler), is reused from level150 unmodified.",
@@ -51,17 +50,50 @@
     "out/recon/tasks/T015/SCENE/143-f4e1d0bc5239a89c/result.json"
   ],
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level143/scene-contract.json"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level143/objects.jsonl"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level143/cached-roots.jsonl"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level143/result.json"},
-    {"path": "out/navigation-map/scenes.json"},
-    {"path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz"},
-    {"path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz"},
-    {"path": "out/mb/PWC.PersistentData.PDPrefab.jsonl.gz"},
-    {"path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md"},
-    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/OneTimeEvent.cs"},
-    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelEventCounterHandler.cs"},
-    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/ContextualAnimation/LevelCABrochureSearchItemHandler.cs"}
-  ]
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level143/scene-contract.json"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level143/objects.jsonl"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level143/cached-roots.jsonl"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level143/result.json"
+    },
+    {
+      "path": "out/navigation-map/scenes.json",
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz"
+    },
+    {
+      "path": "out/mb/PWC.PersistentData.PDPrefab.jsonl.gz"
+    },
+    {
+      "path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/OneTimeEvent.cs"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelEventCounterHandler.cs"
+    },
+    {
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/ContextualAnimation/LevelCABrochureSearchItemHandler.cs"
+    }
+  ],
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }

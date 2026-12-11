@@ -20,26 +20,36 @@
       "unity_version": "2022.3.70f1",
       "player_version": "5.x.x",
       "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253
-    }
+      "buildsettings_candidate_payload_count": 253,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    },
+    "git_verifiable": false,
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
       "detail": "out/navigation-map/scenes.json entry for build_index 247 states scene_path Assets/PazuWorldCore/PSDToLevel/Scenes/LevelEditor_EmptyBase_Scene.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true
+      "reused_from_T042": true,
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
     {
       "signal": "cross_corpus_name_uniqueness_NOT_APPLICABLE",
       "detail": "A grep for 'PWC.LevelPhone.Phone' (and most other feature scripts in this scene) across all 253 cached level objects.jsonl returns 225 matches, not 1: this scene's LevelManager/LightSystem/LevelPhone/weather structure is a shared template reused by 225/253 BuildSettings scenes. The content-uniqueness corroboration method used for T015/SCENE/245 and /246 is therefore not available for this task (see unknowns.jsonl U1).",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     },
     {
       "signal": "structural_minimum_within_template_family",
       "detail": "Among the 225 scenes sharing this exact template structure, level247 has the fewest GameObjects (356) -- an exact, independently-checked rank-1 minimum, not an approximation. This is consistent with the scene's own name ('EmptyBase'): every other scene built on this template adds its own gameplay content on top, so has strictly more objects. This is weaker than a true uniqueness proof but is a genuine, checkable content signal beyond a bare name/index join.",
       "reused_from_T042": false,
-      "new_in_this_task": true
+      "new_in_this_task": true,
+      "git_verifiable": true,
+      "git_verifiable_note": "Self-contained in files committed to this repository; does not depend on any gitignored path."
     }
   ],
   "cached_root_crosscheck": {
@@ -55,15 +65,33 @@
   "serialized_pdprefab_component_count": 0,
   "serialized_pdsceneobject_component_count": 2,
   "serialized_pdsceneobject_detail": [
-    {"game_object": "LevelCamera", "sceneGuid": "1d1a193d-0dad-466f-9a88-25cfacaa79d6", "cross_referenced_against_PrefabGuidPaths": false, "cross_reference_result": "zero matches (zgrep)"},
-    {"game_object": "BackgroundPlanet", "sceneGuid": "3c550471-4621-4dea-887c-d2dc0cee465d", "cross_referenced_against_PrefabGuidPaths": false, "cross_reference_result": "zero matches (zgrep)"}
+    {
+      "game_object": "LevelCamera",
+      "sceneGuid": "1d1a193d-0dad-466f-9a88-25cfacaa79d6",
+      "cross_referenced_against_PrefabGuidPaths": false,
+      "cross_reference_result": "zero matches (zgrep)"
+    },
+    {
+      "game_object": "BackgroundPlanet",
+      "sceneGuid": "3c550471-4621-4dea-887c-d2dc0cee465d",
+      "cross_referenced_against_PrefabGuidPaths": false,
+      "cross_reference_result": "zero matches (zgrep)"
+    }
   ],
   "game_object_count": 356,
   "root_game_object_count": 6,
   "unity_component_type_counts": {
-    "AudioListener": 1, "Camera": 1, "Canvas": 1, "CanvasRenderer": 244,
-    "MeshFilter": 1, "MeshRenderer": 1, "MonoBehaviour": 495, "RectTransform": 343,
-    "SortingGroup": 1, "SpriteRenderer": 3, "Transform": 13
+    "AudioListener": 1,
+    "Camera": 1,
+    "Canvas": 1,
+    "CanvasRenderer": 244,
+    "MeshFilter": 1,
+    "MeshRenderer": 1,
+    "MonoBehaviour": 495,
+    "RectTransform": 343,
+    "SortingGroup": 1,
+    "SpriteRenderer": 3,
+    "Transform": 13
   },
   "component_instance_count_total": 1104,
   "classification_method": "rule_based_on_monobehaviour_script_signature (87 distinct script-signatures across 356 objects; classified by script namespace/type priority rules, not individually hand-authored per object -- see tools/classify logic recorded in result.json new_verification_performed_this_task)",
@@ -76,16 +104,33 @@
   },
   "finding": "LevelEditor_EmptyBase_Scene is the master template every real gameplay 'level' scene in this game is built on top of (225/253 BuildSettings scenes share its exact LevelManager/LightSystem/weather/PersistentDataManager/LevelCamera/LevelCanvas/EventSystem root structure). It is the first place in this reconstruction project's static analysis where the in-game smartphone 'Phone' app system is fully inventoried: Delivery (DeliveryContent/DeliveryProductsManager/DeliveryBusinessesManager/DeliveryTrackingManager/DeliveryProgressBar/DeliveryOrderNowButton/DeliveryProductsBottomBar), Vehicles (VehicleContent/VehiclesAddButton/VehiclesCategoryButton/CheckIfVehicleAppIsLockedOnLevel), Contacts (ContactsContent/ContactsPage/ContactsCategoryButton/ContactsAddButton/ContactsArrow) and Achievements (AchievementsContent/PiggyBankToStoreIcon/LevelPazuCurrencyViewer) apps, plus the level-maker's own in-scene editing tools (LevelMakerRotationButton/LevelMakerItemDestroyButton/LevelMakerObjectSimpleOptionsMenu/LevelMakerItemsMenuIconForClaimAnimation), a contextual-animation menu+7 LevelContextualAnimationItem instances, an avatar-speech UI menu, a UGC item-delete confirmation message, a weather manager with a boombox-anniversary handler, and a screen-recording manager. No UnityEditor-namespace components were found anywhere in the 356 objects despite the scene's path implying an editor tool.",
   "external_files_declared_by_scene": [
-    "globalgamemanagers.assets", "Library/unity default resources",
-    "resources.assets", "sharedassets5.assets", "sharedassets4.assets"
+    "globalgamemanagers.assets",
+    "Library/unity default resources",
+    "resources.assets",
+    "sharedassets5.assets",
+    "sharedassets4.assets"
   ],
   "external_files_loaded_by_this_inspector": false,
   "unresolved_record_count": 0,
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level247/scene-contract.json", "sha256": "d9806b848e40a05ceb0d4e85c02d5ef89d93ec772ea3cb1232ba6a5afa177709"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level247/objects.jsonl", "sha256": "c3842ee4adb50854713b2a31782ae92a8e09cc8a4895ede616a458bc10290133"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level247/result.json", "sha256": "61ad0239e58fed4db69d412b3b60976432d0962f02aa3901491d92189519bfb0"},
-    {"path": "out/navigation-map/scenes.json", "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level247/scene-contract.json",
+      "sha256": "d9806b848e40a05ceb0d4e85c02d5ef89d93ec772ea3cb1232ba6a5afa177709"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level247/objects.jsonl",
+      "sha256": "c3842ee4adb50854713b2a31782ae92a8e09cc8a4895ede616a458bc10290133"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level247/result.json",
+      "sha256": "61ad0239e58fed4db69d412b3b60976432d0962f02aa3901491d92189519bfb0"
+    },
+    {
+      "path": "out/navigation-map/scenes.json",
+      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
+      "git_verifiable": false,
+      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+    }
   ],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of 'PWC.LevelPhone.Phone' across all 253 cached levels (225 matches -- discovered this is a shared template, not scene-unique content).",
@@ -94,5 +139,13 @@
     "Rule-based classification of all 356 GameObjects by their MonoBehaviour script-signature (87 distinct signatures), independently recounting game_object_count/root_game_object_count/component counts and confirming exact match against T042's cached figures (1104 total components)."
   ],
   "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
-  "scope": "GameObject/Transform/component inventory plus binding-evidence assessment (including the negative finding that content-uniqueness does not apply here) and rule-based classification; individual sprite/asset identities, exact in-game Phone-app/LevelMaker-tool/weather method behaviour, and the 'StartingPosition' object's consumer are not established (see unknowns.jsonl)."
+  "scope": "GameObject/Transform/component inventory plus binding-evidence assessment (including the negative finding that content-uniqueness does not apply here) and rule-based classification; individual sprite/asset identities, exact in-game Phone-app/LevelMaker-tool/weather method behaviour, and the 'StartingPosition' object's consumer are not established (see unknowns.jsonl).",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
 }
