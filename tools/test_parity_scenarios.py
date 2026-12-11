@@ -84,11 +84,48 @@ class ScenarioState(unittest.TestCase):
             ps.update_state(path, "cabin", "D4", "red", note="90 de 134 itens")
             state = json.loads(path.read_text())
             self.assertEqual(state["cabin"]["D4"]["state"], "red")
-            self.assertEqual(state["cabin"]["D4"]["attempts"], 1)
+            self.assertEqual(state["cabin"]["D4"]["attempts"], 0)
             ps.update_state(path, "cabin", "D4", "green", note="134 de 134")
             state = json.loads(path.read_text())
             self.assertEqual(state["cabin"]["D4"]["state"], "green")
-            self.assertEqual(state["cabin"]["D4"]["attempts"], 2)
+            self.assertEqual(state["cabin"]["D4"]["attempts"], 0)
+
+
+    def test_legacy_scans_are_preserved_but_do_not_use_the_attempt_budget(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "scenario_state.json"
+            path.write_text(json.dumps({"cabin": {"D4": {"attempts": 6}}}))
+            ps.update_state(path, "cabin", "D4", "red", "medição atual")
+            ps.record_attempt(path, "cabin", "D4", "item ausente", "verificar vínculo", "relatorio-1")
+            entry = json.loads(path.read_text())["cabin"]["D4"]
+            self.assertEqual(entry["legacy_scan_count"], 6)
+            self.assertEqual(entry["attempts"], 1)
+            self.assertEqual(entry["attempt_log"][0]["failure"], "item ausente")
+            self.assertEqual(entry["attempt_log"][0]["approach"], "verificar vínculo")
+            self.assertEqual(entry["attempt_log"][0]["evidence"], "relatorio-1")
+
+    def test_sixth_attempt_is_blocked_without_overwriting_any_evidence(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "scenario_state.json"
+            for i in range(5):
+                ps.record_attempt(path, "cabin", "D4", f"falha {i}", f"mudança {i}", f"evidência {i}")
+            before = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, "5 tentativas"):
+                ps.record_attempt(path, "cabin", "D4", "sexta falha", "outra mudança", "novo relatório")
+            self.assertEqual(path.read_bytes(), before)
+            state = ps.record_attempt(path, "cabin", "D6", "falha distinta", "rota alternativa", "outra evidência")
+            self.assertEqual(state["cabin"]["D6"]["attempts"], 1)
+
+    def test_duplicate_attempt_and_empty_evidence_are_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "scenario_state.json"
+            ps.record_attempt(path, "cabin", "D4", "falha", "mudança", "relatório")
+            before = path.read_bytes()
+            with self.assertRaisesRegex(ValueError, "já registrada"):
+                ps.record_attempt(path, "cabin", "D4", "falha", "mudança", "relatório")
+            with self.assertRaisesRegex(ValueError, "obrigatórias"):
+                ps.record_attempt(path, "cabin", "D4", "falha", "mudança", " ")
+            self.assertEqual(path.read_bytes(), before)
 
 
 if __name__ == "__main__":
