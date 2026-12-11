@@ -16,10 +16,9 @@
   },
   "classification_breakdown": {
     "gameplay_logic": 344,
+    "auxiliary_data": 205,
     "gameplay_ui": 89,
-    "ui_infrastructure": 219,
-    "auxiliary_data": 206,
-    "editor_only": 0
+    "ui_infrastructure": 220
   },
   "classification_method_detail": "Rule-based on MonoBehaviour script signature, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-024 (classify_028.py, adapted from classify_024.py; added the global-namespace scripts LevelInitAchievementDictionary and LevelCALabeledItemInHandHandler to the feature-logic prefixes after confirming both via their decompiled classes, confirmed by a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components.",
   "finding": "Level_SchoolHallway_L12 (SunriseHills town, build_index 28) is a school hallway with lockers, benches, and a door to another level -- extends the school building already seen in T015/SCENE/024 (7/90 of this scene's own PDPrefab records resolve to Level_Classroom_L11's authoring path). Surfaces a new named content pattern: a 'RetroHuntSecrets' root carries LevelInitAchievementDictionary, confirmed (via decompiled class plus a matching PWC.World.Buildings.WorldBuildingRetroHuntNewBadge world-map UI class) to be a real server-driven seasonal event ('Retro Hunt'), present in 15/253 scenes, layered on top of the ordinary Secret-system infrastructure documented in T015/SCENE/007. This scene's 2 LevelSecretSolveBroadcaster instances use a new naming convention -- generic numeric names ('Secret_10001', 'Secret_10002') rather than content-descriptive names, consistent with event-generated secrets. It also carries a NEW cross-level clue pair ('Secret_Clue_01_L39'/'Secret_Clue_01_L39__Open') authored for level39 -- a different target level from every fetch-quest chain seen in 018/019/022 (all pointed to level59/ShopBoulevard), showing the cross-level fetch-quest pattern recurs with different source/target pairs rather than being one fixed chain. As in 017/019, two 'Secret_Poster_*_L12' objects were individually checked and carry no Secret* script -- registered as an unknown, not assumed related. The LightSystem priority rule was applied from the start, no retrofit needed.",
@@ -52,5 +51,12 @@
     "Wrote classify_028.py (adapted from classify_024.py); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script and zero unmatched-default fallbacks.",
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (858 objects, 3696 components, 50 roots)."
   ],
-  "recommended_next_step": "Independent review (different actor from claude-t015-scene-028) before marking done. A future task could cross-diff level39 to find the reward paired with Secret_Clue_01_L39, and check whether other RetroHuntSecrets-carrying scenes (15/253) share generically-numbered LevelSecretSolveBroadcaster instances with this one."
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-028) before marking done. A future task could cross-diff level39 to find the reward paired with Secret_Clue_01_L39, and check whether other RetroHuntSecrets-carrying scenes (15/253) share generically-numbered LevelSecretSolveBroadcaster instances with this one.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": true,
+    "matched_building": "School_T1S2",
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }

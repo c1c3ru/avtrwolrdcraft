@@ -16,10 +16,9 @@
   },
   "classification_breakdown": {
     "gameplay_logic": 271,
+    "auxiliary_data": 216,
     "gameplay_ui": 92,
-    "ui_infrastructure": 219,
-    "auxiliary_data": 217,
-    "editor_only": 0
+    "ui_infrastructure": 220
   },
   "classification_method_detail": "Rule-based on 173 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010-019 (classify_024.py, adapted from classify_019.py; added PWC.GameUIElement to the generic-UI-infra set and PWC.BackgroundSky/PWC.LevelContextualAnimation.LevelContextualAnimationItem to the feature-logic prefixes, confirmed by a zero-unmatched-default run). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components.",
   "finding": "Level_Classroom_L11 (SunriseHills town, build_index 24) is the single dedicated classroom level (confirmed scene-unique via Game.Level.LevelClassroomBoard, 1/253): student desks with sit areas, a chalkboard-drawing prop with swappable textures, school-supply contextual-animation item handlers (pencil/eraser/ruler/pencil-sharpener/marker/flask/microscope/magnet), a food-plus-lightbulb drag-and-drop 'science experiment' prop, and a reusable classroom gag prop -- 'StaticSkeleton_L11' carries PWC.PersistentData.LevelSecretSolveBroadcaster + Game.Level.AccessableObjects.LevelAOScareSkeletonHandler + Game.Level.LevelStaticSignRobot: scaring the skeleton (Scare()) reveals it was secretly a robot (LevelDynamicSignRobot.ReviveRobot), broadcasting the secret as solved. Unlike every cross-level-authored secret prop seen in tasks 016-019 (scene-specific furniture placed in a different level), this exact reusable prop (LevelStaticSignRobot) is itself shared across 7/253 scenes (levels 24, 27, 32, 37, 66, 139, 145) -- a recurring gag placed in multiple otherwise-unrelated levels, a new variant of the Secret-system reuse pattern. The LightSystem priority rule was applied from the start, no retrofit needed.",
@@ -51,5 +50,12 @@
     "Wrote classify_024.py (rule-based, 173 distinct script types); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script and zero unmatched-default fallbacks.",
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (799 objects, 3295 components, 137 roots)."
   ],
-  "recommended_next_step": "Independent review (different actor from claude-t015-scene-024) before marking done. A future task cross-diffing the 7 scenes sharing LevelStaticSignRobot (24, 27, 32, 37, 66, 139, 145) could resolve whether they share one SecretFullId or are 7 independent secrets."
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-024) before marking done. A future task cross-diffing the 7 scenes sharing LevelStaticSignRobot (24, 27, 32, 37, 66, 139, 145) could resolve whether they share one SecretFullId or are 7 independent secrets.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }

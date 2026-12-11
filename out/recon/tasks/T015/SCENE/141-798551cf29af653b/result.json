@@ -16,10 +16,9 @@
   },
   "classification_breakdown": {
     "gameplay_logic": 553,
-    "gameplay_ui": 85,
-    "ui_infrastructure": 219,
-    "auxiliary_data": 336,
-    "editor_only": 0
+    "auxiliary_data": 335,
+    "ui_infrastructure": 220,
+    "gameplay_ui": 85
   },
   "classification_method_detail": "Rule-based on the full MonoBehaviour script vocabulary of this scene, reusing the mature Level-family ruleset already applied through T015/SCENE/010-029 unchanged (classify_141.py, a direct copy of classify_029.py retargeted to level141 -- no new feature prefixes were needed; every script in this scene's vocabulary was already covered). PWC.LightSystem.Lit* (274 instances, mostly LitSpriteRenderer) classified per the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start. Verified by recount: zero auxiliary_data objects carry any script outside Lit*/SortingElement-pair/CShapes.CShape/Spine-rig/PD*-marker components; zero unmatched-default fallbacks.",
   "finding": "Level_Hospital_F3_L159 (SunriseHills town, build_index 141) is floor 3 of a 3-floor hospital building confirmed via out/navigation-map/scenes.json (Level_Hospital_F1_L157.unity, Level_Hospital_F2_L158.unity, Level_Hospital_F3_L159.unity) and via elevator button/door object names on this floor that explicitly reference both other floors (Elevator_Button_01/02/03_L157, Elevator_Door_L_L157/R_L157, Elevator_Door_R_L158/L_L158). Unlike the Mall_F1/F2 sub-template (T015/SCENE/023/027/032), this floor's own Elevator_L159 root carries a scene-unique PDSceneObject.scene_guid (1/253, checked directly) rather than a scene_guid shared with the other two floors -- the floors are narratively/thematically connected (shared elevator naming, cross-floor props) but are NOT a copy-pasted structural sub-template like the mall's. Content: a maternity/baby-care floor with a baby crib, bottle, pacifier, stroller (foldable), plushie, and an ultrasound station (Ultrasound_L159 + Ultrasound_Probe_L159, PWC.PSDToLevel.LevelContextualAnimation.LevelCAItemHandlerWithData-driven). The ultrasound probe item carries the Secret system's reward side (LevelOnSecretSolvedEvent, x2 serialized instances) and the probe/Ultrasound_L159 pairing is itself one of this scene's Secret triggers. This scene also introduces a Secret trigger kind not seen in any prior task (007-029): nine 'Llight_*' objects (Llight_02 through Llight_10) each carry PWC.Level.LevelColorChangingLight (confirmed via its decompiled class: a clickable light that cycles through a serialized Color[] via an internal _colorIndex, IPointerClickHandler-driven, persists state through IHasPersistentData) paired with its own LevelSecretSolveBroadcaster -- consistent with a 'set each light to the matching color' puzzle. The reward/listener side is a dedicated root, 'SecretLights' (LevelOnSecretSolvedEvent + LevelSpawner/LevelSimpleSpawner), which spawns something once the lights are solved; the exact winning color combination is a serialized field value not captured by this generic inventory (see unknowns.jsonl). A 'Door' object's LevelSecretSolveBroadcaster fires via a OneTimeEvent on the door itself. An object named 'Secret_Clue_L159' was checked and, consistent with the now-repeated pattern (017/019/020/026/028), carries NO real Secret* script -- it is only a zoomable paper prop (PWC.Level.LevelZoomInItemHandler), recorded as an unknown rather than assumed related.",
@@ -53,5 +52,12 @@
     "Independently recounted GameObjects/components and matched T042's cached totals exactly (1193 objects, 4991 components, 80 roots)."
   ],
   "reconciliation_notes": [],
-  "recommended_next_step": "Independent review (different actor from claude-t015-scene-141) before marking done. A future task could cross-check Level_Hospital_F1_L157 and Level_Hospital_F2_L158 once processed, to see whether either floor references this floor's 'SecretLights'/color-puzzle reward, and to resolve the exact serialized color-sequence values for the nine LevelColorChangingLight objects."
+  "recommended_next_step": "Independent review (different actor from claude-t015-scene-141) before marking done. A future task could cross-check Level_Hospital_F1_L157 and Level_Hospital_F2_L158 once processed, to see whether either floor references this floor's 'SecretLights'/color-puzzle reward, and to resolve the exact serialized color-sequence values for the nine LevelColorChangingLight objects.",
+  "scene_authors": null,
+  "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
+  "building_scenes_cross_check": {
+    "building_scenes_json_entry_present": false,
+    "matched_building": null,
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  }
 }
