@@ -19,13 +19,14 @@
     "pdsceneobject_instances": 207
   },
   "classification_breakdown": {
-    "gameplay_logic": 330,
+    "gameplay_logic": 331,
     "gameplay_ui": 32,
     "auxiliary_data": 182,
-    "ui_infrastructure": 219
+    "ui_infrastructure": 218,
+    "editor_only": 0
   },
   "classification_method_detail": "Priority order per the canonical LightSystem rule (out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md): editor hints > LightSystem managers (gameplay_logic) > real feature script (PWC.Level.*/Game.Level.*/PWC.BackgroundPlanet*/PWC.BackgroundSky/PWC.LevelContextualAnimation.LevelContextualAnimationItem/PWC.LevelScreenRecording.* -> gameplay_logic, with a co-occurring Lit* component always treated as incidental decoration) > feature-specific UI/animation script (Spine.Unity.*/PWC.LevelPhone.*/PWC.FTUE.*/PWC.LevelContextualAnimation.LevelContextualAnimationMenu/etc -> gameplay_ui) > generic engine/UI-infrastructure only (UnityEngine.UI.*/UnityEngine.EventSystems.*/ScreenScripts.*/PWC.GameUIElement, no project feature script -> ui_infrastructure) > Lit*/marker(CShapes.CShape, PD*, PersistentDataManager, DetachChildrenOnAwake)/Spine-rig only, no feature script -> auxiliary_data. Sanity-checked: 0/183 auxiliary_data objects carry any script outside the Lit/marker/rig/generic-infra sets. 0 scripts remained genuinely unmapped after calibrating the ruleset against this scene's own vocabulary (BackgroundPlanet family, ScreenScripts, PersistentDataManager) by cross-checking already-committed classifications from task 029.",
-  "finding": "Level_Pasture_L156 is a dedicated farm/pasture level in the Countryside town built on the 225-scene 'Level' EmptyBase template. Its most relevant content finding is a genuine multi-trigger 'Secret' easter egg, 'Secret_Old_Friends_L196' (root object with LevelOnSecretSolvedEvent as listener and two child LevelSecretSolveBroadcaster triggers, one of them a feed-item drop/consumer area), explicitly tied by name to level196 -- a real instance of the project's documented Secret mechanic, distinct from five other 'Secret'/'FindGateTokens'-named spawner objects in the same scene (SecretButterfliesAndFireflies, FindGateTokensButterflySecret, FindGateTokensSecret, SecretFlowerCrownSpawner, SecretTokensCowBellSpawner) which were verified to carry NO LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent and instead use only generic OneTimeEvent/LevelEventCounterHandler/LevelSpawner building blocks -- a separate, informally-named hidden-collectible hunt, not an instance of the formal Secret system nor of the distinct 'Retro Hunt' system from task 028. A second cross-level link was found nested as a child of the scene's own searchable item 'Secret_Note_L156': a bare-sprite child object 'Secret_Clue_01_L59__Open' ties this level into the already-documented level59/ShopBoulevard fetch-quest chain (tasks 018/019/022). A third cross-level prop, 'Trough_01_L150' (LevelFillableHandler), is reused from level150 unmodified.",
+  "finding": "Level_Pasture_L156 is a dedicated farm/pasture level in the Countryside town built on the 225-scene 'Level' EmptyBase template. Its most relevant content finding is a genuine multi-trigger 'Secret' easter egg, 'Secret_Old_Friends_L196' (root object with LevelOnSecretSolvedEvent as listener and two child LevelSecretSolveBroadcaster triggers, one of them a feed-item drop/consumer area), explicitly tied by name to level196 -- a real instance of the project's documented Secret mechanic, distinct from five other 'Secret'/'FindGateTokens'-named spawner objects in the same scene (SecretButterfliesAndFireflies, FindGateTokensButterflySecret, FindGateTokensSecret, SecretFlowerCrownSpawner, SecretTokensCowBellSpawner) which were verified to carry NO LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent and instead use only generic OneTimeEvent/LevelEventCounterHandler/LevelSpawner building blocks -- a separate, informally-named hidden-collectible hunt, not an instance of the formal Secret system nor of the distinct 'Retro Hunt' system from task 028. A second cross-level link was reported nested as a child of the scene's own searchable item 'Secret_Note_L156' (parentage not verifiable from the delivered evidence: objects.jsonl for this scene is not in the repo at HEAD): a bare-sprite child object 'Secret_Clue_01_L59__Open' ties this level into the already-documented level59/ShopBoulevard fetch-quest chain (tasks 018/019/022). A third cross-level prop, 'Trough_01_L150' (LevelFillableHandler), is reused from level150 unmodified.",
   "features": [
     "Farm/pasture animal-care gameplay: drop areas, consumer areas with ID/label/spine-type conditions, puddle contextual-animation handlers for dog/cat/toddler, a fillable trough",
     "Hidden-collectible token hunt: butterfly/firefly/flower-crown/cowbell/gate-token spawners gated by generic one-time-event/counter infrastructure",
@@ -39,7 +40,7 @@
     "zgrep-sampled 2 PDSceneObject.sceneGuid values against the full 253-scene PDSceneObject corpus",
     "Inspected the parent/child structure of 'Secret_Old_Friends_L196' (3 GameObjects) and the exact components on each, rather than trusting the name alone",
     "Checked every 'Secret'/'FindGateTokens'-named object's actual component list against the LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent family before attributing the formal Secret mechanic, finding 5 false positives by name",
-    "Traced 'Secret_Clue_01_L59__Open' to its parent 'Secret_Note_L156' to understand it is a nested visual sub-state, not an independent object",
+    "Secret_Clue_01_L59__Open was reported as a child of 'Secret_Note_L156' (parentage not verifiable from the delivered evidence), consistent with a nested visual sub-state, not an independent object",
     "Decompiled-class read of Game.Level.OneTimeEvent and Game.Level.LevelEventCounterHandler and Game.Level.ContextualAnimation.LevelCABrochureSearchItemHandler to confirm they are generic infrastructure, not part of the Secret family"
   ],
   "recommended_next_step": "Independent review (different actor than claude-t015-scene-143) to confirm the classification breakdown and the Secret/token-hunt distinction before marking done.",
@@ -51,39 +52,44 @@
   ],
   "primary_sources_reused": [
     {
-      "path": "out/recon/tasks/T042/scene-contracts/level143/scene-contract.json"
+      "path": "out/recon/tasks/T042/scene-contracts/level143/scene-contract.json",
+      "sha256": "2e312ed000de867b3e07791d7d2bda0ba6698a274ef39c1df579a4ac9240a1e8"
     },
     {
-      "path": "out/recon/tasks/T042/scene-contracts/level143/objects.jsonl"
+      "path": "out/recon/tasks/T042/scene-contracts/level143/objects.jsonl",
+      "sha256": "cda71cc878866da038022eeee0398fd6020e7b3a09b4a012508880c098fa7fd3"
     },
     {
-      "path": "out/recon/tasks/T042/scene-contracts/level143/cached-roots.jsonl"
+      "path": "out/recon/tasks/T042/scene-contracts/level143/cached-roots.jsonl",
+      "sha256": "c38cb56ab6ee8f35285e8876bcf176fd8972dfe257bfe02fd5ababc53d4b0a2f"
     },
     {
-      "path": "out/recon/tasks/T042/scene-contracts/level143/result.json"
+      "path": "out/recon/tasks/T042/scene-contracts/level143/result.json",
+      "sha256": "eb80ba8db405d33b57d7da0e0ff1a42439249fb8f0417a6ceaa9eb88e236d66c"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+      "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
+      "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
     {
-      "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz"
+      "path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz",
+      "sha256": "3ddeb1f4c1d2405fc0f73099e1813222bfec5583c2322a03922b1b3bcc9224cf"
     },
     {
-      "path": "out/mb/PWC.PersistentData.PDSceneObject.jsonl.gz"
+      "path": "out/mb/PWC.PersistentData.PDPrefab.jsonl.gz",
+      "sha256": "8c96d897972a4f5e44d1b4917e2b990ea6964b72e4fa120f8b82494c0df7cd90"
     },
     {
-      "path": "out/mb/PWC.PersistentData.PDPrefab.jsonl.gz"
+      "path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md",
+      "sha256": "b248905bbd2471a655746941b56cf190053721d2d6f79c14dbc6be1a2e53045b"
     },
     {
-      "path": "out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md"
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/OneTimeEvent.cs",
+      "sha256": "b23d6c06ad66d2245ba4e939fb25d7fd0ba40138666a5b22c9ed1000b0f94512"
     },
     {
-      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/OneTimeEvent.cs"
-    },
-    {
-      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelEventCounterHandler.cs"
+      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/LevelEventCounterHandler.cs",
+      "sha256": "b093b87fcb3ab0a391f3363352f1022b49319c7ef1f82377000a14da6e79f271"
     },
     {
       "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Game/Level/ContextualAnimation/LevelCABrochureSearchItemHandler.cs"

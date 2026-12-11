@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -125,20 +113,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -152,10 +126,11 @@
     "prefab_instances_authored_in_scene": 24
   },
   "classification_breakdown": {
-    "gameplay_logic": 425,
+    "gameplay_logic": 426,
     "auxiliary_data": 206,
     "gameplay_ui": 87,
-    "ui_infrastructure": 255
+    "ui_infrastructure": 254,
+    "editor_only": 0
   },
   "finding": "StudiosStreet L120 tem dois switchers: MovieStudio type113/building63/id1 e MusicStudio type119/building64/id0. Há 14 puddle areas com handlers de fountain/toddler/dog/cat, 26 LightSource/26 LevelLight e ScreenRecordingManager. Nenhum broadcaster/listener global Secret foi encontrado. Fontes, telas, clima, navegação e gravação não foram executados.",
   "features": [
@@ -253,11 +228,11 @@
     "screen_recorder": 927,
     "puddle_areas": 14
   },
-  "acceptance_coverage": "BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
+  "acceptance_coverage": "BuildSettings e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
     "Classified every component and object with the canonical LightSystem priority; separately reviewed BackgroundPlanetEvents follows its day/night event role; LightSystem managers/areas/sources are gameplay_logic and Lit* without feature scripts are auxiliary_data."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
@@ -274,5 +249,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json has no entry for level116."
+  ]
 }

@@ -12,35 +12,22 @@
     "path": "UnityFS entry level140",
     "sha256": "382368ef1722a9ba044a81bd97ae489cae260dfe96985a862fc7f2bfa46de8e7",
     "bytes": 627944,
-    "container": {
-      "path": "assets/split_UnityDataAssetPack.apk",
-      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
-      "member": "assets/bin/Data/datapack.unity3d",
-      "unityfs_version": 8,
-      "unity_version": "2022.3.70f1",
-      "player_version": "5.x.x",
-      "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    "base_script_metadata": "out/scene-extract/base/globalgamemanagers.assets",
-    "base_script_metadata_sha256": "d0252882cb023ed58c1cc6267bef1c0b0c5c2b918f2e06c864ff1e7b55816253",
+    "container": null,
     "git_verifiable": false,
-    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure.",
-    "base_script_metadata_git_verifiable": false
+    "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
-      "detail": "out/navigation-map/scenes.json entry for build_index 140 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Hospital_F2_L158.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true,
+      "detail": "Build-index binding by naming convention, not by a committed BuildSettings record: serialized payload 'level140' (source.path 'UnityFS entry level140', sha256-pinned) corresponds to build_index 140, and the scene path follows the same Level_*_L158 naming as the catalogued sibling level139 (Hospital F1). out/navigation-map/scenes.json is not committed to this repo, so no file-backed BuildSettings entry is cited here; the packaged-payload count is not re-asserted (see building_scenes_cross_check).",
+      "reused_from_T042": false,
       "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+      "git_verifiable_note": "Convention-based inference, not a file-backed record: no committed BuildSettings/navigation-map file states this mapping; see binding_status_note.",
+      "new_in_this_task": true
     },
     {
       "signal": "level_emptybase_family_membership",
-      "detail": "Direct grep inside this scene's own objects.jsonl confirms 1x PWC.Level.LevelManager and 9x PWC.LevelPhone.Phone, the exact signature of the 'Level' EmptyBase family (225/253 scenes carry LevelManager/Phone, corpus-wide); own roots LevelManagers/LevelCamera/LevelCanvas/Level match the template already catalogued in T015/SCENE/247 and reused in 010-139.",
+      "detail": "Direct grep inside this scene's own objects.jsonl confirms 1x PWC.Level.LevelManager and 1x PWC.LevelPhone.Phone, the exact signature of the 'Level' EmptyBase family (225/253 scenes carry LevelManager/Phone, corpus-wide); own roots LevelManagers/LevelCamera/LevelCanvas/Level match the template already catalogued in T015/SCENE/247 and reused in 010-139.",
       "reused_from_T042": false,
       "new_in_this_task": true,
       "git_verifiable": true,
@@ -105,9 +92,9 @@
   "component_instance_count_total": 3753,
   "classification_method": "rule_based_on_monobehaviour_script_signature (classify_140.py, adapted from classify_029.py/classify_024.py; the established FEATURE_LOGIC_PREFIXES/FEATURE_UI_PREFIXES/LightSystem-priority rule reused unchanged). Four exact-match overrides added and each confirmed via its decompiled class before use: 'LevelSkinDataDropAreaHandler' (global-namespace costume/skin-swap drop-area handler -- AddSkin()/RemoveSkin() applying a CharacterCategoryType+skinName+color skin to the avatar), 'LevelInitAchievementDictionary' (Retro Hunt seasonal system, same as task 028), 'PWC.LevelScreenRecording.ScreenRecordingManager' (social screen-recording feature, same as task 010), and 'PWC.BackgroundSky' (a real weather/time-of-day sky-colour simulation driver with OnWeatherChange, not decoration). 'PWC.BackgroundPlanet' (extends StationaryInteractableItem+IPointerClickHandler, confirmed interactive) is also an exact-match gameplay_logic override, distinct from the already-known gameplay_logic 'PWC.BackgroundPlanetClickableArea'. 'DetachChildrenOnAwake' (global-namespace generic reparent-on-Awake utility) and 'PWC.PersistentData.PersistentDataManager' were added to the ui_infrastructure/scaffolding bucket alongside the existing LevelManagers/LevelCanvas/EventSystem roots, plus bare UnityEngine.UI.Text/Button/CanvasScaler/GraphicRaycaster and UnityEngine.EventSystems.EventSystem/StandaloneInputModule widgets with no feature script attached. PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md unchanged. Verified zero unmatched-default fallbacks and zero auxiliary_data objects carrying a non-Lit/marker/Spine-rig script.",
   "classification_breakdown_by_gameobject": {
-    "gameplay_logic": 359,
+    "gameplay_logic": 360,
     "gameplay_ui": 99,
-    "ui_infrastructure": 215,
+    "ui_infrastructure": 214,
     "auxiliary_data": 267,
     "editor_only": 0
   },
@@ -141,7 +128,7 @@
     }
   ],
   "new_verification_performed_this_task": [
-    "Direct grep of this scene's own objects.jsonl for PWC.Level.LevelManager (1 hit) and PWC.LevelPhone.Phone (9 hits), confirming Level-family membership from this scene's own data, not just the corpus-wide 225/253 count.",
+    "Direct grep of this scene's own objects.jsonl for PWC.Level.LevelManager (1 hit) and PWC.LevelPhone.Phone (1 hit), confirming Level-family membership from this scene's own data, not just the corpus-wide 225/253 count.",
     "Resolved all 16 PDPrefab prefab_guids for level140 against PWC.PersistentData.PrefabGuidPaths.jsonl.gz: 15/16 own-authoring path, 1 generic cross-scene baby-clothing asset.",
     "zgrep of LevelCamera's own scene_guid against PDSceneObject.jsonl.gz (202/253, matching the known template constant) and of 'ClownSecret's own scene_guid (2/253: this scene and level116/Level_StudiosStreet_L120).",
     "grep-based cross-corpus check of LevelSkinDataDropAreaHandler (1/253, scene-unique), PWC.BackgroundSky (233/253, common template weather driver) and LevelInitAchievementDictionary (15/253, matches the already-documented Retro Hunt count from task 028).",

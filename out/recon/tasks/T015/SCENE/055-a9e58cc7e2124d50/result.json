@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -93,20 +81,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -120,10 +94,11 @@
     "prefab_instances_authored_in_scene": 173
   },
   "classification_breakdown": {
-    "gameplay_logic": 902,
+    "gameplay_logic": 903,
+    "gameplay_ui": 110,
+    "ui_infrastructure": 254,
     "auxiliary_data": 484,
-    "ui_infrastructure": 255,
-    "gameplay_ui": 110
+    "editor_only": 0
   },
   "finding": "Estoque de quarto infantil no piso 2. Vinte e sete spawners de móveis, plataforma de entrega e caixa com scanner ligado ao monitor. O switcher (building 37, type 55, ID 1) retorna ao showroom superior 053. A plataforma recebe o papel carimbado do quarto infantil configurado no showroom 053, por assinatura de prefab e referências serializadas.",
   "features": [
@@ -190,12 +165,12 @@
       "prize_drop_area_guid": "e60b2635-06a0-4c37-90e2-4688e5bac82d"
     }
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. Destinations are corroborated by the LevelLevelSwitcher export (out/mb/PWC.Level.LevelLevelSwitcher.jsonl.gz, sha256 83523f58…) with LevelType.cs and WorldBuildingType.cs, and by the level53 contract (out/recon/tasks/T042/scene-contracts/level53/objects.jsonl, sha256 4a9628dc…). All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
-    "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelToggleableTransform as gameplay logic."
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable (destinations corroborated by the LevelLevelSwitcher export and the level53 contract).",
+    "Classified every component and object with the canonical LightSystem priority."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
   "outputs": [
@@ -204,12 +179,16 @@
     "out/recon/tasks/T015/SCENE/055-a9e58cc7e2124d50/unknowns.jsonl",
     "out/recon/tasks/T015/SCENE/055-a9e58cc7e2124d50/result.json"
   ],
-  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena. LevelToggleableTransform foi revisado pela declaração que implementa clique e persistência e classificado como gameplay_logic.",
+  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena.",
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json has no entry for level55.",
+    "out/recon/building_scenes.json declares sceneCount 254 (BuildSettings scenes 0-253) while the corpus holds 253 serialized level payloads (level1-level253; level0/PreStart has no payload -- see T015/SCENE/000)."
+  ]
 }

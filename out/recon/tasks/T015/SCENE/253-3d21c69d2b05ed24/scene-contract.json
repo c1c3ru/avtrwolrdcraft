@@ -14,24 +14,13 @@
     "sha256": "a3e7fa7f6b6e056ae687731f12ff29d7a98c3dfc46b0a4a8fbfe6b7ce43b0316",
     "bytes": 166136,
     "git_verifiable": false,
-    "git_verifiable_note": "Not committed; see local_artifact_provenance_disclosure above.",
-    "container": {
-      "path": "assets/split_UnityDataAssetPack.apk",
-      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
-      "member": "assets/bin/Data/datapack.unity3d",
-      "unityfs_version": 8,
-      "unity_version": "2022.3.70f1",
-      "player_version": "5.x.x",
-      "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253,
-      "git_verifiable": false
-    }
+    "git_verifiable_note": "Not committed; see local_artifact_provenance_disclosure above."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
-      "detail": "out/navigation-map/scenes.json entry for build_index 253 states scene_path Assets/Game/Store/Scenes/StarsPass.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true,
+      "detail": "Binding inferred only (build-index convention): out/navigation-map/scenes.json is not present in the repo (HTTP 404 at main HEAD 835819fe), so no navigation-map entry can corroborate the scene_path/scene_name attribution; the attribution is inferred, not independently justified by a BuildSettings source in the repo. scene_path Assets/Game/Store/Scenes/StarsPass.unity, scene_name StarsPass, serialized_candidate level253 (inferred). Corroboration rests on the remaining signals below.",
+      "reused_from_T042": false,
       "git_verifiable": false,
       "git_verifiable_note": "out/navigation-map/scenes.json is gitignored (deliberately, per .gitignore's 'derived reconstruction evidence' policy), not present in this repository at any commit; retained only as the conventional build_index/path label, not as independently checkable proof. Do not treat this signal alone as settling scene binding -- see binding_evidence[1]/[2]."
     },
@@ -68,8 +57,13 @@
   "game_object_count": 387,
   "root_game_object_count": 5,
   "unity_component_type_counts": {
-    "AudioListener": 1, "Camera": 1, "Canvas": 2, "CanvasRenderer": 84,
-    "MonoBehaviour": 446, "RectTransform": 384, "Transform": 3
+    "AudioListener": 1,
+    "Camera": 1,
+    "Canvas": 2,
+    "CanvasRenderer": 84,
+    "MonoBehaviour": 446,
+    "RectTransform": 384,
+    "Transform": 3
   },
   "component_instance_count_total": 921,
   "distinct_monobehaviour_script_type_count": 39,
@@ -92,15 +86,29 @@
   },
   "finding": "StarsPass is a dedicated, full-screen Battle/Season-Pass store feature (Assets/Game/Store/Scenes/), genuinely unique in the project -- not a shared template like T015/SCENE/245-249. It centers on StarsPassViewManager/StarsPassBarManager/StarsPassDataManager, a pack-purchase widget system (StarsPassPackWidget/StarsPassPacksWidgetsPanel), a 'SuperStarCompletionPassPanel' completion screen, and a currency-viewer animator, alongside a large (276-bone) Spine-animated mascot/character skeleton that dominates the GameObject count. The scene's own declared asset dependencies and an independent script-vocabulary grep agree that the only other scenes referencing StarsPass code are the main Store (level237) and StoreBundle (level239) screens, each carrying only a small embedded progress-bar teaser widget -- i.e. this full screen is reached from those two store surfaces. One naming oddity was found and flagged, not resolved: the data-manager class lives in a namespace literally called MaxDummyStarsPassData rather than StarsPass.*, raising (but not confirming) the possibility that this particular data source is a placeholder rather than the production pipeline. No UnityEditor-namespace components were found.",
   "external_files_declared_by_scene": [
-    "globalgamemanagers.assets", "Library/unity default resources", "resources.assets",
-    "sharedassets253.assets", "sharedassets239.assets", "sharedassets237.assets", "sharedassets1.assets"
+    "globalgamemanagers.assets",
+    "Library/unity default resources",
+    "resources.assets",
+    "sharedassets253.assets",
+    "sharedassets239.assets",
+    "sharedassets237.assets",
+    "sharedassets1.assets"
   ],
   "external_files_loaded_by_this_inspector": false,
   "unresolved_record_count": 0,
   "primary_sources_reused": [
-    {"path": "out/recon/tasks/T042/scene-contracts/level253/scene-contract.json", "sha256": "2996dd98c556d0ae82f618906b9149749400762059d924c4d50a98baf25915af"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level253/objects.jsonl", "sha256": "1ad29423b2c730577403295b2ae8c15274b451bd4f941ac62c32bb429951c0a2"},
-    {"path": "out/recon/tasks/T042/scene-contracts/level253/result.json", "sha256": "df9b7795578b0ae53fefec160bfc379f50179792ca01f942ff3f2806ad8d1acd"}
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level253/scene-contract.json",
+      "sha256": "2996dd98c556d0ae82f618906b9149749400762059d924c4d50a98baf25915af"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level253/objects.jsonl",
+      "sha256": "1ad29423b2c730577403295b2ae8c15274b451bd4f941ac62c32bb429951c0a2"
+    },
+    {
+      "path": "out/recon/tasks/T042/scene-contracts/level253/result.json",
+      "sha256": "df9b7795578b0ae53fefec160bfc379f50179792ca01f942ff3f2806ad8d1acd"
+    }
   ],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of 'StarsPassViewManager' (unique, 1/253) and the broader 'StarsPass.' prefix (3/253: this scene plus Store and StoreBundle) across all cached levels.",
