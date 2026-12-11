@@ -1,0 +1,34 @@
+{
+  "schema": "avtr-recon-task-result/v1",
+  "task": "T025/HANDLER/000084fe",
+  "state": "ready",
+  "semantic_completion": false,
+  "summary": "Recovered the callback entry as a 4-byte unconditional tail branch from OnBeforeSceneLoad straight into TakeScreenshot, independently corroborated by out/recon/method-extents.jsonl (bytes=4, last=b, proven=true) and by a direct byte decode performed this pass (word 0x14000001, B imm26=1). The callback itself contributes no separately observed state mutation; TakeScreenshot (1156 bytes) remains unresolved.",
+  "confidence": "high for MethodDef identity and the reported 4-byte extent/branch target; unresolved for TakeScreenshot's effects",
+  "evidence_type": "shipped-artifact static metadata and raw native bytes; no runtime evidence",
+  "artifacts": [
+    "method-contract.json",
+    "control-flow.json",
+    "unknowns.jsonl",
+    "test_contract_integrity.py"
+  ],
+  "validation": {
+    "command": "python3 out/recon/tasks/T025/HANDLER/000084fe/test_contract_integrity.py",
+    "result": "3 integrity checks passed; these validate pinned identities and partial-state consistency, not recovered helper semantics."
+  },
+  "acceptance_gaps": [
+    "fresh byte-level disassembly and pseudocode for TakeScreenshot",
+    "complete CFG for TakeScreenshot including exception regions",
+    "resolution of relevant callees inside TakeScreenshot",
+    "raw field-offset corroboration for _camera/_screenshotArea",
+    "independent reviewer confirmation",
+    "fixture/mutation validation beyond the integrity checks here"
+  ],
+  "next_action": "Keep this child ready for independent review and further analysis; do not mark done until TakeScreenshot's body and relevant callees/exception paths are resolved.",
+  "rea_attempts": [
+    {"operation": "open_binary", "provider": "hopper", "outcome": "ok"},
+    {"operation": "analyze_function", "target": "0x231979c", "provider": "hopper", "outcome": "provider_timeout", "detail": "Hopper bridge did not reach readiness within 120s; stderr shows it stuck past plugin loading, matching the documented T004 Hopper GUI-dialog blocker."},
+    {"operation": "open_binary", "provider": "ghidra", "outcome": "ok"},
+    {"operation": "procedure_assembly", "target": "0x231979c", "provider": "ghidra", "outcome": "cancelled_by_caller", "detail": "Exceeded 120s foreground window; cancelled in favor of the direct byte decode, which independently settles this 4-byte body."}
+  ]
+}
