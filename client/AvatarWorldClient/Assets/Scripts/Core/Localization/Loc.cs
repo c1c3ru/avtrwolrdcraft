@@ -40,6 +40,18 @@ namespace AvatarWorld.Core.Localization
         static readonly Dictionary<string, string[]> Table = new Dictionary<string, string[]>
         {
             ["back"] = new[] { "Voltar", "Back", "Volver", "Kembali" },
+            ["speech.title"] = new[] { "Falas", "Speech", "Diálogos", "Dialog" },
+            ["speech.Statement"] = new[] { "Expressões", "Expressions", "Expresiones", "Ekspresi" },
+            ["speech.Navigation"] = new[] { "Lugares", "Places", "Lugares", "Tempat" },
+            ["speech.Greeting"] = new[] { "Cumprimentos", "Greetings", "Saludos", "Sapaan" },
+            ["speech.General"] = new[] { "Geral", "General", "General", "Umum" },
+            ["speech.Happy"] = new[] { "Alegria", "Happy", "Alegría", "Senang" },
+            ["speech.Loving"] = new[] { "Carinho", "Loving", "Cariño", "Sayang" },
+            ["speech.Angry"] = new[] { "Raiva", "Angry", "Enojo", "Marah" },
+            ["speech.Sad"] = new[] { "Tristeza", "Sad", "Tristeza", "Sedih" },
+            ["speech.Tired"] = new[] { "Cansaço", "Tired", "Cansancio", "Lelah" },
+            ["speech.Confused"] = new[] { "Confusão", "Confused", "Confusión", "Bingung" },
+            ["speech.Locations"] = new[] { "Destinos", "Locations", "Destinos", "Tujuan" },
             ["settings"] = new[] { "Configurações", "Settings", "Configuración", "Pengaturan" },
             ["profile.title"] = new[] { "Perfil local", "Local profile", "Perfil local", "Profil lokal" },
             ["profile.saved"] = new[] { "Progresso salvo neste aparelho.", "Progress saved on this device.", "Progreso guardado en este dispositivo.", "Kemajuan disimpan di perangkat ini." },

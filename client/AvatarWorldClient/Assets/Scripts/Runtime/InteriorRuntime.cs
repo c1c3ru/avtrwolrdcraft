@@ -305,6 +305,7 @@ namespace AvatarWorld.Runtime
             if (tex != null) image.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
             back.GetComponent<Button>().targetGraphic = image;
             back.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); _onBack?.Invoke(); });
+            if (_avatar != null) root.AddComponent<AvatarSpeechOverlay>().Begin((RectTransform)root.transform, _camera, _avatar);
 
             if (_caFile != null && _caFile.handlers != null && _caFile.handlers.Count > 0)
             {
