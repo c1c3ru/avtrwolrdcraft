@@ -126,13 +126,15 @@ namespace AvatarWorld.Runtime
         public float startX, startY, goX, goY, toGoSeconds, toStartSeconds;
     }
 
-    /// <summary>Valores de WeatherType do original usados no mapa (Halloween=8 e Snow_Xmas=7 nao entram).</summary>
+    /// <summary>Valores de WeatherType do original usados no mapa. Halloween e SnowXmas so aparecem via
+    /// HolidayMode (feriado) - o jogador nao os escolhe na pilula de clima (so Clear/Rain/Snow).</summary>
     public static class WorldWeather
     {
-        public const int Clear = 0, Rain = 1, Snow = 6, Halloween = 8; // WeatherType do original (Snow_Xmas = 7 nao entra)
+        public const int Clear = 0, Rain = 1, Snow = 6, SnowXmas = 7, Halloween = 8; // WeatherType do original
         public const string PrefsKey = "PazuWorld_WeatherType"; // mesma chave do original
 
-        public static bool IsSupported(int weather) => weather == Clear || weather == Rain || weather == Snow || weather == Halloween;
+        public static bool IsSupported(int weather) =>
+            weather == Clear || weather == Rain || weather == Snow || weather == SnowXmas || weather == Halloween;
     }
 
     [Serializable]

@@ -287,8 +287,10 @@ namespace AvatarWorld.Runtime
             BuildTopBar(root.transform);
         }
 
-        /// <summary>Clima do mapa atual: o salvo, ou Halloween se o modo feriado esta ligado e o mundo participa.</summary>
-        int EffectiveWeather() => HolidayMode.WeatherFor(MapWorlds[_selectedMap], LoadWeather(), HolidayModeStore.IsOn);
+        /// <summary>Clima do mapa atual: o salvo, ou o do feriado ativo no mes de hoje (Halloween em outubro,
+        /// Natal/neve de novembro a janeiro - ver HolidayMode.ActiveHolidayWeather) se o modo feriado esta
+        /// ligado e o mundo participa.</summary>
+        int EffectiveWeather() => HolidayMode.WeatherFor(MapWorlds[_selectedMap], LoadWeather(), HolidayModeStore.IsOn, DateTime.Now.Month);
 
         static int LoadWeather()
         {
@@ -361,7 +363,7 @@ namespace AvatarWorld.Runtime
                 rend.lengthScale = 6f; rend.velocityScale = 0.06f;
                 if (!_precip.isPlaying) _precip.Play();
             }
-            else if (weather == WorldWeather.Snow)
+            else if (weather == WorldWeather.Snow || weather == WorldWeather.SnowXmas)
             {
                 main.startLifetime = 5f;
                 main.startSpeed = 0f;
@@ -384,7 +386,8 @@ namespace AvatarWorld.Runtime
             }
             if (_camera != null)
                 _camera.backgroundColor = weather == WorldWeather.Rain ? new Color(0.62f, 0.66f, 0.78f)
-                    : weather == WorldWeather.Snow ? new Color(0.85f, 0.9f, 0.98f) : new Color(0.97f, 0.78f, 0.82f);
+                    : (weather == WorldWeather.Snow || weather == WorldWeather.SnowXmas) ? new Color(0.85f, 0.9f, 0.98f)
+                    : new Color(0.97f, 0.78f, 0.82f);
         }
 
         void ApplyWeather(int weather)

@@ -375,6 +375,17 @@ namespace AvatarWorld.Runtime
             _skeletonAnimation.state.SetAnimation(0, animationName, loop);
         }
 
+        public bool HasAnimation(string name) => IsReady && !string.IsNullOrEmpty(name) &&
+            _skeletonAnimation.Skeleton.Data.FindAnimation(name) != null;
+
+        public bool TryPreviewAnimation(string name, string idle)
+        {
+            if (!HasAnimation(name) || !HasAnimation(idle)) return false;
+            _skeletonAnimation.state.SetAnimation(0, name, false);
+            _skeletonAnimation.state.AddAnimation(0, idle, true, 0f);
+            return true;
+        }
+
         /// <summary>Espelha o avatar horizontalmente (true = olhando para a esquerda).</summary>
         public void SetFacing(bool left)
         {

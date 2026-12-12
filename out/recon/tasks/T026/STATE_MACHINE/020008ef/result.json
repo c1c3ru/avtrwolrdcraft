@@ -1,0 +1,985 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Component.get_transform(<>4__this) — x0=<>4__this (+0x20), x1=xzr. First of TWO get_transform calls on the same receiver in the state-1 path; its result is saved to x21 and used later as the set_localPosition receiver (null-checked only after get_localPosition, at 0x1e662f4). Body unknown (U4).",
+   "site": "0x1e662a8",
+   "target": {
+    "declaring_type": "UnityEngine.Component",
+    "file_offset": "0x3cc44a8",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86846,
+    "name": "get_transform",
+    "parameter_count": 0,
+    "token": "0x060006e6",
+    "vaddr": "0x3cc84a8"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Component.get_transform(<>4__this) — x0=<>4__this (+0x20), x1=xzr. Second call on the same receiver; its result is null-checked immediately (cbz 0x1e662bc) and used as the get_localPosition receiver. Why the transform is fetched twice instead of once is UNKNOWN (U4).",
+   "site": "0x1e662b8",
+   "target": {
+    "declaring_type": "UnityEngine.Component",
+    "file_offset": "0x3cc44a8",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86846,
+    "name": "get_transform",
+    "parameter_count": 0,
+    "token": "0x060006e6",
+    "vaddr": "0x3cc84a8"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Transform.get_localPosition(transform) — x0 = the transform from the second get_transform call, x1=xzr; returns the local position Vector3 in v0/v1/v2, saved to v8/v9/v10 at 0x1e662d0-0x1e662d8. Body unknown (U4).",
+   "site": "0x1e662c4",
+   "target": {
+    "declaring_type": "UnityEngine.Transform",
+    "file_offset": "0x3ccfba4",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87247,
+    "name": "get_localPosition",
+    "parameter_count": 0,
+    "token": "0x06000877",
+    "vaddr": "0x3cd3ba4"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (MID-BODY, not in the prologue): the single init call under the flag byte at [0x44f9000,#0xbc1] — type at GOT 0x41ac000+0xb98. It runs after get_localPosition and immediately before the static triple at [type,#0xb8] is read (0x1e662f8-0x1e66300 uses the same GOT slot), so the init guards the static data read. Exact internals unknown (U6).",
+   "site": "0x1e662e8",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Transform.set_localPosition(transform, newPosition) — x0 = x21 (the transform from the FIRST get_transform call), x1=xzr, v0.s0 = new x, v1.s0 = new y, v2.s0 = new z (successive-FP-register layout, U10). new = localPosition + _speed (+0x38) * (float)_moveDir (+0x40) * static triple ([x8,#0x3c] for x, [x8,#0x40] for y, [x8,#0x44] for z), computed at 0x1e66320-0x1e66344. Body unknown (U4).",
+   "site": "0x1e66348",
+   "target": {
+    "declaring_type": "UnityEngine.Transform",
+    "file_offset": "0x3ccfc30",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87248,
+    "name": "set_localPosition",
+    "parameter_count": 1,
+    "token": "0x06000878",
+    "vaddr": "0x3cd3c30"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing null into Current (+0x18) on the null yield path (x1 = xzr).",
+   "site": "0x1e66370",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper 0x1b88980 — reached from every null guard in the window: cbz <>4__this at 0x1e6629c/0x1e66358, cbz the second get_transform result at 0x1e662bc, cbz the first get_transform result (x21) at 0x1e662f4. The call site 0x1e6639c is the LAST instruction of the measured window; no ret follows it in the window, so whether the helper ever returns is not observable here. Same helper address as the pilot's U1; exact semantics unknown (U1).",
+   "site": "0x1e6639c",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "dispose_not_measured": "Dispose's native body was NOT measured in this run (no .bin/.asm.txt for the Dispose window; Cpp2IL lists it only as '[DebuggerHidden] private override void System.IDisposable.Dispose()' in LevelSpineRoombaItemHandler.cs line 39). Whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). The pilot's single-RET Dispose body for a different machine must NOT be assumed here.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window. The loop ends only via its guard (_isOn (+0x3c) == 0) or the state dispatch.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract (MoveNext recut); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-3-child-11-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only with null (xzr) on the single yield path (0x1e66364). No other Current write exists in the measured MoveNext window. The two get_Current bodies were NOT measured in this run (Cpp2IL reports Length: 8 for both in LevelSpineRoombaItemHandler.cs lines 12-23; body bytes unknown, U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 17390,
+   "file": "020008ef/census.json",
+   "note": "78 reachable instructions, 312-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "f5e8195feca4011a5b9cc802d4602ca986b2e13920085e4c35b37db853d39f2b"
+  },
+  {
+   "bytes": 312,
+   "file": "020008ef/census.bin",
+   "note": "MoveNext window 0x1e66268..0x1e663a0; disassembled in this run with capstone 5.0.7",
+   "sha256": "337b7b0b30a029c586702e3e3c89ff71d2b3c5afea33808d9dc896fca3077104"
+  },
+  {
+   "bytes": 2778,
+   "file": "owner_cs/LevelSpineRoombaItemHandler.cs",
+   "note": "d__21 class lines 6-40 (3 fields only, no display class; offsets match the disassembly); factory UpdatePositionCoroutine lines 86-87; owner fields _speed (+0x38) line 49, _isOn (+0x3c) line 50, _moveDir (+0x40) line 51; all line numbers measured directly",
+   "sha256": "ed1e5a36b590aed07e44ca4a5dbbf2c6b2b18319e5eaba83f23ba74ec7069d65"
+  },
+  {
+   "bytes": 2204,
+   "file": "020008ef/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "ca869ea5990ab7541a14398439dfb81dd75909b685a1eadf8bc5eb854fdc630b"
+  },
+  {
+   "file": "batch-01/sub-batch-3/tasks_rev1919.json",
+   "note": "Child record at queue rev 1919: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run",
+   "sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020008ef/**), batch 3, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "020008ef entry: bounded_flow_only, 78 reachable instructions, 312 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json",
+   "note": "Helper 0x1b88980 outside the managed MethodDef vaddr range (evidence reused for U1 — same helper address)",
+   "sha256": "ac14ebefa11e96ed85339249e7d97856dcf40e5de35d8cb6c7027cd222227033"
+  },
+  {
+   "file": "pilot-results/02000278/result.json (child 2 of pilot)",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. No content copied.",
+   "sha256": "f90b96c323d44afc43fd1a31b8c7f07386ad2bbb68f1d8823fc3439885d7ff5c"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If get_transform, get_localPosition, set_localPosition or the lazy-init helper throws, MoveNext propagates it (no catch/finally in the measured 312-byte window); state is already -1 (stored at 0x1e66298 / 0x1e66354), so a later MoveNext takes the other-states path (return false) — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes the guard reads and all calls on every path: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven for the MoveNext window; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, write barriers, property getters/setters and the null-failure helper return normally unless an error path is explicitly described.",
+  "null_guards": "Every null guard in the window branches to the shared null-failure helper 0x1b88980 (0x1e6639c): <>4__this null (cbz at 0x1e6629c/0x1e66358), the second get_transform result null (cbz at 0x1e662bc), the first get_transform result (x21) null (cbz at 0x1e662f4). Whether that helper throws, returns, or never returns is UNKNOWN (U1); its call site is the last instruction of the window, with no ret after it.",
+  "reset": "NOT measured in this run: Reset's native body has no .bin/.asm.txt here; Cpp2IL lists it only as '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (LevelSpineRoombaItemHandler.cs line 36). No throw is certified for this machine (U8)."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; factory/ctor/Dispose/Current/Reset claims are Cpp2IL-signature-only, cited as such)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the queue excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory identified by Cpp2IL signature ONLY: 'private IEnumerator UpdatePositionCoroutine()' with [IteratorStateMachine(typeof(<UpdatePositionCoroutine>d__21))] (LevelSpineRoombaItemHandler.cs lines 86-87, body empty in the decompilation). No native window, token, vaddr or call sites measured in this run (U8).",
+  "owner": "<UpdatePositionCoroutine>d__21",
+  "typedef_index": 2285
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "field_index": null,
+   "name": "<>1__state",
+   "offset": 16,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "field_index": null,
+   "name": "<>2__current",
+   "offset": 24,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 10: 'public LevelSpineRoombaItemHandler <>4__this; //Field offset: 0x20'",
+   "field_index": null,
+   "name": "<>4__this",
+   "offset": 32,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 49: 'private float _speed; //Field offset: 0x38' (owner field, the per-tick speed factor, loaded into s0 at 0x1e66300)",
+   "field_index": null,
+   "name": "<>4__this._speed",
+   "offset": 56,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 50: 'private bool _isOn; //Field offset: 0x3C' (owner field, the loop guard read at 0x1e6635c: if clear -> return false)",
+   "field_index": null,
+   "name": "<>4__this._isOn",
+   "offset": 60,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 51: 'private int _moveDir; //Field offset: 0x40' (owner field, converted to float by scvtf at 0x1e6632c and multiplied into the displacement)",
+   "field_index": null,
+   "name": "<>4__this._moveDir",
+   "offset": 64,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 44: 'private ParticleSystem _particleSystem; //Field offset: 0x20' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._particleSystem",
+   "offset": 32,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 46: 'private GameSoundPlayer _soundPlayer; //Field offset: 0x28' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._soundPlayer",
+   "offset": 40,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 48: 'private SkeletonAnimation _skeletonAnimation; //Field offset: 0x30' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._skeletonAnimation",
+   "offset": 48,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 52: 'private int _tweenId; //Field offset: 0x44' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._tweenId",
+   "offset": 68,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 53: 'private LevelItem _levelItem; //Field offset: 0x48' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._levelItem",
+   "offset": 72,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelSpineRoombaItemHandler.cs line 54: 'private Coroutine _moveCoroutine; //Field offset: 0x50' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._moveCoroutine",
+   "offset": 80,
+   "offset_address": null,
+   "token": null
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior per-child contract exists for this machine; the cross-check is census vs the independent disassembly produced in this run. Every census edge/call is consistent with the disassembly; the disassembly adds the per-site transition structure (two states, shared tail, mid-body lazy init, per-tick displacement math).",
+  "bin_sha256": "337b7b0b30a029c586702e3e3c89ff71d2b3c5afea33808d9dc896fca3077104",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "Component.get_transform (first call)",
+    "site": "0x1e662a8",
+    "target": "0x3cc84a8"
+   },
+   {
+    "kind": "BL",
+    "role": "Component.get_transform (second call)",
+    "site": "0x1e662b8",
+    "target": "0x3cc84a8"
+   },
+   {
+    "kind": "BL",
+    "role": "Transform.get_localPosition",
+    "site": "0x1e662c4",
+    "target": "0x3cd3ba4"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init helper (mid-body, one call, one flag byte)",
+    "site": "0x1e662e8",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "Transform.set_localPosition",
+    "site": "0x1e66348",
+    "target": "0x3cd3c30"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier (null yield)",
+    "site": "0x1e66370",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper (last instruction of the window)",
+    "site": "0x1e6639c",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "78/78",
+   "calls_match_census": "7/7",
+   "taken_edges_match_census": "10/10",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1e66268..0x1e663a0 (312 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x1e6627c ldr w8,[x0,#0x10] (state)",
+   "0x1e66280 ldr x20,[x0,#0x20] (<>4__this)",
+   "0x1e66288 cbz w8,0x1e66350 (state 0 -> state-0 path)",
+   "0x1e6628c cmp w8,#1",
+   "0x1e66290 b.ne 0x1e66380 (any state except 0 and 1 -> return false)",
+   "0x1e66294 state=-1 (state-1 path, fall-through)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/020008ef.json",
+  "reachable_instructions": 78,
+  "sha256": "f5e8195feca4011a5b9cc802d4602ca986b2e13920085e4c35b37db853d39f2b",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1e66268..0x1e663a0 (312 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: 'public <UpdatePositionCoroutine>d__21(int <>1__state)' (LevelSpineRoombaItemHandler.cs line 25).",
+   "sha256": null,
+   "start": null
+  },
+  "current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (LevelSpineRoombaItemHandler.cs lines 18-23).",
+   "sha256": null,
+   "start": null
+  },
+  "dispose": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()' (LevelSpineRoombaItemHandler.cs line 39).",
+   "sha256": null,
+   "start": null
+  },
+  "factory": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[IteratorStateMachine(typeof(<UpdatePositionCoroutine>d__21))] private IEnumerator UpdatePositionCoroutine()' (LevelSpineRoombaItemHandler.cs lines 86-87).",
+   "sha256": null,
+   "start": null
+  },
+  "generic_current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (LevelSpineRoombaItemHandler.cs lines 12-17).",
+   "sha256": null,
+   "start": null
+  },
+  "move": {
+   "bytes": 312,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1e663a0",
+   "sha256": "337b7b0b30a029c586702e3e3c89ff71d2b3c5afea33808d9dc896fca3077104",
+   "start": "0x1e66268"
+  },
+  "reset": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (LevelSpineRoombaItemHandler.cs line 36).",
+   "sha256": null,
+   "start": null
+  },
+  "start": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run; the scheduler identities are known-only-external (see scheduler_boundary).",
+   "sha256": null,
+   "start": null
+  }
+ },
+ "machine": "<UpdatePositionCoroutine>d__21",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns the owner's Transform",
+    "receiver": "<>4__this (+0x20)",
+    "shape": "BL get_transform: x0=<>4__this, x1=xzr",
+    "site": "0x1e662a8 BL / 0x1e662b8 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns the local position Vector3 in v0/v1/v2",
+    "receiver": "Transform (from the second get_transform call)",
+    "shape": "BL get_localPosition: x0=transform, x1=xzr",
+    "site": "0x1e662c4 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); sets the transform's local position to the computed Vector3 (v0.s0/v1.s0/v2.s0)",
+    "receiver": "Transform (from the FIRST get_transform call, x21)",
+    "shape": "BL set_localPosition: x0=transform, x1=xzr, v0/v1/v2 = new position",
+    "site": "0x1e66348 BL"
+   }
+  ],
+  "dependency_effects": "Managed callees resolved by the census: Component.get_transform (x2), Transform.get_localPosition, Transform.set_localPosition. All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b88694, 0x1b88980). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1e66298 (state 1) and at 0x1e66354 (state 0), before any guard read or call",
+   "Current (+0x18) = null at 0x1e66364 (the single yield path), with write barrier at 0x1e66370",
+   "state (+0x10) = 1 at 0x1e66378 (stur [x19,#-8], x19 = object+0x18 after the pre-indexed store) on the yield",
+   "No owner field is written by MoveNext: _speed, _isOn and _moveDir are only read; the position change is a call into Transform.set_localPosition, not a field write"
+  ],
+  "no_writes_on_completion": "On the guard-false completion path (_isOn == 0) and the dispatch other-states path, Current is never written and no owner field is written; the only write is state=-1 at entry (on the state-0/state-1 paths)."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": ".ctor",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs line 25); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 1,
+   "token": null,
+   "vaddr": null
+  },
+  "current": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs line 33); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "dispose": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.IDisposable.Dispose",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs line 39); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "factory": {
+   "declaring_type": "Game.Level.LevelSpineRoombaItemHandler",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "UpdatePositionCoroutine",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs lines 86-87); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "generic_current": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs line 30); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "move": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": "0x1e26268",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 12997,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x060032c6",
+   "vaddr": "0x1e66268"
+  },
+  "reset": {
+   "declaring_type": "<UpdatePositionCoroutine>d__21",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Cpp2IL signature only (LevelSpineRoombaItemHandler.cs line 36); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "start": {
+   "declaring_type": null,
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run (U8).",
+   "parameter_count": null,
+   "token": null,
+   "vaddr": null
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "Game.Level.LevelSpineRoombaItemHandler",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [
+   "Field offsets in the Cpp2IL decompilation match every field access observed in the disassembly: state machine fields +0x10/+0x18/+0x20 (LevelSpineRoombaItemHandler.cs lines 8-10), owner fields +0x38/+0x3c/+0x40 (lines 49-51).",
+   "Census call targets match the disassembly at all 7 sites; the census metadata_targets resolve the four managed callees and leave the runtime helpers unresolved, exactly as recorded here."
+  ],
+  "prior_contract": null,
+  "verdict": "RECONCILED — no prior per-child contract exists for this machine. The flow census (78/78 addresses, 7/7 calls, 10/10 taken edges) is confirmed by an independent capstone disassembly of the verified MoveNext .bin, and the Cpp2IL field/class structure matches the observed accesses. No state, transition or effect was invented; the factory/ctor/Dispose/Current/Reset/start windows were NOT measured and are carried as explicit unknowns, not as claims.",
+  "what_changed_vs_prior_contract": [
+   "First contract for this machine (no prior contract to change). Added: full MoveNext transition table T0–T9 with per-site evidence from the capstone disassembly produced in this run; flow-census cross-check (78/78, 7/7, 10/10); memory/callback/dependency effects with field writes and sites; temporal boundaries (two states, one null yield, per-tick displacement, no deltaTime); scheduler boundary from t026_scheduler.json; explicit unknowns U1–U11."
+  ]
+ },
+ "review_gate": {
+  "note": "No independent review exists for this child; the queue record has attempts=[], review=null. The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, expanded unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": null,
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY (MoveNext recut): every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Factory/ctor/Dispose/Current/Reset/start native bodies were NOT measured in this run and are Cpp2IL-signature-only. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/virtual targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/020008ef",
+ "temporal_boundaries": {
+  "loop_shape": "Two states sharing one tail: state 0 runs no movement (only the guard check), state 1 moves the position once and then runs the same tail. The tail yields null with state = 1 while _isOn holds, so the coroutine cycles 0 -> 1 -> 1 -> 1 ... once per scheduler tick until _isOn clears.",
+  "guards": "The loop ends (return false) iff _isOn (+0x3c) == 0 (cbz 0x1e66360) or the dispatch state is neither 0 nor 1 (b.ne 0x1e66290). No other termination exists in the measured window.",
+  "wait_objects": "A single yield kind exists in this window: null (0x1e66364), i.e. per-frame resumption under Unity semantics, NOT observed (U3). There is no WaitForSeconds in this machine.",
+  "timer": "No timer accumulation exists in this window and no deltaTime is read: the per-tick displacement is _speed * (float)_moveDir * static triple, a CONSTANT per tick. The movement speed is therefore frame-rate dependent as measured (U4).",
+  "yield_value": "Current is null on the only yield. The actual resumption timing is a Unity engine behavior, not measured here (U3).",
+  "displacement": "Per state-1 tick: newLocalPosition = localPosition + _speed * (float)_moveDir * (staticTriple.x, staticTriple.y, staticTriple.z), where the static triple is the three floats at [type-first-word,#0xb8] + 0x3c (x), +0x40 (y), +0x44 (z) for the type at GOT 0x41ac000+0xb98. NaN propagates through the fmul/fadd chain (no clamp, no sanitization measured)."
+ },
+ "title": "Contrato temporal de <UpdatePositionCoroutine>d__21 — recorte local condicionado (MoveNext)",
+ "transitions": [
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/LevelSpineRoombaItemHandler.cs"
+   ],
+   "evidence_sites": [
+    "LevelSpineRoombaItemHandler.cs:86-87"
+   ],
+   "id": "T0",
+   "note": "Cpp2IL signature only: 'private IEnumerator UpdatePositionCoroutine()' with [IteratorStateMachine(typeof(<UpdatePositionCoroutine>d__21))]. No native window, token, vaddr or call sites measured in this run (U8). The factory is expected to allocate the d__21 iterator in state 0, but that is NOT certified here.",
+   "operation": "factory UpdatePositionCoroutine",
+   "precondition": "unknown (U8)",
+   "result": "new iterator (expected, not certified)",
+   "state_after": "0 (expected, not certified)"
+  },
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/LevelSpineRoombaItemHandler.cs"
+   ],
+   "evidence_sites": [
+    "LevelSpineRoombaItemHandler.cs:25"
+   ],
+   "id": "T1",
+   "note": "Cpp2IL signature only: 'public <UpdatePositionCoroutine>d__21(int <>1__state)'. No native window measured in this run (U8).",
+   "operation": ".ctor",
+   "precondition": "unknown (U8)",
+   "result": "iterator with supplied state (expected, not certified)",
+   "state_after": "supplied state (expected, not certified)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008ef/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e66288",
+    "0x1e66350",
+    "0x1e66354",
+    "0x1e66358",
+    "0x1e6635c"
+   ],
+   "id": "T2",
+   "note": "State-0 path: dispatch cbz w8,0x1e66350 (state == 0). state=-1 stored at 0x1e66354; <>4__this null -> helper (cbz 0x1e66358). No movement happens on this path: control falls through to the shared tail T4. This is the first tick only.",
+   "operation": "MoveNext (state 0)",
+   "result": "shared tail (T4)",
+   "state_after": "1 (yield) or unchanged (completion), set by T4",
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "no movement",
+    "shared tail (T4)"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008ef/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e6628c",
+    "0x1e66290",
+    "0x1e66294",
+    "0x1e66298",
+    "0x1e6629c",
+    "0x1e662a0",
+    "0x1e662a4",
+    "0x1e662a8",
+    "0x1e662ac",
+    "0x1e662b0",
+    "0x1e662b4",
+    "0x1e662b8",
+    "0x1e662bc",
+    "0x1e662c0",
+    "0x1e662c4",
+    "0x1e662c8",
+    "0x1e662cc",
+    "0x1e662d0",
+    "0x1e662d4",
+    "0x1e662d8",
+    "0x1e662dc",
+    "0x1e662e0",
+    "0x1e662e4",
+    "0x1e662e8",
+    "0x1e662ec",
+    "0x1e662f0",
+    "0x1e662f4",
+    "0x1e662f8",
+    "0x1e662fc",
+    "0x1e66300",
+    "0x1e66304",
+    "0x1e66308",
+    "0x1e6630c",
+    "0x1e66310",
+    "0x1e66314",
+    "0x1e66318",
+    "0x1e6631c",
+    "0x1e66320",
+    "0x1e66324",
+    "0x1e66328",
+    "0x1e6632c",
+    "0x1e66330",
+    "0x1e66334",
+    "0x1e66338",
+    "0x1e6633c",
+    "0x1e66340",
+    "0x1e66344",
+    "0x1e66348",
+    "0x1e6634c"
+   ],
+   "id": "T3",
+   "note": "State-1 path: dispatch falls through (state == 1, cmp/b.ne at 0x1e6628c-0x1e66290). state=-1 stored at 0x1e66298; <>4__this null -> helper (cbz 0x1e6629c). get_transform(<>4__this) at 0x1e662a8 -> x21; get_transform(<>4__this) again at 0x1e662b8 -> x0, null-checked at 0x1e662bc; get_localPosition at 0x1e662c4 -> Vector3 saved to v8/v9/v10. Lazy init guard at 0x1e662cc-0x1e662f0: flag byte [0x44f9000,#0xbc1], single init BL 0x1b886e8 for the type at GOT 0x41ac000+0xb98 (mid-body, not prologue). cbz x21 at 0x1e662f4 (first transform null -> helper). Displacement math at 0x1e66300-0x1e66344: s0 = _speed (+0x38), s4 = _moveDir (+0x40, int); static triple from [type-first-word,#0xb8] + 0x3c (s3, x), +0x40 (s2, y), +0x44 (s1, z); new = localPosition + _speed * (float)_moveDir * triple (x from [x8,#0x3c], y from [x8,#0x40], z from [x8,#0x44] — see temporal_boundaries.displacement). set_localPosition(x21, new) at 0x1e66348; b to the shared tail T4 at 0x1e6634c.",
+   "operation": "MoveNext (state 1)",
+   "result": "shared tail (T4)",
+   "state_after": "1 (yield) or unchanged (completion), set by T4",
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "get_transform (x2), get_localPosition",
+    "lazy init of the static-triple type",
+    "newLocalPosition = localPosition + _speed * (float)_moveDir * static triple",
+    "set_localPosition(x21, new)",
+    "shared tail (T4)"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008ef/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e6635c",
+    "0x1e66360",
+    "0x1e66364",
+    "0x1e66368",
+    "0x1e6636c",
+    "0x1e66370",
+    "0x1e66374",
+    "0x1e66378",
+    "0x1e6637c",
+    "0x1e66380"
+   ],
+   "id": "T4",
+   "note": "Shared tail (reached from state 0 at 0x1e66358 and from state 1 at 0x1e6634c): byte _isOn (+0x3c) read at 0x1e6635c; if 0, cbz to 0x1e66380 (mov w0,wzr, return false). If set: Current = null (str xzr,[x19,#0x18]! at 0x1e66364) with write barrier at 0x1e66370, state = 1 (stur w0,[x19,#-8] at 0x1e66378, w0=1), return true.",
+   "operation": "MoveNext (shared tail)",
+   "result": "True (yield) or False (completion)",
+   "state_after": "1 (yield) or -1 (completion)",
+   "state_before": "0 or 1",
+   "steps": [
+    "if _isOn == 0: return false",
+    "else: Current = null, state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008ef/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e6628c",
+    "0x1e66290",
+    "0x1e66380"
+   ],
+   "id": "T5",
+   "note": "Dispatch: cmp w8,#1 at 0x1e6628c, b.ne 0x1e66380 (any state except 0 and 1): mov w0,wzr, return false. No state write, no callback, no field write. This is the terminal behavior after completion, after a callback throw, and after Dispose.",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "BL to the null-failure helper; no state/field stores at the call site itself",
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008ef/census.json",
+    "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json"
+   ],
+   "evidence_sites": [
+    "0x1e6639c"
+   ],
+   "id": "T6",
+   "note": "Shared null-failure path: every null guard in the window branches here (<>4__this at 0x1e6629c/0x1e66358, the second get_transform result at 0x1e662bc, the first get_transform result x21 at 0x1e662f4). Helper 0x1b88980 is outside the managed MethodDef vaddr range (same helper as the pilot's U1); exact effect unknown (U1). The call site is the last instruction of the window, with no ret after it. State is already -1 on every path that reaches it.",
+   "operation": "MoveNext (null guard failure)",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "state_after": -1,
+   "state_before": "0 or 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "NOT measured in this run",
+   "evidence_files": [
+    "owner_cs/LevelSpineRoombaItemHandler.cs"
+   ],
+   "evidence_sites": [
+    "LevelSpineRoombaItemHandler.cs:39"
+   ],
+   "id": "T7",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()'. Native body not measured; whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). Do NOT assume the pilot's single-RET Dispose body for this machine.",
+   "operation": "Dispose",
+   "state_after": "unknown (U7/U8)",
+   "state_before": "any"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/LevelSpineRoombaItemHandler.cs"
+   ],
+   "evidence_sites": [
+    "LevelSpineRoombaItemHandler.cs:12-23"
+   ],
+   "id": "T8",
+   "note": "Cpp2IL signature only: both get_Current report Length: 8. Body bytes not measured; the pilot's ldr-ret SHA must NOT be assumed here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "read reference at +0x18 (expected, not certified)",
+   "state_after": "unknown (U8)"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/LevelSpineRoombaItemHandler.cs"
+   ],
+   "evidence_sites": [
+    "LevelSpineRoombaItemHandler.cs:36"
+   ],
+   "id": "T9",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()'. Native body not measured; no throw is certified for this machine (U8).",
+   "operation": "Reset",
+   "result": "unknown (U8)",
+   "state_after": "unknown (U8)"
+  }
+ ],
+ "type_definition_index": 2285,
+ "type_token": "0x020008ef",
+ "unknowns": [
+  {
+   "evidence": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json: address and all branch targets fall outside every Assembly-CSharp.dll MethodDef vaddr range in metadata_methods.jsonl; shape is two small call wrappers + five unconditional B branches to 0x1b499f0-0x1b4a234, consistent with a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code. Same helper address as the pilot's U1.",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 — exact semantics on every null-guard path in this window (MoveNext, both states).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "No call to the type-flag helper 0x1b8885c exists anywhere in the measured window (7 calls: get_transform x2, get_localPosition, lazy init 0x1b886e8, set_localPosition, write barrier, null-failure helper). The helpers-byte-exploration.json table (one wrapper + six unconditional B branches in the 0x1b8884c range) was re-read for this run but is not used by this machine.",
+   "id": "U2",
+   "unknown": "Not applicable as a measured question for this machine: the type-flag check helper 0x1b8885c is not called here. Carried for the reviewer only.",
+   "what_would_resolve_it": "Nothing local — the helper is simply not part of this machine's measured window."
+  },
+  {
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed. The only yield is null; resuming on the next frame is Unity engine behavior, not observed here.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the WaitForSeconds yield and StartCoroutine — no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Only the call shapes are measured: get_transform (called twice on the same receiver), get_localPosition, set_localPosition (identities resolved, bodies unknown), and the static triple read through the type at GOT 0x41ac000+0xb98 ([type-first-word,#0xb8] + 0x3c/0x40/0x44). No deltaTime is read anywhere in the window. No target execution or reentrancy experiment.",
+   "id": "U4",
+   "unknown": "Body, side effects, exceptions and thread behavior of get_transform/get_localPosition/set_localPosition; the identity of the type at GOT 0x41ac000+0xb98 and of the static triple it points to (its name and which Vector3 it is); why get_transform is called twice on the same receiver instead of once; whether _speed/_isOn/_moveDir can change between resumes (another coroutine or the host) in a way that alters the outcome; whether the frame-rate-dependent displacement (no deltaTime) is the intended behavior.",
+   "what_would_resolve_it": "The GOT 0xb98 type identity and the static-triple field name, the resolved-method bodies (libil2cpp.so absent locally) and observation of the host's writes to the guard fields; a second disassembly of a sibling machine with the same static-triple pattern."
+  },
+  {
+   "evidence": "The MoveNext inspection window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for MoveNext and for all 7 unmeasured windows (factory, ctor, Dispose, Current x2, Reset, start).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper initialization/allocation/write-barrier internals (0x1b88694 write barrier, 0x1b886e8 lazy class init, 0x1b88970 allocation).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1/U2."
+  },
+  {
+   "evidence": "Dispose's native body was NOT measured in this run (U8); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Whether Dispose marks the iterator cancelled is unknown for THIS machine (unlike the pilot child, whose Dispose was a measured single RET).",
+   "what_would_resolve_it": "A measured Dispose window for this machine plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Current (x2), Reset or start windows; only Cpp2IL signatures and line numbers from LevelSpineRoombaItemHandler.cs. The factory's state-0 supply, the ctor's state store, the Dispose body, the get_Current bodies and the Reset behavior are all unmeasured.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, ctor, Dispose, get_Current (x2), Reset and start beyond the Cpp2IL signatures; in particular whether the factory supplies state 0, whether Dispose cancels, what get_Current returns, and whether Reset throws.",
+   "what_would_resolve_it": "Fresh narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Current/Reset windows (libil2cpp.so absent locally; the method vaddrs need metadata_methods.jsonl, also absent)."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (tasks_rev1919.json): this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U2/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "get_localPosition returns its Vector3 in v0/v1/v2 and set_localPosition takes its Vector3 in v0/v1/v2 (successive-FP-register layout, as read here). The sibling contracts record the same layout question for LeanTween.move (v0/v1/v2), where the third float is a duration rather than a z-coordinate — the two readings are consistent only if Vector3 occupies v0/v1/v2 and the duration is a separate argument in a further register, which was NOT observed for LeanTween.move.",
+   "id": "U10",
+   "unknown": "The exact Vector3 register layout convention used by this build (successive FP registers, as read here) and its consistency with the LeanTween.move call layout in the sibling contracts.",
+   "what_would_resolve_it": "A resolved method signature with its parameter registers for set_localPosition/get_localPosition and LeanTween.move from their metadata (absent locally), or a second independent disassembly of a known Vector3 call."
+  },
+  {
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

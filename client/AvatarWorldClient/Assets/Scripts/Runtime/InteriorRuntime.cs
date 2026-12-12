@@ -41,6 +41,7 @@ namespace AvatarWorld.Runtime
         AvatarGpuRuntime _avatar;
         float _walkTarget;
         bool _walking;
+        OfflinePhoneOverlay _phone;
         const float WalkSpeed = 3.2f;
         const float AvatarY = -2.45f;
         const float AvatarScale = 0.6f;
@@ -62,8 +63,9 @@ namespace AvatarWorld.Runtime
         List<NpcEntry> _npcs = new List<NpcEntry>();
         const float NpcScale = 0.6f;
         SceneCAInstancesFile _caFile;
-        bool _musicChanged;
-        string _musicBefore;
+        SceneMusicSession _music;
+
+        SceneInteractionsScreen _interactions;
 
         public WorldMapData Data => _data;
 
@@ -80,7 +82,7 @@ namespace AvatarWorld.Runtime
             var itemIndices = new HashSet<int>(extras != null ? JsonUtility.FromJson<InteriorExtras>(extras.text).items : new List<int>());
             BuildSprites("Interiors/" + key + "/sprites/", itemIndices);
             var npcText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_npcs");
-            if (npcText != null) _npcs = JsonUtility.FromJson<NpcFile>(npcText.text).npcs;
+            if (npcText != null) _npcs = JsonUtility.FromJson<NpcFile>(npcText.text)?.npcs ?? new List<NpcEntry>();
             var caText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_ca");
             _caFile = caText != null ? JsonUtility.FromJson<SceneCAInstancesFile>(caText.text) : null;
             BuildAvatar();
@@ -93,10 +95,22 @@ namespace AvatarWorld.Runtime
         {
             var musicText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_music");
             if (musicText == null) return;
-            var music = JsonUtility.FromJson<SceneMusicFile>(musicText.text);
-            _musicBefore = BackgroundMusic.CurrentTrack;
+            SceneMusicFile music;
+            try
+            {
+                music = JsonUtility.FromJson<SceneMusicFile>(musicText.text);
+            }
+            catch (ArgumentException)
+            {
+                Debug.LogWarning("InteriorRuntime: manifesto de música inválido para " + key);
+                return;
+            }
+            if (music == null) return;
+
+            _music = new SceneMusicSession(() => BackgroundMusic.Snapshot, BackgroundMusic.TryPlay, BackgroundMusic.Stop);
             foreach (var data in music.speakers ?? new SceneSpeakerData[0])
             {
+                if (data == null) continue;
                 var speaker = new SceneSpeakerState(data);
                 _speakers.Add(speaker);
                 foreach (int index in data.renderers ?? new int[0])
@@ -104,48 +118,29 @@ namespace AvatarWorld.Runtime
             }
             if (_speakers.Count > 0) { SyncSpeakerMusic(); return; }
             // Compatibilidade com os exports anteriores, sem controles por caixa.
-            var track = SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay);
-            if (track == null) return;
-            BackgroundMusic.Play(track);
-            _musicChanged = BackgroundMusic.CurrentTrack == track;
+            _music.TryPlay(SceneMusic.TrackToPlayOnEnter(music.track, music.autoplay), true);
         }
 
-        void SyncSpeakerMusic()
-        {
-            foreach (var speaker in _speakers)
-            {
-                if (string.IsNullOrEmpty(speaker.Track)) continue;
-                var track = "Sound/Music/" + speaker.Track;
-                BackgroundMusic.Play(track);
-                _musicChanged |= BackgroundMusic.CurrentTrack == track;
-                return;
-            }
-            // O cliente tem um canal global: sem caixas tocando, restaura o fundo anterior.
-            if (_musicChanged) RestoreMusic();
-        }
+        void SyncSpeakerMusic() => _music?.SyncSpeakers(_speakers);
 
-        void RestoreMusic()
-        {
-            if (_musicBefore != null) BackgroundMusic.Play(_musicBefore); else BackgroundMusic.Stop();
-        }
+        void OnDestroy() => _music?.Restore();
 
-        void OnDestroy()
-        {
-            if (!_musicChanged) return;
-            RestoreMusic();
-        }
-
-        /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já
-        /// resolvido (sem desmontagem - ver tools/export_scene_ca_instances.py). Só informativo: o avatar
-        /// aqui usa AvatarGpuRuntime, não CharacterDragController, então ainda não reproduz a animação.</summary>
         void OpenSceneInteractions()
         {
-            var catalog = CACatalogLoader.Load();
-            var resolved = SceneCAInstances.ResolveAgainst(_caFile, catalog);
+            if (_interactions != null) return;
+            if (_walking && _avatar != null) _avatar.PlayAnimation("Idle_Stand_1", true);
+            _walking = false;
+            var resolved = SceneCAInstances.ResolveAgainst(_caFile, CACatalogLoader.Load());
             var go = new GameObject("SceneInteractions");
             go.transform.SetParent(transform, false);
-            go.AddComponent<SceneInteractionsScreen>().Begin(resolved, null);
+            _interactions = go.AddComponent<SceneInteractionsScreen>();
+            _interactions.Begin(resolved, () => _interactions = null, CanPreview, TryPreview);
         }
+
+        bool CanPreview(string clip) => _avatar != null && _avatar.Kind == AvatarKind.Adult &&
+            _avatar.HasAnimation(clip) && _avatar.HasAnimation("Idle_Stand_1");
+
+        bool TryPreview(string clip) => CanPreview(clip) && _avatar.TryPreviewAnimation(clip, "Idle_Stand_1");
 
         void BuildCamera()
         {
@@ -305,6 +300,13 @@ namespace AvatarWorld.Runtime
             if (tex != null) image.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
             back.GetComponent<Button>().targetGraphic = image;
             back.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); _onBack?.Invoke(); });
+            if (_avatar != null) root.AddComponent<AvatarSpeechOverlay>().Begin((RectTransform)root.transform, _camera, _avatar);
+            var contactIds = new List<int>();
+            foreach (var npc in _npcs)
+                if (npc != null) contactIds.Add(npc.id);
+            _phone = root.AddComponent<OfflinePhoneOverlay>();
+            _phone.Begin((RectTransform)root.transform, contactIds);
+
 
             if (_caFile != null && _caFile.handlers != null && _caFile.handlers.Count > 0)
             {
@@ -324,6 +326,14 @@ namespace AvatarWorld.Runtime
 
         void Update()
         {
+            if ((_phone != null && _phone.IsOpen) || _interactions != null)
+            {
+                _walking = false;
+                _pressing = false;
+                _pressedSpeaker = null;
+                EndDrag();
+                return;
+            }
             UpdateWalk();
             if (_camera == null || !TryPointer(out bool down, out bool up, out bool held, out Vector2 pos)) { _pressing = false; _pressedSpeaker = null; EndDrag(); return; }
             if (down && !RectTransformUtility.RectangleContainsScreenPoint(_backRect, pos, null) && !PointerOverUi(pos))

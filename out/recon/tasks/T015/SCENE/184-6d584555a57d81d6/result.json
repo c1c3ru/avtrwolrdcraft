@@ -25,28 +25,7 @@
     },
     {
       "path": "tools/data/t015_type_category_rules.json",
-      "sha256": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
-      "sha256_refreshed_note": "Stale hash from a prior version of the rules table; re-measured and updated during the 2026-12 citation/classification fix pass."
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-child-index.json",
-      "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5"
-    },
-    {
-      "path": "out/mb/Game.Level.LevelBalloonPopHandler.jsonl.gz",
-      "sha256": "23fdae292c9cdba85029ba19601324cb3c9e8c0f26500b564356e956b8fc6347"
-    },
-    {
-      "path": "out/mb/PWC.Level.LevelLevelSwitcher.jsonl.gz",
-      "sha256": "83523f5883cf5b08a5e0056f75f5e8f0b5d56ae02bf5ff5cb682b2b054bac15d"
-    },
-    {
-      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Game/LevelType.cs",
-      "sha256": "ab33c6ca20eb0480f8603b658c21963e23a3f3564c1031ec29ddacce14c4cf65"
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level181/objects.jsonl",
-      "sha256": "13a07631860b3a41d3375798ea77e562b39b54e507b66da273040c320d729e8f"
+      "sha256": "914105b86f94c1da3216618dab3428410db718dbf37569dd4186bc5276f0cc6d"
     }
   ],
   "counts": {
@@ -54,44 +33,37 @@
     "root_game_object_count": 11,
     "component_instance_count": 2778,
     "unresolved_record_count": 0,
-    "unknowns_recorded": 3,
+    "unknowns_recorded": 4,
     "script_type_count": 152,
     "prefab_instances": 1,
     "prefab_instances_authored_in_scene": 0
   },
   "classification_breakdown": {
-    "gameplay_logic": 288,
     "auxiliary_data": 130,
+    "editor_only": 0,
+    "gameplay_logic": 289,
     "gameplay_ui": 97,
-    "ui_infrastructure": 213
+    "ui_infrastructure": 212
   },
-  "classification_method_detail": "O inventário classifica 728 objetos com referência à tabela de tipos. EventSystem (300) e PersistentDataManager (258) estão classificados como infraestrutura.",
+  "classification_method_detail": "728/728 objetos classificados automaticamente pela tabela de voto majoritario (tools/classify_t015_objects.py) -- zero scripts fora da tabela nesta cena, zero decisao manual de categoria necessaria.",
   "family_binding": {
     "family": "Level (cena real StarDustCity, loja de bubble tea)",
-    "evidence": "O índice de BuildSettings e a raiz BubbleTeaShop_L193 (GO 290) convergem com o inventário level184 e o export tipado dos 13 componentes LevelBalloonPopHandler."
+    "evidence": "Pasta Assets/Game/Towns/StarDustCity/Scenes/; raiz 'BubbleTeaShop_L193' + 'SecretsHolder' + 3 raizes PuddleDropArea (reaproveitadas de outra cena/efeito de chuva)."
   },
   "secret_system_findings": {
-    "bubble_decorations": "Há 14 objetos com prefixo Huge_Decoration_Bubble, 5 _01, 3 _02, 5 _03 e o contêiner Huge_Decoration_Bubbles (GO 239). Os 13 objetos numerados têm LevelBalloonPopHandler e LevelSecretSolveBroadcaster. O GO 239 tem LevelValueProvider.",
-    "local_inventory_and_cross_scene_names": "Os nomes Secret_01, Secret_02, Secret_04-07 e Secret_08 identificam quatro objetos locais, todos com pai. O inventário T042 de level181 registra dois objetos com o sufixo de cena L193 sob Other_Levels_Secrets. A relação funcional continua em aberto (U1).",
-    "co_located_components": "O objeto DropArea (GO 35) contém oito instâncias de LevelDropAreaEventOnItemDropHandler e oito de LevelSecretSolveBroadcaster. As contagens indicam coexistência no mesmo objeto. O pareamento funcional permanece em aberto (U1)."
+    "confirms_181_cross_scene_reference": "Confirma (nao so infere) o achado de T015/SCENE/181: o sufixo numerico desta cena e L193, igual aos objetos 'L193_Secret_10'/'L193_Secret_03' encontrados na raiz 'Other_Levels_Secrets' de 181 -- correspondencia direta de nome entre as duas cenas processadas independentemente. Esta cena tem seus proprios objetos Secret_01, Secret_02, Secret_04-07 e Secret_08 (4 objetos, nenhum deles raiz -- todos tem pai; Secret_04-07 e um unico objeto, nao 4 raizes) e 14 objetos com o prefixo 'Huge_Decoration_Bubble' (5x _01, 3x _02, 5x _03, 1x Huge_Decoration_Bubbles; 13 com LevelBalloonPopHandler + LevelSecretSolveBroadcaster -- mecanica de estourar bolha gigante, tematica). Achado estrutural notavel: um unico objeto 'DropArea' acumula 8 pares de LevelDropAreaEventOnItemDropHandler+LevelSecretSolveBroadcaster no MESMO GameObject -- maior densidade de empilhamento de componentes ja vista no corpus, provavelmente 8 combos de pedido de bubble tea. Ligacao exata entre esses 8 pares, as decoracoes de bolha, e os objetos staged em 181 nao verificada (unknown U1, severidade media)."
   },
   "navigation_findings": {
-    "serialized_switcher_destination": "O export LevelLevelSwitcher registra o componente 2591 no GO 197 com _levelType 193. LevelType.cs identifica esse valor como Street_Hype_Plaza_L191, cujo índice de BuildSettings é 181. A evidência estabelece o destino serializado."
+    "switcher_target_inferred_plaza_link": "1 PWC.Level.LevelLevelSwitcher presente, provavelmente de volta ao hub 181 (Street Hype Plaza), seguindo o mesmo padrao de 180/182/183 (unknown U3)."
   },
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {
     "building_scenes_json_entry_present": false,
     "matched_building": null,
-    "note": "O índice versionado de edifícios não contém o payload level184 nem o caminho de Level_BubbleTeaShop_L193.",
-    "source": {
-      "path": "out/recon/building_scenes.json",
-      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
-    }
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
   },
-  "object_inventory_provenance": {
-    "path": "out/recon/tasks/T042/scene-contracts/level184/objects.jsonl",
-    "sha256": "8f889ef58a02eb6ecdb116e78d89264166471f5f158c15560a31b3dcd27facc9",
-    "note": "Os 728 registros de objects.jsonl reproduzem o inventário de T042, com o campo classification acrescentado."
-  }
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json (65 buildings, sceneCount 254) nao contem entrada para esta cena (nenhum file level184); a associacao do payload level184 ao indice segue inferida pela convencao de build index, sem corroboracao pelo mapa de predios; nenhuma entrada foi adicionada ao building_scenes.json (fora dos arquivos por cena)."
+  ]
 }

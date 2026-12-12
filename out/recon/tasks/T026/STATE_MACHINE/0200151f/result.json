@@ -1,0 +1,705 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41ae000+0x408); entry guard, only if the flag at [x20,#0x9c8] is clear.",
+   "site": "0x2274048",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41d7000+0xc8); entry guard.",
+   "site": "0x2274054",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41ae000+0x420); entry guard.",
+   "site": "0x2274060",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation (the predicate delegate object) on the state-0 path.",
+   "site": "0x2274094",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UNKNOWN helper (U12): delegate construction \u2014 x0 = allocated delegate object, x1 = <>4__this (target), x2 = [type at GOT 0x41d7000+0xc8] (method pointer word), x3 = 0. Builds the WaitUntil predicate delegate bound to the owner. The delegate type and the method pointer are not resolved to names/vaddrs here; the only compiler-generated bool method of this machine in the .cs is <WaitForDropAreaEmpty>b__27_0() (owner.cs line 76), which is the likely predicate, but the binding is NOT certified.",
+   "site": "0x22740b0",
+   "target": "0x2b2b114"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation (the UnityEngine.WaitUntil object) on the state-0 path.",
+   "site": "0x22740c0",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitUntil..ctor (x0 = allocated object, x1 = predicate delegate from x21, x2=0); the yielded object waits until the predicate returns true (engine-side, U3).",
+   "site": "0x22740d0",
+   "target": {
+    "declaring_type": "UnityEngine.WaitUntil",
+    "file_offset": "0x3ccd334",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87108,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007ec",
+    "vaddr": "0x3cd1334"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing into Current (+0x18) on the yield path (x0 = object+0x18, x1 = yielded value). Same helper address as the pilot (0x1b88694).",
+   "site": "0x22740e0",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Events.UnityEvent.Invoke (x0 = OnDropAreaEmptyAction at [<>4__this,#0x38], x1=0); state 1, after the WaitUntil completes.",
+   "site": "0x2274108",
+   "target": {
+    "declaring_type": "UnityEngine.Events.UnityEvent",
+    "file_offset": "0x3cd6874",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87502,
+    "name": "Invoke",
+    "parameter_count": 0,
+    "token": "0x06000976",
+    "vaddr": "0x3cda874"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper (every cbz in the window branches to this site). Whether it throws, returns, or never returns is UNKNOWN (U1). Same helper address as the pilot (0x1b88980). Tail call: it is the last instruction of the window; the next address is the next metadata start.",
+   "site": "0x227411c",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "current_not_cleared_on_completion": "On the completion path MoveNext returns false without writing Current; Current keeps the last yielded value.",
+  "dispose_unmeasured": "Dispose body NOT in local evidence (no .bin/.asm.txt; only the .cs signature). Whether Dispose cancels, clears state, or is a no-op is UNKNOWN (U8). Do NOT assume the pilot's single-RET Dispose applies to this machine.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-8-child-9-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written exactly once in the window: the WaitUntil object on the state-0 yield path (str x20 pre-indexed at 0x22740d8), with write barrier at 0x22740e0. The get_Current bodies were NOT measured in this run (only the .cs Length: 8 hints, lines 15 and 21); the read shape is therefore not certified here (U8). No other write to +0x18 exists in the pinned MoveNext window.",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 3405,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelDropAreaEventOnItemDropHandler.cs)",
+   "note": "Machine class d__27 lines 6-41 (3 fields, offsets +0x10/+0x18/+0x20); get_Current Length: 8 (lines 15, 21); ctor line 25; MoveNext line 27; get_Current lines 30, 33; Reset line 36; Dispose line 39; factory WaitForDropAreaEmpty() with [IteratorStateMachine] lines 102-103. Owner field OnDropAreaEmptyAction (UnityEvent) +0x38 (line 50); compiler-generated predicate <WaitForDropAreaEmpty>b__27_0() line 76",
+   "sha256": "fddffec1177c48320fb59847b433983a9db5457f182d1943c18e037c37c1af78"
+  },
+  {
+   "bytes": 14551,
+   "file": "census.json (out/recon/t026-flow-census/0200151f.json)",
+   "note": "62 reachable instructions, 248-byte MoveNext window, bounded_flow_only; SHA verified against the spec before use; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "26212cf15149435417dc9c4aa3241c18036ad88c4fec17adf4462a34e326481d"
+  },
+  {
+   "bytes": 248,
+   "file": "census.bin (out/recon/t026-flow-census/0200151f.bin)",
+   "note": "MoveNext window 0x2274028..0x2274120; SHA verified against census inspection.sha256; disassembled in this run with capstone 5.0.7",
+   "sha256": "104d9b3f367c06059d5ca315334f270d2bedf5f527ed0ad06e7fdf31acad3d49"
+  },
+  {
+   "bytes": null,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "bfbdd5924cb8530584b81359a9f2feeedb01a96560ac1c13e07630aeb3d25445"
+  },
+  {
+   "bytes": null,
+   "file": "crosscheck.json",
+   "note": "Independent cross-check produced in this run: 62/62 addresses, 10/10 calls, 6/6 taken edges match the census",
+   "sha256": "1a0999ba49000a5435169a964893054e2607d685b46f2c98268febe7c6e45ca6"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/0200151f/**), batch 8, external_inputs_missing; spec base field records c353c918/rev 1918, census SHAs re-verified here against main 9491571f",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "pilot-results/02000278/result.json",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. Helper addresses and the StartCoroutine identity (token 0x0600075c, vaddr 0x3ccbf8c) cross-confirmed identical to the pilot's; no content copied",
+   "sha256": "3eb4c1739f28e955401e09b18b4b3167f97a7d677d57bf84b0a4edbdd177fb60"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any called method throws, MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored at entry on the state paths), so a later MoveNext takes the other-states path and returns false \u2014 but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 is stored before any null-check/call work on the state paths.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, constructors, write barriers, helpers and managed methods return normally unless an error path is explicitly described.",
+  "null_checks": "Null-check sites, all -> 0x227411c (BL 0x1b88980): <>4__this null in state 1 (0x22740f8), OnDropAreaEmptyAction null (0x2274100). State 0 has no null check on <>4__this (it is used as the delegate target at 0x22740a0 without a cbz in this window). Whether the helper throws, returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through into the next method \u2014 NOT modeled.",
+  "reset": "NOT measured: Reset body is not in local evidence (U8). No claim is made about its behavior."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; wrapper/factory/ctor/Reset claims are absent, not reused)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the spec excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory is WaitForDropAreaEmpty() on the owner (protected IEnumerator, [IteratorStateMachine(typeof(<WaitForDropAreaEmpty>d__27))], owner.cs lines 102-103). No vaddr, token, method_definition_index or body bytes are in local evidence: allocation details and the state supplied to .ctor are NOT measured (U8).",
+  "owner": "<WaitForDropAreaEmpty>d__27",
+  "typedef_index": 5405
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public LevelDropAreaEventOnItemDropHandler <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior producer contract exists for this child; the census is the only prior graph. Every census edge/call is consistent with the disassembly in this run. The census adds the call-target metadata (names/tokens) used in the calls table; it does not add any state or transition beyond the disassembly.",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "104d9b3f367c06059d5ca315334f270d2bedf5f527ed0ad06e7fdf31acad3d49",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41ae000+0x408)",
+    "site": "0x2274048",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41d7000+0xc8)",
+    "site": "0x2274054",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41ae000+0x420)",
+    "site": "0x2274060",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation (predicate delegate)",
+    "site": "0x2274094",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "delegate construction helper (U12)",
+    "site": "0x22740b0",
+    "target": "0x2b2b114"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation (WaitUntil)",
+    "site": "0x22740c0",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitUntil..ctor (state 0)",
+    "site": "0x22740d0",
+    "target": "0x3cd1334"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current store (+0x18)",
+    "site": "0x22740e0",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "UnityEvent.Invoke (state 1)",
+    "site": "0x2274108",
+    "target": "0x3cda874"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper (tail call, window end)",
+    "site": "0x227411c",
+    "target": "0x1b88980"
+   }
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "62/62",
+   "calls_match_census": "10/10",
+   "taken_edges_match_census": "6/6",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool \u2014 not repo code)",
+   "window": "0x2274028..0x2274120 (248 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x227406c ldr w8,[x19,#0x10] (state); 0x2274070 ldr x20,[x19,#0x20] (<>4__this); 0x2274074 cmp w8,#1",
+   "0x2274078 b.eq 0x22740f0 (state==1)",
+   "0x227407c cbnz w8,0x227410c (any other state incl. -1 -> return false)",
+   "0x2274080 state 0: state=-1 before any call",
+   "0x22740f0 state 1: state=-1 before any call",
+   "0x22740ec b 0x2274110 (state-0 yield -> epilogue, return true)",
+   "0x227410c state-1 completion and other-states path: mov w0,wzr, epilogue, return false"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/0200151f.json",
+  "reachable_instructions": 62,
+  "sha256": "26212cf15149435417dc9c4aa3241c18036ad88c4fec17adf4462a34e326481d",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x2274028..0x2274120 (248 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "note": "Not in local evidence: no vaddr/token/bytes; only the .cs constructor signature (owner.cs line 25).",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for both get_Current bodies (owner.cs lines 15, 21) \u2014 a length hint only, not a body.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 39). Do NOT assume the pilot's single-RET Dispose.",
+   "start": null
+  },
+  "factory": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature + [IteratorStateMachine] attribute (owner.cs lines 102-103).",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; .cs Length: 8 hint only (owner.cs line 15).",
+   "start": null
+  },
+  "move": {
+   "bytes": 248,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x2274120",
+   "sha256": "104d9b3f367c06059d5ca315334f270d2bedf5f527ed0ad06e7fdf31acad3d49",
+   "start": "0x2274028"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 36).",
+   "start": null
+  },
+  "start": {
+   "complete_body_proven": false,
+   "note": "The outer start (who calls the factory and StartCoroutine on it) is not in local evidence.",
+   "start": null
+  }
+ },
+ "machine": "<WaitForDropAreaEmpty>d__27",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "The WaitUntil predicate delegate is invoked by the Unity engine on later frames (not by MoveNext); its method is likely <WaitForDropAreaEmpty>b__27_0() (owner.cs line 76) but the binding is NOT certified (U12). No virtual dispatch (BLR) in this window.",
+    "receiver": "<>4__this (delegate target, x1 at 0x22740a0)",
+    "shape": "delegate construction via helper 0x2b2b114 (x0=delegate object, x1=target, x2=[type] method-pointer word, x3=0)",
+    "site": "0x22740b0 BL"
+   },
+   {
+    "effect": "Invokes all listeners registered on OnDropAreaEmptyAction; listener identities and side effects are outside this window (U4).",
+    "receiver": "OnDropAreaEmptyAction (UnityEvent at [<>4__this,#0x38])",
+    "shape": "direct BL UnityEvent.Invoke",
+    "site": "0x2274108 BL"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: UnityEngine.WaitUntil..ctor (0x3cd1334), UnityEngine.Events.UnityEvent.Invoke (0x3cda874). Runtime helpers: 0x1b886e8 (lazy class-init), 0x1b88694 (write barrier), 0x1b88970 (allocation), 0x1b88980 (null-failure), 0x2b2b114 (delegate construction, U12). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x2274084 (state 0) and 0x22740f4 (state 1), before any call work on those paths",
+   "Current (+0x18) = WaitUntil object at 0x22740d8 (pre-indexed store), only on the state-0 yield path; state 1 stored directly at 0x22740e8 (plain str, not via a shared tail)",
+   "No writes to any owner field in this window; the delegate target is <>4__this itself (read, not written)"
+  ],
+  "no_writes_on_completion": "On the state-1 completion path and the other-states path, Current is never cleared and no field other than state=-1 is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<WaitForDropAreaEmpty>d__27",
+   "file_offset": "0x226c028",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 30444,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x060076ed",
+   "vaddr": "0x2274028"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.Level.LevelDropAreaEventOnItemDropHandler",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "NO PRIOR CONTRACT \u2014 this child has no prior producer contract to reconcile. The flow census (62 reachable instructions) was reconciled instruction-by-instruction against an independent capstone disassembly of the verified .bin: 62/62 addresses, 10/10 calls, 6/6 taken edges match. Field offsets in the .cs match the disassembly's accesses (+0x10 state, +0x18 Current, +0x20 <>4__this; owner field +0x38 OnDropAreaEmptyAction (named in owner.cs)). No state, transition or effect was invented; factory/ctor/Dispose/Current/Reset are recorded as unmeasured, not assumed from the pilot.",
+  "what_changed_vs_prior_contract": []
+ },
+ "review_gate": {
+  "note": "No prior contract and no recorded independent review exist for this child; the queue record was not re-read in this run (spec base c353c918/rev 1918; task base 9491571f/rev 1919). The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run \u2014 this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the nested-Coroutine wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding a Coroutine makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths \u2014 no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "call_shape_from_movenext": "No StartCoroutine call in this window: the yield is a WaitUntil object returned as Current (0x22740d8); the Unity engine evaluates the predicate delegate on later frames and resumes this coroutine when it returns true. The UnityEvent.Invoke in state 1 runs synchronously inside MoveNext.",
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c"
+  },
+  "outer_start_unknown": "Who calls the factory WaitForDropAreaEmpty() and StartCoroutine on THIS machine's enumerator is not in local evidence.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS"
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle: wait until the drop area is empty (state 0, WaitUntil with a predicate delegate bound to the owner), then invoke OnDropAreaEmptyAction once and complete (state 1). LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the delegate-construction helper and the predicate binding, and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/0200151f",
+ "temporal_boundaries": {
+  "completion": "Two states: state 0 yields the WaitUntil once (state -> 1); state 1 invokes OnDropAreaEmptyAction and returns false immediately. No loop, counter or timer exists in the window.",
+  "wait_yield": "The only yield is a WaitUntil(predicate delegate). The wait duration is unbounded and predicate-driven: the engine resumes the coroutine on the first frame where the predicate returns true. The predicate's identity is likely <WaitForDropAreaEmpty>b__27_0() (owner.cs line 76) but is NOT certified (U12); if the predicate never returns true, the machine never completes (no timeout in the window).",
+  "no_absolute_deadline": "No instruction in the window imposes an absolute deadline or timeout."
+ },
+ "title": "Contrato temporal de <WaitForDropAreaEmpty>d__27 \u2014 recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T0",
+   "note": "Factory WaitForDropAreaEmpty() (owner.cs lines 102-103): protected IEnumerator, [IteratorStateMachine(typeof(<WaitForDropAreaEmpty>d__27))]. No vaddr, token, method_definition_index or body bytes in local evidence \u2014 allocation, .ctor argument and field stores NOT measured (U8).",
+   "operation": "factory WaitForDropAreaEmpty",
+   "precondition": "unknown",
+   "result": "new iterator (unmeasured)",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2274028",
+    "0x227402c",
+    "0x2274030",
+    "0x2274034",
+    "0x2274038",
+    "0x227403c",
+    "0x2274040",
+    "0x2274044",
+    "0x2274048",
+    "0x227404c",
+    "0x2274050",
+    "0x2274054",
+    "0x2274058",
+    "0x227405c",
+    "0x2274060",
+    "0x2274064",
+    "0x2274068",
+    "0x227406c"
+   ],
+   "id": "T1",
+   "note": "Entry: stp x30/x21,[sp,#-0x20]!; stp x20/x19,[sp,#0x10]; x19 = x0 (this). Lazy-init guard: flag byte at [x20,#0x9c8] (x20 = adrp 0x44fd000); if set, tbnz 0x227403c -> 0x227406c (skip); if clear, 3 lazy class-init BLs 0x1b886e8 (types from GOT 0x41ae000+0x408, 0x41d7000+0xc8, 0x41ae000+0x420), then mov w8,#1 / strb flag.",
+   "operation": "MoveNext (entry + lazy-init guard)",
+   "result": "guard",
+   "state_after": "guard"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x227406c",
+    "0x2274070",
+    "0x2274074",
+    "0x2274078",
+    "0x227407c",
+    "0x227410c",
+    "0x2274110",
+    "0x2274114",
+    "0x2274118"
+   ],
+   "id": "T2",
+   "note": "Dispatch: state loaded at 0x227406c, <>4__this at 0x2274070, cmp #1 at 0x2274074; b.eq 0x22740f0 (state 1); cbnz w8 -> 0x227410c (any other state incl. -1: mov w0,wzr, epilogue, return false). No state write, no callback, no field write. This is the terminal behavior after completion and after a callee throw.",
+   "operation": "MoveNext (dispatch, other states)",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2274080",
+    "0x2274084",
+    "0x2274088",
+    "0x227408c",
+    "0x2274090",
+    "0x2274094",
+    "0x2274098",
+    "0x227409c",
+    "0x22740a0",
+    "0x22740a4",
+    "0x22740a8",
+    "0x22740ac",
+    "0x22740b0",
+    "0x22740b4",
+    "0x22740b8",
+    "0x22740bc",
+    "0x22740c0",
+    "0x22740c4",
+    "0x22740c8",
+    "0x22740cc",
+    "0x22740d0",
+    "0x22740d4",
+    "0x22740d8",
+    "0x22740dc",
+    "0x22740e0",
+    "0x22740e4",
+    "0x22740e8",
+    "0x22740ec",
+    "0x2274110"
+   ],
+   "id": "T3",
+   "note": "State 0: state=-1 at 0x2274084 BEFORE any call. Allocate the predicate delegate (BL 0x1b88970 at 0x2274094, type from GOT 0x41ae000+0x408); build it via helper 0x2b2b114 at 0x22740b0 (x0=delegate object, x1=<>4__this, x2=[type at GOT 0x41d7000+0xc8], x3=0) \u2014 the predicate method is NOT certified (U12; likely <WaitForDropAreaEmpty>b__27_0, owner.cs line 76). Allocate the WaitUntil (BL 0x1b88970 at 0x22740c0, type from GOT 0x41ae000+0x420); WaitUntil..ctor at 0x22740d0 (x0=object, x1=delegate, x2=0). Yield: Current = WaitUntil (str x20 pre-indexed at 0x22740d8), write barrier at 0x22740e0, mov w0,#1, state=1 stored directly at 0x22740e8, b epilogue; MoveNext returns true.",
+   "operation": "MoveNext (state 0: build WaitUntil predicate, yield it)",
+   "result": true,
+   "state_after": 1,
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "allocate + build predicate delegate (owner target)",
+    "allocate WaitUntil(delegate)",
+    "Current = WaitUntil, state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x22740f0",
+    "0x22740f4",
+    "0x22740f8",
+    "0x22740fc",
+    "0x2274100",
+    "0x2274104",
+    "0x2274108",
+    "0x227410c"
+   ],
+   "id": "T4",
+   "note": "State 1: state=-1 at 0x22740f4 BEFORE any call. <>4__this null (cbz 0x22740f8) -> helper 0x227411c. OnDropAreaEmptyAction ([<>4__this,#0x38]) null (cbz 0x2274100) -> helper. UnityEvent.Invoke at 0x2274108 (x0=event, x1=0). Then fall to 0x227410c: mov w0,wzr, epilogue, return false. The machine completes on the first resume after the WaitUntil predicate becomes true.",
+   "operation": "MoveNext (state 1: invoke OnDropAreaEmptyAction, complete)",
+   "result": false,
+   "state_after": -1,
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "null-check <>4__this / OnDropAreaEmptyAction",
+    "UnityEvent.Invoke",
+    "return false"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x227411c"
+   ],
+   "id": "T5",
+   "note": "Null-failure path: both null-check cbz in the window converge on 0x227411c (BL 0x1b88980), the last instruction of the window. Helper semantics unknown (U1): whether it throws, returns, or never returns is NOT established. If it returned, execution would fall through into the next method at 0x2274120 \u2014 not modeled. State is already -1 on the state-1 path.",
+   "operation": "MoveNext (null-check failure)",
+   "result": "UNKNOWN_failure_helper",
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T6",
+   "note": "Dispose: only the .cs signature exists (owner.cs line 39). No body bytes in local evidence \u2014 whether it clears state/Current, cancels, or is a no-op is UNKNOWN (U8). The pilot's single-RET Dispose is NOT evidence for this machine.",
+   "operation": "Dispose",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T7",
+   "note": "get_Current (both interfaces): only the .cs Length: 8 hints exist (owner.cs lines 15, 21). No body bytes in local evidence \u2014 the read shape (which offset is read) is NOT certified here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "unmeasured (Length: 8 hint only)",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T8",
+   "note": "Reset: only the .cs signature exists (owner.cs line 36). No body bytes in local evidence \u2014 whether it throws NotSupportedException (as in the pilot) or does something else is UNKNOWN (U8).",
+   "operation": "Reset",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  }
+ ],
+ "type_definition_index": 5405,
+ "type_token": "0x0200151f",
+ "unknowns": [
+  {
+   "evidence": "Same helper address as the pilot (0x1b88980); the pilot's result.json records it as outside the managed MethodDef vaddr range (a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code). Both null-check sites in this window branch to it (0x227411c, the last instruction of the window, next address 0x2274120 = next metadata start).",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 \u2014 exact semantics on every null-check failure path (does it throw, which exception, does it return, does it never return).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "StartCoroutine is NOT called in this window; the yield is a WaitUntil object returned as Current. The engine evaluates the predicate delegate on later frames. No original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of yielding a WaitUntil (predicate evaluated per frame until true) \u2014 no measured timing; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Every inspection window except MoveNext ends at the next metadata start or is absent (complete_body_proven=false for MoveNext; factory/ctor/Dispose/Reset/get_Current have no windows at all).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all windows except the pinned MoveNext range.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range (same addresses as the pilot); only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper internals (0x1b886e8 lazy class-init guard, 0x1b88694 write barrier, 0x1b88970 allocation).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "evidence": "Dispose alone is unmeasured; StopCoroutine overload identities are known from the pilot's scheduler record but their engine behavior is unobserved.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch \u2014 external to this machine.",
+   "what_would_resolve_it": "Runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Reset or get_Current windows; only the .cs signatures and Length: 8 hints. The outer caller that StartCoroutines this machine's enumerator is not in local evidence.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, Reset and get_Current beyond the .cs signatures; in particular whether Dispose cancels or clears anything, whether Reset throws, and who starts this coroutine.",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Reset/get_Current vaddrs (libil2cpp.so absent locally) or the Cpp2IL method table with vaddrs for this class."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record: this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "The .cs for this owner names the machine fields (3) and the owner field used in MoveNext (OnDropAreaEmptyAction +0x38, owner.cs line 50). No base-class field is accessed in this window.",
+   "id": "U2",
+   "unknown": "None for the fields used (all named in the .cs). Recorded for uniformity with siblings.",
+   "what_would_resolve_it": "n/a for this child."
+  },
+  {
+   "evidence": "t026_proposed_tasks.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage \u2014 this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  },
+  {
+   "evidence": "The wait is predicate-driven (WaitUntil); there is no duration literal or field in the window.",
+   "id": "U10",
+   "unknown": "No duration value exists for this wait (predicate-driven, unbounded). Recorded for uniformity: the only temporal value is the predicate's truth, which is runtime state.",
+   "what_would_resolve_it": "n/a (predicate semantics, see U12)."
+  },
+  {
+   "evidence": "Delegate construction helper 0x2b2b114 at 0x22740b0 (x0=allocated delegate, x1=<>4__this target, x2=[type at GOT 0x41d7000+0xc8] method-pointer word, x3=0). The .cs shows exactly one compiler-generated bool method for this machine: <WaitForDropAreaEmpty>b__27_0() (owner.cs line 76). Its vaddr is not in local evidence, so the binding from the x2 word to that method is NOT proven.",
+   "id": "U12",
+   "unknown": "Delegate-construction helper 0x2b2b114 internals, the delegate type identity, and the predicate method binding (likely <WaitForDropAreaEmpty>b__27_0 but unproven); the predicate's own body (what 'empty' means \u2014 which drop area, which condition) is not in this window.",
+   "what_would_resolve_it": "A metadata index (metadata_methods.jsonl, absent locally) covering 0x2b2b114 and the vaddr of <WaitForDropAreaEmpty>b__27_0; or the Cpp2IL method table for the owner."
+  }
+ ]
+}

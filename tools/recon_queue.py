@@ -95,7 +95,7 @@ def validate(data):
         elif task.get("lease") is not None:
             raise QueueError("inactive task must not retain a lease")
         if task["state"] in {"review", "done"} and (not task["evidence_refs"] or not task.get("owner")):
-            raise QueueError("submitted/completed tasks require evidence and owner")
+            raise QueueError(f"{task['id']}: submitted/completed tasks require evidence and owner")
         if task["state"] == "done":
             review = task.get("review")
             authors = {a["owner"] for a in task["attempts"]} | {task.get("owner")}
@@ -376,17 +376,34 @@ class Queue:
         states = {t["id"]: t["state"] for t in data["tasks"]}
         return [dep for dep in task["dependencies"] if states[dep] != "done"]
 
-    def check_dependency_evidence(self, data, task, visited=None):
-        visited = set() if visited is None else visited
-        for dep_id in task["dependencies"]:
-            if dep_id in visited:
+    def check_dependency_evidence(self, data, task, *, include_children=False):
+        by_id = {item["id"]: item for item in data["tasks"]}
+        children = {}
+        for item in data["tasks"]:
+            if item.get("parent_id") is not None:
+                children.setdefault(item["parent_id"], []).append(item["id"])
+
+        pending = list(task["dependencies"])
+        if include_children:
+            pending.extend(children.get(task["id"], []))
+        visited = set()
+        verified_refs = set()
+        while pending:
+            current = pending.pop()
+            if current in visited:
                 continue
-            visited.add(dep_id)
-            dep = self.task(data, dep_id)
-            if dep["state"] != "done":
-                raise QueueError("dependency chain no longer done: " + dep_id)
-            self.check_refs(data, dep["input_refs"] + dep["evidence_refs"])
-            self.check_dependency_evidence(data, dep, visited)
+            visited.add(current)
+            related = by_id[current]
+            if related["state"] != "done":
+                raise QueueError("dependency chain no longer done: " + current)
+            for ref in related["input_refs"] + related["evidence_refs"]:
+                identity = (ref["path"], ref["sha256"])
+                if identity not in verified_refs:
+                    self.check_refs(data, [ref])
+                    verified_refs.add(identity)
+            pending.extend(related["dependencies"])
+            # Aceitar uma tarefa-pai depende implicitamente dos filhos descobertos.
+            pending.extend(children.get(current, []))
 
     def owned(self, task, owner, lease_id):
         if task.get("owner") != owner or not task.get("lease") or task["lease"]["id"] != lease_id:
@@ -505,11 +522,10 @@ class Queue:
                 raise QueueError("independent reviewer required")
             if accept and self.blockers(data, task):
                 raise QueueError("dependencies no longer satisfied")
-            if accept:
-                self.check_dependency_evidence(data, task)
             if accept and any(t.get("parent_id") == task_id and t["state"] != "done" for t in data["tasks"]):
                 raise QueueError("parent still has unfinished discovered children")
             if accept:
+                self.check_dependency_evidence(data, task, include_children=True)
                 self.check_refs(data, task["input_refs"] + task["evidence_refs"])
             if not task["evidence_refs"]:
                 raise QueueError("review requires evidence")

@@ -25,24 +25,7 @@
     },
     {
       "path": "tools/data/t015_type_category_rules.json",
-      "sha256": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
-      "sha256_refreshed_note": "Stale hash from a prior version of the rules table; re-measured and updated during the 2026-12 citation/classification fix pass."
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-child-index.json",
-      "sha256": "168d729b56780d626d9ae7941313787c2f66f41197b16d5a00e2b3c0dc912bc5"
-    },
-    {
-      "path": "out/mb/PWC.Level.LevelLevelSwitcher.jsonl.gz",
-      "sha256": "83523f5883cf5b08a5e0056f75f5e8f0b5d56ae02bf5ff5cb682b2b054bac15d"
-    },
-    {
-      "path": "out/mb/PWC.PersistentData.LevelSecretSolveBroadcaster.jsonl.gz",
-      "sha256": "8872ebc977d5ead34c53f7d26a7c909114dde9a83df84f5032784f1ae77c4ec2"
-    },
-    {
-      "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Game/LevelType.cs",
-      "sha256": "ab33c6ca20eb0480f8603b658c21963e23a3f3564c1031ec29ddacce14c4cf65"
+      "sha256": "914105b86f94c1da3216618dab3428410db718dbf37569dd4186bc5276f0cc6d"
     }
   ],
   "counts": {
@@ -50,65 +33,37 @@
     "root_game_object_count": 8,
     "component_instance_count": 3459,
     "unresolved_record_count": 0,
-    "unknowns_recorded": 2,
+    "unknowns_recorded": 3,
     "script_type_count": 135,
     "prefab_instances": 0,
     "prefab_instances_authored_in_scene": 0
   },
   "classification_breakdown": {
-    "gameplay_logic": 403,
     "auxiliary_data": 156,
-    "ui_infrastructure": 213,
-    "gameplay_ui": 95
+    "editor_only": 0,
+    "gameplay_logic": 404,
+    "gameplay_ui": 95,
+    "ui_infrastructure": 212
   },
-  "classification_method_detail": "O inventário classifica 867 objetos. EventSystem (421) e PersistentDataManager (363) estão em ui_infrastructure.",
+  "classification_method_detail": "867/867 objetos classificados automaticamente pela tabela de voto majoritario (tools/classify_t015_objects.py) -- zero scripts fora da tabela nesta cena, zero decisao manual de categoria necessaria.",
   "family_binding": {
     "family": "Level (cena real College, corredores do campus principal, 1o andar, hub)",
-    "evidence": "O índice de BuildSettings e a raiz MainCampusHallwaysF1_L198 (GameObject 75) corroboram o vínculo com level196. Os três switchers são filhos dessa raiz."
+    "evidence": "Pasta Assets/Game/Towns/College/Scenes/; so 8 raizes para 867 GameObjects -- hierarquia muito achatada/densa, tipica de um hub de corredor."
   },
   "secret_system_findings": {
-    "narrative_themed_secrets": "Há sete LevelSecretSolveBroadcaster. Cinco estão em objetos titulados ('Showtime', 'Where the Sun Belongs', 'Have You Seen My Key?', 'The Wandering Rocks' e 'Where We First Met') e dois em SitArea (GameObjects 95 e 128). Showtime também contém LevelActionOnAnimationDropAreaHandler e LevelSetAnimationOnAvatarsInConsumerAreaHandler. A relação entre os componentes e os acionamentos segue em aberto (U1)."
+    "narrative_themed_secrets": "5 secrets titulados ('Showtime', 'Where the Sun Belongs', 'Have You Seen My Key?', 'The Wandering Rocks', 'Where We First Met'); 7 broadcasters no total, incluindo 2 SitArea, sugerindo subtrama de romance/misterio distinta dos secrets por arquetipo do hallway de dormitorio (190). 'Secret 2 -Showtime' combina broadcaster com handlers de animacao de performance; os demais sao majoritariamente broadcasters soltos (unknown U1)."
   },
   "navigation_findings": {
-    "serialized_switcher_destinations": [
-      {
-        "game_object_path_id": 207,
-        "component_path_id": 3124,
-        "level_type": 209,
-        "scene_name": "Level_LectureHallHumanities_L204",
-        "build_index": 198
-      },
-      {
-        "game_object_path_id": 388,
-        "component_path_id": 3524,
-        "level_type": 210,
-        "scene_name": "Level_LectureHallNaturalsciences_L203",
-        "build_index": 197
-      },
-      {
-        "game_object_path_id": 420,
-        "component_path_id": 3603,
-        "level_type": 208,
-        "scene_name": "Level_MainCampusEntrance_L197",
-        "build_index": 195
-      }
-    ],
-    "note": "Os valores de _levelType no export versionado foram associados ao enum LevelType e ao índice de BuildSettings."
+    "confirmed_hub_to_195_197_198": "3 switchers nomeados pelo destino: 'LevelSwitcher_HumanitiesL204' (-> 198), 'LevelSwitcher_NaturalsciencesL203' (-> 197), 'LevelSwitcher_MainCampusEntranceL197' (-> 195, confirma ligacao bidirecional). Correlacoes por nome, destino nao capturado por campo serializado (unknown U2)."
   },
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {
     "building_scenes_json_entry_present": false,
     "matched_building": null,
-    "note": "O índice versionado de edifícios não contém o payload level196 nem o caminho de Level_MainCampusHallways_F1_L198.",
-    "source": {
-      "path": "out/recon/building_scenes.json",
-      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
-    }
+    "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
   },
-  "object_inventory_provenance": {
-    "path": "out/recon/tasks/T042/scene-contracts/level196/objects.jsonl",
-    "sha256": "6e106c6e15ca910da717a4eef5e7c27bf425a3a2f77107688fa7f6ebf38f5606",
-    "note": "Os 867 registros de objects.jsonl reproduzem o inventário T042, com o campo classification acrescentado."
-  }
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json (65 buildings, sceneCount 254) nao contem entrada para esta cena (nenhum file level196); a associacao do payload level196 ao indice segue inferida pela convencao de build index, sem corroboracao pelo mapa de predios; nenhuma entrada foi adicionada ao building_scenes.json (fora dos arquivos por cena)."
+  ]
 }

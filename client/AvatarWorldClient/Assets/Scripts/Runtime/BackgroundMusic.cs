@@ -1,3 +1,4 @@
+using AvatarWorld.Core.World;
 using UnityEngine;
 
 namespace AvatarWorld.Runtime
@@ -11,18 +12,34 @@ namespace AvatarWorld.Runtime
         static AudioSource _source;
         static string _currentTrack;
         static bool _muted;
+        static long _revision;
         public static bool IsMuted => _muted;
-        /// <summary>Caminho em Resources do trilho tocando agora (null = nenhum).</summary>
         public static string CurrentTrack => _currentTrack;
+        public static SceneMusicSnapshot Snapshot =>
+            new SceneMusicSnapshot(_currentTrack, _source != null && _source.loop, _revision);
 
-        /// <summary>Toca em loop; nao reinicia se o mesmo trilho ja estiver tocando (ex.: voltar pra
-        /// Home depois de fechar os desafios nao deve cortar a musica e comecar de novo).</summary>
+        /// <summary>Atalho compatível com as trilhas globais que sempre tocam em loop.</summary>
         public static void Play(string resourcePath)
         {
-            if (_currentTrack == resourcePath && _source != null && _source.isPlaying) return;
+            if (!TryPlay(resourcePath, true))
+                Debug.LogWarning("BackgroundMusic: clipe nao encontrado em " + resourcePath);
+        }
+
+        public static bool TryPlay(string resourcePath, bool loop)
+        {
+            if (string.IsNullOrEmpty(resourcePath)) return false;
+            if (_currentTrack == resourcePath && _source != null && _source.isPlaying)
+            {
+                if (_source.loop != loop)
+                {
+                    _source.loop = loop;
+                    _revision++;
+                }
+                return true;
+            }
 
             var clip = Resources.Load<AudioClip>(resourcePath);
-            if (clip == null) { Debug.LogWarning("BackgroundMusic: clipe nao encontrado em " + resourcePath); return; }
+            if (clip == null) return false;
 
             if (_source == null)
             {
@@ -30,21 +47,24 @@ namespace AvatarWorld.Runtime
                 if (Application.isPlaying) Object.DontDestroyOnLoad(go);
                 _source = go.AddComponent<AudioSource>();
                 _source.playOnAwake = false;
-                _source.loop = true;
                 _source.spatialBlend = 0f;
                 _source.volume = 0.5f;
                 _source.mute = _muted;
             }
 
             _source.clip = clip;
+            _source.loop = loop;
             _source.mute = _muted;
             _source.Play();
             _currentTrack = resourcePath;
+            _revision++;
+            return true;
         }
 
         public static void Stop()
         {
             if (_source != null) _source.Stop();
+            if (_currentTrack != null) _revision++;
             _currentTrack = null;
         }
 

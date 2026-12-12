@@ -1,5 +1,25 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## #103 item 2: contrato do `GameSoundPlayer` (volume, loop, distância, mute) pelos BYTES (2026-12-11)
+Pedido do usuário: concluir uma issue. Escolhido o item 2 da #103 (intocado; os outros itens abertos
+das issues pedem Unity/aparelho). Capstone só nos 15 métodos de `PWC.GameSoundPlayer` +
+`PWCUtils.SyncMuteStateForSound` + getters de `AWGameSettings` (~2 s, sem OOM).
+`tools/recon_game_sound_player_bytes.py` normaliza cada corpo (alvos de `bl` por
+`metadata_methods.jsonl`; stub de PLT pela relocação JUMP_SLOT → `powf`; `ldr` após `adrp` vira
+constante do .rodata ou slot GOT) e exige uma subsequência fixa de instruções por método; forma
+diferente = `Refused`. Resultado em `out/recon/game_sound_player/contract.json` (comitado):
+- `GetVolumeFactorForDistance`@0x2074e54: `1 − powf(|cam.x − src.x| · _distanceFactor / _screenExtent · 0.6, 4)`,
+  `dx==0` → `1e-4`; só eixo X. `Awake`: `_screenExtent = GetScreenAspectRatio() · 10.24 · 0.5`.
+- `SyncVolumeToCameraPosition`: só se tocando e `!_ignoreDistance`; volume = `clamp(fator,0,1)·_baseVolume`.
+  Slots de vtable conferidos (OnPlay 8, OnStop 9, GetVolumeFactorForDistance 10).
+- `Play`: nome em branco/clipe ausente → erro e 0; ordem loop→clip→mute global→Play→SetVolume(clamp01);
+  devolve `AudioClip.length`. `OnEnable` retoma se `_isPlaying` e a fonte parou.
+- Mute global: o slot GOT lido em `SyncMuteStateForSound` é o mesmo de `AWGameSettings.get_IsMusicMute`/
+  `get_IsSFXMute` (bytes 0/1): música → `IsMusicMute`, demais → `IsSFXMute`; se nenhum mudo, não mexe.
+- Testes: `tools/test_recon_game_sound_player_bytes.py` (16: constantes, fórmula de referência, JSON comitado
+  = extração, 6 negativos com bytes adulterados → `Refused`). Precisa de `out/recon/il2cpp` (ignorado no git).
+- Não feito: aplicar no cliente Unity (itens 3–5 da #103); textos de erro e args extras de `GetAudioClip`.
+
 ## CA "hardcoded" (DropAreaHandler) resolvida pelos BYTES de libil2cpp.so, sem Ghidra (2026-12-04)
 Pendência da seção 11, item 1, do plano de paridade (os 28 `DropAreaHandler` sem pasta, ver
 entradas de 2026-12-01). Desmontagem leve com capstone, só os métodos de cada classe (~1 s, sem OOM):
@@ -2663,3 +2683,17 @@ Revisão independente das cenas 0 e 236–253 (main, HEAD 0048d9ee, merge da PR 
 - Contagens após o lote: done=131, ready=3, pending=514, blocked_external=20, rejected=240 (908 total, revisão 1675).
 - **Varredura das 254 cenas COMPLETA**: 15 done (001–015) + 239 rejeitadas (0, 016–253) = 254. Acumulado: 239 cenas rejeitadas aguardando o grande lote final de correções; follow-up: cena 014 (done) carrega o mesmo padrão de hash de proveniência errado. Depois deste lote: o grande lote de correção + re-revisão das rejeitadas; depois T026 (449 STATE_MACHINE pendentes), T025 (10 métodos), T020 (20 blocked_external EditorApp) e os pais T002–T060; por fim a verificação final V/L/C.
 - Atenção ao tamanho: o `tasks.json` deste lote (minificado) tem 4242534 bytes (escapado 4466036, folga de 776844 para o limite de 5 MiB do corpo da requisição MCP). Cabe para o envio.
+
+## Grande lote de correção + re-revisão — REBUILD sobre a base nova 6c5fd509 (2026-12-11)
+
+Reconstrução do pacote do grande lote sobre a main HEAD 6c5fd509 (merge da PR #175, 2026-12-11T14:08:22Z), revisão 1678, `tasks.json` MINIFICADO. O pacote anterior (base 835819fe, revisão 1675) teve o envio parado às 11:00 de 2026-12-11 antes de qualquer escrita — a main avançou (PRs #167–#175) e o envio reverteria 97 arquivos (detalhe em SEND_STOPPED_2026-12-11.md). Nada foi clonado; o clone parcial em `~/workspace/avtrwolrdcraft` continua intocado; nenhum código do repo foi executado; downloads só pela rota alternativa (raw.githubusercontent.com), MCP só para sondas de deriva.
+
+- Reconciliação com as PRs #173 (552 arquivos) e #175 (140 arquivos): união tocou 670 dos 706 arquivos do pacote antigo, 238 das 240 cenas (só 14 e 244 sem nenhum arquivo tocado). Por cena: DIVERGENT 210 · REAPPLY 27 · UNCHANGED 2 (14, 244) · NO_PACKAGE_FILES 1 (140) · DROP 0 cenas (1 arquivo: 253/result.json, já corrigido pela PR #172). Por arquivo: DIVERGENT 548 · REAPPLY 123 · UNCHANGED 32 · DROP 1.
+- Reaplicação dos fixes (fronts F1–F5): 680 arquivos produzidos em rebuild_2026-12-11/scenes_new/ (239 diretórios; todas as cenas menos a 014), auditados 680/680 contra os relatórios de fix (0 faltando, 0 divergentes). Carryovers do pacote antigo: 30 arquivos UNCHANGED + objects.jsonl da 014 (follow-up).
+- Re-revisão independente do rebuild (5 frentes R1–R5 + final da 143): **238 cenas alteradas, TODAS aceitas (R1 49, R2 48, R3 47 + 143 final, R4 48, R5 45)**; nenhuma rejeitada no rebuild. A 143 foi rejeitada pela R3, teve fix-up (D4 resolvido; D3 6/7 shas preenchidos e verificados em cenas irmãs; o 7º, LevelCABrochureSearchItemHandler.cs, não tem fonte em lugar nenhum e ficou sem preencher — nada inventado) e foi aceita na re-revisão final. A 244 não foi re-revisada (arquivos inalterados, byte-idênticos ao pacote antigo; R5 confirmou os SHAs); vale o accept original (rereview-R5).
+- Contagens após o lote (recalculadas a partir da base nova): done=370, ready=12, pending=505, blocked_external=20, rejected=1 (só o método T025), 908 total, revisão 1918. Atenção: ready=12 (não 3) e pending=505 (não 514) — na base nova as PRs #167–#171 já haviam movido 9 handlers T025 de pending para ready; o rebuild só muda os 240 registros do lote, então os 9 seguem ready. O método T025 segue rejeitado.
+- Tabela de regras corrigida (`tools/data/t015_type_category_rules.json`, SHA 75b6f23d… → 914105b8…): só 3 valores mudaram — EventSystem `auxiliary_data` → `ui_infrastructure`, StandaloneInputModule `auxiliary_data` → `ui_infrastructure`, PersistentDataManager `auxiliary_data` → `gameplay_logic` (1.587 entradas, formato preservado). PDM arbitrado para `gameplay_logic` com evidência medida (GOs de PDM com só Transform + PDM, sem componente de UI) e confirmado por re-revisores independentes — contra `ui_infrastructure` aplicado mecanicamente pelas PRs #173/#175. Citações: prevalece a remoção/re-ancoragem do pacote (contra a divulgação `git_verifiable:false` das PRs).
+- Varreduras de build (registradas em build_report_rebuild_2026-12-11.json): (1) removidas 37 flags dangling `source.base_script_metadata_git_verifiable:false` em scene-contract.json (140 + 208–243) — o campo-base não existe mais no mesmo objeto; `contract.source git_verifiable:false` foi mantido; (2) restaurados 3 zeros explícitos de `classification_breakdown` em result.json (240 gameplay_ui:0, 242 auxiliary_data:0, 243 gameplay_ui:0).
+- Anomalia 244: os `evidence_refs` da base nova (bcca6586…/47a0c981…) não correspondem a nenhum arquivo do repo; o build recalculou os refs do conteúdo real (result.json 90193190dcda…, scene-contract.json ed404da3cffd…). Premissa corrigida 140–144: os 4 arquivos existem nas 5 cenas nas DUAS bases; 141–144 REAPPLY + contagens (141 D2 Lit* 274→301 real; 143 D1 5→10 reais); 140 com fix NOVO (D1 9x LevelPhone→1 real). Divergências registradas (não bloqueantes, no arquivo de vereditos): CShape `gameplay_logic` nas regras vs `auxiliary_data` nos contratos; GO 1034 cena 32 vs GO 273 cena 29; `scene_authors` < `distinct_guid_count` em 11 cenas; hash b248905b… do LIGHTSYSTEM (version drift); 143 com 1 sha sem fonte.
+- **Decisão de envio do usuário (2026-12-11 09:50): nada de um commit por cena — agrupar os arquivos nos menores e maiores pushes possíveis, cada push cheio até o teto de 5 MiB por chamada MCP.** O pacote tem 711 arquivos de evidência (ver `package_manifest_fix_batch_2026-12-11_rebuild.json` com o plano de fatiamento), mais `tasks.json`, a tabela de regras, o arquivo de vereditos e esta seção do LOOP_STATE. Atenção ao tamanho: o `tasks.json` deste lote (minificado) tem 4116565 bytes (escapado 4340896, folga de 901984 para o limite de 5 MiB do corpo da requisição MCP). Cabe para o envio.
+- Depois deste lote: T026 (449 STATE_MACHINE pendentes), T025 (10 métodos, 9 handlers ready + 1 método rejeitado), T020 (20 blocked_external EditorApp) e os pais T002–T060; por fim a verificação final V/L/C.

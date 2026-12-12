@@ -60,12 +60,23 @@ Confirma, não contradiz, as exclusões de `NOT_REPRODUCED.md`:
 
 - Editor de avatar em tela cheia com categorias só por ícone, undo/redo e aplicação imediata —
   hoje `AvatarEditorScreen.cs` é uma aproximação (miniaturas, não ícones); não mexido aqui.
-- Editor de carro com cores/adesivos e editor de corpo/bebê com grade de silhuetas — sem
-  implementação ainda (`WorldCarSim.cs` só simula movimento; sem skeleton de carro extraído).
+- Editor de carro com cores/adesivos — **implementado em 2026-12-12** (`CarEditorScreen.cs`/
+  `CarGpuRuntime.cs`/`CarMakerCatalog.cs`, PR #195), depois que o usuário baixou do Google Drive o
+  split de conteúdo que faltava e a arte real do car-maker (carroceria CM01 + hub_caps/car_charm/
+  roof_elements/sticker_f/sticker_full) pôde ser extraída de `resources.assets`; ver
+  `docs/AVATAR_PETS_VEHICLES_PLAN.md` para o histórico completo da investigação. Editor de corpo/
+  bebê com grade de silhuetas continua sem implementação.
 - Interior em "modo de mobília" (mobiliar cômodos por categoria) — `InteriorRuntime.cs` existe,
   mas sem esse modo de edição.
-- Tema sazonal do mapa (neve/Natal) — `HolidayMode.cs` já documenta, em comentário, que o enum
-  original tem `Snow_Xmas = 7` ao lado de `Halloween = 8`, mas só o Halloween está de fato ligado
-  ao botão de feriado (`HalloweenWeather`); não há constante nem lógica para o Natal/inverno.
+- Tema sazonal do mapa (neve/Natal) — **implementado em 2026-12-12**. `HolidayMode.cs` ganhou
+  `SnowXmasWeather = 7` e `ActiveHolidayWeather(mes)` (outubro → Halloween, novembro a janeiro →
+  Natal/neve, aproximação local do que o original decide por config remota - não reproduzida); o
+  botão de feriado agora aplica o clima certo conforme a data real. `tools/export_sky.py` exporta
+  o gradiente de céu do clima 7 reusando a config de `snow` (confirmado no próprio
+  `PWC.BackgroundSky` do original: só existem campos `_clear/_rain/_snow/_halloween`, nenhum
+  `_xmas` - o jogo de fato não tem um céu próprio para o Natal, só reusa o de neve).
+  `WorldMapRuntime.cs` trata `SnowXmas` igual a `Snow` para partículas/cor de fundo. Nenhuma
+  decoração específica de Natal foi encontrada nos 6 mapas extraídos (nenhum `weathers:[7]` em
+  `Resources/WorldSlice/*.json`) - só o céu/partículas mudam, igual ao Halloween hoje.
 
-Cada um desses é um ciclo de implementação à parte (escopo maior, alguns sem arte extraída).
+Cada um dos restantes é um ciclo de implementação à parte (escopo maior, alguns sem arte extraída).

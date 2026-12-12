@@ -1,0 +1,820 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "08a0ac61",
+  "queue_revision": 2087,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x223b9a8",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Game.LevelPiano",
+    "name": "TurnOffAllKeys",
+    "token": "0x06007249",
+    "method_definition_index": 29256,
+    "parameter_count": 0,
+    "vaddr": "0x223ba94",
+    "file_offset": "0x2237a94"
+   },
+   "note": "PWC.Game.LevelPiano.TurnOffAllKeys (x0=_piano, x1=0)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x223b9ec",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.Game.LevelPiano",
+    "name": "PlayNote",
+    "token": "0x0600724a",
+    "method_definition_index": 29257,
+    "parameter_count": 1,
+    "vaddr": "0x223baf0",
+    "file_offset": "0x2237af0"
+   },
+   "note": "PWC.Game.LevelPiano.PlayNote (x0=_piano, w1=_secretCode[i]); the note value is loaded at 0x223b9e4/0x223b9e8."
+  },
+  {
+   "kind": "BL",
+   "site": "0x223ba14",
+   "target": "0x1b88694",
+   "note": "Write barrier; exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x223ba50",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Events.UnityEvent",
+    "name": "Invoke",
+    "token": "0x06000976",
+    "method_definition_index": 87502,
+    "parameter_count": 0,
+    "vaddr": "0x3cda874",
+    "file_offset": "0x3cd6874"
+   },
+   "note": "UnityEngine.Events.UnityEvent.Invoke (x0=_solvedEvents, x1=0); invoked only when _solvedEvents (+0x40) is non-null."
+  },
+  {
+   "kind": "BL",
+   "site": "0x223ba8c",
+   "target": "0x1b88980",
+   "note": "Null-failure sink helper; exact semantics unknown (U1)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x223ba90",
+   "target": "0x1b88988",
+   "note": "Bounds-failure sink helper; exact semantics unknown (U1)."
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18) or anything else (U7).",
+  "dispose_is_noop": "UNKNOWN in this run \u2014 no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-02-sub-batch-11"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written exactly once in the measured window, in the shared loop-yield block (T3), with the _waitBetweenNotes field (+0x50, a readonly WaitForSeconds stored in the owner \u2014 NOT freshly created here). No clear of Current on normal termination is observed in the measured window (the state-2 exit writes no field except state=-1, already written at entry, plus the conditional _currentIndex reset). The get_Current bodies were NOT measured, so the read itself is not certified here (U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 17190,
+   "file": "batch-02/sub-batch-11/02001431/census.json",
+   "note": "76 reachable instructions, 304-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "3bb87e0182e939834228177fea430c978fb57f92a955c0b68f3dcc3cc4bf64a4"
+  },
+  {
+   "bytes": 304,
+   "file": "batch-02/sub-batch-11/02001431/census.bin",
+   "note": "MoveNext window 0x223b964..0x223ba94; disassembled in this run with capstone 5.0.7",
+   "sha256": "8b15e0aeacfcbb755a6f52a03297ae1a83e9e748462f0d4f27b7e618b21c8092"
+  },
+  {
+   "bytes": 2425,
+   "file": "batch-02/sub-batch-11/02001431/owner.cs",
+   "note": "<SolvedPlay>d__16 class lines 6\u201342; 3 fields, factory line 77; confirmed by read",
+   "sha256": "cfe1aaa9c98cf36db0cdb9855c0b0b32ede078908dd1ff392fb4609af677286c"
+  },
+  {
+   "bytes": 2540,
+   "file": "batch-02/sub-batch-11/02001431/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "459a4c35a0b4d440c282b215cb8147448a11c757f2df6744a96d40e58ce53cbe"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "02001431 entry: bounded_flow_only, 76 reachable instructions, 304 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "reports/recon/tasks.json (rev 2087, downloaded from main in this run)",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run; queue counts done=544, ready=11, pending=332, blocked=20, rejected=1, total 908.",
+   "sha256": "dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02001431/**), batch 11, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If LevelPiano.TurnOffAllKeys, LevelPiano.PlayNote or UnityEvent.Invoke throws, MoveNext propagates it (no catch/finally in the pinned 304-byte window); state is already -1 (stored at 0x223b990 on state 0, 0x223b9bc on state 1, 0x223ba30 on state 2), so a later MoveNext takes the other-state path (false) \u2014 but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes every call on all state paths: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, allocation, constructors and write barriers return normally unless an error path is explicitly described.",
+  "null_checks": "7 cbz sites (0x223b994, 0x223b9a4, 0x223b9c0, 0x223b9c8, 0x223b9e0, 0x223ba00, 0x223ba34 \u2014 null <>4__this, _piano, _secretCode, _solvedEvents path) converge on helper 0x1b88980 at 0x223ba8c (T6); 1 bounds site (0x223b9d8, b.hs on i vs _secretCode size) converges on helper 0x1b88988 at 0x223ba90. Whether either helper throws, returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run \u2014 the Reset body is unknown (U8); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (line 77); allocation, .ctor call site, argument stores and the StartCoroutine call site NOT measured in this run \u2014 no factory .bin/.asm.txt (U8).",
+  "owner": "<SolvedPlay>d__16",
+  "signature": "private IEnumerator SolvedPlay() { }",
+  "typedef_index": 5167
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public LevelCheckPianoSequence <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 11: 'private int <i>5__2; //Field offset: 0x28'",
+   "name": "<i>5__2",
+   "offset": 40
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "bin_sha256": "8b15e0aeacfcbb755a6f52a03297ae1a83e9e748462f0d4f27b7e618b21c8092",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "PWC.Game.LevelPiano.TurnOffAllKeys (x0=_piano, x1=0).",
+    "site": "0x223b9a8",
+    "target": "0x223ba94"
+   },
+   {
+    "kind": "BL",
+    "role": "PWC.Game.LevelPiano.PlayNote (x0=_piano, w1=_secretCode[i]); the note value is loaded at 0x223b9e4/0x223b9e8.",
+    "site": "0x223b9ec",
+    "target": "0x223baf0"
+   },
+   {
+    "kind": "BL",
+    "role": "Write barrier; exact internals unknown (U6).",
+    "site": "0x223ba14",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "UnityEngine.Events.UnityEvent.Invoke (x0=_solvedEvents, x1=0); invoked only when _solvedEvents (+0x40) is non-null.",
+    "site": "0x223ba50",
+    "target": "0x3cda874"
+   },
+   {
+    "kind": "BL",
+    "role": "Null-failure sink helper; exact semantics unknown (U1).",
+    "site": "0x223ba8c",
+    "target": "0x1b88980"
+   },
+   {
+    "kind": "BL",
+    "role": "Bounds-failure sink helper; exact semantics unknown (U1).",
+    "site": "0x223ba90",
+    "target": "0x1b88988"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "76/76",
+   "calls_match_census": "6/6 (disassembly counts BL and BLR, as the census does)",
+   "taken_edges_match_census": "18/18",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool \u2014 not repo code)",
+   "window": "0x223b964..0x223ba94"
+  },
+  "dispatch_edges_confirmed": [
+   "0x223b96c ldr w8,[x0,#0x10] (state); 0x223b970 ldr x20,[x0,#0x20] (<>4__this); 0x223b978 cmp w8,#2; 0x223b97c b.eq 0x223ba2c (state==2)",
+   "0x223b980 cmp w8,#1; 0x223b984 b.eq 0x223b9b8 (state==1); 0x223b988 cbnz w8,0x223ba60 (any other state incl. -1 -> mov w0,wzr, return false)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/02001431.json",
+  "reachable_instructions": 76,
+  "sha256": "3bb87e0182e939834228177fea430c978fb57f92a955c0b68f3dcc3cc4bf64a4",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x223b964..0x223ba94 (304 bytes, next metadata start, capped=False)"
+ },
+ "inspection_windows": {
+  "move": {
+   "bytes": 304,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x223ba94",
+   "sha256": "8b15e0aeacfcbb755a6f52a03297ae1a83e9e748462f0d4f27b7e618b21c8092",
+   "start": "0x223b964"
+  },
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run \u2014 no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run \u2014 no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run \u2014 no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run \u2014 no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run \u2014 no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "machine": "<SolvedPlay>d__16",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Turns off all piano keys (method of LevelPiano, owner.cs of LevelPiano \u2014 body NOT measured here, U4).",
+    "receiver": "_piano (+0x28 of the owner)",
+    "shape": "BL 0x223ba94 at 0x223b9a8",
+    "site": "0x223b9a8"
+   },
+   {
+    "effect": "Plays one piano note (method of LevelPiano \u2014 body NOT measured here, U4); the note value is _secretCode[i] loaded at 0x223b9e8.",
+    "receiver": "_piano (+0x28 of the owner)",
+    "shape": "BL 0x223baf0 at 0x223b9ec",
+    "site": "0x223b9ec"
+   },
+   {
+    "effect": "Invokes the _solvedEvents UnityEvent (body NOT measured here, U4); invoked only when _solvedEvents (+0x40) is non-null.",
+    "receiver": "_solvedEvents (+0x40 of the owner)",
+    "shape": "BL 0x3cda874 at 0x223ba50",
+    "site": "0x223ba50"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: PWC.Game.LevelPiano.TurnOffAllKeys, PWC.Game.LevelPiano.PlayNote, UnityEngine.Events.UnityEvent.Invoke. All other callees are IL2CPP runtime helpers (0x1b88694, 0x1b88980, 0x1b88988). No callback, delegate or Action is created or invoked in this window. The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x223b990 (state 0), 0x223b9bc (state 1), 0x223ba30 (state 2), before any call",
+   "_isSolved (+0x48 of the owner) = true (strb w8, w8=1) at 0x223b9a0, only on state 0",
+   "i (+0x28 of the iterator) = 0 (str wzr) at 0x223b9b0, only on state 0",
+   "i (+0x28 of the iterator) += 1 at 0x223b9f8 (add w21,w8,#1; str w21), only on state 1",
+   "Current (+0x18) = _waitBetweenNotes (+0x50) at 0x223ba10 (pre-indexed store with writeback, x0 = object+0x18), with write barrier at 0x223ba14, only in the loop-yield block",
+   "state (+0x10) = 1 at 0x223ba24 (str w0, w0=1), when i < size, only in the loop-yield block",
+   "state (+0x10) = 2 at 0x223ba6c (str w8, w8=2), when i >= size, only in the loop-yield block",
+   "_isSolved (+0x48 of the owner) = !_isSolveableMultipleTimes (+0x20) at 0x223ba44 (eor w8,w8,#1; strb), only on state 2",
+   "_currentIndex (+0x4c of the owner) = 0 (str wzr) at 0x223ba7c, only on state 2 and only when _isSolved == 0 after the inversion"
+  ],
+  "no_writes_on_completion": "On the state-2 exit (return false) Current is never cleared; the only writes are state=-1 (already written at entry), _isSolved (inverted) and the conditional _currentIndex reset."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 26); vaddr/token/bytes NOT measured in this run \u2014 no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 34); vaddr/token/bytes NOT measured in this run \u2014 no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 31); vaddr/token/bytes NOT measured in this run \u2014 no .bin/.asm.txt exists for this method."
+  },
+  "reset": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 37); vaddr/token/bytes NOT measured in this run \u2014 no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 40); vaddr/token/bytes NOT measured in this run \u2014 no .bin/.asm.txt exists for this method."
+  },
+  "move": {
+   "declaring_type": "<SolvedPlay>d__16",
+   "file_offset": "0x21fb964",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 29247,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06007240",
+   "vaddr": "0x223b964"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.Game.LevelCheckPianoSequence",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH \u2014 no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census; fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null. This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run \u2014 this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths \u2014 no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c",
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured."
+  },
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/callback targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/02001431",
+ "temporal_boundaries": {
+  "first_yield": "State 0 yields only AFTER setting _isSolved=true, calling TurnOffAllKeys and setting i=0; the yield itself happens in the shared loop-yield block (T3).",
+  "loop_yield": "State 0 falls into the loop-yield block with i=0 (so it yields even if _secretCode is empty \u2014 with i>=size it goes to state 2 but still returns true once). State 1 plays note i, increments i, then yields in the same block: while i < size it yields with state=1 (next note); when i >= size it yields with state=2 (finish on the next resume). State 2 runs once and returns false.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; the loop ends when i reaches _secretCode size (or the coroutine is stopped externally, U3/U7).",
+  "terminal": "State-2 resume -> _isSolved = !_isSolveableMultipleTimes, conditional UnityEvent.Invoke and conditional _currentIndex=0 -> return false; state stays -1; Current never cleared.",
+  "wait_durations_unknown": "Every yield uses the _waitBetweenNotes field (+0x50, a readonly WaitForSeconds stored in the owner); its DURATION is unmeasured in this window (it is constructed in the owner .ctor/Awake, unmeasured here). The class const TIME_BETWEEN_NOTES=0,2 (owner.cs:44) is a hint only, not a measured value (U10).",
+  "waits_are_distinct_objects": "No WaitForSeconds object is created in this window; every yield reuses the same _waitBetweenNotes field object.",
+  "yield_value": "Current on every yield is _waitBetweenNotes (stored +0x18 with a write barrier immediately before state is set to 1 or 2)."
+ },
+ "title": "Contrato temporal de <SolvedPlay>d__16 \u2014 recorte local condicionado",
+ "transitions": [
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:76",
+    "owner.cs:77"
+   ],
+   "id": "T0",
+   "note": "Factory is [IteratorStateMachine(typeof(<SolvedPlay>d__16))] private IEnumerator SolvedPlay(). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run \u2014 no factory .bin/.asm.txt (U8). State 0 after construction is presumed per C# iterator convention, NOT measured.",
+   "operation": "factory SolvedPlay (start)",
+   "result": "new iterator (presumed state 0)",
+   "state_after": "0 (presumed, not measured)",
+   "steps": [
+    "factory signature only, from owner.cs lines 76-77"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223b98c",
+    "0x223b990",
+    "0x223b994",
+    "0x223b998",
+    "0x223b99c",
+    "0x223b9a0",
+    "0x223b9a4",
+    "0x223b9a8",
+    "0x223b9ac",
+    "0x223b9b0",
+    "0x223b9b4"
+   ],
+   "id": "T1",
+   "note": "State 0 (0x223b98c..0x223b9b4): state=-1 is stored at 0x223b990 BEFORE any call. If <>4__this (x20) is null, cbz 0x223b994 goes to the sink (T6). _isSolved (+0x48) is set to true (0x223b9a0). _piano ([x20,#0x28], loaded 0x223b998; null -> sink 0x223b9a4) gets TurnOffAllKeys (0x223b9a8). i (+0x28) is set to 0 (0x223b9ac/0x223b9b0) and control branches to the shared loop-yield block (0x223b9b4 -> 0x223b9fc, T3). No yield happens in this block itself.",
+   "operation": "MoveNext (state 0: mark solved, turn keys off, start the join loop)",
+   "result": "continues to the loop-yield block (T3) \u2014 no yield on this path itself",
+   "state_after": -1,
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "_isSolved = true",
+    "LevelPiano.TurnOffAllKeys",
+    "i = 0, join loop-yield block"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223b9b8",
+    "0x223b9bc",
+    "0x223b9c0",
+    "0x223b9c4",
+    "0x223b9c8",
+    "0x223b9cc",
+    "0x223b9d0",
+    "0x223b9d4",
+    "0x223b9d8",
+    "0x223b9dc",
+    "0x223b9e0",
+    "0x223b9e4",
+    "0x223b9e8",
+    "0x223b9ec",
+    "0x223b9f0",
+    "0x223b9f4",
+    "0x223b9f8"
+   ],
+   "id": "T2",
+   "note": "State 1 (0x223b9b8..0x223b9f8): state=-1 is stored at 0x223b9bc BEFORE any call. If <>4__this (x20) is null, cbz 0x223b9c0 goes to the sink (T6). _secretCode ([x20,#0x30], loaded 0x223b9c4; null -> sink 0x223b9c8) is bounds-checked: i (ldrsw [x19,#0x28] at 0x223b9cc) vs size ([x8,#0x18] at 0x223b9d0); b.hs 0x223b9d8 goes to the bounds sink (0x223ba90, T6) on failure. _piano ([x20,#0x28], loaded 0x223b9dc; null -> sink 0x223b9e0) gets PlayNote(_secretCode[i]) (0x223b9ec, element loaded at 0x223b9e4/0x223b9e8). i is incremented (0x223b9f0..0x223b9f8) and control falls into the shared loop-yield block (T3). No yield happens in this block itself.",
+   "operation": "MoveNext (state 1: play note i, increment i)",
+   "result": "continues to the loop-yield block (T3) \u2014 no yield on this path itself",
+   "state_after": -1,
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "bounds check i vs _secretCode size",
+    "LevelPiano.PlayNote(_secretCode[i])",
+    "i++, join loop-yield block"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223b9fc",
+    "0x223ba00",
+    "0x223ba04",
+    "0x223ba08",
+    "0x223ba0c",
+    "0x223ba10",
+    "0x223ba14",
+    "0x223ba18",
+    "0x223ba1c",
+    "0x223ba20",
+    "0x223ba24",
+    "0x223ba28"
+   ],
+   "id": "T3",
+   "note": "Shared loop-yield block (0x223b9fc..0x223ba28, reached from state 0 with i=0 and from state 1 after i++): _secretCode is loaded (0x223b9fc; null -> sink 0x223ba00, T6); Current = _waitBetweenNotes (+0x50, loaded 0x223ba04) is stored (0x223ba10, writeback + barrier 0x223ba14); i (w21) is compared with size (w20, loaded 0x223ba08): if i >= size, b.ge 0x223ba1c goes to 0x223ba68 (state=2 at 0x223ba6c, return true); else state=1 (0x223ba20/0x223ba24, return true). Both exits return true (w0=1) via the epilogue (0x223ba80). Note: the state-0 entry yields even when _secretCode is empty (i=0 >= size=0 -> state 2, still returns true once).",
+   "operation": "MoveNext (shared loop yield)",
+   "result": true,
+   "state_after": "1 (i < size) or 2 (i >= size)",
+   "state_before": "0 or 1",
+   "steps": [
+    "Current = _waitBetweenNotes, state = 1 or 2, return true"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223ba2c",
+    "0x223ba30",
+    "0x223ba34",
+    "0x223ba38",
+    "0x223ba3c",
+    "0x223ba40",
+    "0x223ba44",
+    "0x223ba48",
+    "0x223ba4c",
+    "0x223ba50",
+    "0x223ba54",
+    "0x223ba58",
+    "0x223ba5c",
+    "0x223ba60",
+    "0x223ba64",
+    "0x223ba68",
+    "0x223ba6c",
+    "0x223ba70",
+    "0x223ba74",
+    "0x223ba78"
+   ],
+   "id": "T4",
+   "note": "State 2 (0x223ba2c..0x223ba78): state=-1 is stored at 0x223ba30 BEFORE any call. If <>4__this (x20) is null, cbz 0x223ba34 goes to the sink (T6). _isSolved (+0x48) is set to !_isSolveableMultipleTimes (+0x20): ldrb 0x223ba38, eor #1 0x223ba40, strb 0x223ba44. If _solvedEvents (+0x40, loaded 0x223ba3c) is non-null (cbz 0x223ba48 skips when null), UnityEvent.Invoke runs (0x223ba50). _isSolved is reloaded (0x223ba54) and tested (tst 0x223ba58): if _isSolved==0, b.eq 0x223ba5c goes to 0x223ba78 (_currentIndex (+0x4c) = 0, then return false); otherwise control reaches 0x223ba60 (mov w0,wzr) and returns false. No yield on this path.",
+   "operation": "MoveNext (state 2: finish, fire solved event, maybe reset index)",
+   "result": false,
+   "state_after": -1,
+   "state_before": 2,
+   "steps": [
+    "state=-1",
+    "_isSolved = !_isSolveableMultipleTimes",
+    "if _solvedEvents != null -> UnityEvent.Invoke",
+    "if _isSolved == 0 -> _currentIndex = 0",
+    "return false"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223b96c",
+    "0x223b970",
+    "0x223b978",
+    "0x223b97c",
+    "0x223b980",
+    "0x223b984",
+    "0x223b988",
+    "0x223ba60"
+   ],
+   "id": "T5",
+   "note": "Dispatch: ldr state (0x223b96c), ldr <>4__this (0x223b970), cmp #2 / b.eq 0x223ba2c (state 2), cmp #1 / b.eq 0x223b9b8 (state 1), then cbnz w8 at 0x223b988 -> 0x223ba60 (any other state incl. -1): mov w0,wzr, return false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callback throw.",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0, 1 and 2",
+   "steps": [
+    "state other than 0/1/2 -> return false"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x223b994",
+    "0x223b9a4",
+    "0x223b9c0",
+    "0x223b9c8",
+    "0x223b9d8",
+    "0x223b9e0",
+    "0x223ba00",
+    "0x223ba34",
+    "0x223ba8c",
+    "0x223ba90"
+   ],
+   "id": "T6",
+   "note": "Null/bounds-failure sinks: 7 cbz sites converge on 0x223ba8c (BL 0x1b88980); 1 bounds site (0x223b9d8, b.hs on i vs _secretCode size) converges on 0x223ba90 (BL 0x1b88988). Both sinks are the LAST instructions of the window (exclusive stop 0x223ba94). Whether either helper throws, returns, or never returns is UNKNOWN (U1); the fallthrough after each lies outside the window. State is already -1 on every path that reaches a sink.",
+   "operation": "MoveNext (null/bounds checks)",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "state_after": -1,
+   "state_before": "0, 1 or 2",
+   "steps": [
+    "null/bounds failure -> BL 0x1b88980 / 0x1b88988 (window end)"
+   ]
+  },
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:16",
+    "owner.cs:22",
+    "owner.cs:26",
+    "owner.cs:31",
+    "owner.cs:34",
+    "owner.cs:37",
+    "owner.cs:40"
+   ],
+   "id": "T7",
+   "note": "Dispose, get_Current (both interfaces), Reset and .ctor were NOT measured in this run: only their names/signatures exist in the owner .cs stubs (ctor line 26, generic get_Current 31, get_Current 34, Reset 37, Dispose 40; both Current property getters carry a '//Length: 8' hint at lines 16/22, which is a stub-length hint, NOT a measured body or SHA). Unlike the pilot children, NO claim is made here that Dispose is a single RET or that get_Current reads +0x18 \u2014 those bodies are unknown (U7/U8).",
+   "operation": "Dispose / get_Current / Reset / .ctor (unmeasured)",
+   "result": "UNKNOWN \u2014 bodies not in evidence",
+   "state_after": "unknown"
+  }
+ ],
+ "type_definition_index": 5167,
+ "type_token": "0x02001431",
+ "unknowns": [
+  {
+   "evidence": "7 cbz sites converge on BL 0x1b88980 at 0x223ba8c; 1 bounds site converges on BL 0x1b88988 at 0x223ba90 (both last instructions of the window).",
+   "id": "U1",
+   "unknown": "Helpers 0x1b88980 / 0x1b88988 \u2014 exact semantics on the null/bounds paths in this machine.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "No BL 0x1b8885c exists in this window; no lazy class-init guard exists either (the window starts directly with the dispatch).",
+   "id": "U2",
+   "unknown": "NOT APPLICABLE in this window: no 0x1b8885c guard call and no lazy class-init guard are present here.",
+   "what_would_resolve_it": "Nothing \u2014 absence verified against the disassembly."
+  },
+  {
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the _waitBetweenNotes yields and StartCoroutine \u2014 no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "TurnOffAllKeys, PlayNote and UnityEvent.Invoke are named callees whose bodies/effects were not measured.",
+   "id": "U4",
+   "unknown": "Side effects and exceptions of LevelPiano.TurnOffAllKeys, LevelPiano.PlayNote and UnityEvent.Invoke beyond their measured arguments.",
+   "what_would_resolve_it": "The LevelPiano.TurnOffAllKeys / PlayNote and UnityEvent.Invoke bodies from libil2cpp.so + global-metadata.dat (both absent locally)."
+  },
+  {
+   "evidence": "Window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range (0x1b88694 write barrier, 0x1b88980 null sink, 0x1b88988 bounds sink); only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper write-barrier/sink internals (0x1b88694 write barrier, 0x1b88980 null sink, 0x1b88988 bounds sink).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1/U2."
+  },
+  {
+   "evidence": "Dispose body was NOT measured in this run (no .bin/.asm.txt); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved.",
+   "id": "U7",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch \u2014 external to this machine. Unlike the pilot children, Dispose CANNOT be claimed to be a single RET here.",
+   "what_would_resolve_it": "A disassembly of the Dispose window (libil2cpp.so absent locally) plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, .ctor, Dispose, get_Current (both) or Reset; only names/signatures from the owner .cs stubs (lines 16-40) and the factory signature (lines 76-77).",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started (StartCoroutine call site, host-null behavior).",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the five unmeasured method vaddrs (libil2cpp.so absent locally) plus the factory/start windows."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (reports/recon/tasks.json, rev 2087, downloaded from main in this run): this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U2/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "Every yield reuses the _waitBetweenNotes field (+0x50); its duration is set in the owner .ctor/Awake, unmeasured here. TIME_BETWEEN_NOTES=0,2 (owner.cs:44) is a const hint only.",
+   "id": "U10",
+   "unknown": "The DURATION of the _waitBetweenNotes WaitForSeconds reused by every yield; TIME_BETWEEN_NOTES=0,2 (owner.cs:44) is a hint only, not a measured value.",
+   "what_would_resolve_it": "The owner .ctor/Awake that constructs _waitBetweenNotes, or a runtime observation of the yield duration."
+  },
+  {
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage \u2014 this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

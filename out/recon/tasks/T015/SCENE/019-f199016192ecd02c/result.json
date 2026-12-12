@@ -22,35 +22,22 @@
     "editor_only": 0
   },
   "classification_method_detail": "Rule-based on 169 distinct MonoBehaviour script types, reusing and extending the Level-family ruleset already applied in T015/SCENE/010/011/014-018 (classify_019.py, adapted from classify_018.py). PWC.LightSystem.Lit* classification follows the canonical priority rule in out/recon/tasks/T015/SCENE/_LIGHTSYSTEM_CLASSIFICATION_RULE.md from the start (a real feature script always overrides an incidental Lit* component) -- verified by recount: zero auxiliary_data objects carry any script outside Lit*/CShapes.CShape/Spine-rig/PD*-marker components.",
-  "finding": "Level_Kawaiishop_L5 (SunriseHills town, build_index 19) is a clothing-shop/try-on level in the same family as T015/SCENE/018 (Fashionshop): hangers, shelves, mannequin area, mirror drop area for try-on, a cashier/card-machine checkout, and 5 seasonal StoreLevelPackSpawnLocation clothing-pack markers. Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, extending the pattern documented in T015/SCENE/007/016/018: (1) 'Card_Machine' reuses the same cash-register card-machine one-time-scan secret trigger already confirmed in task 018; (2) 'Kawaii_Dolls_Display_L59' is a cross-level prop -- physically placed in this scene but PDPrefab-authored for Level_ShopBoulevard_L59 (level59) -- gated by a label-conditions unlock-and-spawn handler, a variant of the cross-level secret pattern first seen in task 018's delivery-box fetch-quest. A second cross-level prop ('Star_Piece_L27', authored for Level_KawaiiShopBrand_L27/level27) is also present but carries no Secret* script -- verified and registered honestly as an open unknown rather than assumed to be part of the same mechanic. The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "finding": "Level_Kawaiishop_L5 (SunriseHills town, build_index 19) is a clothing-shop/try-on level in the same family as T015/SCENE/018 (Fashionshop): hangers, shelves, mannequin area, mirror drop area for try-on, a cashier/card-machine checkout, and 8 seasonal StoreLevelPackSpawnLocation clothing-pack markers (KawaiiPack1–5, Kawaii1, Twinkle_Vol1PC17/Vol2PC18). Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, extending the pattern documented in T015/SCENE/007/016/018: (1) 'Card_Machine' reuses the same cash-register card-machine one-time-scan secret trigger already confirmed in task 018; (2) 'Kawaii_Dolls_Display_L59' is a cross-level prop -- physically placed in this scene but PDPrefab-authored for Level_ShopBoulevard_L59 (level59) -- gated by a label-conditions unlock-and-spawn handler, a variant of the cross-level secret pattern first seen in task 018's delivery-box fetch-quest. A second cross-level prop ('Star_Piece_L27', authored for Level_KawaiiShopBrand_L27/level27) is also present but carries no Secret* script -- verified and registered honestly as an open unknown rather than assumed to be part of the same mechanic. The LightSystem priority rule was applied from the start, no retrofit needed.",
   "outputs": [
     "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/scene-contract.json",
     "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/objects.jsonl",
     "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/unknowns.jsonl",
     "out/recon/tasks/T015/SCENE/019-f199016192ecd02c/result.json"
   ],
-  "primary_sources_reused": [
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/scene-contract.json",
-      "sha256": "5ccc5f4002f3a98fce88a49f94c6d8d698ca3d8f05a3e1cdf963b57a57d63d05"
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/objects.jsonl",
-      "sha256": "90514edc97cc577662bc534b97589651cf481adde109d87cf629e642378ac465"
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/result.json",
-      "sha256": "350b649733722bf233e61552bd5ff10c5cb76f6e971136276e9bc3974c8af823"
-    }
-  ],
+  "primary_sources_reused": [],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of PWC.Level.LevelManager (225/253, Level-family membership) and PWC.Level.LevelLevelSwitcher (164/253, shared boulevard infrastructure, not scene-specific).",
     "zgrep of 3 sampled PDSceneObject.scene_guid values against PDSceneObject.jsonl.gz, each resolving to exactly 1/253 scenes.",
-    "Classified every PDPrefab record's authoring path into own-scene (11), shared clothing-catalog (36, not scene-specific), and cross-level (2: Level_ShopBoulevard_L59 and Level_KawaiiShopBrand_L27).",
+    "Classified every PDPrefab record's authoring path into own-scene (11), shared clothing-catalog (39, not scene-specific), and cross-level (2: Level_ShopBoulevard_L59 and Level_KawaiiShopBrand_L27).",
     "Confirmed both LevelSecretSolveBroadcaster objects' co-occurring feature scripts against cpp2il class definitions already read for T015/SCENE/007/018.",
     "Checked the second cross-level prop (Star_Piece_L27) for a Secret* script before excluding it from the secret-mechanic finding -- confirmed absent, not assumed.",
     "Wrote classify_019.py (rule-based, 169 distinct script types); verified zero auxiliary_data objects carry a non-Lit/marker/Spine-rig script.",
-    "Independently recounted GameObjects/components and matched T042's cached totals exactly (868 objects, 3483 components, 67 roots)."
+    "Independently recounted GameObjects/components and recounted GameObjects/components from this scene's own objects.jsonl (868 objects, 3483 components, 67 roots) and cross-checked the 67 roots exactly against out/scene_roots.json; the T042/scene-contracts/level19 directory was found to contain level17 (Level_Pizza_L3) data, not this scene, and is not cited as a source."
   ],
   "recommended_next_step": "Independent review (different actor from claude-t015-scene-019) before marking done. Future tasks encountering more Kawaii/ShopBoulevard-family cross-level props should check level27 and level59's own cached objects.jsonl to build a fuller picture of this cross-level secret/promo system.",
   "scene_authors": null,

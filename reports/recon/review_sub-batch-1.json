@@ -1,0 +1,326 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+ },
+ "date": "2026-12-11",
+ "method": "Independent re-measurement: SHA-256 recomputed for all evidence files (census.json/census.bin/owner.cs/move-next.asm.txt) and verified against main HEAD 9491571f via raw.githubusercontent.com (one file at a time, with pauses); independent AArch64 disassembly of every .bin with capstone 5.0.7 (system tool, not repo code) and full comparison against move-next.asm.txt, census reachable_addresses/calls/edges, result.json calls[]/calls_confirmed/transitions evidence_sites/field_writes, and owner.cs line citations; mnemonic+operand pattern checks over every in-window address cited in result.json prose; GOT page+offset and flag [page,#off] existence checks against adrp+ldr/ldrb sequences; field-write site checks (store instructions) and write-barrier checks (BL 0x1b88694); queue records verified against tasks.json rev 1919 fetched from main; spec records verified against t026_proposed_tasks.json. No GitHub write, no clone, no repo code executed, no queue or contract modified. Review scripts: batch-01/review/review_sub-batch-1.py, review_sub-batch-1_mnemonics.py, review_sub-batch-1_fieldwrites.py, review_sub-batch-1_got.py, review_sub-batch-1_operands.py, build_verdicts_sub-batch-1.py; mechanical output: review_sub-batch-1_checks.json.",
+ "review": "independent-review-sub-batch-1",
+ "reviewer": "independent-review-sub-batch-1",
+ "shared_checks": [
+  "SHA-256 of census.json, census.bin and owner.cs recomputed for all 20 children and verified against main@9491571f via raw.githubusercontent.com: 60/60 match (census.json/census.bin from out/recon/t026-flow-census/<token>.*, owner.cs from out/cpp2il/DiffableCs/<spec path>).",
+  "tasks.json rev 1919 fetched from main (reports/recon/tasks.json, SHA 860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502): all 20 children pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null. This resolves the workers' recorded caveat that they had only read the local rev-1918 copy.",
+  "Spec records verified for all 20 children in t026_proposed_tasks.json (batch==1, disposition required_historical_169, owner/machine/typedef/deps match); spec SHA 60d8cd7a... matches recomputation; evidence_provenance SHAs for inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json and t026_proposed_tasks.json match recomputation.",
+  "All 20 contracts state semantic_completion=false and review_gate NOT YET DONE; all 20 claim.json files have status 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing is marked done; unknowns include the T024/T025 dependency unknowns in all 20.",
+  "Census convention noted (not a worker error): the census lists one extra fallthrough edge from the last instruction to the exclusive stop, and a BR edge for an indirect branch (020006f7). Both were allowed in the edge comparison.",
+  "020006cc D1 (receiver of GeneralSecretsManager.Init not established) verified as a correct, honestly disclosed limitation: census metadata confirms Init (token 0x06002557, mdi 9558), owner.cs line 61 is 'private void Init() { }', and no 'mov x0, x21' exists anywhere in the window; the contract does NOT certify the receiver.",
+  "020006f7 D1 (census_incomplete_jump_table_dispatch) verified as a correct disclosure: the census covers only 44/262 instructions, 4 calls, 2 taken edges, stopping at br x10 at 0x1dcdd20; the .bin disassembles to 262 instructions / 39 BL sites / 26 direct taken edges. The three sibling-census resolutions (WaitForSeconds..ctor 0x3cd11cc, Component.get_gameObject 0x3cc84e4, String.Contains 0x31e41b0) are grounded in the 0200061c/020006f6 census.json metadata_targets. The state->block mapping is consistent with the yield state values; the table bytes were not read (U10, honestly stated)."
+ ],
+ "divergences_workers_missed": [
+  "020005ad: three evidence_site typos in T3 (0x1d6eccd0/4/8, extra 'c'; intended 0x1d6ecd0/4/8). The worker's own notes claim 'Nenhuma' divergence.",
+  "0200060f: one address typo in four places (0x1d9c9c instead of 0x1d9cb9c, dropped 'b'). The worker's own notes claim 'Nenhuma' divergence.",
+  "0200063e: eight evidence_site typos in T6 (0x1dae98...0x1daeb0, 0x1daeec, dropped 'a'; intended 0x1daea98...0x1daeab0, 0x1daeaec). The worker's own notes claim 'Nenhuma' divergence.",
+  "020005cd: one loose pair citation in the T6 note ('cmp #2 + cset at 0x1d74d30/0x1d74d38'; the cmp is at 0x1d74d34). The worker's own notes claim 'Nenhuma' divergence.",
+  "020006f7: calls[]/calls_confirmed cover only the census's 4 prologue calls (not the 39 BL sites the transitions rely on); dispatch cmp address and tbnz register wrong; T5 fmov address wrong; seven field_writes write-site addresses wrong; notes.md helper count x5 vs measured 4. The worker disclosed D1 (census incompleteness) but did not register these.",
+  "Shared root cause: the workers generated evidence_sites lists and prose citations without a final re-read against the disassembly in these five children (typos of one hex digit, and off-by-one-instruction write-site citations in 020006f7). The pilot had the same failure mode ('four' vs six branches, off-by-one lines)."
+ ],
+ "recommendation": "Accept 15 children as scoped (020005ac, 020005b2, 020005b8, 020005b9, 020005c0, 020005c3, 020005da, 02000601, 02000602, 0200061c, 020006cc, 020006f6, 020006f9, 02000712, 02000733). Return 5 children to their workers for the narrow numeric fixes listed in their reasons (020005ad: 3 addresses in T3; 020005cd: 1 address in the T6 note; 0200060f: 1 address in 4 places; 0200063e: 8 addresses in T6; 020006f7: calls[]/calls_confirmed expansion to 39 sites + crosscheck restatement + dispatch cmp address/register + T5 fmov address + 7 field_writes sites + notes.md x5->x4), then re-review only the corrected lines — no transition rework is needed for any of them. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "verdicts": [
+  {
+   "child": "020005ac",
+   "machine": "<MoveAllCoinsToEnd>d__9",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json cd298d7e75dd08db..., census.bin c2588a89e6b03ca8..., owner.cs f3b60ce1fee4762d... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 262 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 45 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (284 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 18 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005ad",
+   "machine": "<SpawnCoinsAndMoveToRandomPositions>d__6",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 360 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; calls == census and == result.json calls[]; derived edges == census.",
+    "PASS: all fields[] line citations, methods[] line citations, GOT/flag references and field_writes_in_movenext write sites verified; 20 mnemonic/address pattern checks OK; unknowns U1-U11 explicit; semantic_completion=false; queue record verified against rev 1919 (pending, T022-T025, attempts=[], lease=null, review=null).",
+    "FAIL: transition T3 evidence_sites contains three addresses that do not exist: 0x1d6eccd0, 0x1d6eccd4, 0x1d6eccd8 (10 hex digits; values above the window 0x1d6e7fc..0x1d6ed9c). In the contiguous run they sit between 0x1d6eccc and 0x1d6ecdc, so the intended addresses are 0x1d6ecd0, 0x1d6ecd4, 0x1d6ecd8 (an extra 'c' was inserted in each). The intended instructions exist and match the surrounding List<GameObject>.Add sequence (0x1d6ecd0 add x8,x8,x10,lsl #3; 0x1d6ecd4 str w9,[x0,#0x18]; 0x1d6ecd8 str x1,[x8,#0x20]!)."
+   ],
+   "reason": "Three evidence_site addresses in transition T3 are typos that point outside the window (0x1d6eccd0/0x1d6eccd4/0x1d6eccd8 instead of 0x1d6ecd0/0x1d6ecd4/0x1d6ecd8). Same class as the pilot rejects (wrong cited addresses).",
+   "scope_notes": "Rejection is narrow and fixable: correct the three addresses in T3 evidence_sites. All 360 instructions, all calls/edges, all field lines and the unknown set are otherwise verified; no transition needs rework."
+  },
+  {
+   "child": "020005b2",
+   "machine": "<Start>d__2",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 7b17c8c30fc99e62..., census.bin 8aa51593f51ced6a..., owner.cs a99b7ddc5238a62d... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 143 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 17 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (162 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 20 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005b8",
+   "machine": "<SyncAvailableInDurationTimer>d__11",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 23a85bf062cb3d19..., census.bin 29370a7371878fa4..., owner.cs 65eed58eb9ce97ef... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 108 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 17 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (114 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 24 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005b9",
+   "machine": "<WaitForData>d__10",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json e4dd4597a5c08610..., census.bin af562d7e33cd38cf..., owner.cs 65eed58eb9ce97ef... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 90 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 14 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (95 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 14 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005c0",
+   "machine": "<Start>d__1",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 0a52260bcea6c50a..., census.bin 35ef6fb8f1171a0a..., owner.cs 0fb1cdad7e4089be... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 131 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 20 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (146 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 10 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005c3",
+   "machine": "<Start>d__12",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 0bcc6eedfad5bdfe..., census.bin 46bae91284659251..., owner.cs 31a5906c50c6c0bb... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 131 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 20 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (146 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 10 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020005cd",
+   "machine": "<Start>d__5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 196 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; calls == census and == result.json calls[]; derived edges == census.",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; 21 mnemonic/address pattern checks OK; unknowns U1-U11 explicit; semantic_completion=false; queue record verified against rev 1919.",
+    "FAIL: transition T6 note says 'w19 = (result field [x0,#0x20] != 2) ? 1 : 0 (cmp #2 + cset at 0x1d74d30/0x1d74d38)'. The disassembly at those addresses is 0x1d74d30 ldr w8,[x0,#0x20] and 0x1d74d38 cset w19,ne; the cmp w8,#2 is at 0x1d74d34, between them. The cited pair endpoints are the ldr and the cset, not the cmp and the cset."
+   ],
+   "reason": "One cited address is wrong in the T6 note: the cmp #2 is at 0x1d74d34, not at 0x1d74d30 (which holds the ldr). The 'cmp #2 + cset at 0x1d74d30/0x1d74d38' pair misattributes the cmp's address by one instruction.",
+   "scope_notes": "Rejection is a single-address fix ('0x1d74d30/0x1d74d38' -> '0x1d74d34/0x1d74d38' in the T6 note). Everything else in the contract verified; no transition needs rework."
+  },
+  {
+   "child": "020005da",
+   "machine": "<Start>d__2",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 5fe77b75f8a575fa..., census.bin a4a98ebf166aee05..., owner.cs 414afaec9215abbb... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 58 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (64 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 12 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000601",
+   "machine": "<SpawnPackWhenPossible>d__75",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json f06cc9dd5e0c1ac5..., census.bin da0213d33b654c3d..., owner.cs d3bf708d3141436a... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 95 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 15 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (104 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 14 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000602",
+   "machine": "<Start>d__56",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 4e013ca87f3bfc02..., census.bin 9ae7420450f8e026..., owner.cs d3bf708d3141436a... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 76 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 13 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (86 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 13 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "0200060f",
+   "machine": "<SyncAvailableInDurationTimer>d__31",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 111 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; calls == census and == result.json calls[]; derived edges == census.",
+    "PASS: all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions; all GOT/flag references verified; 14 mnemonic/address pattern checks OK; unknowns explicit; semantic_completion=false; queue record verified against rev 1919.",
+    "FAIL: the address 0x1d9c9c is cited in four places but does not exist (6 hex digits; value below the window 0x1d9ca90..0x1d9cc4c): transition T2 evidence_sites, transition T2 note ('Null-check <>4__this (cbz at 0x1d9c9c -> sink T5)'), transition T6 evidence_sites, transition T6 note ('null <>4__this at 0x1d9caec/0x1d9c9c'). The intended address is 0x1d9cb9c (between 0x1d9cb98 and 0x1d9cba0 in the T2 run): the disassembly there is 0x1d9cb9c cbz x20, #0x1d9cc48, exactly the null-check described."
+   ],
+   "reason": "One address is mistyped in four places (0x1d9c9c instead of 0x1d9cb9c — a dropped 'b'), in both evidence_sites lists and both notes. Same class as the pilot rejects (wrong cited addresses).",
+   "scope_notes": "Rejection is narrow and fixable: replace 0x1d9c9c with 0x1d9cb9c in T2 evidence_sites, T2 note, T6 evidence_sites and T6 note. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "0200061c",
+   "machine": "<LoadPrice>d__14",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json b16af425efec2334..., census.bin 36682b57d6106666..., owner.cs df5bd7c3d1fd4342... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 252 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 49 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (276 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 26 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "0200063e",
+   "machine": "<Start>d__33",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 202 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; calls == census and == result.json calls[]; derived edges == census.",
+    "PASS: all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions; all GOT/flag references verified; 21 mnemonic/address pattern checks OK; unknowns explicit; semantic_completion=false; queue record verified against rev 1919.",
+    "FAIL: transition T6 evidence_sites contains eight addresses that do not exist (6 hex digits; values below the window 0x1dae864..0x1daeb8c): 0x1dae98, 0x1dae9c, 0x1daea0, 0x1daea4, 0x1daea8, 0x1daeac, 0x1daeb0, 0x1daeec. In the contiguous run they sit between 0x1daea94 and 0x1daead4, so the intended addresses are 0x1daea98, 0x1daea9c, 0x1daeaa0, 0x1daeaa4, 0x1daeaa8, 0x1daeaac, 0x1daeab0, 0x1daeaec (a dropped 'a' in each). The intended instructions exist and match the sequence (0x1daea98 ldrb flag, 0x1daea9c cbnz, 0x1daeaa0-0x1daeaa8 init BL, 0x1daeab0 strb flag, 0x1daeaec ldr x20,[x20,#0xe60]). The T6 note prose itself uses the correct 7-digit form, so only the evidence_sites list is wrong."
+   ],
+   "reason": "Eight evidence_site addresses in transition T6 are typos that point below the window (0x1dae98...0x1daeb0, 0x1daeec instead of 0x1daea98...0x1daeab0, 0x1daeaec — a dropped 'a' in each). Same class as the pilot rejects (wrong cited addresses).",
+   "scope_notes": "Rejection is narrow and fixable: correct the eight addresses in T6 evidence_sites. All 202 instructions, all calls/edges, all field lines and the unknown set are otherwise verified; no transition needs rework."
+  },
+  {
+   "child": "020006cc",
+   "machine": "<Start>d__5",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 65d91d52ff69911b..., census.bin dc4b4cdd96250315..., owner.cs 6065ae0e85cd598c... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 86 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 14 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (94 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 11 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020006f6",
+   "machine": "<DestroyParticles>d__20",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json 3f7eccf6bb0b2520..., census.bin b64d44772f2cc838..., owner.cs 5ebe0c203fd4ebf6... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 60 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 9 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (64 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 9 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "020006f7",
+   "machine": "<OnRainIntensityChangeWithDelay>d__12",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f: census.json af70d98b..., census.bin bc7cfcd5..., owner.cs 5ebe0c20... all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 262 instructions, identical to move-next.asm.txt (0 diffs); 39 BL sites; 26 direct taken edges plus the indirect br x10 at 0x1dcdd20. The census covers only 44/262 instructions, 4 calls and 2 taken edges — the worker honestly records this as divergence D1 (census_incomplete_jump_table_dispatch) and the contract is built from the .bin disassembly, not the census. All transition evidence_sites are real instruction addresses in the .bin disassembly.",
+    "PASS: jump-table dispatch verified: cmp w8,#4 at 0x1dcdd00, b.hi 0x1dce040 (mov w0,wzr + epilogue, return false); table base 0xb5599a (adrp 0xb55000 + 0x99a), adr 0x1dcdd24, ldrb [x9,x8], add x10,x10,x11,lsl #2, br x10 at 0x1dcdd20; the five case-block heads (0x1dcdd24/0x1dcdd70/0x1dcdea4/0x1dcdf40/0x1dcdfb4) each start with mov w8,#-1 and their yield state values (1/2/3/4) confirm the state->block mapping; the table bytes themselves were NOT read (U10, honestly stated). The T3 jump into the middle of the state-3 block at 0x1dcdf48 (skipping the state=-1 store at 0x1dcdf44) is real: b.le at 0x1dce068 targets 0x1dcdf48, and 0x1dcdf40/0x1dcdf44 are mov/str while 0x1dcdf48 is add x8,sp,#0x60.",
+    "PASS: 10 cbz sites converge on BL 0x1b88980 at 0x1dce0a8 (last instruction of the window) as claimed; the three sibling-census resolutions are grounded: 0x3cd11cc = WaitForSeconds..ctor, 0x3cc84e4 = Component.get_gameObject, 0x31e41b0 = String.Contains (verified in the 0200061c/020006f6 census.json metadata_targets); all other BL targets are honestly left unresolved (U4); all GOT/flag references verified; unknowns U1-U11 explicit; semantic_completion=false; queue record verified against rev 1919.",
+    "FAIL: result.json calls[] lists only 4 calls (the census's four prologue init BLs) while the contract's own transitions describe 39 BL sites; flow_census_crosscheck.calls_confirmed likewise lists only 4. The crosscheck claims 'calls_match_census 4/4' and 'taken_edges_match_census 2/2' are true only against the incomplete census, not against the disassembly the contract is built on (39 BL sites, 26 direct taken edges). A consumer reading calls[] would conclude this machine makes 4 calls.",
+    "FAIL: flow_census_crosscheck.dispatch_edges_confirmed[1] says '0x1dcdd04 cmp w8,#4; b.hi 0x1dce040' — the cmp is at 0x1dcdd00; 0x1dcdd04 is the b.hi itself. dispatch_edges_confirmed[0] says '0x1dcdcb8 tbnz w0,#0 -> 0x1dcdcf4 (w0 = flag [0x44fa000,#0x9d4])' — the instruction is tbnz w8, #0, #0x1dcdcf4 (the flag byte is loaded into w8); the register is w0 in two places where the disassembly has w8.",
+    "FAIL: transition T5 note says 'build the 32-byte rate struct with 0.0f (fmov s0,wzr at 0x1dcdf44)' — the fmov s0,wzr is at 0x1dcdf4c; 0x1dcdf44 is the state=-1 str w8,[x19,#0x10]. (The state=-1 citation at 0x1dcdf44 in the same sentence is correct; only the fmov address is wrong.)",
+    "FAIL: field_writes_in_movenext cites seven wrong write-site addresses: state=-1 '0x1dcdea8' is add x21,x19,#0x30 (the store is at 0x1dcdeac); Current '0x1dcdd58', '0x1dcdf2c', '0x1dce094' are mov x0,x19 (the pre-indexed stores are at 0x1dcdd54, 0x1dcdf28, 0x1dce090); state=1 'at 0x1dcdd64 (stur...)' is mov w0,#1 (the stur is at 0x1dcdd68) and is mislabeled as a stur; state=2 'at 0x1dce0a0' is mov w8,#2 (the shared stur is at 0x1dcdfa8); state=3 'at 0x1dcdf3c' is b #0x1dcdfa8 (mov w8,#3 at 0x1dcdf38, shared stur at 0x1dcdfa8). Only the state=4 site (0x1dcdfa8, the stur itself) is correct in that entry.",
+    "FAIL: notes.md line 28 says 'Helpers 0x1b8885c x5 (U2)' — the disassembly has 4 BL sites to 0x1b8885c (0x1dcddb4, 0x1dcdde8, 0x1dcdfe4, 0x1dce014), and result.json U2 lists exactly those four. (The same line's 'init 0x1b886e8 x4 no prologo + 1 na cauda' is correct: 4 prologue + 1 tail = 5 total.)"
+   ],
+   "reason": "Five groups of unregistered divergences from measured evidence. (R1) calls[] and flow_census_crosscheck.calls_confirmed list only the census's 4 prologue calls while the contract's own transitions rely on 39 BL sites; the crosscheck counts (4/4 calls, 2/2 taken edges) are true only against the incomplete census, not the disassembly the contract is built on. (R2) Dispatch edge string misattributes the cmp to 0x1dcdd04 (it is at 0x1dcdd00) and the tbnz register to w0 (it is w8). (R3) T5 note cites the fmov s0,wzr at 0x1dcdf44 (it is at 0x1dcdf4c). (R4) Seven field_writes_in_movenext write-site addresses point at the value-setup mov / branch / neighbouring instruction instead of the store (0x1dcdea8, 0x1dcdd58, 0x1dcdf2c, 0x1dce094, 0x1dcdd64, 0x1dce0a0, 0x1dcdf3c). (R5) notes.md claims 0x1b8885c x5; measured 4.",
+   "scope_notes": "Rejection is fixable without transition rework: enumerate all 39 BL sites in calls[] and calls_confirmed and restate the crosscheck against the disassembly (39/39 calls, 26/26 taken edges) while keeping the D1 census-coverage note; correct the dispatch cmp address (0x1dcdd00) and tbnz register (w8); correct the T5 fmov address (0x1dcdf4c); correct the seven field_writes write-site addresses to the store sites (state=-1 0x1dcdeac; Current 0x1dcdd54/0x1dcdf28/0x1dce090; state=1 stur 0x1dcdd68; states 2/3/4 shared stur 0x1dcdfa8); correct notes.md x5 to x4. The jump-table analysis, the 10-cbz sink, the sibling-census resolutions and the unknown set are verified and stand; the D1 disclosure itself is correct and must be kept."
+  },
+  {
+   "child": "020006f9",
+   "machine": "<OnRainIntensityChangeWithDelay>d__20",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json c8efa0eaec74c239..., census.bin 7b5e374f67153c53..., owner.cs 10c4b48b7cb24f3a... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 247 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 39 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (279 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 20 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000712",
+   "machine": "<CountdownRoutine>d__40",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json cea0862c3b68aa63..., census.bin 7d932578afbab1fe..., owner.cs 591c9702b653be18... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 55 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (60 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 15 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000733",
+   "machine": "<DestroyPack>d__26",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@9491571f (raw.githubusercontent.com): census.json df031590e55ee31f..., census.bin 38abd183466b1b05..., owner.cs b6985902d6836630... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 61 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 9 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (66 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 10 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly; cited fmov/cmp immediates verified where present.",
+    "PASS: unknowns U1-U11 explicit and complete for the recut (helpers U1/U2/U6, scheduler U3/U7, callbacks U4, exception regions U5, unmeasured methods U8, dependencies T022-T025 U9, unmeasured literals U10, global coverage U11); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done.",
+    "PASS: queue record verified against tasks.json rev 1919 on main (SHA 860d3e96b154...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (t026_proposed_tasks.json batch 1)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  }
+ ]
+}

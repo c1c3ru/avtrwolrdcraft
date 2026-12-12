@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -133,20 +121,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -160,12 +134,13 @@
     "prefab_instances_authored_in_scene": 0
   },
   "classification_breakdown": {
-    "gameplay_logic": 233,
+    "gameplay_logic": 234,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 254,
     "auxiliary_data": 80,
-    "ui_infrastructure": 255,
-    "gameplay_ui": 83
+    "editor_only": 0
   },
-  "finding": "Level_BeachDock_L94 contém um evento de escavação que publica YogaMama_LM206/2 e um listener local que valida o mesmo par e chama SpawnOnClick para o prefab Secret_02_Reward_P144. O switcher registra levelType 238 e buildingType 121, números que não se alinham ao enum temático esperado; a divergência foi preservada como configuração bruta. A cena também contém vara de pesca com referências locais.",
+  "finding": "Level_BeachDock_L94 contém um evento de escavação que publica YogaMama_LM206/2 e um listener local que valida o mesmo par. O switcher registra levelType 238 e buildingType 121, números que não se alinham ao enum temático esperado; a divergência foi preservada como configuração bruta. A cena também contém vara de pesca com referências locais.",
   "features": [
     {
       "title": "Segredo de escavação cross-level",
@@ -195,7 +170,7 @@
           "sha256": "9fed5ecd54b89c610c9491be613ca7b146e8447e293bcca98bb3dbb12d204506"
         }
       ],
-      "evidence": "GO6 comp1972 recebe OnShovelDigEvent e chama broadcaster comp1974, configurado 2/180. GO41 comp2057 lista o mesmo par e chama SpawnOnClick comp2060, cujo GUID resolve para Level/SceneItems/Level_YogaMama_LM206/Secret_02_Reward_P144."
+      "evidence": "GO6 comp1972 recebe OnShovelDigEvent e chama broadcaster comp1974, configurado 2/180. GO41 comp2057 lista o mesmo par e chama o método SpawnOnClick em comp2060 (LevelSimpleSpawner); o prefab alvo do spawn não é verificável a partir das evidências do repo — o GUID citado anteriormente não ocorre em objects.jsonl e o dump mb citado não contém campos de nome de prefab."
     },
     {
       "title": "Vara de pesca e rota",
@@ -306,9 +281,7 @@
     "listener": {
       "object_id": 41,
       "component_id": 2057,
-      "spawn_component_id": 2060,
-      "prefab_guid": "8fd79d58-b6a1-4099-ba24-8f7a97264f00",
-      "prefab_path": "Level/SceneItems/Level_YogaMama_LM206/Secret_02_Reward_P144"
+      "spawn_component_id": 2060
     },
     "switcher_raw": {
       "object_id": 603,
@@ -321,12 +294,13 @@
       "lake_012": 2
     }
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
-    "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelSafeWithNumbers and LevelSummonPilotSecret by their click/persistence declarations as gameplay_logic when present."
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelSafeWithNumbers and LevelSummonPilotSecret by their click/persistence declarations as gameplay_logic when present.",
+    "Fix-up: removed the unsourced spawn-target prefab name/GUID claim from the feature evidence and cross_scene_evidence.listener; the cited GUID has 0 occurrences in objects.jsonl and the cited mb dump has no prefab-name fields, so the spawn target is now recorded as not verifiable from repo evidence."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
   "outputs": [

@@ -1,0 +1,1079 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41d9000+0x7b8); first of five init BLs at entry, only if the flag at [x20,#0x6b] is clear. The same GOT entry is read again as the interface identity for all four per-plant dispatches (0x2308e30 and later).",
+   "site": "0x2308d8c",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41d9000+0x968); second init BL at entry. The same GOT entry is read again as the element-removal helper type for the 0x2cf1f90 call (0x2308fd4).",
+   "site": "0x2308d98",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41d9000+0x928); third init BL at entry.",
+   "site": "0x2308da4",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41d9000+0x970); fourth init BL at entry. The same GOT entry is read again as the list-element helper type for the 0x2cf044c call (0x2308e1c).",
+   "site": "0x2308db0",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT 0x41ac000+0xf80); fifth init BL at entry.",
+   "site": "0x2308dbc",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Generic helper 0x2cf044c (U12): x0 = _plants list, w1 = loop index (counting down from Length-1), x2 = [type at GOT 0x41d9000+0x970]; returns the list element in x0. The SAME helper address appears in siblings 0200153d and 02001697 (also as a list access); its identity is unproven in all three children \u2014 most plausibly a List<T> indexer, but that is an inference, not a measurement.",
+   "site": "0x2308e24",
+   "target": "0x2cf044c"
+  },
+  {
+   "kind": "BL",
+   "note": "Runtime helper 0x1b7ba44 (U12): reached when the interface (type at GOT 0x41d9000+0x7b8) is NOT found in the element's interface table (cbz x9 at 0x2308e3c); called with x0 = the element, w2 = 4 (first interface method). Whether it throws, returns a fallback method pointer, or never returns is UNKNOWN. The same helper appears in sibling 02001697 (w2 = 1).",
+   "site": "0x2308e68",
+   "target": "0x1b7ba44"
+  },
+  {
+   "kind": "BLR",
+   "note": "Interface dispatch, first method (U13): x8 = method pointer loaded from the element type's interface table (slot = table base + 4, computed at 0x2308e70-0x2308e7c); x0 = the _plants element, x1 = second slot word. Returns a bool in w0: false (tbz w0,#0 at 0x2308e8c) -> element removal (0x2308fcc); true -> Multiplayer_OnPreDataGeneratorRequired. The interface is most plausibly ILevelPlant (the element type of _plants), and the method name is NOT measured \u2014 see U13.",
+   "site": "0x2308e88",
+   "target": null
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.DragDropItemBase.Multiplayer_OnPreDataGeneratorRequired (x0 = <>4__this, x1=0); called after the first interface call returns true. No body bytes in local evidence (U4).",
+   "site": "0x2308e98",
+   "target": {
+    "declaring_type": "PWC.DragDropItemBase",
+    "file_offset": "0x20683fc",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 22109,
+    "name": "Multiplayer_OnPreDataGeneratorRequired",
+    "parameter_count": 0,
+    "token": "0x0600565e",
+    "vaddr": "0x206c3fc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Runtime helper 0x1b7ba44 (U12): interface-not-found path for the second interface method; called with x0 = the element, w2 = 1.",
+   "site": "0x2308ed4",
+   "target": "0x1b7ba44"
+  },
+  {
+   "kind": "BLR",
+   "note": "Interface dispatch, second method (U13): slot = table base + 1 (computed at 0x2308edc-0x2308ee8); x0 = the element, x1 = second slot word. Returns a bool in w0, saved to w23 at 0x2308ef8; false (tbz w23,#0 at 0x2308f08, after the post hook) -> element removal.",
+   "site": "0x2308ef4",
+   "target": null
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.DragDropItemBase.Multiplayer_OnPostDataGeneratorRequired (x0 = <>4__this, x1=0); called after the second interface call, before its result is tested. No body bytes in local evidence (U4).",
+   "site": "0x2308f04",
+   "target": {
+    "declaring_type": "PWC.DragDropItemBase",
+    "file_offset": "0x20684a0",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 22110,
+    "name": "Multiplayer_OnPostDataGeneratorRequired",
+    "parameter_count": 0,
+    "token": "0x0600565f",
+    "vaddr": "0x206c4a0"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Runtime helper 0x1b7ba44 (U12): interface-not-found path for the third interface method; called with x0 = the element, w2 = 2.",
+   "site": "0x2308f44",
+   "target": "0x1b7ba44"
+  },
+  {
+   "kind": "BLR",
+   "note": "Interface dispatch, third method (U13): slot = table base + 2 (computed at 0x2308f4c-0x2308f58); x0 = the element, x1 = second slot word. Returns a FLOAT in s0 (not a bool): fcmp s0,#0.0 / fcsel s8,s0,s9,gt at 0x2308f70-0x2308f74 sets the wait duration s8 = (s0 > 0.0) ? s0 : 0.75.",
+   "site": "0x2308f64",
+   "target": null
+  },
+  {
+   "kind": "BL",
+   "note": "Runtime helper 0x1b7ba44 (U12): interface-not-found path for the fourth interface method; called with x0 = the element, w2 = 0.",
+   "site": "0x2308fa8",
+   "target": "0x1b7ba44"
+  },
+  {
+   "kind": "BLR",
+   "note": "Interface dispatch, fourth method (U13): slot computed directly from the signed table entry (ldrsw x9 at 0x2308fb0, add x8,x8,x9,lsl #4, add x0,x8,#0x138); x0 = the element, x1 = second slot word, s0 = s8 (the wait duration from the third call). Returns a bool in w0: true -> element removal (0x2308fcc); false (tbz w0,#0 at 0x2308fc8) -> no removal.",
+   "site": "0x2308fc4",
+   "target": null
+  },
+  {
+   "kind": "BL",
+   "note": "Generic helper 0x2cf1f90 (U12): x0 = _plants list, w1 = loop index, x2 = [type at GOT 0x41d9000+0x968]; called on the element-removal path (0x2308fcc). The SAME helper address appears in sibling 0200153d (also as a likely list removal); its identity is unproven in both children \u2014 most plausibly a List<T> removal, but that is an inference, not a measurement.",
+   "site": "0x2308fdc",
+   "target": "0x2cf1f90"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation (UnityEngine.WaitForSeconds object); state-0 path (0.75 s).",
+   "site": "0x2309018",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor (x0 = allocated object, x1=0, v0 = 0.75, fmov s0,#0.75 at 0x230901c \u2014 a measured immediate); state-0 path.",
+   "site": "0x2309028",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing into Current (+0x18) on the yield path (x0 = object+0x18, x1 = yielded value). Same helper address as the pilot (0x1b88694).",
+   "site": "0x2309038",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation (UnityEngine.WaitForSeconds object); shared-body path (duration s8 from the third interface call, or 0.75).",
+   "site": "0x230905c",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor (x0 = allocated object, x1=0, v0 = s8, moved from v8 at 0x2309060); shared-body path.",
+   "site": "0x230906c",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing into Current (+0x18) on the yield path (x0 = object+0x18, x1 = yielded value). Same helper address as the pilot (0x1b88694).",
+   "site": "0x230907c",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Owner method LevelWateringCan.StopIrrigating (x0 = <>4__this); called when _plants is empty (state 0, or after the shared-body loop drains it). No body bytes in local evidence (U4).",
+   "site": "0x2309094",
+   "target": {
+    "declaring_type": "PWC.Level.LevelWateringCan",
+    "file_offset": "0x23049a8",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 33703,
+    "name": "StopIrrigating",
+    "parameter_count": 0,
+    "token": "0x060083a8",
+    "vaddr": "0x23089a8"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper (every cbz in the window branches to this site). Whether it throws, returns, or never returns is UNKNOWN (U1). Same helper address as the pilot (0x1b88980). Tail call: it is the last instruction of the window; the next address is the next metadata start.",
+   "site": "0x23090b8",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "current_not_cleared_on_completion": "On the completion path MoveNext returns false without writing Current; Current keeps the last yielded value.",
+  "dispose_unmeasured": "Dispose body NOT in local evidence (no .bin/.asm.txt; only the .cs signature). Whether Dispose cancels, clears state, or is a no-op is UNKNOWN (U8). Do NOT assume the pilot's single-RET Dispose applies to this machine.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-8-child-20-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written exactly twice in the window: the WaitForSeconds(0.75) object on the state-0 path (str x20 pre-indexed at 0x230902c, next state 1), with the write barrier at 0x2309038; and the WaitForSeconds(s8) object on the shared-body path (str x20 pre-indexed at 0x2309070, next state 2), with the write barrier at 0x230907c. The state stores use stur at 0x2309040 (state 1) and 0x2309088 (state 2) after the +0x18 pre-adjustment ([x19,#-8] == [this,#0x10]). The get_Current bodies were NOT measured in this run (only the .cs Length: 8 hints, lines 15 and 21); the read shape is therefore not certified here (U8). The completion paths (empty _plants) never write Current. No other write to +0x18 exists in the pinned MoveNext window.",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 2140,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelWateringCan.cs)",
+   "note": "Machine class d__13 lines 6-41 (3 fields, offsets +0x10/+0x18/+0x20); get_Current Length: 8 (lines 15, 21); ctor line 25; MoveNext line 27; get_Current lines 30, 33; Reset line 36; Dispose line 39; factory TryIrrigate() with [IteratorStateMachine] lines 75-76. Owner fields named in the same file: _plants +0x378 (line 51, List<ILevelPlant>). Owner method StopIrrigating (line 73).",
+   "sha256": "b1afb83e4c0ae7715b50a35971a33a363fc67a813c697c71557be588edd64937"
+  },
+  {
+   "bytes": 44917,
+   "file": "census.json (out/recon/t026-flow-census/0200170c.json)",
+   "note": "216 reachable instructions, 864-byte MoveNext window, bounded_flow_only; SHA verified against the spec before use; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "1a5a9669c490497241e2669c7222f147379608eba248360ee932c853d3085a88"
+  },
+  {
+   "bytes": 864,
+   "file": "census.bin (out/recon/t026-flow-census/0200170c.bin)",
+   "note": "MoveNext window 0x2308d5c..0x23090bc; SHA verified against census inspection.sha256; disassembled in this run with capstone 5.0.7",
+   "sha256": "b067cf32006e6633cbbb19eb50ee475656a9a16abbe856b351aae2dd3ce79770"
+  },
+  {
+   "bytes": null,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "f5054dfc32d0da768026639355e792bb5315c3996b456dedb9ae968ef1f34afc"
+  },
+  {
+   "bytes": null,
+   "file": "crosscheck.json",
+   "note": "Independent cross-check produced in this run: 216/216 addresses, 25/25 calls, 35/35 taken edges match the census",
+   "sha256": "6c703d682ebb55a4efa8491a9ad8a15605622f0c6bb9845f51d07034e72a56fe"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/0200170c/**), batch 8, external_inputs_missing; spec base field records c353c918/rev 1918, census SHAs re-verified here against main 9491571f",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "pilot-results/02000278/result.json",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. Helper addresses and the StartCoroutine identity (token 0x0600075c, vaddr 0x3ccbf8c) cross-confirmed identical to the pilot's; no content copied",
+   "sha256": "3eb4c1739f28e955401e09b18b4b3167f97a7d677d57bf84b0a4edbdd177fb60"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any called method throws, MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored at entry on the state paths), so a later MoveNext takes the other-states path and returns false \u2014 but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 is stored before any null-check/call work on the state paths.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, constructors, write barriers, helpers and managed methods return normally unless an error path is explicitly described.",
+  "null_checks": "Null-check sites, all -> 0x23090b8 (BL 0x1b88980): <>4__this null in the shared body (0x2308de4) and in state 0 (0x2308ff8), _plants null (0x2308dec, 0x2308fd0, 0x2309000), list element null (0x2308e28, after the 0x2cf044c call). The loop-end check at 0x2308fe0 also branches to the null helper (0x2308fe8) if _plants becomes null mid-loop. Whether the helper throws, returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through into the next method \u2014 NOT modeled.",
+  "reset": "NOT measured: Reset body is not in local evidence (U8). No claim is made about its behavior."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; wrapper/factory/ctor/Reset claims are absent, not reused)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the spec excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory is TryIrrigate() on the owner (private IEnumerator, [IteratorStateMachine(typeof(<TryIrrigate>d__13))], owner.cs lines 75-76). No vaddr, token, method_definition_index or body bytes are in local evidence: allocation details and the state supplied to .ctor are NOT measured (U8).",
+  "owner": "<TryIrrigate>d__13",
+  "typedef_index": 5898
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public LevelWateringCan <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior producer contract exists for this child; the census is the only prior graph. Every census edge/call is consistent with the disassembly in this run. The census adds the call-target metadata (names/tokens) used in the calls table; it does not add any state or transition beyond the disassembly.",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "b067cf32006e6633cbbb19eb50ee475656a9a16abbe856b351aae2dd3ce79770",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41d9000+0x7b8)",
+    "site": "0x2308d8c",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41d9000+0x968)",
+    "site": "0x2308d98",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41d9000+0x928)",
+    "site": "0x2308da4",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41d9000+0x970)",
+    "site": "0x2308db0",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT 0x41ac000+0xf80)",
+    "site": "0x2308dbc",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "generic helper 0x2cf044c (list element, U12)",
+    "site": "0x2308e24",
+    "target": "0x2cf044c"
+   },
+   {
+    "kind": "BL",
+    "role": "runtime helper 0x1b7ba44 (interface not found, first method, w2=4)",
+    "site": "0x2308e68",
+    "target": "0x1b7ba44"
+   },
+   {
+    "kind": "BLR",
+    "role": "interface dispatch, first method (U13)",
+    "site": "0x2308e88",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "DragDropItemBase.Multiplayer_OnPreDataGeneratorRequired",
+    "site": "0x2308e98",
+    "target": "0x206c3fc"
+   },
+   {
+    "kind": "BL",
+    "role": "runtime helper 0x1b7ba44 (interface not found, second method, w2=1)",
+    "site": "0x2308ed4",
+    "target": "0x1b7ba44"
+   },
+   {
+    "kind": "BLR",
+    "role": "interface dispatch, second method (U13)",
+    "site": "0x2308ef4",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "DragDropItemBase.Multiplayer_OnPostDataGeneratorRequired",
+    "site": "0x2308f04",
+    "target": "0x206c4a0"
+   },
+   {
+    "kind": "BL",
+    "role": "runtime helper 0x1b7ba44 (interface not found, third method, w2=2)",
+    "site": "0x2308f44",
+    "target": "0x1b7ba44"
+   },
+   {
+    "kind": "BLR",
+    "role": "interface dispatch, third method (U13, float result)",
+    "site": "0x2308f64",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "runtime helper 0x1b7ba44 (interface not found, fourth method, w2=0)",
+    "site": "0x2308fa8",
+    "target": "0x1b7ba44"
+   },
+   {
+    "kind": "BLR",
+    "role": "interface dispatch, fourth method (U13)",
+    "site": "0x2308fc4",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "generic helper 0x2cf1f90 (list removal, U12)",
+    "site": "0x2308fdc",
+    "target": "0x2cf1f90"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation (WaitForSeconds, state 0)",
+    "site": "0x2309018",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds..ctor (0.75, state 0)",
+    "site": "0x2309028",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current store (+0x18, state 0)",
+    "site": "0x2309038",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation (WaitForSeconds, shared body)",
+    "site": "0x230905c",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds..ctor (s8, shared body)",
+    "site": "0x230906c",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current store (+0x18, shared body)",
+    "site": "0x230907c",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "LevelWateringCan.StopIrrigating",
+    "site": "0x2309094",
+    "target": "0x23089a8"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper",
+    "site": "0x23090b8",
+    "target": "0x1b88980"
+   }
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "216/216",
+   "calls_match_census": "25/25",
+   "taken_edges_match_census": "35/35",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool \u2014 not repo code)",
+   "window": "0x2308d5c..0x23090bc (864 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x2308dc8 ldr w8,[x19,#0x10] (state); 0x2308dcc ldr x20,[x19,#0x20] (<>4__this); 0x2308dd0 sub w9,w8,#1; 0x2308dd4 cmp w9,#2",
+   "0x2308dd8 b.hs 0x2308fec (state not in {1,2,3} -> 0x2308fec)",
+   "0x2308ddc states 1, 2, 3: state=-1, then the shared _plants loop body",
+   "0x2308fec cbnz w8,0x2309098 (any non-zero state not in {1,2,3} -> return false); state 0 falls through to 0x2308ff0",
+   "0x2308ff0 state 0: state=-1, empty-list check, WaitForSeconds(0.75) yield state 1, or StopIrrigating + return false",
+   "0x230902c Current store (state 0, pre-indexed str); 0x2309040 stur state=1 ([x19,#-8] after the +0x18 pre-adjustment == [this,#0x10])",
+   "0x2309070 Current store (shared body, pre-indexed str); 0x2309088 stur state=2"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/0200170c.json",
+  "reachable_instructions": 216,
+  "sha256": "1a5a9669c490497241e2669c7222f147379608eba248360ee932c853d3085a88",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x2308d5c..0x23090bc (864 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "note": "Not in local evidence: no vaddr/token/bytes; only the .cs constructor signature (owner.cs line 25).",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for both get_Current bodies (owner.cs lines 15, 21) \u2014 a length hint only, not a body.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 39). Do NOT assume the pilot's single-RET Dispose.",
+   "start": null
+  },
+  "factory": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature + [IteratorStateMachine] attribute (owner.cs lines 75-76).",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; .cs Length: 8 hint only (owner.cs line 15).",
+   "start": null
+  },
+  "move": {
+   "bytes": 864,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x23090bc",
+   "sha256": "b067cf32006e6633cbbb19eb50ee475656a9a16abbe856b351aae2dd3ce79770",
+   "start": "0x2308d5c"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 36).",
+   "start": null
+  },
+  "start": {
+   "complete_body_proven": false,
+   "note": "The outer start (who calls the factory and StartCoroutine on it) is not in local evidence.",
+   "start": null
+  }
+ },
+ "machine": "<TryIrrigate>d__13",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Interface dispatch (BLR at 0x2308e88): first ILevelPlant method per _plants element; bool result gates the multiplayer pre-hook and the rest of the per-element work. Method name NOT measured (U13).",
+    "receiver": "_plants element (ILevelPlant)",
+    "shape": "BLR x8, method pointer from the element type's interface table (slot base + 4); x0 = element, x1 = second slot word",
+    "site": "0x2308e88"
+   },
+   {
+    "effect": "Interface dispatch (BLR at 0x2308ef4): second ILevelPlant method per element; bool result (saved in w23) gates removal after the multiplayer post-hook. Method name NOT measured (U13).",
+    "receiver": "_plants element (ILevelPlant)",
+    "shape": "BLR x8, slot base + 1; x0 = element, x1 = second slot word",
+    "site": "0x2308ef4"
+   },
+   {
+    "effect": "Interface dispatch (BLR at 0x2308f64): third ILevelPlant method per element; returns a FLOAT in s0 that sets the wait duration s8 (or 0.75 if <= 0). Method name NOT measured (U13).",
+    "receiver": "_plants element (ILevelPlant)",
+    "shape": "BLR x8, slot base + 2; x0 = element, x1 = second slot word; float result in s0",
+    "site": "0x2308f64"
+   },
+   {
+    "effect": "Interface dispatch (BLR at 0x2308fc4): fourth ILevelPlant method per element, taking the wait duration in s0 (s8); bool result: true -> element removal. Method name NOT measured (U13).",
+    "receiver": "_plants element (ILevelPlant)",
+    "shape": "BLR x8, slot from the signed table entry; x0 = element, x1 = second slot word, s0 = s8",
+    "site": "0x2308fc4"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: UnityEngine.WaitForSeconds..ctor (0x3cd11cc, x2), PWC.DragDropItemBase.Multiplayer_OnPreDataGeneratorRequired (0x206c3fc) and Multiplayer_OnPostDataGeneratorRequired (0x206c4a0), owner method StopIrrigating (0x23089a8), plus four interface dispatches (BLR, U13). Runtime helpers: 0x1b886e8 (lazy class-init, x5), 0x1b88694 (write barrier, x2), 0x1b88970 (allocation, x2), 0x1b88980 (null-failure), 0x2cf044c (generic list access, U12), 0x2cf1f90 (generic list removal, U12), 0x1b7ba44 (interface-not-found, x4, U12). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x2308de0 (states 1/2/3) and 0x2308ff4 (state 0), before any call work on those paths; the next state (1 from state 0, 2 from the shared body) is stored once per yield path (0x2309040, 0x2309088)",
+   "Current (+0x18) = WaitForSeconds(0.75) at 0x230902c (state 0) and = WaitForSeconds(s8) at 0x2309070 (shared body), each with its own write barrier",
+   "No writes to any owner field in this window; the only owner-side effects are the interface calls on _plants elements, the multiplayer hooks, the list removals (via 0x2cf1f90) and StopIrrigating (Unity-engine / target state, not machine fields)"
+  ],
+  "no_writes_on_completion": "On the other-states dispatch path, Current is never cleared and no field other than state (unchanged) is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<TryIrrigate>d__13",
+   "file_offset": "0x2304d5c",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 33712,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x060083b1",
+   "vaddr": "0x2308d5c"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.Level.LevelWateringCan",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "NO PRIOR CONTRACT \u2014 this child has no prior producer contract to reconcile. The flow census (216 reachable instructions) was reconciled instruction-by-instruction against an independent capstone disassembly of the verified .bin: 216/216 addresses, 25/25 calls, 35/35 taken edges match. Field offsets in the .cs match the disassembly's accesses (+0x10 state, +0x18 Current, +0x20 <>4__this; owner field +0x378 _plants (List<ILevelPlant>)). No state, transition or effect was invented; factory/ctor/Dispose/Current/Reset are recorded as unmeasured, not assumed from the pilot.",
+  "what_changed_vs_prior_contract": []
+ },
+ "review_gate": {
+  "note": "No prior contract and no recorded independent review exist for this child; the queue record was not re-read in this run (spec base c353c918/rev 1918; task base 9491571f/rev 1919). The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run \u2014 this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the nested-Coroutine wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding a Coroutine makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths \u2014 no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "call_shape_from_movenext": "State 0 yields one WaitForSeconds(0.75) as Current; the shared body yields one WaitForSeconds(s8) as Current per pass; the Unity engine resumes this coroutine after each interval. The per-plant interface calls, multiplayer hooks, removals and StopIrrigating happen synchronously inside MoveNext.",
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c"
+  },
+  "outer_start_unknown": "Who calls the factory TryIrrigate() and StartCoroutine on THIS machine's enumerator is not in local evidence.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS"
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle: wait 0.75 s, then repeatedly sweep _plants backwards (interface calls + multiplayer hooks per plant, removing plants as the interface results dictate) and wait the duration the last-processed plant reported (or 0.75 s), until _plants is empty \u2014 then StopIrrigating and complete. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the four interface method identities, the multiplayer hooks, and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/0200170c",
+ "temporal_boundaries": {
+  "completion": "Four valid states (0, 1, 2, 3): state 0 yields WaitForSeconds(0.75) (state -> 1) unless _plants is empty, in which case it calls StopIrrigating and returns false; states 1, 2 and 3 share one body that sweeps _plants and either yields WaitForSeconds(s8) (state -> 2) or, when _plants is empty after the sweep, calls StopIrrigating and returns false. The machine completes as soon as _plants drains (state 0 or any shared-body pass).",
+  "waits": "First wait: WaitForSeconds(0.75) \u2014 a measured immediate (fmov s0, #0.75). Later waits: WaitForSeconds(s8) per pass, where s8 is the float from the last-processed plant's third interface call when positive, else 0.75 (fcsel at 0x2308f74; s9 = 0.75 immediate, s8 initialized to 0.0). The number of passes is unbounded: it depends on when _plants drains (runtime state, U2).",
+  "no_absolute_deadline": "No instruction in the window imposes an absolute deadline or timeout beyond the per-pass waits."
+ },
+ "title": "Contrato temporal de <TryIrrigate>d__13 \u2014 recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T0",
+   "note": "Factory TryIrrigate() (owner.cs lines 75-76): private IEnumerator, [IteratorStateMachine(typeof(<TryIrrigate>d__13))]. No vaddr, token, method_definition_index or body bytes in local evidence \u2014 allocation, .ctor argument and field stores NOT measured (U8).",
+   "operation": "factory TryIrrigate",
+   "precondition": "unknown",
+   "result": "new iterator (unmeasured)",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2308d5c",
+    "0x2308d60",
+    "0x2308d64",
+    "0x2308d68",
+    "0x2308d6c",
+    "0x2308d70",
+    "0x2308d74",
+    "0x2308d78",
+    "0x2308d7c",
+    "0x2308d80",
+    "0x2308d84",
+    "0x2308d88",
+    "0x2308d8c",
+    "0x2308d90",
+    "0x2308d94",
+    "0x2308d98",
+    "0x2308d9c",
+    "0x2308da0",
+    "0x2308da4",
+    "0x2308da8",
+    "0x2308dac",
+    "0x2308db0",
+    "0x2308db4",
+    "0x2308db8",
+    "0x2308dbc",
+    "0x2308dc0",
+    "0x2308dc4",
+    "0x2308dc8"
+   ],
+   "id": "T1",
+   "note": "Entry: stp d9/d8,[sp,#-0x60]!; str x30; stp x26/x25, x24/x23, x22/x21, x20/x19; x19 = x0 (this). Lazy-init guard: flag byte at [x20,#0x6b] (x20 = adrp 0x44fe000); if set, tbnz 0x2308d80 -> 0x2308dc8 (skip); if clear, FIVE lazy class-init BLs 0x1b886e8 (types from GOT 0x41d9000+0x7b8, 0x41d9000+0x968, 0x41d9000+0x928, 0x41d9000+0x970, 0x41ac000+0xf80), then mov w8,#1 / strb flag.",
+   "operation": "MoveNext (entry + lazy-init guard, 5 types)",
+   "result": "guard",
+   "state_after": "guard"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2308dc8",
+    "0x2308dcc",
+    "0x2308dd0",
+    "0x2308dd4",
+    "0x2308dd8",
+    "0x2308fec",
+    "0x2309098",
+    "0x230909c",
+    "0x23090a0",
+    "0x23090a4",
+    "0x23090a8",
+    "0x23090ac",
+    "0x23090b0",
+    "0x23090b4"
+   ],
+   "id": "T2",
+   "note": "Dispatch: state loaded at 0x2308dc8, <>4__this at 0x2308dcc, sub w9,w8,#1 / cmp w9,#2 at 0x2308dd0-0x2308dd4; b.hs 0x2308fec (state not in {1,2,3}); states 1, 2, 3 fall through to the shared body at 0x2308ddc. At 0x2308fec: cbnz w8,0x2309098 (any non-zero state not in {1,2,3}: mov w0,wzr, epilogue, return false); state 0 falls through to its own body at 0x2308ff0. No state write, no callback, no field write on the return-false path. This is the terminal behavior after completion and after a callee throw.",
+   "operation": "MoveNext (dispatch, other states)",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0, 1, 2 and 3"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2308ff0",
+    "0x2308ff4",
+    "0x2308ff8",
+    "0x2308ffc",
+    "0x2309000",
+    "0x2309004",
+    "0x2309008",
+    "0x230900c",
+    "0x2309010",
+    "0x2309014",
+    "0x2309018",
+    "0x230901c",
+    "0x2309020",
+    "0x2309024",
+    "0x2309028",
+    "0x230902c",
+    "0x2309030",
+    "0x2309034",
+    "0x2309038",
+    "0x230903c",
+    "0x2309040",
+    "0x2309044"
+   ],
+   "id": "T3",
+   "note": "State 0: state=-1 at 0x2308ff4 BEFORE any call. <>4__this null (cbz 0x2308ff8) -> helper 0x23090b8. _plants ([<>4__this,#0x378]) null (cbz 0x2309000) -> helper; Length == 0 (cbz w8 at 0x2309008) -> 0x2309090 (StopIrrigating + return false, T6). Else: allocate WaitForSeconds (BL 0x1b88970 at 0x2309018); .ctor at 0x2309028 (x0=object, x1=0, v0=0.75, fmov s0,#0.75). Yield: Current = WaitForSeconds(0.75) (str x20 pre-indexed at 0x230902c), write barrier 0x2309038, mov w0,#1, stur state=1 at 0x2309040, b epilogue 0x230909c, return true.",
+   "operation": "MoveNext (state 0: wait 0.75 s or stop if _plants empty, yield, state 1)",
+   "result": "True (wait, state 1) or False (empty, complete)",
+   "state_after": "1 or -1",
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "_plants empty ? StopIrrigating + return false : WaitForSeconds(0.75)",
+    "Current = WaitForSeconds(0.75), state = 1, return true (wait path)"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2308ddc",
+    "0x2308de0",
+    "0x2308de4",
+    "0x2308de8",
+    "0x2308dec",
+    "0x2308df0",
+    "0x2308df4",
+    "0x2308df8",
+    "0x2308dfc",
+    "0x2308e00",
+    "0x2308e04",
+    "0x2308e08",
+    "0x2308e0c",
+    "0x2308e10",
+    "0x2308e14",
+    "0x2308e18",
+    "0x2308e1c",
+    "0x2308e20",
+    "0x2308e24",
+    "0x2308e28",
+    "0x2308e2c",
+    "0x2308e30",
+    "0x2308e34",
+    "0x2308e38",
+    "0x2308e3c",
+    "0x2308e40",
+    "0x2308e44",
+    "0x2308e48",
+    "0x2308e4c",
+    "0x2308e50",
+    "0x2308e54",
+    "0x2308e58",
+    "0x2308e5c",
+    "0x2308e60",
+    "0x2308e64",
+    "0x2308e68",
+    "0x2308e6c",
+    "0x2308e70",
+    "0x2308e74",
+    "0x2308e78",
+    "0x2308e7c",
+    "0x2308e80",
+    "0x2308e84",
+    "0x2308e88",
+    "0x2308e8c",
+    "0x2308e90",
+    "0x2308e94",
+    "0x2308e98",
+    "0x2308e9c",
+    "0x2308ea0",
+    "0x2308ea4",
+    "0x2308ea8",
+    "0x2308eac",
+    "0x2308eb0",
+    "0x2308eb4",
+    "0x2308eb8",
+    "0x2308ebc",
+    "0x2308ec0",
+    "0x2308ec4",
+    "0x2308ec8",
+    "0x2308ecc",
+    "0x2308ed0",
+    "0x2308ed4",
+    "0x2308ed8",
+    "0x2308edc",
+    "0x2308ee0",
+    "0x2308ee4",
+    "0x2308ee8",
+    "0x2308eec",
+    "0x2308ef0",
+    "0x2308ef4",
+    "0x2308ef8",
+    "0x2308efc",
+    "0x2308f00",
+    "0x2308f04",
+    "0x2308f08",
+    "0x2308f0c",
+    "0x2308f10",
+    "0x2308f14",
+    "0x2308f18",
+    "0x2308f1c",
+    "0x2308f20",
+    "0x2308f24",
+    "0x2308f28",
+    "0x2308f2c",
+    "0x2308f30",
+    "0x2308f34",
+    "0x2308f38",
+    "0x2308f3c",
+    "0x2308f40",
+    "0x2308f44",
+    "0x2308f48",
+    "0x2308f4c",
+    "0x2308f50",
+    "0x2308f54",
+    "0x2308f58",
+    "0x2308f5c",
+    "0x2308f60",
+    "0x2308f64",
+    "0x2308f68",
+    "0x2308f6c",
+    "0x2308f70",
+    "0x2308f74",
+    "0x2308f78",
+    "0x2308f7c",
+    "0x2308f80",
+    "0x2308f84",
+    "0x2308f88",
+    "0x2308f8c",
+    "0x2308f90",
+    "0x2308f94",
+    "0x2308f98",
+    "0x2308f9c",
+    "0x2308fa0",
+    "0x2308fa4",
+    "0x2308fa8",
+    "0x2308fac",
+    "0x2308fb0",
+    "0x2308fb4",
+    "0x2308fb8",
+    "0x2308fbc",
+    "0x2308fc0",
+    "0x2308fc4",
+    "0x2308fc8",
+    "0x2308fcc",
+    "0x2308fd0",
+    "0x2308fd4",
+    "0x2308fd8",
+    "0x2308fdc",
+    "0x2308fe0",
+    "0x2308fe4",
+    "0x2308fe8"
+   ],
+   "id": "T4",
+   "note": "Shared body, _plants sweep (states 1, 2, 3): state=-1 at 0x2308de0 BEFORE any call. <>4__this null (cbz 0x2308de4) -> helper 0x23090b8. _plants ([<>4__this,#0x378]) null (cbz 0x2308dec) -> helper. Length loaded (w21); s8 = 0.0, s9 = 0.75 (0x2308e0c-0x2308e10). Loop head 0x2308e14: i = Length-1 down to 0 (subs w21,w21,#1; b.mi 0x2309048 exits). Per element: generic helper 0x2cf044c (U12) -> element; null element (cbz 0x2308e28) -> helper. Interface lookup (table scan for the interface at GOT 0x41d9000+0x7b8; not found -> BL 0x1b7ba44, U12, with w2 = 4/1/2/0 per method). First interface call (slot base + 4) at 0x2308e88: false (tbz w0,#0 at 0x2308e8c) -> removal (0x2308fcc); true -> Multiplayer_OnPreDataGeneratorRequired (0x2308e98). Second interface call (slot base + 1) at 0x2308ef4: result saved to w23; Multiplayer_OnPostDataGeneratorRequired (0x2308f04); false (tbz w23,#0 at 0x2308f08) -> removal. Third interface call (slot base + 2) at 0x2308f64: returns a FLOAT in s0; fcmp s0,#0.0 / fcsel s8,s0,s9,gt (0x2308f70-0x2308f74): s8 = (s0 > 0.0) ? s0 : 0.75. Fourth interface call (direct slot) at 0x2308fc4, taking s0 = s8: true -> removal (falls to 0x2308fcc); false (tbz w0,#0 at 0x2308fc8) -> no removal. Removal (0x2308fcc): _plants null (cbz 0x2308fd0) -> helper; generic helper 0x2cf1f90 at 0x2308fdc (U12, x0=list, w1=i, x2=[type]). Loop-end check (0x2308fe0): _plants reloaded; non-null (cbnz 0x2308fe4) -> next iteration; null -> b 0x23090b8 (null helper). After the loop (0x2309048): Length == 0 (cbz w8 at 0x230904c) -> 0x2309090 (StopIrrigating + return false, T6); else allocate WaitForSeconds (BL 0x1b88970 at 0x230905c); .ctor at 0x230906c (x0=object, x1=0, v0=s8 from v8). Yield: Current = WaitForSeconds(s8) (str x20 pre-indexed at 0x2309070), write barrier 0x230907c, mov w8,#2, mov w0,#1, stur state=2 at 0x2309088, b epilogue 0x230909c, return true.",
+   "operation": "MoveNext (states 1/2/3: sweep _plants, remove per interface results, wait s8 or stop)",
+   "result": "True (wait, state 2) or False (empty, complete)",
+   "state_after": "2 or -1",
+   "state_before": "1, 2 or 3",
+   "steps": [
+    "state=-1",
+    "for i = Length-1 down to 0: four interface calls per _plants[i] (+ multiplayer pre/post hooks); remove the element when the 1st/2nd call is false or the 4th call is true",
+    "wait duration s8 = 3rd call float if > 0 else 0.75 (from the lowest-index element that reached the 3rd call)",
+    "_plants empty ? StopIrrigating + return false : WaitForSeconds(s8), state = 2, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2309090",
+    "0x2309094",
+    "0x2309098"
+   ],
+   "id": "T5",
+   "note": "StopIrrigating + complete (state 0 empty-list path and shared-body empty-list path): mov x0,x20; BL StopIrrigating (0x23089a8, owner method, x0=owner) at 0x2309094; 0x2309098: mov w0,wzr, epilogue, return false. This machine completes here. No body bytes for StopIrrigating in local evidence (U4).",
+   "operation": "MoveNext (StopIrrigating, complete)",
+   "result": false,
+   "state_after": -1,
+   "state_before": "0, 1, 2 or 3"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23090b8"
+   ],
+   "id": "T6",
+   "note": "Null-failure path: every null-check cbz/b in the window converges on 0x23090b8 (BL 0x1b88980), the last instruction of the window. Helper semantics unknown (U1): whether it throws, returns, or never returns is NOT established. If it returned, execution would fall through into the next method at 0x23090bc \u2014 not modeled. State is already -1 on the state-0/1/2/3 paths.",
+   "operation": "MoveNext (null-check failure)",
+   "result": "UNKNOWN_failure_helper",
+   "state_after": -1,
+   "state_before": "0, 1, 2 or 3"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T7",
+   "note": "Dispose: only the .cs signature exists (owner.cs line 39). No body bytes in local evidence \u2014 whether it clears state/Current, cancels, or is a no-op is UNKNOWN (U8). The pilot's single-RET Dispose is NOT evidence for this machine.",
+   "operation": "Dispose",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T8",
+   "note": "get_Current (both interfaces): only the .cs Length: 8 hints exist (owner.cs lines 15, 21). No body bytes in local evidence \u2014 the read shape (which offset is read) is NOT certified here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "unmeasured (Length: 8 hint only)",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T9",
+   "note": "Reset: only the .cs signature exists (owner.cs line 36). No body bytes in local evidence \u2014 whether it throws NotSupportedException (as in the pilot) or does something else is UNKNOWN (U8).",
+   "operation": "Reset",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  }
+ ],
+ "type_definition_index": 5898,
+ "type_token": "0x0200170c",
+ "unknowns": [
+  {
+   "evidence": "Same helper address as the pilot (0x1b88980); the pilot's result.json records it as outside the managed MethodDef vaddr range (a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code). All 6 null-check sites in this window branch to it (0x23090b8, the last instruction of the window).",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 \u2014 exact semantics on every null-check failure path (does it throw, which exception, does it return, does it never return).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "No StartCoroutine call in this window; the yields are WaitForSeconds objects returned as Current. Engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of yielding a WaitForSeconds \u2014 no measured frame/time duration beyond the 0.75-second immediate and the per-plant floats; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Every inspection window except MoveNext ends at the next metadata start or is absent (complete_body_proven=false for MoveNext; factory/ctor/Dispose/Reset/get_Current have no windows at all).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all windows except the pinned MoveNext range.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range (same addresses as the pilot); only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper internals (0x1b886e8 lazy class-init guard (x5 entry types), 0x1b88694 write barrier (x2 sites), 0x1b88970 allocation (x2)).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "evidence": "Dispose alone is unmeasured; StopCoroutine overload identities are known from the pilot's scheduler record but their engine behavior is unobserved.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch \u2014 external to this machine.",
+   "what_would_resolve_it": "Runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Reset or get_Current windows; only the .cs signatures and Length: 8 hints. The outer caller that StartCoroutines this machine's enumerator is not in local evidence.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, Reset and get_Current beyond the .cs signatures; in particular whether Dispose cancels or clears anything, whether Reset throws, and who starts this coroutine.",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Reset/get_Current vaddrs (libil2cpp.so absent locally) or the Cpp2IL method table with vaddrs for this class."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record: this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "The .cs for this owner names the machine fields (3) and the owner field used in MoveNext (_plants +0x378, List<ILevelPlant>, owner.cs line 51). No base-class field is accessed in this window. When _plants drains is runtime state, not measured here.",
+   "id": "U2",
+   "unknown": "None for the fields used (all named in the .cs). When _plants drains is runtime state, outside this recut.",
+   "what_would_resolve_it": "n/a for the field names (recorded for uniformity with siblings)."
+  },
+  {
+   "evidence": "t026_proposed_tasks.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage \u2014 this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  },
+  {
+   "evidence": "Generic helper 0x2cf044c at 0x2308e24 (list element access, same address as in siblings 0200153d, 02001697); generic helper 0x2cf1f90 at 0x2308fdc (list removal, same address as in sibling 0200153d); runtime helper 0x1b7ba44 at 0x2308e68/0x2308ed4/0x2308f44/0x2308fa8 (interface-not-found path, w2 = 4/1/2/0 per method, same address as in sibling 02001697). None has census metadata.",
+   "id": "U12",
+   "unknown": "Generic helpers 0x2cf044c (most plausibly a List<T> indexer) and 0x2cf1f90 (most plausibly a List<T> removal) and runtime helper 0x1b7ba44 (interface-not-found path) \u2014 exact semantics of all three.",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1 for 0x1b7ba44; the metadata methods list (absent locally) for 0x2cf044c and 0x2cf1f90."
+  },
+  {
+   "evidence": "Four BLR interface dispatches per _plants element (0x2308e88 slot base + 4, 0x2308ef4 slot base + 1, 0x2308f64 slot base + 2, 0x2308fc4 direct signed slot), all on the interface at GOT 0x41d9000+0x7b8. The list _plants is List<ILevelPlant> (owner.cs line 51), so the interface is most plausibly ILevelPlant, but the GOT object was NOT read. The first/second calls return bools (w0), the third returns a float (s0), the fourth takes the float (s0) and returns a bool (w0). No method names are measured.",
+   "id": "U13",
+   "unknown": "Names and full parameter lists of the four interface methods; the exact removal semantics (which plant state each result means).",
+   "what_would_resolve_it": "Read the interface object at GOT 0x41d9000+0x7b8 and the ILevelPlant method table (metadata absent locally); a runtime trace of the per-plant calls."
+  },
+  {
+   "evidence": "Multiplayer_OnPreDataGeneratorRequired (0x2308e98) and Multiplayer_OnPostDataGeneratorRequired (0x2308f04) are direct BLs on the owner (DragDropItemBase methods, tokens 0x0600565e/0x0600565f); StopIrrigating (0x2309094, token 0x060083a8) is a direct BL on the owner. No body bytes in local evidence for any of the three.",
+   "id": "U4",
+   "unknown": "Bodies and effects of the two Multiplayer_On*DataGeneratorRequired hooks and of StopIrrigating.",
+   "what_would_resolve_it": "The three method bodies (vaddrs 0x206c3fc, 0x206c4a0, 0x23089a8) from libil2cpp.so (absent locally)."
+  }
+ ]
+}

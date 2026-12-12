@@ -25,8 +25,7 @@
     },
     {
       "path": "tools/data/t015_type_category_rules.json",
-      "sha256": "75b6f23d60831255d45df0c93acb83f8e01107fd968c9016b4b9491c59b606e4",
-      "sha256_refreshed_note": "Stale hash from a prior version of the rules table; re-measured and updated during the 2026-12 citation/classification fix pass."
+      "sha256": "914105b86f94c1da3216618dab3428410db718dbf37569dd4186bc5276f0cc6d"
     },
     {
       "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelHangAreaEventOnItemHangHandler.cs",
@@ -49,11 +48,12 @@
   },
   "classification_breakdown": {
     "auxiliary_data": 255,
-    "gameplay_logic": 291,
-    "ui_infrastructure": 213,
-    "gameplay_ui": 95
+    "editor_only": 0,
+    "gameplay_logic": 292,
+    "gameplay_ui": 95,
+    "ui_infrastructure": 212
   },
-  "classification_method_detail": "850/854 objetos classificados automaticamente pela tabela de voto majoritario (tools/classify_t015_objects.py); os outros 4 (3x HangArea + 1x LevelCamera) carregam os 2 scripts novos desta cena (LevelHangAreaEventOnItemHangHandler, feature real que dispara UnityEvents ao pendurar/pegar item de uma hang area; LevelScreenCaptureHandlerBySpineType, feature real que posiciona captura de tela por tipo/tamanho de avatar sentado), lidos no C# decompilado e classificados gameplay_logic via --extra-rules. [corrected 2026-12: a contagem original tratava 2 tipos de script novos como se fossem 2 objetos; na realidade 3 objetos HangArea compartilham o mesmo script e 1 LevelCamera carrega o outro, totalizando 4 objetos, nao 2.]",
+  "classification_method_detail": "850/854 objetos classificados automaticamente pela tabela de voto majoritario (tools/classify_t015_objects.py); os outros 4 carregam scripts novos desta cena (LevelHangAreaEventOnItemHangHandler em 3 objetos HangArea, feature real que dispara UnityEvents ao pendurar/pegar item de uma hang area; LevelScreenCaptureHandlerBySpineType em 1 objeto LevelCamera, feature real que posiciona captura de tela por tipo/tamanho de avatar sentado), lidos no C# decompilado e classificados gameplay_logic via --extra-rules.",
   "family_binding": {
     "family": "Level (cena real College, entrada principal do campus, hub)",
     "evidence": "Pasta Assets/Game/Towns/College/Scenes/; mobilia de entrada de campus (estatuas, escadas, placas de loja, bancos)."
@@ -70,5 +70,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json (65 buildings, sceneCount 254) nao contem entrada para esta cena (nenhum file level195); a associacao do payload level195 ao indice segue inferida pela convencao de build index, sem corroboracao pelo mapa de predios; nenhuma entrada foi adicionada ao building_scenes.json (fora dos arquivos por cena)."
+  ]
 }

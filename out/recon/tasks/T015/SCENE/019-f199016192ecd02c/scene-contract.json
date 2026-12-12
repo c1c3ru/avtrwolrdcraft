@@ -12,26 +12,14 @@
     "path": "UnityFS entry level19",
     "sha256": "5dcf28e3dd31e7a29d9fa4d0d4aab06be8843f3825e562f8bac56d5ac0b5aadf",
     "bytes": 513272,
-    "container": {
-      "path": "assets/split_UnityDataAssetPack.apk",
-      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
-      "member": "assets/bin/Data/datapack.unity3d",
-      "unityfs_version": 8,
-      "unity_version": "2022.3.70f1",
-      "player_version": "5.x.x",
-      "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
     "git_verifiable": false,
     "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
-      "detail": "out/navigation-map/scenes.json entry for build_index 19 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Kawaiishop_L5.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true,
+      "detail": "out/recon/building_scenes.json (sha256 906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca) entry Kawaii_Shop_T1S4 (file level19, rootObjects 67 = roots recounted) records scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_Kawaiishop_L5.unity; note: building_scenes.json declares sceneCount 254 (BuildSettings scenes 0-253) while the corpus holds 253 serialized level payloads (level1-level253; level0/PreStart has no payload -- see T015/SCENE/000).",
+      "reused_from_T042": false,
       "git_verifiable": false,
       "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
@@ -45,7 +33,7 @@
     },
     {
       "signal": "own_authoring_path_present_but_dominated_by_shared_clothing_assets",
-      "detail": "Of 53 PDPrefab records in this scene, 11 carry the own-authoring path prefix 'Level/SceneItems/Level_Kawaiishop_L5/', most of the rest (36) are generic shared 'Level/ClothesPrefabs/Character/' hat/neck/pants/shirt/onepiece/shoes/bag/glasses/jacket/socks prefabs (the shop's sellable clothing catalog, not scene-specific furniture), 1 is a generic 'Level/CrossItems/05_Currency/Currency_Card' prefab, and 2 are cross-level: 'Level/SceneItems/Level_ShopBoulevard_L59/Kawaii_Dolls_Display_L59' and 'Level/SceneItems/Level_KawaiiShopBrand_L27/Star_Piece_L27' -- both physically present as GameObjects in THIS scene despite being authored for other levels (level59 and level27 respectively).",
+      "detail": "Of 53 PDPrefab records in this scene, 11 carry the own-authoring path prefix 'Level/SceneItems/Level_Kawaiishop_L5/', most of the rest (39) are generic shared 'Level/ClothesPrefabs/Character/' hat/neck/pants/shirt/onepiece/shoes/bag/glasses/jacket/socks prefabs (the shop's sellable clothing catalog, not scene-specific furniture), 1 is a generic 'Level/CrossItems/05_Currency/Currency_Card' prefab, and 2 are cross-level: 'Level/SceneItems/Level_ShopBoulevard_L59/Kawaii_Dolls_Display_L59' and 'Level/SceneItems/Level_KawaiiShopBrand_L27/Star_Piece_L27' -- both physically present as GameObjects in THIS scene despite being authored for other levels (level59 and level27 respectively).",
       "reused_from_T042": false,
       "new_in_this_task": true,
       "git_verifiable": true,
@@ -109,7 +97,7 @@
     "auxiliary_data": 115,
     "editor_only": 0
   },
-  "finding": "Level_Kawaiishop_L5 (SunriseHills town, build_index 19) is another clothing-shop/try-on level in the same family as T015/SCENE/018 (Fashionshop) -- hangers (Rainbow_Hanger_L5), shelves, mannequins (Game.Level.LevelMannequinArea/LevelMannequinSkinsManager), a MirrorDropArea for try-on (Game.Level.ContextualAnimation.LevelCAMirrorDropAreaHandler family), a CashierDropArea + Card_Machine checkout (Game.Level.LevelEventCashRegisterCardMachine, Game.Level.CashRegister.LevelCashRegisterMonitor/Scanner), 5 StoreLevelPackSpawnLocation seasonal clothing-pack markers (KawaiiPack2-5, Twinkle_Vol1PC17/Vol2PC18), and a ShopsBlvdLevelSwitcher (shared boulevard-navigation infrastructure, 164/253 scenes). Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, continuing the pattern first documented in T015/SCENE/007 and already seen with cross-level items in T015/SCENE/018: (1) 'Card_Machine' is gated by the same cash-register card-machine one-time scan event seen in task 018's Card_Machine_07 -- consistent, recurring secret trigger for this checkout prop across scenes; (2) 'Kawaii_Dolls_Display_L59' is physically placed in THIS scene but carries the PDPrefab authoring path 'Level/SceneItems/Level_ShopBoulevard_L59/Kawaii_Dolls_Display_L59' (i.e. authored for level59/ShopBoulevard) plus Game.Level.LevelUnlockableObject + PWC.Level.LevelLabelConditionsUnlockableObjectHandler + PWC.Level.LevelSpawner -- a label-gated unlock-and-spawn secret, structurally analogous to task 018's delivery-box fetch-quest but for a doll-display reward rather than a fetch target. A second, separate cross-level prefab ('Star_Piece_L27', authored for Level_KawaiiShopBrand_L27) is also physically present in this scene but does NOT carry a LevelSecretSolveBroadcaster or any Secret* script -- registered as an unknown rather than assumed to be part of the same secret mechanic. The exact serialized field values (card label/SecretFullId for both triggers, and the unlock-label condition on the dolls display) are not captured by this task's generic component inventory (see unknowns.jsonl U1). The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "finding": "Level_Kawaiishop_L5 (SunriseHills town, build_index 19) is another clothing-shop/try-on level in the same family as T015/SCENE/018 (Fashionshop) -- hangers (Rainbow_Hanger_L5), shelves, mannequins (Game.Level.LevelMannequinArea/LevelMannequinSkinsManager), a MirrorDropArea for try-on (Game.Level.ContextualAnimation.LevelCAMirrorDropAreaHandler family), a CashierDropArea + Card_Machine checkout (Game.Level.LevelEventCashRegisterCardMachine, Game.Level.CashRegister.LevelCashRegisterMonitor/Scanner), 8 StoreLevelPackSpawnLocation seasonal clothing-pack markers (KawaiiPack1–5, Kawaii1, Twinkle_Vol1PC17/Vol2PC18), and a ShopsBlvdLevelSwitcher (shared boulevard-navigation infrastructure, 164/253 scenes). Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, continuing the pattern first documented in T015/SCENE/007 and already seen with cross-level items in T015/SCENE/018: (1) 'Card_Machine' is gated by the same cash-register card-machine one-time scan event seen in task 018's Card_Machine_07 -- consistent, recurring secret trigger for this checkout prop across scenes; (2) 'Kawaii_Dolls_Display_L59' is physically placed in THIS scene but carries the PDPrefab authoring path 'Level/SceneItems/Level_ShopBoulevard_L59/Kawaii_Dolls_Display_L59' (i.e. authored for level59/ShopBoulevard) plus Game.Level.LevelUnlockableObject + PWC.Level.LevelLabelConditionsUnlockableObjectHandler + PWC.Level.LevelSpawner -- a label-gated unlock-and-spawn secret, structurally analogous to task 018's delivery-box fetch-quest but for a doll-display reward rather than a fetch target. A second, separate cross-level prefab ('Star_Piece_L27', authored for Level_KawaiiShopBrand_L27) is also physically present in this scene but does NOT carry a LevelSecretSolveBroadcaster or any Secret* script -- registered as an unknown rather than assumed to be part of the same secret mechanic. The exact serialized field values (card label/SecretFullId for both triggers, and the unlock-label condition on the dolls display) are not captured by this task's generic component inventory (see unknowns.jsonl U1). The LightSystem priority rule was applied from the start, no retrofit needed.",
   "external_files_declared_by_scene": [
     "globalgamemanagers.assets",
     "resources.assets",
@@ -121,30 +109,17 @@
   ],
   "external_files_loaded_by_this_inspector": false,
   "unresolved_record_count": 0,
-  "primary_sources_reused": [
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/scene-contract.json",
-      "sha256": "5ccc5f4002f3a98fce88a49f94c6d8d698ca3d8f05a3e1cdf963b57a57d63d05"
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/objects.jsonl",
-      "sha256": "90514edc97cc577662bc534b97589651cf481adde109d87cf629e642378ac465"
-    },
-    {
-      "path": "out/recon/tasks/T042/scene-contracts/level19/result.json",
-      "sha256": "350b649733722bf233e61552bd5ff10c5cb76f6e971136276e9bc3974c8af823"
-    }
-  ],
+  "primary_sources_reused": [],
   "new_verification_performed_this_task": [
     "grep-based cross-corpus check of the Level-family signature script (225/253) and the LevelLevelSwitcher boulevard-navigation script (164/253, shared infrastructure not scene-specific).",
     "zgrep of 3 sampled PDSceneObject.scene_guid values (Table_04_L5, Kawaii_Dolls_Display_L59, Card_Machine) against PDSceneObject.jsonl.gz, each resolving to exactly 1/253 scenes -- scene-unique identities, consistent with this being a real decorated level, not a template.",
-    "Inspected every PDPrefab record's prefab_resource_record.path to distinguish own-scene authoring (11), shared clothing-catalog assets (36, not scene-specific), and 2 genuinely cross-level props (Level_ShopBoulevard_L59, Level_KawaiiShopBrand_L27).",
+    "Inspected every PDPrefab record's prefab_resource_record.path to distinguish own-scene authoring (11), shared clothing-catalog assets (39, not scene-specific), and 2 genuinely cross-level props (Level_ShopBoulevard_L59, Level_KawaiiShopBrand_L27).",
     "Checked both PWC.PersistentData.LevelSecretSolveBroadcaster-bearing objects' co-occurring feature scripts against cpp2il class definitions already read for T015/SCENE/007/018, confirming the card-machine-scan and label-conditions-unlock triggers.",
     "Verified the second cross-level prop (Star_Piece_L27) carries no Secret* script before excluding it from the secret-mechanic finding, instead of assuming it was related.",
     "Wrote a rule-based classifier (169 distinct script types) applying the canonical LightSystem priority rule from the start; verified every auxiliary_data object carries no script outside Lit*/CShapes/Spine-rig/PD*-marker, and every ui_infrastructure-fallback script is generic Unity UI/screen-adaptation scaffolding.",
-    "Independently recounted GameObjects/components and matched T042's cached totals exactly (868 objects, 3483 components, 67 roots)."
+    "Independently recounted GameObjects/components and recounted GameObjects/components from this scene's own objects.jsonl (868 objects, 3483 components, 67 roots) and cross-checked the 67 roots exactly against out/scene_roots.json; the T042/scene-contracts/level19 directory was found to contain level17 (Level_Pizza_L3) data, not this scene, and is not cited as a source."
   ],
-  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; T042's prior extraction (pinned source hash) was reused as-is.",
+  "not_redone": "Raw UnityFS/datapack.unity3d bundle extraction was not repeated; the inventory was re-derived from the UnityFS level19 payload extraction (sha256 5dcf28e3…) recorded in this contract's source field. The T042/scene-contracts/level19 directory contains level17 data and was not reused.",
   "scope": "GameObject/Transform/component inventory, binding-evidence assessment, and rule-based classification; individual sprite/asset identities, the exact native method logic behind the card-machine scan/doll-display unlock, and the serialized field values (card label, SecretFullId, unlock-label condition) of both secret triggers are not established (see unknowns.jsonl).",
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",

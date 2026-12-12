@@ -1,0 +1,1024 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (prologue): first of FOUR init calls under a single flag byte at [0x44fb000,#0x20] — type at GOT 0x41b4000+0xc88. If the flag is unset, all four init BLs run and the flag is set (0x1e57d78-0x1e57dbc). Exact internals unknown (U6).",
+   "site": "0x1e57d90",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (prologue): second init call under the same flag byte [0x44fb000,#0x20] — type at GOT 0x41b4000+0xcf0 (the type whose first word is passed as x2 to the unresolved 0x2cf044c indexer). Exact internals unknown (U6).",
+   "site": "0x1e57d9c",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (prologue): third init call under the same flag byte — type at GOT 0x41ac000+0xbf0 (the type checked by the type-flag helper at 0x1e57e34). Exact internals unknown (U6).",
+   "site": "0x1e57da8",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (prologue): fourth init call under the same flag byte — type at GOT 0x41ac000+0xf80 (the WaitForSeconds type, used by the allocation at 0x1e57e98). Exact internals unknown (U6).",
+   "site": "0x1e57db4",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Unresolved managed call (no metadata target in the census), state-1 deactivation: x0 = _randomLights (+0x3a0), x1 = <randomIndex>5__2 (+0x28, the index stored on the previous iteration), x2 = [type at GOT 0x41b4000+0xcf0]; returns the GameObject at that index, which is then deactivated. Same call address (0x2cf044c) and same shape as the unresolved call in the 020007e4 sibling contract. Identity and side effects unknown (U4).",
+   "site": "0x1e57e08",
+   "target": "0x2cf044c"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.GameObject.SetActive(previous light, false) — x0 = the GameObject returned by the unresolved indexer, w1=0; x2=xzr is also set before the call although the census records parameter_count 1 (role of x2 unmodeled, U4).",
+   "site": "0x1e57e18",
+   "target": {
+    "declaring_type": "UnityEngine.GameObject",
+    "file_offset": "0x3cc6d98",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86928,
+    "name": "SetActive",
+    "parameter_count": 1,
+    "token": "0x06000738",
+    "vaddr": "0x3ccad98"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Type-flag check helper: called when the word at [type,#0xe0] is zero (type at GOT 0x41ac000+0xbf0, loaded at 0x1e57e24-0x1e57e28). 0x1b8885c is the second of the six unconditional B branches inside the 0x1b8884c helper range (B -> 0x1bbd2d8, counted from the helpers-byte-exploration.json words list, not its prose). Exact semantics unknown (U2).",
+   "site": "0x1e57e3c",
+   "target": "0x1b8885c"
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.PWCUtils.GetRandomNumberInRange(0, count) — w0=0, w1 = [_randomLights,#0x18] (the list count, w20), x2=xzr; returns a random int in w0, stored to <randomIndex>5__2 (+0x28) at 0x1e57e50. The census records parameter_count 2; the role of the x2=xzr register set is unmodeled (U4). Body unknown (U4).",
+   "site": "0x1e57e4c",
+   "target": {
+    "declaring_type": "PWC.PWCUtils",
+    "file_offset": "0x207fdf0",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 22605,
+    "name": "GetRandomNumberInRange",
+    "parameter_count": 2,
+    "token": "0x0600584e",
+    "vaddr": "0x2083df0"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Unresolved managed call (no metadata target in the census), activation: x0 = _randomLights (+0x3a0), x1 = the new random index (w1), x2 = [type at GOT 0x41b4000+0xcf0]; returns the GameObject at that index, which is then activated. Same call address and shape as 0x1e57e08. Identity and side effects unknown (U4).",
+   "site": "0x1e57e64",
+   "target": "0x2cf044c"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.GameObject.SetActive(new light, true) — x0 = the GameObject returned by the unresolved indexer, w1=1; x2=xzr is also set (census parameter_count 1, role of x2 unmodeled, U4).",
+   "site": "0x1e57e80",
+   "target": {
+    "declaring_type": "UnityEngine.GameObject",
+    "file_offset": "0x3cc6d98",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86928,
+    "name": "SetActive",
+    "parameter_count": 1,
+    "token": "0x06000738",
+    "vaddr": "0x3ccad98"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.PWCUtils.GetRandomNumberInRange(float, float) — s0 = static float at [0xb2f000,#0xdfc] (value unknown, U10), s1 = 0.5f; x0=xzr is also set before the call although the census records parameter_count 2 (role of x0 unmodeled, U4). Returns a random float in s0/v0 (saved to v8 at 0x1e57e9c), used as the WaitForSeconds duration. Body unknown (U4).",
+   "site": "0x1e57e94",
+   "target": {
+    "declaring_type": "PWC.PWCUtils",
+    "file_offset": "0x207fe3c",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 22606,
+    "name": "GetRandomNumberInRange",
+    "parameter_count": 2,
+    "token": "0x0600584f",
+    "vaddr": "0x2083e3c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation helper for the WaitForSeconds object (x0 = loaded type pointer from the type at GOT 0x41ac000+0xf80, the same type as the fourth prologue init); exact internals unknown (U6).",
+   "site": "0x1e57ea0",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor, s0 = the random float from GetRandomNumberInRange (restored from v8 at 0x1e57ea4); x0 = allocated object; x1=xzr.",
+   "site": "0x1e57eb0",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing the WaitForSeconds object into Current (+0x18) on the yield path (x1 = the wait object).",
+   "site": "0x1e57ec0",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper 0x1b88980 — reached from every cbz null guard in the window (<>4__this null at 0x1e57de8/0x1e57df4, _randomLights null at 0x1e57dfc/0x1e57e20/0x1e57e5c, the indexer results null at 0x1e57e0c/0x1e57e68). Same helper address as the pilot's U1; exact semantics unknown (U1).",
+   "site": "0x1e57ee8",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "dispose_not_measured": "Dispose's native body was NOT measured in this run (no .bin/.asm.txt for the Dispose window; Cpp2IL lists it only as '[DebuggerHidden] private override void System.IDisposable.Dispose()' in LevelDanceCarpet.cs line 65). Whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). The pilot's single-RET Dispose body for a different machine must NOT be assumed here.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window. The loop never completes on its own: every resume deactivates the previous light, activates a new random one and yields again with state 1, until the scheduler stops it or the host is destroyed (both external, U3/U7).",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract (MoveNext recut); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-3-child-9-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written with the freshly allocated WaitForSeconds object (random duration) on every yield (0x1e57eb4). No other Current write exists in the measured MoveNext window. The two get_Current bodies were NOT measured in this run (Cpp2IL reports Length: 8 for both in LevelDanceCarpet.cs lines 38-49; body bytes unknown, U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 22723,
+   "file": "020008bd/census.json",
+   "note": "97 reachable instructions, 388-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "70efe5f17b94d1627d8fbde203a2133fc53a8f0686f77ad5b7b87bba46f300b0"
+  },
+  {
+   "bytes": 388,
+   "file": "020008bd/census.bin",
+   "note": "MoveNext window 0x1e57d68..0x1e57eec; disassembled in this run with capstone 5.0.7",
+   "sha256": "3dc7246c69bc5743a4a7054309ceb307f95c1a9dad25df98102fddf385862a08"
+  },
+  {
+   "bytes": 2642,
+   "file": "owner_cs/LevelDanceCarpet.cs",
+   "note": "d__9 class lines 31-67 (4 fields: state, current, <>4__this, <randomIndex>5__2; no display class; offsets match the disassembly); factory RandomLightsCoroutine lines 95-96; owner fields _danceCarpetArea (+0x390) line 72, _onGameObjects (+0x398) line 74, _randomLights (+0x3a0) line 76; all line numbers measured directly",
+   "sha256": "df1d912410871092414a2577cf6b0a2d40520e640b97af326ec7eed51509e5d9"
+  },
+  {
+   "bytes": 2744,
+   "file": "020008bd/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "7a3b5097c6f6fb63c87ac7e7fe25f417add96ab77c1bf637b893ef3766e1f83c"
+  },
+  {
+   "file": "batch-01/sub-batch-3/tasks_rev1919.json",
+   "note": "Child record at queue rev 1919: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run",
+   "sha256": "860d3e96b154e3dee48243d5f2ba1fb7e7ee00fccaf18c870c97092b6a100502"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020008bd/**), batch 3, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "020008bd entry: bounded_flow_only, 97 reachable instructions, 388 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json",
+   "note": "Helper 0x1b88980 / 0x1b8884c outside the managed MethodDef vaddr range (evidence reused for U1/U2 — same helper addresses); the six unconditional B branches in the 0x1b8884c range were RECOUNTED from its words list (six, not the four its prose claims)",
+   "sha256": "ac14ebefa11e96ed85339249e7d97856dcf40e5de35d8cb6c7027cd222227033"
+  },
+  {
+   "file": "pilot-results/02000278/result.json (child 2 of pilot)",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. No content copied.",
+   "sha256": "f90b96c323d44afc43fd1a31b8c7f07386ad2bbb68f1d8823fc3439885d7ff5c"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If the unresolved indexer, SetActive, GetRandomNumberInRange or WaitForSeconds..ctor throws, MoveNext propagates it (no catch/finally in the measured 388-byte window); state is already -1 (stored at 0x1e57de0 / 0x1e57df0), so a later MoveNext takes the other-states path (return false) — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes the guard reads and all calls on both the state-0 and state-1 paths: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven for the MoveNext window; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, write barriers, the allocation helper, the unresolved indexer, SetActive, GetRandomNumberInRange and WaitForSeconds..ctor return normally unless an error path is explicitly described.",
+  "null_guards": "Every cbz in the window branches to the shared null-failure helper 0x1b88980 (0x1e57ee8): <>4__this null (0x1e57de8, 0x1e57df4), _randomLights null (0x1e57dfc, 0x1e57e20, 0x1e57e5c), the indexer results null (0x1e57e0c, 0x1e57e68). Whether that helper throws, returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run: Reset's native body has no .bin/.asm.txt here; Cpp2IL lists it only as '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (LevelDanceCarpet.cs line 62). No throw is certified for this machine (U8)."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; factory/ctor/Dispose/Current/Reset claims are Cpp2IL-signature-only, cited as such)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the queue excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory identified by Cpp2IL signature ONLY: 'private IEnumerator RandomLightsCoroutine()' with [IteratorStateMachine(typeof(<RandomLightsCoroutine>d__9))] (LevelDanceCarpet.cs lines 95-96, body empty in the decompilation). No native window, token, vaddr or call sites measured in this run (U8).",
+  "owner": "<RandomLightsCoroutine>d__9",
+  "typedef_index": 2235
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 33: 'private int <>1__state; //Field offset: 0x10'",
+   "field_index": null,
+   "name": "<>1__state",
+   "offset": 16,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 34: 'private object <>2__current; //Field offset: 0x18'",
+   "field_index": null,
+   "name": "<>2__current",
+   "offset": 24,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 35: 'public LevelDanceCarpet <>4__this; //Field offset: 0x20'",
+   "field_index": null,
+   "name": "<>4__this",
+   "offset": 32,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 36: 'private int <randomIndex>5__2; //Field offset: 0x28' (written with the new random index at 0x1e57e50; read for the deactivation on the state-1 path at 0x1e57e00)",
+   "field_index": null,
+   "name": "<randomIndex>5__2",
+   "offset": 40,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 72: 'private Transform _danceCarpetArea; //Field offset: 0x390' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._danceCarpetArea",
+   "offset": 912,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 74: 'private List<GameObject> _onGameObjects; //Field offset: 0x398' (owner field, not touched in MoveNext)",
+   "field_index": null,
+   "name": "<>4__this._onGameObjects",
+   "offset": 920,
+   "offset_address": null,
+   "token": null
+  },
+  {
+   "cpp2il_confirmation": "LevelDanceCarpet.cs line 76: 'private List<GameObject> _randomLights; //Field offset: 0x3A0' (owner field, indexed by the unresolved 0x2cf044c call at 0x1e57e08 and 0x1e57e64; count read at 0x1e57e2c)",
+   "field_index": null,
+   "name": "<>4__this._randomLights",
+   "offset": 928,
+   "offset_address": null,
+   "token": null
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior per-child contract exists for this machine; the cross-check is census vs the independent disassembly produced in this run. Every census edge/call is consistent with the disassembly; the disassembly adds the per-site transition structure (state-0 first activation, state-1 deactivate/reactivate loop, random WaitForSeconds yield).",
+  "bin_sha256": "3dc7246c69bc5743a4a7054309ceb307f95c1a9dad25df98102fddf385862a08",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init helper (prologue, four calls, one flag byte)",
+    "site": "0x1e57d90 / 0x1e57d9c / 0x1e57da8 / 0x1e57db4",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "unresolved indexer (deactivation / activation)",
+    "site": "0x1e57e08 / 0x1e57e64",
+    "target": "0x2cf044c"
+   },
+   {
+    "kind": "BL",
+    "role": "GameObject.SetActive",
+    "site": "0x1e57e18 / 0x1e57e80",
+    "target": "0x3ccad98"
+   },
+   {
+    "kind": "BL",
+    "role": "type-flag check helper",
+    "site": "0x1e57e3c",
+    "target": "0x1b8885c"
+   },
+   {
+    "kind": "BL",
+    "role": "PWCUtils.GetRandomNumberInRange (int)",
+    "site": "0x1e57e4c",
+    "target": "0x2083df0"
+   },
+   {
+    "kind": "BL",
+    "role": "PWCUtils.GetRandomNumberInRange (float)",
+    "site": "0x1e57e94",
+    "target": "0x2083e3c"
+   },
+   {
+    "kind": "BL",
+    "role": "allocation helper (WaitForSeconds)",
+    "site": "0x1e57ea0",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds..ctor",
+    "site": "0x1e57eb0",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier (yield path)",
+    "site": "0x1e57ec0",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper",
+    "site": "0x1e57ee8",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "97/97",
+   "calls_match_census": "15/15",
+   "taken_edges_match_census": "13/13",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1e57d68..0x1e57eec (388 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x1e57dc0 ldr w8,[x19,#0x10] (state)",
+   "0x1e57dc8 ldr x22,[x19,#0x20] (<>4__this)",
+   "0x1e57dd0 cmp w8,#1",
+   "0x1e57dd4 b.eq 0x1e57dec (state 1 -> state-1 path)",
+   "0x1e57dd8 cbnz w8,0x1e57ecc (any state except 0 and 1 -> return false)",
+   "0x1e57ddc state=-1 (state-0 path)",
+   "0x1e57dec state=-1 (state-1 path)",
+   "0x1e57e1c shared work: ldr x8,[x22,#0x3a0] (_randomLights)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/020008bd.json",
+  "reachable_instructions": 97,
+  "sha256": "70efe5f17b94d1627d8fbde203a2133fc53a8f0686f77ad5b7b87bba46f300b0",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1e57d68..0x1e57eec (388 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: 'public <RandomLightsCoroutine>d__9(int <>1__state)' (LevelDanceCarpet.cs line 51).",
+   "sha256": null,
+   "start": null
+  },
+  "current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (LevelDanceCarpet.cs lines 44-49).",
+   "sha256": null,
+   "start": null
+  },
+  "dispose": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()' (LevelDanceCarpet.cs line 65).",
+   "sha256": null,
+   "start": null
+  },
+  "factory": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[IteratorStateMachine(typeof(<RandomLightsCoroutine>d__9))] private IEnumerator RandomLightsCoroutine()' (LevelDanceCarpet.cs lines 95-96).",
+   "sha256": null,
+   "start": null
+  },
+  "generic_current": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: get_Current, Cpp2IL reports Length: 8 (LevelDanceCarpet.cs lines 38-43).",
+   "sha256": null,
+   "start": null
+  },
+  "move": {
+   "bytes": 388,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1e57eec",
+   "sha256": "3dc7246c69bc5743a4a7054309ceb307f95c1a9dad25df98102fddf385862a08",
+   "start": "0x1e57d68"
+  },
+  "reset": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "Not measured in this run; Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()' (LevelDanceCarpet.cs line 62).",
+   "sha256": null,
+   "start": null
+  },
+  "start": {
+   "bytes": null,
+   "complete_body_proven": false,
+   "exclusive_stop": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run; the scheduler identities are known-only-external (see scheduler_boundary).",
+   "sha256": null,
+   "start": null
+  }
+ },
+ "machine": "<RandomLightsCoroutine>d__9",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns the GameObject at the given index of _randomLights",
+    "receiver": "_randomLights (+0x3a0)",
+    "shape": "BL 0x2cf044c (unresolved): x0=_randomLights, x1=index, x2=[type GOT 0xcf0]",
+    "site": "0x1e57e08 BL / 0x1e57e64 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); activates/deactivates the light GameObject",
+    "receiver": "GameObject (from the indexer)",
+    "shape": "BL SetActive: x0=GameObject, w1=0/1, x2=xzr",
+    "site": "0x1e57e18 BL / 0x1e57e80 BL"
+   },
+   {
+    "effect": "UNKNOWN body/side effects/exceptions (U4); returns a random int (0, count) or a random float (static, 0.5f)",
+    "receiver": "PWCUtils (static)",
+    "shape": "BL GetRandomNumberInRange: int (w0=0, w1=count) / float (s0=static, s1=0.5f)",
+    "site": "0x1e57e4c BL / 0x1e57e94 BL"
+   }
+  ],
+  "dependency_effects": "Managed callees resolved by the census: UnityEngine.GameObject.SetActive, PWC.PWCUtils.GetRandomNumberInRange (int and float overloads), UnityEngine.WaitForSeconds..ctor. One callee (0x2cf044c, the _randomLights indexer) is unresolved — the same address and shape as the unresolved call in the 020007e4 sibling contract. All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b88694, 0x1b88970, 0x1b88980, 0x1b8885c). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1e57de0 (state 0) and at 0x1e57df0 (state 1), before any guard read or call",
+   "<randomIndex>5__2 (+0x28) = the new random index at 0x1e57e50 (shared work)",
+   "Current (+0x18) = the freshly allocated WaitForSeconds object at 0x1e57eb4 (shared yield), with write barrier at 0x1e57ec0",
+   "state (+0x10) = 1 at 0x1e57ec4 (stur [x19,#-8], x19 = object+0x18), after the write barrier, only on the yield path"
+  ],
+  "no_writes_on_completion": "On the other-states dispatch path (0x1e57ecc) no field is written and Current is never written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": ".ctor",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs line 51); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 1,
+   "token": null,
+   "vaddr": null
+  },
+  "current": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs line 59); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "dispose": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.IDisposable.Dispose",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs line 65); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "factory": {
+   "declaring_type": "Game.Level.LevelDanceCarpet",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "RandomLightsCoroutine",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs lines 95-96); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "generic_current": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs line 56); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "move": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": "0x1e17d68",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 12678,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06003187",
+   "vaddr": "0x1e57d68"
+  },
+  "reset": {
+   "declaring_type": "<RandomLightsCoroutine>d__9",
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Cpp2IL signature only (LevelDanceCarpet.cs line 62); token/vaddr/window NOT measured in this run (U8).",
+   "parameter_count": 0,
+   "token": null,
+   "vaddr": null
+  },
+  "start": {
+   "declaring_type": null,
+   "file_offset": null,
+   "image": null,
+   "method_definition_index": null,
+   "name": null,
+   "note": "No StartCoroutine wrapper call site was measured for this machine in this run (U8).",
+   "parameter_count": null,
+   "token": null,
+   "vaddr": null
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "Game.Level.LevelDanceCarpet",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [
+   "Field offsets in the Cpp2IL decompilation match every field access observed in the disassembly: state machine fields +0x10/+0x18/+0x20/+0x28 (LevelDanceCarpet.cs lines 33-36), owner field +0x3a0 (line 76). _danceCarpetArea (+0x390) and _onGameObjects (+0x398) are declared but never touched in MoveNext.",
+   "Census call targets match the disassembly at all 15 sites; the census metadata_targets resolve 5 managed callees and leave the runtime helpers and the 0x2cf044c indexer unresolved, exactly as recorded here."
+  ],
+  "prior_contract": null,
+  "verdict": "RECONCILED — no prior per-child contract exists for this machine. The flow census (97/97 addresses, 15/15 calls, 13/13 taken edges) is confirmed by an independent capstone disassembly of the verified MoveNext .bin, and the Cpp2IL field/class structure matches the observed accesses. No state, transition or effect was invented; the factory/ctor/Dispose/Current/Reset/start windows were NOT measured and are carried as explicit unknowns, not as claims.",
+  "what_changed_vs_prior_contract": [
+   "First contract for this machine (no prior contract to change). Added: full MoveNext transition table T0–T9 with per-site evidence from the capstone disassembly produced in this run; flow-census cross-check (97/97, 15/15, 13/13); memory/callback/dependency effects with field writes and sites; temporal boundaries (random WaitForSeconds yield, deactivate/reactivate loop, no timer accumulation); scheduler boundary from t026_scheduler.json; explicit unknowns U1–U11."
+  ]
+ },
+ "review_gate": {
+  "note": "No independent review exists for this child; the queue record has attempts=[], review=null. The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, expanded unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": null,
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY (MoveNext recut): every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Factory/ctor/Dispose/Current/Reset/start native bodies were NOT measured in this run and are Cpp2IL-signature-only. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/virtual targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/020008bd",
+ "temporal_boundaries": {
+  "loop_shape": "Two distinct states (dispatch is cmp #1 / b.eq + cbnz — the twin pattern of 020007e4/020007e5): state 0 goes straight to the shared work; state 1 first deactivates the previously activated light (index in <randomIndex>5__2) and then runs the shared work. Both paths yield WaitForSeconds(random duration) with state = 1, so every resume after the first deactivates one light and activates a new random one. In the measured window the coroutine never completes on its own.",
+  "guards": "The only completion in the measured window is the dispatch path for any state except 0 and 1 (cbnz 0x1e57dd8 -> return false). No guard on _randomLights emptiness or count is observed: GetRandomNumberInRange(0, count) is called with whatever count is read, including 0.",
+  "wait_object": "A fresh WaitForSeconds object is allocated on EVERY yield (0x1e57e98-0x1e57eb0); its duration is the random float from GetRandomNumberInRange(static, 0.5f). A WaitForSeconds yield resumes after that duration of scaled game time under Unity semantics, which were NOT observed (U3).",
+  "timer": "No timer accumulation exists in this window: the only duration is the per-yield random float; there is no countdown and no WaitForSeconds literal.",
+  "yield_value": "Current on every yield is a new WaitForSeconds object with a random duration. The actual resumption timing is a Unity engine behavior, not measured here (U3).",
+  "random_range": "The int range is (0, [_randomLights,#0x18]) and the float range is (static float at [0xb2f000,#0xdfc], 0.5f); the static float value was not read (U10), so the actual wait interval is bounded only as 'between the unread static float and 0.5f, order unknown'."
+ },
+ "title": "Contrato temporal de <RandomLightsCoroutine>d__9 — recorte local condicionado (MoveNext)",
+ "transitions": [
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/LevelDanceCarpet.cs"
+   ],
+   "evidence_sites": [
+    "LevelDanceCarpet.cs:95-96"
+   ],
+   "id": "T0",
+   "note": "Cpp2IL signature only: 'private IEnumerator RandomLightsCoroutine()' with [IteratorStateMachine(typeof(<RandomLightsCoroutine>d__9))]. No native window, token, vaddr or call sites measured in this run (U8). The factory is expected to allocate the d__9 iterator in state 0, but that is NOT certified here.",
+   "operation": "factory RandomLightsCoroutine",
+   "precondition": "unknown (U8)",
+   "result": "new iterator (expected, not certified)",
+   "state_after": "0 (expected, not certified)"
+  },
+  {
+   "added_in": "this run",
+   "evidence_files": [
+    "owner_cs/LevelDanceCarpet.cs"
+   ],
+   "evidence_sites": [
+    "LevelDanceCarpet.cs:51"
+   ],
+   "id": "T1",
+   "note": "Cpp2IL signature only: 'public <RandomLightsCoroutine>d__9(int <>1__state)'. No native window measured in this run (U8).",
+   "operation": ".ctor",
+   "precondition": "unknown (U8)",
+   "result": "iterator with supplied state (expected, not certified)",
+   "state_after": "supplied state (expected, not certified)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008bd/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e57dc0",
+    "0x1e57dc4",
+    "0x1e57dc8",
+    "0x1e57dcc",
+    "0x1e57dd0",
+    "0x1e57dd4",
+    "0x1e57dd8",
+    "0x1e57ddc",
+    "0x1e57de0",
+    "0x1e57de4",
+    "0x1e57de8"
+   ],
+   "id": "T2",
+   "note": "State-0 entry: dispatch cmp #1 / b.eq leaves state 1 elsewhere; cbnz w8,0x1e57ecc sends any other state to return false. state=-1 stored at 0x1e57de0; <>4__this null -> helper (0x1e57de8, via the fall-through b to 0x1e57ee8). State 0 does NOT deactivate any light: control jumps straight to the shared work at 0x1e57e1c (T4).",
+   "operation": "MoveNext (state 0)",
+   "result": "state=-1, then shared work (T4)",
+   "state_after": "1 (yield), set by T4",
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "null check on <>4__this",
+    "shared work (T4)"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008bd/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e57dec",
+    "0x1e57df0",
+    "0x1e57df4",
+    "0x1e57df8",
+    "0x1e57dfc",
+    "0x1e57e00",
+    "0x1e57e04",
+    "0x1e57e08",
+    "0x1e57e0c",
+    "0x1e57e10",
+    "0x1e57e14",
+    "0x1e57e18"
+   ],
+   "id": "T3",
+   "note": "State-1 entry: dispatch b.eq 0x1e57dec (state == 1). state=-1 stored at 0x1e57df0; <>4__this null -> helper (0x1e57df4). _randomLights (+0x3a0) loaded at 0x1e57df8 (null -> helper at 0x1e57dfc). Unresolved indexer 0x2cf044c(_randomLights, <randomIndex>5__2 (+0x28), [type GOT 0xcf0]) at 0x1e57e08 (null result -> helper at 0x1e57e0c); GameObject.SetActive(previous light, false) at 0x1e57e18 (w1=0). Control then falls into the shared work at 0x1e57e1c (T4).",
+   "operation": "MoveNext (state 1)",
+   "result": "previous light deactivated, then shared work (T4)",
+   "state_after": "1 (yield), set by T4",
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "deactivate the light at <randomIndex>5__2",
+    "shared work (T4)"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008bd/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e57e1c",
+    "0x1e57e20",
+    "0x1e57e24",
+    "0x1e57e28",
+    "0x1e57e2c",
+    "0x1e57e30",
+    "0x1e57e34",
+    "0x1e57e38",
+    "0x1e57e3c",
+    "0x1e57e40",
+    "0x1e57e44",
+    "0x1e57e48",
+    "0x1e57e4c",
+    "0x1e57e50",
+    "0x1e57e54",
+    "0x1e57e58",
+    "0x1e57e5c",
+    "0x1e57e60",
+    "0x1e57e64",
+    "0x1e57e68",
+    "0x1e57e6c",
+    "0x1e57e70",
+    "0x1e57e74",
+    "0x1e57e78",
+    "0x1e57e7c",
+    "0x1e57e80",
+    "0x1e57e84",
+    "0x1e57e88",
+    "0x1e57e8c",
+    "0x1e57e90",
+    "0x1e57e94",
+    "0x1e57e98",
+    "0x1e57e9c",
+    "0x1e57ea0",
+    "0x1e57ea4",
+    "0x1e57ea8",
+    "0x1e57eac",
+    "0x1e57eb0",
+    "0x1e57eb4",
+    "0x1e57eb8",
+    "0x1e57ebc",
+    "0x1e57ec0",
+    "0x1e57ec4",
+    "0x1e57ec8",
+    "0x1e57ed0"
+   ],
+   "id": "T4",
+   "note": "Shared work (reached from state 0 and state 1): _randomLights (+0x3a0) loaded at 0x1e57e1c (null -> helper at 0x1e57e20); count = [_randomLights,#0x18] at 0x1e57e2c; type-flag check + helper 0x1b8885c at 0x1e57e3c if [type,#0xe0] == 0 (type at GOT 0x41ac000+0xbf0). GetRandomNumberInRange(0, count) at 0x1e57e4c -> w0, stored to <randomIndex>5__2 (+0x28) at 0x1e57e50. Unresolved indexer 0x2cf044c(_randomLights, new index, [type GOT 0xcf0]) at 0x1e57e64 (null result -> helper at 0x1e57e68); GameObject.SetActive(new light, true) at 0x1e57e80 (w1=1). GetRandomNumberInRange(static float, 0.5f) at 0x1e57e94 -> s0/v0 (saved to v8); WaitForSeconds allocated via the 0x1b88970 helper (type at GOT 0x41ac000+0xf80, 0x1e57e98-0x1e57ea0) with s0 = the random float (restored from v8) and ..ctor at 0x1e57eb0; Current = the wait object (str x21,[x19,#0x18]! at 0x1e57eb4) with write barrier at 0x1e57ec0; state = 1 (stur w20,[x19,#-8] at 0x1e57ec4, w20=1); return true.",
+   "operation": "MoveNext (shared work + yield)",
+   "result": true,
+   "state_after": 1,
+   "state_before": "0 or 1",
+   "steps": [
+    "new random index = GetRandomNumberInRange(0, count), stored to <randomIndex>5__2",
+    "activate the light at the new index",
+    "Current = WaitForSeconds(random float), state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008bd/census.json"
+   ],
+   "evidence_sites": [
+    "0x1e57dd8",
+    "0x1e57ecc",
+    "0x1e57ed0"
+   ],
+   "id": "T5",
+   "note": "Dispatch: cbnz w8,0x1e57ecc (any state except 0 and 1): mov w20,wzr; mov w0,w20; return false. No state write, no callback, no field write. This is the terminal behavior after completion, after a callback throw, and after Dispose.",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "BL to the null-failure helper; no state/field stores at the call site itself",
+   "evidence_files": [
+    "move-next.asm.txt",
+    "020008bd/census.json",
+    "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json"
+   ],
+   "evidence_sites": [
+    "0x1e57ee8"
+   ],
+   "id": "T6",
+   "note": "Shared null-failure path: every cbz null guard in the window branches here (<>4__this, _randomLights, the indexer results). Helper 0x1b88980 is outside the managed MethodDef vaddr range (same helper as the pilot's U1); exact effect unknown (U1). State is already -1 on every path that reaches it.",
+   "operation": "MoveNext (null guard failure)",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "state_after": -1,
+   "state_before": "0 or 1"
+  },
+  {
+   "callback_invoked": false,
+   "effects": "NOT measured in this run",
+   "evidence_files": [
+    "owner_cs/LevelDanceCarpet.cs"
+   ],
+   "evidence_sites": [
+    "LevelDanceCarpet.cs:65"
+   ],
+   "id": "T7",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.IDisposable.Dispose()'. Native body not measured; whether Dispose marks the iterator cancelled is UNKNOWN (U7/U8). Do NOT assume the pilot's single-RET Dispose body for this machine.",
+   "operation": "Dispose",
+   "state_after": "unknown (U7/U8)",
+   "state_before": "any"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/LevelDanceCarpet.cs"
+   ],
+   "evidence_sites": [
+    "LevelDanceCarpet.cs:38-49"
+   ],
+   "id": "T8",
+   "note": "Cpp2IL signature only: both get_Current report Length: 8. Body bytes not measured; the pilot's ldr-ret SHA must NOT be assumed here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "read reference at +0x18 (expected, not certified)",
+   "state_after": "unknown (U8)"
+  },
+  {
+   "evidence_files": [
+    "owner_cs/LevelDanceCarpet.cs"
+   ],
+   "evidence_sites": [
+    "LevelDanceCarpet.cs:62"
+   ],
+   "id": "T9",
+   "note": "Cpp2IL signature only: '[DebuggerHidden] private override void System.Collections.IEnumerator.Reset()'. Native body not measured; no throw is certified for this machine (U8).",
+   "operation": "Reset",
+   "result": "unknown (U8)",
+   "state_after": "unknown (U8)"
+  }
+ ],
+ "type_definition_index": 2235,
+ "type_token": "0x020008bd",
+ "unknowns": [
+  {
+   "evidence": "batch-01-pilot/execute-next-frame/helpers-byte-exploration.json: address and all branch targets fall outside every Assembly-CSharp.dll MethodDef vaddr range in metadata_methods.jsonl; shape is two small call wrappers + five unconditional B branches to 0x1b499f0-0x1b4a234, consistent with a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code. Same helper address as the pilot's U1.",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 — exact semantics on every null-guard path in this window (MoveNext, both states).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "Same helpers file as U1: the 0x1b8884c range holds one call wrapper + SIX unconditional B branches (recounted from its words list), also outside the managed MethodDef vaddr range. This window calls the second entry, 0x1b8885c (B -> 0x1bbd2d8), at 0x1e57e3c whenever the word at [type,#0xe0] is zero (type at GOT 0x41ac000+0xbf0, loaded at 0x1e57e24-0x1e57e28).",
+   "id": "U2",
+   "unknown": "Helper 0x1b8885c (entry inside the 0x1b8884c table) — exact semantics of the type-flag check path (does it initialize the type, throw, or return), the meaning of the [type,#0xe0] word, and which type the GOT slot holds.",
+   "what_would_resolve_it": "Same as U1: non-managed runtime/codegen address index or narrow-range disassembly; plus the target 0x1bbd2d8 body (libil2cpp.so absent locally)."
+  },
+  {
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed. The yield is a fresh WaitForSeconds with a random duration; resuming after that duration of scaled game time is Unity engine behavior, not observed here.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the WaitForSeconds yield and StartCoroutine — no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Only the call shapes are measured: the unresolved 0x2cf044c indexer (x0=_randomLights, x1=index, x2=[type GOT 0xcf0]; same address and shape as in the 020007e4 sibling contract), SetActive with an extra x2=xzr register set (census parameter_count 1), GetRandomNumberInRange int/float (identities resolved, bodies unknown; extra x2/x0 registers set), and the static float at [0xb2f000,#0xdfc] (value unread). No target execution or reentrancy experiment.",
+   "id": "U4",
+   "unknown": "Body, side effects, exceptions and thread behavior of the unresolved 0x2cf044c indexer, SetActive and both GetRandomNumberInRange overloads; the roles of the extra registers set before SetActive (x2) and GetRandomNumberInRange (x2 int / x0 float); the static float value; whether _randomLights or its count can change between resumes (another coroutine or the host) in a way that alters the index or activation outcome.",
+   "what_would_resolve_it": "The 0x2cf044c target identity and body, the SetActive/GetRandomNumberInRange bodies and the static float value (libil2cpp.so absent locally); observation of the host's writes to _randomLights; reentrancy experiment."
+  },
+  {
+   "evidence": "The MoveNext inspection window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for MoveNext and for all 7 unmeasured windows (factory, ctor, Dispose, Current x2, Reset, start).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper initialization/allocation/write-barrier internals (0x1b88694 write barrier, 0x1b886e8 lazy class init, 0x1b88970 allocation).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1/U2."
+  },
+  {
+   "evidence": "Dispose's native body was NOT measured in this run (U8); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved. In the measured window the coroutine never completes on its own (it yields forever with state 1), so its end depends entirely on the external stop/host-destruction path.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Whether Dispose marks the iterator cancelled is unknown for THIS machine (unlike the pilot child, whose Dispose was a measured single RET).",
+   "what_would_resolve_it": "A measured Dispose window for this machine plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Current (x2), Reset or start windows; only Cpp2IL signatures and line numbers from LevelDanceCarpet.cs. The factory's state-0 supply, the ctor's state store, the Dispose body, the get_Current bodies and the Reset behavior are all unmeasured.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, ctor, Dispose, get_Current (x2), Reset and start beyond the Cpp2IL signatures; in particular whether the factory supplies state 0, whether Dispose cancels, what get_Current returns, and whether Reset throws.",
+   "what_would_resolve_it": "Fresh narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Current/Reset windows (libil2cpp.so absent locally; the method vaddrs need metadata_methods.jsonl, also absent)."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (tasks_rev1919.json): this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U2/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "This window has no Vector3 register traffic (no get_position/set_position call). The float arguments are the two GetRandomNumberInRange inputs (s0=static float, s1=0.5f) and the WaitForSeconds duration in s0. The sibling contracts record the Vector3 layout question (v0/v1/v2) for Transform.set_position and the LeanTween.move layout puzzle; neither has a site in this window. The static float value at [0xb2f000,#0xdfc] was not read, so the min/max order of the random range is unknown.",
+   "id": "U10",
+   "unknown": "The static float value used as one bound of the random wait duration, and whether it is the min or the max of the GetRandomNumberInRange(float, float) range. No Vector3 layout question arises in this window.",
+   "what_would_resolve_it": "A read of the static float at [0xb2f000,#0xdfc] in libil2cpp.so (absent locally) and the GetRandomNumberInRange(float, float) signature/body from its metadata (absent locally)."
+  },
+  {
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

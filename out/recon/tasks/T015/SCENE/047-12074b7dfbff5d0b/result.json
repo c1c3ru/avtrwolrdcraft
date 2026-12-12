@@ -24,12 +24,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -82,10 +76,6 @@
       "sha256": "2569a1f0ed480ae2231030e58aa4909f8fd8e1e6eff059c7a3db2b430f86a70a"
     },
     {
-      "path": "out/mb/PWC.World.Buildings.WorldBuilding.jsonl.gz",
-      "sha256": "827284b42ca185837b61f8542f2d8374d7ea8a18870c8dd0e8f11467bd6245f6"
-    },
-    {
       "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Game/World/Buildings/WorldBuildingType.cs",
       "sha256": "d3ac13d9c74957e2f61e6f43a9d49468e5b84a5255aff6cf97179feb5568b02e"
     },
@@ -119,13 +109,14 @@
     "unknowns_recorded": 3
   },
   "classification_breakdown": {
-    "auxiliary_data": 35,
-    "gameplay_logic": 157,
+    "gameplay_logic": 158,
     "gameplay_ui": 105,
-    "ui_infrastructure": 326
+    "ui_infrastructure": 325,
+    "auxiliary_data": 35,
+    "editor_only": 0
   },
   "classification_method_detail": "Cada componente recebe a categoria declarada em classification_by_component_type. Nos objetos, a classificação da feature prevalece sobre Lit* e demais componentes auxiliares. UI específica prevalece quando coexistem scripts de UI específica e lógica. No Level Maker, os scripts de menu e controle de vista são UI. Gerenciadores do mundo, encaixes, personalização de elementos da cena e delimitação interativa por flag são lógica. Sem feature, componentes de UI nativa/câmera na hierarquia identificam infraestrutura e os objetos de suporte restantes ficam em auxiliary_data. A atividade usa active_self serializado.",
-  "finding": "O terceiro piso mantém os mesmos destinos do circuito de elevador dos outros pavimentos, com GUID de cabine distinto daquele compartilhado pelos pisos 1 e 2. O piso também tem um spawner de pacote para bebês. A flag do pacote também é usada pelo componente que redimensiona a área de câmera.",
+  "finding": "O terceiro piso configura o mesmo circuito de elevador dos outros pavimentos (destinos, porta e área idênticos), com GUID de cabine diferente (719ba1ba…), e um spawner de pacote para bebês. A flag do pacote também é usada pelo componente que redimensiona a área de câmera.",
   "outputs": [
     "out/recon/tasks/T015/SCENE/047-12074b7dfbff5d0b/scene-contract.json",
     "out/recon/tasks/T015/SCENE/047-12074b7dfbff5d0b/objects.jsonl",
@@ -134,7 +125,7 @@
   ],
   "new_verification_performed_this_task": [
     "Comparação das raízes com as tuplas extraídas anteriormente e recontagem por ID e tipo.",
-    "Comparação de scripts e GUIDs em 253 payloads, conferência dos destinos serializados em LevelCrossLevelDropArea com LevelType.cs e resolução das referências de prefab por GUID.",
+    "Comparação de scripts e GUIDs em 253 payloads, confirmação de destinos via LevelCrossLevelDropArea._levelType e LevelType.cs, e resolução das referências de prefab por GUID.",
     "Junção dos 0 broadcasters e 0 chamadas locais aos componentes de segredo pela exportação tipada."
   ],
   "reconciliation_notes": [

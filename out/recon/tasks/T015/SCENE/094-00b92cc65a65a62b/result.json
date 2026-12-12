@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -141,20 +129,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -168,12 +142,13 @@
     "prefab_instances_authored_in_scene": 1
   },
   "classification_breakdown": {
-    "ui_infrastructure": 257,
+    "gameplay_logic": 382,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 256,
     "auxiliary_data": 201,
-    "gameplay_logic": 381,
-    "gameplay_ui": 83
+    "editor_only": 0
   },
-  "finding": "Waterpark_Entrance_L70 conecta ao Waterpark_SittingArea_L71/type99, buildingType53. Não há broadcasters/listeners da família global Secret. Há três sistemas locais distintos: contador Secret com alvo4 e cadeia temporizada até Gift_Box_Hat_548_L70; evento de animação que gera Gift_Box_Seal_L70; e drop area com condição Crown_L70, ForceClick no spine toggleable e spawn temporizado de Gift_Box_L70. As origens dos incrementos do contador não foram encontradas e os nomes SECRET não provam a mecânica global. Quatro spawners de bracelete e um handler de prêmio também estão configurados.",
+  "finding": "Waterpark_Entrance_L70 conecta ao Waterpark_SittingArea_L71/type99, buildingType53. Não há broadcasters/listeners da família global Secret. Há três sistemas locais distintos: contador Secret com alvo4 e cadeia temporizada até Crown_L70; evento de animação que gera Gift_Box_Seal_L70; e drop area com condição Crown_L70, ForceClick no spine toggleable e spawn temporizado de Gift_Box_L70. As origens dos incrementos do contador não foram encontradas e os nomes SECRET não provam a mecânica global. Quatro spawners de bracelete e um handler de prêmio também estão configurados.",
   "features": [
     {
       "title": "Contador e recompensa local",
@@ -199,7 +174,7 @@
           "sha256": "9fed5ecd54b89c610c9491be613ca7b146e8447e293bcca98bb3dbb12d204506"
         }
       ],
-      "evidence": "GO179 requer targetCount4 e chama timer GO245; após 0,1 s OneTimeEvent chama SpawnOnClick comp3172, GUID para Gift_Box_Hat_548_L70. Origem dos incrementos é desconhecida."
+      "evidence": "GO179 requer targetCount4 e chama timer GO245; após 0,1 s OneTimeEvent chama SpawnOnClick comp3172, GUID para Crown_L70. Origem dos incrementos é desconhecida."
     },
     {
       "title": "Animação, coroa e spawn",
@@ -292,7 +267,8 @@
       "timer_object_id": 245,
       "delay_seconds": 0.1,
       "spawn_component_id": 3172,
-      "reward": "Gift_Box_Hat_548_L70"
+      "reward": "Crown_L70",
+      "reward_guid": "0a1eef11-cd05-4394-9682-8f7743c57eb1"
     },
     "animation_event_object": 230,
     "animation_spawner": 286,
@@ -307,11 +283,11 @@
     "level_light_count": 56,
     "light_source_count": 56
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
     "Classified every component and object with the canonical LightSystem priority; separately reviewed BackgroundPlanetEvents follows its day/night event role; LightSystem managers/areas/sources are gameplay_logic and Lit* without feature scripts are auxiliary_data."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
@@ -328,5 +304,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json has no entry for level94."
+  ]
 }

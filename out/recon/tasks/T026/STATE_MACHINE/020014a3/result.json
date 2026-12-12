@@ -1,0 +1,673 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BLR",
+   "note": "Virtual/interface dispatch: x9=[vtable,#0x208], x1=[vtable,#0x210], x0=<>4__this. Concrete target unknown (U4).",
+   "site": "0x2253dac",
+   "target": null
+  },
+  {
+   "kind": "BL",
+   "note": "ExitFromRampDropAreaIfNeeded (x0 = <>4__this); no parameters.",
+   "site": "0x2253db4",
+   "target": {
+    "declaring_type": "PWC.Level.LevelSkateboardItemHandlerBase",
+    "file_offset": "0x224f20c",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 29722,
+    "name": "ExitFromRampDropAreaIfNeeded",
+    "parameter_count": 0,
+    "token": "0x0600741b",
+    "vaddr": "0x225320c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing into Current (+0x18) on the yield path (x0 = object+0x18, x1 = yielded value). Same helper address as the pilot (0x1b88694).",
+   "site": "0x2253dc4",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "EnterRamp factory (x0 = <>4__this, v0 = position field +0x28 (Vector2), s2 = float at 0xb30110 \u2014 value unknown, U10); returns the <EnterRamp>d__63 enumerator (sibling child 020014a2 of this sub-batch). NOTE: a DIFFERENT literal address from the 0xb2fdfc used by siblings 02001495/020014a1.",
+   "site": "0x2253df0",
+   "target": {
+    "declaring_type": "PWC.Level.LevelSkateboardItemHandlerBase",
+    "file_offset": "0x224b640",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 29734,
+    "name": "EnterRamp",
+    "parameter_count": 2,
+    "token": "0x06007427",
+    "vaddr": "0x224f640"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "MonoBehaviour.StartCoroutine (x0 = <>4__this, x1 = EnterRamp enumerator, x2=0); returns the Coroutine, stored into Current on the state-1 yield path. Engine scheduling behavior external (U3).",
+   "site": "0x2253e00",
+   "target": {
+    "declaring_type": "UnityEngine.MonoBehaviour",
+    "file_offset": "0x3cc7f8c",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86964,
+    "name": "StartCoroutine",
+    "parameter_count": 1,
+    "token": "0x0600075c",
+    "vaddr": "0x3ccbf8c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after storing into Current (+0x18) on the yield path (x0 = object+0x18, x1 = yielded value). Same helper address as the pilot (0x1b88694).",
+   "site": "0x2253e10",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Null-failure helper (every cbz in the window branches to this site). Whether it throws, returns, or never returns is UNKNOWN (U1). Same helper address as the pilot (0x1b88980). Tail call: it is the last instruction of the window; the next address is the next metadata start.",
+   "site": "0x2253e34",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "current_not_cleared_on_completion": "On the completion path MoveNext returns false without writing Current; Current keeps the last yielded value.",
+  "dispose_unmeasured": "Dispose body NOT in local evidence (no .bin/.asm.txt; only the .cs signature). Whether Dispose cancels, clears state, or is a no-op is UNKNOWN (U8). Do NOT assume the pilot's single-RET Dispose applies to this machine.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "sub-batch-8-child-4-of-20"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written twice in the window: null on the state-0 yield path (str xzr pre-indexed at 0x2253dbc + write barrier at 0x2253dc4) and the EnterRamp Coroutine on the state-1 yield path (str x1 pre-indexed at 0x2253e0c + write barrier at 0x2253e10). No other write to +0x18 exists in the pinned MoveNext window. The get_Current bodies were NOT measured in this run (only the .cs Length: 8 hints); the read shape is therefore not certified here (U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 12098,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelSkateboardItemHandlerBase.cs)",
+   "note": "Machine class d__61 lines 85-120 (4 fields, offsets +0x10/+0x18/+0x20/+0x28); get_Current Length: 8 (lines 95, 101); factory EnterRampFromRampDropArea(Vector2 position) with [IteratorStateMachine] lines 341-342",
+   "sha256": "c641094fd1afe6f02ec3ba79b2186bbb724e4fe00cbca1568401fc22cdfa243d"
+  },
+  {
+   "bytes": 12933,
+   "file": "census.json (out/recon/t026-flow-census/020014a3.json)",
+   "note": "53 reachable instructions, 212-byte MoveNext window, bounded_flow_only; SHA verified against the spec before use; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "68aac037bf352be4057e26de7034367e5e130636ca10b3dffa452eb99e684195"
+  },
+  {
+   "bytes": 212,
+   "file": "census.bin (out/recon/t026-flow-census/020014a3.bin)",
+   "note": "MoveNext window 0x2253d64..0x2253e38; SHA verified against census inspection.sha256; disassembled in this run with capstone 5.0.7",
+   "sha256": "c9680ef24de82df89672b7421edbc9883ae8a2858d0e60425f3f1fc4e0f48c8c"
+  },
+  {
+   "bytes": null,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "6826f93fa9e5e2e2632bc7e9f9cd9e170bf0a7bac6e2c7405fd44949ba8e6dd2"
+  },
+  {
+   "bytes": null,
+   "file": "crosscheck.json",
+   "note": "Independent cross-check produced in this run: 53/53 addresses, 7/7 calls, 7/7 taken edges match the census",
+   "sha256": "c5c09bfcdc5d3040e35f041e42d950ac7e55d9b4635fd51bf174c8a5c574b2dd"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020014a3/**), batch 8, external_inputs_missing; spec base field records c353c918/rev 1918, census SHAs re-verified here against main 9491571f",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  },
+  {
+   "file": "pilot-results/02000278/result.json",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. Helper addresses and the StartCoroutine identity (token 0x0600075c, vaddr 0x3ccbf8c) cross-confirmed identical to the pilot's; no content copied",
+   "sha256": "3eb4c1739f28e955401e09b18b4b3167f97a7d677d57bf84b0a4edbdd177fb60"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any called method throws, MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored at entry on the state paths), so a later MoveNext takes the other-states path and returns false \u2014 but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 is stored before any null-check/call work on the state paths.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, constructors, write barriers, helpers and managed methods return normally unless an error path is explicitly described.",
+  "null_checks": "Null-check sites, all -> 0x2253e34 (BL 0x1b88980): <>4__this null in state 0 (0x2253d98) and in state 1 (0x2253ddc). Whether the helper throws, returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through into the next method \u2014 NOT modeled.",
+  "reset": "NOT measured: Reset body is not in local evidence (U8). No claim is made about its behavior."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; wrapper/factory/ctor/Reset claims are absent, not reused)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the queue; SHA not recorded in the spec excerpt read and the file is NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory is EnterRampFromRampDropArea(Vector2 position) on the owner (public IEnumerator, [IteratorStateMachine(typeof(<EnterRampFromRampDropArea>d__61))], owner.cs lines 341-342). No vaddr, token, method_definition_index or body bytes are in local evidence: allocation details, the state supplied to .ctor, and the position field store are NOT measured (U8). The position field (+0x28) is read by MoveNext state 1 (ldp s0,s1,[x19,#0x28] at 0x2253de4).",
+  "owner": "<EnterRampFromRampDropArea>d__61",
+  "typedef_index": 5281
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 87: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 88: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 89: 'public LevelSkateboardItemHandlerBase <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 90: 'public Vector2 position; //Field offset: 0x28'",
+   "name": "position",
+   "offset": 40
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior producer contract exists for this child; the census is the only prior graph. Every census edge/call is consistent with the disassembly in this run. The census adds the call-target metadata (names/tokens) used in the calls table; it does not add any state or transition beyond the disassembly.",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "c9680ef24de82df89672b7421edbc9883ae8a2858d0e60425f3f1fc4e0f48c8c",
+  "calls_confirmed": [
+   {
+    "kind": "BLR",
+    "role": "virtual/interface dispatch (x9=[vtable,#0x208], x1=[vtable,#0x210])",
+    "site": "0x2253dac",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "ExitFromRampDropAreaIfNeeded",
+    "site": "0x2253db4",
+    "target": "0x225320c"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current=null store (+0x18)",
+    "site": "0x2253dc4",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "EnterRamp factory (sibling child 020014a2)",
+    "site": "0x2253df0",
+    "target": "0x224f640"
+   },
+   {
+    "kind": "BL",
+    "role": "MonoBehaviour.StartCoroutine",
+    "site": "0x2253e00",
+    "target": "0x3ccbf8c"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current=Coroutine store (+0x18)",
+    "site": "0x2253e10",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper (tail call, window end)",
+    "site": "0x2253e34",
+    "target": "0x1b88980"
+   }
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "53/53",
+   "calls_match_census": "7/7",
+   "taken_edges_match_census": "7/7",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool \u2014 not repo code)",
+   "window": "0x2253d64..0x2253e38 (212 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x2253d6c ldr w8,[x0,#0x10] (state); 0x2253d78 cmp w8,#2",
+   "0x2253d7c b.eq 0x2253e20 (state==2)",
+   "0x2253d80 ldr x20,[x19,#0x20] (<>4__this); 0x2253d84 cmp w8,#1; 0x2253d88 b.eq 0x2253dd4 (state==1)",
+   "0x2253d74 mov w0,wzr; 0x2253d8c cbnz w8,0x2253e28 (any other state incl. -1 -> return false)",
+   "0x2253d90/0x2253d94 state 0: state=-1 before any call",
+   "0x2253dd4/0x2253dd8 state 1: state=-1 before any call",
+   "0x2253dbc state-0 yield: Current=null, write barrier, state=1, return true",
+   "0x2253e0c state-1 yield: Current=Coroutine, write barrier, state=2, return true",
+   "0x2253e20/0x2253e24 state 2: state=-1, return false"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/020014a3.json",
+  "reachable_instructions": 53,
+  "sha256": "68aac037bf352be4057e26de7034367e5e130636ca10b3dffa452eb99e684195",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x2253d64..0x2253e38 (212 bytes, next metadata start, capped=false)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "note": "Not in local evidence: no vaddr/token/bytes; only the .cs constructor signature (owner.cs line 105).",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for both get_Current bodies (owner.cs lines 95, 101) \u2014 a length hint only, not a body.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 119). Do NOT assume the pilot's single-RET Dispose.",
+   "start": null
+  },
+  "factory": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature + [IteratorStateMachine] attribute (owner.cs lines 341-342).",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; .cs Length: 8 hint only (owner.cs line 95).",
+   "start": null
+  },
+  "move": {
+   "bytes": 212,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x2253e38",
+   "sha256": "c9680ef24de82df89672b7421edbc9883ae8a2858d0e60425f3f1fc4e0f48c8c",
+   "start": "0x2253d64"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 116).",
+   "start": null
+  },
+  "start": {
+   "complete_body_proven": false,
+   "note": "The outer start (who calls the factory and StartCoroutine on it) is not in local evidence.",
+   "start": null
+  }
+ },
+ "machine": "<EnterRampFromRampDropArea>d__61",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "UNKNOWN target/side effects/exceptions (U4)",
+    "receiver": "vtable slot [x8,#0x208] where x8=[<>4__this], second operand x1=[vtable,#0x210]",
+    "shape": "virtual/interface dispatch: ldr x9,[x8,#0x208]; ldr x1,[x8,#0x210]; blr x9",
+    "site": "0x2253dac BLR"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: PWC.Level.LevelSkateboardItemHandlerBase.ExitFromRampDropAreaIfNeeded (0x225320c), PWC.Level.LevelSkateboardItemHandlerBase.EnterRamp (0x224f640, sibling child 020014a2), UnityEngine.MonoBehaviour.StartCoroutine (0x3ccbf8c). All other callees are IL2CPP runtime helpers (0x1b88694, 0x1b88980). The virtual dispatch target is NOT resolved here (U4); the queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x2253d94 (state 0), 0x2253dd8 (state 1) and 0x2253e24 (state 2, via b 0x2253dd0/0x2253e1c from the yield paths and fallthrough from 0x2253e20), before any call work on the state-0/1 paths",
+   "Current (+0x18) = null at 0x2253dbc (pre-indexed store, x0 = object+0x18), with write barrier at 0x2253dc4, only on the state-0 yield path",
+   "state (+0x10) = 1 at 0x2253dc8 (mov w8,#1) stored at 0x2253e24, after the write barrier, only on the state-0 yield path",
+   "Current (+0x18) = Coroutine from StartCoroutine at 0x2253e0c (pre-indexed store), with write barrier at 0x2253e10, only on the state-1 yield path",
+   "state (+0x10) = 2 at 0x2253e18 (mov w8,#2) stored at 0x2253e24, after the write barrier, only on the state-1 yield path",
+   "position (+0x28, Vector2) is READ at 0x2253de4 (ldp s0,s1) and passed to EnterRamp; it is not written in this window"
+  ],
+  "no_writes_on_completion": "On the state-2 completion path and the other-states path, Current is never cleared and no field other than state=-1 is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<EnterRampFromRampDropArea>d__61",
+   "file_offset": "0x224f3d64",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 29765,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06007446",
+   "vaddr": "0x2253d64"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.Level.LevelSkateboardItemHandlerBase",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "NO PRIOR CONTRACT \u2014 this child has no prior producer contract to reconcile. The flow census (53 reachable instructions) was reconciled instruction-by-instruction against an independent capstone disassembly of the verified .bin: 53/53 addresses, 7/7 calls, 7/7 taken edges match. Field offsets in the .cs match the disassembly's accesses (+0x10 state, +0x18 Current, +0x20 <>4__this, +0x28 position). No state, transition or effect was invented; factory/ctor/Dispose/Current/Reset are recorded as unmeasured, not assumed from the pilot.",
+  "what_changed_vs_prior_contract": []
+ },
+ "review_gate": {
+  "note": "No prior contract and no recorded independent review exist for this child; the queue record was not re-read in this run (spec base c353c918/rev 1918; task base 9491571f/rev 1919). The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run \u2014 this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the nested-Coroutine wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding a Coroutine makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths \u2014 no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "call_shape_from_movenext": "BL StartCoroutine at 0x2253e00 (x0 = <>4__this, x1 = EnterRamp enumerator, x2=0); measured in the disassembly in this run",
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c"
+  },
+  "outer_start_unknown": "Who calls the factory EnterRampFromRampDropArea(Vector2) and StartCoroutine on THIS machine's enumerator is not in local evidence. Callers measured in this sub-batch: 020014a5 state 0 starts an EnterRampFromRampDropArea enumerator (BL 0x225402c + StartCoroutine 0x225403c) \u2014 but whether it starts THIS machine's enumerator instance is a per-call-site fact, not a global one.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS"
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus the EnterRamp/StartCoroutine boundary inside MoveNext state 1. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the two runtime helpers, the dynamic virtual-dispatch target, the float literal at 0xb30110, and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/020014a3",
+ "temporal_boundaries": {
+  "completion": "Three states: state 0 yields null once (state -> 1); state 1 yields the EnterRamp Coroutine once (state -> 2); state 2 stores state=-1 and returns false immediately. No loop, counter or timer exists in the window.",
+  "float_literals": [
+   {
+    "address": "0xb30110",
+    "note": "Loaded as s2 at 0x2253de8 and passed to EnterRamp. Value NOT measured in this run (libil2cpp.so absent) (U10). This is a DIFFERENT literal address from the 0xb2fdfc used by siblings 02001495/020014a1 for the same EnterRamp factory.",
+    "value": "unknown_in_this_run"
+   }
+  ],
+  "yield_values": "State-0 yield: Current = null (yield return null \u2014 resume next frame). State-1 yield: Current = the Coroutine returned by StartCoroutine(EnterRamp(...)) \u2014 the outer coroutine waits for EnterRamp (engine-side, U3)."
+ },
+ "title": "Contrato temporal de <EnterRampFromRampDropArea>d__61 \u2014 recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T0",
+   "note": "Factory EnterRampFromRampDropArea(Vector2 position) (owner.cs lines 341-342): public IEnumerator, [IteratorStateMachine(typeof(<EnterRampFromRampDropArea>d__61))]. No vaddr, token, method_definition_index or body bytes in local evidence \u2014 allocation, .ctor argument and the position field store NOT measured (U8). The position field (+0x28) is read by MoveNext state 1.",
+   "operation": "factory EnterRampFromRampDropArea",
+   "precondition": "unknown",
+   "result": "new iterator (unmeasured)",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2253d6c",
+    "0x2253d74",
+    "0x2253d78",
+    "0x2253d7c",
+    "0x2253d80",
+    "0x2253d84",
+    "0x2253d88",
+    "0x2253d8c",
+    "0x2253e28"
+   ],
+   "id": "T1",
+   "note": "Dispatch: state loaded at 0x2253d6c, w0=0 set at 0x2253d74, cmp #2, b.eq state-2 body (0x2253d7c); <>4__this loaded at 0x2253d80, cmp #1, b.eq state-1 body (0x2253d88). Any other state except 0: cbnz w8 -> epilogue 0x2253e28, return false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callee throw.",
+   "operation": "MoveNext (dispatch, other states)",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0, 1 and 2"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2253d90",
+    "0x2253d94",
+    "0x2253d98",
+    "0x2253d9c",
+    "0x2253da0",
+    "0x2253da4",
+    "0x2253da8",
+    "0x2253dac",
+    "0x2253db0",
+    "0x2253db4",
+    "0x2253db8",
+    "0x2253dbc",
+    "0x2253dc0",
+    "0x2253dc4",
+    "0x2253dc8",
+    "0x2253dcc",
+    "0x2253dd0",
+    "0x2253e24"
+   ],
+   "id": "T2",
+   "note": "State 0: state=-1 at 0x2253d94 BEFORE any call. <>4__this null (cbz 0x2253d98) -> helper 0x2253e34. Virtual/interface dispatch BLR at 0x2253dac (x9=[vtable,#0x208], x1=[vtable,#0x210], x0=<>4__this; target unknown U4). ExitFromRampDropAreaIfNeeded at 0x2253db4. Yield: Current=null (str xzr pre-indexed 0x2253dbc), write barrier (0x2253dc4), state=1 (mov w8,#1 at 0x2253dc8, stored at 0x2253e24), return true.",
+   "operation": "MoveNext (state 0: dispatch, exit ramp area, yield null)",
+   "result": true,
+   "state_after": 1,
+   "state_before": 0,
+   "steps": [
+    "state=-1",
+    "null-check <>4__this",
+    "virtual/interface BLR dispatch",
+    "ExitFromRampDropAreaIfNeeded",
+    "Current = null, state = 1, return true"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2253dd4",
+    "0x2253dd8",
+    "0x2253ddc",
+    "0x2253de0",
+    "0x2253de4",
+    "0x2253de8",
+    "0x2253dec",
+    "0x2253df0",
+    "0x2253df4",
+    "0x2253df8",
+    "0x2253dfc",
+    "0x2253e00",
+    "0x2253e04",
+    "0x2253e08",
+    "0x2253e0c",
+    "0x2253e10",
+    "0x2253e14",
+    "0x2253e18",
+    "0x2253e1c",
+    "0x2253e24"
+   ],
+   "id": "T3",
+   "note": "State 1: state=-1 at 0x2253dd8 BEFORE any call. <>4__this null (cbz 0x2253ddc) -> helper 0x2253e34. EnterRamp factory at 0x2253df0 (x0=<>4__this, v0=position field +0x28, s2=float at 0xb30110). StartCoroutine at 0x2253e00 (x0=<>4__this, x1=EnterRamp enumerator). Yield: Current = returned Coroutine (str x1 pre-indexed 0x2253e0c), write barrier (0x2253e10), state=2 (mov w8,#2 at 0x2253e18, stored at 0x2253e24), return true.",
+   "operation": "MoveNext (state 1: start EnterRamp, yield its Coroutine)",
+   "result": true,
+   "state_after": 2,
+   "state_before": 1,
+   "steps": [
+    "state=-1",
+    "null-check <>4__this",
+    "EnterRamp factory (position, float@0xb30110)",
+    "StartCoroutine(EnterRamp enumerator)",
+    "Current = Coroutine, state = 2, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2253e20",
+    "0x2253e24",
+    "0x2253e28",
+    "0x2253e2c",
+    "0x2253e30"
+   ],
+   "id": "T4",
+   "note": "State 2: mov w8,#-1 at 0x2253e20, stored at 0x2253e24, epilogue, return false (w0=0 set in the prologue at 0x2253d74). No callback, no field write besides state. The machine completes on the first resume after the state-1 yield.",
+   "operation": "MoveNext (state 2: complete)",
+   "result": false,
+   "state_after": -1,
+   "state_before": 2
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2253e34"
+   ],
+   "id": "T5",
+   "note": "Null-failure path: <>4__this null in state 0 (0x2253d98) or state 1 (0x2253ddc) -> 0x2253e34 (BL 0x1b88980), the last instruction of the window. Helper semantics unknown (U1): whether it throws, returns, or never returns is NOT established. If it returned, execution would fall through into the next method at 0x2253e38 \u2014 not modeled. State is already -1.",
+   "operation": "MoveNext (null-check failure)",
+   "result": "UNKNOWN_failure_helper",
+   "state_after": -1,
+   "state_before": "0 or 1"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T6",
+   "note": "Dispose: only the .cs signature exists (owner.cs line 119). No body bytes in local evidence \u2014 whether it clears state/Current, cancels, or is a no-op is UNKNOWN (U8). The pilot's single-RET Dispose is NOT evidence for this machine.",
+   "operation": "Dispose",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T7",
+   "note": "get_Current (both interfaces): only the .cs Length: 8 hints exist (owner.cs lines 95, 101). No body bytes in local evidence \u2014 the read shape (which offset is read) is NOT certified here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "result": "unmeasured (Length: 8 hint only)",
+   "state_after": "unmeasured"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T8",
+   "note": "Reset: only the .cs signature exists (owner.cs line 116). No body bytes in local evidence \u2014 whether it throws NotSupportedException (as in the pilot) or does something else is UNKNOWN (U8).",
+   "operation": "Reset",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  }
+ ],
+ "type_definition_index": 5281,
+ "type_token": "0x020014a3",
+ "unknowns": [
+  {
+   "evidence": "Same helper address as the pilot (0x1b88980); the pilot's result.json records it as outside the managed MethodDef vaddr range (a shared IL2CPP runtime/codegen dispatch/trampoline table, not coroutine-private code). Both null-check sites in this window branch to it (0x2253e34, the last instruction of the window, next address 0x2253e38 = next metadata start).",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 \u2014 exact semantics on every null-check failure path (does it throw, which exception, does it return, does it never return).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "Only the dispatch shape is measured (ldr x9,[x8,#0x208]; ldr x1,[x8,#0x210]; blr x9 at 0x2253dac). The concrete target comes from the vtable of <>4__this and is not resolved here.",
+   "id": "U4",
+   "unknown": "Virtual-dispatch target, side effects and exceptions at 0x2253dac; no target execution or reentrancy experiment.",
+   "what_would_resolve_it": "Resolve the concrete vtable slot +0x208 of LevelSkateboardItemHandlerBase and the operand at +0x210; observe/execute the target."
+  },
+  {
+   "evidence": "StartCoroutine identity is known (token 0x0600075c, vaddr 0x3ccbf8c) and its call site inside MoveNext is measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed. The yields are null (state 0) and the EnterRamp Coroutine (state 1).",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the null yield, of yielding a Coroutine (nested wait) and of StartCoroutine \u2014 no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Every inspection window except MoveNext ends at the next metadata start or is absent (complete_body_proven=false for MoveNext; factory/ctor/Dispose/Reset/get_Current have no windows at all).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all windows except the pinned MoveNext range.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range (same addresses as the pilot); only their call sites and return-normal assumption are measured.",
+   "id": "U6",
+   "unknown": "Helper internals (0x1b88694 write barrier).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "evidence": "Dispose alone is unmeasured; StopCoroutine overload identities are known from the pilot's scheduler record but their engine behavior is unobserved.",
+   "id": "U7",
+   "unknown": "StopCoroutine, host destruction, pause/timescale and cancellation dispatch \u2014 external to this machine.",
+   "what_would_resolve_it": "Runtime observation (U3) or libunity analysis."
+  },
+  {
+   "evidence": "No local .bin/.asm.txt exists for the factory, ctor, Dispose, Reset or get_Current windows; only the .cs signatures and Length: 8 hints. The outer caller that StartCoroutines this machine's enumerator is not in local evidence.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, Reset and get_Current beyond the .cs signatures; in particular whether Dispose cancels or clears anything, whether Reset throws, and who starts this coroutine.",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the factory/ctor/Dispose/Reset/get_Current vaddrs (libil2cpp.so absent locally) or the Cpp2IL method table with vaddrs for this class."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record: this child lists T022 as a dependency; no T022 record was examined in this run and its scope is not in the local inputs.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "evidence": "The float at 0xb30110 is passed to EnterRamp (s2, 0x2253de8). libil2cpp.so (which holds the literal pool) is absent locally. No prior measurement of this address exists; it differs from the 0xb2fdfc literal used by siblings 02001495/020014a1 for the same factory.",
+   "id": "U10",
+   "unknown": "Literal float value at 0xb30110 (EnterRamp argument) as measured in this run.",
+   "what_would_resolve_it": "A read of the literal bytes at file offset 0xb30110 in libil2cpp.so (absent locally)."
+  },
+  {
+   "evidence": "t026_proposed_tasks.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage \u2014 this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

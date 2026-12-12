@@ -6,34 +6,45 @@ using UnityEngine.UI;
 
 namespace AvatarWorld.Runtime
 {
-    /// <summary>
-    /// Piloto da ligação cena→catálogo de animação contextual (Fase 4, 2026-12-01): mostra, pra esta
-    /// cena, quais interações já têm nome de catálogo real resolvido (`tools/export_scene_ca_instances.py`,
-    /// via `out/recon/tasks/T035/contextual-links.json` - sem desmontagem) e quais animações cada uma tem.
-    /// Só informativo por enquanto: o avatar desta tela usa `AvatarGpuRuntime`, não
-    /// `CharacterDragController` (de quem `BehaviorMenuScreen`/`PlayContextualAnimation` dependem), então
-    /// tocar numa animação ainda não a reproduz de verdade - isso é o próximo passo real, não fingido
-    /// aqui. Posição exata de cada instância na cena também não está disponível (precisaria do datapack
-    /// original); por isso é uma lista "o que existe aqui", não um toque no objeto exato.
-    /// </summary>
+    /// <summary>Scene-specific catalog with isolated animation previews; no item interaction is implied.</summary>
     public sealed class SceneInteractionsScreen : MonoBehaviour
     {
+        const int PageSize = 7;
+        readonly List<(string label, string clip)> _rows = new List<(string, string)>();
+        readonly List<GameObject> _displayed = new List<GameObject>();
+        RectTransform _panel;
         Font _font;
-        RectTransform _root;
         Action _onClose;
+        Func<string, bool> _canPreview, _tryPreview;
+        Text _pageLabel, _status;
+        Button _previous, _next;
+        int _page;
 
-        public void Begin(List<(SceneCAInstanceInfo info, CAHandlerEntry handler)> interactions, Action onClose)
+        public void Begin(List<(SceneCAInstanceInfo info, CAHandlerEntry handler)> interactions, Action onClose,
+            Func<string, bool> canPreview = null, Func<string, bool> tryPreview = null)
         {
             _onClose = onClose;
+            _canPreview = canPreview;
+            _tryPreview = tryPreview;
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            Build(interactions);
-        }
+            if (interactions != null)
+            {
+                foreach (var (info, handler) in interactions)
+                {
+                    if (handler?.configs == null) continue;
+                    for (int i = 0; i < handler.configs.Length; i++)
+                    {
+                        var config = handler.configs[i];
+                        if (config == null || string.IsNullOrEmpty(config.name)) continue;
+                        _rows.Add(($"{handler.folderName} / {config.name} ({info.Count}×)",
+                            SceneCAPreview.ClipFor(info, handler, i, (int)ContextualAnimationRules.SpineKind.Character)));
+                    }
+                }
+            }
 
-        void Build(List<(SceneCAInstanceInfo info, CAHandlerEntry handler)> interactions)
-        {
-            var canvasGo = new GameObject("SceneInteractionsCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            var canvasGo = new GameObject("SceneInteractionsCanvas", typeof(RectTransform), typeof(Canvas),
+                typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(transform, false);
-            _root = (RectTransform)canvasGo.transform;
             var canvas = canvasGo.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.overrideSorting = true;
@@ -42,80 +53,110 @@ namespace AvatarWorld.Runtime
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(2048f, 1024f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            var scrim = Box("Scrim", canvasGo.transform, Vector2.zero, Vector2.one, 0, 0, 0, 0);
+            scrim.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, .58f);
+            var center = new Vector2(.5f, .5f);
+            _panel = Box("Panel", scrim, center, center, -550, -390, 550, 390);
+            _panel.gameObject.AddComponent<Image>().color = new Color(.08f, .08f, .10f, .98f);
+            Label("Interações desta cena", 35, -508, 294, 350, 367);
+            _status = Label("Prévia no avatar adulto, sem ação sobre os objetos.", 25, -508, 244, 508, 295);
+            MakeButton("Fechar", 362, 296, 508, 361, Close);
+            _previous = MakeButton("‹", -500, -358, -385, -290, () => Move(-1));
+            _next = MakeButton("›", 386, -358, 501, -290, () => Move(1));
+            _pageLabel = Label("", 27, -96, -358, 211, -290);
+            RenderPage();
+        }
 
-            var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(Image));
-            panelGo.transform.SetParent(_root, false);
-            var panelRect = (RectTransform)panelGo.transform;
-            panelRect.anchorMin = panelRect.anchorMax = new Vector2(0.5f, 0.5f);
-            panelRect.sizeDelta = new Vector2(820f, 700f);
-            panelGo.GetComponent<Image>().color = new Color(0.08f, 0.08f, 0.1f, 0.96f);
+        int PageCount => Math.Max(1, (_rows.Count + PageSize - 1) / PageSize);
 
-            AddLine(panelGo.transform, "Interações desta cena", 0, 36);
+        void Move(int direction)
+        {
+            _page = Math.Max(0, Math.Min(PageCount - 1, _page + direction));
+            RenderPage();
+        }
 
-            if (interactions == null || interactions.Count == 0)
+        void RenderPage()
+        {
+            foreach (var row in _displayed)
             {
-                AddLine(panelGo.transform, "Nenhuma interação com nome de catálogo resolvido ainda nesta cena.", 1, 26);
+                row.SetActive(false);
+                if (Application.isPlaying) Destroy(row);
+                else DestroyImmediate(row);
             }
-            else
+            _displayed.Clear();
+            if (_rows.Count == 0)
+                _status.text = "Nenhuma interação resolvida nesta cena.";
+            int start = _page * PageSize;
+            for (int i = start; i < Math.Min(start + PageSize, _rows.Count); i++)
             {
-                int row = 1;
-                foreach (var (info, handler) in interactions)
-                {
-                    var configNames = new List<string>();
-                    if (handler.configs != null)
-                        for (int i = 0; i < handler.configs.Length; i++)
-                            configNames.Add(handler.AnimationName(i));
-                    string line = handler.folderName + " (" + info.Count + "x na cena): " + string.Join(", ", configNames);
-                    AddLine(panelGo.transform, line, row, 24);
-                    row++;
-                }
+                var row = _rows[i];
+                int top = 236 - (i - start) * 70;
+                _displayed.Add(Label(row.label, 26, -508, top - 61, 296, top).gameObject);
+                string clip = row.clip;
+                bool ready = clip != null && _canPreview?.Invoke(clip) == true;
+                var button = MakeButton(ready ? "Prévia" : "Indisponível", 310, top - 58, 508, top - 3,
+                    () =>
+                    {
+                        if (_tryPreview?.Invoke(clip) == true) Close();
+                        else _status.text = "Prévia indisponível no avatar atual.";
+                    });
+                button.interactable = ready;
+                _displayed.Add(button.gameObject);
             }
-
-            var closeGo = new GameObject("CloseButton", typeof(RectTransform), typeof(Image), typeof(Button));
-            closeGo.transform.SetParent(panelGo.transform, false);
-            var closeRect = (RectTransform)closeGo.transform;
-            closeRect.anchorMin = closeRect.anchorMax = new Vector2(1f, 1f);
-            closeRect.anchoredPosition = new Vector2(-50f, -40f);
-            closeRect.sizeDelta = new Vector2(70f, 60f);
-            var closeImage = closeGo.GetComponent<Image>();
-            closeImage.color = new Color(0.3f, 0.3f, 0.3f);
-            closeGo.GetComponent<Button>().targetGraphic = closeImage;
-            closeGo.GetComponent<Button>().onClick.AddListener(Close);
-            var closeLabel = NewText(closeGo.transform, "X", 28);
-            var closeLabelRect = (RectTransform)closeLabel.transform;
-            closeLabelRect.anchorMin = Vector2.zero;
-            closeLabelRect.anchorMax = Vector2.one;
-            closeLabelRect.sizeDelta = Vector2.zero;
+            _previous.interactable = _page > 0;
+            _next.interactable = _page + 1 < PageCount;
+            _pageLabel.text = $"{_page + 1} / {PageCount}";
         }
 
         void Close()
         {
+            gameObject.SetActive(false);
             _onClose?.Invoke();
             if (Application.isPlaying) Destroy(gameObject);
             else DestroyImmediate(gameObject);
         }
 
-        void AddLine(Transform parent, string text, int row, int fontSize)
+        static RectTransform Box(string name, Transform parent, Vector2 min, Vector2 max,
+            float x0, float y0, float x1, float y1)
         {
-            var go = NewText(parent, text, fontSize);
-            var rect = (RectTransform)go.transform;
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(20f, -20f - row * 48f);
-            rect.sizeDelta = new Vector2(780f, 44f);
+            var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = new Vector2(x0, y0);
+            rect.offsetMax = new Vector2(x1, y1);
+            return rect;
         }
 
-        GameObject NewText(Transform parent, string text, int fontSize)
+        Text Label(string value, int size, float x0, float y0, float x1, float y1)
         {
-            var go = new GameObject("Label", typeof(RectTransform), typeof(Text));
-            go.transform.SetParent(parent, false);
-            var t = go.GetComponent<Text>();
-            t.font = _font;
-            t.fontSize = fontSize;
-            t.text = text;
-            t.color = Color.white;
-            t.alignment = TextAnchor.UpperLeft;
-            t.horizontalOverflow = HorizontalWrapMode.Wrap;
-            return go;
+            var center = new Vector2(.5f, .5f);
+            return AddText(Box("Label", _panel, center, center, x0, y0, x1, y1), value, size, TextAnchor.MiddleLeft);
+        }
+
+        Text AddText(RectTransform rect, string value, int size, TextAnchor anchor)
+        {
+            var text = rect.gameObject.AddComponent<Text>();
+            text.font = _font;
+            text.fontSize = size;
+            text.text = value;
+            text.color = Color.white;
+            text.alignment = anchor;
+            text.raycastTarget = false;
+            return text;
+        }
+
+        Button MakeButton(string title, float x0, float y0, float x1, float y1, Action action)
+        {
+            var center = new Vector2(.5f, .5f);
+            var rect = Box(title, _panel, center, center, x0, y0, x1, y1);
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = new Color(.22f, .30f, .47f);
+            var button = rect.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(() => { UiSound.PlayClick(); action(); });
+            AddText(Box("Text", rect, Vector2.zero, Vector2.one, 0, 0, 0, 0), title, 24, TextAnchor.MiddleCenter);
+            return button;
         }
     }
 }
