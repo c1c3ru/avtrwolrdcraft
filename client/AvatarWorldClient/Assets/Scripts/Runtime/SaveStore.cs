@@ -36,6 +36,7 @@ namespace AvatarWorld.Runtime
                 else state.Appearance.SanitizeInPlace();
                 state.SanitizeAvatarSlots();
                 state.SanitizePets();
+                state.SanitizeCarSelection();
                 return state;
             }
             catch (Exception e) when (e is ArgumentException || e is InvalidDataException || e is IOException)
@@ -69,6 +70,7 @@ namespace AvatarWorld.Runtime
             if (state.Appearance == null) state.Appearance = AvatarAppearance.CreateDefault();
             state.SanitizeAvatarSlots();
             state.SanitizePets();
+            state.SanitizeCarSelection();
         }
 
         public void Save(PlayerState state)

@@ -3,7 +3,10 @@
 
 Os 6 mapas usam as MESMAS configuracoes (clear 721800, rain 721802, snow 721803) e os mesmos parametros
 (smoothness/middle). Cada config tem 4 transicoes de horario (nightToSunrise, sunriseToDay, dayToSunset,
-sunsetToNight) com 4 cores de topo e 4 de base. Halloween (721801, WeatherType 8) entra desde o modo feriado; Snow_Xmas (7) nao.
+sunsetToNight) com 4 cores de topo e 4 de base. Halloween (721801, WeatherType 8) entra desde o modo
+feriado. Snow_Xmas (WeatherType 7, tambem so pelo modo feriado - ver Core.World.HolidayMode) NAO tem
+campo proprio em PWC.BackgroundSky (so _clear/_rain/_snow/_halloweenSmoothness+Middle existem no
+MonoBehaviour original) - reusa o config de snow (721803), que e o que o jogo de fato faz.
 
 uso: python3 tools/export_sky.py
 """
@@ -15,6 +18,7 @@ PHASES = ["nightToSunrise", "sunriseToDay", "dayToSunset", "sunsetToNight"]
 WEATHERS = [(0, "clear", 721800, "_clearSmoothness", "_clearMiddle"),
             (1, "rain", 721802, "_rainSmoothness", "_rainMiddle"),
             (6, "snow", 721803, "_snowSmoothness", "_snowMiddle"),
+            (7, "snow_xmas", 721803, "_snowSmoothness", "_snowMiddle"),  # sem config propria - ver docstring
             (8, "halloween", 721801, "_halloweenSmoothness", "_halloweenMiddle")]
 
 

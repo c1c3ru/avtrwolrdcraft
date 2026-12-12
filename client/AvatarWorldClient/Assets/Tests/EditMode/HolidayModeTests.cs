@@ -19,28 +19,40 @@ namespace AvatarWorld.Core.Tests
             Assert.IsFalse(HolidayMode.AppliesTo(HolidayMode.SnowyMountain));
         }
 
-        [Test] public void HolidayForcesHalloweenOnlyInTheHolidayWorlds()
+        [Test] public void HolidayForcesTheActiveHolidayWeatherOnlyInTheHolidayWorlds()
         {
             Assert.AreEqual(8, HolidayMode.HalloweenWeather);
-            Assert.AreEqual(8, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, true));
-            Assert.AreEqual(WorldWeather.Rain, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, false), "desligado: clima salvo");
-            Assert.AreEqual(WorldWeather.Snow, HolidayMode.WeatherFor(HolidayMode.SnowyMountain, WorldWeather.Snow, true), "montanha nao participa");
-            Assert.AreEqual(WorldWeather.Clear, HolidayMode.WeatherFor(HolidayMode.Vacation, WorldWeather.Clear, true), "resort nao participa");
+            Assert.AreEqual(7, HolidayMode.SnowXmasWeather);
+            Assert.AreEqual(8, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, true, 10), "outubro: Halloween");
+            Assert.AreEqual(7, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, true, 12), "dezembro: Natal/neve");
+            Assert.AreEqual(WorldWeather.Rain, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, true, 6), "junho: nenhum feriado ativo");
+            Assert.AreEqual(WorldWeather.Rain, HolidayMode.WeatherFor(HolidayMode.College, WorldWeather.Rain, false, 10), "desligado: clima salvo");
+            Assert.AreEqual(WorldWeather.Snow, HolidayMode.WeatherFor(HolidayMode.SnowyMountain, WorldWeather.Snow, true, 12), "montanha nao participa");
+            Assert.AreEqual(WorldWeather.Clear, HolidayMode.WeatherFor(HolidayMode.Vacation, WorldWeather.Clear, true, 10), "resort nao participa");
         }
 
-        [Test] public void HalloweenIsASupportedWeatherButXmasSnowIsNot()
+        [Test] public void ActiveHolidayWeatherCoversOctoberThroughJanuaryOnly()
+        {
+            Assert.AreEqual(HolidayMode.HalloweenWeather, HolidayMode.ActiveHolidayWeather(10));
+            foreach (var month in new[] { 11, 12, 1 })
+                Assert.AreEqual(HolidayMode.SnowXmasWeather, HolidayMode.ActiveHolidayWeather(month), "mes " + month);
+            foreach (var month in new[] { 2, 3, 4, 5, 6, 7, 8, 9 })
+                Assert.IsNull(HolidayMode.ActiveHolidayWeather(month), "mes " + month);
+        }
+
+        [Test] public void HalloweenAndSnowXmasAreBothSupportedWeathers()
         {
             Assert.IsTrue(WorldWeather.IsSupported(WorldWeather.Halloween));
-            Assert.IsFalse(WorldWeather.IsSupported(7));
+            Assert.IsTrue(WorldWeather.IsSupported(WorldWeather.SnowXmas));
             Assert.AreEqual(HolidayMode.HalloweenWeather, WorldWeather.Halloween);
+            Assert.AreEqual(HolidayMode.SnowXmasWeather, WorldWeather.SnowXmas);
         }
 
-        [Test] public void SkyHasAHalloweenConfigWithAllPhases()
+        [Test] public void SkyHasAHalloweenAndSnowXmasConfigWithAllPhases()
         {
             var file = JsonUtility.FromJson<SkyFile>(Resources.Load<TextAsset>("WorldSlice/sky").text);
-            Assert.IsNotNull(file.For(WorldWeather.Halloween), "sky.json precisa da config do clima 8 (tools/export_sky.py)");
-            foreach (var weather in new[] { WorldWeather.Clear, WorldWeather.Rain, WorldWeather.Snow, WorldWeather.Halloween })
-                Assert.IsNotNull(file.For(weather), "clima " + weather);
+            foreach (var weather in new[] { WorldWeather.Clear, WorldWeather.Rain, WorldWeather.Snow, WorldWeather.SnowXmas, WorldWeather.Halloween })
+                Assert.IsNotNull(file.For(weather), "clima " + weather + " (tools/export_sky.py)");
         }
 
         [Test] public void StoreDefaultsToOffAndRemembersTheChoice()
