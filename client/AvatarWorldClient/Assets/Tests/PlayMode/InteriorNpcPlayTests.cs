@@ -71,6 +71,72 @@ namespace AvatarWorld.PlayModeTests
             Assert.IsEmpty(failures, failures.Count + " de " + total + " NPCs falharam. Primeira falha:\n" + (failures.Count > 0 ? failures[0] : ""));
         }
 
+        [UnityTest, Timeout(600000)]
+        public IEnumerator CabinNpcExtrasChangeTheSpriteWithoutChangingPlayerAppearance()
+        {
+            var state = PlayerState.CreateNew(0);
+            var host = new GameObject("NpcExtraCaptureTest");
+            Sprite withExtras = null, withoutExtras = null;
+            try
+            {
+                var avatar = host.AddComponent<AvatarGpuRuntime>();
+                var saves = new SaveStore(Path.Combine(Application.temporaryCachePath, "npc_extra_playtest_save.json"));
+                avatar.ConfigureAsWorldAvatar(saves, state, Vector3.zero, 1f, 10);
+                float waited = 0f;
+                while (!avatar.IsReady && waited < 120f) { waited += Time.unscaledDeltaTime; yield return null; }
+                Assert.IsTrue(avatar.IsReady);
+                yield return null;
+
+                var runtime = typeof(InteriorRuntime);
+                var fileType = runtime.GetNestedType("NpcFile", BindingFlags.NonPublic);
+                var toAppearance = runtime.GetMethod("ToAppearance", BindingFlags.NonPublic | BindingFlags.Static);
+                var data = Resources.Load<TextAsset>("Interiors/cabin/cabin_npcs");
+                var file = JsonUtility.FromJson(data.text, fileType);
+                AvatarAppearance look = null;
+                foreach (var npc in (IList)fileType.GetField("npcs").GetValue(file))
+                {
+                    if ((int)npc.GetType().GetField("id").GetValue(npc) != 100004) continue;
+                    look = (AvatarAppearance)toAppearance.Invoke(null, new[] { npc.GetType().GetField("look").GetValue(npc) });
+                    break;
+                }
+                Assert.IsNotNull(look, "NPC 100004 da cabana");
+                Assert.IsTrue(look.Extras.Exists(extra => extra.Id == "accessories_body_bags_4"));
+
+                var original = state.Appearance;
+                var originalColors = original.ItemColors;
+                var originalLook = original.Clone();
+                var originalTarget = RenderTexture.active;
+                // Clone é do editor por contrato, sem os extras temporários do NPC.
+                withoutExtras = avatar.CaptureLook(look.Clone());
+                withExtras = avatar.CaptureLook(look);
+
+                Assert.IsNotNull(withExtras);
+                Assert.IsNotNull(withoutExtras);
+                var actual = withExtras.texture.GetPixels32();
+                var control = withoutExtras.texture.GetPixels32();
+                Assert.IsTrue(Array.Exists(actual, p => p.a != 0), "captura com extras não vazia");
+                Assert.IsTrue(Array.Exists(control, p => p.a != 0), "captura de controle não vazia");
+                Assert.That(actual, Is.Not.EqualTo(control), "os extras devem mudar o sprite capturado");
+                Assert.AreSame(original, state.Appearance);
+                Assert.AreSame(originalColors, state.Appearance.ItemColors);
+                Assert.IsTrue(state.Appearance.SameAs(originalLook));
+                Assert.AreSame(originalTarget, RenderTexture.active);
+            }
+            finally
+            {
+                DestroyCapture(withExtras);
+                DestroyCapture(withoutExtras);
+                UnityEngine.Object.Destroy(host);
+            }
+        }
+
+        static void DestroyCapture(Sprite sprite)
+        {
+            if (sprite == null) return;
+            UnityEngine.Object.Destroy(sprite.texture);
+            UnityEngine.Object.Destroy(sprite);
+        }
+
         static readonly string[] KindInteriors =
         {
             "daycare_t1z2", "toddlerbaby_t1s3", "toddler_baby_skater_t1z3", "res_street_t1s1", "school_street_t1s2",
