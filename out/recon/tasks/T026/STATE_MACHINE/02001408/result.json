@@ -1,0 +1,720 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/02001408",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<LoadSceneAsync>d__7",
+  "owner": "PWC.QA.RTA.RTAGameUtils",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTAGameUtils::<LoadSceneAsync>d__7",
+  "type_definition_index": 5126,
+  "type_token": "0x02001408"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "VERDICT_exclusion_reviewed_bounded_flow",
+ "verdict": {
+  "recommendation": "accept_exclusion_record",
+  "reason": "MoveNext bytes (744 B, 179 census-reachable instructions) and the owner .cs were measured. The machine is QA RTA scene-load test automation: its public starter is called only from the QA sibling RTAStoreTester.TestStorePackItemAsync_Internal (4 sites measured in census 02001403), which is itself called only by QA; no game code calls this machine. Its only resolved game callee (PWC.GameSceneManager.LoadScene) is a call INTO the independently-scoped game scene manager - driving the game's scene load is the test's job. The recorded exclusion matches bytes + .cs. Residual naming gaps for 1 generic await helper and 19 unnamed framework-looking targets are recorded as unknowns U1/U2."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "PROVEN",
+  "evidence": "(a) Callees: 2/39 calls metadata-resolved. Resolved game-namespace callee: PWC.GameSceneManager.LoadScene (1 site, 0x22301b4, vaddr 0x20728d4) - a call INTO the independently-scoped game scene manager (the scene load under test); the other resolved callee is the QA sibling PWC.QA.RTA.RTAGameUtils.WaitUntilScenesLoadedAsync (1 site, 0x2230208, vaddr 0x221e880, machine 0200140d). Unresolved callees characterized from the verified .so: 4 PLT veneers -> __cxa_* (C++ exception runtime, same .rela.plt resolution as child 02001402); 0x1b88xxx IL2CPP runtime thunks (25 sites); 1 generic await helper 0x23f6db0 with the byte-identical-family prologue (U1); 7 further unnamed framework-looking targets (U2); 2 low stubs 0x1914dc0/0x1c4d150 (U2). None is identified as game (Assembly-CSharp gameplay) logic beyond the resolved LoadScene call above. (b) Trigger: starter LoadSceneAsync is public static and its measured callers are the QA sibling RTAStoreTester.<TestStorePackItemAsync_Internal>d__12 (4 sites in census 02001403: 0x222a9b8, 0x222b1c4, 0x222ae00, 0x222a708 -> 0x221ea78), which is called only by RTAStoreTester.<StartTestAsync>d__11, itself called only by RTAManager.<PerformTests_Internal>d__13. Owner .cs has 0 StartCoroutine/StopCoroutine mentions; the machine is IAsyncStateMachine (Task), not a Unity coroutine. (c) Shared types: machine fields hold only the scene name (string) and a TaskAwaiter<String>; it returns Task<String> (the scene name) to its QA caller. Nothing in required code depends on this machine's fields. (d) Recorded reason matches: owner namespace PWC.QA.RTA, scene-load test orchestration in bytes (static-init guard, then LoadScene with the stored sceneName, then awaits WaitUntilScenesLoadedAsync), QA-only caller chain."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/02001408.json",
+  "sha256": "c20d07ef9af7dd7d6e7d9d741224fb8f7ad02c515ead5b293d2f63a7d5fe63a7",
+  "bytes_json": 39561,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<LoadSceneAsync>d__7",
+   "declaring_type_index": 5126,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 29065,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 29066,
+   "slot": 4,
+   "token": "0x0600718a",
+   "vaddr": "0x22300e4"
+  },
+  "inspection": {
+   "start": "0x22300e4",
+   "exclusive_stop": "0x22303cc",
+   "bytes": 744,
+   "sha256": "fc6f9542c0f41631cdaf8af3edc16d2574fcfd3e21609dcd7a53fbbc8017e4da",
+   "raw_path": "out/recon/t026-flow-census/02001408.bin",
+   "next_metadata_start": "0x22303cc",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 179,
+  "instruction_edges_total": 192,
+  "instruction_edges_by_kind": {
+   "fallthrough": 175,
+   "taken": 16,
+   "RET": 1
+  },
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "vaddr": "0x22300e4",
+   "file_offset": "0x222c0e4",
+   "file_offset_delta": "0x4000",
+   "delta_source": "Re-derived from this child's own census: both resolved metadata_targets have vaddr-file_offset == 0x4000; confirmed against ELF program headers of il2cpp_in/libil2cpp.so (SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728): RX LOAD off 0x1910d6c vaddr 0x1914d6c, delta 0x4000.",
+   "inspection_window": {
+    "start": "0x22300e4",
+    "exclusive_stop": "0x22303cc",
+    "bytes": 744,
+    "capped": false,
+    "complete_body_proven": false,
+    "next_metadata_start": "0x22303cc"
+   }
+  }
+ },
+ "calls": [
+  {
+   "site": "0x2230108",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230114",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230120",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x223012c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230138",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230144",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230150",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x223015c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2230168",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22301a0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x22301b4",
+   "kind": "BL",
+   "target": "0x20728d4",
+   "file_offset": "0x206e8d4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.GameSceneManager",
+     "name": "LoadScene",
+     "token": "0x060056fe",
+     "method_definition_index": 22269,
+     "vaddr": "0x20728d4",
+     "file_offset": "0x206e8d4"
+    }
+   ]
+  },
+  {
+   "site": "0x22301c8",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x22301e8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2230200",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2230208",
+   "kind": "BL",
+   "target": "0x221e880",
+   "file_offset": "0x221a880",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "WaitUntilScenesLoadedAsync",
+     "token": "0x06007177",
+     "method_definition_index": 29046,
+     "vaddr": "0x221e880",
+     "file_offset": "0x221a880"
+    }
+   ]
+  },
+  {
+   "site": "0x223021c",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x2230234",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x2230250",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2230260",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x223027c",
+   "kind": "BL",
+   "target": "0x23f6db0",
+   "file_offset": "0x23f2db0",
+   "resolved": null
+  },
+  {
+   "site": "0x22302a8",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x22302cc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x22302dc",
+   "kind": "BL",
+   "target": "0x307bb90",
+   "file_offset": "0x3077b90",
+   "resolved": null
+  },
+  {
+   "site": "0x22302f8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x223032c",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "resolved": null
+  },
+  {
+   "site": "0x223033c",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x2230348",
+   "kind": "BL",
+   "target": "0x1b88dac",
+   "file_offset": "0x1b84dac",
+   "resolved": null
+  },
+  {
+   "site": "0x2230354",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "resolved": null
+  },
+  {
+   "site": "0x2230368",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x2230374",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2230380",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x2230390",
+   "kind": "BL",
+   "target": "0x307bdc0",
+   "file_offset": "0x3077dc0",
+   "resolved": null
+  },
+  {
+   "site": "0x223039c",
+   "kind": "BL",
+   "target": "0x3f93aa0",
+   "file_offset": "0x3f8faa0",
+   "resolved": null
+  },
+  {
+   "site": "0x22303b4",
+   "kind": "BL",
+   "target": "0x3f93ab0",
+   "file_offset": "0x3f8fab0",
+   "resolved": null
+  },
+  {
+   "site": "0x22303bc",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "resolved": null
+  },
+  {
+   "site": "0x22303c4",
+   "kind": "BL",
+   "target": "0x1c4d150",
+   "file_offset": "0x1c49150",
+   "resolved": null
+  },
+  {
+   "site": "0x22303c8",
+   "kind": "BL",
+   "target": "0x1914dc0",
+   "file_offset": "0x1910dc0",
+   "resolved": null
+  },
+  {
+   "site": "0x22302f4",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x22302f0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  }
+ ],
+ "calls_summary": {
+  "total": 39,
+  "resolved": 2,
+  "unresolved": 37,
+  "resolved_distinct_targets": 2,
+  "unresolved_distinct_targets": 20,
+  "resolved_game_namespace_callees": [
+   {
+    "declaring_type": "PWC.GameSceneManager",
+    "name": "LoadScene",
+    "sites": [
+     "0x22301b4"
+    ],
+    "vaddr": "0x20728d4",
+    "note": "The scene load under test; a call INTO the independently-scoped game scene manager."
+   }
+  ],
+  "resolved_qa_callees": [
+   "PWC.QA.RTA.RTAGameUtils.WaitUntilScenesLoadedAsync (machine 0200140d)"
+  ],
+  "characterized_unresolved": {
+   "plt_veneers_cxa": [
+    "0x3f939e0 (__cxa_begin_catch)",
+    "0x3f939f0 (__cxa_end_catch)",
+    "0x3f93aa0 (__cxa_allocate_exception)",
+    "0x3f93ab0 (__cxa_throw)"
+   ],
+   "runtime_thunk_cluster": "0x1b88xxx (25 of the 37 unresolved sites; same IL2CPP runtime stub region as children 02001402-02001404)",
+   "generic_await_helper_unresolved": [
+    "0x23f6db0"
+   ],
+   "other_unresolved_managed": [
+    "0x2fdf860",
+    "0x2fc1134",
+    "0x2fc1164",
+    "0x307bb90",
+    "0x307bdc0",
+    "0x1b88dac",
+    "0x1b88988"
+   ],
+   "other_unresolved_low": [
+    "0x1914dc0",
+    "0x1c4d150"
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7 (independent linear disassembly of census.bin, base 0x22300e4)",
+  "bin_file": "out/recon/t026-flow-census/02001408.bin",
+  "bin_sha256": "fc6f9542c0f41631cdaf8af3edc16d2574fcfd3e21609dcd7a53fbbc8017e4da",
+  "bin_bytes": 744,
+  "linear_instructions": 186,
+  "census_reachable": 179,
+  "reachable_subset_of_linear": true,
+  "linear_only_slots": 7,
+  "linear_only_runs": [
+   {
+    "start": "0x2230300",
+    "stop": "0x2230318",
+    "slots": 7,
+    "note": "uniform 'b #0x223031c' landing pads; unmodeled by census (exception_edges_recovered False)"
+   }
+  ],
+  "counts": {
+   "BL": 39,
+   "BLR": 0,
+   "B_unconditional": 10,
+   "B_cond": 1,
+   "CBZ_CBNZ": 9,
+   "TBZ_TBNZ": 3,
+   "RET": 1,
+   "BR": 0
+  },
+  "counts_note": "Capstone BL count (39) equals census calls (39): no extra BLs. RET (1, at 0x22302ec) is named separately and never counted as taken. Census edge kinds are quoted verbatim: fallthrough 175, taken 16, RET 1, total 192. NO BR instruction exists in this window: no jump-table dispatch.",
+  "ret_address": "0x22302ec",
+  "br_address": null,
+  "state_dispatch": {
+   "dispatch_site": "0x223017c (ldr w8, [x19] - state field); 0x2230184 (cbz w8, #0x2230284 - state 0 entry path vs resume path)",
+   "table": null,
+   "targets": null,
+   "census_reachable_targets": null,
+   "note": "No BR and no dispatch table: the machine is a two-state async method (entry at state 0, resume after the await). The cbz on <>1__state separates the entry path (static-init guard, LoadScene call, await setup) from the resume path. The static-init guard (0x22300f0-0x2230170: tbnz on a flag byte, 9 calls to the same runtime thunk 0x1b886e8) runs only on first entry. No state semantics beyond this cbz split are claimed.",
+   "target_shape": null
+  },
+  "flow_direction": "Entry 0x22300e4 (prologue); static-init guard 0x22300f0..0x2230170; state dispatch via cbz at 0x2230184; LoadScene called at 0x22301b4 with the stored sceneName; await of WaitUntilScenesLoadedAsync at 0x2230208; terminal path runs builder cleanup; window exclusive stop 0x22303cc is the next metadata start."
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAGameUtils.cs",
+  "sha256": "d013cdbdeea1882da7d7328f8b5f06e7a9205f75924e2dcfb601f0ffc04063fa",
+  "bytes": 5988,
+  "class_declaration": "public static class RTAGameUtils",
+  "class_line": 3,
+  "machine_declaration": "private struct <LoadSceneAsync>d__7 : IAsyncStateMachine",
+  "class_lines": "41-53",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "line": 43,
+    "offset": "0x0"
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder<String>",
+    "line": 44,
+    "offset": "0x8"
+   },
+   {
+    "name": "sceneName",
+    "type": "string",
+    "line": 45,
+    "offset": "0x20"
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter<String>",
+    "line": 46,
+    "offset": "0x28"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "name": "MoveNext()",
+    "line": 48
+   },
+   {
+    "name": "SetStateMachine(IAsyncStateMachine)",
+    "line": 51,
+    "attribute": "[DebuggerHidden]"
+   }
+  ],
+  "start_function": {
+   "name": "LoadSceneAsync(string sceneName)",
+   "returns": "Task<String>",
+   "attribute": "[AsyncStateMachine(typeof(<LoadSceneAsync>d__7))]",
+   "lines": "163-164",
+   "body": "empty in Cpp2IL output",
+   "visibility": "public static"
+  },
+  "start_function_note": "The start function alone does NOT certify the coroutine. LoadSceneAsync carries [AsyncStateMachine] (lines 163-164) but its body is empty in Cpp2IL output; no factory/ctor bytes and no StartCoroutine call exist in this file, so no entry claim is made from the .cs alone. The trigger evidence is the measured calls from RTAStoreTester.<TestStorePackItemAsync_Internal>d__12 (census 02001403, 4 sites).",
+  "start_coroutine_mentions": 0,
+  "callers_in_this_file": "none (only the declaration at lines 163-164; the file contains no other call to LoadSceneAsync)",
+  "sibling_note": "The same owner file also declares <ResetWorld>d__13 (lines 56-68) - child 02001409, the next child in this batch. The two machines share only the owner class; each is reviewed separately.",
+  "shared_game_types": [
+   "string (sceneName, line 45)"
+  ],
+  "shared_types_note": "No game-domain type is shared: the machine carries only the scene name string and awaits Task<String> (the loaded scene name). It returns Task<String> to its QA caller only. Nothing in required code depends on this machine's fields.",
+  "cpp2il_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "Field offsets are shown as recovered values (0x0/0x8/0x20/0x28); they are quoted as displayed, not verified against metadata (global-metadata.dat absent).",
+   "The owner class RTAGameUtils is a public static class in namespace PWC.QA.RTA - QA automation tooling. That is a naming/scope observation, corroborated by bytes (scene-load test orchestration) and by the measured QA-only caller chain."
+  ]
+ },
+ "caller_evidence": {
+  "census_file": "out/recon/t026-flow-census/02001403.json",
+  "sha256": "859313dc14ba17e98bcbf26caf8740a27b1995502574a94fca08c65e84611366",
+  "sha_verified_in_this_run": true,
+  "machine": "RTAStoreTester.<TestStorePackItemAsync_Internal>d__12",
+  "calls": [
+   {
+    "site": "0x222a9b8",
+    "target": "0x221ea78"
+   },
+   {
+    "site": "0x222b1c4",
+    "target": "0x221ea78"
+   },
+   {
+    "site": "0x222ae00",
+    "target": "0x221ea78"
+   },
+   {
+    "site": "0x222a708",
+    "target": "0x221ea78"
+   }
+  ],
+  "resolved": "PWC.QA.RTA.RTAGameUtils.LoadSceneAsync",
+  "note": "Same-batch cross-check (child 02001403, this worker's own previous child): the starter is public static and its measured callers are 4 sites inside the QA sibling TestStorePackItemAsync_Internal, itself called only by RTAStoreTester.<StartTestAsync>d__11, itself called only by RTAManager.<PerformTests_Internal>d__13. No game-code caller measured."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main - confirmed by HEAD request in the 02001402 run; NOT present; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main - confirmed by HEAD request in the 02001402 run; NOT present; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at THIS path - confirmed by HEAD request in the 02001402 run"
+  }
+ ],
+ "external_inputs_divergence": {
+  "spec_claim": "out/recon/il2cpp/libil2cpp.so 404 on main (not versioned; user PC/Drive only)",
+  "measured": "libil2cpp.so IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3): full file downloaded in the 02001402 run, 74,680,624 bytes, SHA-256 b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 - matches the pinned SHA. Reused read-only in this run (local copy batch-23/libil2cpp.so, same SHA). Used for the unnamed-target prologue. The spec's path is outdated; the file itself is present."
+ },
+ "divergences": [
+  "Spec 'bytes': 744 is the inspection window (.bin) size, not the census JSON size (39,561 bytes). Census JSON SHA matches the spec exactly (c20d07ef9af7dd7d6e7d9d741224fb8f7ad02c515ead5b293d2f63a7d5fe63a7). No content divergence.",
+  "Spec external_inputs_missing says libil2cpp.so is 404 on main - outdated: the file is in the repo at il2cpp_in/libil2cpp.so (see external_inputs_divergence). global-metadata.dat and metadata_methods.jsonl remain 404.",
+  "Census reachable set (179) is a strict subset of capstone linear disassembly (186): 7 instruction slots in 1 run (0x2230300..0x2230318) are decoded but not reached by the census graph - a uniform 'b #0x223031c' landing-pad sequence (census exception_edges_recovered False). Census status stays bounded_flow_only with complete_body_proven False; the gap is documented, not papered over.",
+  "Capstone BL count (39) equals census calls (39): no extra BLs in the unreachable run for this child.",
+  "This child has NO BR instruction and NO dispatch table: the state dispatch is a single cbz on <>1__state at 0x2230184 (entry vs resume). The spec's generic 'state dispatch' framing does not imply a jump table for this machine."
+ ],
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Identity of the unidentified managed method 0x23f6db0 (1 call site: 0x223027c), called at the await site with the (awaiter, state-machine) setup shape. Its 32-byte head (sub sp, sp, #0x70; str x30; stp x24, x23; stp x22, x21; stp x20, x19; ldr x8, [x3, #0x38]) matches the generic async-helper family of children 02001402-02001404, but the name is unproven.",
+   "evidence": "census.json calls with empty metadata_targets; 32-byte head read from il2cpp_in/libil2cpp.so (SHA-verified) at file offset 0x23f2db0 and disassembled with capstone.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce..., 404 on main) mapping this vaddr to a MethodDef, or the generic-instantiation table."
+  },
+  {
+   "id": "U2",
+   "unknown": "Identity of 19 further unnamed call targets: 7 framework-looking (0x2fdf860, 0x2fc1134, 0x2fc1164, 0x307bb90, 0x307bdc0, 0x1b88dac, 0x1b88988) plus 2 low stubs (0x1914dc0, 0x1c4d150) and the unnamed 0x1b88xxx IL2CPP runtime thunks (25 sites) and 4 __cxa_* PLT veneers. Sampled bodies are framework/runtime-shaped; no sampled body shows game-domain behavior, but names are unproven.",
+   "evidence": "census.json calls with empty metadata_targets; sampled heads disassembled from the SHA-verified .so in the sibling children runs.",
+   "what_would_resolve_it": "metadata_methods.jsonl mapping these vaddrs to MethodDefs."
+  },
+  {
+   "id": "U3",
+   "unknown": "Full flow coverage: 7 instruction slots (1 run, 0x2230300..0x2230318) decoded by capstone are absent from the census reachable set - a uniform 'b #0x223031c' landing-pad sequence. Whether any of those blocks carries behavior beyond the measured flow is unproven.",
+   "evidence": "capstone linear disassembly vs census reachable_addresses; census exception_edges_recovered False, complete_body_proven False.",
+   "what_would_resolve_it": "A flow graph that models exception edges; or runtime observation."
+  },
+  {
+   "id": "U4",
+   "unknown": "All lifecycle semantics beyond the measured flow: state values/yield order, completion/error/cancel paths, Dispose/Current/Reset behavior, memory/callback/dependency effects and temporal boundaries. This record is a verdict on the exclusion only, not a lifecycle contract; no states, transitions or effects are claimed beyond the cbz entry/resume split and the call inventory.",
+   "evidence": "Parent acceptance requires full lifecycle certification; this run measures bytes + .cs shape + caller/callee inventory only.",
+   "what_would_resolve_it": "A full contract build from the recovered MoveNext body (needs U3 closed) plus the factory/ctor windows and independent review."
+  },
+  {
+   "id": "U5",
+   "unknown": "Field layout verification: .cs field offsets (0x0/0x8/0x20/0x28) are quoted as displayed by Cpp2IL; real offsets are unverified without metadata.",
+   "evidence": "RTAGameUtils.cs lines 43-46; global-metadata.dat absent (404).",
+   "what_would_resolve_it": "global-metadata.dat (SHA 1ea14cf5..., 404 on main) field table for TypeDef index 5126."
+  },
+  {
+   "id": "U6",
+   "unknown": "Dependencies T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited verdict work does NOT wait for their completion. T024 is unreconciled and T025 partial (parent acceptance blockers); T022/T023 were not examined in this run.",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; attempts [], review null.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U7",
+   "unknown": "Awaited-machine boundary: this machine awaits PWC.QA.RTA.RTAGameUtils.WaitUntilScenesLoadedAsync (machine 0200140d, resolved callee, 1 site). Its lifecycle is a separate child (other worker in this batch); this verdict covers only 02001408 and makes no claim about it.",
+   "evidence": "census.json calls (WaitUntilScenesLoadedAsync resolved, 1 site, 0x2230208).",
+   "what_would_resolve_it": "The verdict for 0200140d under its own scope."
+  },
+  {
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage - this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "Parent T026 scope (449 children).",
+   "what_would_resolve_it": "Per-child verdicts/contracts for the remaining children plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET for lifecycle certification - and not claimed. This record is a verdict on the recorded scope exclusion only: the exclusion is reviewed against measured bytes (744 B MoveNext window, 39-call inventory, cbz entry/resume dispatch), the owner .cs shape, and the measured QA-only caller chain. hidden_dependency_proof is PROVEN for the exclusion question as scoped in scope_exclusion_reviewed; lifecycle semantics (U4) remain uncertified by design for an excluded candidate.",
+  "documented_acceptance": "exclusion verdict only (bytes + .cs + caller/callee inventory + explicit unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. LoadSceneAsync carries [AsyncStateMachine] (lines 163-164) but its body is empty in Cpp2IL, no factory/ctor bytes exist locally, and no StartCoroutine call is present anywhere in the owner file, so no entry claim is made from the .cs alone."
+ },
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/02001408.json",
+   "sha256": "c20d07ef9af7dd7d6e7d9d741224fb8f7ad02c515ead5b293d2f63a7d5fe63a7",
+   "bytes": 39561,
+   "note": "Census record: status bounded_flow_only, 179 reachable instructions, 39 calls (2 resolved), window 0x22300e4..0x22303cc, 744 bytes. SHA matches the spec exactly."
+  },
+  {
+   "file": "out/recon/t026-flow-census/02001408.bin",
+   "sha256": "fc6f9542c0f41631cdaf8af3edc16d2574fcfd3e21609dcd7a53fbbc8017e4da",
+   "bytes": 744,
+   "note": "MoveNext window bytes; SHA matches inspection.sha256; disassembled independently with capstone 5.0.7."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAGameUtils.cs",
+   "sha256": "d013cdbdeea1882da7d7328f8b5f06e7a9205f75924e2dcfb601f0ffc04063fa",
+   "bytes": 5988,
+   "note": "Owner .cs, downloaded from main in this run. Machine struct lines 41-53; start function lines 163-164; 0 StartCoroutine mentions."
+  },
+  {
+   "file": "out/recon/t026-flow-census/02001403.json",
+   "sha256": "859313dc14ba17e98bcbf26caf8740a27b1995502574a94fca08c65e84611366",
+   "note": "Sibling census (RTAStoreTester.<TestStorePackItemAsync_Internal>d__12, this worker's child 2), SHA-verified; used read-only as caller evidence (4 call sites -> LoadSceneAsync 0x221ea78)."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "bytes": 74680624,
+   "note": "Full file downloaded from main in the 02001402 run; SHA matches the pinned value. Reused read-only (local copy batch-23/libil2cpp.so): unnamed-target prologue at file offset 0x23f2db0."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Queue base rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease null, review null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-23.json",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing, batch 23. Census SHA re-verified; libil2cpp.so path claim outdated (see divergences)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a worker verdict awaiting independent review; it does not close the child."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-23-child-4-of-5"
+ },
+ "semantic_completion": false,
+ "transitions": null,
+ "scope": "EXCLUSION VERDICT ONLY. This file reviews the recorded scope exclusion for T026/STATE_MACHINE/02001408 against measured MoveNext bytes, the owner .cs, and caller/callee evidence. It is NOT a lifecycle contract: no states, transitions, effects or behaviors of MoveNext are certified beyond the cbz entry/resume dispatch and the call inventory, because the parent acceptance for lifecycle certification is not met and not claimed."
+}

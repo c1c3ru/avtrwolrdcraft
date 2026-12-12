@@ -1,0 +1,6557 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/02001403",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<TestStorePackItemAsync_Internal>d__12",
+  "owner": "PWC.QA.RTA.RTAStoreTester",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTAStoreTester::<TestStorePackItemAsync_Internal>d__12",
+  "type_definition_index": 5121,
+  "type_token": "0x02001403"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "VERDICT_exclusion_reviewed_bounded_flow",
+ "verdict": {
+  "recommendation": "accept_exclusion_record",
+  "reason": "MoveNext bytes (14356 B, 3068 census-reachable instructions) and the owner .cs were measured. The machine is QA RTA store-pack test automation: its private starter is called only from the QA sibling RTAStoreTester.StartTestAsync (measured in census 02001402, site 0x222855c), which is itself called only by the QA manager; no game code calls this machine. Its resolved callees reach game systems (Game.Store.StoreManager event subscription, PWC.Level.*, PWC.UGC.UGCManager.ToggleEditMode, PWC.PWCUtils, PazuCore.WindowManager) because a store test must drive those systems - but all are calls INTO independently-scoped game classes, and the only game->QA edge is a test-time subscription to the game-owned claim-success event whose QA delegate only sets test-local state. No required code depends on this machine and no required game logic lives inside it. The recorded exclusion matches bytes + .cs. Residual naming gaps for 4 generic await helpers and 25 unnamed framework-looking targets are recorded as unknowns U1/U2."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "PROVEN",
+  "evidence": "(a) Callees: 135/633 calls metadata-resolved. Resolved game-namespace callees (all calls INTO independently-scoped game classes, listed with sites in calls_summary): Game.Store.StoreManager.add_TryOverrideOnClaimItemSuccessAction (1 site, 0x2229a64 - test-time subscription to a game-owned event) + TryOverrideOnClaimSuccessDelegate..ctor (0x2229a58); PWC.Level.LevelConsumerAreaBase.GetImmediateChildrenItems (3 sites); PWC.Level.Maker.LevelMakerItemsMenuUtils.WillBeAnimatedToLevelMakerMenuWithNoPackName (2 sites); PWC.UGC.UGCManager.ToggleEditMode (1 site); PWC.PWCUtils.GetRandomNumberInRange (1 site); PazuCore.WindowManager.ShowClickBlocker (7 sites) and HideClickBlocker (1 site). Remaining resolved callees are PWC.QA.RTA.* (RTAGameUtils LoadSceneAsync/GetCurrentWorldSceneName/WaitUntil*/TryClickBackButtonAsync, RTAInput TryClickAsync/TrySwipeAsync, RTAStoreTester TryClaimItem_Internal/IsCurrentSceneAvatarMaker_Internal, RTALogger, RTAScreenCapturer, RTATasksUtils), mscorlib, System and UnityEngine. Unresolved callees characterized from the verified .so: 4 PLT veneers -> __cxa_* (C++ exception runtime, same .rela.plt resolution as child 02001402); 0x1b88xxx IL2CPP runtime thunks; 4 generic await helpers 0x23ed9f4/0x23ff114/0x23f8288/0x23ecd64 with byte-identical prologues (U1); 25 further unnamed framework-looking targets (U2). None is identified as game (Assembly-CSharp gameplay) logic beyond the resolved game calls above. (b) Trigger: starter TestStorePackItemAsync_Internal is private static; its only measured caller is RTAStoreTester.<StartTestAsync>d__11 MoveNext, site 0x222855c -> 0x2223fb4 (census 02001402, SHA-verified); that machine is itself called only by RTAManager.<PerformTests_Internal>d__13. Owner .cs has 0 StartCoroutine/StopCoroutine mentions; the machine is IAsyncStateMachine (Task), not a Unity coroutine. (c) Shared types: machine fields hold game test-subject types (Item, DeliverySystemDrone, LevelDropArea, LevelItem, LevelPDBulkDataShopPack, StoreClaimItemCloudResponse via sibling display class) - the store pack under test and the level objects it is claimed in; nothing in required code depends on this machine's fields. The game->QA callback (TryOverrideOnClaimSuccessDelegate) points at the QA display-class method <TestStorePackItemAsync_Internal>g__SetResponse|0, which per the .cs only sets test-local response state (body empty in Cpp2IL; the event itself is game-owned and stays in required scope). (d) Recorded reason matches: owner namespace PWC.QA.RTA, store-pack test orchestration in bytes (loads scenes, clicks store buttons, claims the item, captures screens, collects error strings), QA-only caller chain."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/02001403.json",
+  "sha256": "859313dc14ba17e98bcbf26caf8740a27b1995502574a94fca08c65e84611366",
+  "bytes_json": 687662,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<TestStorePackItemAsync_Internal>d__12",
+   "declaring_type_index": 5121,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 29037,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 29038,
+   "slot": 4,
+   "token": "0x0600716e",
+   "vaddr": "0x22290fc"
+  },
+  "inspection": {
+   "start": "0x22290fc",
+   "exclusive_stop": "0x222c910",
+   "bytes": 14356,
+   "sha256": "5703211a354d2fc39cf2e4d586626e34d7335ef35bbd773bf8ff402cf5be012a",
+   "raw_path": "out/recon/t026-flow-census/02001403.bin",
+   "next_metadata_start": "0x222c910",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 3068,
+  "instruction_edges_total": 3355,
+  "instruction_edges_by_kind": {
+   "fallthrough": 3005,
+   "taken": 348,
+   "BR": 1,
+   "RET": 1
+  },
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "vaddr": "0x22290fc",
+   "file_offset": "0x22250fc",
+   "file_offset_delta": "0x4000",
+   "delta_source": "Re-derived from this child's own census: all 135 resolved metadata_targets have vaddr-file_offset == 0x4000; confirmed against ELF program headers of il2cpp_in/libil2cpp.so (SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728): RX LOAD off 0x1910d6c vaddr 0x1914d6c, delta 0x4000.",
+   "inspection_window": {
+    "start": "0x22290fc",
+    "exclusive_stop": "0x222c910",
+    "bytes": 14356,
+    "capped": false,
+    "complete_body_proven": false,
+    "next_metadata_start": "0x222c910"
+   }
+  }
+ },
+ "calls": [
+  {
+   "site": "0x2229134",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229140",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222914c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229158",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229164",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229170",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222917c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229188",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229194",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291a0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291ac",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291b8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291c4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291d0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291dc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291e8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22291f4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229200",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222920c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229218",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229224",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229230",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222923c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229248",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229254",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229260",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222926c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229278",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229284",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229290",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222929c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292a8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292b4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292c0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292cc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292d8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292e4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292f0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22292fc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229308",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229314",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229320",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222932c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229338",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229344",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229350",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222935c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229368",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229374",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229380",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222938c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229398",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293a4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293b0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293bc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293c8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293d4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293e0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293ec",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22293f8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229404",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229410",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222941c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229428",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229434",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229440",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222944c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229458",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229464",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229470",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222947c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229488",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229494",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294a0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294ac",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294b8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294c4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294d0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x22294dc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229914",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x2229920",
+   "kind": "BL",
+   "target": "0x339a46c",
+   "file_offset": "0x339646c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Object",
+     "name": ".ctor",
+     "token": "0x06000fb2",
+     "method_definition_index": 40438,
+     "vaddr": "0x339a46c",
+     "file_offset": "0x339646c"
+    }
+   ]
+  },
+  {
+   "site": "0x2229934",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229948",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229958",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x222996c",
+   "kind": "BL",
+   "target": "0x2cefee8",
+   "file_offset": "0x2cebee8",
+   "resolved": null
+  },
+  {
+   "site": "0x222997c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x22299a0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x22299bc",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023e",
+     "method_definition_index": 36994,
+     "vaddr": "0x31dfa68",
+     "file_offset": "0x31dba68"
+    }
+   ]
+  },
+  {
+   "site": "0x22299d0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x22299e8",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x2229a04",
+   "kind": "BL",
+   "target": "0x22339fc",
+   "file_offset": "0x222f9fc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": ".ctor",
+     "token": "0x060071a2",
+     "method_definition_index": 29089,
+     "vaddr": "0x22339fc",
+     "file_offset": "0x222f9fc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229a14",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229a28",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229a3c",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x2229a58",
+   "kind": "BL",
+   "target": "0x1d8212c",
+   "file_offset": "0x1d7e12c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "TryOverrideOnClaimSuccessDelegate",
+     "name": ".ctor",
+     "token": "0x0600224f",
+     "method_definition_index": 8782,
+     "vaddr": "0x1d8212c",
+     "file_offset": "0x1d7e12c"
+    }
+   ]
+  },
+  {
+   "site": "0x2229a64",
+   "kind": "BL",
+   "target": "0x1d7c0b8",
+   "file_offset": "0x1d780b8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "Game.Store.StoreManager",
+     "name": "add_TryOverrideOnClaimItemSuccessAction",
+     "token": "0x06002212",
+     "method_definition_index": 8721,
+     "vaddr": "0x1d7c0b8",
+     "file_offset": "0x1d780b8"
+    }
+   ]
+  },
+  {
+   "site": "0x2229a7c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229a80",
+   "kind": "BL",
+   "target": "0x222196c",
+   "file_offset": "0x221d96c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "GetAllWorldTypesSceneNames",
+     "token": "0x06007172",
+     "method_definition_index": 29041,
+     "vaddr": "0x222196c",
+     "file_offset": "0x221d96c"
+    }
+   ]
+  },
+  {
+   "site": "0x2229a88",
+   "kind": "BL",
+   "target": "0x2221cdc",
+   "file_offset": "0x221dcdc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "IsSceneLoaded",
+     "token": "0x06007179",
+     "method_definition_index": 29048,
+     "vaddr": "0x2221cdc",
+     "file_offset": "0x221dcdc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229a98",
+   "kind": "BL",
+   "target": "0x22259ec",
+   "file_offset": "0x22219ec",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "<>c__DisplayClass12_0",
+     "name": "<TestStorePackItemAsync_Internal>g__ClickStoreButton|1",
+     "token": "0x06007161",
+     "method_definition_index": 29024,
+     "vaddr": "0x22259ec",
+     "file_offset": "0x22219ec"
+    }
+   ]
+  },
+  {
+   "site": "0x2229aac",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x2229ac4",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x2229adc",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x2229ae8",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229b10",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023e",
+     "method_definition_index": 36994,
+     "vaddr": "0x31dfa68",
+     "file_offset": "0x31dba68"
+    }
+   ]
+  },
+  {
+   "site": "0x2229b2c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229b38",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x2229b5c",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229b84",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229b90",
+   "kind": "BL",
+   "target": "0x22240e0",
+   "file_offset": "0x22200e0",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAStoreTester",
+     "name": "TryClaimItem_Internal",
+     "token": "0x0600714b",
+     "method_definition_index": 29002,
+     "vaddr": "0x22240e0",
+     "file_offset": "0x22200e0"
+    }
+   ]
+  },
+  {
+   "site": "0x2229ba4",
+   "kind": "BL",
+   "target": "0x2fd7e8c",
+   "file_offset": "0x2fd3e8c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229bbc",
+   "kind": "BL",
+   "target": "0x2fc0c9c",
+   "file_offset": "0x2fbcc9c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229bd4",
+   "kind": "BL",
+   "target": "0x2fc0ccc",
+   "file_offset": "0x2fbcccc",
+   "resolved": null
+  },
+  {
+   "site": "0x2229bfc",
+   "kind": "BL",
+   "target": "0x1cb12f8",
+   "file_offset": "0x1cad2f8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "HideClickBlocker",
+     "token": "0x060010f5",
+     "method_definition_index": 4340,
+     "vaddr": "0x1cb12f8",
+     "file_offset": "0x1cad2f8"
+    }
+   ]
+  },
+  {
+   "site": "0x2229c24",
+   "kind": "BL",
+   "target": "0x2cf12b4",
+   "file_offset": "0x2ced2b4",
+   "resolved": null
+  },
+  {
+   "site": "0x2229c48",
+   "kind": "BL",
+   "target": "0x29c0b20",
+   "file_offset": "0x29bcb20",
+   "resolved": null
+  },
+  {
+   "site": "0x2229c68",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229c74",
+   "kind": "BL",
+   "target": "0x3ca60f0",
+   "file_offset": "0x3ca20f0",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogWarning",
+     "token": "0x060001d5",
+     "method_definition_index": 85549,
+     "vaddr": "0x3ca60f0",
+     "file_offset": "0x3ca20f0"
+    }
+   ]
+  },
+  {
+   "site": "0x2229d68",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229d84",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229da4",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229db8",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x2229dd4",
+   "kind": "BL",
+   "target": "0x2b2b114",
+   "file_offset": "0x2b27114",
+   "resolved": null
+  },
+  {
+   "site": "0x2229dec",
+   "kind": "BL",
+   "target": "0x22351c8",
+   "file_offset": "0x22311c8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTATasksUtils",
+     "name": "WaitUntilAsync",
+     "token": "0x060071b1",
+     "method_definition_index": 29104,
+     "vaddr": "0x22351c8",
+     "file_offset": "0x22311c8"
+    }
+   ]
+  },
+  {
+   "site": "0x2229df8",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e08",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e18",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e40",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229e54",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e7c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e94",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229e9c",
+   "kind": "BL",
+   "target": "0x222c910",
+   "file_offset": "0x2228910",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "WaitUntilSceneUnloadedAsync",
+     "token": "0x06007176",
+     "method_definition_index": 29045,
+     "vaddr": "0x222c910",
+     "file_offset": "0x2228910"
+    }
+   ]
+  },
+  {
+   "site": "0x2229eb0",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x2229ec8",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x2229ee0",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x2229ef4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229f04",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x2229f10",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x2229f20",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x2229f30",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x2229f3c",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229f58",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229f70",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x2229f88",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229fa8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229fb8",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x2229fd0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229fd4",
+   "kind": "BL",
+   "target": "0x22241f0",
+   "file_offset": "0x22201f0",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAStoreTester",
+     "name": "IsCurrentSceneAvatarMaker_Internal",
+     "token": "0x0600714c",
+     "method_definition_index": 29003,
+     "vaddr": "0x22241f0",
+     "file_offset": "0x22201f0"
+    }
+   ]
+  },
+  {
+   "site": "0x222a004",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x222a014",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a024",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "resolved": null
+  },
+  {
+   "site": "0x222a040",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a050",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222a064",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a06c",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222a078",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222a088",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222a0a8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a0c0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a0dc",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x22296e0",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x22296f8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222970c",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222a0f0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a100",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "resolved": null
+  },
+  {
+   "site": "0x222a11c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a12c",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222a140",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a148",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222a154",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222a164",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222a184",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a19c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a1b8",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x22297e8",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x2229800",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229814",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222a1cc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a1dc",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "resolved": null
+  },
+  {
+   "site": "0x222a1f8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a208",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222a230",
+   "kind": "BL",
+   "target": "0x24f17fc",
+   "file_offset": "0x24ed7fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222a248",
+   "kind": "BL",
+   "target": "0x24f17fc",
+   "file_offset": "0x24ed7fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222a260",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    }
+   ]
+  },
+  {
+   "site": "0x222a274",
+   "kind": "BL",
+   "target": "0x2376aa4",
+   "file_offset": "0x2372aa4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Level.Maker.LevelMakerItemsMenuUtils",
+     "name": "WillBeAnimatedToLevelMakerMenuWithNoPackName",
+     "token": "0x06008a34",
+     "method_definition_index": 35379,
+     "vaddr": "0x2376aa4",
+     "file_offset": "0x2372aa4"
+    }
+   ]
+  },
+  {
+   "site": "0x222a28c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a2a0",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222a2b4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a2bc",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222a2c8",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222a2d8",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222a2f8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a310",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a32c",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x2229888",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x222a340",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a350",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "resolved": null
+  },
+  {
+   "site": "0x222a364",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a380",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a390",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222a3b4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a3c8",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222a3d8",
+   "kind": "BL",
+   "target": "0x2234fbc",
+   "file_offset": "0x2230fbc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTATasksUtils",
+     "name": "SafeDelayAsync",
+     "token": "0x060071b0",
+     "method_definition_index": 29103,
+     "vaddr": "0x2234fbc",
+     "file_offset": "0x2230fbc"
+    }
+   ]
+  },
+  {
+   "site": "0x222a3e4",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222a3f4",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222a404",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222a420",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a430",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "resolved": null
+  },
+  {
+   "site": "0x222a444",
+   "kind": "BL",
+   "target": "0x2cefee8",
+   "file_offset": "0x2cebee8",
+   "resolved": null
+  },
+  {
+   "site": "0x222a458",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a46c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a47c",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222a490",
+   "kind": "BL",
+   "target": "0x227b1f8",
+   "file_offset": "0x22771f8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Level.LevelConsumerAreaBase",
+     "name": "GetImmediateChildrenItems",
+     "token": "0x06007940",
+     "method_definition_index": 31039,
+     "vaddr": "0x227b1f8",
+     "file_offset": "0x22771f8"
+    }
+   ]
+  },
+  {
+   "site": "0x222a4a0",
+   "kind": "BL",
+   "target": "0x2520358",
+   "file_offset": "0x251c358",
+   "resolved": null
+  },
+  {
+   "site": "0x222a4b0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c31c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c32c",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222c340",
+   "kind": "BL",
+   "target": "0x227b1f8",
+   "file_offset": "0x22771f8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Level.LevelConsumerAreaBase",
+     "name": "GetImmediateChildrenItems",
+     "token": "0x06007940",
+     "method_definition_index": 31039,
+     "vaddr": "0x227b1f8",
+     "file_offset": "0x22771f8"
+    }
+   ]
+  },
+  {
+   "site": "0x222c36c",
+   "kind": "BL",
+   "target": "0x2cf12b4",
+   "file_offset": "0x2ced2b4",
+   "resolved": null
+  },
+  {
+   "site": "0x222c390",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c5a0",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x222c5b4",
+   "kind": "BL",
+   "target": "0x29c0b20",
+   "file_offset": "0x29bcb20",
+   "resolved": null
+  },
+  {
+   "site": "0x222c5cc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c5d4",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222c5e0",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222c5f0",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222c610",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c628",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c644",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x222c820",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c824",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c828",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c830",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "resolved": null
+  },
+  {
+   "site": "0x222c834",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c838",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c83c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c840",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c480",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c490",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222c49c",
+   "kind": "BL",
+   "target": "0x1b88dac",
+   "file_offset": "0x1b84dac",
+   "resolved": null
+  },
+  {
+   "site": "0x222c4bc",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c4d4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c4e4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c4f4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c504",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c514",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c524",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c534",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222c540",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c54c",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222c55c",
+   "kind": "BL",
+   "target": "0x307bdc0",
+   "file_offset": "0x3077dc0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c568",
+   "kind": "BL",
+   "target": "0x3f93aa0",
+   "file_offset": "0x3f8faa0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c580",
+   "kind": "BL",
+   "target": "0x3f93ab0",
+   "file_offset": "0x3f8fab0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c588",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "resolved": null
+  },
+  {
+   "site": "0x222c590",
+   "kind": "BL",
+   "target": "0x1c4d150",
+   "file_offset": "0x1c49150",
+   "resolved": null
+  },
+  {
+   "site": "0x222c668",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c690",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c6a0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c6cc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c6dc",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222c70c",
+   "kind": "BL",
+   "target": "0x24f17fc",
+   "file_offset": "0x24ed7fc",
+   "resolved": null
+  },
+  {
+   "site": "0x222c730",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c744",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222c754",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c764",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "resolved": null
+  },
+  {
+   "site": "0x222c778",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c788",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222c7a0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c7a8",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222c7b4",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222c7c4",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222c7e4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c7fc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c818",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x22298ac",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x22298c4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x22298d8",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x22298ec",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    }
+   ]
+  },
+  {
+   "site": "0x2229900",
+   "kind": "BL",
+   "target": "0x2376aa4",
+   "file_offset": "0x2372aa4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Level.Maker.LevelMakerItemsMenuUtils",
+     "name": "WillBeAnimatedToLevelMakerMenuWithNoPackName",
+     "token": "0x06008a34",
+     "method_definition_index": 35379,
+     "vaddr": "0x2376aa4",
+     "file_offset": "0x2372aa4"
+    }
+   ]
+  },
+  {
+   "site": "0x222bae8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bb08",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bb20",
+   "kind": "BL",
+   "target": "0x2234fbc",
+   "file_offset": "0x2230fbc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTATasksUtils",
+     "name": "SafeDelayAsync",
+     "token": "0x060071b0",
+     "method_definition_index": 29103,
+     "vaddr": "0x2234fbc",
+     "file_offset": "0x2230fbc"
+    }
+   ]
+  },
+  {
+   "site": "0x222bb2c",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222bb3c",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222bb5c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bb74",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bb90",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222ba20",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222ba38",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222ba48",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222ba54",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222ba64",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222ba84",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ba9c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bab8",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222ba10",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222bc70",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bc88",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222bca0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bcc0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bcd0",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Inequality",
+     "token": "0x060007c7",
+     "method_definition_index": 87071,
+     "vaddr": "0x3ccab90",
+     "file_offset": "0x3cc6b90"
+    }
+   ]
+  },
+  {
+   "site": "0x222bce4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bcf8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd10",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd34",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd48",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd60",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd78",
+   "kind": "BL",
+   "target": "0x209a8f8",
+   "file_offset": "0x20968f8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.UGC.UGCManager",
+     "name": "ToggleEditMode",
+     "token": "0x06005b0c",
+     "method_definition_index": 23307,
+     "vaddr": "0x209a8f8",
+     "file_offset": "0x20968f8"
+    }
+   ]
+  },
+  {
+   "site": "0x222bd88",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bd9c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222bdb4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bdd4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bde4",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Equality",
+     "token": "0x060007c6",
+     "method_definition_index": 87070,
+     "vaddr": "0x3ccb8d8",
+     "file_offset": "0x3cc78d8"
+    }
+   ]
+  },
+  {
+   "site": "0x222be0c",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x222be24",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222be2c",
+   "kind": "BL",
+   "target": "0x221e980",
+   "file_offset": "0x221a980",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "TryClickBackButtonAsync",
+     "token": "0x06007175",
+     "method_definition_index": 29044,
+     "vaddr": "0x221e980",
+     "file_offset": "0x221a980"
+    }
+   ]
+  },
+  {
+   "site": "0x222be40",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222be58",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222be70",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222be80",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bea4",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x222beb4",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    }
+   ]
+  },
+  {
+   "site": "0x222bed4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bee4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bef4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf04",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf14",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf24",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf40",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf58",
+   "kind": "BL",
+   "target": "0x307bb90",
+   "file_offset": "0x3077b90",
+   "resolved": null
+  },
+  {
+   "site": "0x222c12c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c130",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c134",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c138",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c13c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c140",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c144",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c148",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c14c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c150",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c128",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222bf98",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222bfb0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bfcc",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222bac0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222bbac",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bbc4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "resolved": null
+  },
+  {
+   "site": "0x222bbdc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bbfc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bc0c",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "op_Equality",
+     "token": "0x060007c6",
+     "method_definition_index": 87070,
+     "vaddr": "0x3ccb8d8",
+     "file_offset": "0x3cc78d8"
+    }
+   ]
+  },
+  {
+   "site": "0x222bc30",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222bc54",
+   "kind": "BL",
+   "target": "0x2b5aab0",
+   "file_offset": "0x2b56ab0",
+   "resolved": null
+  },
+  {
+   "site": "0x222bff4",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023e",
+     "method_definition_index": 36994,
+     "vaddr": "0x31dfa68",
+     "file_offset": "0x31dba68"
+    }
+   ]
+  },
+  {
+   "site": "0x222c04c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c07c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c088",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222c0a0",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222c0b0",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222c0bc",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222c0cc",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222c0ec",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c104",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c120",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x2229c98",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222c064",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b54c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b550",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b554",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b558",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b55c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b560",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b564",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b568",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b56c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b570",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b574",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b578",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b57c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b580",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b584",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b588",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b58c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b590",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b594",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b598",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b59c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5a0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5a4",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5a8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5ac",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5b0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5b4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5b8",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5bc",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5c0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5c4",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5c8",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5cc",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5d0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5d4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5d8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5e0",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5e4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5e8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5ec",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5f0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5f4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5f8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b5fc",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c41c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c1fc",
+   "kind": "BL",
+   "target": "0x227b1f8",
+   "file_offset": "0x22771f8",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.Level.LevelConsumerAreaBase",
+     "name": "GetImmediateChildrenItems",
+     "token": "0x06007940",
+     "method_definition_index": 31039,
+     "vaddr": "0x227b1f8",
+     "file_offset": "0x22771f8"
+    }
+   ]
+  },
+  {
+   "site": "0x222c20c",
+   "kind": "BL",
+   "target": "0x250c490",
+   "file_offset": "0x2508490",
+   "resolved": null
+  },
+  {
+   "site": "0x222c220",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c23c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c24c",
+   "kind": "BL",
+   "target": "0x2083e3c",
+   "file_offset": "0x207fe3c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.PWCUtils",
+     "name": "GetRandomNumberInRange",
+     "token": "0x0600584f",
+     "method_definition_index": 22606,
+     "vaddr": "0x2083e3c",
+     "file_offset": "0x207fe3c"
+    }
+   ]
+  },
+  {
+   "site": "0x222c260",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c26c",
+   "kind": "BL",
+   "target": "0x222ca10",
+   "file_offset": "0x2228a10",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TrySwipeAsync",
+     "token": "0x06007197",
+     "method_definition_index": 29078,
+     "vaddr": "0x222ca10",
+     "file_offset": "0x2228a10"
+    }
+   ]
+  },
+  {
+   "site": "0x222c278",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222c288",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222c298",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x222c2ac",
+   "kind": "BL",
+   "target": "0x3cce6d0",
+   "file_offset": "0x3cca6d0",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Object",
+     "name": "get_name",
+     "token": "0x060007a9",
+     "method_definition_index": 87041,
+     "vaddr": "0x3cce6d0",
+     "file_offset": "0x3cca6d0"
+    }
+   ]
+  },
+  {
+   "site": "0x222c2d0",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023e",
+     "method_definition_index": 36994,
+     "vaddr": "0x31dfa68",
+     "file_offset": "0x31dba68"
+    }
+   ]
+  },
+  {
+   "site": "0x222c2ec",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c2f8",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222c308",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c408",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c40c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c410",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c414",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c418",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222c3cc",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222c3e4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222c400",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x222b524",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b528",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b52c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b530",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b534",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b538",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b53c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b540",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b544",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b548",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac5c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac74",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac90",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222b45c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b464",
+   "kind": "BL",
+   "target": "0x221e770",
+   "file_offset": "0x221a770",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAInput",
+     "name": "TryClickAsync",
+     "token": "0x06007196",
+     "method_definition_index": 29077,
+     "vaddr": "0x221e770",
+     "file_offset": "0x221a770"
+    }
+   ]
+  },
+  {
+   "site": "0x222b470",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "resolved": null
+  },
+  {
+   "site": "0x222b480",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4a0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4b8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4d4",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x2229738",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "resolved": null
+  },
+  {
+   "site": "0x2229750",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229764",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    }
+   ]
+  },
+  {
+   "site": "0x222a4d8",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023e",
+     "method_definition_index": 36994,
+     "vaddr": "0x31dfa68",
+     "file_offset": "0x31dba68"
+    }
+   ]
+  },
+  {
+   "site": "0x222a530",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a8fc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a908",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222a920",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222a930",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222a93c",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222a94c",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222a95c",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222a980",
+   "kind": "BL",
+   "target": "0x1cb12dc",
+   "file_offset": "0x1cad2dc",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PazuCore.WindowManager",
+     "name": "ShowClickBlocker",
+     "token": "0x060010f4",
+     "method_definition_index": 4339,
+     "vaddr": "0x1cb12dc",
+     "file_offset": "0x1cad2dc"
+    }
+   ]
+  },
+  {
+   "site": "0x222a998",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a99c",
+   "kind": "BL",
+   "target": "0x2221d7c",
+   "file_offset": "0x221dd7c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "GetCurrentWorldSceneName",
+     "token": "0x06007173",
+     "method_definition_index": 29042,
+     "vaddr": "0x2221d7c",
+     "file_offset": "0x221dd7c"
+    }
+   ]
+  },
+  {
+   "site": "0x222a9b0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a9b8",
+   "kind": "BL",
+   "target": "0x221ea78",
+   "file_offset": "0x221aa78",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "LoadSceneAsync",
+     "token": "0x06007174",
+     "method_definition_index": 29043,
+     "vaddr": "0x221ea78",
+     "file_offset": "0x221aa78"
+    }
+   ]
+  },
+  {
+   "site": "0x222a9cc",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222a9e4",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa00",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa14",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa34",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa4c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa54",
+   "kind": "BL",
+   "target": "0x221e880",
+   "file_offset": "0x221a880",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "WaitUntilScenesLoadedAsync",
+     "token": "0x06007177",
+     "method_definition_index": 29046,
+     "vaddr": "0x221e880",
+     "file_offset": "0x221a880"
+    }
+   ]
+  },
+  {
+   "site": "0x222aa68",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa80",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222aa98",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222aab8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222aac4",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222ab18",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222abe8",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    }
+   ]
+  },
+  {
+   "site": "0x222b4dc",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4e0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4e4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4e8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4ec",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4f0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4f4",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4f8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b4fc",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b500",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b504",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b508",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b50c",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": "0x1b84988",
+   "resolved": null
+  },
+  {
+   "site": "0x222b510",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b514",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b518",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b51c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222b520",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "resolved": null
+  },
+  {
+   "site": "0x222abd8",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ab38",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ab50",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ab6c",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222ab8c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222aba4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222abc0",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac08",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac20",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ac3c",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222a8e4",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a550",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a568",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a584",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222acb0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222acc8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ace4",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222a5c4",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "resolved": null
+  },
+  {
+   "site": "0x222b0a4",
+   "kind": "BL",
+   "target": "0x31e040c",
+   "file_offset": "0x31dc40c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Format",
+     "token": "0x06000242",
+     "method_definition_index": 36998,
+     "vaddr": "0x31e040c",
+     "file_offset": "0x31dc40c"
+    }
+   ]
+  },
+  {
+   "site": "0x222b0fc",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b12c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b138",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222b150",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222b160",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222b16c",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222b17c",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222b18c",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222b1a4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b1a8",
+   "kind": "BL",
+   "target": "0x2221d7c",
+   "file_offset": "0x221dd7c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "GetCurrentWorldSceneName",
+     "token": "0x06007173",
+     "method_definition_index": 29042,
+     "vaddr": "0x2221d7c",
+     "file_offset": "0x221dd7c"
+    }
+   ]
+  },
+  {
+   "site": "0x222b1bc",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b1c4",
+   "kind": "BL",
+   "target": "0x221ea78",
+   "file_offset": "0x221aa78",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "LoadSceneAsync",
+     "token": "0x06007174",
+     "method_definition_index": 29043,
+     "vaddr": "0x221ea78",
+     "file_offset": "0x221aa78"
+    }
+   ]
+  },
+  {
+   "site": "0x222b1d8",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222b1f0",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222b20c",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222b220",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x222b240",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b258",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b260",
+   "kind": "BL",
+   "target": "0x221e880",
+   "file_offset": "0x221a880",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "WaitUntilScenesLoadedAsync",
+     "token": "0x06007177",
+     "method_definition_index": 29046,
+     "vaddr": "0x221e880",
+     "file_offset": "0x221a880"
+    }
+   ]
+  },
+  {
+   "site": "0x222b274",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222b28c",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222b2a4",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222b2c4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b2d0",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222b324",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b3f4",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    }
+   ]
+  },
+  {
+   "site": "0x222b3e4",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b344",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b35c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b378",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222b398",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b3b0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b3cc",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222b414",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b42c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b448",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222b114",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad04",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad1c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad38",
+   "kind": "BL",
+   "target": "0x23ed9f4",
+   "file_offset": "0x23e99f4",
+   "resolved": null
+  },
+  {
+   "site": "0x222a5e0",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x222a608",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a624",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a648",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a664",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a688",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a694",
+   "kind": "BL",
+   "target": "0x31e0104",
+   "file_offset": "0x31dc104",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x06000240",
+     "method_definition_index": 36996,
+     "vaddr": "0x31e0104",
+     "file_offset": "0x31dc104"
+    }
+   ]
+  },
+  {
+   "site": "0x222a6ec",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad68",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad74",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222ad8c",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222ad9c",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222ada8",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222adb8",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222adc8",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222ade0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ade4",
+   "kind": "BL",
+   "target": "0x2221d7c",
+   "file_offset": "0x221dd7c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "GetCurrentWorldSceneName",
+     "token": "0x06007173",
+     "method_definition_index": 29042,
+     "vaddr": "0x2221d7c",
+     "file_offset": "0x221dd7c"
+    }
+   ]
+  },
+  {
+   "site": "0x222adf8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae00",
+   "kind": "BL",
+   "target": "0x221ea78",
+   "file_offset": "0x221aa78",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "LoadSceneAsync",
+     "token": "0x06007174",
+     "method_definition_index": 29043,
+     "vaddr": "0x221ea78",
+     "file_offset": "0x221aa78"
+    }
+   ]
+  },
+  {
+   "site": "0x222ae14",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae2c",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae48",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae5c",
+   "kind": "BL",
+   "target": "0x1b887cc",
+   "file_offset": "0x1b847cc",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae7c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae94",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222ae9c",
+   "kind": "BL",
+   "target": "0x221e880",
+   "file_offset": "0x221a880",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "WaitUntilScenesLoadedAsync",
+     "token": "0x06007177",
+     "method_definition_index": 29046,
+     "vaddr": "0x221e880",
+     "file_offset": "0x221a880"
+    }
+   ]
+  },
+  {
+   "site": "0x222aeb0",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222aec8",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222aee0",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  },
+  {
+   "site": "0x222af00",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222af0c",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222af60",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b030",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    }
+   ]
+  },
+  {
+   "site": "0x222b020",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222af80",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222af98",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222afb4",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222afd4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222afec",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b008",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222b050",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222b068",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222b084",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222ad50",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a898",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a8b0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a8cc",
+   "kind": "BL",
+   "target": "0x23ecd64",
+   "file_offset": "0x23e8d64",
+   "resolved": null
+  },
+  {
+   "site": "0x2229cf0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a7b4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a7c0",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "resolved": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    }
+   ]
+  },
+  {
+   "site": "0x222a7d8",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    }
+   ]
+  },
+  {
+   "site": "0x222a7e8",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+     "name": "SaveScreenCaptureAsync",
+     "token": "0x060071ac",
+     "method_definition_index": 29099,
+     "vaddr": "0x2234710",
+     "file_offset": "0x2230710"
+    }
+   ]
+  },
+  {
+   "site": "0x222a7f4",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ]
+  },
+  {
+   "site": "0x222a804",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ]
+  },
+  {
+   "site": "0x222a814",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "resolved": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ]
+  },
+  {
+   "site": "0x222a824",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    }
+   ]
+  },
+  {
+   "site": "0x222a844",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a85c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a878",
+   "kind": "BL",
+   "target": "0x23ff114",
+   "file_offset": "0x23fb114",
+   "resolved": null
+  },
+  {
+   "site": "0x222a79c",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229d10",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x2229d28",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x2229d44",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x222a700",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a704",
+   "kind": "BL",
+   "target": "0x2221d7c",
+   "file_offset": "0x221dd7c",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "GetCurrentWorldSceneName",
+     "token": "0x06007173",
+     "method_definition_index": 29042,
+     "vaddr": "0x2221d7c",
+     "file_offset": "0x221dd7c"
+    }
+   ]
+  },
+  {
+   "site": "0x222a708",
+   "kind": "BL",
+   "target": "0x221ea78",
+   "file_offset": "0x221aa78",
+   "resolved": [
+    {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+     "name": "LoadSceneAsync",
+     "token": "0x06007174",
+     "method_definition_index": 29043,
+     "vaddr": "0x221ea78",
+     "file_offset": "0x221aa78"
+    }
+   ]
+  },
+  {
+   "site": "0x222a71c",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "resolved": null
+  },
+  {
+   "site": "0x222a734",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "resolved": null
+  },
+  {
+   "site": "0x222a750",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "resolved": null
+  },
+  {
+   "site": "0x222a768",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "resolved": null
+  },
+  {
+   "site": "0x222a784",
+   "kind": "BL",
+   "target": "0x23f8288",
+   "file_offset": "0x23f4288",
+   "resolved": null
+  },
+  {
+   "site": "0x2229578",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "resolved": null
+  }
+ ],
+ "calls_summary": {
+  "total": 633,
+  "resolved": 135,
+  "unresolved": 498,
+  "resolved_distinct_targets": 40,
+  "unresolved_distinct_targets": 42,
+  "resolved_game_namespace_callees": [
+   {
+    "declaring_type": "Game.Store.StoreManager",
+    "name": "add_TryOverrideOnClaimItemSuccessAction",
+    "sites": [
+     "0x2229a64"
+    ],
+    "vaddr": "0x1d7c0b8",
+    "note": "Test-time subscription to a game-owned event; the QA delegate only sets test-local response state (see scope_exclusion_reviewed)."
+   },
+   {
+    "declaring_type": "TryOverrideOnClaimSuccessDelegate",
+    "name": ".ctor",
+    "sites": [
+     "0x2229a58"
+    ],
+    "vaddr": "0x1d8212c",
+    "note": "Constructs the delegate registered above."
+   },
+   {
+    "declaring_type": "PWC.Level.LevelConsumerAreaBase",
+    "name": "GetImmediateChildrenItems",
+    "sites": [
+     "0x222a490",
+     "0x222c340",
+     "0x222c1fc"
+    ],
+    "vaddr": "0x227b1f8",
+    "note": "Reads level children while verifying the claimed pack in the world."
+   },
+   {
+    "declaring_type": "PWC.Level.Maker.LevelMakerItemsMenuUtils",
+    "name": "WillBeAnimatedToLevelMakerMenuWithNoPackName",
+    "sites": [
+     "0x222a274",
+     "0x2229900"
+    ],
+    "vaddr": "0x2376aa4",
+    "note": "Level-maker menu query during the pack test."
+   },
+   {
+    "declaring_type": "PWC.UGC.UGCManager",
+    "name": "ToggleEditMode",
+    "sites": [
+     "0x222bd78"
+    ],
+    "vaddr": "0x209a8f8",
+    "note": "Toggles UGC edit mode as part of the test flow."
+   },
+   {
+    "declaring_type": "PWC.PWCUtils",
+    "name": "GetRandomNumberInRange",
+    "sites": [
+     "0x222c24c"
+    ],
+    "vaddr": "0x2083e3c",
+    "note": "Game utility call from the test flow."
+   },
+   {
+    "declaring_type": "PazuCore.WindowManager",
+    "name": "ShowClickBlocker",
+    "sites": [
+     "0x2229b5c",
+     "0x2229da4",
+     "0x2229e40",
+     "0x222a004",
+     "0x222be0c",
+     "0x222bea4",
+     "0x222a980"
+    ],
+    "vaddr": "0x1cb12dc",
+    "note": "Game UI calls from the QA test flow."
+   },
+   {
+    "declaring_type": "PazuCore.WindowManager",
+    "name": "HideClickBlocker",
+    "sites": [
+     "0x2229bfc"
+    ],
+    "vaddr": "0x1cb12f8",
+    "note": "Game UI call from the QA test flow."
+   }
+  ],
+  "resolved_qa_callees": [
+   "PWC.QA.RTA.RTAGameUtils.GetAllWorldTypesSceneNames",
+   "PWC.QA.RTA.RTAGameUtils.IsSceneLoaded",
+   "PWC.QA.RTA.RTAGameUtils.GetCurrentWorldSceneName",
+   "PWC.QA.RTA.RTAGameUtils.LoadSceneAsync",
+   "PWC.QA.RTA.RTAGameUtils.TryClickBackButtonAsync",
+   "PWC.QA.RTA.RTAGameUtils.WaitUntilSceneUnloadedAsync",
+   "PWC.QA.RTA.RTAGameUtils.WaitUntilScenesLoadedAsync",
+   "PWC.QA.RTA.RTAInput.TryClickAsync",
+   "PWC.QA.RTA.RTAInput.TrySwipeAsync",
+   "PWC.QA.RTA.RTAStoreTester.TryClaimItem_Internal",
+   "PWC.QA.RTA.RTAStoreTester.IsCurrentSceneAvatarMaker_Internal",
+   "PWC.QA.RTA.RTALogger..ctor",
+   "PWC.QA.RTA.RTALogger.Stop",
+   "PWC.QA.RTA.RTAScreenCapturer.SaveScreenCaptureAsync",
+   "PWC.QA.RTA.RTATasksUtils.SafeDelayAsync",
+   "PWC.QA.RTA.RTATasksUtils.WaitUntilAsync",
+   "<>c__DisplayClass12_0.<TestStorePackItemAsync_Internal>g__ClickStoreButton|1"
+  ],
+  "characterized_unresolved": {
+   "plt_veneers_cxa": [
+    "0x3f939e0 (__cxa_begin_catch)",
+    "0x3f939f0 (__cxa_end_catch)",
+    "0x3f93aa0 (__cxa_allocate_exception)",
+    "0x3f93ab0 (__cxa_throw)"
+   ],
+   "runtime_thunk_cluster": "0x1b88xxx (377 of the 498 unresolved sites; same IL2CPP runtime stub region as child 02001402; prologues corroborated by batch-23 shared unnamed_targets.json)",
+   "generic_await_helpers_unresolved": [
+    "0x23ed9f4",
+    "0x23ff114",
+    "0x23f8288",
+    "0x23ecd64"
+   ],
+   "other_unresolved_managed": [
+    "0x2fdf860",
+    "0x2fc1134",
+    "0x2fc1164",
+    "0x2fda800",
+    "0x2fc0e34",
+    "0x2fc0e64",
+    "0x2cf071c",
+    "0x25baf74",
+    "0x24f17fc",
+    "0x2cefee8",
+    "0x2cf12b4",
+    "0x29c0b20",
+    "0x29c0b1c",
+    "0x2fd7e8c",
+    "0x2fc0c9c",
+    "0x2fc0ccc",
+    "0x2b2b114",
+    "0x2520358",
+    "0x307bb90",
+    "0x307bdc0",
+    "0x2b5aab0",
+    "0x250c490",
+    "0x1c4d150"
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7 (independent linear disassembly of census.bin, base 0x22290fc)",
+  "bin_file": "out/recon/t026-flow-census/02001403.bin",
+  "bin_sha256": "5703211a354d2fc39cf2e4d586626e34d7335ef35bbd773bf8ff402cf5be012a",
+  "bin_bytes": 14356,
+  "linear_instructions": 3589,
+  "census_reachable": 3068,
+  "reachable_subset_of_linear": true,
+  "linear_only_slots": 521,
+  "linear_only_runs": [
+   {
+    "start": "0x2229554",
+    "stop": "0x2229564",
+    "slots": 5,
+    "note": "BR case block, state 0"
+   },
+   {
+    "start": "0x2229580",
+    "stop": "0x22296d4",
+    "slots": 86,
+    "note": "BR case blocks, states 27, 15, 13, 11, 8, 25, 24, 14, 6, 10, 3, 1"
+   },
+   {
+    "start": "0x222971c",
+    "stop": "0x222972c",
+    "slots": 5,
+    "note": "BR case block, state 19"
+   },
+   {
+    "start": "0x222976c",
+    "stop": "0x22297dc",
+    "slots": 29,
+    "note": "BR case blocks, states 4, 12, 20, 5"
+   },
+   {
+    "start": "0x2229824",
+    "stop": "0x222987c",
+    "slots": 23,
+    "note": "BR case blocks, states 9, 7, 18, 21"
+   },
+   {
+    "start": "0x2229890",
+    "stop": "0x22298a0",
+    "slots": 5,
+    "note": "BR case block, state 23"
+   },
+   {
+    "start": "0x2229c7c",
+    "stop": "0x2229c8c",
+    "slots": 5,
+    "note": "BR case block, state 26"
+   },
+   {
+    "start": "0x222b604",
+    "stop": "0x222ba04",
+    "slots": 257,
+    "note": "mixed continuation/epilogue code + uniform 'b' landing pads (233 b); unmodeled by census (exception_edges_recovered False)"
+   },
+   {
+    "start": "0x222bac8",
+    "stop": "0x222bad8",
+    "slots": 5,
+    "note": "uniform 'b #0x222c46c' landing pads"
+   },
+   {
+    "start": "0x222c158",
+    "stop": "0x222c1d4",
+    "slots": 32,
+    "note": "uniform 'b' landing pads (to 0x222c1e8 / 0x222c46c)"
+   },
+   {
+    "start": "0x222c1e4",
+    "stop": "0x222c1e4",
+    "slots": 1,
+    "note": "single 'b #0x222c1d8' landing pad"
+   },
+   {
+    "start": "0x222c424",
+    "stop": "0x222c468",
+    "slots": 18,
+    "note": "uniform 'b' landing pads (to 0x222c1e8 / 0x222c46c)"
+   },
+   {
+    "start": "0x222c848",
+    "stop": "0x222c90c",
+    "slots": 50,
+    "note": "mixed continuation/epilogue code incl. window-final bl #0x1914dc0 at 0x222c90c; unmodeled by census"
+   }
+  ],
+  "counts": {
+   "BL": 642,
+   "BLR": 0,
+   "B_unconditional": 396,
+   "B_cond": 21,
+   "CBZ_CBNZ": 215,
+   "TBZ_TBNZ": 59,
+   "RET": 1,
+   "BR": 1
+  },
+  "counts_note": "Capstone BL count (642) exceeds census calls (633) by the 9 BLs inside census-unreachable runs (0x222b9b0, 0x222b9bc, 0x222b9ec, 0x222b9fc, 0x222c8c0, 0x222c8c8, 0x222c8f4, 0x222c900, 0x222c90c); those 9 are NOT counted as calls in this record. RET (1, at 0x222bf7c) is named separately and never counted as taken. Census edge kinds are quoted verbatim: fallthrough 3005, taken 348, BR 1, RET 1, total 3355.",
+  "ret_address": "0x222bf7c",
+  "br_address": "0x2229550",
+  "state_dispatch": {
+   "dispatch_site": "0x2229518 (ldr w24, [x19]); 0x2229534 (cmp w24, #0x1b = 27); 0x2229538 (b.hi #0x2229908 default)",
+   "table": "16-bit table at vaddr 0xB56698 (adrp effective page 0xB56000 in .rodata, add #0x698), read from il2cpp_in/libil2cpp.so at file offset 0xB56698 (.rodata vaddr == file offset, delta 0, per ELF section headers); entries [0, 67, 79, 37, 134, 152, 85, 186, 49, 180, 30, 43, 146, 24, 73, 17, 92, 158, 198, 114, 140, 192, 2962, 207, 61, 55, 458, 11]",
+   "targets": {
+    "state_0": "0x2229554",
+    "state_1": "0x2229660",
+    "state_2": "0x2229690",
+    "state_3": "0x22295e8",
+    "state_4": "0x222976c",
+    "state_5": "0x22297b4",
+    "state_6": "0x22296a8",
+    "state_7": "0x222983c",
+    "state_8": "0x2229618",
+    "state_9": "0x2229824",
+    "state_10": "0x22295cc",
+    "state_11": "0x2229600",
+    "state_12": "0x222979c",
+    "state_13": "0x22295b4",
+    "state_14": "0x2229678",
+    "state_15": "0x2229598",
+    "state_16": "0x22296c4",
+    "state_17": "0x22297cc",
+    "state_18": "0x222986c",
+    "state_19": "0x222971c",
+    "state_20": "0x2229784",
+    "state_21": "0x2229854",
+    "state_22": "0x222c39c",
+    "state_23": "0x2229890",
+    "state_24": "0x2229648",
+    "state_25": "0x2229630",
+    "state_26": "0x2229c7c",
+    "state_27": "0x2229580",
+    "default_w24_gt_27": "0x2229908"
+   },
+   "census_reachable_targets": [
+    "0x222c39c"
+   ],
+   "census_unreachable_targets": [
+    "0x2229554",
+    "0x2229660",
+    "0x2229690",
+    "0x22295e8",
+    "0x222976c",
+    "0x22297b4",
+    "0x22296a8",
+    "0x222983c",
+    "0x2229618",
+    "0x2229824",
+    "0x22295cc",
+    "0x2229600",
+    "0x222979c",
+    "0x22295b4",
+    "0x2229678",
+    "0x2229598",
+    "0x22296c4",
+    "0x22297cc",
+    "0x222986c",
+    "0x222971c",
+    "0x2229784",
+    "0x2229854",
+    "0x2229890",
+    "0x2229648",
+    "0x2229630",
+    "0x2229c7c",
+    "0x2229580"
+   ],
+   "note": "Table read method corrected after the child-02001402 fix: the ADRP immediate is the effective page address (raw decode: imm21 -5843 pages -> page 0xB56000), NOT a page offset; .rodata file offset equals vaddr (delta 0). 27 of 28 BR targets are census-unreachable; only state 22 (0x222c39c) is reachable. Each target verified as a real instruction by capstone (all start with ldr x8, [x19, #0x68/0x70/0x78/0x88] awaiter-restore blocks).",
+   "target_shape": "target = 0x2229554 + table_halfword * 4; ldrh w10, [x8, x24, lsl #1]; add x9, x9, x10, lsl #2; br x9"
+  },
+  "flow_direction": "Entry 0x22290fc (prologue); state dispatch via BR at 0x2229550; await sites use TaskAwaiter GetAwaiter/get_IsCompleted/GetResult (9x each, resolved) plus 4 unnamed generic helpers; terminal path runs builder cleanup through the window-final bl #0x1914dc0 at 0x222c90c (in a census-unreachable run); window exclusive stop 0x222c910 is the next metadata start (RTAGameUtils.WaitUntilSceneUnloadedAsync, also a resolved callee at site 0x2229e9c)."
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAStoreTester.cs",
+  "sha256": "618880f563db70336008dcc528853fee6d26832c16ca425b4963d55d1f728521",
+  "bytes": 10211,
+  "class_declaration": "private struct <TestStorePackItemAsync_Internal>d__12 : IAsyncStateMachine",
+  "class_lines": "180-214",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "line": 182,
+    "offset": "0x0"
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder<List`1<String>>",
+    "line": 183,
+    "offset": "0x8"
+   },
+   {
+    "name": "item",
+    "type": "Item",
+    "line": 184,
+    "offset": "0x20"
+   },
+   {
+    "name": "parentDirectory",
+    "type": "string",
+    "line": 185,
+    "offset": "0x28"
+   },
+   {
+    "name": "<>8__1",
+    "type": "<>c__DisplayClass12_0",
+    "line": 186,
+    "offset": "0x30"
+   },
+   {
+    "name": "itemIndex",
+    "type": "int",
+    "line": 187,
+    "offset": "0x38"
+   },
+   {
+    "name": "<errors>5__2",
+    "type": "List<String>",
+    "line": 188,
+    "offset": "0x40"
+   },
+   {
+    "name": "<name>5__3",
+    "type": "string",
+    "line": 189,
+    "offset": "0x48"
+   },
+   {
+    "name": "<directory>5__4",
+    "type": "string",
+    "line": 190,
+    "offset": "0x50"
+   },
+   {
+    "name": "<logger>5__5",
+    "type": "RTALogger",
+    "line": 191,
+    "offset": "0x58"
+   },
+   {
+    "name": "<unloadStoreSceneError>5__6",
+    "type": "string",
+    "line": 192,
+    "offset": "0x60"
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter<String>",
+    "line": 193,
+    "offset": "0x68"
+   },
+   {
+    "name": "<>u__2",
+    "type": "TaskAwaiter",
+    "line": 194,
+    "offset": "0x70"
+   },
+   {
+    "name": "<>u__3",
+    "type": "TaskAwaiter<ValueTuple`2<String, List`1<String>>>",
+    "line": 196,
+    "offset": "0x78"
+   },
+   {
+    "name": "<currentWorldSceneName>5__7",
+    "type": "string",
+    "line": 197,
+    "offset": "0x80"
+   },
+   {
+    "name": "<>u__4",
+    "type": "TaskAwaiter<Boolean>",
+    "line": 198,
+    "offset": "0x88"
+   },
+   {
+    "name": "<isAvatarMakerPack>5__8",
+    "type": "bool",
+    "line": 199,
+    "offset": "0x90"
+   },
+   {
+    "name": "<isFoundABox>5__9",
+    "type": "bool",
+    "line": 200,
+    "offset": "0x91"
+   },
+   {
+    "name": "<deliverySystemDrone>5__10",
+    "type": "DeliverySystemDrone",
+    "line": 201,
+    "offset": "0x98"
+   },
+   {
+    "name": "<dropArea>5__11",
+    "type": "LevelDropArea",
+    "line": 202,
+    "offset": "0xA0"
+   },
+   {
+    "name": "<childItems>5__12",
+    "type": "List<LevelItem>",
+    "line": 203,
+    "offset": "0xA8"
+   },
+   {
+    "name": "<childItem>5__13",
+    "type": "LevelItem",
+    "line": 204,
+    "offset": "0xB0"
+   },
+   {
+    "name": "<>7__wrap13",
+    "type": "Enumerator<LevelItem>",
+    "line": 205,
+    "offset": "0xB8"
+   },
+   {
+    "name": "<bulkDataPack>5__15",
+    "type": "LevelPDBulkDataShopPack",
+    "line": 206,
+    "offset": "0xD0"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "name": "MoveNext()",
+    "line": 208
+   },
+   {
+    "name": "SetStateMachine(IAsyncStateMachine)",
+    "line": 211,
+    "attribute": "[DebuggerHidden]"
+   }
+  ],
+  "start_function": {
+   "name": "TestStorePackItemAsync_Internal(int itemIndex, Item item, string parentDirectory)",
+   "returns": "Task<List`1<String>>",
+   "attribute": "[AsyncStateMachine(typeof(<TestStorePackItemAsync_Internal>d__12))]",
+   "lines": "274-275",
+   "body": "empty in Cpp2IL output",
+   "visibility": "private static"
+  },
+  "start_function_note": "The start function alone does NOT certify the coroutine. TestStorePackItemAsync_Internal carries [AsyncStateMachine] (lines 274-275) but its body is empty in Cpp2IL output; no factory/ctor bytes and no StartCoroutine call exist in this file, so no entry claim is made from the .cs alone. The trigger evidence is the measured call from RTAStoreTester.<StartTestAsync>d__11 (census 02001402, site 0x222855c).",
+  "start_coroutine_mentions": 0,
+  "callers_in_this_file": "none (only the declaration at lines 274-275; the file contains no other call to TestStorePackItemAsync_Internal)",
+  "shared_game_types": [
+   "Item (field item, line 184)",
+   "DeliverySystemDrone (line 201)",
+   "LevelDropArea (line 202)",
+   "LevelItem / List<LevelItem> / Enumerator<LevelItem> (lines 203-205)",
+   "LevelPDBulkDataShopPack (line 206)",
+   "StoreClaimItemCloudResponse, StorePackItemBase (sibling <>c__DisplayClass12_0 / <>c__DisplayClass13_0)"
+  ],
+  "shared_types_note": "Game types appear as the test subjects (the store pack under test and the level objects it is claimed in) and as the machine's awaited data, not as a dependency of required game code on this machine. The machine returns List<String> (error strings) to its QA caller only.",
+  "cpp2il_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "Field offsets are shown as recovered values (0x0/0x8/0x20/.../0xD0); they are quoted as displayed, not verified against metadata (global-metadata.dat absent).",
+   "The owner class RTAStoreTester is a public static class in namespace PWC.QA.RTA - QA automation tooling. That is a naming/scope observation, corroborated by bytes (store-pack test orchestration) and by the measured QA-only caller chain."
+  ]
+ },
+ "caller_evidence": {
+  "census_file": "out/recon/t026-flow-census/02001402.json",
+  "sha256": "dd50e82c4bad80ddc3849a71c537189a1eea6558f3cbc8bfcaeb8a2caffe8a7a",
+  "sha_verified_in_this_run": true,
+  "machine": "RTAStoreTester.<StartTestAsync>d__11",
+  "call": {
+   "site": "0x222855c",
+   "target": "0x2223fb4",
+   "resolved": "PWC.QA.RTA.RTAStoreTester.TestStorePackItemAsync_Internal"
+  },
+  "note": "Same-batch cross-check (child 02001402, this worker's own previous child): the starter is private static and its only measured caller is the QA sibling StartTestAsync, which is itself called only by RTAManager.<PerformTests_Internal>d__13 (see child 02001402 record). No game-code caller measured."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main - confirmed by HEAD request in the 02001402 run; NOT present; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main - confirmed by HEAD request in the 02001402 run; NOT present; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at THIS path - confirmed by HEAD request in the 02001402 run"
+  }
+ ],
+ "external_inputs_divergence": {
+  "spec_claim": "out/recon/il2cpp/libil2cpp.so 404 on main (not versioned; user PC/Drive only)",
+  "measured": "libil2cpp.so IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3): full file downloaded in the 02001402 run, 74,680,624 bytes, SHA-256 b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 - matches the pinned SHA. Reused read-only in this run (local copy batch-23/libil2cpp.so, same SHA). Used for the BR 16-bit table and the unnamed-target prologues. The spec's path is outdated; the file itself is present."
+ },
+ "divergences": [
+  "Spec 'bytes': 14356 is the inspection window (.bin) size, not the census JSON size (687,662 bytes). Census JSON SHA matches the spec exactly (859313dc14ba17e98bcbf26caf8740a27b1995502574a94fca08c65e84611366). No content divergence.",
+  "Spec external_inputs_missing says libil2cpp.so is 404 on main - outdated: the file is in the repo at il2cpp_in/libil2cpp.so (see external_inputs_divergence). global-metadata.dat and metadata_methods.jsonl remain 404.",
+  "Census reachable set (3068) is a strict subset of capstone linear disassembly (3589): 521 instruction slots in 13 runs are decoded but not reached by the census graph. 7 runs (158 slots) are the BR dispatch case blocks; the remaining 6 runs (363 slots) are unmodeled continuation/epilogue code and uniform 'b' landing-pad sequences (census exception_edges_recovered False). 27 of 28 BR targets are census-unreachable. Census status stays bounded_flow_only with complete_body_proven False; the gap is documented, not papered over.",
+  "Capstone finds 642 BLs vs census 633 calls: the 9 extra BLs sit in census-unreachable runs and are not counted as calls.",
+  "BR table method: the 16-bit table was read at vaddr/file offset 0xB56698 (.rodata, delta 0) using the corrected ADRP reading (effective page address, raw-decoded) established in the child-02001402 correction. All 28 targets verified as real instructions."
+ ],
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Identity of the four unidentified managed methods 0x23ed9f4, 0x23ff114, 0x23f8288 and 0x23ecd64 (28 call sites), called at await sites with the (awaiter, state-machine) setup shape. Their first 64 bytes are byte-identical prologues (sub sp, sp, #0x120; stp x29, x30; stp x24, x23; stp x22, x21; stp x20, x19; ldr x8, [x3, #0x38]), consistent with four instantiations of one generic async helper (same family as child 02001402's 0x23fef00/0x23f8074 and the sibling batch-23 unnamed_targets.json entries 0x23e2360/0x23e31f4/0x23ecf78/0x23ed194/0x23ed3b0/0x23f6fc4/0x23fe49c), but the name is unproven.",
+   "evidence": "census.json calls with empty metadata_targets; 64-byte heads read from il2cpp_in/libil2cpp.so (SHA-verified) at file offsets 0x23e99f4/0x23fb114/0x23f4288/0x23e8d64 and disassembled with capstone.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce..., 404 on main) mapping these vaddrs to MethodDefs, or the generic-instantiation table."
+  },
+  {
+   "id": "U2",
+   "unknown": "Identity of 25 further unnamed managed call targets (0x2fdf860, 0x2fc1134, 0x2fc1164, 0x2fda800, 0x2fc0e34, 0x2fc0e64, 0x2cf071c, 0x25baf74, 0x24f17fc, 0x2cefee8, 0x2cf12b4, 0x29c0b20, 0x29c0b1c, 0x2fd7e8c, 0x2fc0c9c, 0x2fc0ccc, 0x2b2b114, 0x2520358, 0x307bb90, 0x307bdc0, 0x2b5aab0, 0x250c490, 0x1c4d150) plus the unnamed 0x1b88xxx IL2CPP runtime thunks (377 sites). Prologues for 0x25baf74, 0x2b2b114, 0x2fc0e34, 0x2fc0e64, 0x2fda800, 0x2fdf860, 0x307bb90, 0x307bdc0 are corroborated by the sibling batch-23 unnamed_targets.json (read-only); sampled bodies are framework/runtime-shaped; no sampled body shows game-domain behavior, but names are unproven.",
+   "evidence": "census.json calls with empty metadata_targets; sampled heads disassembled from the SHA-verified .so; sibling unnamed_targets.json (shared batch file, read-only).",
+   "what_would_resolve_it": "metadata_methods.jsonl mapping these vaddrs to MethodDefs."
+  },
+  {
+   "id": "U3",
+   "unknown": "Full flow coverage: 521 instruction slots (13 runs) decoded by capstone are absent from the census reachable set, including 27 of 28 BR dispatch targets and the mixed continuation/epilogue + landing-pad runs (notably 0x222b604..0x222ba04, 257 slots, and the window-final 0x222c848..0x222c90c, 50 slots, whose last instruction 0x222c90c bl #0x1914dc0 is the window tail). Whether any of those blocks carries behavior beyond the measured flow is unproven.",
+   "evidence": "capstone linear disassembly vs census reachable_addresses; census exception_edges_recovered False, complete_body_proven False.",
+   "what_would_resolve_it": "A flow graph that resolves the BR table (done here for the 28 states) and models exception edges; or runtime observation."
+  },
+  {
+   "id": "U4",
+   "unknown": "All lifecycle semantics beyond the measured flow: state values/yield order, completion/error/cancel paths, Dispose/Current/Reset behavior, memory/callback/dependency effects and temporal boundaries. This record is a verdict on the exclusion only, not a lifecycle contract; no states, transitions or effects are claimed beyond the dispatch table and the call inventory.",
+   "evidence": "Parent acceptance requires full lifecycle certification; this run measures bytes + .cs shape + caller/callee inventory only.",
+   "what_would_resolve_it": "A full contract build from the recovered MoveNext body (needs U3 closed) plus the factory/ctor windows and independent review."
+  },
+  {
+   "id": "U5",
+   "unknown": "Field layout verification: .cs field offsets (0x0/0x8/0x20/.../0xD0) are quoted as displayed by Cpp2IL; real offsets are unverified without metadata.",
+   "evidence": "RTAStoreTester.cs lines 182-206; global-metadata.dat absent (404).",
+   "what_would_resolve_it": "global-metadata.dat (SHA 1ea14cf5..., 404 on main) field table for TypeDef index 5121."
+  },
+  {
+   "id": "U6",
+   "unknown": "Dependencies T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited verdict work does NOT wait for their completion. T024 is unreconciled and T025 partial (parent acceptance blockers); T022/T023 were not examined in this run.",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; attempts [], review null.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U7",
+   "unknown": "Game-side contract of the StoreManager claim-success override: the machine constructs TryOverrideOnClaimSuccessDelegate (site 0x2229a58) and subscribes it via Game.Store.StoreManager.add_TryOverrideOnClaimItemSuccessAction (site 0x2229a64). The delegate points at the QA display-class method <TestStorePackItemAsync_Internal>g__SetResponse|0, which per the .cs only sets test-local response state - but the .cs body is empty, the exact invocation timing/arguments from StoreManager are not measured here, and whether the game treats the override as test-only is a StoreManager-contract question, not a question about this machine. StoreManager and its event are game-owned and stay in required scope independently; excluding this machine removes neither.",
+   "evidence": "census.json metadata_targets (sites 0x2229a58, 0x2229a64); RTAStoreTester.cs <>c__DisplayClass12_0 (g__SetResponse|0 declaration, body empty).",
+   "what_would_resolve_it": "A contract for Game.Store.StoreManager.TryOverrideOnClaimItemSuccessAction under its own scope (not this child); nothing further needed for this verdict."
+  },
+  {
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage - this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "Parent T026 scope (449 children).",
+   "what_would_resolve_it": "Per-child verdicts/contracts for the remaining children plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET for lifecycle certification - and not claimed. This record is a verdict on the recorded scope exclusion only: the exclusion is reviewed against measured bytes (14356 B MoveNext window, 633-call inventory, resolved 28-state BR dispatch), the owner .cs shape, and the measured QA-only caller chain. hidden_dependency_proof is PROVEN for the exclusion question as scoped in scope_exclusion_reviewed; lifecycle semantics (U4) remain uncertified by design for an excluded candidate.",
+  "documented_acceptance": "exclusion verdict only (bytes + .cs + caller/callee inventory + explicit unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. TestStorePackItemAsync_Internal carries [AsyncStateMachine] (lines 274-275) but its body is empty in Cpp2IL, no factory/ctor bytes exist locally, and no StartCoroutine call is present anywhere in the owner file, so no entry claim is made from the .cs alone."
+ },
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/02001403.json",
+   "sha256": "859313dc14ba17e98bcbf26caf8740a27b1995502574a94fca08c65e84611366",
+   "bytes": 687662,
+   "note": "Census record: status bounded_flow_only, 3068 reachable instructions, 633 calls (135 resolved), window 0x22290fc..0x222c910, 14356 bytes. SHA matches the spec exactly."
+  },
+  {
+   "file": "out/recon/t026-flow-census/02001403.bin",
+   "sha256": "5703211a354d2fc39cf2e4d586626e34d7335ef35bbd773bf8ff402cf5be012a",
+   "bytes": 14356,
+   "note": "MoveNext window bytes; SHA matches inspection.sha256; disassembled independently with capstone 5.0.7."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAStoreTester.cs",
+   "sha256": "618880f563db70336008dcc528853fee6d26832c16ca425b4963d55d1f728521",
+   "bytes": 10211,
+   "note": "Owner .cs, copy of the file downloaded from main in the 02001402 run (same SHA). Machine struct lines 180-214; start function lines 274-275; 0 StartCoroutine mentions."
+  },
+  {
+   "file": "out/recon/t026-flow-census/02001402.json",
+   "sha256": "dd50e82c4bad80ddc3849a71c537189a1eea6558f3cbc8bfcaeb8a2caffe8a7a",
+   "note": "Sibling census (RTAStoreTester.<StartTestAsync>d__11, this worker's child 1), SHA-verified; used read-only as caller evidence (call site 0x222855c -> TestStorePackItemAsync_Internal 0x2223fb4)."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "bytes": 74680624,
+   "note": "Full file downloaded from main in the 02001402 run; SHA matches the pinned value. Reused read-only (local copy batch-23/libil2cpp.so): BR 16-bit table at file offset 0xB56698, unnamed-target prologues."
+  },
+  {
+   "file": "batch-23/unnamed_targets.json",
+   "note": "Sibling batch-23 shared file (children 0200140a-0200140f), read-only in this run; corroborates prologues for 0x25baf74, 0x2b2b114, 0x2fc0e34, 0x2fc0e64, 0x2fda800, 0x2fdf860, 0x307bb90, 0x307bdc0 and the 0x23exxxx generic-helper family shape. Not modified; no names taken from it (it records prologues only)."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Queue base rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease null, review null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-23.json",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing, batch 23. Census SHA re-verified; libil2cpp.so path claim outdated (see divergences)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a worker verdict awaiting independent review; it does not close the child."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-23-child-2-of-5"
+ },
+ "semantic_completion": false,
+ "transitions": null,
+ "scope": "EXCLUSION VERDICT ONLY. This file reviews the recorded scope exclusion for T026/STATE_MACHINE/02001403 against measured MoveNext bytes, the owner .cs, and caller/callee evidence. It is NOT a lifecycle contract: no states, transitions, effects or behaviors of MoveNext are certified beyond the dispatch table and the call inventory, because the parent acceptance for lifecycle certification is not met and not claimed."
+}

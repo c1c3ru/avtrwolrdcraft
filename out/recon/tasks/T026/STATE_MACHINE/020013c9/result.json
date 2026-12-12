@@ -1,0 +1,582 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013c9",
+ "title": "Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayUtils::<ClickOnGameObjectWhenPossible>d__2",
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<ClickOnGameObjectWhenPossible>d__2",
+  "owner": "PWC.QA.Autoplay.QAAutoPlayUtils",
+  "type_definition_index": 5063,
+  "type_token": "0x020013c9"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "EXCLUSION_REVIEW_partial_hidden_dependency_not_proven",
+ "scope": "EXCLUSION REVIEW ONLY. This file reviews the existing scope exclusion recorded for this child against measured bytes (flow census + independent disassembly) and the owner .cs, and records the explicit unknowns. It is NOT a lifecycle contract: no states, transitions, effects or behaviors beyond the measured MoveNext window are certified, and the child is NOT accepted as done.",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "Exclusion reviewed as recorded (QA/automation; owner + direct named callees all QA-namespace or UnityEngine framework), but hidden_dependency_proof is NOT PROVEN: no caller of the public static start function can be enumerated without metadata_methods.jsonl (404 on main), the transitive bodies of the three QA helpers were not measured, the helper at 0x1b8885c is unidentified, and the machine operates on a game object (GameObject field) whose click path runs through QA helpers whose bodies are unmeasured. The child therefore stays pending, documented, with explicit unknowns."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "checks": {
+   "a": "PARTIAL — direct window only: named callees are UnityEngine framework APIs (Object.op_Equality, GameObject.get_activeInHierarchy/get_transform, Transform.get_position) and three QA-namespace helpers (WaitForGameObject, TryClickOnGameObject, SetPointerIndicatorPosition), plus runtime helpers. No Assembly-CSharp game-namespace callee appears in the measured window. Transitive reach is NOT closed: the three QA helpers' bodies were not disassembled in this run, and the helper at 0x1b8885c (2 sites) is unidentified.",
+   "b": "NOT CLOSED — no caller of the start function ClickOnGameObjectWhenPossible is visible anywhere in the owner file (the name occurs once, at its own definition, line 392); no StartCoroutine/StopCoroutine mention exists in the owner file (0 occurrences); coroutines.jsonl records no caller or scheduler for this machine. The start function is public static, so callers anywhere in the assembly are possible and cannot be enumerated without metadata_methods.jsonl (404 on main).",
+   "c": "MIXED — the machine's only public field is a GameObject (UnityEngine type, .cs line 116, offset 0x20, confirmed by the disassembly loads from +0x20). The machine reads that game object's active state and transform position and clicks it: it operates ON a game object through UnityEngine APIs, which is the automation's subject matter, but it shares no game-system type or field of its own. Whether that counts as a shared dependency with game systems is a scope-policy question, not settled by these bytes.",
+   "d": "MATCHES — owner namespace PWC.QA.Autoplay, direct named callees all UnityEngine-framework or QA-namespace, and the queue scope.reason text agree with the recorded exclusion. The exclusion as recorded does not claim anything about transitive callees, callers, or the GameObject operand, which is exactly where the proof stops."
+  },
+  "evidence": "Measured MoveNext window (census + independent capstone disassembly, addresses/calls/taken edges all match census), owner .cs class/start-function shape, coroutines.jsonl line for this machine, and the queue record. What is NOT measured: transitive callee bodies, callers of the start function, and (for 020013ca/020013cb/020013cc) the downstream behavior of the directly-called PWC game systems.",
+  "note": "This is a review of the recorded exclusion only. It documents what the exclusion covers and where the proof stops; it does not certify that the exclusion is correct, and it does not fabricate a semantic lifecycle contract."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020013c9.json",
+  "sha256": "30183ccb9a275c22acb4823bacc365bfd08902025954f7057dc25bdc4f1877d3",
+  "bytes": 376,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<ClickOnGameObjectWhenPossible>d__2",
+   "declaring_type_index": 5063,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28806,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28807,
+   "slot": 6,
+   "token": "0x06007087",
+   "vaddr": "0x21fbab4"
+  },
+  "inspection": {
+   "start": "0x21fbab4",
+   "exclusive_stop": "0x21fbc2c",
+   "bytes": 376,
+   "sha256": "9a032e5c001be2f85152042b0bc5f2bedb3678e963cee7742094f0885edb05bd",
+   "raw_path": "out/recon/t026-flow-census/020013c9.bin",
+   "next_metadata_start": "0x21fbc2c",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 94,
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "flow_census_crosscheck": {
+  "disassembly_in_this_run": {
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x21fbab4..0x21fbc2c (376 bytes)",
+   "addresses_match_census": "94/94",
+   "calls_match_census": "15/15",
+   "taken_edges_match_census": "18/18",
+   "ret_count_separate": "1 RET (named separately, never counted as taken)",
+   "ret_site": "0x21fbc24"
+  },
+  "flow_narrative": [
+   "Entry class-init guard: 0x21fbabc-0x21fbadc (BL 0x1b886e8 at 0x21fbad4, guarded by the flag byte at [x20,#0x59d]).",
+   "State dispatch: 0x21fbae0 ldr w8,[x19,#0x10]; 0x21fbae4 cmp w8,#2; 0x21fbae8 b.eq 0x21fbb68 (state==2); 0x21fbaec cmp w8,#1; 0x21fbaf0 b.eq 0x21fbb78 (state==1); 0x21fbaf4 cbnz w8,0x21fbc18 (any other state incl. -1 -> return false).",
+   "State 0 (0x21fbaf8): state=-1; GameObject field +0x20 null check via UnityEngine.Object.op_Equality (BL 0x3ccb8d8 at 0x21fbb28; tbnz w0,#0,0x21fbc18 -> return false); get_activeInHierarchy (BL 0x3ccae18 at 0x21fbb3c; tbz w0,#0,0x21fbc18 -> return false); BL QAAutoPlayUtils.WaitForGameObject 0x21fa9a8 at 0x21fbb48; result stored to Current (+0x18) with write barrier BL 0x1b88694 at 0x21fbb58; state=1 (stur w0,[x19,#-8] at 0x21fbb60); return true (b 0x21fbc1c).",
+   "State 1 (0x21fbb78): state=-1; same null/active re-checks (BL op_Equality at 0x21fbba8, BL get_activeInHierarchy at 0x21fbbbc); BL QAAutoPlayUtils.TryClickOnGameObject 0x21fadc4 at 0x21fbbc8; tbz w0,#0,0x21fbbf8 (not clicked -> Current=null path); if clicked: get_transform (BL 0x3ccacdc at 0x21fbbdc) + get_position (BL 0x3cd4584 at 0x21fbbe8) + float loaded from .rodata (adrp 0xb2f000, ldr s2,[x8,#0xdfc] at 0x21fbbec-0x21fbbf0) + BL QAAutoPlayUtils.SetPointerIndicatorPosition 0x21faa3c at 0x21fbbf4; Current=null (str xzr,[x19,#0x18]! at 0x21fbbf8); write barrier BL 0x1b88694 at 0x21fbc04; state=2 (stur w8,[x19,#-8] at 0x21fbc0c); return true (b 0x21fbc1c).",
+   "State 2 (0x21fbb68): w0=0, state=-1, return false (b 0x21fbc1c).",
+   "Epilogue 0x21fbc1c-0x21fbc24 RET. Null-failure helper BL 0x1b88980 at 0x21fbc28, reached via cbz sites 0x21fbb34, 0x21fbbb4, 0x21fbbd4 and 0x21fbbe0. No delegate invoke (no BLR) in this window."
+  ],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "unknown_control": []
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "declaring_type": "<ClickOnGameObjectWhenPossible>d__2",
+   "method_definition_index": 28806,
+   "token": "0x06007087",
+   "rid": 28807,
+   "slot": 6,
+   "flags": 481,
+   "parameter_count": 0,
+   "vaddr": "0x21fbab4",
+   "file_offset": "0x21f7ab4",
+   "file_offset_delta": "0x4000",
+   "file_offset_source": "Re-derived from this child's own census metadata_targets: every metadata target in this census agrees on delta 0x4000 (vaddr - file_offset); MoveNext file_offset = vaddr - 0x4000.",
+   "image": "Assembly-CSharp.dll"
+  },
+  "start": {
+   "name": "ClickOnGameObjectWhenPossible(GameObject gameObject)",
+   "attribute": "[IteratorStateMachine(typeof(<ClickOnGameObjectWhenPossible>d__2))]",
+   "visibility": "public static, returns IEnumerator",
+   "cs_lines": "391-392",
+   "vaddr": null,
+   "note": "Start function identity from the owner .cs only; its body is empty in Cpp2IL and no factory/ctor/wrapper bytes were measured in this run. The start function alone does NOT certify the coroutine."
+  },
+  "unmeasured_in_this_run": [
+   "ctor",
+   "dispose",
+   "generic_current",
+   "current",
+   "reset"
+  ],
+  "unmeasured_note": "No inspection windows exist in this run for ctor/Dispose/Current/Reset; the .cs shows them with empty bodies only. No vaddr or file_offset is claimed for them."
+ },
+ "calls": [
+  {
+   "site": "0x21fbad4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbb18",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbb28",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "note": "UnityEngine framework null check on the GameObject field (x0=gameObject, x1=xzr, x2=xzr)."
+  },
+  {
+   "site": "0x21fbb3c",
+   "kind": "BL",
+   "target": "0x3ccae18",
+   "file_offset": "0x3cc6e18",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_activeInHierarchy",
+    "token": "0x0600073a",
+    "method_definition_index": 86930,
+    "parameter_count": 0,
+    "vaddr": "0x3ccae18",
+    "file_offset": "0x3cc6e18"
+   },
+   "note": "UnityEngine framework query on the GameObject field."
+  },
+  {
+   "site": "0x21fbb48",
+   "kind": "BL",
+   "target": "0x21fa9a8",
+   "file_offset": "0x21f69a8",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "WaitForGameObject",
+    "token": "0x06007060",
+    "method_definition_index": 28767,
+    "parameter_count": 1,
+    "vaddr": "0x21fa9a8",
+    "file_offset": "0x21f69a8"
+   },
+   "note": "QA autoplay factory (private static, [IteratorStateMachine] -> <WaitForGameObject>d__7, .cs lines 428-429). Its machine is 020013ce, a sibling in this batch's spec set, not measured in this run. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbb58",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbc28",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Null-check failure helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbb98",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbba8",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "note": "UnityEngine framework null check on the GameObject field (x0=gameObject, x1=xzr, x2=xzr)."
+  },
+  {
+   "site": "0x21fbbbc",
+   "kind": "BL",
+   "target": "0x3ccae18",
+   "file_offset": "0x3cc6e18",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_activeInHierarchy",
+    "token": "0x0600073a",
+    "method_definition_index": 86930,
+    "parameter_count": 0,
+    "vaddr": "0x3ccae18",
+    "file_offset": "0x3cc6e18"
+   },
+   "note": "UnityEngine framework query on the GameObject field."
+  },
+  {
+   "site": "0x21fbbc8",
+   "kind": "BL",
+   "target": "0x21fadc4",
+   "file_offset": "0x21f6dc4",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "TryClickOnGameObject",
+    "token": "0x06007062",
+    "method_definition_index": 28769,
+    "parameter_count": 1,
+    "vaddr": "0x21fadc4",
+    "file_offset": "0x21f6dc4"
+   },
+   "note": "QA autoplay helper (public static bool, .cs line 423). Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbbdc",
+   "kind": "BL",
+   "target": "0x3ccacdc",
+   "file_offset": "0x3cc6cdc",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_transform",
+    "token": "0x06000735",
+    "method_definition_index": 86925,
+    "parameter_count": 0,
+    "vaddr": "0x3ccacdc",
+    "file_offset": "0x3cc6cdc"
+   },
+   "note": "UnityEngine framework accessor on the GameObject field."
+  },
+  {
+   "site": "0x21fbbe8",
+   "kind": "BL",
+   "target": "0x3cd4584",
+   "file_offset": "0x3cd0584",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Transform",
+    "name": "get_position",
+    "token": "0x06000875",
+    "method_definition_index": 87245,
+    "parameter_count": 0,
+    "vaddr": "0x3cd4584",
+    "file_offset": "0x3cd0584"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fbbf4",
+   "kind": "BL",
+   "target": "0x21faa3c",
+   "file_offset": "0x21f6a3c",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "SetPointerIndicatorPosition",
+    "token": "0x06007061",
+    "method_definition_index": 28768,
+    "parameter_count": 2,
+    "vaddr": "0x21faa3c",
+    "file_offset": "0x21f6a3c"
+   },
+   "note": "QA autoplay helper (public static void, .cs line 417). Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbc04",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  }
+ ],
+ "inspection_windows": {
+  "move": {
+   "start": "0x21fbab4",
+   "exclusive_stop": "0x21fbc2c",
+   "bytes": 376,
+   "sha256": "9a032e5c001be2f85152042b0bc5f2bedb3678e963cee7742094f0885edb05bd",
+   "raw_path": "out/recon/t026-flow-census/020013c9.bin",
+   "next_metadata_start": "0x21fbc2c",
+   "capped": false,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true
+  }
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayUtils.cs",
+  "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+  "bytes": 12318,
+  "class_declaration": "private sealed class <ClickOnGameObjectWhenPossible>d__2 : IEnumerator<Object>, IEnumerator, IDisposable",
+  "class_lines": "112-147",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x10"
+   },
+   {
+    "name": "<>2__current",
+    "type": "object",
+    "offset": "0x18"
+   },
+   {
+    "name": "gameObject",
+    "type": "GameObject",
+    "offset": "0x20"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 118,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.Current (get)"
+   },
+   {
+    "line": 124,
+    "name": "System.Collections.IEnumerator.Current (get)"
+   },
+   {
+    "line": 131,
+    "name": ".ctor(int <>1__state)"
+   },
+   {
+    "line": 133,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 136,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current()"
+   },
+   {
+    "line": 139,
+    "name": "System.Collections.IEnumerator.get_Current()"
+   },
+   {
+    "line": 142,
+    "name": "System.Collections.IEnumerator.Reset()"
+   },
+   {
+    "line": 145,
+    "name": "System.IDisposable.Dispose()"
+   }
+  ],
+  "start_function": {
+   "lines": "391-392",
+   "name": "ClickOnGameObjectWhenPossible(GameObject gameObject)",
+   "attribute": "[IteratorStateMachine(typeof(<ClickOnGameObjectWhenPossible>d__2))]",
+   "visibility": "public static, returns IEnumerator"
+  },
+  "start_function_name_occurrences_in_owner_file": 1,
+  "start_coroutine_mentions_in_owner_file": 0,
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "The [DebuggerHidden] attribute on the ctor/getters/Dispose/Reset marks compiler-generated boilerplate; those lines are cited as declarations only, never as behavior."
+  ],
+  "what_it_does_not_show": "No MoveNext bytes, no state values, no yield order, no completion/error/cancel behavior, no Dispose/Current/Reset behavior, no factory/ctor bytes, no evidence that any code in the game ever runs this machine (no StartCoroutine call, no caller of the start function visible in this file)."
+ },
+ "divergences": [
+  {
+   "kind": "spec_stale_external_input",
+   "detail": "The spec records out/recon/il2cpp/libil2cpp.so as '404 on main (not versioned; user PC/Drive only)'. That path is indeed still 404 (verified by HEAD request in this run), BUT the file now exists in the repo at il2cpp_in/libil2cpp.so (200 on main; commit d59ef7f3, SHA b63661fa…, per BASE_NOTE.md). The spec's claim about the file's existence is therefore stale; only the old path is gone. libil2cpp.so was NOT downloaded and NOT used in this run (no jump table needed to be resolved for this child).",
+   "paths": {
+    "old_path": "out/recon/il2cpp/libil2cpp.so",
+    "current_path": "il2cpp_in/libil2cpp.so"
+   }
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "batch-22/020013c9/census.json",
+   "sha256": "30183ccb9a275c22acb4823bacc365bfd08902025954f7057dc25bdc4f1877d3",
+   "bytes": 24321,
+   "note": "Flow census record downloaded from raw.githubusercontent.com main; SHA re-verified against the spec in this run."
+  },
+  {
+   "file": "batch-22/020013c9/census.bin",
+   "sha256": "9a032e5c001be2f85152042b0bc5f2bedb3678e963cee7742094f0885edb05bd",
+   "bytes": 376,
+   "note": "MoveNext inspection bytes downloaded from raw.githubusercontent.com main; SHA re-verified against census inspection.sha256 in this run; independently disassembled with capstone 5.0.7."
+  },
+  {
+   "file": "batch-22/020013c9/QAAutoPlayUtils.cs",
+   "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+   "bytes": 12318,
+   "note": "Owner .cs downloaded from raw.githubusercontent.com main; class/start-function lines cited from this file."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "bytes": 4567858,
+   "note": "Queue copy at rev 2210 (main HEAD 5b583264): child record state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null, scope.reason as cited. Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-22.json",
+   "sha256": "363eb118c50c75203e3cf7a19903783d6d66bc4bc88db628a538215a202f75b9",
+   "note": "Child spec entry (id, title, acceptance, allowed_paths, evidence pointers incl. flow-census SHA, external_inputs_missing). Census SHA re-verified against the downloaded file in this run."
+  },
+  {
+   "file": "batch-22/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "bytes": 87603,
+   "note": "T032 coroutines list (437 lines), downloaded from raw.githubusercontent.com main; SHA matches the queue input_ref. The line for this machine is quoted in the notes; it records no caller or scheduler."
+  },
+  {
+   "file": "batch-20-24/BASE_NOTE.md",
+   "sha256": "b40c8fefa5bbda0da74166efb8ea8187f7f17ee4589d5e8d7eb6a63425b43e44",
+   "note": "Batch base note: main HEAD 5b583264, rev 2210, PR #204 still open/unmerged, libil2cpp.so now in-repo at il2cpp_in/libil2cpp.so."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path (verified by HEAD request in this run) — BUT the file exists in-repo at il2cpp_in/libil2cpp.so (200 on main, commit d59ef7f3). NOT downloaded, NOT used in this run; see divergences."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on — its absence is what blocks caller resolution (U3) and unidentified-call resolution (U4)"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET — and not claimable from the evidence in this run. The parent acceptance requires a full lifecycle contract; this record is an exclusion review of the measured MoveNext window only. The exclusion review itself is also incomplete: hidden_dependency_proof is NOT PROVEN (see scope_exclusion_reviewed). The documented acceptance for this child is EXCLUSION REVIEW ONLY: the census verbatim, the independent disassembly, the owner .cs shape, the four central checks with what closed and what did not, and the explicit unknowns. This record is NOT a lifecycle contract and does NOT certify the machine, its coroutine status, or the correctness of its exclusion.",
+  "documented_acceptance": "exclusion review only (measured window + owner shape + central checks + unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. Its body is empty in Cpp2IL, no factory/ctor/wrapper bytes were measured in this run, and no StartCoroutine call is present anywhere in the owner file, so no entry claim is made at all."
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census inspection window 0x21fbab4..0x21fbc2c (376 bytes, next_metadata_start 0x21fbc2c, capped=false, complete_body_proven=false); census status bounded_flow_only, semantic_completion=false, can_accept_machine=false.",
+   "unknown": "Whether the inspection window is the complete MoveNext body. The window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+   "what_would_resolve_it": "A body-extent proof for MoveNext (MethodDef 28806, token 0x06007087) — e.g. the next-method boundary confirmed against metadata_methods.jsonl + libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U2",
+   "evidence": "Named QA callees in the window: WaitForGameObject (BL 0x21fbb48), TryClickOnGameObject (BL 0x21fbbc8), SetPointerIndicatorPosition (BL 0x21fbbf4). None of their bodies was downloaded or disassembled in this run; coroutines.jsonl callee_count 3 counts exactly these three Assembly-CSharp callees.",
+   "unknown": "Transitive reach of the three QA helpers: what they call (in particular whether TryClickOnGameObject reaches game input/event systems and whether WaitForGameObject's machine <WaitForGameObject>d__7 reaches game code), and whether anything in that chain reaches game code that a reimplementation would need.",
+   "what_would_resolve_it": "Disassembly of the three helper windows and of the <WaitForGameObject>d__7 MoveNext (census 020013ce, vaddr 0x21fcbc8 per coroutines.jsonl), until each chain terminates in QA/runtime/UnityEngine-framework code or reaches game code."
+  },
+  {
+   "id": "U3",
+   "evidence": "Start function ClickOnGameObjectWhenPossible (lines 391-392, [IteratorStateMachine], public static) has an empty body in Cpp2IL; the name occurs once in the owner file (its own definition); no StartCoroutine/StopCoroutine mention in the owner file (0 occurrences); coroutines.jsonl records no caller/scheduler for this machine.",
+   "unknown": "Entry/factory/trigger: who calls ClickOnGameObjectWhenPossible, whether the returned enumerator is ever driven as a Unity coroutine, on what timing, and what happens on stop/host destruction. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Call-site resolution for QAAutoPlayUtils.ClickOnGameObjectWhenPossible (metadata_methods.jsonl, 404 on main) or a full call-graph search in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so), plus runtime observation of the QA autoplay driver."
+  },
+  {
+   "id": "U4",
+   "evidence": "Helper calls with no metadata target: BL 0x1b886e8 at 0x21fbad4 (class-init guard); BL 0x1b8885c at 0x21fbb18 and 0x21fbb98 (each after loading [x8] and checking [x0,#0xe0]); BL 0x1b88694 at 0x21fbb58 and 0x21fbc04 (write barriers); BL 0x1b88980 at 0x21fbc28 (null-failure helper).",
+   "unknown": "Exact internals of the helpers, in particular 0x1b8885c (2 sites; called after a flag check on a loaded object — role unidentified) and the write-barrier/class-init/null-failure helpers (roles assumed from pattern and prior batches, not proven here).",
+   "what_would_resolve_it": "Disassembly of 0x1b8885c, 0x1b886e8, 0x1b88694 and 0x1b88980 in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U5",
+   "evidence": "Machine fields from .cs lines 114-116 (all offsets recovered: 0x10/0x18/0x20) and from the disassembly (state +0x10, Current +0x18, gameObject +0x20). The float passed to SetPointerIndicatorPosition is loaded from .rodata (adrp 0xb2f000, ldr s2,[x8,#0xdfc] at 0x21fbbec-0x21fbbf0); its value was not read (no .rodata dump in this run).",
+   "unknown": "The .rodata float value passed as the hide-after duration to SetPointerIndicatorPosition, and the runtime identity of the GameObject operand at any given call (unobservable statically).",
+   "what_would_resolve_it": "A read of .rodata at file offset (0xb2f000 + 0xdfc, delta 0x4000) in libil2cpp.so for the float; runtime observation for the operand."
+  },
+  {
+   "id": "U6",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; no T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is likewise incomplete: it documents the recorded exclusion, it does not prove it hides no required dependency.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish, plus a dependency check of the exclusion itself once caller (U3) and transitive-callee (U2) evidence exists."
+  },
+  {
+   "id": "U7",
+   "evidence": "This machine is a compiler-generated IEnumerator<Object> state machine (Cpp2IL); QAAutoPlayUtils.cs contains no StartCoroutine/StopCoroutine mention, and no caller of ClickOnGameObjectWhenPossible is visible in the local inputs. The owner class sits in namespace PWC.QA.Autoplay (QA autoplay tooling), but that is a naming observation, not runtime evidence.",
+   "unknown": "QA/autoplay boundary — whether anything in the game runs this machine at all, on what timing, and what happens on stop/host destruction. No claim is made that it is a running Unity coroutine.",
+   "what_would_resolve_it": "Call-site resolution for ClickOnGameObjectWhenPossible plus runtime observation; out of scope for this static child."
+  },
+  {
+   "id": "U8",
+   "evidence": "Parent acceptance (queue): 449 T026 children; this record covers exactly one machine.",
+   "unknown": "Global async/event/coroutine coverage — no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a verdict awaiting independent review; it does not close the child.",
+  "note": "The queue record for this child has attempts=[], review=null. This record is the worker output awaiting independent review."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-22-verdict-worker"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "can_accept_machine": false
+}

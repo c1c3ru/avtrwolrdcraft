@@ -1,0 +1,983 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020000de",
+ "title": "Reconcile lifecycle LobbyHelloWorld::<GetPlayerFromAnonymousLoginAsync>d__7",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<GetPlayerFromAnonymousLoginAsync>d__7",
+  "owner": "LobbyHelloWorld",
+  "type_definition_index": 220,
+  "type_token": "0x020000de"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "queue_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "pr_204_lote_3": "open, not merged at base verification (2026-12-12 ~17:22)"
+ },
+ "scope": "EXCLUSION-REVIEW RECORD ONLY. This file reviews the recorded scope exclusion for T026/STATE_MACHINE/020000de against the measured MoveNext bytes and the owner .cs, and records whether any required dependency is hidden behind the exclusion. It is NOT a lifecycle contract: no states, transitions, yields, completion/error/cancel behavior or temporal boundaries are certified, because the parent acceptance for lifecycle certification is not met by an exclusion review.",
+ "disposition": "excluded_reimplementation_scope_only",
+ "verdict": {
+  "recommendation": "accept_exclusion_record",
+  "reason": "The recorded exclusion matches what the measured bytes and the owner .cs show: a lobby-demo async state machine (static anonymous-login helper) whose 67 call sites reach only Unity Services SDK entry points (AuthenticationService.get_Instance, Lobbies Player ctor), mscorlib async/string/exception primitives and UnityEngine.Debug, plus il2cpp runtime helpers, generic-instantiation wrappers of the awaiter/builder machinery, PLT import stubs and shared exception-landing-pad helpers. No call site reaches PWC game code (no PWC namespace, no Assembly-CSharp game type) in any named target, and the remaining unnamed targets are characterized with the residual naming gap recorded as explicit unknowns U1-U4. The machine is invoked by its sibling demo machine (ExecuteLobbyDemoAsync, measured BL to its start function in child 020000dd), not by game code, and holds no shared game-system types or fields. Parent lifecycle acceptance is NOT claimed."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees; spec disposition agrees.)",
+  "hidden_dependency_proof": "PROVEN",
+  "evidence": "Bounded proof on the measured evidence. (a) Callees: 67 call sites, 8 distinct named methods - Unity.Services.Authentication.AuthenticationService.get_Instance (5 sites), Unity.Services.Lobbies.Models.Player..ctor, System.String.Concat, System.Threading.Tasks.Task.GetAwaiter, System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted/GetResult, System.InvalidOperationException..ctor, UnityEngine.Debug.Log. No PWC namespace and no Assembly-CSharp game type among them. The 2 Unity.Services calls are the lobby demo's own SDK surface (anonymous login + player model), inside the recorded lobby exclusion. The remaining sites are il2cpp runtime helpers (0x1b886e8 x10, 0x1b88980 x6, 0x1b886fc x6, 0x1b7ba44 x5, 0x1b8885c x5, 0x1b88970 x3, 0x1b8884c x1, 0x1b88dac x1, 0x1b88694 x1), 4 PLT import stubs, the shared landing-pad helpers 0x1c4d150/0x1914dc0 (characterized in child 020000dc), and 4 probed unnamed managed targets (0x307bb90, 0x307bdc0, 0x23fe074, 0x28f8fa8 - see U1/U2). (b) Trigger: this machine's start function GetPlayerFromAnonymousLoginAsync() is a private static async method; the sibling demo machine ExecuteLobbyDemoAsync calls it (measured named BL at site 0x20ed624 in child 020000dd to vaddr 0x20ec990, token 0x060007b0). No StartCoroutine exists (async methods, not coroutines) and no caller in game code is visible in the owner file. (c) Shared types/fields: the machine holds only AsyncTaskMethodBuilder<Player> and TaskAwaiter (no <>4__this - the method is static); the owner holds demo fields plus currentLobby of SDK type Lobby. No game-system type or field. (d) The recorded reason matches bytes + .cs. Residual naming gap for the unnamed targets is recorded as unknowns U1-U4 and does not change the verdict: the proof is that no required dependency was FOUND hidden, bounded to the measured window and the named metadata; it is not a claim about unmeasured runtime behavior."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020000de.json",
+  "sha256": "ffa2658b191b277020b911ba381f47d149afbe4fe67b7d13abae892ae904dc0e",
+  "file_bytes": 78828,
+  "status": "bounded_flow_only",
+  "bytes": 1488,
+  "reachable_instructions": 355,
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<GetPlayerFromAnonymousLoginAsync>d__7",
+   "declaring_type_index": 220,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 1973,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 1974,
+   "slot": 4,
+   "token": "0x060007b6",
+   "vaddr": "0x20f069c"
+  },
+  "inspection": {
+   "start": "0x20f069c",
+   "exclusive_stop": "0x20f0c6c",
+   "bytes": 1488,
+   "sha256": "398d055f85470c4c889f6a0431a84e58363f8cedff5353ec8492955e41812799",
+   "raw_path": "out/recon/t026-flow-census/020000de.bin",
+   "next_metadata_start": "0x20f0c6c",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 355,
+   "instruction_edges": 388,
+   "calls": 67,
+   "unknown_control": 0,
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7, AArch64 LE, independent re-disassembly of census.bin",
+  "bin_file": "out/recon/t026-flow-census/020000de.bin",
+  "bin_sha256": "398d055f85470c4c889f6a0431a84e58363f8cedff5353ec8492955e41812799",
+  "bin_bytes": 1488,
+  "window": {
+   "start": "0x20f069c",
+   "exclusive_stop": "0x20f0c6c"
+  },
+  "disassembled_instructions": 372,
+  "reachable_instructions": 355,
+  "not_in_census_reachable_set": 17,
+  "not_reachable_blocks": [
+   [
+    "0x20f0b78",
+    "0x20f0bb8",
+    17
+   ]
+  ],
+  "not_reachable_block_notes": "Single block 0x20f0b78-0x20f0bb8: 17 x b #0x20f0bbc (landing-pad stubs, same pattern as the 22-stub block in child 020000dc). No unreachable BLs in this window.",
+  "control_counts_reachable": {
+   "tbnz": 2,
+   "cbz": 12,
+   "b.eq": 5,
+   "b.ne": 6,
+   "b": 9,
+   "cbnz": 5,
+   "tbz": 3
+  },
+  "reachable_branch_total": 42,
+  "ret_sites": [
+   "0x20f0ac8"
+  ],
+  "ret_note": "RET is named separately and NEVER counted as taken. Exactly 1 RET, at 0x20f0ac8.",
+  "br_indirect": [],
+  "calls_confirmed": "All 67 census call sites re-verified by capstone: 62 BL + 5 BLR, sites and targets identical to the census; every capstone BL/BLR in the window is in the census calls list.",
+  "state_dispatch_observed": "tbnz at 0x20f06b8 targets 0x20f073c (first branch in the window, state dispatch on <>1__state, after a class-init byte-flag load at 0x20f06ac-0x20f06b0). No state values or transitions are certified by this record.",
+  "landing_pad_region": "0x20f0b0c-0x20f0c6c: exception/cleanup tail. The unnamed managed targets 0x23fe074 (site 0x20f0b0c), 0x307bdc0 (site 0x20f0c30) and the PLT stubs are called from this tail; 0x307bb90 is called at 0x20f0ab4, just before RET.",
+  "named_metadata_targets": [
+   "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004",
+   "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb",
+   "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422",
+   "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df",
+   "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1",
+   "mscorlib.dll!System.String.Concat token 0x0600023d",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.Player..ctor token 0x060001f4",
+   "mscorlib.dll!System.InvalidOperationException..ctor token 0x06000814"
+  ],
+  "unnamed_targets_characterized": {
+   "il2cpp_runtime_helpers": [
+    "0x1b886e8 x10 (lazy class init)",
+    "0x1b88980 x6 (null-check helper)",
+    "0x1b886fc x6",
+    "0x1b7ba44 x5 (runtime function)",
+    "0x1b8885c x5 (helper jump table)",
+    "0x1b88970 x3 (allocation helper, per pilot U6)",
+    "0x1b8884c x1 (helper: stp xzr,xzr,[x0,#0x38]; bl 0x1b48ee0; b 0x1ba609c; pilot U2 named it as a Reset exception-path helper)",
+    "0x1b88dac x1 (helper jump table)",
+    "0x1b88694 x1 (write-barrier trampoline)"
+   ],
+   "unnamed_managed_targets_probed": [
+    "0x307bb90 x1 (site 0x20f0ab4, just before RET; near-identical twin of 0x307bdc0: adrp #0x44ff000, ldrb flag #0xfa4)",
+    "0x307bdc0 x1 (site 0x20f0c30, exception tail; adrp #0x44ff000, ldrb flag #0xfa5)",
+    "0x23fe074 x1 (site 0x20f0b0c, exception tail; generic-context prologue, ldr [x3,#0x38])",
+    "0x28f8fa8 x1 (site 0x20f0a4c; generic-sharing stub, same as in child 020000dd)"
+   ],
+   "unnamed_managed_targets_note": "Placement observation ONLY (not a name): 0x307bb90 sits on the completion path just before RET and its twin 0x307bdc0 sits in the exception tail, which fits a SetResult/SetException pair for AsyncTaskMethodBuilder<Player> - but the names are NOT established and no such claim is made. Both functions load adjacent static flag bytes (0xfa4/0xfa5) from the same page (0x44ff000).",
+   "plt_import_stubs_exception_tail": [
+    "0x3f939e0",
+    "0x3f939f0",
+    "0x3f93aa0",
+    "0x3f93ab0"
+   ],
+   "shared_landing_pad_helpers": [
+    "0x1c4d150 x1",
+    "0x1914dc0 x1 (see U3; same non-decoding target as in child 020000dc)"
+   ]
+  }
+ },
+ "methods": {
+  "move": {
+   "method": "MoveNext",
+   "vaddr": "0x20f069c",
+   "file_offset": "0x20ec69c",
+   "file_offset_derivation": "vaddr minus 0x4000; delta re-derived from the child's OWN census metadata_targets (8/8 distinct named targets: vaddr minus file_offset = 0x4000) and cross-checked against the ELF program headers of il2cpp_in/libil2cpp.so (RX LOAD delta 0x4000, verified in child 020000dc).",
+   "bytes": 1488,
+   "window_start": "0x20f069c",
+   "window_exclusive_stop": "0x20f0c6c",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "calls": [
+   {
+    "site": "0x20f06c4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f06d0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f06dc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f06e8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f06f4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0700",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f070c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0718",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0724",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0730",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0764",
+    "kind": "BL",
+    "target": "0x3b699ec",
+    "file_offset": "0x3b659ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004"
+   },
+   {
+    "site": "0x20f07a8",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f07e0",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f07f4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0808",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20f0810",
+    "kind": "BL",
+    "target": "0x3b699ec",
+    "file_offset": "0x3b659ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004"
+   },
+   {
+    "site": "0x20f0854",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0878",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0884",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20f0894",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20f08a4",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20f08ac",
+    "kind": "BL",
+    "target": "0x3b699ec",
+    "file_offset": "0x3b659ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004"
+   },
+   {
+    "site": "0x20f08f0",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0910",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f091c",
+    "kind": "BL",
+    "target": "0x3b699ec",
+    "file_offset": "0x3b659ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004"
+   },
+   {
+    "site": "0x20f0960",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0980",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0998",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20f09ac",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f09b8",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20f09c0",
+    "kind": "BL",
+    "target": "0x3b699ec",
+    "file_offset": "0x3b659ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Authentication.dll!Unity.Services.Authentication.AuthenticationService.get_Instance token 0x06000004"
+   },
+   {
+    "site": "0x20f0a04",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0a24",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0a38",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0a4c",
+    "kind": "BL",
+    "target": "0x28f8fa8",
+    "file_offset": "0x28f4fa8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0a5c",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0a84",
+    "kind": "BL",
+    "target": "0x3bba144",
+    "file_offset": "0x3bb6144",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.Player..ctor token 0x060001f4"
+   },
+   {
+    "site": "0x20f0aa4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0ab4",
+    "kind": "BL",
+    "target": "0x307bb90",
+    "file_offset": "0x3077b90",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b18",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b1c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b20",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b2c",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b30",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b40",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b50",
+    "kind": "BL",
+    "target": "0x3356d30",
+    "file_offset": "0x3352d30",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.InvalidOperationException..ctor token 0x06000814"
+   },
+   {
+    "site": "0x20f0b5c",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b68",
+    "kind": "BL",
+    "target": "0x1b8884c",
+    "file_offset": "0x1b8484c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b6c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b70",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0bcc",
+    "kind": "BL",
+    "target": "0x3f939e0",
+    "file_offset": "0x3f8f9e0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0bdc",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0be8",
+    "kind": "BL",
+    "target": "0x1b88dac",
+    "file_offset": "0x1b84dac",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0bf4",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c08",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c14",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c20",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c30",
+    "kind": "BL",
+    "target": "0x307bdc0",
+    "file_offset": "0x3077dc0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c3c",
+    "kind": "BL",
+    "target": "0x3f93aa0",
+    "file_offset": "0x3f8faa0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c54",
+    "kind": "BL",
+    "target": "0x3f93ab0",
+    "file_offset": "0x3f8fab0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c5c",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c64",
+    "kind": "BL",
+    "target": "0x1c4d150",
+    "file_offset": "0x1c49150",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0c68",
+    "kind": "BL",
+    "target": "0x1914dc0",
+    "file_offset": "0x1910dc0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b14",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0ae0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0af0",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0b0c",
+    "kind": "BL",
+    "target": "0x23fe074",
+    "file_offset": "0x23fa074",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   }
+  ]
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/LobbyHelloWorld.cs",
+  "sha256": "b2d245fa794e69800cb3280035180a019779e388234456b7c1871ff1ef877f20",
+  "bytes": 2701,
+  "lines": 88,
+  "class_declaration": "public class LobbyHelloWorld : MonoBehaviour",
+  "class_line": 3,
+  "namespace": "global namespace (no PWC namespace)",
+  "machine_declaration": "private struct <GetPlayerFromAnonymousLoginAsync>d__7 : IAsyncStateMachine",
+  "machine_lines": "38-49",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x0"
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder<Player>",
+    "offset": "0x8"
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter",
+    "offset": "0x20"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 46,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 49,
+    "name": "SetStateMachine(IAsyncStateMachine stateMachine) [DebuggerHidden]"
+   }
+  ],
+  "owner_fields": [
+   {
+    "name": "newLobbyName",
+    "type": "string",
+    "offset": "0x20"
+   },
+   {
+    "name": "maxPlayers",
+    "type": "int",
+    "offset": "0x28"
+   },
+   {
+    "name": "isPrivate",
+    "type": "bool",
+    "offset": "0x2C"
+   },
+   {
+    "name": "currentLobby",
+    "type": "Lobby (Unity.Services.Lobbies, SDK type)",
+    "offset": "0x30"
+   }
+  ],
+  "start_functions": [
+   {
+    "line": "76-77",
+    "name": "CleanupDemoLobbyAsync() - private Task, [AsyncStateMachine(typeof(<CleanupDemoLobbyAsync>d__5))]"
+   },
+   {
+    "line": "79-80",
+    "name": "ExecuteLobbyDemoAsync() - private Task, [AsyncStateMachine(typeof(<ExecuteLobbyDemoAsync>d__6))]"
+   },
+   {
+    "line": "82-83",
+    "name": "GetPlayerFromAnonymousLoginAsync() - private static Task<Player>, [AsyncStateMachine(typeof(<GetPlayerFromAnonymousLoginAsync>d__7))]"
+   },
+   {
+    "line": "85-86",
+    "name": "Start() - private void, [AsyncStateMachine(typeof(<Start>d__4))]"
+   }
+  ],
+  "start_function_note": "The start function alone does NOT certify the coroutine. GetPlayerFromAnonymousLoginAsync() is a private static async method; its body is empty in Cpp2IL output and no StartCoroutine call exists anywhere in the file (async methods, not coroutines). The measured trigger is the sibling machine ExecuteLobbyDemoAsync (named BL in child 020000dd, site 0x20ed624, to this start function at 0x20ec990). No entry claim beyond the attribute, the method shape and that measured call is made.",
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "Field offsets in this file ARE recovered (0x0/0x8/0x20 for this machine). This machine has no <>4__this field because its start function is static."
+  ],
+  "what_it_does_not_show": "No MoveNext behavior, no state values, no yield order, no completion/error/cancel behavior, no evidence that any game code calls this demo machine."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET for lifecycle certification - and not claimed. This record is an exclusion review only: it reviews the recorded exclusion against measured bytes and the owner .cs, and records the bounded hidden-dependency proof in scope_exclusion_reviewed. No lifecycle contract is fabricated. Documented acceptance for this child is EXCLUSION REVIEW ONLY.",
+  "documented_acceptance": "exclusion review only (recorded exclusion + bounded hidden-dependency proof + unknowns)"
+ },
+ "divergences": [
+  {
+   "id": "D1",
+   "spec_claim": "external_inputs_missing: out/recon/il2cpp/libil2cpp.so status '404 on main (not versioned; user PC/Drive only)'.",
+   "finding": "OUTDATED (same as children 020000dc/020000dd). libil2cpp.so IS on main at il2cpp_in/libil2cpp.so (commit d59ef7f3, SHA b63661fa..., verified in child 020000dc). The old path still returns 404.",
+   "impact": "Read-only use of the in-repo .so was possible and WAS used in this run (target prologues)."
+  },
+  {
+   "id": "D2",
+   "spec_claim": "Census file bytes 1488 (spec evidence.flow_census.bytes).",
+   "finding": "The spec 'bytes' value is the INSPECTION byte count (inspection.bytes 1488), not the census JSON file size: the downloaded census JSON is 78,828 bytes (SHA matches the spec exactly). No contradiction; recorded so the reviewer does not misread the spec field."
+  },
+  {
+   "id": "D3",
+   "spec_claim": "Census reachable set 355 instructions, unknown_control 0.",
+   "finding": "Independent capstone disassembly finds 372 instructions in the window: 355 match the census reachable set; the other 17 are the 0x20f0b78-0x20f0bb8 block of b #0x20f0bbc stubs, present in .bin but NOT in the census reachable set (same landing-pad stub pattern as child 020000dc). Recorded as U4."
+  }
+ ],
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census calls: BL at site 0x20f0ab4 targets 0x307bb90; BL at site 0x20f0c30 targets 0x307bdc0; no metadata_targets. Read-only probes (128 bytes each, probe_307bb90.bin / probe_307bdc0.bin): near-identical twins - str/stp prologue, adrp to page 0x44ff000, ldrb of adjacent static flag bytes 0xfa4 / 0xfa5. 0x307bb90 is called just before RET (completion path); 0x307bdc0 is called in the exception tail.",
+   "unknown": "Identities and namespaces of 0x307bb90 and 0x307bdc0 - whether they are the AsyncTaskMethodBuilder<Player>.SetResult/SetException pair (placement fits, but is NOT proof), another twin pair of generic methods, or something else - and what the two flag bytes mean.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...), both 404 on main, user PC/Drive only."
+  },
+  {
+   "id": "U2",
+   "evidence": "Census calls: BL at site 0x20f0b0c targets 0x23fe074; BL at site 0x20f0a4c targets 0x28f8fa8; no metadata_targets. Probes: 0x23fe074 has a generic-context prologue (ldr [x3,#0x38], same family as 0x24d0d70 in child 020000dc); 0x28f8fa8 is the generic-sharing stub already probed in child 020000dd.",
+   "unknown": "Identities and namespaces of 0x23fe074 and 0x28f8fa8 and which generic instantiations they serve.",
+   "what_would_resolve_it": "metadata_methods.jsonl + global-metadata.dat (both 404 on main)."
+  },
+  {
+   "id": "U3",
+   "evidence": "Census calls: BL sites in the exception tail target PLT stubs 0x3f939e0, 0x3f939f0, 0x3f93aa0, 0x3f93ab0 and the shared helpers 0x1c4d150 / 0x1914dc0 (1 site each), all without metadata_targets. All characterized in child 020000dc (PLT stubs: GOT page not covered by any PT_LOAD; 0x1c4d150: real managed function; 0x1914dc0: does not decode as code in the pinned .so).",
+   "unknown": "Ultimate import targets of the 4 PLT stubs, the identity of 0x1c4d150, and what the BL to 0x1914dc0 targets.",
+   "what_would_resolve_it": "A loaded image with resolved GOT / the import table (PLT stubs); metadata_methods.jsonl + global-metadata.dat (both 404 on main) for 0x1c4d150/0x1914dc0."
+  },
+  {
+   "id": "U4",
+   "evidence": "Capstone disassembly of census.bin: 17 instructions at 0x20f0b78-0x20f0bb8, all 'b #0x20f0bbc', present in .bin but NOT in the census reachable set (census unknown_control: 0).",
+   "unknown": "Purpose of the 17-entry block of identical unconditional branches to the landing-pad entry 0x20f0bbc (switch jump table with identical cases, exception dispatch slots, or padding) and why the census excludes it from the reachable set.",
+   "what_would_resolve_it": "The census producer's reachability rule for this block, or the exception/switch table that references it."
+  },
+  {
+   "id": "U5",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; all four are state pending in the queue (verified in child 020000dc). No T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is bounded to this child's bytes and owner .cs; whatever T022-T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U6",
+   "evidence": "No MoveNext lifecycle behavior is certified by this record: the census is bounded_flow_only with complete_body_proven false, exception edges not recovered, and the parent acceptance (states/yields/completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects, temporal boundaries) is not addressed. The .cs shows only empty method stubs.",
+   "unknown": "All lifecycle behavior: entry state, state values, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects of this machine (including what the returned Player is and when the Task<Player> completes).",
+   "what_would_resolve_it": "A full lifecycle contract (out of scope for an exclusion verdict); would require the complete MoveNext body plus sibling windows and T024/T025."
+  },
+  {
+   "id": "U7",
+   "evidence": "GetPlayerFromAnonymousLoginAsync() carries [AsyncStateMachine(typeof(<GetPlayerFromAnonymousLoginAsync>d__7))] in Cpp2IL (lines 82-83), but its body is empty and no factory/ctor/wrapper bytes exist locally. The measured trigger is the sibling machine's named BL (child 020000dd, site 0x20ed624, target 0x20ec990); no StartCoroutine call exists anywhere in LobbyHelloWorld.cs.",
+   "unknown": "Entry/factory/ctor - how the async state machine is created, what initial state it starts in, and whether anything besides the sibling demo machine ever drives it. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Factory/ctor windows plus the demo-chain contract; out of scope for this static exclusion review."
+  },
+  {
+   "id": "U8",
+   "evidence": "The owner class LobbyHelloWorld is in the global namespace (no PWC namespace) with demo-named methods; the queue scope reason names the QA/automation/lobby exclusion. No caller of GetPlayerFromAnonymousLoginAsync is visible in the owner file besides the sibling demo machine (measured in child 020000dd).",
+   "unknown": "Lobby/demo boundary - whether anything in the game besides the demo chain runs this machine, and what happens on scene unload/host destruction. No claim is made that it is a running Unity coroutine (it is async, not a coroutine).",
+   "what_would_resolve_it": "Call-site resolution for GetPlayerFromAnonymousLoginAsync across Assembly-CSharp plus runtime observation; out of scope for this static child."
+  },
+  {
+   "id": "U9",
+   "evidence": "Parent T026 scope: 449 children, 458 events, 1147 closure candidates (inventory context).",
+   "unknown": "Global async/event/coroutine coverage - this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts/contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/020000de.json (local copy batch-20/020000de/census.json)",
+   "sha256": "ffa2658b191b277020b911ba381f47d149afbe4fe67b7d13abae892ae904dc0e",
+   "bytes": 78828,
+   "note": "Census record: status bounded_flow_only, 355 reachable instructions, 67 calls, inspection window 0x20f069c-0x20f0c6c, 1488 bytes. SHA matches the spec exactly; spec 'bytes' 1488 is the inspection byte count (see D2)."
+  },
+  {
+   "file": "out/recon/t026-flow-census/020000de.bin (local copy batch-20/020000de/census.bin)",
+   "sha256": "398d055f85470c4c889f6a0431a84e58363f8cedff5353ec8492955e41812799",
+   "bytes": 1488,
+   "note": "Matches inspection.sha256. Independently re-disassembled with capstone 5.0.7: 372 instructions; all 67 census call sites confirmed with identical targets."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/LobbyHelloWorld.cs (local copy batch-20/020000de/owner.cs)",
+   "sha256": "b2d245fa794e69800cb3280035180a019779e388234456b7c1871ff1ef877f20",
+   "bytes": 2701,
+   "note": "88 lines; same file as children 020000dc/020000dd (shared owner). Machine <GetPlayerFromAnonymousLoginAsync>d__7 lines 38-49; start functions lines 76-86. All method bodies empty in Cpp2IL output."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Queue rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, attempts [], lease null, review null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run (verified in child 020000dc)."
+  },
+  {
+   "file": "batch-20-24/specs_batch-20.json (child 3 of 5 in this worker's assignment)",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing (3 il2cpp files), batch 20. Spec libil2cpp.so '404 on main' claim is OUTDATED (see D1)."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so (in-repo .so, read-only range probes)",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "note": "74,680,624 bytes, commit d59ef7f3. Used read-only: prologues of 0x307bb90, 0x307bdc0, 0x23fe074, 0x1b8884c (probe_*.bin, 128 bytes each). Segment deltas and PLT/GOT findings established in child 020000dc."
+  },
+  {
+   "file": "inputs/t026_flow_census.json (global census, local workspace copy)",
+   "note": "Record for 0x020000de agrees exactly with the per-slot census file (same SHA, 1488 bytes, 355 instructions, bounded_flow_only, capped false)."
+  },
+  {
+   "file": "batch-20/020000dd/result.json (sibling child, same worker, same base)",
+   "note": "Cross-child trigger evidence: named BL at site 0x20ed624 in 020000dd's MoveNext to vaddr 0x20ec990 (LobbyHelloWorld.GetPlayerFromAnonymousLoginAsync, token 0x060007b0) - the start function of THIS machine. Cited with its own provenance; no content copied."
+  },
+  {
+   "file": "pilot-results/020013cf/result.json + notes.md + claim.json",
+   "note": "FORMAT MODEL ONLY: unknowns / provenance / review_gate / external_inputs_absent structure. No content copied; this child has real MoveNext bytes, unlike the pilot null slot."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U2/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U2/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at THIS path - confirmed in child 020000dc; SUPERSEDED: the same file (same SHA) is versioned at il2cpp_in/libil2cpp.so and WAS used read-only in this run (see D1)."
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; local copy exists in workspace inputs/ but was NOT depended on (grep in child 020000dc finds no mention of LobbyHelloWorld or this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a worker verdict awaiting independent review; it does not close the child by itself.",
+  "note": "The queue record for this child has attempts=[], review=null. The reviewer should weigh in particular the bounded-proof wording in scope_exclusion_reviewed and unknowns U1-U4 (unnamed twin functions on the completion/exception paths, PLT stubs, non-decoding target, and the stub block missing from the census reachable set)."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review record; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-20-child-3-of-5"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "transitions": null
+}
