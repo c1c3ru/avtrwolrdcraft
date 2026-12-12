@@ -174,6 +174,13 @@ namespace AvatarWorld.Core.Localization
             ["slots.petremoved"] = new[] { "Pet removido.", "Pet removed.", "Mascota eliminada.", "Hewan peliharaan dihapus." },
             ["slots.remove"] = new[] { "Remover", "Remove", "Eliminar", "Hapus" },
             ["slots.erase.title"] = new[] { "ERASE", "ERASE", "ERASE", "ERASE" },
+            ["car.cat.body"] = new[] { "Pintura", "Paint", "Pintura", "Cat" },
+            ["car.cat.wheels"] = new[] { "Rodas", "Wheels", "Ruedas", "Roda" },
+            ["car.cat.charm"] = new[] { "Amuleto", "Charm", "Amuleto", "Jimat" },
+            ["car.cat.roof"] = new[] { "Teto", "Roof", "Techo", "Atap" },
+            ["car.cat.sticker"] = new[] { "Adesivo", "Sticker", "Pegatina", "Stiker" },
+            ["car.cat.stickerfull"] = new[] { "Adesivo grande", "Full sticker", "Pegatina grande", "Stiker penuh" },
+            ["car.locked"] = new[] { "Item de pacote: nao disponivel offline", "Pack item: not available offline", "Articulo de paquete: no disponible sin conexion", "Item paket: tidak tersedia offline" },
             // tipos de avatar e especies de pet
             ["kind.Adult"] = new[] { "Adulto", "Adult", "Adulto", "Dewasa" },
             ["kind.Toddler"] = new[] { "Criança", "Child", "Niño", "Anak" },

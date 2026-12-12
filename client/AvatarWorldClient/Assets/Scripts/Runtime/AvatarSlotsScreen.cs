@@ -10,7 +10,9 @@ namespace AvatarWorld.Runtime
     /// <summary>
     /// Tela de slots (AvatarMakerLobby do original, prints 16.07.17 e 16.07.35): voltar, abas humano/pet/carro,
     /// slots com silhueta tracejada e lixeira. Cada slot humano mostra o avatar salvo (ou a silhueta para criar) e abre o editor;
-    /// os slots humanos 1-3 criam/editam avatares; pets e veiculos ainda nao existem offline (aviso: sem arte/esqueleto extraidos). O slot de veiculo bloqueado leva a tela de compra da vaga (VehicleSlotPurchaseScreen), nao a loja geral.
+    /// os slots humanos 1-3 criam/editam avatares; o slot de pet abre o PetEditorScreen e, com a vaga de
+    /// veiculo desbloqueada, o CarSlot2 abre o CarEditorScreen (carro CM01; selecao da sessao, ainda nao
+    /// persistida em PlayerState). O slot de veiculo bloqueado leva a tela de compra da vaga (VehicleSlotPurchaseScreen), nao a loja geral.
     /// Posicoes em unidades do canvas 2048x1024 convertidas dos prints (x1,42); arte em Resources/Slots.
     /// O pedestal rosa nao foi extraido: e desenhado em codigo.
     /// </summary>
@@ -186,10 +188,11 @@ namespace AvatarWorld.Runtime
             bool unlocked = VehicleSlotCatalog.IsUnlocked(_state);
             if (unlocked)
             {
-                // Vaga ja comprada (VehicleSlotPurchaseScreen): sem esqueleto de carro extraido ainda, so
-                // mostra a reserva feita; a cor do rotulo acompanha a faixa escolhida (premium = dourado).
+                // Vaga ja comprada (VehicleSlotPurchaseScreen): abre o editor do carro CM01
+                // (CarEditorScreen), agora que o esqueleto/arte do carro foi localizado e extraido
+                // (ver docs/AVATAR_PETS_VEHICLES_PLAN.md, atualizacao 2026-12-11).
                 Button("CarSlot2", _slotsRoot, Art("Slots/empty_vehicle"), new Vector2(0.5f, 0.5f), new Vector2(SlotSpacing + 90f, 20f), new Vector2(519f, 217f),
-                    () => { UiSound.PlayClick(); ShowToast(Loc.Get("slots.reserved.toast")); });
+                    OpenCarEditor);
                 var ownedLabel = NewText("CarSlot2Label", _slotsRoot, 40,
                     VehicleSlotCatalog.IsPremium(_state) ? new Color(0.72f, 0.52f, 0.1f) : new Color(0.45f, 0.2f, 0.6f));
                 Place(ownedLabel.rectTransform, new Vector2(SlotSpacing + 90f, -120f), new Vector2(520f, 60f));
@@ -247,6 +250,27 @@ namespace AvatarWorld.Runtime
             _editorHost = new GameObject("PetEditorSession");
             _editorHost.transform.SetParent(transform, false);
             _editorHost.AddComponent<PetEditorScreen>().Begin(_saves, _state, slot, CloseEditor);
+        }
+
+        // ---------- editor do carro (CarSlot2 desbloqueado) ----------
+
+        void OpenCarEditor()
+        {
+            if (_editorHost != null) return;
+            UiSound.PlayClick();
+            SetVisible(false);
+            ClearAvatarHosts();
+            _editorHost = new GameObject("CarEditorSession");
+            _editorHost.transform.SetParent(transform, false);
+            _editorHost.AddComponent<CarEditorScreen>().Begin(CloseCarEditor);
+        }
+
+        void CloseCarEditor()
+        {
+            if (_editorHost != null) Destroy(_editorHost);
+            _editorHost = null;
+            SetVisible(true);
+            SelectTab(Tab);
         }
 
         // ---------- editor do avatar (slot 1) ----------
