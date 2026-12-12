@@ -132,8 +132,14 @@ namespace AvatarWorld.Runtime
             foreach (var kv in _tabButtons) kv.Value.color = kv.Key == category ? new Color(0.9f, 0.6f, 0.75f) : new Color(0.98f, 0.9f, 0.93f);
             foreach (Transform child in _grid) Destroy(child.gameObject);
 
-            var noneCell = BuildCell("(nenhum)", null, false);
-            noneCell.GetComponent<Button>().onClick.AddListener(() => Apply(category, ""));
+            // "Nenhum" so para categorias opcionais no original (comecam sem nada selecionado); rodas
+            // e pintura sempre mostram algo, entao nao oferecem a opcao de remover.
+            bool optional = CarMakerCatalog.DefaultSelection.TryGetValue(category, out var def) && string.IsNullOrEmpty(def);
+            if (optional)
+            {
+                var noneCell = BuildCell("(nenhum)", null, false);
+                noneCell.GetComponent<Button>().onClick.AddListener(() => Apply(category, ""));
+            }
             foreach (var item in CarMakerCatalog.ItemsFor(category))
             {
                 var tex = Resources.Load<Texture2D>("CarsMaker/sprites/" + item.sprite);

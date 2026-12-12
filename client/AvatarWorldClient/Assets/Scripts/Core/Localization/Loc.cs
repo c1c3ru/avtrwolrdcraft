@@ -178,7 +178,6 @@ namespace AvatarWorld.Core.Localization
             ["vehicle.unlocked"] = new[] { "Vaga de veículo desbloqueada!", "Vehicle slot unlocked!", "¡Plaza de vehículo desbloqueada!", "Slot kendaraan terbuka!" },
             // ---- Slots de avatar ----
             ["slots.novehicles"] = new[] { "Veículos ainda não estão disponíveis.", "Vehicles are not available yet.", "Los vehículos aún no están disponibles.", "Kendaraan belum tersedia." },
-            ["slots.reserved.toast"] = new[] { "Vaga reservada. Veículos ainda não estão disponíveis.", "Slot reserved. Vehicles are not available yet.", "Plaza reservada. Los vehículos aún no están disponibles.", "Slot dipesan. Kendaraan belum tersedia." },
             ["slots.reserved.premium"] = new[] { "Vaga premium reservada", "Premium slot reserved", "Plaza premium reservada", "Slot premium dipesan" },
             ["slots.reserved"] = new[] { "Vaga reservada", "Slot reserved", "Plaza reservada", "Slot dipesan" },
             ["slots.unlock"] = new[] { "Toque para desbloquear", "Tap to unlock", "Toca para desbloquear", "Ketuk untuk membuka" },
