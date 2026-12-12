@@ -309,22 +309,21 @@ namespace AvatarWorld.Runtime
 
         /// <summary>Esqueleto e skin prontos (Start concluiu); o editor visual espera isto antes de gerar miniaturas.</summary>
         /// <summary>
-        /// Renderiza uma aparencia qualquer (NPC) numa textura transparente e devolve um sprite com o pivo nos pes. Troca a
-        /// aparencia do avatar so durante a captura (mesmo quadro) e a restaura. Os ids do look nao precisam estar nas listas do
+        /// Renderiza uma aparencia qualquer (NPC) numa textura transparente e devolve um sprite com o pivo nos pes. Monta temporariamente a
+        /// skin do NPC sem gravar no estado do jogador e restaura a skin depois. Os ids do look nao precisam estar nas listas do
         /// editor, so no manifesto; "none" ou ids desconhecidos simplesmente nao desenham peca.
         /// </summary>
         public Sprite CaptureLook(AvatarAppearance look, int size = 256)
         {
             if (!IsReady || look == null) return null; // o look precisa ser do mesmo kind deste esqueleto (InteriorRuntime escolhe o capturador)
             var t = _skeletonAnimation.transform;
-            var backup = Appearance.Clone();
             var position = t.position; var scale = t.localScale; float facing = _skeletonAnimation.Skeleton.ScaleX;
             var spot = new Vector3(0f, 500f, 0f);
+            var previousTarget = RenderTexture.active;
             RenderTexture rt = null; GameObject camGo = null; Texture2D tex = null;
             try
             {
-                CopyAppearance(look, Appearance);
-                RebuildSkin();
+                RebuildSkin(look);
                 t.position = spot; t.localScale = Vector3.one; _skeletonAnimation.Skeleton.ScaleX = 1f;
                 RefreshMesh();
                 var mr = t.GetComponent<MeshRenderer>();
@@ -347,25 +346,13 @@ namespace AvatarWorld.Runtime
             }
             finally
             {
-                RenderTexture.active = null;
+                RenderTexture.active = previousTarget;
                 if (camGo != null) Destroy(camGo);
                 if (rt != null) { rt.Release(); Destroy(rt); }
-                CopyAppearance(backup, Appearance);
-                RebuildSkin();
                 t.position = position; t.localScale = scale; _skeletonAnimation.Skeleton.ScaleX = facing;
+                RebuildSkin();
                 RefreshMesh();
             }
-        }
-
-        // Copia todos os campos sem validar contra o catalogo (NPCs usam itens fora das listas do editor).
-        static void CopyAppearance(AvatarAppearance from, AvatarAppearance to)
-        {
-            to.HairId = from.HairId; to.ShirtId = from.ShirtId; to.BottomId = from.BottomId; to.ShoesId = from.ShoesId;
-            to.AccessoryId = from.AccessoryId; to.MouthId = from.MouthId; to.EyebrowsId = from.EyebrowsId;
-            to.HairBackId = from.HairBackId; to.HatId = from.HatId; to.JacketId = from.JacketId;
-            to.OnepieceId = from.OnepieceId; to.LegsId = from.LegsId; to.BackAId = from.BackAId; to.FaceCheeksId = from.FaceCheeksId;
-            to.SkinIndex = from.SkinIndex; to.EyesIndex = from.EyesIndex;
-            to.ItemColors = from.Clone().ItemColors;
         }
 
         /// <summary>Avatar embutido (mundo/interior): toca uma animacao do esqueleto se ela existir.</summary>
@@ -539,13 +526,15 @@ namespace AvatarWorld.Runtime
             }
         }
 
-        void RebuildSkin()
+        void RebuildSkin() => RebuildSkin(Appearance);
+
+        void RebuildSkin(AvatarAppearance appearance)
         {
             var skin = new Skin("avatar-runtime-composite");
             var tints = new Dictionary<Attachment, Color>();
             // Paletas oficiais (AWSpineColorsList): pele = DisplayColor na base e Colors nas sombras; olhos = Colors[0]/[1].
-            var skinEntry = _palettes.skin[Mathf.Clamp(Appearance.SkinIndex, 0, _palettes.skin.Count - 1)];
-            var eyeEntry = _palettes.eyes[Mathf.Clamp(Appearance.EyesIndex, 0, _palettes.eyes.Count - 1)];
+            var skinEntry = _palettes.skin[Mathf.Clamp(appearance.SkinIndex, 0, _palettes.skin.Count - 1)];
+            var eyeEntry = _palettes.eyes[Mathf.Clamp(appearance.EyesIndex, 0, _palettes.eyes.Count - 1)];
             var skinBase = ToColor(skinEntry.display);
             var skinShadow = ToColor(skinEntry.colors[0].c);
             var earShadow = ToColor(skinEntry.colors[skinEntry.colors.Count > 1 ? 1 : 0].c);
@@ -571,11 +560,12 @@ namespace AvatarWorld.Runtime
 
             foreach (var category in _categories)
             {
-                if (!_itemsById.TryGetValue(Appearance.Get(category.key), out var item)) continue; // item embutido (boca padrao)
+                var id = appearance.Get(category.key);
+                if (string.IsNullOrEmpty(id) || !_itemsById.TryGetValue(id, out var item)) continue; // item embutido (boca padrao)
                 // Itens _color: adulto = tinta Multiply na paleta General (ColoringConfigs Single/Multiply);
                 // crianca/bebe = Overlay (ColoringConfigs Single/Overlay), assado na textura da pagina.
                 bool colored = AvatarCatalog.IsColorItem(item.id);
-                var chosen = colored ? GeneralColor(Appearance.GetItemColor(AvatarCatalog.ColorKey(category.key))) : Color.white;
+                var chosen = colored ? GeneralColor(appearance.GetItemColor(AvatarCatalog.ColorKey(category.key))) : Color.white;
                 // Segunda textura "_ST" (T034) nao recebe tinta: com ela, a cor do adulto tambem e assada na pagina
                 // (Multiply) e o slot fica branco, como no shader original (lerp(tingida, second, second.a)).
                 bool hasSecond = item.pieces.Exists(p => !string.IsNullOrEmpty(p.second));
@@ -586,15 +576,21 @@ namespace AvatarWorld.Runtime
                     AddSkin(_skeletonData, skin, tints, SkinOf(piece), tint);
             }
 
-            if (Appearance.Extras != null)
-                foreach (var extra in Appearance.Extras)
+            var extraSkins = new List<string>();
+            if (appearance.Extras != null)
+                foreach (var extra in appearance.Extras)
                 {
                     if (extra == null || string.IsNullOrEmpty(extra.Id) || !_itemsById.TryGetValue(extra.Id, out var item)) continue; // um extra ruim nao derruba o NPC
                     var tint = extra.Tint != null && extra.Tint.Length >= 3 ? new Color(extra.Tint[0], extra.Tint[1], extra.Tint[2], 1f) : Color.white;
                     bool extraSecond = item.pieces.Exists(p => !string.IsNullOrEmpty(p.second));
                     LoadItemTextures(item, extraSecond ? PageTint.Multiply : PageTint.None, tint);
                     if (extraSecond) tint = Color.white;
-                    foreach (var piece in item.pieces) AddSkin(_skeletonData, skin, tints, SkinOf(piece), tint);
+                    foreach (var piece in item.pieces)
+                    {
+                        var name = SkinOf(piece);
+                        AddSkin(_skeletonData, skin, tints, name, tint);
+                        extraSkins.Add(name);
+                    }
                 }
 
             _skeletonAnimation.skeleton.SetSkin(skin);
@@ -602,7 +598,7 @@ namespace AvatarWorld.Runtime
             // Boca: embutida no esqueleto por padrao; um item do SUT traz o proprio anexo "Mouths" (skin Templates/Mouth_N).
             // Crianca/bebe: todas as bocas sao itens do esqueleto (anexos ligados pelo laco abaixo).
             if (_kind == AvatarKind.Adult)
-                _skeletonAnimation.skeleton.SetAttachment("Mouths", AvatarCatalog.IsBuiltIn(Appearance.MouthId) ? "Body_Outline/Mouth_Regular" : "Mouths");
+                _skeletonAnimation.skeleton.SetAttachment("Mouths", AvatarCatalog.IsBuiltIn(appearance.MouthId) ? "Body_Outline/Mouth_Regular" : "Mouths");
             if (_kind != AvatarKind.Adult && _itemsById.TryGetValue(BodyItemId, out var bodyPlaced))
                 foreach (var piece in bodyPlaced.pieces)
                     ShowSkinAttachments(SkinOf(piece), false);
@@ -610,10 +606,13 @@ namespace AvatarWorld.Runtime
             // Nao forca nomes fixos: itens podem ter so um lado, e SetAttachment lancaria excecao (pele ficaria sem tinta).
             foreach (var category in _categories)
             {
-                if (AvatarCatalog.IsBuiltIn(Appearance.Get(category.key)) || !_itemsById.TryGetValue(Appearance.Get(category.key), out var placed)) continue;
+                var id = appearance.Get(category.key);
+                if (string.IsNullOrEmpty(id) || AvatarCatalog.IsBuiltIn(id) || !_itemsById.TryGetValue(id, out var placed)) continue;
                 foreach (var piece in placed.pieces)
                     ShowSkinAttachments(SkinOf(piece), _kind != AvatarKind.Adult);
             }
+            // Extras podem ocupar slots vazios, sem substituir os itens da aparência base.
+            foreach (var name in extraSkins) ShowSkinAttachments(name, false);
             foreach (var slot in _skeletonAnimation.skeleton.Slots)
                 if (slot.Attachment != null && tints.TryGetValue(slot.Attachment, out var color))
                 { slot.R = color.r; slot.G = color.g; slot.B = color.b; }
