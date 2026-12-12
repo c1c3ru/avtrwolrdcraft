@@ -29,6 +29,15 @@ namespace AvatarWorld.Core.Economy
         public AvatarAppearance Appearance;
     }
 
+    /// <summary>Uma categoria do carro-maker (CM01) e o item escolhido; "" = nenhum (categoria opcional).
+    /// Lista em vez de Dictionary porque JsonUtility nao desserializa Dictionary - ver CarMakerState.</summary>
+    [Serializable]
+    public sealed class CarPartSelection
+    {
+        public string Category;
+        public string ItemId;
+    }
+
     /// <summary>
     /// Estado persistente do jogador. Usa so campos publicos, listas e tipos simples
     /// para ser serializavel com JsonUtility pela camada Unity (este assembly nao depende da engine).
@@ -159,6 +168,33 @@ namespace AvatarWorld.Core.Economy
             var seen = new HashSet<int>();
             Pets.RemoveAll(p => p == null || p.Pet == null || p.Slot < 0 || p.Slot >= PetSlotCount || !seen.Add(p.Slot));
             foreach (var p in Pets) p.Pet.SanitizeInPlace();
+        }
+
+        /// <summary>Selecao do carro-maker (CM01): uma entrada por categoria escolhida. Saves antigos
+        /// sem o campo comecam vazios, e CarMakerState.FromPlayerState cai nos padroes do carro em
+        /// repouso (ver CarMakerState) - nenhuma migracao necessaria.</summary>
+        public List<CarPartSelection> CarSelection = new List<CarPartSelection>();
+
+        public string GetCarSelection(string category)
+        {
+            foreach (var s in CarSelection) if (s != null && s.Category == category) return s.ItemId;
+            return "";
+        }
+
+        /// <summary>Grava (ou troca) a escolha da categoria; itemId null ou vazio vira "" (nenhum).</summary>
+        public void SetCarSelection(string category, string itemId)
+        {
+            if (string.IsNullOrEmpty(category)) return;
+            CarSelection.RemoveAll(s => s == null || s.Category == category);
+            CarSelection.Add(new CarPartSelection { Category = category, ItemId = itemId ?? "" });
+        }
+
+        /// <summary>Corrige save invalido: entradas nulas, sem categoria ou com categoria duplicada.</summary>
+        public void SanitizeCarSelection()
+        {
+            if (CarSelection == null) { CarSelection = new List<CarPartSelection>(); return; }
+            var seen = new HashSet<string>();
+            CarSelection.RemoveAll(s => s == null || string.IsNullOrEmpty(s.Category) || !seen.Add(s.Category));
         }
 
         SavedAvatar FindOther(int slot)

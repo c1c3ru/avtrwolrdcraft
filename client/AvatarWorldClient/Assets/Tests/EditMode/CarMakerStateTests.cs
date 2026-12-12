@@ -50,5 +50,36 @@ namespace AvatarWorld.Core.Tests
             var car = new CarMakerState();
             Assert.AreEqual("", car.Get("not_a_real_category"));
         }
+
+        [Test]
+        public void SaveToThenFromPlayerStateRoundTripsTheSelection()
+        {
+            var car = new CarMakerState();
+            car.Select("hub_caps", "hub_caps_04");
+            car.Select("car_charm", "car_charm_02");
+            var state = PlayerState.CreateNew(0);
+
+            car.SaveTo(state);
+            var reloaded = CarMakerState.FromPlayerState(state);
+
+            Assert.AreEqual("hub_caps_04", reloaded.Get("hub_caps"));
+            Assert.AreEqual("car_charm_02", reloaded.Get("car_charm"));
+        }
+
+        [Test]
+        public void FromPlayerStateOnAnOldSaveWithoutTheFieldFallsBackToTheDefaults()
+        {
+            var state = PlayerState.CreateNew(0); // CarSelection vazio, como um save anterior a este recurso
+            var car = CarMakerState.FromPlayerState(state);
+            Assert.AreEqual("hub_caps_01", car.Get("hub_caps"));
+            Assert.AreEqual("", car.Get("car_charm"));
+        }
+
+        [Test]
+        public void FromPlayerStateAcceptsANullPlayerStateAsEmpty()
+        {
+            var car = CarMakerState.FromPlayerState(null);
+            Assert.AreEqual("hub_caps_01", car.Get("hub_caps"));
+        }
     }
 }

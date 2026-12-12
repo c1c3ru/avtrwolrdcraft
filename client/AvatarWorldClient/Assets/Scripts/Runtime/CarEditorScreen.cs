@@ -14,8 +14,9 @@ namespace AvatarWorld.Runtime
     /// atualizacao 2026-12-11). So as 6 categorias do jogador: pintura, rodas, amuleto, teto, adesivo e
     /// adesivo grande; banco fica fixo no padrao (sem tela propria ainda). Itens com sufixo de pacote
     /// (_p232/_p235/_p246) aparecem com cadeado e nao sao aplicaveis aqui - ver NOT_REPRODUCED.md:
-    /// posse de pacote nao e simulada, so a marcacao visual. Nao persiste em PlayerState ainda: a
-    /// selecao e so da sessao, perdida ao fechar (confirmar so sai da tela).
+    /// posse de pacote nao e simulada, so a marcacao visual. Edita uma copia (_working) que só é
+    /// gravada em PlayerState.CarSelection e no SaveStore ao confirmar; Voltar descarta (mesmo padrao
+    /// de PetEditorScreen/AvatarEditorScreen).
     /// </summary>
     public sealed class CarEditorScreen : MonoBehaviour
     {
@@ -27,24 +28,31 @@ namespace AvatarWorld.Runtime
         const float TabHeight = 110f, CellSize = 180f;
         static readonly Vector3 CarCenter = new Vector3(1.2f, 2.3f, 0f);
 
+        SaveStore _saves;
+        PlayerState _playerState;
         Action _onClose;
         Camera _camera;
         Canvas _frontCanvas;
         CarGpuRuntime _car;
-        CarMakerState _state;
+        CarMakerState _working;
         RectTransform _grid;
         Text _toast;
         float _toastUntil;
+        bool _closing;
         Font _font;
         string _category = "hub_caps";
         readonly Dictionary<string, Sprite> _art = new Dictionary<string, Sprite>();
         readonly Dictionary<string, Image> _tabButtons = new Dictionary<string, Image>();
 
-        public void Begin(Action onClose)
+        public bool Saved { get; private set; }
+
+        public void Begin(SaveStore saves, PlayerState state, Action onClose)
         {
+            _saves = saves ?? throw new ArgumentNullException(nameof(saves));
+            _playerState = state ?? throw new ArgumentNullException(nameof(state));
             _onClose = onClose;
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _state = new CarMakerState();
+            _working = CarMakerState.FromPlayerState(_playerState);
             UiSceneBuilder.EnsureEventSystem();
 
             _camera = new GameObject("CarEditorCamera", typeof(Camera)).GetComponent<Camera>();
@@ -59,7 +67,7 @@ namespace AvatarWorld.Runtime
             var carHost = new GameObject("Carro em edicao");
             carHost.transform.SetParent(transform, false);
             _car = carHost.AddComponent<CarGpuRuntime>();
-            _car.Configure(_state, Vector3.zero, 1f);
+            _car.Configure(_working, Vector3.zero, 1f);
 
             _frontCanvas = NewCanvas();
             BuildFront();
@@ -83,8 +91,8 @@ namespace AvatarWorld.Runtime
 
         void BuildFront()
         {
-            Button("BackButton", _frontCanvas.transform, Art("Slots/back"), new Vector2(0, 1), new Vector2(92.5f, -91f), new Vector2(146f, 143f), Close);
-            Button("DoneButton", _frontCanvas.transform, Art("AvatarMaker/done"), new Vector2(0, 0), new Vector2(95f, 94f), new Vector2(151f, 149f), Close);
+            Button("BackButton", _frontCanvas.transform, Art("Slots/back"), new Vector2(0, 1), new Vector2(92.5f, -91f), new Vector2(146f, 143f), Back);
+            Button("DoneButton", _frontCanvas.transform, Art("AvatarMaker/done"), new Vector2(0, 0), new Vector2(95f, 94f), new Vector2(151f, 149f), Done);
 
             var panel = NewImage("Panel", _frontCanvas.transform, null, new Color(0.995f, 0.94f, 0.96f));
             var pr = panel.rectTransform;
@@ -134,8 +142,7 @@ namespace AvatarWorld.Runtime
 
             // "Nenhum" so para categorias opcionais no original (comecam sem nada selecionado); rodas
             // e pintura sempre mostram algo, entao nao oferecem a opcao de remover.
-            bool optional = CarMakerCatalog.DefaultSelection.TryGetValue(category, out var def) && string.IsNullOrEmpty(def);
-            if (optional)
+            if (CarMakerState.OptionalCategories.Contains(category))
             {
                 var noneCell = BuildCell("(nenhum)", null, false);
                 noneCell.GetComponent<Button>().onClick.AddListener(() => Apply(category, ""));
@@ -179,8 +186,8 @@ namespace AvatarWorld.Runtime
         void Apply(string category, string itemId)
         {
             UiSound.PlayClick();
-            _state.Select(category, itemId);
-            _car.Apply(_state);
+            _working.Select(category, itemId);
+            _car.Apply(_working);
         }
 
         void ShowToast(string message)
@@ -193,10 +200,34 @@ namespace AvatarWorld.Runtime
             if (_toast != null && _toast.enabled && Time.unscaledTime > _toastUntil) _toast.enabled = false;
         }
 
+        void Done()
+        {
+            if (_closing) return;
+            UiSound.PlayClick();
+            _working.SaveTo(_playerState);
+            try { _saves.Save(_playerState); }
+            catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException)
+            {
+                ShowToast(Loc.Get("car.savefail"));
+                return;
+            }
+            Saved = true;
+            Close();
+        }
+
+        void Back()
+        {
+            if (_closing) return;
+            UiSound.PlayClick();
+            Close(); // descarta _working: PlayerState so e tocado em Done
+        }
+
         void Close()
         {
-            UiSound.PlayClick();
-            _onClose?.Invoke();
+            _closing = true;
+            var close = _onClose;
+            _onClose = null;
+            close?.Invoke();
         }
 
         // ---------- helpers ----------

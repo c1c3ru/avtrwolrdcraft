@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace AvatarWorld.Core.Economy
+namespace AvatarWorld.Runtime
 {
     /// <summary>
     /// Carrega Resources/CarsMaker/catalog.json (gerado por tools/export_carmaker_sprites.py a partir do
@@ -12,6 +12,8 @@ namespace AvatarWorld.Core.Economy
     /// car_charm, roof_elements, sticker_f, sticker_full, seat_*). Itens com sufixo _p232/_p235/_p246 vem
     /// de pacote DLC (Jeep/RV/Family Car) e ficam marcados "locked" (ver NOT_REPRODUCED.md: posse de
     /// pacote nao e simulada aqui, so a marcacao visual do cadeado que a evidencia de video mostra).
+    /// Em Runtime (nao em Core) porque depende de Resources/JsonUtility - AvatarWorld.Core tem
+    /// noEngineReferences; a selecao padrao em si (sem UnityEngine) mora em Core.Economy.CarMakerState.
     /// </summary>
     public static class CarMakerCatalog
     {
@@ -54,26 +56,6 @@ namespace AvatarWorld.Core.Economy
             public List<Category> categories;
             public List<SpriteInfo> sprites;
         }
-
-        // Selecao do CM01 em repouso (o estado que o jogo mostra sem nenhuma escolha do jogador):
-        // hub_caps/body_base/seat_* sempre tem algo visivel; car_charm/roof_elements/sticker_* comecam
-        // "" (nenhum) porque os respectivos nos da carroceria ficam inativos por padrao. seat_* nao tem
-        // tela propria ainda (CarEditorScreen expoe so as 6 categorias do jogador: pintura, rodas,
-        // amuleto, teto, adesivo e adesivo grande) mas o CarGpuRuntime ja sabe trocar qualquer uma.
-        public static readonly IReadOnlyDictionary<string, string> DefaultSelection = new Dictionary<string, string>
-        {
-            { "body_base", "body_base_01" },
-            { "hub_caps", "hub_caps_01" },
-            { "car_charm", "" },
-            { "roof_elements", "" },
-            { "sticker_f", "" },
-            { "sticker_full", "" },
-            { "seat_base", "seat_base_01" },
-            { "seat_center", "seat_center_01" },
-            { "seat_headrest", "seat_headrest_01" },
-            { "seat_handle_f", "seat_handle_f_01" },
-            { "seat_handle_b", "seat_handle_b_01" },
-        };
 
         static CatalogFile _file;
         static Dictionary<string, SpriteInfo> _spriteInfoByName;

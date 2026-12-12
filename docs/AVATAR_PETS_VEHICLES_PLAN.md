@@ -92,19 +92,24 @@ PR #195 (branch `worktree-gameplay-evidence-basquete-erase`):
   apagado, porta-malas fechado - 59 nós com posição/ordem de desenho corretas) + as categorias
   trocáveis (`hub_caps`, `car_charm`, `roof_elements`, `sticker_f`, `sticker_full`, `seat_*`,
   `body_base`) para `Resources/CarsMaker/` com `catalog.json`.
-- `Core/Economy/CarMakerCatalog.cs` + `CarMakerState.cs` (seleção pura, testada) +
-  `CarGpuRuntime.cs` (desenha a carroceria) + `CarEditorScreen.cs` (preview ao vivo + 6 abas:
-  pintura/rodas/amuleto/teto/adesivo/adesivo grande, com miniaturas reais; itens de pacote DLC
-  `_p232/_p235/_p246` aparecem com cadeado, como no vídeo 3 da evidência, e não são aplicáveis -
-  posse de pacote não é simulada, ver `NOT_REPRODUCED.md`).
+- `Core/Economy/CarMakerState.cs` (seleção pura, testada; depende só de `PlayerState`, sem
+  UnityEngine - `Core` tem `noEngineReferences`) + `Runtime/CarMakerCatalog.cs` (carrega
+  `Resources/CarsMaker/catalog.json` via `JsonUtility`) + `CarGpuRuntime.cs` (desenha a carroceria)
+  + `CarEditorScreen.cs` (preview ao vivo + 6 abas: pintura/rodas/amuleto/teto/adesivo/adesivo
+  grande, com miniaturas reais; itens de pacote DLC `_p232/_p235/_p246` aparecem com cadeado, como
+  no vídeo 3 da evidência, e não são aplicáveis - posse de pacote não é simulada, ver
+  `NOT_REPRODUCED.md`).
 - `AvatarSlotsScreen.cs`: o slot de veículo desbloqueado (CarSlot2) agora abre esse editor.
+- **Atualização 2026-12-12**: persistência em `PlayerState.CarSelection`/`SaveStore` implementada
+  (`CarMakerState.FromPlayerState`/`SaveTo`, mesmo padrão de `PetEditorScreen`: edita uma cópia,
+  Concluir grava e salva em disco, Voltar descarta). Save antigo sem o campo cai nos padrões do
+  carro em repouso - compatível sem migração.
 
-Pendente: persistir a seleção em `PlayerState`/`SaveStore` (hoje é só da sessão, perdida ao
-fechar); carrocerias CM02-04 (só CM01 foi extraída/mapeada); tela própria para os bancos
+Pendente: carrocerias CM02-04 (só CM01 foi extraída/mapeada); tela própria para os bancos
 (`seat_*` fica fixo no padrão desta rodada).
 
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
-3. Veículos: editor do carro CM01 implementado (ver fechamento acima); persistência e as outras
+3. Veículos: editor do carro CM01 implementado com persistência (ver fechamento acima); as outras
    carrocerias ficam para uma próxima rodada.

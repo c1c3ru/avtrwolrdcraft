@@ -262,7 +262,7 @@ namespace AvatarWorld.Runtime
             ClearAvatarHosts();
             _editorHost = new GameObject("CarEditorSession");
             _editorHost.transform.SetParent(transform, false);
-            _editorHost.AddComponent<CarEditorScreen>().Begin(CloseCarEditor);
+            _editorHost.AddComponent<CarEditorScreen>().Begin(_saves, _state, CloseCarEditor);
         }
 
         void CloseCarEditor()
