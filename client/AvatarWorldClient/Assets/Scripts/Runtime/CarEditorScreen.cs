@@ -12,11 +12,13 @@ namespace AvatarWorld.Runtime
     /// DLC): preview ao vivo a esquerda (CarGpuRuntime) e, a direita, abas de categoria + grade de
     /// miniaturas com a arte real extraida de resources.assets (ver docs/AVATAR_PETS_VEHICLES_PLAN.md,
     /// atualizacao 2026-12-11). So as 6 categorias do jogador: pintura, rodas, amuleto, teto, adesivo e
-    /// adesivo grande; banco fica fixo no padrao (sem tela propria ainda). Itens com sufixo de pacote
-    /// (_p232/_p235/_p246) aparecem com cadeado e nao sao aplicaveis aqui - ver NOT_REPRODUCED.md:
-    /// posse de pacote nao e simulada, so a marcacao visual. Edita uma copia (_working) que só é
-    /// gravada em PlayerState.CarSelection e no SaveStore ao confirmar; Voltar descarta (mesmo padrao
-    /// de PetEditorScreen/AvatarEditorScreen).
+    /// adesivo grande; banco fica fixo no padrao (sem tela propria ainda). 4 carrocerias (CM01-CM04)
+    /// trocaveis por uma faixa de icones (so CM01 tem icone proprio extraido - as demais usam o icone
+    /// generico "UI_Icon_Car_Preview" com o numero sobreposto, ver tools/export_carmaker_sprites.py).
+    /// Itens com sufixo de pacote (_p232/_p235/_p246) aparecem com cadeado e nao sao aplicaveis aqui -
+    /// ver NOT_REPRODUCED.md: posse de pacote nao e simulada, so a marcacao visual. Edita uma copia
+    /// (_working) que só é gravada em PlayerState.CarSelection e no SaveStore ao confirmar; Voltar
+    /// descarta (mesmo padrao de PetEditorScreen/AvatarEditorScreen).
     /// </summary>
     public sealed class CarEditorScreen : MonoBehaviour
     {
@@ -27,6 +29,7 @@ namespace AvatarWorld.Runtime
         };
         const float TabHeight = 110f, CellSize = 180f;
         static readonly Vector3 CarCenter = new Vector3(1.2f, 2.3f, 0f);
+        static readonly Color BreedOn = new Color(0.9f, 0.6f, 0.75f), BreedOff = Color.white;
 
         SaveStore _saves;
         PlayerState _playerState;
@@ -43,6 +46,7 @@ namespace AvatarWorld.Runtime
         string _category = "hub_caps";
         readonly Dictionary<string, Sprite> _art = new Dictionary<string, Sprite>();
         readonly Dictionary<string, Image> _tabButtons = new Dictionary<string, Image>();
+        readonly Dictionary<string, Image> _breedButtons = new Dictionary<string, Image>();
 
         public bool Saved { get; private set; }
 
@@ -93,6 +97,7 @@ namespace AvatarWorld.Runtime
         {
             Button("BackButton", _frontCanvas.transform, Art("Slots/back"), new Vector2(0, 1), new Vector2(92.5f, -91f), new Vector2(146f, 143f), Back);
             Button("DoneButton", _frontCanvas.transform, Art("AvatarMaker/done"), new Vector2(0, 0), new Vector2(95f, 94f), new Vector2(151f, 149f), Done);
+            BuildBreedSwitcher();
 
             var panel = NewImage("Panel", _frontCanvas.transform, null, new Color(0.995f, 0.94f, 0.96f));
             var pr = panel.rectTransform;
@@ -132,6 +137,40 @@ namespace AvatarWorld.Runtime
             _toast = NewText("Toast", _frontCanvas.transform, 46, Color.white);
             Place(_toast.rectTransform, new Vector2(0.5f, 0.08f), Vector2.zero, new Vector2(1400f, 90f));
             _toast.enabled = false;
+        }
+
+        void BuildBreedSwitcher()
+        {
+            var breeds = CarMakerState.Breeds;
+            for (int i = 0; i < breeds.Count; i++)
+            {
+                string breed = breeds[i];
+                var sprite = Art(breed == "cm01" ? "CarsMaker/sprites/CM01" : "CarsMaker/sprites/UI_Icon_Car_Preview");
+                var btn = Button("Breed_" + breed, _frontCanvas.transform, sprite, new Vector2(0, 1),
+                    new Vector2(260f + i * 150f, -75f), new Vector2(130f, 130f), () => SelectBreed(breed));
+                _breedButtons[breed] = btn;
+                if (breed != "cm01") // sem icone proprio extraido - numero sobreposto no icone generico
+                {
+                    var label = NewText("Breed_" + breed + "_Label", btn.transform, 48, Color.white);
+                    Stretch(label.rectTransform);
+                    label.text = (i + 1).ToString();
+                }
+            }
+            HighlightBreed(_working.Breed);
+        }
+
+        void SelectBreed(string breed)
+        {
+            if (_working.Breed == breed) return;
+            UiSound.PlayClick();
+            _working.SelectBreed(breed);
+            _car.Configure(_working, Vector3.zero, 1f);
+            HighlightBreed(breed);
+        }
+
+        void HighlightBreed(string breed)
+        {
+            foreach (var kv in _breedButtons) kv.Value.color = kv.Key == breed ? BreedOn : BreedOff;
         }
 
         void SelectCategory(string category)

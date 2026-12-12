@@ -5,12 +5,14 @@ using UnityEngine;
 namespace AvatarWorld.Runtime
 {
     /// <summary>
-    /// Desenha o carro CM01 em repouso (porta fechada, farol apagado, porta-malas fechado) a partir de
-    /// Resources/CarsMaker/catalog.json: um SpriteRenderer por no da carroceria (posicao/ordem extraidas
-    /// do original, ver tools/export_carmaker_sprites.py). Pecas fixas (porta, vidro, parachoque, etc.)
-    /// nunca trocam; as editaveis (hub_caps, car_charm, roof_elements, sticker_f, sticker_full, seat_*)
-    /// trocam de sprite, ou ficam escondidas (selecao ""), conforme o CarMakerState. Doors/lights/porta-
-    /// malas abertos sao estado de interacao da cena, nao de customizacao - nao reproduzidos aqui.
+    /// Desenha a carroceria (CM01-CM04, conforme CarMakerState.Breed) em repouso (porta fechada, farol
+    /// apagado, porta-malas fechado) a partir de Resources/CarsMaker/catalog.json: um SpriteRenderer
+    /// por no da carroceria (posicao/ordem extraidas do original, ver tools/export_carmaker_sprites.py).
+    /// Pecas fixas (porta, vidro, parachoque, etc.) nunca trocam; as editaveis (hub_caps, car_charm,
+    /// roof_elements, sticker_f, sticker_full, seat_*) trocam de sprite, ou ficam escondidas (selecao
+    /// ""), conforme o CarMakerState. Mudar de carroceria exige Configure de novo (a arvore toda troca),
+    /// nao so Apply. Doors/lights/porta-malas abertos sao estado de interacao da cena, nao de
+    /// customizacao - nao reproduzidos aqui.
     /// </summary>
     public sealed class CarGpuRuntime : MonoBehaviour
     {
@@ -21,7 +23,7 @@ namespace AvatarWorld.Runtime
         {
             foreach (Transform child in transform) Destroy(child.gameObject);
             _editable.Clear();
-            foreach (var node in CarMakerCatalog.Shell)
+            foreach (var node in CarMakerCatalog.ShellFor(state.Breed))
             {
                 var go = new GameObject(node.path);
                 go.transform.SetParent(transform, false);

@@ -16,8 +16,12 @@ namespace AvatarWorld.Core.Economy
         // "" (nenhum) porque os respectivos nos da carroceria ficam inativos por padrao. seat_* nao tem
         // tela propria ainda (CarEditorScreen expoe so as 6 categorias do jogador: pintura, rodas,
         // amuleto, teto, adesivo e adesivo grande) mas o CarGpuRuntime ja sabe trocar qualquer uma.
+        /// <summary>As 4 carrocerias do carro-maker; CM01 e a padrao (primeira do catalogo original).</summary>
+        public static readonly IReadOnlyList<string> Breeds = new[] { "cm01", "cm02", "cm03", "cm04" };
+
         static readonly IReadOnlyDictionary<string, string> DefaultSelection = new Dictionary<string, string>
         {
+            { "breed", "cm01" },
             { "body_base", "body_base_01" },
             { "hub_caps", "hub_caps_01" },
             { "car_charm", "" },
@@ -39,6 +43,12 @@ namespace AvatarWorld.Core.Economy
         readonly Dictionary<string, string> _selection = new Dictionary<string, string>();
 
         public CarMakerState() => Reset();
+
+        /// <summary>Carroceria selecionada (cm01..cm04); nunca vazia - Reset/FromPlayerState sempre
+        /// comecam em "cm01".</summary>
+        public string Breed => Get("breed");
+
+        public void SelectBreed(string breedId) => Select("breed", breedId);
 
         public string Get(string category) => _selection.TryGetValue(category, out var id) ? id : "";
 

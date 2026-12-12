@@ -6,14 +6,15 @@ using UnityEngine;
 namespace AvatarWorld.Runtime
 {
     /// <summary>
-    /// Carrega Resources/CarsMaker/catalog.json (gerado por tools/export_carmaker_sprites.py a partir do
-    /// corpo CM01 e das categorias carsmaker/parts/* do resources.assets original): a carroceria em
-    /// repouso (porta fechada, farol apagado, porta-malas fechado) e as categorias trocaveis (hub_caps,
-    /// car_charm, roof_elements, sticker_f, sticker_full, seat_*). Itens com sufixo _p232/_p235/_p246 vem
-    /// de pacote DLC (Jeep/RV/Family Car) e ficam marcados "locked" (ver NOT_REPRODUCED.md: posse de
-    /// pacote nao e simulada aqui, so a marcacao visual do cadeado que a evidencia de video mostra).
+    /// Carrega Resources/CarsMaker/catalog.json (gerado por tools/export_carmaker_sprites.py a partir
+    /// das 4 carrocerias CM01-CM04 e das categorias carsmaker/parts/* do resources.assets original):
+    /// uma lista "shell" por carroceria, em repouso (porta fechada, farol apagado, porta-malas
+    /// fechado), e as categorias trocaveis compartilhadas entre carrocerias (hub_caps, car_charm,
+    /// roof_elements, sticker_f, sticker_full, seat_*, body_base). Itens com sufixo _p232/_p235/_p246
+    /// vem de pacote DLC (Jeep/RV/Family Car) e ficam marcados "locked" (ver NOT_REPRODUCED.md: posse
+    /// de pacote nao e simulada aqui, so a marcacao visual do cadeado que a evidencia de video mostra).
     /// Em Runtime (nao em Core) porque depende de Resources/JsonUtility - AvatarWorld.Core tem
-    /// noEngineReferences; a selecao padrao em si (sem UnityEngine) mora em Core.Economy.CarMakerState.
+    /// noEngineReferences; a selecao padrao (inclusive a carroceria) mora em Core.Economy.CarMakerState.
     /// </summary>
     public static class CarMakerCatalog
     {
@@ -42,6 +43,13 @@ namespace AvatarWorld.Runtime
         }
 
         [Serializable]
+        public sealed class Breed
+        {
+            public string id;
+            public List<ShellNode> shell;
+        }
+
+        [Serializable]
         sealed class SpriteInfo
         {
             public string name;
@@ -52,10 +60,12 @@ namespace AvatarWorld.Runtime
         [Serializable]
         sealed class CatalogFile
         {
-            public List<ShellNode> shell;
+            public List<Breed> breeds;
             public List<Category> categories;
             public List<SpriteInfo> sprites;
         }
+
+        static readonly List<ShellNode> EmptyShell = new List<ShellNode>();
 
         static CatalogFile _file;
         static Dictionary<string, SpriteInfo> _spriteInfoByName;
@@ -69,14 +79,20 @@ namespace AvatarWorld.Runtime
                     var text = Resources.Load<TextAsset>("CarsMaker/catalog");
                     _file = text != null
                         ? JsonUtility.FromJson<CatalogFile>(text.text)
-                        : new CatalogFile { shell = new List<ShellNode>(), categories = new List<Category>(), sprites = new List<SpriteInfo>() };
+                        : new CatalogFile { breeds = new List<Breed>(), categories = new List<Category>(), sprites = new List<SpriteInfo>() };
                     _spriteInfoByName = _file.sprites.ToDictionary(s => s.name, s => s);
                 }
                 return _file;
             }
         }
 
-        public static IReadOnlyList<ShellNode> Shell => File.shell;
+        public static IReadOnlyList<Breed> Breeds => File.breeds;
+
+        /// <summary>Shell da carroceria (vazio se o id nao existir no catalogo - carro sem desenhar
+        /// em vez de travar num save com um id de carroceria invalido).</summary>
+        public static IReadOnlyList<ShellNode> ShellFor(string breed) =>
+            (IReadOnlyList<ShellNode>)Breeds.FirstOrDefault(b => b.id == breed)?.shell ?? EmptyShell;
+
         public static IReadOnlyList<Category> Categories => File.categories;
 
         public static IReadOnlyList<Item> ItemsFor(string category)

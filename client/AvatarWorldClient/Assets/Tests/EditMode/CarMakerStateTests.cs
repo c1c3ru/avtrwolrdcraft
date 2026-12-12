@@ -9,11 +9,31 @@ namespace AvatarWorld.Core.Tests
         public void DefaultSelectionMatchesTheCarAtRest()
         {
             var car = new CarMakerState();
+            Assert.AreEqual("cm01", car.Breed);
             Assert.AreEqual("hub_caps_01", car.Get("hub_caps"));
             Assert.AreEqual("body_base_01", car.Get("body_base"));
             Assert.AreEqual("", car.Get("car_charm"), "amuleto comeca sem nenhum escolhido");
             Assert.AreEqual("", car.Get("roof_elements"));
             Assert.AreEqual("", car.Get("sticker_full"));
+        }
+
+        [Test]
+        public void SelectBreedChangesBreedWithoutTouchingOtherCategories()
+        {
+            var car = new CarMakerState();
+            car.Select("hub_caps", "hub_caps_04");
+            car.SelectBreed("cm03");
+            Assert.AreEqual("cm03", car.Breed);
+            Assert.AreEqual("hub_caps_04", car.Get("hub_caps"));
+        }
+
+        [Test]
+        public void ResetRestoresTheDefaultBreedToo()
+        {
+            var car = new CarMakerState();
+            car.SelectBreed("cm04");
+            car.Reset();
+            Assert.AreEqual("cm01", car.Breed);
         }
 
         [Test]

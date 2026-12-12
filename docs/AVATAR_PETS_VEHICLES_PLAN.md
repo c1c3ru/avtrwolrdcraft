@@ -1,6 +1,6 @@
 # Pets e veículos no slot de avatar: levantamento e plano
 
-Data: 2026-11-06 (veículos atualizado em 2026-12-11/12). Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos: editor do carro CM01 implementado** (pintura, rodas, amuleto, teto, adesivo e adesivo grande), a partir de uma fonte mais completa obtida depois - ver "Atualização 2026-12-11 (2)" e o fechamento abaixo.
+Data: 2026-11-06 (veículos atualizado em 2026-12-11/12). Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos: editor do carro implementado com as 4 carrocerias (CM01-CM04) e persistência** (rodas, amuleto, teto, adesivo e adesivo grande - pintura/body_base ainda sem efeito visual, ver gap registrado abaixo), a partir de uma fonte mais completa obtida depois - ver "Atualização 2026-12-11 (2)" e os fechamentos abaixo.
 
 ## Implementado: pets simples
 - Espécies com variantes prontas (skin completo): coelho 4, hamster 4, pássaro 9, galinha 3, tartaruga 2, lagarto 4, cobra 2, peixe 4 (32 variantes; as `Party_Hat_Skin_*` ficaram de fora).
@@ -105,11 +105,43 @@ PR #195 (branch `worktree-gameplay-evidence-basquete-erase`):
   Concluir grava e salva em disco, Voltar descarta). Save antigo sem o campo cai nos padrões do
   carro em repouso - compatível sem migração.
 
-Pendente: carrocerias CM02-04 (só CM01 foi extraída/mapeada); tela própria para os bancos
-(`seat_*` fica fixo no padrão desta rodada).
+Pendente (na época): carrocerias CM02-04; tela própria para os bancos (`seat_*` fica fixo no
+padrão desta rodada).
+
+### Fechamento 2026-12-12 (3): carrocerias CM02-04 + correção de rodas/pintura não-editáveis
+
+`tools/export_carmaker_sprites.py` generalizado: em vez de uma `SHELL_NODES` manual só do CM01,
+agora anda a árvore de `Transform` de cada carroceria (`carsmaker/breeds/cm01..cm04` →
+`ScaleParent`, path_ids fixos neste `resources.assets`) programaticamente (`walk_breed` +
+`build_shell`), exportando o shell das 4 (63/73/49/60 nós) e as +118 sprites novas (258 no total)
+que CM02-04 usam e CM01 não usava. `catalog.json` trocou `"shell": [...]` (uma lista, só CM01) por
+`"breeds": [{"id": "cm01", "shell": [...]}, ...]` (uma por carroceria); `CarMakerCatalog.ShellFor
+(breed)` substitui o antigo `Shell`. `CarMakerState` ganhou a categoria `"breed"` (padrão `"cm01"`,
+sem precisar de campo novo em `PlayerState` - é só mais uma entrada na mesma lista
+`CarSelection`) e `CarEditorScreen` ganhou uma faixa de 4 ícones para trocar de carroceria (só CM01
+tem ícone próprio extraído - `carsmaker/breedicons/cm01` - as outras usam o ícone genérico
+`UI_Icon_Car_Preview` do mesmo container, com o número sobreposto).
+
+Nessa generalização, dois nós que já existiam no CM01 e tinham sprite fixo (`Tire_*/Hub_Caps`)
+passaram a ganhar `"category": "hub_caps"` - **corrige um bug real do fechamento anterior**: a aba
+"Rodas" já existia na tela e nos dados desde a 1ª versão, mas como nenhum nó do shell carregava
+essa categoria, tocar numa roda diferente não tinha efeito visual algum (`CarGpuRuntime` só
+registra como editável o que tem `category` no shell). Hoje as 4 carrocerias já saem com essa
+correção.
+
+**Gap descoberto, não corrigido (fora do escopo desta rodada)**: a categoria `body_base`
+("Pintura") não tem *nenhum* nó renderizador em lugar algum do `resources.assets` - busquei toda
+referência a `Body_Base_01` (Sprite) em todo `SpriteRenderer` do bundle e não achei nenhuma. Os 4
+itens (`body_base_01` + 3 variantes de pacote) existem de fato como assets reais do jogo
+(`carsmaker/parts/body_base/*`), mas como/onde eles aparecem no carro não pôde ser determinado
+estaticamente (o script de controle do car-maker é um `MonoBehaviour` customizado cujo typetree
+não é legível neste build IL2CPP - mesma limitação já documentada na extração do CM01). A aba
+"Pintura" continua na tela, mas tocar nela hoje não muda nada visualmente - não inventei uma
+posição para não arriscar reproduzir um efeito errado; fica como gap registrado para quando houver
+mais evidência (ex. um vídeo específico mostrando a pintura mudando).
 
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
-3. Veículos: editor do carro CM01 implementado com persistência (ver fechamento acima); as outras
-   carrocerias ficam para uma próxima rodada.
+3. Veículos: editor do carro com as 4 carrocerias e persistência implementados (ver fechamentos
+   acima); falta a tela própria de bancos e resolver o gap da aba "Pintura" (body_base).
