@@ -1,0 +1,257 @@
+{
+ "base": {
+  "main_head": "91983211",
+  "queue_revision": 2124,
+  "tasks_json_sha256": "40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa"
+ },
+ "caveats": [
+  "Scope check for the 4 fixed children rests on diff -u against fixup/diff_groupD/<token>_pre.json, which is the fix-up worker's own reconstruction of the pre-fix file; no independent pre-fix copy of result.json exists in the review artifacts to hash against (the old values 0x1ca301c/0x1ca7670/0x1ca78e0/0x1cad3e4 appear nowhere in review_sub-batch-16.json or review_sub-batch-16_checks.json). Corroboration: (a) the pre.json old values are arithmetically exactly vaddr - 0x40000, the documented wrong delta; (b) only result.json carries the fix-up mtime (16:53) in each of the 4 directories, all other files predate the fix-up; (c) the diff shows exactly the 2 expected lines. The scope verdict is therefore well supported but not independently hash-anchored.",
+  "The null/absent move.file_offset values in 020002d9/020002da/020002ec/020002fb/02000307/02000371/02000372/0200038a/0200038b/0200038c are recorded as confirmado-correto because no wrong value is asserted; the derivable values listed for 7 of them are observations only, not required corrections, and asserting them would be new derivation work outside this fix-up's scope.",
+  "This re-review adjudicates ONLY the file_offset fix-up and the confirmation sweep. It does not re-adjudicate the children's overall contract verdicts (e.g. 0200036d's accept-partial jump-table pendency, U13)."
+ ],
+ "census_integrity": "20/20 downloaded censuses byte-identical (SHA-256) to the local census.json copies. Record: review/rereview_fixup_sb16_census.json; downloaded copies: review/census_rereview_fixup_sb16/<token>.json.",
+ "confirmation_sweep": [
+  {
+   "census_calls": 6,
+   "child": "020002d9",
+   "detail": "Census has 0 metadata_targets (empty pinned set). methods.move.file_offset is explicitly null with note 'file_offset is NOT present in the census method record and was not derived in this run (null, not guessed)'. No file_offset value is asserted anywhere in result.json. No wrong value to correct.",
+   "metadata_targets": 0,
+   "move_file_offset": null,
+   "pinned_delta": null,
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 17,
+   "child": "020002da",
+   "detail": "Census has 0 metadata_targets (empty pinned set). methods.move.file_offset is explicitly null with the same 'not guessed' note. No file_offset value is asserted anywhere in result.json. No wrong value to correct.",
+   "metadata_targets": 0,
+   "move_file_offset": null,
+   "pinned_delta": null,
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 6,
+   "child": "020002ec",
+   "detail": "Census pins delta 0x4000 (1/1 target). methods.move.file_offset is explicitly null with the 'not guessed' note; no wrong value asserted. The 1 call-target file_offset in result.json matches the census metadata_targets. Derivable value (not asserted, observation only): 0x1cd6dec - 0x4000 = 0x1cd2dec.",
+   "metadata_targets": 1,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 21,
+   "child": "020002fb",
+   "detail": "Census pins delta 0x4000 (6/6 targets). methods.move.file_offset is explicitly null with the 'not guessed' note; no wrong value asserted. All 6 call-target file_offsets in result.json match the census metadata_targets. Derivable value (observation only): 0x1cdf294 - 0x4000 = 0x1cdb294.",
+   "metadata_targets": 6,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 7,
+   "child": "02000307",
+   "detail": "Census pins delta 0x4000 (2/2 targets). methods.move.file_offset is explicitly null with the 'not guessed' note; no wrong value asserted. Both call-target file_offsets in result.json match the census metadata_targets. Derivable value (observation only): 0x1ce0050 - 0x4000 = 0x1cdc050.",
+   "metadata_targets": 2,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "asserted_delta": "0x40000",
+   "census_calls": 18,
+   "child": "0200036d",
+   "detail": "Census has 0 metadata_targets (empty pinned set, verified from the fresh download, SHA-matched to the local census.json). The census method record contains NO file_offset field (only vaddr 0x1cece64), so the asserted value 0x1cace64 has no census source: 0x1cece64 - 0x1cace64 = 0x40000, exactly the wrong delta corrected in the other 4 children of this sub-batch. Per the re-review rule for a 0-target census, the value is judged by the batch-established delta 0x4000: expected 0x1cece64 - 0x4000 = 0x1ce8e64. No justification for 0x40000 exists anywhere in the child's files (notes.md, _evidence.json, analysis.json contain no file_offset/delta mention at all; the original review verdict accept-partial does not mention file_offset). The fix-up sweep missed this child because its check requires a pinned delta from the census, which is empty here. Narrow fix required: methods.move.file_offset 0x1cace64 -> 0x1ce8e64, plus a file_offset_note citing the 0-target census and the established 0x4000 delta. This defect is independent of the child's accept-partial status (jump-table state mapping, U13), which is unchanged.",
+   "expected_value": "0x1ce8e64",
+   "metadata_targets": 0,
+   "move_file_offset": "0x1cace64",
+   "move_vaddr": "0x1cece64",
+   "pinned_delta": null,
+   "result": "ERRO ENCONTRADO - 20o defeito do lote 4 (5o do sub-lote 16), fora da tabela do fix-up"
+  },
+  {
+   "census_calls": 10,
+   "child": "02000371",
+   "detail": "Census pins delta 0x4000 (3/3 targets). methods.move has no file_offset key at all; no wrong value asserted. All 3 call-target file_offsets in result.json match the census metadata_targets. Derivable value (observation only): 0x1cee3e8 - 0x4000 = 0x1cea3e8.",
+   "metadata_targets": 3,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 6,
+   "child": "02000372",
+   "detail": "Census pins delta 0x4000 (2/2 targets). methods.move has no file_offset key; no wrong value asserted. Both call-target file_offsets match the census metadata_targets. Derivable value (observation only): 0x1cee52c - 0x4000 = 0x1cea52c.",
+   "metadata_targets": 2,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 23,
+   "child": "0200038a",
+   "detail": "Census pins delta 0x4000 (9/9 targets). methods.move has no file_offset key; no wrong value asserted. All 9 call-target file_offsets match the census metadata_targets. Derivable value (observation only): 0x1cf4368 - 0x4000 = 0x1cf0368.",
+   "metadata_targets": 9,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 15,
+   "child": "0200038b",
+   "detail": "Census pins delta 0x4000 (3/3 targets). methods.move has no file_offset key; no wrong value asserted. All 3 call-target file_offsets match the census metadata_targets. Derivable value (observation only): 0x1cf45c0 - 0x4000 = 0x1cf05c0.",
+   "metadata_targets": 3,
+   "move_file_offset": null,
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 1,
+   "child": "0200038c",
+   "detail": "Census has 0 metadata_targets (empty pinned set). No file_offset is asserted anywhere in result.json (0 occurrences of the string). No wrong value to correct.",
+   "metadata_targets": 0,
+   "move_file_offset": null,
+   "pinned_delta": null,
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 26,
+   "child": "02000391",
+   "detail": "Census pins delta 0x4000 (3/3). 0x1cf606c - 0x4000 = 0x1cf206c == value on disk (exact). All 3 call-target file_offsets match the census metadata_targets.",
+   "metadata_targets": 3,
+   "move_file_offset": "0x1cf206c",
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 24,
+   "child": "02000392",
+   "detail": "Census pins delta 0x4000 (2/2). 0x1cf6360 - 0x4000 = 0x1cf2360 == value on disk (exact). Both call-target file_offsets match the census metadata_targets.",
+   "metadata_targets": 2,
+   "move_file_offset": "0x1cf2360",
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 11,
+   "child": "02000393",
+   "detail": "Census pins delta 0x4000 (6/6). 0x1cf6654 - 0x4000 = 0x1cf2654 == value on disk (exact). All 6 call-target file_offsets match the census metadata_targets.",
+   "metadata_targets": 6,
+   "move_file_offset": "0x1cf2654",
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 6,
+   "child": "02000394",
+   "detail": "Census pins delta 0x4000 (4/4). 0x1cf67c8 - 0x4000 = 0x1cf27c8 == value on disk (exact). All 4 call-target file_offsets match the census metadata_targets.",
+   "metadata_targets": 4,
+   "move_file_offset": "0x1cf27c8",
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  },
+  {
+   "census_calls": 12,
+   "child": "02000395",
+   "detail": "Census pins delta 0x4000 (8/8). 0x1cf68ac - 0x4000 = 0x1cf28ac == value on disk (exact). All 8 call-target file_offsets match the census metadata_targets.",
+   "metadata_targets": 8,
+   "move_file_offset": "0x1cf28ac",
+   "pinned_delta": "0x4000",
+   "result": "confirmado-correto"
+  }
+ ],
+ "date": "2026-12-12",
+ "fixed_children": [
+  {
+   "checks": [
+    "PASS file_offset: census re-derived from fresh download (99 calls): 16/16 metadata_targets pin delta 0x4000 unanimously; 0x1ce301c - 0x4000 = 0x1cdf01c == methods.move.file_offset on disk (exact).",
+    "PASS file_offset_note: present; cites delta 0x4000, count 16, derivation 0x1ce301c - 0x4000 = 0x1cdf01c; does not present the wrong delta as a valid derivation and contains no 0x40000/0x80000 literal.",
+    "PASS scope: diff vs fixup/diff_groupD/02000337_pre.json shows exactly 2 lines changed (file_offset value + added file_offset_note); no other field touched. Only result.json has the fix-up mtime (16:53); claim.json/notes.md and all other files in the directory predate the fix-up.",
+    "PASS residue: 0 occurrences of old value 0x1ca301c anywhere in the child directory; 0 occurrences of 0x40000/0x80000 in result.json and in the whole child directory.",
+    "PASS call-target file_offsets: all 16 in result.json match the child's own census metadata_targets exactly (0 mismatches)."
+   ],
+   "child": "02000337",
+   "machine": "<LoadNextBatch>d__32",
+   "new_value": "0x1cdf01c",
+   "old_delta": "0x40000",
+   "old_value": "0x1ca301c",
+   "pinned_delta": "0x4000",
+   "reason": null,
+   "targets": 16,
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS file_offset: census re-derived from fresh download (24 calls): 7/7 metadata_targets pin delta 0x4000 unanimously; 0x1ce7670 - 0x4000 = 0x1ce3670 == methods.move.file_offset on disk (exact).",
+    "PASS file_offset_note: present; cites delta 0x4000, count 7, derivation 0x1ce7670 - 0x4000 = 0x1ce3670; no wrong-delta literal.",
+    "PASS scope: diff vs fixup/diff_groupD/02000354_pre.json shows exactly 2 lines changed (file_offset value + added file_offset_note); no other field touched. Only result.json has the fix-up mtime (16:53).",
+    "PASS residue: 0 occurrences of old value 0x1ca7670 anywhere in the child directory; 0 occurrences of 0x40000/0x80000 in result.json and in the whole child directory.",
+    "PASS call-target file_offsets: all 7 in result.json match the child's own census metadata_targets exactly (0 mismatches)."
+   ],
+   "child": "02000354",
+   "machine": "<RetryConsumeNotConsumedProducts>d__28",
+   "new_value": "0x1ce3670",
+   "old_delta": "0x40000",
+   "old_value": "0x1ca7670",
+   "pinned_delta": "0x4000",
+   "reason": null,
+   "targets": 7,
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS file_offset: census re-derived from fresh download (20 calls): 6/6 metadata_targets pin delta 0x4000 unanimously; 0x1ce78e0 - 0x4000 = 0x1ce38e0 == methods.move.file_offset on disk (exact).",
+    "PASS file_offset_note: present; cites delta 0x4000, count 6, derivation 0x1ce78e0 - 0x4000 = 0x1ce38e0; no wrong-delta literal.",
+    "PASS scope: diff vs fixup/diff_groupD/02000355_pre.json shows exactly 2 lines changed (file_offset value + added file_offset_note); no other field touched. Only result.json has the fix-up mtime (16:53).",
+    "PASS residue: 0 occurrences of old value 0x1ca78e0 anywhere in the child directory; 0 occurrences of 0x40000/0x80000 in result.json and in the whole child directory.",
+    "PASS call-target file_offsets: all 6 in result.json match the child's own census metadata_targets exactly (0 mismatches)."
+   ],
+   "child": "02000355",
+   "machine": "<SendGameDataCoroutine>d__24",
+   "new_value": "0x1ce38e0",
+   "old_delta": "0x40000",
+   "old_value": "0x1ca78e0",
+   "pinned_delta": "0x4000",
+   "reason": null,
+   "targets": 6,
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS file_offset: census re-derived from fresh download (59 calls): 16/16 metadata_targets pin delta 0x4000 unanimously; 0x1ced3e4 - 0x4000 = 0x1ce93e4 == methods.move.file_offset on disk (exact).",
+    "PASS file_offset_note: present; cites delta 0x4000, count 16, derivation 0x1ced3e4 - 0x4000 = 0x1ce93e4; no wrong-delta literal.",
+    "PASS scope: diff vs fixup/diff_groupD/0200036e_pre.json shows exactly 2 lines changed (file_offset value + added file_offset_note); no other field touched. Only result.json has the fix-up mtime (16:53).",
+    "PASS residue: 0 occurrences of old value 0x1cad3e4 anywhere in the child directory; 0 occurrences of 0x40000/0x80000 in result.json and in the whole child directory.",
+    "PASS call-target file_offsets: all 16 in result.json match the child's own census metadata_targets exactly (0 mismatches)."
+   ],
+   "child": "0200036e",
+   "machine": "<SendRequest>d__75",
+   "new_value": "0x1ce93e4",
+   "old_delta": "0x40000",
+   "old_value": "0x1cad3e4",
+   "pinned_delta": "0x4000",
+   "reason": null,
+   "targets": 16,
+   "verdict": "accept"
+  }
+ ],
+ "method": "Each child's own flow census was downloaded fresh from https://raw.githubusercontent.com/c1c3ru/avtrwolrdcraft/main/out/recon/t026-flow-census/<token>.json, one at a time with 2s pauses (script review/rereview_fixup_sb16_fetch.py, own code), and SHA-256-compared with the local sub-batch-16/<token>/census.json copy: 20/20 match. The pinned delta was re-derived as vaddr - file_offset over ALL metadata_targets in flow.calls[].metadata_targets. The correct methods.move.file_offset was computed as move.vaddr - pinned delta and compared exactly with the value on disk. Every other file_offset asserted in result.json (calls[].target.file_offset) was cross-checked against the same census metadata_targets map. Scope of the fix-up was checked by diff -u of each corrected result.json against fixup/diff_groupD/<token>_pre.json and by file mtimes in the 4 child directories. Residue sweeps: old values and literals 0x40000/0x80000 in the 4 corrected child directories. The fix-up report fixup_batch4_19_groupD.md was read as context only; every number below was re-derived independently.",
+ "recommendation": "Accept the fix-up for 02000337, 02000354, 02000355 and 0200036e (4/4). Do NOT send the sub-batch-16 fix-up package as complete: it is missing 0200036d, whose methods.move.file_offset 0x1cace64 uses the same wrong delta 0x40000 and must be corrected to 0x1ce8e64 (with file_offset_note) and re-reviewed before the package goes out. The batch-4 fix-up total is therefore 20, not 19.",
+ "review": "rereview_batch4_fixup_sub-batch-16",
+ "reviewer": "independent-rereview-fixup-sub-batch-16",
+ "scope": "Independent re-review of the batch-4 T026 fix-up (group D) for sub-batch 16, plus a confirmation sweep of file_offset in the other 16 children of the sub-batch. 100% local; no branch, push, PR or merge; no repo code executed; no writes to ~/workspace/avtrwolrdcraft.",
+ "sweep_totals": {
+  "call_target_file_offsets_checked": 94,
+  "call_target_mismatches": 0,
+  "children_checked": 20,
+  "confirmation_correct": 15,
+  "confirmation_errors_found": 1,
+  "fixed_accepted": 4,
+  "fixed_rejected": 0
+ },
+ "zero_target_censuses": [
+  "020002d9",
+  "020002da",
+  "0200036d",
+  "0200038c"
+ ]
+}
