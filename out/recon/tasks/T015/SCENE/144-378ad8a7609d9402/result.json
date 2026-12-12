@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -68,12 +56,13 @@
   },
   "classification_breakdown": {
     "auxiliary_data": 148,
-    "gameplay_logic": 237,
+    "gameplay_logic": 238,
     "gameplay_ui": 87,
-    "ui_infrastructure": 220
+    "ui_infrastructure": 219,
+    "editor_only": 0
   },
   "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit* (regra canonica em _LIGHTSYSTEM_CLASSIFICATION_RULE.md): feature real sempre tem prioridade sobre Lit* incidental; Lit*/CShape/marcador puro sem feature = auxiliary_data. Um objeto (BackgroundPlanetEvents, namespace global) foi verificado lendo sua classe decompilada antes de classificar -- e um dispatcher real de eventos dia/noite (_onDay/_onSunset/_onNight), nao decoracao, entao gameplay_logic.",
-  "finding": "Level_Barn_L138 (zona Countryside): celeiro de fazenda com galinhas e vacas -- bebedouros (DrinkingAnimalLeft/RightDropArea com LevelCAAnimalBowlItemHandler), area de processamento, mural de recados (BulletinDropArea). Sistema 'Secret' presente mas com topologia incomum: apenas UM LevelSecretSolveBroadcaster real (objeto 'DropArea', id 18, disparado por LevelDropAreaEventOnItemDropHandler) contra QUATRO listeners LevelOnSecretSolvedEvent tematicamente divididos em dois temas (SecretTokenSpawnerChicken id49/SecretTokenSpawnerCow id92, mais dois objetos SecretReward ids195/249 com LevelUnlockableObject+LevelSpawner) e quatro 'Task_Note_Cow/Chicken_0{1,2}_L138' que tambem escutam o evento de segredo resolvido. Nao foi possivel confirmar pelos campos serializados capturados se os listeners reagem ao mesmo segredo unico ou a IDs distintos nao amostrados (unknown U1). Binding confirmado: 111 objetos com sufixo proprio 'L138' no nome, scene_guid do DropArea broadcaster (124fb2f2-67df-419d-9e58-98c662412325) unico em 1/253 no corpus PDSceneObject e 0 em PrefabGuidPaths (confirma de novo o namespace duplo de GUID ja estabelecido). Familia 'Level' EmptyBase confirmada (78 roots batendo com o cache T042, vocabulario PWC.Level.*/Game.Level.* dominante).",
+  "finding": "Level_Barn_L138 (zona Countryside): celeiro de fazenda com galinhas e vacas -- bebedouros (DrinkingAnimalLeft/RightDropArea com LevelCAAnimalBowlItemHandler), area de processamento, mural de recados (BulletinDropArea). Sistema 'Secret' presente mas com topologia incomum: apenas UM LevelSecretSolveBroadcaster real (objeto 'DropArea', id 18, disparado por LevelDropAreaEventOnItemDropHandler) contra SEIS listeners LevelOnSecretSolvedEvent (SecretTokenSpawnerChicken id49/SecretTokenSpawnerCow id92, mais quatro 'Task_Note_Cow/Chicken_0{1,2}_L138' ids330/353/424/605 que tambem escutam o evento de segredo resolvido); os dois objetos SecretReward ids195/249, listados entre os objetos ligados, nao carregam LevelOnSecretSolvedEvent (carregam LevelUnlockableObject+LevelSpawner). Nao foi possivel confirmar pelos campos serializados capturados se os listeners reagem ao mesmo segredo unico ou a IDs distintos nao amostrados (unknown U1). Binding confirmado: 111 objetos com sufixo proprio 'L138' no nome, scene_guid do DropArea broadcaster (124fb2f2-67df-419d-9e58-98c662412325) unico em 1/253 no corpus PDSceneObject e 0 em PrefabGuidPaths (confirma de novo o namespace duplo de GUID ja estabelecido). Familia 'Level' EmptyBase confirmada (78 roots batendo com o cache T042, vocabulario PWC.Level.*/Game.Level.* dominante).",
   "features": [
     "Sistema de cuidado de animais de fazenda (bebedouros galinha/vaca)",
     "Sistema Secret com topologia 1 broadcaster -> 4 listeners (nao confirmado se e 1 ou 2 segredos distintos)",
@@ -125,7 +114,7 @@
     "unique_script_or_name_check": "SecretTokenSpawnerChicken/Task_Note_Cow* names confirmed unique to this scene (1/253) via grep across out/recon/tasks/T042/scene-contracts/*/objects.jsonl.",
     "scene_guid_check": "DropArea broadcaster scene_guid 124fb2f2-67df-419d-9e58-98c662412325: 1/253 matches in PWC.PersistentData.PDSceneObject.jsonl.gz, 0 matches in PWC.PersistentData.PrefabGuidPaths.jsonl.gz."
   },
-  "acceptance_coverage": "BuildSettings/navigation-map e conteudo corroboram estaticamente a cena; associacao do payload levelN ao indice e inferida pela convencao. Raizes, objetos, componentes e referencias locais foram reconciliados; nao prova runtime.",
+  "acceptance_coverage": "BuildSettings e conteudo corroboram estaticamente a cena; associacao do payload levelN ao indice e inferida pela convencao. Raizes, objetos, componentes e referencias locais foram reconciliados; nao prova runtime.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract (692/78/2738).",
     "Grepped the full 253-scene corpus to confirm SecretTokenSpawnerChicken/Task_Note_Cow* object names are unique to this scene.",

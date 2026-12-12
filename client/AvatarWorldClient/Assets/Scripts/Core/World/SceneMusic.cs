@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace AvatarWorld.Core.World
 {
     /// <summary>
@@ -10,6 +13,71 @@ namespace AvatarWorld.Core.World
         /// <summary>Caminho em Resources da trilha a tocar ao entrar, ou null para nao mexer na musica.</summary>
         public static string TrackToPlayOnEnter(string track, bool autoplay) =>
             autoplay && !string.IsNullOrEmpty(track) ? "Sound/Music/" + track : null;
+    }
+
+    public readonly struct SceneMusicSnapshot
+    {
+        public readonly string Track;
+        public readonly bool Loop;
+        public readonly long Revision;
+
+        public SceneMusicSnapshot(string track, bool loop, long revision)
+        {
+            Track = track;
+            Loop = loop;
+            Revision = revision;
+        }
+    }
+
+    /// <summary>Gerencia a sobreposição temporária do interior sem tomar o áudio de outra cena.</summary>
+    public sealed class SceneMusicSession
+    {
+        readonly Func<SceneMusicSnapshot> _current;
+        readonly Func<string, bool, bool> _play;
+        readonly Action _stop;
+        SceneMusicSnapshot _previous;
+        long? _ownedRevision;
+
+        public SceneMusicSession(Func<SceneMusicSnapshot> current, Func<string, bool, bool> play, Action stop)
+        {
+            _current = current;
+            _play = play;
+            _stop = stop;
+        }
+
+        public bool TryPlay(string path, bool loop)
+        {
+            if (string.IsNullOrEmpty(path)) return false;
+            var before = _current();
+            if (_ownedRevision == before.Revision && before.Track == path && before.Loop == loop) return true;
+            if (!_play(path, loop)) return false;
+
+            var after = _current();
+            if (after.Revision == before.Revision) return true;
+            if (_ownedRevision != before.Revision) _previous = before;
+            _ownedRevision = after.Revision;
+            return true;
+        }
+
+        public bool SyncSpeakers(IEnumerable<SceneSpeakerState> speakers)
+        {
+            foreach (var speaker in speakers)
+            {
+                if (TryPlay(SceneMusic.TrackToPlayOnEnter(speaker.Track, true), speaker.Loop)) return true;
+            }
+            Restore();
+            return false;
+        }
+
+        public void Restore()
+        {
+            long? owned = _ownedRevision;
+            _ownedRevision = null;
+            if (!owned.HasValue || owned.Value != _current().Revision) return;
+
+            if (string.IsNullOrEmpty(_previous.Track) || !_play(_previous.Track, _previous.Loop))
+                _stop();
+        }
     }
 
     [System.Serializable]
@@ -39,6 +107,7 @@ namespace AvatarWorld.Core.World
         int _index;
         public bool IsOn { get; private set; }
         public string Track { get; private set; }
+        public bool Loop => _data.loop;
 
         public SceneSpeakerState(SceneSpeakerData data)
         {

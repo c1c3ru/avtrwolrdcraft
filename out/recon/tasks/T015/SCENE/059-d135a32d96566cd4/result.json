@@ -28,16 +28,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+      "path": "out/recon/building_scenes.json",
+      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
     },
     {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
@@ -137,20 +129,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -164,10 +142,11 @@
     "prefab_instances_authored_in_scene": 108
   },
   "classification_breakdown": {
-    "gameplay_logic": 657,
-    "auxiliary_data": 548,
+    "gameplay_logic": 658,
     "gameplay_ui": 85,
-    "ui_infrastructure": 255
+    "ui_infrastructure": 254,
+    "auxiliary_data": 548,
+    "editor_only": 0
   },
   "finding": "Escritório regular com 14 broadcasters e 19 componentes LevelOnSecretSolvedEvent em 12 objetos. Sete áreas KillArea publicam o mesmo ID 3. Cinco HangArea derrubam itens para os IDs 0–4; cinco listeners de chave ocultam a sequência do teclado com conjuntos complementares. KeyManager escuta 0–4, desativa o bloqueio, ativa a chave e publica 10004. Oito callbacks ForceClick da seta têm listas de segredos vazias; condição efetiva não comprovada.",
   "features": [
@@ -214,7 +193,7 @@
           "sha256": "06fa202a39ff66ecfa0cd6ac8a5d13fe82653ae914ca07411a0da99c40bf98c1"
         }
       ],
-      "evidence": "Os 14 broadcasters são do tipo RegularOffice_L53. Sete KillArea publicam o ID 3; ID2 vem de ClickShape, ID4 de PaperDropArea, e IDs 10001/10002/10003/10004/10005 vêm de porta-canetas, cofre, roda, KeyManager e armário. Os ouvintes da tecla recebem subconjuntos explícitos; o manager escuta 0–4, altera objetos locais e transmite 10004. Os dois `LevelToggleableTransform` (GO638 e GO671) têm referências transform locais e foram classificados como lógica após conferir a declaração da classe."
+      "evidence": "Os 14 broadcasters são do tipo RegularOffice_L53. Sete KillArea publicam o ID 3; ID2 vem de ClickShape, ID4 de PaperDropArea, e IDs 10001/10002/10003/10004/10005 vêm de porta-canetas, cofre, roda, KeyManager e armário. Os ouvintes da tecla recebem subconjuntos explícitos; o manager escuta 0–4, altera objetos locais e transmite 10004. Os três `LevelToggleableTransform` (GO459, GO638 e GO671) têm referências transform locais e foram classificados como lógica após conferir a declaração da classe."
     },
     {
       "title": "Interiores e atividades de escritório",
@@ -1194,18 +1173,15 @@
     ]
   },
   "cross_scene_evidence": {
-    "building": "Office_Build_T1Z3",
-    "building_type": 41,
-    "navigation_component_id": 6890,
-    "navigation_object_id": 374,
+    "building": "Office_Build_T1S3 (1)",
     "default_level_type": 61,
     "scene_candidate_build_index": 59
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
     "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelToggleableTransform as gameplay logic."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",

@@ -1,0 +1,31 @@
+{
+  "schema": "avtr-recon-task-result/v1",
+  "task": "T025/HANDLER/00006999",
+  "state": "ready",
+  "semantic_completion": false,
+  "summary": "Recovered the callback entry as a 4-byte unconditional tail branch from OnBeforeSceneLoadStage1 to TrySaveUserDataToFile, independently corroborated by out/recon/method-extents.jsonl (bytes=4, last=b, proven=true on both the thunk and the target) and by a direct byte decode performed this pass (word 0x17ffffd8, signed imm26=-40, offset -160 bytes). Unlike the two other thunks already resolved in this session, the target is a non-adjacent sibling MethodDef, found only by decoding the signed offset rather than assuming the next metadata entry. The callback itself contributes no separately observed state mutation; TrySaveUserDataToFile (160 bytes) remains unresolved.",
+  "confidence": "high for MethodDef identity and the reported 4-byte extent/branch target; unresolved for TrySaveUserDataToFile's effects",
+  "evidence_type": "shipped-artifact static metadata and raw native bytes; no runtime evidence",
+  "artifacts": [
+    "method-contract.json",
+    "control-flow.json",
+    "unknowns.jsonl",
+    "test_contract_integrity.py"
+  ],
+  "validation": {
+    "command": "python3 out/recon/tasks/T025/HANDLER/00006999/test_contract_integrity.py",
+    "result": "3 integrity checks passed; these validate pinned identities and partial-state consistency, not recovered helper semantics."
+  },
+  "acceptance_gaps": [
+    "fresh byte-level disassembly and pseudocode for TrySaveUserDataToFile",
+    "complete CFG for TrySaveUserDataToFile including exception regions",
+    "resolution of relevant callees inside TrySaveUserDataToFile",
+    "raw field-offset corroboration",
+    "independent reviewer confirmation",
+    "fixture/mutation validation beyond the integrity checks here"
+  ],
+  "next_action": "Keep this child ready for independent review and further analysis; do not mark done until TrySaveUserDataToFile's body and relevant callees/exception paths are resolved.",
+  "rea_attempts": [
+    {"operation": "analyze_function/procedure_assembly", "provider": "hopper/ghidra", "outcome": "not_attempted_this_pass", "detail": "Both providers were already shown blocked against this native image earlier in this session (T025/HANDLER/000084fe: Hopper provider_timeout on a loader/license dialog; Ghidra exceeded a 120s foreground window). Relied on direct byte decode instead."}
+  ]
+}

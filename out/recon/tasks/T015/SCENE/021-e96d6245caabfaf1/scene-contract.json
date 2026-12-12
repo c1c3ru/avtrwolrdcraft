@@ -12,26 +12,14 @@
     "path": "UnityFS entry level21",
     "sha256": "42e41788f29ac6943fcb36e5258d524f7e1c6045b14f9fe396742865ca75a6ee",
     "bytes": 391396,
-    "container": {
-      "path": "assets/split_UnityDataAssetPack.apk",
-      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792",
-      "member": "assets/bin/Data/datapack.unity3d",
-      "unityfs_version": 8,
-      "unity_version": "2022.3.70f1",
-      "player_version": "5.x.x",
-      "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
     "git_verifiable": false,
     "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
     {
       "signal": "buildsettings_position_and_count",
-      "detail": "out/navigation-map/scenes.json entry for build_index 21 states scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_TrainStation_Z1B2.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true,
+      "detail": "out/recon/building_scenes.json (sha256 906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca) entry TrainStation (file level21, rootObjects 15 = roots recounted) records scene_path Assets/Game/Towns/SunriseHills/Scenes/Level_TrainStation_Z1B2.unity; note: building_scenes.json declares sceneCount 254 (BuildSettings scenes 0-253) while the corpus holds 253 serialized level payloads (level1-level253; level0/PreStart has no payload -- see T015/SCENE/000).",
+      "reused_from_T042": false,
       "git_verifiable": false,
       "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     },
@@ -109,7 +97,7 @@
     "auxiliary_data": 66,
     "editor_only": 0
   },
-  "finding": "Level_TrainStation_Z1B2 (SunriseHills town, build_index 21) is a train-station level: 10 numbered travel brochures (Game.Level.ContextualAnimation.LevelCABrochureItemHandler, a contextual-animation item-handler subclass), a cleaning mechanic (Mop_Held/Bucket), a luggage trolley, a wheelchair prop, a Travel_Card item, a PWC.Level.LevelCrossAllLevelSitArea (a PWC.Level.LevelSitArea subclass implementing IHasCrossSceneObjectGuid -- a bench/seat whose occupied state is tracked by a cross-scene object GUID shared across every level in the game, not just this scene; confirmed by reading its decompiled class), and a Game.Level.Locker.LevelLockersManager-driven timed-locker system (Game.Level.TimedLocker.LevelLockerDoor, confirmed by its decompiled class to extend LevelDoor with a _levelLocker reference and a pick-up-then-close behaviour). Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, extending the pattern documented in T015/SCENE/007/016/018/019 with two NEW trigger kinds not seen before in this sub-sequence: (1) the timed-locker Door itself (opening/picking up from the locker broadcasts the secret), and (2) a Game.Level.LevelGachaponMachineCoinSlot (confirmed by its decompiled class to extend LevelKillArea with a _gachaponMachine reference -- feeding a coin into the gachapon machine broadcasts the secret). Both are new, scene-specific secret-trigger kinds, distinct from the card-machine-scan and label-conditions-unlock patterns already seen in 018/019. The exact serialized SecretFullId/extraData field values on both triggers were not captured (see unknowns.jsonl U1). All 15/15 PDPrefab records are own-scene-authored, with zero shared-catalog or cross-level props -- the first scene in this sub-sequence with full self-authored dominance. The LightSystem priority rule was applied from the start, no retrofit needed.",
+  "finding": "Level_TrainStation_Z1B2 (SunriseHills town, build_index 21) is a train-station level: 10 numbered travel brochures (Game.Level.ContextualAnimation.LevelCABrochureItemHandler, a contextual-animation item-handler subclass), a cleaning mechanic (Mop_Held/Bucket), a luggage trolley, a wheelchair prop, a Travel_Card item, 15 PWC.Level.LevelCrossAllLevelSitArea benches (SitArea (1)–(15); each a PWC.Level.LevelSitArea subclass implementing IHasCrossSceneObjectGuid -- a bench/seat whose occupied state is tracked by a cross-scene object GUID shared across every level in the game, not just this scene; confirmed by reading its decompiled class), and a Game.Level.Locker.LevelLockersManager-driven timed-locker system (Game.Level.TimedLocker.LevelLockerDoor, confirmed by its decompiled class to extend LevelDoor with a _levelLocker reference and a pick-up-then-close behaviour). Carries 2 PWC.PersistentData.LevelSecretSolveBroadcaster objects, extending the pattern documented in T015/SCENE/007/016/018/019 with two NEW trigger kinds not seen before in this sub-sequence: (1) the timed-locker Door itself (opening/picking up from the locker broadcasts the secret), and (2) a Game.Level.LevelGachaponMachineCoinSlot (confirmed by its decompiled class to extend LevelKillArea with a _gachaponMachine reference -- feeding a coin into the gachapon machine broadcasts the secret). Both are new, scene-specific secret-trigger kinds, distinct from the card-machine-scan and label-conditions-unlock patterns already seen in 018/019. The exact serialized SecretFullId/extraData field values on both triggers were not captured (see unknowns.jsonl U1). All 15/15 PDPrefab records are own-scene-authored, with zero shared-catalog or cross-level props -- the first scene in this sub-sequence with full self-authored dominance. The LightSystem priority rule was applied from the start, no retrofit needed.",
   "external_files_declared_by_scene": [
     "globalgamemanagers.assets",
     "resources.assets",

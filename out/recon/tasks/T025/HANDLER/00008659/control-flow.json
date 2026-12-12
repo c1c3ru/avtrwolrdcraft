@@ -1,0 +1,49 @@
+{
+  "schema": "avtr-recon-control-flow/v1",
+  "task": "T025/HANDLER/00008659",
+  "method": "PWC.Level.LevelMakerSwitcher.OnBeforeSceneLoadStage3",
+  "method_token": "0x0600865a",
+  "method_vaddr": "0x233d360",
+  "status": "partial",
+  "extent": {"start": "0x233d360", "end_exclusive": "0x233d4dc", "bytes": 380, "basis": "fresh llvm-objdump this pass; matches out/recon/method-extents.jsonl (380, last=b, proven=true), including the exact final-instruction mnemonic"},
+  "blocks": [
+    {"id": "B0", "range": {"start": "0x233d360", "end_exclusive": "0x233d390"}, "instructions": ["prologue; adrp/ldrb class-init-flag check (0x44fe233); mov x19,x0 (this); conditional bl 0x1b886e8 for GameSceneManager + set flag"], "successors": ["B1"], "interpretation": "lazy static-init guard for GameSceneManager"},
+    {"id": "B1", "range": {"start": "0x233d390", "end_exclusive": "0x233d3a8"}, "instructions": ["ldr w8,[x19,#0x48] (this._directionType); x19 reassigned to WorldMakerDataManager class-info GOT value; cmp w8,#2; b.eq B3"], "successors": ["B2", "B3"], "interpretation": "dispatch on _directionType == Down (2)"},
+    {"id": "B2", "range": {"start": "0x233d3a8", "end_exclusive": "0x233d3ec"}, "instructions": ["cmp w8,#1; b.ne B6 (skip inc/dec); else: lazy init guard for WorldMakerDataManager (flag 0x44fe274); load static field+0x10; add w20,w9,#1; cbnz flagC(0x44fc86a) -> B5; else b B4"], "successors": ["B4", "B5", "B6"], "interpretation": "_directionType == Up (1): compute CurrentMakerLevelID+1 into w20"},
+    {"id": "B3", "range": {"start": "0x233d3ec", "end_exclusive": "0x233d424"}, "instructions": ["lazy init guard for WorldMakerDataManager (flag 0x44fe274, same flag as B2); load static field+0x10; sub w20,w9,#1; cbnz flagC(0x44fc86a) -> B5"], "successors": ["B4", "B5"], "interpretation": "_directionType == Down (2): compute CurrentMakerLevelID-1 into w20"},
+    {"id": "B4", "range": {"start": "0x233d424", "end_exclusive": "0x233d43c"}, "instructions": ["mov x0,x19; bl 0x1b886e8 (WorldMakerDataManager init, 3rd distinct guard site); reload static_fields ptr; set flagC(0x44fc86a)=1"], "successors": ["B5"], "interpretation": "runs only when flagC was clear, before the store"},
+    {"id": "B5", "range": {"start": "0x233d43c", "end_exclusive": "0x233d440"}, "instructions": ["str w20,[x8,#0x10] (write updated CurrentMakerLevelID)"], "successors": ["B6"], "interpretation": "commits the +1/-1 update; reached from either B2 or B3, directly or via B4"},
+    {"id": "B6", "range": {"start": "0x233d440", "end_exclusive": "0x233d460"}, "instructions": ["lazy init guard for WorldMakerDataManager (flag 0x44fc86d, 4th distinct guard site)"], "successors": ["B7"], "interpretation": "reached unconditionally after the switch, regardless of branch taken (including the 'neither 1 nor 2' default case via B2's b.ne)"},
+    {"id": "B7", "range": {"start": "0x233d460", "end_exclusive": "0x233d478"}, "instructions": ["load WorldMakerDataManager static_fields; x20 = static field @0x0 (CurrentMakerHouseID); x22 = GameSceneManager class-info GOT value; ldrb w9 = flag 0x44fe274 (5th read of the same flag, 3rd distinct call-site check); cbnz -> B9"], "successors": ["B8", "B9"], "interpretation": "re-check WorldMakerDataManager init before reading its static fields again"},
+    {"id": "B8", "range": {"start": "0x233d47c", "end_exclusive": "0x233d494"}, "instructions": ["mov x0,x19; bl 0x1b886e8; set flag 0x44fe274=1"], "successors": ["B9"], "interpretation": "runs only when that flag was clear at B7"},
+    {"id": "B9", "range": {"start": "0x233d494", "end_exclusive": "0x233d4a4"}, "instructions": ["w1 = CurrentMakerLevelID (post-update); x0 = x20 (CurrentMakerHouseID); x2 = xzr; bl 0x2089064 (WorldMakerDataManager.GetUniqueMakerLevelSceneIDSuffix)"], "successors": ["B10"], "interpretation": "compute the dynamic scene-ID suffix string"},
+    {"id": "B10", "range": {"start": "0x233d4a4", "end_exclusive": "0x233d4b4"}, "instructions": ["x8 = *x22 (GameSceneManager class ptr); x19 = return value (suffix string); w9 = flag at class-ptr offset 0xe0; cbnz -> B12"], "successors": ["B11", "B12"], "interpretation": "secondary GameSceneManager init check (same pattern as T025/HANDLER/000085cf)"},
+    {"id": "B11", "range": {"start": "0x233d4b4", "end_exclusive": "0x233d4c0"}, "instructions": ["mov x0,x8; bl 0x1b8885c; reload x8 = *x22"], "successors": ["B12"], "interpretation": "runs only when the 0xe0 flag was clear"},
+    {"id": "B12", "range": {"start": "0x233d4c0", "end_exclusive": "0x233d4dc"}, "instructions": ["x0 = GameSceneManager static_fields (+0xb8); x1 = x19 (suffix string); epilogue pops x22/x21/x20/x19/x30; str x19,[x0,#0x18]! (write CurrentSceneSuffix); tail b 0x1b88694 (GC write barrier)"], "successors": [], "interpretation": "commits GameSceneManager.CurrentSceneSuffix = suffix, with GC write barrier; method ends via the write-barrier tail-branch"}
+  ],
+  "edges": [
+    {"from": "B0", "to": "B1", "kind": "fallthrough_after_conditional_init"},
+    {"from": "B1", "to": "B3", "kind": "conditional_beq_taken_directionType_eq_2"},
+    {"from": "B1", "to": "B2", "kind": "conditional_fallthrough_beq_not_taken"},
+    {"from": "B2", "to": "B6", "kind": "conditional_bne_taken_directionType_not_1_default_case"},
+    {"from": "B2", "to": "B4", "kind": "conditional_fallthrough_cbnz_not_taken"},
+    {"from": "B2", "to": "B5", "kind": "conditional_cbnz_taken"},
+    {"from": "B3", "to": "B4", "kind": "conditional_fallthrough_cbnz_not_taken"},
+    {"from": "B3", "to": "B5", "kind": "conditional_cbnz_taken"},
+    {"from": "B4", "to": "B5", "kind": "fallthrough"},
+    {"from": "B5", "to": "B6", "kind": "fallthrough"},
+    {"from": "B6", "to": "B7", "kind": "fallthrough_after_conditional_init"},
+    {"from": "B7", "to": "B9", "kind": "conditional_cbnz_taken"},
+    {"from": "B7", "to": "B8", "kind": "conditional_fallthrough_cbnz_not_taken"},
+    {"from": "B8", "to": "B9", "kind": "fallthrough"},
+    {"from": "B9", "to": "B10", "kind": "fallthrough"},
+    {"from": "B10", "to": "B12", "kind": "conditional_cbnz_taken"},
+    {"from": "B10", "to": "B11", "kind": "conditional_fallthrough_cbnz_not_taken"},
+    {"from": "B11", "to": "B12", "kind": "fallthrough"}
+  ],
+  "limits": [
+    "All blocks decoded directly from a fresh llvm-objdump run in this pass, not inferred or copied from elsewhere.",
+    "B0/B4/B8/B11 end in or contain calls to native-only addresses (0x1b886e8, 0x1b8885c) whose own bodies were not disassembled in this pass; B9 calls a resolved managed method (GetUniqueMakerLevelSceneIDSuffix) whose own body was likewise not disassembled.",
+    "This is the complete control-flow graph for the 380-byte bounded window, but not proof that no non-contiguous/exception region exists beyond that window."
+  ]
+}

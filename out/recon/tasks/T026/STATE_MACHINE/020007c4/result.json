@@ -1,0 +1,724 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "disposition": "required_historical_169",
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x1e0a52c",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard (only one, GOT 0xf80) — init helper, exact internals unknown (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a564",
+   "target": {
+    "declaring_type": "Game.Level.LevelShower",
+    "file_offset": "0x1e063a0",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 11130,
+    "name": "GetPuddleSpawnPoint",
+    "parameter_count": 0,
+    "token": "0x06002b7b",
+    "vaddr": "0x1e0a3a0"
+   },
+   "note": "LevelShower.GetPuddleSpawnPoint(this) — x0=this, x1=0; the return value is DISCARDED (x0 is overwritten by mov x0,x20 at 0x1e0a574 before the next call)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a590",
+   "target": {
+    "declaring_type": "PWC.Level.LevelSpawner",
+    "file_offset": "0x22b4c3c",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 31935,
+    "name": "TryInstantiate",
+    "parameter_count": 8,
+    "token": "0x06007cc0",
+    "vaddr": "0x22b8c3c"
+   },
+   "note": "LevelSpawner.TryInstantiate(_spawner, _puddlePrefab, 0, 3, 0, out [sp,#8], 0, 0, 0) — x0=_spawner, x1=_puddlePrefab, x2=0, w3=3, w4=0, x5=sp+8 out, w6=0, x7=0, [sp]=0; the return value w0 is IGNORED (no branch on it before the wait allocation at 0x1e0a5a0)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a5a0",
+   "target": "0x1b88970",
+   "note": "Allocation helper for the WaitForSeconds object (state 1/2 block); exact internals unknown (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a5b0",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   },
+   "note": "WaitForSeconds..ctor, s0 = 3.0f literal (fmov s0, #3.0 at 0x1e0a5a4); x0 = allocated object; x1=xzr."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a5c0",
+   "target": "0x1b88694",
+   "note": "Write barrier after storing wait at +0x18 (x0 = object+0x18, x1 = wait)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a5e4",
+   "target": "0x1b88970",
+   "note": "Allocation helper for the WaitForSeconds object (state-0 block); exact internals unknown (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a5f4",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   },
+   "note": "WaitForSeconds..ctor, s0 = 0.5f literal (fmov s0, #0.5 at 0x1e0a5e8); x0 = allocated object; x1=xzr."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a604",
+   "target": "0x1b88694",
+   "note": "Write barrier after storing wait at +0x18 (x0 = object+0x18, x1 = wait)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1e0a62c",
+   "target": "0x1b88980",
+   "note": "Null-failure helper (this or _spawner null — see transitions); exact semantics unknown (U1)."
+  }
+ ],
+ "cancellation": {
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "dispose_not_measured": "Dispose body was NOT measured in this run (U2); nothing is claimed about whether Dispose marks the iterator cancelled.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-01-sub-batch-2"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the yield paths (the 0.5s wait in state 0, the 3.0s wait in states 1/2); no clear on normal termination is observed in the pinned MoveNext. Both get_Current bodies were NOT measured in this run (U2); Cpp2IL records Length 8 for both.",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 296,
+   "file": "batch-01/sub-batch-2/020007c4/flow-census.json",
+   "note": "74 reachable instructions, 296-byte MoveNext window, bounded_flow_only; all addresses/calls/taken edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "be0e9034c606f772da7a90b0225df17182c458a207704f81e54b6d24c3bd1118"
+  },
+  {
+   "bytes": 296,
+   "file": "batch-01/sub-batch-2/020007c4/flow-census.bin",
+   "note": "MoveNext window 0x1e0a508..0x1e0a630; disassembled in this run with capstone 5.0.7",
+   "sha256": "2e7277bea7442a2469c816b00b430faffcb0db186438ff8e1058e4026a2d1ecf"
+  },
+  {
+   "bytes": 1751,
+   "file": "batch-01/sub-batch-2/evidence/diffablecs/Assembly-CSharp/Game/Level/LevelShower.cs",
+   "note": "d__8 class lines 6-25 (3 fields); SpawnPuddles factory lines 64-65; owner fields _spawner +0xA8 (line 46), _puddlePrefab +0xB8 (line 50)",
+   "sha256": "c60b4d1d715acd9911e5c70f367b586d6dce27878eac64584018eba8e21b7098"
+  },
+  {
+   "bytes": 2017,
+   "file": "batch-01/sub-batch-2/020007c4/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "dc51e72af9cb3c5edfe5aa63f5d662550c77eb19dc7ec5115156c4766de881ff"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020007c4/**), batch 2, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If GetPuddleSpawnPoint or TryInstantiate throws, MoveNext propagates it (no catch/finally in the pinned 296-byte window); state is already -1 (stored at 0x1e0a554/0x1e0a5d4), so a later MoveNext takes the T4 path (return false) — but whether Unity ever calls MoveNext again after a throw is UNKNOWN (U3). A throw after TryInstantiate leaves the puddle instantiated but the 3.0s wait unscheduled.",
+  "exception_order": "state=-1 store precedes the null checks, the spawn point call and the TryInstantiate call on both state paths.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven for the window; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, allocation, constructors, write barriers and the managed callees return normally unless an error path is explicitly described.",
+  "null_guards": "Two null sites converge on helper 0x1b88980 (0x1e0a62c). Whether that helper throws, returns, or never returns is UNKNOWN (U1). The state-0 block has no null check at all.",
+  "reset": "NOT measured in this run (U2); no throw is claimed for this child."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run (MoveNext claims come from the already-downloaded census .bin/.json disassembled here; factory/ctor/Dispose/Current/Reset claims are NOT made)"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": null,
+   "status": "Listed as an in_repo_input of this child in the spec; SHA not recorded in the spec; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": null,
+   "status": "Listed as an in_repo_input of this child in the spec; SHA not recorded in the spec; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": null,
+   "status": "Listed as an in_repo_input of this child in the spec; SHA not recorded in the spec; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an in_repo_input of this child in the spec; SHA not recorded in the spec; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory is the C# iterator method private IEnumerator SpawnPuddles() { } — LevelShower.cs lines 64-65, [IteratorStateMachine(typeof(<SpawnPuddles>d__8))] (see .cs); its native token/vaddr and the allocation/ctor bodies were NOT recovered in this run — no .bin/.asm.txt for the factory window exists locally (see U2). The factory supplies state 0 by the C# iterator convention; that convention itself is not re-proven here.",
+  "owner": "Game.Level.LevelShower",
+  "typedef_index": 1986
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "LevelShower.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "LevelShower.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "LevelShower.cs line 10: 'public LevelShower <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior per-child contract exists for this child; the transition table below is built from the independent disassembly of the verified .bin in this run, cross-checked against the census (see disassembly_in_this_run).",
+  "bin_sha256": "2e7277bea7442a2469c816b00b430faffcb0db186438ff8e1058e4026a2d1ecf",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init helper (x1 type)",
+    "site": "0x1e0a52c",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "GetPuddleSpawnPoint (return discarded)",
+    "site": "0x1e0a564",
+    "target": "0x1e0a3a0"
+   },
+   {
+    "kind": "BL",
+    "role": "LevelSpawner.TryInstantiate (return ignored)",
+    "site": "0x1e0a590",
+    "target": "0x22b8c3c"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds allocation helper (3.0s wait)",
+    "site": "0x1e0a5a0",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds .ctor (3.0f)",
+    "site": "0x1e0a5b0",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current store (+0x18)",
+    "site": "0x1e0a5c0",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds allocation helper (0.5s wait)",
+    "site": "0x1e0a5e4",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "WaitForSeconds .ctor (0.5f)",
+    "site": "0x1e0a5f4",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "write barrier after Current store (+0x18, 2nd)",
+    "site": "0x1e0a604",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "null-failure helper",
+    "site": "0x1e0a62c",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "74/74",
+   "calls_match_census": "10/10",
+   "taken_edges_match_census": "7/7",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1e0a508..0x1e0a630 (296 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x1e0a53c ldr w8,[x19,#0x10] (state)",
+   "0x1e0a540 sub w9,w8,#1; 0x1e0a544 cmp w9,#2; 0x1e0a548 b.hs 0x1e0a5cc (state 0 or state > 2 -> the shared 0x1e0a5cc block)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/020007c4.json",
+  "reachable_instructions": 74,
+  "sha256": "be0e9034c606f772da7a90b0225df17182c458a207704f81e54b6d24c3bd1118",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1e0a508..0x1e0a630 (296 bytes, next metadata start, capped=False)"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: no .bin/.asm.txt for the ctor window exists locally (see U2).",
+   "status": "not_measured_in_this_run"
+  },
+  "current": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: no .bin/.asm.txt for either get_Current window exists locally (see U2). Cpp2IL records '//Length: 8' for both getters in LevelShower.cs; the bytes were not verified.",
+   "status": "not_measured_in_this_run"
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: no .bin/.asm.txt for the Dispose window exists locally (see U2). Dispose is NOT claimed to be a no-op for this child.",
+   "status": "not_measured_in_this_run"
+  },
+  "factory": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: factory identity is the C# iterator method name from LevelShower.cs only; no token/vaddr/.bin (see U2).",
+   "status": "not_measured_in_this_run"
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run (see U2).",
+   "status": "not_measured_in_this_run"
+  },
+  "move": {
+   "bytes": 296,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1e0a630",
+   "sha256": "2e7277bea7442a2469c816b00b430faffcb0db186438ff8e1058e4026a2d1ecf",
+   "start": "0x1e0a508"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: no .bin/.asm.txt for the Reset window exists locally (see U2). No throw is claimed for this child.",
+   "status": "not_measured_in_this_run"
+  },
+  "start": {
+   "complete_body_proven": false,
+   "note": "Not measured in this run: the StartCoroutine call site / wrapper that starts this iterator was not recovered (see U3).",
+   "status": "not_measured_in_this_run"
+  }
+ },
+ "machine": "<SpawnPuddles>d__8",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "UNKNOWN target-side effects/exceptions (returns the puddle spawn point; the return value is discarded by MoveNext — the callee body was not measured)",
+    "receiver": "this (LevelShower)",
+    "shape": "BL GetPuddleSpawnPoint(this) — return discarded",
+    "site": "0x1e0a564 BL"
+   },
+   {
+    "effect": "UNKNOWN target-side effects/exceptions (instantiates a puddle prefab; the TryInstantiate body was not measured, and its return value is ignored)",
+    "receiver": "_spawner (LevelSpawner)",
+    "shape": "BL LevelSpawner.TryInstantiate(_spawner, _puddlePrefab, 0, 3, 0, out [sp,#8], 0, 0, 0)",
+    "site": "0x1e0a590 BL"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: LevelShower.GetPuddleSpawnPoint (0x1e0a3a0), LevelSpawner.TryInstantiate (0x22b8c3c), WaitForSeconds .ctor (0x3cd11cc, x2 sites). All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b88694, 0x1b88970, 0x1b88980). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U6).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1e0a554 (states 1/2) and 0x1e0a5d4 (state 0), before any null check, allocation or call",
+   "Current (+0x18) = new WaitForSeconds(0.5f) at 0x1e0a5fc (pre-indexed store), with write barrier at 0x1e0a604, only on the state-0 yield path",
+   "Current (+0x18) = new WaitForSeconds(3.0f) at 0x1e0a5b8 (pre-indexed store), with write barrier at 0x1e0a5c0, only on the state-1/2 yield path",
+   "state (+0x10) = w8 at 0x1e0a610 (shared return block: w8 = 1 on the state-0 path, w8 = 2 on the state-1/2 path), only on the yield paths"
+  ],
+  "no_writes_on_completion": "There is no in-machine completion path; on the other-states path no field is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "name": ".ctor",
+   "status": "not_measured_in_this_run"
+  },
+  "current": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "name": "System.Collections.IEnumerator.get_Current",
+   "status": "not_measured_in_this_run"
+  },
+  "dispose": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "name": "System.IDisposable.Dispose",
+   "status": "not_measured_in_this_run"
+  },
+  "factory": {
+   "declaring_type": "Game.Level.LevelShower",
+   "name": "SpawnPuddles",
+   "status": "name_only_from_cs_no_token_or_vaddr"
+  },
+  "generic_current": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "status": "not_measured_in_this_run"
+  },
+  "move": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "file_offset": null,
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 11134,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06002b7f",
+   "vaddr": "0x1e0a508",
+   "note": "file_offset not recorded in the census entry; not derived here"
+  },
+  "reset": {
+   "declaring_type": "<SpawnPuddles>d__8",
+   "name": "System.Collections.IEnumerator.Reset",
+   "status": "not_measured_in_this_run"
+  },
+  "start": {
+   "declaring_type": "Game.Level.LevelShower",
+   "name": "StartCoroutine call site (not recovered)",
+   "status": "not_measured_in_this_run"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "Game.Level.LevelShower",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "FIRST CONTRACT for this child — built in this run from the verified census .bin/.json disassembly plus the owner .cs; no prior per-child contract exists to reconcile against. Nothing was carried over verbatim except the census metadata (method token/vaddr, reachable set, calls) and the .cs field offsets, both re-verified here.",
+  "what_changed_vs_prior_contract": []
+ },
+ "review_gate": {
+  "note": "No prior contract and no recorded independent review exist for this child; the queue record has attempts=[], review=null (per the spec base). The contract in this run has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary (the factory name from the .cs).",
+  "entry_used": {
+   "call_shape": "Not recovered in this run (see U3). The factory method SpawnPuddles carries [IteratorStateMachine(typeof(<SpawnPuddles>d__8))] in LevelShower.cs; which StartCoroutine overload starts it, and on which host, was not measured."
+  },
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS"
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle (MoveNext only). LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory/ctor/Dispose/Current/Reset were not measured.",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/020007c4",
+ "temporal_boundaries": {
+  "wait_durations": "WaitForSeconds(0.5f) in state 0 (fmov s0,#0.5 at 0x1e0a5e8) and WaitForSeconds(3.0f) in states 1/2 (fmov s0,#3.0 at 0x1e0a5a4) — both literals; no clamp, no NaN/Infinity rule measured (no float compare precedes either .ctor call). The actual scaled-time scheduling is a Unity engine behavior, not measured here (U3).",
+  "loop_shape": "UNBOUNDED loop (while(true)-shaped): state 0 -> (0.5s wait) -> state 1 -> (spawn + 3.0s wait) -> state 2 -> (spawn + 3.0s wait) -> state 2 -> ... No transition inside MoveNext returns false except the unreachable other-states path (T4) and the null-helper path (T5). Termination is external only (StopCoroutine/host destruction/Dispose — none measured, U2/U3).",
+  "completion_order": "state=-1 is stored before the null checks, the spawn point call and the TryInstantiate call on both state paths.",
+  "yield_value": "Current on every yield is a fresh WaitForSeconds object (one per 0.5s wait, one per 3.0s wait); the previous wait is not reused."
+ },
+ "title": "Contrato temporal de <SpawnPuddles>d__8 — recorte local condicionado",
+ "transitions": [
+  {
+   "id": "T0",
+   "operation": "factory SpawnPuddles",
+   "state_after": 0,
+   "result": "new iterator (name only; body not measured — U2)",
+   "steps": [
+    "factory method carries [IteratorStateMachine(typeof(<SpawnPuddles>d__8))]"
+   ],
+   "evidence_sites": [
+    "LevelShower.cs:64-65"
+   ],
+   "evidence_files": [
+    "evidence/diffablecs/Assembly-CSharp/Game/Level/LevelShower.cs"
+   ],
+   "note": "Name/signature from the .cs only; token/vaddr/body not recovered in this run."
+  },
+  {
+   "id": "T1",
+   "operation": "MoveNext (dispatch)",
+   "state_before": "any",
+   "result": "routes to the shared state-1/2 block, or to the shared state-0/other-states block",
+   "steps": [
+    "one lazy class-init guard (flag byte at 0x44fac8f; if unset, init BL 0x1b886e8 at 0x1e0a52c (GOT 0xf80), flag set at 0x1e0a534)",
+    "out slot [sp,#8] zeroed at 0x1e0a538",
+    "state loaded at 0x1e0a53c; sub w9,w8,#1 (0x1e0a540); cmp w9,#2 (0x1e0a544); b.hs 0x1e0a5cc (0x1e0a548) — states 1 and 2 fall through to the shared block (T3), state 0 and states > 2 go to 0x1e0a5cc (T2/T4)"
+   ],
+   "evidence_sites": [
+    "0x1e0a508",
+    "0x1e0a50c",
+    "0x1e0a510",
+    "0x1e0a514",
+    "0x1e0a518",
+    "0x1e0a51c",
+    "0x1e0a520",
+    "0x1e0a524",
+    "0x1e0a528",
+    "0x1e0a52c",
+    "0x1e0a530",
+    "0x1e0a534",
+    "0x1e0a538",
+    "0x1e0a53c",
+    "0x1e0a540",
+    "0x1e0a544",
+    "0x1e0a548"
+   ],
+   "evidence_files": [
+    "move-next.asm.txt",
+    "flow-census/020007c4.json"
+   ],
+   "note": "The dispatch uses unsigned subtraction (state-1 in [0,2)) — states 1 and 2 share one block (T3); state 0 and states > 2 go to the same target address (0x1e0a5cc) where cbnz w8,0x1e0a618 separates them (T2/T4). Only ONE init guard exists in this window (measured, not assumed)."
+  },
+  {
+   "id": "T2",
+   "operation": "MoveNext (state 0: wait 0.5s, then yield)",
+   "state_before": 0,
+   "state_after": 1,
+   "result": true,
+   "callback_invoked": false,
+   "steps": [
+    "0x1e0a5cc: cbnz w8,0x1e0a618 — state != 0 goes to the false path (T4); state 0 falls through",
+    "state=-1 at 0x1e0a5d4 (str w8,[x19,#0x10]); NO null check on this runs in the state-0 block — this is never loaded or checked here",
+    "WaitForSeconds(0.5f) allocated (0x1e0a5e4) and constructed (0x1e0a5f4, fmov s0,#0.5 at 0x1e0a5e8); Current (+0x18) = wait (str x20,[x0,#0x18]! at 0x1e0a5fc), write barrier (0x1e0a604)",
+    "w8 = 1 (0x1e0a608); shared return block 0x1e0a60c: mov w0,#1, state = w8 = 1 (str w8,[x19,#0x10] at 0x1e0a610), return true"
+   ],
+   "evidence_sites": [
+    "0x1e0a5cc",
+    "0x1e0a5d0",
+    "0x1e0a5d4",
+    "0x1e0a5d8",
+    "0x1e0a5dc",
+    "0x1e0a5e0",
+    "0x1e0a5e4",
+    "0x1e0a5e8",
+    "0x1e0a5ec",
+    "0x1e0a5f0",
+    "0x1e0a5f4",
+    "0x1e0a5f8",
+    "0x1e0a5fc",
+    "0x1e0a600",
+    "0x1e0a604",
+    "0x1e0a608",
+    "0x1e0a60c",
+    "0x1e0a610",
+    "0x1e0a614"
+   ],
+   "evidence_files": [
+    "move-next.asm.txt",
+    "flow-census/020007c4.json"
+   ],
+   "note": "The 0.5f wait is a literal (fmov s0,#0.5). The state-0 block has NO null check on this — measured, not assumed (the null helper is only reachable from the state-1/2 block). The state value is written by the shared return block (0x1e0a60c..0x1e0a610), not in the state-0 block itself."
+  },
+  {
+   "id": "T3",
+   "operation": "MoveNext (states 1 and 2: spawn a puddle, wait 3.0s, loop)",
+   "state_before": "1 or 2",
+   "state_after": 2,
+   "result": true,
+   "callback_invoked": true,
+   "steps": [
+    "0x1e0a54c (fall-through from the dispatch): ldr x0,[x19,#0x20] (this); state=-1 at 0x1e0a554 (str w8,[x19,#0x10])",
+    "cbz this (0x1e0a558) -> null-failure helper (T5)",
+    "x20 = _spawner ([x0,#0xa8], 0x1e0a55c); x21 = _puddlePrefab ([x0,#0xb8], 0x1e0a560)",
+    "GetPuddleSpawnPoint(this) at 0x1e0a564 — the return value is DISCARDED (mov x0,x20 at 0x1e0a574 overwrites x0 before the next call)",
+    "cbz _spawner (0x1e0a568) -> null-failure helper (T5)",
+    "TryInstantiate args: add x5,sp,#8 (out, 0x1e0a56c); mov w3,#3 (0x1e0a570); mov x0,x20 (_spawner); mov x1,x21 (_puddlePrefab); mov x2,xzr; mov w4,wzr; mov w6,wzr; mov x7,xzr; str xzr,[sp] (0x1e0a58c); bl 0x22b8c3c at 0x1e0a590",
+    "the TryInstantiate return value w0 is IGNORED — no branch on it between the call (0x1e0a590) and the wait allocation (0x1e0a5a0); the spawn ALWAYS proceeds to the wait",
+    "WaitForSeconds(3.0f) allocated (0x1e0a5a0) and constructed (0x1e0a5b0, fmov s0,#3.0 at 0x1e0a5a4); Current (+0x18) = wait (str x20,[x0,#0x18]! at 0x1e0a5b8), write barrier (0x1e0a5c0)",
+    "w8 = 2 (0x1e0a5c4); shared return block 0x1e0a60c: mov w0,#1, state = w8 = 2 (str w8,[x19,#0x10] at 0x1e0a610), return true"
+   ],
+   "evidence_sites": [
+    "0x1e0a54c",
+    "0x1e0a550",
+    "0x1e0a554",
+    "0x1e0a558",
+    "0x1e0a55c",
+    "0x1e0a560",
+    "0x1e0a564",
+    "0x1e0a568",
+    "0x1e0a56c",
+    "0x1e0a570",
+    "0x1e0a574",
+    "0x1e0a578",
+    "0x1e0a57c",
+    "0x1e0a580",
+    "0x1e0a584",
+    "0x1e0a588",
+    "0x1e0a58c",
+    "0x1e0a590",
+    "0x1e0a594",
+    "0x1e0a598",
+    "0x1e0a59c",
+    "0x1e0a5a0",
+    "0x1e0a5a4",
+    "0x1e0a5a8",
+    "0x1e0a5ac",
+    "0x1e0a5b0",
+    "0x1e0a5b4",
+    "0x1e0a5b8",
+    "0x1e0a5bc",
+    "0x1e0a5c0",
+    "0x1e0a5c4",
+    "0x1e0a5c8",
+    "0x1e0a60c",
+    "0x1e0a610",
+    "0x1e0a614"
+   ],
+   "evidence_files": [
+    "move-next.asm.txt",
+    "flow-census/020007c4.json"
+   ],
+   "note": "The loop is 2 -> 2 forever: state 1 enters this block once, then every entry sets state = 2 and returns true. There is NO in-machine exit from this loop (see temporal_boundaries). The GetPuddleSpawnPoint return is discarded and the TryInstantiate return is ignored — both measured, not assumed."
+  },
+  {
+   "id": "T4",
+   "operation": "MoveNext (any other state)",
+   "state_before": "any int32 except 0, 1 and 2",
+   "state_after": "unchanged",
+   "result": false,
+   "callback_invoked": false,
+   "steps": [
+    "the b.hs at 0x1e0a548 routes state 0 and states > 2 to 0x1e0a5cc; there cbnz w8,0x1e0a618 (state != 0) -> 0x1e0a618: mov w0,wzr, epilogue, return false; no state write, no callback, no field write"
+   ],
+   "evidence_sites": [
+    "0x1e0a548",
+    "0x1e0a5cc",
+    "0x1e0a618",
+    "0x1e0a61c"
+   ],
+   "evidence_files": [
+    "move-next.asm.txt",
+    "flow-census/020007c4.json"
+   ],
+   "note": "This is the terminal behavior after completion and after Dispose (whatever Dispose does — U2). The branch that separates the state-0 wait from the other-states false return inside the shared block IS pinned: cbnz w8,0x1e0a618 at 0x1e0a5cc."
+  },
+  {
+   "id": "T5",
+   "operation": "MoveNext (null guard)",
+   "state_before": "1 or 2",
+   "state_after": -1,
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "callback_invoked": false,
+   "steps": [
+    "null this (0x1e0a558) or null _spawner (0x1e0a568) -> BL 0x1b88980 at 0x1e0a62c"
+   ],
+   "evidence_sites": [
+    "0x1e0a558",
+    "0x1e0a568",
+    "0x1e0a62c"
+   ],
+   "evidence_files": [
+    "move-next.asm.txt",
+    "flow-census/020007c4.json"
+   ],
+   "note": "Two null sites converge on the same helper; exact effect unknown (U1). State is already -1. The state-0 block has no null check at all, so a null this in state 0 is NOT caught here."
+  },
+  {
+   "id": "T6",
+   "operation": "Dispose / get_Current / Reset",
+   "state_before": "any",
+   "state_after": "NOT_MEASURED",
+   "result": "NOT_MEASURED_IN_THIS_RUN",
+   "steps": [
+    "No .bin/.asm.txt for these windows exists locally; no claim is made about Dispose (not claimed to be a no-op), Current (outside the yield path) or Reset."
+   ],
+   "evidence_sites": [],
+   "evidence_files": [],
+   "note": "Explicit non-row: the absence of evidence is recorded instead of a fabricated lifecycle step (U2)."
+  }
+ ],
+ "type_definition_index": 1986,
+ "type_token": "0x020007c4",
+ "unknowns": [
+  {
+   "evidence": "Helper 0x1b88980 is called from the null-guard sites 0x1e0a558, 0x1e0a568; it is the same address as the null-failure helper recorded in the pilot contract (02000278 result.json, U1), outside the managed MethodDef vaddr range; no runtime/codegen index was available in this run.",
+   "unknown": "Helper 0x1b88980 — exact semantics on the null-guard paths (does it throw, which exception, does it return).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass.",
+   "id": "U1"
+  },
+  {
+   "evidence": "No .bin/.asm.txt exists locally for the factory, ctor, Dispose, get_Current (x2) or Reset windows; only the MoveNext window was downloaded and disassembled in this run.",
+   "unknown": "Internal structure and bodies of the factory, .ctor, Dispose, both get_Current getters and Reset — including whether Dispose is a no-op, what Current returns outside yields, and whether Reset throws.",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the five windows (libil2cpp.so absent locally, hash-pinned to the user PC/Drive) or the producer's per-window .asm.txt outputs.",
+   "id": "U2"
+  },
+  {
+   "evidence": "No StartCoroutine/StopCoroutine call site, scheduler timing, disposal order, exception propagation or host lifecycle execution was observed in this run.",
+   "unknown": "Unity scheduler semantics of the yields and of starting/stopping this coroutine — resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child.",
+   "id": "U3"
+  },
+  {
+   "evidence": "Called from the MoveNext window; all are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "unknown": "Helper initialization/allocation/write-barrier internals (0x1b88694 write barrier, 0x1b886e8 lazy class init, 0x1b88970 allocation).",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1.",
+   "id": "U4"
+  },
+  {
+   "evidence": "Every inspection window ends at the next metadata start (complete_body_proven=false for all); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "unknown": "Full exception regions and complete method bodies.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout.",
+   "id": "U5"
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (tasks.json rev 1919): this child lists T022/T023/T024/T025 as dependencies; no T022/T023/T024/T025 record was examined in this run and their scope is not in the local inputs.",
+   "id": "U6",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities and scheduler semantics)."
+  },
+  {
+   "evidence": "t026_acceptance.json (parent gate, via t026_proposed_tasks.json): 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U7",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

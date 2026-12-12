@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -105,20 +93,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -126,18 +100,19 @@
     "root_game_object_count": 30,
     "component_instance_count": 1723,
     "unresolved_record_count": 0,
-    "unknowns_recorded": 3,
+    "unknowns_recorded": 4,
     "script_type_count": 129,
     "prefab_instances": 0,
     "prefab_instances_authored_in_scene": 0
   },
   "classification_breakdown": {
-    "gameplay_logic": 114,
+    "gameplay_logic": 115,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 254,
     "auxiliary_data": 47,
-    "ui_infrastructure": 255,
-    "gameplay_ui": 83
+    "editor_only": 0
   },
-  "finding": "Waterpark Tower F1 (L77) combina puzzles locais: LevelLightSecretHandler GO60 requer três luzes ligadas e duas desligadas e seu UnityEvent chama ForceSlideToMax no slider secreto; um LevelLockedCarrotCabinet possui lâmpada e porta. Dois LevelSlideSwitcherHandler conectam localmente os tipos 103 e 102. Não há broadcaster/listener global Secret identificado. Requisitos completos do armário e efeito da transição não foram estabelecidos.",
+  "finding": "Waterpark Tower F1 (L77) combina puzzles locais: LevelLightSecretHandler GO60 (componente 1526) existe, mas seus campos serializados (requisitos on/off e UnityEvent) não constam do objects.jsonl entregue; os valores 3 ligadas / 2 desligadas e o callback ForceSlideToMax no slider GO114 são hipótese não verificada a partir desta evidência; um LevelLockedCarrotCabinet possui lâmpada e porta. Dois LevelSlideSwitcherHandler conectam localmente os tipos 103 e 102. Não há broadcaster/listener global Secret identificado. Requisitos completos do armário e efeito da transição não foram estabelecidos.",
   "features": [
     {
       "title": "Puzzle de luz e slider secreto",
@@ -160,7 +135,7 @@
           "sha256": "cab4ffb077e365fe57e8bf0e44d979baf10501a84be4b1cd35f7822cc573c4d9"
         }
       ],
-      "evidence": "GO60 referencia três luzes ligadas e duas desligadas; OnSolve chama ForceSlideToMax no slider GO114. LightManager GO65 e componentes LightSystem seguem classificação canônica."
+      "evidence": "GO60 (LevelLightSecretHandler, comp 1526) existe e o slider GO114 (LevelSlider, comp 1661) existe, mas os requisitos on/off e o callback OnSolve/ForceSlideToMax não constam dos campos serializados entregues; hipótese não verificada. LightManager GO65 e componentes LightSystem seguem classificação canônica."
     },
     {
       "title": "Armário com lâmpada e porta",
@@ -209,10 +184,9 @@
     "light_secret": {
       "object_id": 60,
       "component_id": 1526,
-      "required_on_count": 3,
-      "required_off_count": 2,
       "callback_component": 1661,
-      "callback": "ForceSlideToMax"
+      "status": "unverified_hypothesis",
+      "note": "required_on_count 3, required_off_count 2 e callback ForceSlideToMax não constam dos campos serializados em objects.jsonl (0 ocorrências de 'ForceSlideToMax' e 'required_on'); valores não reproduzíveis a partir da evidência entregue da cena; a origem alegada seriam os dumps out/mb/*.jsonl.gz, cujas SHAs não foram conferidas aqui."
     },
     "locked_cabinet": {
       "object_id": 18,
@@ -235,11 +209,11 @@
       }
     ]
   },
-  "acceptance_coverage": "BuildSettings/navigation-map e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
+  "acceptance_coverage": "BuildSettings e conteúdo corroboram estaticamente a cena; associação do payload levelN ao índice é inferida pela convenção. Raízes, objetos, componentes e referências locais foram reconciliados; não prova runtime.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
     "Classified every component and object with the canonical LightSystem priority; separately reviewed BackgroundPlanetEvents follows its day/night event role; LightSystem managers/areas/sources are gameplay_logic and Lit* without feature scripts are auxiliary_data."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
@@ -256,5 +230,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json has no entry for level99."
+  ]
 }

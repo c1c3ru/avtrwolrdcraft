@@ -122,11 +122,15 @@ namespace AvatarWorld.EditorTools
         /// </summary>
         public static void BuildAndroidSideBySide()
         {
-            ConfigureAndroid();
+            var previousAppId = PlayerSettings.GetApplicationIdentifier(NamedBuildTarget.Android);
+            var previousName = PlayerSettings.productName;
+            var previousMinSdk = PlayerSettings.Android.minSdkVersion;
             try
             {
+                ConfigureAndroid();
                 PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, AppId + ".sbs");
                 PlayerSettings.productName = "Avatar World (teste)";
+                PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel26;
                 Directory.CreateDirectory("Builds");
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
                 {
@@ -136,11 +140,15 @@ namespace AvatarWorld.EditorTools
                     options = BuildOptions.None,
                 });
                 Debug.Log("ProjectSetup: sidebyside build " + report.summary.result + " (" + report.summary.totalSize + " bytes)");
-                if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded) EditorApplication.Exit(1);
+                if (report.summary.result != UnityEditor.Build.Reporting.BuildResult.Succeeded)
+                    throw new BuildFailedException("ProjectSetup: falha no build Android lado a lado");
             }
             finally
             {
-                ConfigureAndroid();
+                PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, previousAppId);
+                PlayerSettings.productName = previousName;
+                PlayerSettings.Android.minSdkVersion = previousMinSdk;
+                AssetDatabase.SaveAssets();
             }
         }
 

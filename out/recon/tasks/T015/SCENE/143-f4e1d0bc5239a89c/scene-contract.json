@@ -11,26 +11,10 @@
   "source": {
     "path": "UnityFS entry level143",
     "sha256": "cbbb8f4d45ceec63189ad3e30fed1d367c83a276fc5b55b4eee540fd69cf9777",
-    "container": {
-      "path": "assets/split_UnityDataAssetPack.apk",
-      "member": "assets/bin/Data/datapack.unity3d",
-      "unity_version": "2022.3.70f1",
-      "packaged_level_payload_count": 253,
-      "buildsettings_candidate_payload_count": 253,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
     "git_verifiable": false,
     "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
   },
   "binding_evidence": [
-    {
-      "signal": "buildsettings_position_and_count",
-      "detail": "out/navigation-map/scenes.json entry for build_index 143 states scene_path Assets/Game/Towns/Countryside/Scenes/Level_Pasture_L156.unity; 253 BuildSettings scenes == 253 packaged level payloads.",
-      "reused_from_T042": true,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
     {
       "signal": "level_emptybase_family_membership",
       "detail": "225/253 cached scenes carry PWC.Level.LevelManager/PWC.LevelPhone.Phone (the 'Level' EmptyBase family signature, grep re-run against all 253 out/recon/tasks/T042/scene-contracts/*/objects.jsonl in this task); this scene is one of them (own roots include LevelManagers, LevelCamera, LevelCanvas, LevelSwitcher), consistent with the already-catalogued 'Level' template.",
@@ -57,7 +41,7 @@
     },
     {
       "signal": "pasture_countryside_content_cross_check",
-      "detail": "Scene carries 5 'Puddle*DropArea' objects plus Game.Level.Level*Puddle*Handler-family scripts (dog/cat/fountain/toddler contextual-animation handlers, matching the LightSystem-rule-documented furniture/animal-interaction vocabulary already seen in sibling town scenes), a 'Stables_Sign_L156' root, and dozens of own-suffixed foreground grass/flower/butterfly decoration roots -- consistent with a dedicated farm/pasture level in the Countryside town, not a shared template.",
+      "detail": "Scene carries 10 'Puddle*DropArea' objects plus Game.Level.Level*Puddle*Handler-family scripts (dog/cat/fountain/toddler contextual-animation handlers, matching the LightSystem-rule-documented furniture/animal-interaction vocabulary already seen in sibling town scenes), a 'Stables_Sign_L156' root, and dozens of own-suffixed foreground grass/flower/butterfly decoration roots -- consistent with a dedicated farm/pasture level in the Countryside town, not a shared template.",
       "reused_from_T042": false,
       "new_in_this_task": true,
       "git_verifiable": true,
@@ -81,5 +65,38 @@
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
   },
-  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files."
+  "local_artifact_provenance_disclosure": "Citations below marked git_verifiable: false reference local-only build artifacts deliberately excluded from git (.gitignore: \"Derived reconstruction evidence ...; keep source/manifests in Git\"), reproducible given the source APK but not independently fetchable from a git checkout alone. This is a structural property of this evidence class, not an error in this task's analysis; scene-binding conclusions rely on the signals marked git_verifiable: true, which are self-contained in committed files.",
+  "cached_root_crosscheck": {
+    "source": {
+      "path": "out/scene_roots.json",
+      "sha256": "ca83f71d15922d2bf72cfaa9475394a6d0e984b4ad2ec9d99ef49b9fe850a6da"
+    },
+    "cached_root_count": 136,
+    "extracted_root_count": 136,
+    "exact_match_by_game_object_id_name_and_transform_id": true,
+    "evidence_class": "STATIC_exact_root_tuple_crosscheck"
+  },
+  "unity_component_type_counts": {
+    "AudioListener": 1,
+    "Camera": 1,
+    "Canvas": 1,
+    "CanvasRenderer": 244,
+    "MeshFilter": 10,
+    "MeshRenderer": 10,
+    "MonoBehaviour": 1628,
+    "ParticleSystem": 6,
+    "ParticleSystemRenderer": 6,
+    "PolygonCollider2D": 94,
+    "RectTransform": 343,
+    "SortingGroup": 142,
+    "SpriteRenderer": 131,
+    "Transform": 420
+  },
+  "classification_breakdown_by_gameobject": {
+    "gameplay_logic": 331,
+    "gameplay_ui": 32,
+    "auxiliary_data": 182,
+    "ui_infrastructure": 218
+  },
+  "finding": "Level_Pasture_L156 is a dedicated farm/pasture level in the Countryside town built on the 225-scene 'Level' EmptyBase template. Its most relevant content finding is a genuine multi-trigger 'Secret' easter egg, 'Secret_Old_Friends_L196' (root object with LevelOnSecretSolvedEvent as listener and two child LevelSecretSolveBroadcaster triggers, one of them a feed-item drop/consumer area), explicitly tied by name to level196 -- a real instance of the project's documented Secret mechanic, distinct from five other 'Secret'/'FindGateTokens'-named spawner objects in the same scene (SecretButterfliesAndFireflies, FindGateTokensButterflySecret, FindGateTokensSecret, SecretFlowerCrownSpawner, SecretTokensCowBellSpawner) which were verified to carry NO LevelSecretSolveBroadcaster/LevelOnSecretSolvedEvent and instead use only generic OneTimeEvent/LevelEventCounterHandler/LevelSpawner building blocks -- a separate, informally-named hidden-collectible hunt, not an instance of the formal Secret system nor of the distinct 'Retro Hunt' system from task 028. A second cross-level link was reported nested as a child of the scene's own searchable item 'Secret_Note_L156' (parentage not verifiable from the delivered evidence: objects.jsonl for this scene is not in the repo at HEAD): a bare-sprite child object 'Secret_Clue_01_L59__Open' ties this level into the already-documented level59/ShopBoulevard fetch-quest chain (tasks 018/019/022). A third cross-level prop, 'Trough_01_L150' (LevelFillableHandler), is reused from level150 unmodified."
 }

@@ -1,0 +1,319 @@
+{
+ "base": {
+  "main_head": "08a0ac61",
+  "queue_revision": 2087,
+  "tasks_json_sha256": "dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7"
+ },
+ "date": "2026-12-11",
+ "method": "Independent re-measurement: SHA-256 recomputed for all evidence files (census.json/census.bin/owner.cs/move-next.asm.txt) and verified against main HEAD 08a0ac61 via raw.githubusercontent.com (one file at a time, with pauses; 60/60 HTTP 200); independent AArch64 disassembly of every .bin with capstone 5.0.7 (system tool, not repo code) and full comparison against move-next.asm.txt, census reachable_addresses/calls/edges, result.json calls[]/calls_confirmed/transitions evidence_sites/field_writes, and owner.cs line citations; mnemonic+operand pattern checks over every in-window address cited in result.json prose (including a full sweep of ALL evidence_sites); GOT page+offset and flag [page,#off] existence checks against adrp+ldr/ldrb sequences; field-write site checks (store instructions) and write-barrier checks (BL 0x1b88694); queue records verified against tasks.json rev 2087 fetched from main; spec records verified against batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10. No GitHub write, no clone, no repo code executed, no queue or contract modified. Review scripts: batch-02/review/review_sub-batch-10.py, review_sub-batch-10_mnemonics.py, review_sub-batch-10_fieldwrites.py, review_sub-batch-10_got.py, review_sub-batch-10_operands.py, fetch_sub-batch-10.py; mechanical output: review_sub-batch-10_checks.json. NOTE: main has since advanced to 0731d02a (2026-12-11T20:29:09Z), but tasks.json at that head is byte-identical (same SHA dd1564be..., revision 2087), so the queue base is unchanged.",
+ "review": "independent-review-sub-batch-10",
+ "reviewer": "independent-review-sub-batch-10",
+ "shared_checks": [
+  "SHA-256 of census.json, census.bin and owner.cs recomputed for all 20 children and verified against main@08a0ac61 via raw.githubusercontent.com: 60/60 match (census.json/census.bin from out/recon/t026-flow-census/<token>.*, owner.cs from out/cpp2il/DiffableCs/<spec path>).",
+  "tasks.json rev 2087 fetched from main (reports/recon/tasks.json, SHA dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7): all 20 children pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null. This resolves the workers' recorded caveat that they had only read the local rev-2087 copy (batch-02/tasks_main.json, same SHA).",
+  "Spec records verified for all 20 children in batch-02/batch10_specs.json and in t026_proposed_tasks.json batch 10 (disposition required_additional_game_candidate, owner/machine/typedef/deps match); spec SHA 60d8cd7a... matches recomputation; evidence_provenance SHAs for inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json and t026_proposed_tasks.json match recomputation.",
+  "All 20 contracts state semantic_completion=false and review_gate NOT YET DONE; all 20 claim.json files have status 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing is marked done; unknowns include the T024/T025 dependency unknowns in all 20; 17 of 20 record the parent acceptance gate explicitly as can_close_t026=false (02000698, 02000ead and 02000eea lack that line — see their verdicts).",
+  "Census convention noted (not a worker error): the census lists one extra fallthrough edge from the last instruction to the exclusive stop, and a BR edge for an indirect branch (02000698). Both were allowed in the edge comparison.",
+  "02000f1f and 02000f68 dispatch shape verified as described (no lazy class-init prologue; cmp #1 + b.hi to a terminal check returning state<2 via cset w0,lo — 0x20863d4 and 0x20927d8 respectively; states 0 and 1 share one body).",
+  "02000fc4 single blr (delegate invoke) verified: ldr x8,[x20,#0x48]; cbz; ldr x9,[x8,#0x18]; ldr x0,[x8,#0x40]; ldr x2,[x8,#0x28]; blr x9 at 0x20b1f04.",
+  "02000f4a and 02000fd6 display-class scoping verified: fields[] cites only the machine-class fields; the <>c__DisplayClass fields are correctly excluded from fields[] and documented as the display-class fields MoveNext writes (02000f4a: <>c__DisplayClass6_0 lines 8-9; 02000fd6: <>c__DisplayClass18_0/19_0 lines 8-11, 24-25).",
+  "02000644 largest child of the sub-batch (621 instructions, 98 calls, 687 edges) fully re-measured with 0 divergences; the GOT reference [[0x41ac000+0xde0]]+0xb8 is grounded in the disassembly (adrp 0x1daff40 + ldr 0x1daff4c + ldr [x23] + ldr [x8,#0xb8] + ldp s11,s8)."
+ ],
+ "divergences_workers_missed": [
+  "02000698: jump-table addresses 0x290996e/0x2909965 instead of 0xb5596e/0xb55965 (disassembly: adrp 0xb55000 + 0x96e/0x965); B4/B5 misclassified as re-yielding when both always terminate (invoke at 0x1db49e0/0x1db49e4 falls to 0x1db49e8 -> return false); '19 additional branch edges' instead of 22 additional taken edges; flag byte 0x62ae8ca instead of 0x44fa8ca; state=-1 write site 0x1db48ac (mov) instead of 0x1db48b0 (store); GOT chain 0x5f61410/[x0,#0xb8] instead of 0x41ad410/[x0,#0xe0]; missing parent acceptance gate line. The worker's own notes claim the pending-candidate framing, which is honest, but these citations are wrong.",
+  "02000ec3: state stur cited at 0x206cba0 (epilogue ldp) instead of 0x206cb9c, in the T6 note and in field_writes_in_movenext. The worker's own notes claim no divergence.",
+  "02000eea: methods.current cites owner.cs line 21 and methods.generic_current cites line 15 — both are 'private get { }' bodies, not the get_Current stubs (lines 30 and 27); missing parent acceptance gate line; disassembly_in_this_run is the boolean true instead of the counts dict. The worker's own notes claim no divergence.",
+  "Taken-edge +1 in 10 children (02000eee, 02000eff, 02000f1f, 02000f29, 02000f4a, 02000f68, 02000fc4, 02000fc8, 02000fd6, 02000fda): flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census' N/N where N = census taken edges + 1 — the RET edge was counted as a taken edge. The census labels the RET edge kind RET, not taken. The other children in this sub-batch count taken edges exactly (02000644 '74/74', 02000ead '14/14 branch edges, plus 1 RET edge', 02000ec3 discloses the labeling difference). The workers' own notes claim no divergence in these 10.",
+  "02000ead: the explicit 'Parent acceptance gate: ... can_close_t026=false' note is missing (minor, non-blocking; parent acceptance is not claimed as met anywhere).",
+  "Shared root cause (same as batch 1): the workers generated evidence citations without a final re-read against the disassembly in these children (wrong adrp pages, off-by-one-instruction write-site citations, RET counted as a taken edge, getter-body lines cited for get_Current)."
+ ],
+ "recommendation": "Accept 7 children as scoped (02000644, 02000690, 02000693, 02000696, 0200097b, 02000eba, 02000ead). Return 13 children to their workers for the narrow numeric fixes listed in their reasons (02000ec3: 1 address in 2 places; 02000eea: 2 method lines + gate line + counts dict; the 10 taken-edge children: restate the taken_edges_match_census string to exclude the RET edge; 02000698: 7 fix groups, after which it is an accept-partial pending candidate, NOT a done), then re-review only the corrected lines — no transition rework is needed for any of them except 02000698's B4/B5 transition assignment (T3 evidence_sites). Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children).",
+ "verdicts": [
+  {
+   "child": "02000644",
+   "machine": "<PlayItemsFlyingAway>d__0",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json f167b02242c1a57e..., census.bin 2f922623d7d2a4c0..., owner.cs 8a82127b5bcc0055... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 621 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 98 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (687 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 15 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (21 GOT/flag refs); cited fmov/cmp immediates verified where present (1 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate).",
+    "NOTE (verified, not a fail): the GOT reference [[0x41ac000+0xde0]]+0xb8 in unknowns U10 is grounded — adrp x23,#0x41ac000 at 0x1daff40, ldr x23,[x23,#0xde0] at 0x1daff4c, ldr x8,[x23] at 0x1db0044, ldr x8,[x8,#0xb8] at 0x1db0054, ldp s11,s8,[x8] at 0x1db0058 (two floats). The auxiliary GOT script flagged it only because its adrp-window heuristic breaks on the two intervening adrps at 0x1daff44/0x1daff48."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine. Largest child of the sub-batch (621 instructions, 98 calls); all 98 calls and 687 edges re-measured."
+  },
+  {
+   "child": "02000690",
+   "machine": "<Start>d__14",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json f3b9b35668b6b891..., census.bin fb059ab0a45f029a..., owner.cs 5873b84731dca5df... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 164 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 24 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (188 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 14 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (4 GOT/flag refs); cited fmov/cmp immediates verified where present (0 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000693",
+   "machine": "<Start>d__1",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json a14bfaddec2c4005..., census.bin 4f6e5b2a93163906..., owner.cs 737f3bca05f11ee2... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 58 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (65 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 15 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (2 GOT/flag refs); cited fmov/cmp immediates verified where present (0 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000696",
+   "machine": "<DelayedStartFade>d__9",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json 0755b1f351138bc0..., census.bin 38ae0a3f4e01bc7f..., owner.cs f97a9f7e35a8cc6c... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 31 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 3 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (34 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 16 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (0 GOT/flag refs); cited fmov/cmp immediates verified where present (0 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "0200097b",
+   "machine": "<<LoadCloudSprites>g__DefaultIndices|0>d",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json 1e4d8e918bccb41a..., census.bin 7bfdefb696b6b6da..., owner.cs d3703a6264bf7353... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 27 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 1 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (31 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 14 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (0 GOT/flag refs); cited fmov/cmp immediates verified where present (3 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate).",
+    "NOTE (worker-disclosed, verified harmless): _evidence.json records move-next.asm.txt as 1131 bytes but the file on disk is 1135 bytes; its SHA matches _evidence.json exactly, so the content is the recorded disassembly and only the recorded byte count is off by 4."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000eba",
+   "machine": "<Start>d__9",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json 7fb2f51781324f27..., census.bin c90fcba23ece6e4a..., owner.cs d69fa484dc5495f9... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 71 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 10 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (79 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 24 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (3 GOT/flag refs); cited fmov/cmp immediates verified where present (0 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate recorded as can_close_t026=false.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate)."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000ead",
+   "machine": "<ScrollToStart>d__18",
+   "verdict": "accept",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json 5d4a1b559c8760ee..., census.bin 8a5e9ed9de22123a..., owner.cs a9f9072265657a66... — all three match the local files byte-for-byte; spec evidence sha matches the census.json (batch-02/batch10_specs.json and t026_proposed_tasks.json batch 10); all evidence_provenance SHAs (incl. inputs/t026_scheduler.json, t026_flow_census.json, t026_acceptance.json, t026_proposed_tasks.json 60d8cd7a..., tasks_main.json dd1564be...) match recomputation; claim.json evidence SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 70 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 9 calls (sites+kinds+targets) == census and == result.json calls[] and == flow_census_crosscheck.calls_confirmed; derived edges == census (83 edges; the single census-only fallthrough past the window end is the census convention, not a mismatch).",
+    "PASS: every transition evidence_site is a real instruction address in the window; every field line citation (fields[] cpp2il_confirmation) resolves to the claimed field name and offset in owner.cs; every methods[] line citation resolves to the claimed stub; factory signature found in owner.cs.",
+    "PASS: prose cross-checks: 8 mnemonic/address pattern checks OK (branch sites, targets, store sites, pair/range notations); all field_writes_in_movenext write sites are store instructions and all cited write barriers are BL 0x1b88694; all cited GOT page+offset and flag [page,#off] references verified against adrp+ldr/ldrb sequences in the disassembly (0 GOT/flag refs); cited fmov/cmp immediates verified where present (0 operand-oks).",
+    "PASS: unknowns explicit and complete for the recut (helpers, scheduler, callbacks, exception regions, unmeasured methods, dependencies T022-T025, unmeasured literals, global coverage); semantic_completion=false; review_gate NOT YET DONE; claim.json status is 'contract_complete_for_scope; awaiting independent review before done', github_modified=false, queue_modified=false; nothing marked done; parent acceptance gate line missing (see note below); parent acceptance is not claimed as met anywhere.",
+    "PASS: queue record verified against tasks.json rev 2087 on main (SHA dd1564be762723...): state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; disposition/owner/machine/typedef match the spec (batch-02/batch10_specs.json batch 10, required_additional_game_candidate).",
+    "DIVERGENCE (minor, non-blocking): the explicit 'Parent acceptance gate: ... can_close_t026=false' note present in the other 17 children is missing from this contract (result.json and notes.md); the parent acceptance is still not claimed as met anywhere — semantic_completion=false, review_gate NOT YET DONE, T024/T025 cited as blockers in the unknowns, and 'Independent review before done (child acceptance + parent acceptance)' is stated. Worker-disclosed: _evidence.json records asm_bytes 2368 but move-next.asm.txt on disk is 2372 bytes; SHA matches, content verified identical."
+   ],
+   "reason": "All claims measured and verified; no lifecycle, state, transition or effect fabricated; unknowns explicit and complete; parent acceptance stated as NOT MET.",
+   "scope_notes": "Accept is for the local conditioned contract as scoped (MoveNext window only; factory/.ctor/Dispose/get_Current/Reset unmeasured, recorded as unknowns), not for any lifecycle certification. The start function alone does not certify the coroutine."
+  },
+  {
+   "child": "02000ec3",
+   "machine": "<SyncPosition>d__75",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 252 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 21 calls == census and == result.json calls[]; derived edges == census (281 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all GOT/flag references verified (5 refs); 26 mnemonic/address pattern checks OK; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: the state write is cited at 0x206cba0 in two places — transition T6 note ('state = w20 via stur w20, [x19,#-8] at 0x206cba0') and field_writes_in_movenext ('state (+0x10) = w20 (1, 2 or 3) at 0x206cba0 (stur [x19,#-8]...)'). The disassembly at 0x206cba0 is 'ldp x20, x19, [sp, #0x60]' (first epilogue restore); the stur w20,[x19,#-8] is at 0x206cb9c. Same off-by-one class as the batch-1 020006f7 field_writes errors (cited address is the neighbouring instruction, not the store)."
+   ],
+   "reason": "One cited address is wrong in two places: the state stur is at 0x206cb9c, not at 0x206cba0 (which holds the epilogue ldp).",
+   "scope_notes": "Rejection is narrow and fixable: replace 0x206cba0 with 0x206cb9c in the T6 note and in the field_writes_in_movenext state entry. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000eea",
+   "machine": "<ListenOnlyToUI>d__7",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 40 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 5 calls == census and == result.json calls[]; derived edges == census (45 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] line citations resolve (owner.cs lines 8-10); ctor (line 25), dispose (line 39) and reset (line 36) citations resolve; all field_writes write sites are store instructions; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: methods.current cites owner.cs line 21 for 'System.Collections.IEnumerator.get_Current', and methods.generic_current cites owner.cs line 15 for 'System.Collections.Generic.IEnumerator<System.Object>.get_Current'. Both cited lines read 'private get { } //Length: 8' — the getter bodies inside the Current properties, which do not contain the method name. The actual get_Current stubs are at owner.cs line 30 ('private override object System.Collections.IEnumerator.get_Current() { }') and line 27 ('private override object System.Collections.Generic.IEnumerator<System.Object>.get_Current() { }'). All other 19 children in this sub-batch cite the get_Current stub lines directly.",
+    "FAIL: the explicit 'Parent acceptance gate: ... can_close_t026=false' note present in the other 17 children is missing from this contract (result.json and notes.md).",
+    "FAIL (minor): flow_census_crosscheck.disassembly_in_this_run is the boolean true, not the counts dict ('addresses_match_census', 'calls_match_census', 'taken_edges_match_census', tool, window) the other 19 children carry; the counts themselves were re-measured independently here (40/40 addresses, 5/5 calls, 8/8 taken edges) and agree."
+   ],
+   "reason": "Two method line citations point at the property getter bodies instead of the get_Current stubs (current: line 21 -> 30; generic_current: line 15 -> 27), and the parent acceptance gate line is missing.",
+   "scope_notes": "Rejection is narrow and fixable: correct the two methods line citations (21->30, 15->27), add the parent acceptance gate line, and restore the disassembly_in_this_run counts dict. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000eee",
+   "machine": "<Start>d__2",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 106 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 15 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (123 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '20/20', but the census has 19 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '19/19 taken edges (+1 RET edge = 20 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '20/20' but the census has 19 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '19/19 taken edges (+1 RET edge = 20 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000eff",
+   "machine": "<Start>d__2",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 64 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 11 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (71 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '10/10', but the census has 9 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '9/9 taken edges (+1 RET edge = 10 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '10/10' but the census has 9 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '9/9 taken edges (+1 RET edge = 10 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000f1f",
+   "machine": "<Animate>d__5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 42 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 4 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (46 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087. The b.hi/cset-lo dispatch shape (no lazy class-init prologue; first instruction is the state load at 0x208634c; cmp #1 + b.hi 0x20863c4, cset w0,lo at 0x20863d4 returning state<2) was verified against the disassembly and is correct.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '5/5', but the census has 4 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '5/5' but the census has 4 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000f29",
+   "machine": "<Start>d__3",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 129 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 19 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (151 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '25/25', but the census has 24 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '24/24 taken edges (+1 RET edge = 25 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '25/25' but the census has 24 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '24/24 taken edges (+1 RET edge = 25 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000f4a",
+   "machine": "<Start>d__6",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 327 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 60 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (345 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087. Display-class scoping verified: fields[] cites only the machine class <Start>d__6 (owner.cs lines 16-19); the <>c__DisplayClass6_0 fields (lines 8-9) are correctly excluded, and the loop counter is the machine field <i>5__2 (+0x28), not the owner field _currentItemIndex (+0x30, line 56).",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '23/23', but the census has 22 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '22/22 taken edges (+1 RET edge = 23 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '23/23' but the census has 22 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '22/22 taken edges (+1 RET edge = 23 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000f68",
+   "machine": "<SpawnVehicles>d__8",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 54 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 9 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (58 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087. The b.hi/cset-lo dispatch shape (cmp #1 + b.hi 0x20927cc, cset w0,lo at 0x20927d8 returning state<2) was verified against the disassembly and is correct.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '5/5', but the census has 4 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '5/5' but the census has 4 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000fc4",
+   "machine": "<Timer>d__43",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 65 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (73 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087. The single blr (delegate invoke) at 0x20b1f04 was verified: ldr x8,[x20,#0x48]; cbz; ldr x9,[x8,#0x18]; ldr x0,[x8,#0x40]; ldr x2,[x8,#0x28]; blr x9.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '11/11', but the census has 10 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '10/10 taken edges (+1 RET edge = 11 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '11/11' but the census has 10 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '10/10 taken edges (+1 RET edge = 11 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000fc8",
+   "machine": "<Start>d__6",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 63 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (71 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '11/11', but the census has 10 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '10/10 taken edges (+1 RET edge = 11 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '11/11' but the census has 10 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '10/10 taken edges (+1 RET edge = 11 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000fd6",
+   "machine": "<Init>d__18",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 136 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 23 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (148 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087. Display-class scoping verified: fields[] cites only the machine class <Init>d__18 (owner.cs lines 36-39); the <>c__DisplayClass18_0/19_0 fields (lines 8-11, 24-25) are correctly excluded from fields[] and documented as the display-class fields MoveNext writes.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '15/15', but the census has 14 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '14/14 taken edges (+1 RET edge = 15 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '15/15' but the census has 14 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '14/14 taken edges (+1 RET edge = 15 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000fda",
+   "machine": "<Start>d__5",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61: census.json, census.bin, owner.cs all match the remote files; spec evidence sha matches; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly: 58 instructions, identical to move-next.asm.txt (0 diffs) and to census reachable_addresses; 8 calls == census and == result.json calls[] and == calls_confirmed; derived edges == census (65 edges).",
+    "PASS: all transition evidence_sites are real instruction addresses; all fields[] and methods[] line citations resolve; all field_writes_in_movenext write sites are store instructions and all write barriers are BL 0x1b88694; all GOT/flag references verified; unknowns explicit; semantic_completion=false; queue record verified against rev 2087.",
+    "FAIL: flow_census_crosscheck.disassembly_in_this_run claims 'taken_edges_match_census': '10/10', but the census has 9 taken edges and 1 RET edge (kind RET, not taken). The worker counted the RET edge as a taken edge. The correct claim is '9/9 taken edges (+1 RET edge = 10 non-fallthrough edges)'. The other children in this sub-batch count taken edges exactly (e.g. 02000644 '74/74' with its own RET edge excluded; 02000ead '14/14 branch edges, plus 1 RET edge'; 02000ec3 discloses the same labeling difference explicitly in its divergences)."
+   ],
+   "reason": "The crosscheck overstates the census taken-edge count by one: it claims '10/10' but the census has 9 taken edges plus 1 RET edge.",
+   "scope_notes": "Rejection is narrow and fixable: restate 'taken_edges_match_census' as '9/9 taken edges (+1 RET edge = 10 non-fallthrough edges)'. Everything else verified; no transition needs rework."
+  },
+  {
+   "child": "02000698",
+   "machine": "<OnWeatherChangeCoroutine>d__13",
+   "verdict": "reject",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@08a0ac61 (raw.githubusercontent.com): census.json b2092848aeaae538..., census.bin f80796f525235d0e..., owner.cs fd5eb3c9ce1e798d... — all three match the local files byte-for-byte; spec evidence sha matches the census.json; evidence_provenance and claim.json SHAs match.",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 104 instructions, identical to move-next.asm.txt (0 diffs); result.json calls[] (9 calls) == my disassembly (sites+kinds+targets); all transition evidence_sites are real disassembly addresses (the 35 addresses past the two indirect BRs are real instructions, just not in the census reachable set); the census covers only 69/104 instructions, 6/9 calls and 7 taken edges — the worker honestly records this as divergence D1 (census_incomplete_vs_disassembly) and the contract is built from the .bin disassembly, not the census. The 3 additional BL sites are exactly 0x1db48e4, 0x1db49e4 (invoke) and 0x1db49f8 (null sink).",
+    "PASS: the limitation is honestly documented, not fabricated: claim.json has pending_candidate {candidate: true, blocking_unknown: 'U1', reason: 'value->event mapping depends on 18 jump-table bytes in libil2cpp.so ... not in the repo. Reviewer decides done vs pending; do NOT mark done on this contract alone.'}; proposes_done is false; semantic_completion=false; review_gate NOT YET DONE; no value->case mapping is asserted anywhere — U1 states the per-value mapping is UNRESOLVED. The eight cbz x20 null-sink sites converging on BL 0x1b88980 at 0x1db49f8 were verified (8/8).",
+    "PASS: the state-0 effect bound is correct: all six layout-plausible switch targets (0x1db48d4..0x1db48e8) invoke-or-skip the SAME single event _onSnowEndEvent (+0x48); the re-yield blocks B1/B2/B3 (0x1db4984/0x1db4994/0x1db49a4) branch to the yield path at 0x1db48e0/0x1db48e8 and the terminal blocks B0/B6 terminate as described.",
+    "FAIL: (R1) the jump-table addresses are wrong everywhere. The disassembly computes them as adrp x9,#0xb55000 + add #0x96e (0x1db48bc/0x1db48c0) = 0xb5596e (state 0) and adrp x9,#0xb55000 + add #0x965 (0x1db495c/0x1db4960) = 0xb55965 (state 1). The contract says 0x290996e / 0x2909965 instead — in result.json U1, indirect_control (both entries), the T1 and T2 notes and external_inputs_absent, in notes.md (3 places) and in claim.json pending_candidate.reason. No adrp to 0x2909000 exists in the window (adrp pages present: 0x41ac000, 0x41ad000, 0x44fa000, 0xb55000).",
+    "FAIL: (R2) the B4/B5 classification is wrong. T2 note says B4 (0x1db49b4, _onClearStartEvent +0x20) 'non-null invokes then RE-YIELDS, T3' and T3 says B4/B5 're-yield ONLY when the event is non-null (invoke, then yield)'. The disassembly shows B4/B5 branch on non-null to the invoke at 0x1db49e0/0x1db49e4, which falls through to 0x1db49e8 (mov w0,wzr) and the epilogue (return false) — B4/B5 ALWAYS terminate, in both the null case (b 0x1db49ec) and the non-null case. Only B1/B2/B3 re-yield (they branch to the yield invoke at 0x1db48e0/0x1db48e4 and the yield path at 0x1db48e8). T2's own note states the post-invoke fall-through to false, contradicting its B4 sentence in the same note. T3's evidence_sites wrongly include the B4/B5 blocks.",
+    "FAIL: (R3) the crosscheck count is wrong: disassembly_in_this_run claims '19 additional branch edges decoded in the dispatch regions', but the disassembly has 29 taken edges against the census's 7 — 22 additional taken edges (20 additional non-fallthrough edges counting the RET).",
+    "FAIL: (R4) the init-flag byte is cited as 0x62ae8ca (T1 note and two calls[] notes). The disassembly is adrp x20,#0x44fa000 (0x1db4864) + ldrb w8,[x20,#0x8ca] (0x1db4868) = flag at 0x44fa8ca. No adrp to 0x62ae000 exists in the window.",
+    "FAIL: (R5) the state-0 state=-1 write site is cited as 0x1db48ac (T1 note and field_writes_in_movenext). 0x1db48ac is 'mov w9, #-1'; the store 'str w9,[x19,#0x10]' is at 0x1db48b0. (The state-1 site 0x1db4928 and the state=1 site 0x1db491c are correct.)",
+    "FAIL: (R6) the state-1 switched-value load is cited as 'GOT 0x5f61410 -> [x0,#0xb8] -> [x8]' (T2 note, U2, notes.md). The disassembly at 0x1db492c-0x1db4950 is adrp x19,#0x41ad000; ldr x19,[x19,#0x410] (GOT slot 0x41ad410); ldr x0,[x19]; ldr w8,[x0,#0xe0] — GOT slot 0x41ad410 and field offset #0xe0, not 0x5f61410 / #0xb8.",
+    "FAIL: (R7) the explicit 'Parent acceptance gate: ... can_close_t026=false' note present in the other 17 children is missing from this contract (result.json and notes.md)."
+   ],
+   "reason": "Seven groups of wrong or inconsistent citations in a contract that is otherwise an honest pending candidate: (R1) jump-table addresses 0x290996e/0x2909965 instead of 0xb5596e/0xb55965; (R2) B4/B5 misclassified as re-yielding when they always terminate; (R3) '19 additional branch edges' instead of 22; (R4) flag byte 0x62ae8ca instead of 0x44fa8ca; (R5) state=-1 write site 0x1db48ac instead of 0x1db48b0; (R6) GOT chain 0x5f61410/[x0,#0xb8] instead of 0x41ad410/[x0,#0xe0]; (R7) missing parent acceptance gate line.",
+   "scope_notes": "Rejection is fixable with narrow corrections, including the B4/B5 transition assignment: correct the table addresses (0x290996e->0xb5596e, 0x2909965->0xb55965) everywhere; correct the additional-edges count to 22 taken (20 non-fallthrough); move B4/B5 from the re-yield set to the always-terminate set (fix T2's B4 sentence, T3's B4/B5 paragraph and T3's evidence_sites, and the notes.md B4/B5 line); correct the flag byte to 0x44fa8ca; correct the state=-1 site to 0x1db48b0; correct the GOT chain to 0x41ad410/[x0,#0xe0]; add the parent acceptance gate line. After those fixes the contract is an accept-partial (pending candidate, proposes_done false, U1 honest) — it must NOT be marked done on this contract alone."
+  }
+ ]
+}

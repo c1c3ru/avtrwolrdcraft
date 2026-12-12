@@ -24,12 +24,6 @@
       "sha256": "44140fd05fee6536c92e8001d57f94c5bebc60913fc6f4eef052329529906210"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -67,8 +61,9 @@
   "classification_breakdown": {
     "auxiliary_data": 75,
     "gameplay_ui": 109,
-    "ui_infrastructure": 287,
-    "gameplay_logic": 99
+    "ui_infrastructure": 286,
+    "gameplay_logic": 100,
+    "editor_only": 0
   },
   "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit* (regra canonica em _LIGHTSYSTEM_CLASSIFICATION_RULE.md): feature real sempre tem prioridade sobre Lit* incidental; Lit*/CShape/marcador puro sem feature = auxiliary_data. Prefixos de UI especificos de Level Maker (botoes/menus/frame) tratados como gameplay_ui; logica de customizacao (mesh/sprite render/skew/static element) como gameplay_logic; UnityEngine.UI.*, ScreenScripts.*, PazuCore.NonDrawingGraphic, PersistentDataManager e MultisizeItemGrid como ui_infrastructure generica. Checagem de sanidade confirmou zero objetos auxiliary_data com script de feature escondido. Zero fallback nao coberto apos ajuste de prefixos.",
   "family_binding": {
@@ -77,7 +72,7 @@
     "prefab_authoring": "Zero componentes PDPrefab nesta cena (0/253 instancias locais) -- consistente com uma cena Level Maker, onde mobilia eh colocada via ferramental de customizacao do jogador, nao autorada como prefab fixo de nivel."
   },
   "secret_system_findings": {
-    "basketball_secrets": "8 objetos reais LevelSecretSolveBroadcaster (PictureSecret, SnowBallSecret, ScoreBoardSecret, BouncingChairSecret, FroggyBall01Secret, FroggyBall02Secret, BlueWhiteBallSecret, StarryBallSecret, CoconutSecret -- 9 listados, 8 com broadcaster real) disparados por um gerenciador especifico desta cena (Game.Level.LevelBasketballSecretsManager, 1/253): marcar pontos com uma bola unica especifica ou com a cadeira saltitante aciona o segredo correspondente -- um NOVO tipo de gatilho para o sistema Secret ja documentado (pontuacao de minigame em vez de drop/pose/slider).",
+    "basketball_secrets": "9 objetos reais LevelSecretSolveBroadcaster (PictureSecret, SnowBallSecret, ScoreBoardSecret, BouncingChairSecret, FroggyBall01Secret, FroggyBall02Secret, BlueWhiteBallSecret, StarryBallSecret, CoconutSecret -- 9 listados, 9 com broadcaster real) disparados por um gerenciador especifico desta cena (Game.Level.LevelBasketballSecretsManager, 1/253): marcar pontos com uma bola unica especifica ou com a cadeira saltitante aciona o segredo correspondente -- um NOVO tipo de gatilho para o sistema Secret ja documentado (pontuacao de minigame em vez de drop/pose/slider).",
     "recipe_secrets_resolves_task_008_unknown": "RobotMergeSecret e MascotMergeSecret usam Game.Level.LevelRecipeSecretsInLevelListener (6/253 cenas: 8,49,58,106,168,203), NAO LevelSecretSolveBroadcaster -- confirma e resolve (no nivel de mecanismo) o unknown T015-SCENE-008-U2 deixado aberto na tarefa 008: eh uma variante 'combine/mescle dois itens craftaveis especificos' do sistema Secret formal (campo recipeSecrets: List<RecipeSecret{secretID, item1, item2}>, callback OnApplyRecipe), nao uma mecanica separada nao documentada."
   },
   "scene_authors": null,
@@ -86,5 +81,8 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
-  }
+  },
+  "reconciliation_notes": [
+    "out/recon/building_scenes.json (65 buildings, sceneCount 254) nao contem entrada para esta cena (nenhum file level168); a associacao do payload level168 ao indice segue inferida pela convencao de build index, sem corroboracao pelo mapa de predios; nenhuma entrada foi adicionada ao building_scenes.json (fora dos arquivos por cena)."
+  ]
 }

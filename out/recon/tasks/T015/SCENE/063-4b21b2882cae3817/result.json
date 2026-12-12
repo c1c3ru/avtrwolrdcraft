@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -105,20 +93,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -132,10 +106,11 @@
     "prefab_instances_authored_in_scene": 78
   },
   "classification_breakdown": {
-    "gameplay_logic": 273,
+    "gameplay_logic": 274,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 254,
     "auxiliary_data": 125,
-    "ui_infrastructure": 255,
-    "gameplay_ui": 83
+    "editor_only": 0
   },
   "finding": "PrincipalOffice_L15 tem quatro broadcasters tipo30/SchoolHallway_L12 IDs 10009–10012 sob RetroHuntInit, continuando a série 10003–10008 vista em 036. Gaveta, alavanca, cofre e dardos têm callbacks locais. O apito configura outro par (PublicPool_L169,12) a partir do fim de reação, com required level 179, raio 20 e mínimo de avatares 0; não há evidência de que seja uma troca ou que execute na diretoria.",
   "features": [
@@ -344,12 +319,12 @@
       "minimum_reacting_avatars": 0
     }
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
-    "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelToggleableTransform as gameplay logic."
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Classified every component and object with the canonical LightSystem priority."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
   "outputs": [
@@ -358,7 +333,7 @@
     "out/recon/tasks/T015/SCENE/063-4b21b2882cae3817/unknowns.jsonl",
     "out/recon/tasks/T015/SCENE/063-4b21b2882cae3817/result.json"
   ],
-  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena. LevelToggleableTransform foi revisado pela declaração que implementa clique e persistência e classificado como gameplay_logic.",
+  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena.",
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {

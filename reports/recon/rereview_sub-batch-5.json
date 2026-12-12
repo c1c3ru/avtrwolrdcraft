@@ -1,0 +1,381 @@
+{
+ "base": {
+  "main_head": "9491571f",
+  "queue_revision": 1919,
+  "tasks_json_sha256_note": "No rev-1919 tasks.json was read locally in this re-review; base head/revision come from the coordinator's task, the original verdict and the contracts' own base records, which all agree (9491571f / 1919)."
+ },
+ "date": "2026-12-11",
+ "method": "Independent re-review of ONLY the corrected lines: fresh AArch64 linear disassembly of the 4 rejected children's .bin files with capstone 5.0.7 (system tool, not repo code), each .bin SHA-256 re-verified against its census .json inspection record before disassembly; edge-kind counts (taken / RET / BR) re-counted from all 20 flow-census/*.json files; the corrected contract fields read back from result.json / crosscheck.json / notes.md and compared word-for-word against the fresh measurements, not against the fix-up prose; residue grep for the old wrong strings in the corrected fields. No contract, original verdict or fix-up report modified; no GitHub write; no clone; nothing read or executed inside ~/workspace/avtrwolrdcraft; no repo code executed. Supporting scripts and raw outputs: rereview_sub-batch-5_check.py, rereview_sub-batch-5_check2.py, rereview_sub-batch-5_raw.json, rereview_sub-batch-5_raw2.json.",
+ "recommendation": "Accept all 20 children as scoped (02000a66, 02000a9c, 02000aa6, 02000aa8, 02000aad, 02000ab4, 02000ab7, 02000ae2, 02000ae8, 02000afc, 02000afe, 02000aff, 02000b08, 02000b13, 02000b18, 02000b1b, 02000b1f, 02000b24, 02000b8d, 02000bc4). The 4 previously rejected children now carry the corrected facts, each re-measured exactly against the bytes; the 16 previously accepted children carry only the taken-edge label correction, whose strict-taken / RET / BR values were re-counted from the census in 20/20 cases. No new error was found in any corrected line. Nothing in this re-review authorizes any GitHub write, queue change, or done marking; all 20 contracts keep semantic_completion=false and the parent T026 acceptance remains NOT MET (blocked by T024/T025 and the remaining children). Out of scope and NOT re-reviewed here, as instructed: the reviewer's minor locator notes and the batch-level aggregates (analysis.json, crosscheck_all.json, digest.json), which still carry the old taken+RET numbers.",
+ "review": "independent-rereview-t026-batch-01-sub-batch-5",
+ "reviewer": "independent-rereview-sub-batch-5",
+ "shared_checks": [
+  "SHA-256 of the 4 re-reviewed .bin files recomputed: 4/4 match their census .json inspection records; byte counts match the spec.",
+  "Fresh capstone 5.0.7 disassembly of the 4 .bin files reproduces every corrected instruction/address cited below (windows 0x1ef84d8-0x1ef8510, 0x1efffb0-0x1f000f0, 0x1f1e670-0x1f1e7a0, 0x1f24e30-0x1f24f00, plus full-file scans).",
+  "Edge-kind counts re-counted from all 20 flow-census/*.json files: strict taken + RET (+BR in 02000b1b/02000b24) reproduce the reviewer's strict values in 20/20 cases and match the corrected labels in result.json, crosscheck.json, notes.md and reconciliation.verdict in 20/20 cases (4 places per child, 80 places total).",
+  "Residue grep: no 'y=0' remains in 02000a66 result.json; no 'would fault' remains in 02000b08 result.json; no 'br x10 at 0x1f24e70' remains in 02000b24 result.json; no 'b.eq'/'cbnz' remains in the 02000a9c dispatch (T1 + dispatch_edges_confirmed) or its notes.md. The two 'b.eq' substring hits in 02000a9c result.json are the English words 'subsequent'/'precedes', not branch mnemonics.",
+  "02000b24: 0x1f24e70 still appears in notes.md and in result.json agreement_with_prior_contract, but only inside the disassembly-only address list (409 addresses outside the census reachable set) — it makes no claim about the br, and 0x1f24e70 is genuinely a disassembly-only address (adrp x21, first instruction of the lazy-init guard of body 0). Correctly retained.",
+  "All 4 re-reviewed claim.json files still read 'contract_complete_for_scope; awaiting independent review before done'; no claim.json was altered by the fix-up.",
+  "No new error was found in any corrected line in any of the 4 children."
+ ],
+ "verdicts": [
+  {
+   "checks": [
+    "PASS: calls[] set_mainTextureOffset note now reads 'Material.set_mainTextureOffset (x0 = _material, v0 = new offset; new x = old x + dt*0.5, y preserved (old y))'.",
+    "PASS: T2 steps[3] now reads 'Time.get_deltaTime at 0x1ef84e8; fmul s0,s0,s1 (dt*0.5); fadd s0,s8,s0 (offset.x = old x + dt*0.5); fadd s1,s9,s2 with s2=0.0 (offset.y = old y + 0.0, preserved)' — every pin reproduces in the fresh disassembly.",
+    "PASS: T2 steps[4] now reads 'Material.set_mainTextureOffset at 0x1ef8508 (new x = old x + dt*0.5, y preserved (old y))'.",
+    "PASS: no 'y=0' remains in 02000a66 result.json or notes.md.",
+    "PASS: taken-edge label now 3/3 strict taken (+1 RET edge) in result.json, crosscheck.json, notes.md and reconciliation.verdict; census recount: taken=3, RET=1."
+   ],
+   "child": "02000a66",
+   "machine": "<Animate>d__2",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 3,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "3/3"
+   },
+   "reason": "Corrected lines re-measured exactly. Fresh disassembly: mov v8.16b,v0.16b 0x1ef84e0 and mov v9.16b,v1.16b 0x1ef84e4 copy the getter Vector2 (old x->s8, old y->s9); fmov s1,#0.5 0x1ef84ec; fmov s2,wzr 0x1ef84f0 (s2=0.0); fmul s0,s0,s1 0x1ef84f4 (dt*0.5); fadd s0,s8,s0 0x1ef84f8 (new x = old x + dt*0.5); fadd s1,s9,s2 0x1ef84fc (new y = old y + 0.0, preserved). Full-file scan: the only s1 writes in the whole .bin are 0x1ef84ec and 0x1ef84fc — no instruction zeroes s1. The corrected calls[] note and T2 steps[3]/[4] now state 'new x = old x + dt*0.5, y preserved (old y)' with the exact instruction pins, matching the bytes.",
+   "scope_notes": "Re-review scoped to the y-component correction (calls[] note + T2 steps[3]/[4]) and the taken-edge label (3/3 strict taken, +1 RET). No other line re-reviewed; the rest was accepted in the original verdict.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: T1 steps[1] now reads 'cmp w21,#1; b.hi 0x1f000e4 (state>1 -> return false via epilogue); state 0/1 fall through to the shared body'.",
+    "PASS: T1 evidence_sites now ['0x1efffe8','0x1efffec','0x1effff0'] — load, cmp and branch, all present in the fresh disassembly.",
+    "PASS: dispatch_edges_confirmed[0] now reads '0x1efffe8 ldr w21,[x19,#0x10] (state); 0x1efffec cmp w21,#1; b.hi 0x1f000e4 (state>1 -> epilogue, return false); state 0/1 fall through to the shared body'.",
+    "PASS: no 'b.eq'/'cbnz' remains in the dispatch (T1 + dispatch_edges_confirmed) or in notes.md.",
+    "PASS: taken-edge label now 11/11 strict taken (+1 RET edge) in result.json, crosscheck.json, notes.md and reconciliation.verdict; census recount: taken=11, RET=1."
+   ],
+   "child": "02000a9c",
+   "machine": "<ChangeToNextAnimationAfterIdle>d__11",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 11,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "11/11"
+   },
+   "reason": "Corrected lines re-measured exactly. Fresh disassembly: ldr w21,[x19,#0x10] 0x1efffe8; cmp w21,#1 0x1efffec; b.hi #0x1f000e4 0x1effff0 — the ONLY branch in the dispatch window 0x1efffe8-0x1effff0; no b.eq and no cbnz anywhere in that window; 0x1efffb4 is str d8,[sp,#-0x30]! (prologue), unrelated to dispatch; epilogue at 0x1f000e4 is cmp w21,#2 + cset w0,lo. States 0/1 fall through at 0x1effff4 to the shared body, any other state takes b.hi to the epilogue and returns false. The corrected T1 step, evidence_sites ['0x1efffe8','0x1efffec','0x1effff0'] and dispatch_edges_confirmed[0] all match the bytes.",
+   "scope_notes": "Re-review scoped to the T1 dispatch correction (step text, evidence_sites, dispatch_edges_confirmed[0]) and the taken-edge label (11/11 strict taken, +1 RET). No other line re-reviewed; the rest was accepted in the original verdict.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 29/29 strict taken (+1 RET edge) in all 4 places; census recount taken=29, RET=1."
+   ],
+   "child": "02000aa6",
+   "machine": "<SlideItems>d__7",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 29,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "29/29"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=29, RET=1. The corrected label now reads 29/29 strict taken (+1 RET edge) consistently in result.json (taken_edges_match_census + ret_edge_match_census '1/1'), crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 37/37 strict taken (+1 RET edge) in all 4 places; census recount taken=37, RET=1."
+   ],
+   "child": "02000aa8",
+   "machine": "<SlideItems>d__9",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 37,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "37/37"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=37, RET=1. The corrected label now reads 37/37 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 18/18 strict taken (+1 RET edge) in all 4 places; census recount taken=18, RET=1."
+   ],
+   "child": "02000aad",
+   "machine": "<AnimateExplosion>d__9",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 18,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "18/18"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=18, RET=1. The corrected label now reads 18/18 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 9/9 strict taken (+1 RET edge) in all 4 places; census recount taken=9, RET=1."
+   ],
+   "child": "02000ab4",
+   "machine": "<Movement>d__35",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 9,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "9/9"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=9, RET=1. The corrected label now reads 9/9 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up. (Its 'y=0' was verified correct by the original reviewer and was not touched.)",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 18/18 strict taken (+1 RET edge) in all 4 places; census recount taken=18, RET=1."
+   ],
+   "child": "02000ab7",
+   "machine": "<BlinkLight>d__20",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 18,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "18/18"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=18, RET=1. The corrected label now reads 18/18 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 9/9 strict taken (+1 RET edge) in all 4 places; census recount taken=9, RET=1."
+   ],
+   "child": "02000ae2",
+   "machine": "<Timer>d__25",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 9,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "9/9"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=9, RET=1. The corrected label now reads 9/9 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 9/9 strict taken (+1 RET edge) in all 4 places; census recount taken=9, RET=1."
+   ],
+   "child": "02000ae8",
+   "machine": "<UpdateTimer>d__12",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 9,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "9/9"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=9, RET=1. The corrected label now reads 9/9 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 7/7 strict taken (+1 RET edge) in all 4 places; census recount taken=7, RET=1."
+   ],
+   "child": "02000afc",
+   "machine": "<InstructionsAnimation>d__7",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 7,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "7/7"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=7, RET=1. The corrected label now reads 7/7 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 48/48 strict taken (+1 RET edge) in all 4 places; census recount taken=48, RET=1."
+   ],
+   "child": "02000afe",
+   "machine": "<CountdownToRace>d__62",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 48,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "48/48"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=48, RET=1. The corrected label now reads 48/48 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 13/13 strict taken (+1 RET edge) in all 4 places; census recount taken=13, RET=1."
+   ],
+   "child": "02000aff",
+   "machine": "<PrintTickets>d__71",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 13,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "13/13"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=13, RET=1. The corrected label now reads 13/13 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: T4 steps[3] now reads '... SDIV by zero returns 0 (AArch64, no fault), so a zero _pointsPerTicket yields count 0 and 0 iterations — the value is not verified (U12) but is safe'.",
+    "PASS: temporal_boundaries.bounds now reads '... SDIV by zero returns 0 (AArch64, no fault), so a zero _pointsPerTicket yields count 0 and 0 iterations; its value is not verified (U12) but is safe.'",
+    "PASS: unknowns.U13 now reads '... whether _pointsPerTicket (+0x168) can be zero (SDIV by zero returns 0, no fault — a zero value yields count 0 and 0 iterations).'",
+    "PASS: no 'would fault' remains in 02000b08 result.json or notes.md.",
+    "PASS: taken-edge label now 13/13 strict taken (+1 RET edge) in result.json, crosscheck.json, notes.md and reconciliation.verdict; census recount: taken=13, RET=1."
+   ],
+   "child": "02000b08",
+   "machine": "<SpawnTickets>d__51",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 13,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "13/13"
+   },
+   "reason": "Corrected lines re-measured exactly. Fresh disassembly: cbz x22,#0x1f1e788 0x1f1e67c (null-check of <>4__this) is the ONLY check before sdiv w9,w9,w10 0x1f1e688 — no divisor check exists in the window; ldr w9,[x19,#0x28] 0x1f1e680 and ldr w10,[x22,#0x168] 0x1f1e684 load the dividend and _pointsPerTicket; cmp w8,w9 0x1f1e68c + b.ge #0x1f1e76c 0x1f1e690 send count 0 to mov w20,wzr and a clean return false. SDIV by zero returns 0 with no fault on AArch64 (architectural rule; what the binary proves is the absence of any divisor check before the sdiv). The corrected T4 steps[3], temporal_boundaries.bounds and unknowns.U13 all now state 'SDIV by zero returns 0 (AArch64, no fault), so a zero _pointsPerTicket yields count 0 and 0 iterations', matching the bytes and the architecture.",
+   "scope_notes": "Re-review scoped to the SDIV correction (T4 steps[3], bounds, U13 — the 3rd occurrence, not listed in the original verdict but the same wrong fact) and the taken-edge label (13/13 strict taken, +1 RET). No other line re-reviewed; the rest was accepted in the original verdict.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 5/5 strict taken (+1 RET edge) in all 4 places; census recount taken=5, RET=1."
+   ],
+   "child": "02000b13",
+   "machine": "<TurnOffDispenser>d__7",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 5,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "5/5"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=5, RET=1. The corrected label now reads 5/5 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 33/33 strict taken (+1 RET edge) in all 4 places; census recount taken=33, RET=1."
+   ],
+   "child": "02000b18",
+   "machine": "<StartGameCorotine>d__24",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 33,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "33/33"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=33, RET=1. The corrected label now reads 33/33 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 2/2 strict taken (+1 RET edge, +1 BR edge) in all 4 places; census recount taken=2, RET=1, BR=1."
+   ],
+   "child": "02000b1b",
+   "machine": "<CountdownToGame>d__23",
+   "measured": {
+    "census_br_edges": 1,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 2,
+    "corrected_br_edge_label": "1/1",
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "2/2"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=2, RET=1, BR=1. The corrected label now reads 2/2 strict taken (+1 RET edge, +1 BR edge) consistently in result.json (taken_edges_match_census + ret_edge_match_census '1/1' + br_edge_match_census '1/1'), crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 26/26 strict taken (+1 RET edge) in all 4 places; census recount taken=26, RET=1."
+   ],
+   "child": "02000b1f",
+   "machine": "<RandomLightsCoroutine>d__8",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 26,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "26/26"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=26, RET=1. The corrected label now reads 26/26 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: T1 steps[2] now reads '... ldrb w11,[x9,x8]; add x10,x10,x11,lsl #2; br x10 at 0x1f24e64' with table 0xb55a5e and base 0x1f24e68.",
+    "PASS: T1 evidence_sites now ['0x1f24e40','0x1f24e44','0x1f24e48','0x1f24e50','0x1f24e54','0x1f24e58','0x1f24e5c','0x1f24e60','0x1f24e64','0x1f24e68','0x1f24ef0','0x1f254e0'] — every site present in the fresh disassembly.",
+    "PASS: dispatch_edges_confirmed[1] now reads '0x1f24e50 adrp x9; 0x1f24e54 add x9; 0x1f24e58 adr x10; 0x1f24e5c ldrb w11; 0x1f24e60 add x10; 0x1f24e64 br x10 (unresolved jump table, table at 0xb55a5e, base 0x1f24e68)'.",
+    "PASS: no 'br x10 at 0x1f24e70' remains in 02000b24 result.json; full-file scan finds exactly one br, at 0x1f24e64.",
+    "PASS: taken-edge label now 3/3 strict taken (+1 RET edge, +1 BR edge) in result.json, crosscheck.json, notes.md and reconciliation.verdict; census recount: taken=3, RET=1, BR=1."
+   ],
+   "child": "02000b24",
+   "machine": "<PlayLightsSequence>d__19",
+   "measured": {
+    "census_br_edges": 1,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 3,
+    "corrected_br_edge_label": "1/1",
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "3/3"
+   },
+   "reason": "Corrected lines re-measured exactly. Fresh disassembly of the dispatch: adrp x9,#0xb55000 0x1f24e50; add x9,x9,#0xa5e 0x1f24e54 (table 0xb55000+0xa5e = 0xb55a5e); adr x10,#0x1f24e68 0x1f24e58 (base 0x1f24e68); ldrb w11,[x9,x8] 0x1f24e5c; add x10,x10,x11,lsl #2 0x1f24e60; br x10 0x1f24e64 — the ONLY br instruction in the whole .bin; 0x1f24e70 is adrp x21,#0x44fa000 (first instruction of the lazy-init guard of body 0), not a branch. Guard cmp w8,#0xa 0x1f24e44 + b.hi #0x1f24ef0 0x1f24e48 confirmed. The corrected T1 steps[2], evidence_sites (now the full 0x1f24e50-0x1f24e64 sequence) and dispatch_edges_confirmed[1] all match the bytes.",
+   "scope_notes": "Re-review scoped to the br-address correction (T1 steps[2], evidence_sites, dispatch_edges_confirmed[1]) and the taken-edge label (3/3 strict taken, +1 RET, +1 BR). The retained 0x1f24e70 mentions in notes.md and agreement_with_prior_contract are only inside the disassembly-only address list and make no br claim — correctly retained, verified. No other line re-reviewed; the rest was accepted in the original verdict.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 6/6 strict taken (+1 RET edge) in all 4 places; census recount taken=6, RET=1."
+   ],
+   "child": "02000b8d",
+   "machine": "<WaitForSpineBgAnimation>d__5",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 6,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "6/6"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=6, RET=1. The corrected label now reads 6/6 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  },
+  {
+   "checks": [
+    "PASS: taken-edge label 6/6 strict taken (+1 RET edge) in all 4 places; census recount taken=6, RET=1."
+   ],
+   "child": "02000bc4",
+   "machine": "<PlayParticles>d__6",
+   "measured": {
+    "census_br_edges": 0,
+    "census_ret_edges": 1,
+    "census_taken_edges_strict": 6,
+    "corrected_ret_edge_label": "1/1",
+    "corrected_taken_edges_label": "6/6"
+   },
+   "reason": "Accepted in the original verdict; re-review scoped to the taken-edge label only. Census recount: taken=6, RET=1. The corrected label now reads 6/6 strict taken (+1 RET edge) consistently in result.json, crosscheck.json, notes.md item 1 and reconciliation.verdict. No other line re-reviewed and no other line was changed by the fix-up.",
+   "scope_notes": "Label-only re-review. Original accept stands for everything else; the minor locator notes and batch aggregates remain out of scope.",
+   "verdict": "accept"
+  }
+ ]
+}

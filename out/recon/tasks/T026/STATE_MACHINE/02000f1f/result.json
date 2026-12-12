@@ -1,0 +1,685 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "08a0ac61",
+  "queue_revision": 2087,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x2086380",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Time",
+    "name": "get_deltaTime",
+    "token": "0x06000819",
+    "method_definition_index": 87153,
+    "parameter_count": 0,
+    "vaddr": "0x3cd1b3c",
+    "file_offset": "0x3ccdb3c"
+   },
+   "note": "UnityEngine.Time.get_deltaTime (UnityEngine.CoreModule.dll, token 0x06000819, 0 parameter(s)); Frame delta time (float32 in s0/v0); the value and its timescale behavior are scheduler/engine behavior (U4).."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20863a8",
+   "target": {
+    "image": "UnityEngine.UI.dll",
+    "declaring_type": "UnityEngine.UI.RawImage",
+    "name": "set_uvRect",
+    "token": "0x0600037a",
+    "method_definition_index": 100379,
+    "parameter_count": 1,
+    "vaddr": "0x3f19dd0",
+    "file_offset": "0x3f15dd0"
+   },
+   "note": "UnityEngine.UI.RawImage.set_uvRect (UnityEngine.UI.dll, token 0x0600037a, 1 parameter(s)); Writes the advanced uvRect offset (offset + _speed * deltaTime)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20863b8",
+   "target": "0x1b88694",
+   "note": "Write barrier after the store at 0x20863ac (str xzr, [x19, #0x18]!); exact internals unknown (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x20863e0",
+   "target": "0x1b88980",
+   "note": "Null-sink helper (converging cbz target at window end); effect unknown (U1)."
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18), onComplete (+0x38) or anything else (U7).",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-02-sub-batch-10"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the yield path (null, every frame); it is never cleared on the terminal path. No other value is ever stored in Current.",
+ "divergences": [
+  "Unlike the other children in this sub-batch, this window has NO lazy class-init prologue (no 0x1b886e8 calls and no tbnz init flag at entry): the first instruction is the state load at 0x208634c.",
+  "State dispatch is not cmp/b.eq per state: it is cmp #1 + b.hi to a terminal check that returns (state<2) via cset w0,lo at 0x20863d4. States 0 and 1 share one body."
+ ],
+ "evidence_provenance": [
+  {
+   "bytes": 10045,
+   "file": "batch-02/sub-batch-10/02000f1f/census.json",
+   "note": "42 reachable instructions, 168-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly produced in this run",
+   "sha256": "9e87e3fbb278714d7eebf64d56017d54d7ebe3a894d3cbeddc53c1d239bbc6dc"
+  },
+  {
+   "bytes": 168,
+   "file": "batch-02/sub-batch-10/02000f1f/census.bin",
+   "note": "MoveNext window 0x208633c..0x20863e4; disassembled in this run with capstone 5.0.7",
+   "sha256": "55a700b7e3780399df626ccbde6cf34c55f1ad210efe519afe7d537886049ef8"
+  },
+  {
+   "bytes": 1466,
+   "file": "batch-02/sub-batch-10/02000f1f/owner.cs",
+   "note": "<Animate>d__5 class lines 6–41; 3 fields, factory line 52; confirmed by read",
+   "sha256": "050f17196e6dc01f5df452d58fe57f97cfc6125193ee5cb5e8c59f60e5b2a6ea"
+  },
+  {
+   "bytes": 1609,
+   "file": "batch-02/sub-batch-10/02000f1f/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "7107f720f4a7127605543cb20f6a3549802f5325033bb61ed89454e2547b9fe1"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "02000f1f entry: bounded_flow_only, 42 reachable instructions, 168 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "reports/recon/tasks.json (main HEAD 08a0ac61, rev 2087, downloaded in this run)",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run. SHA verified against the batch base.",
+   "sha256": "dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02000f1f/**), batch 10, external_inputs_missing",
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If Time.get_deltaTime or RawImage.set_uvRect throws, MoveNext propagates it (no catch/finally in the pinned 168-byte window); state is already -1 on every path that reaches those calls.",
+  "exception_order": "state=-1 store precedes every allocation/callback on all state paths: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, allocation, constructors, write barriers and the managed callees listed in memory_callback_dependency_effects return normally unless an error path is explicitly described.",
+  "null_checks": "3 cbz sites converge on helper 0x1b88980 at 0x20863e0 (T5): null <>4__this at 0x2086368, null _rawImage at 0x2086370 and at 0x2086388. Whether that helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run — the Reset body is unknown (U7); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (line 52); allocation, .ctor call site and argument stores NOT measured in this run — no factory .bin/.asm.txt exists (U7).",
+  "owner": "<Animate>d__5",
+  "signature": "private IEnumerator Animate() { }",
+  "typedef_index": 3869
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public RawImageOffsetTweener <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "bin_sha256": "55a700b7e3780399df626ccbde6cf34c55f1ad210efe519afe7d537886049ef8",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "UnityEngine.Time.get_deltaTime (UnityEngine.CoreModule.dll, token 0x06000819, 0 parameter(s)); Frame delta time (float32 in s0/v0); the value and its timescale behavior are scheduler/engine behavior (U4)..",
+    "site": "0x2086380",
+    "target": {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Time",
+     "name": "get_deltaTime",
+     "token": "0x06000819",
+     "method_definition_index": 87153,
+     "parameter_count": 0,
+     "vaddr": "0x3cd1b3c",
+     "file_offset": "0x3ccdb3c"
+    }
+   },
+   {
+    "kind": "BL",
+    "role": "UnityEngine.UI.RawImage.set_uvRect (UnityEngine.UI.dll, token 0x0600037a, 1 parameter(s)); Writes the advanced uvRect offset (offset + _speed * deltaTime).",
+    "site": "0x20863a8",
+    "target": {
+     "image": "UnityEngine.UI.dll",
+     "declaring_type": "UnityEngine.UI.RawImage",
+     "name": "set_uvRect",
+     "token": "0x0600037a",
+     "method_definition_index": 100379,
+     "parameter_count": 1,
+     "vaddr": "0x3f19dd0",
+     "file_offset": "0x3f15dd0"
+    }
+   },
+   {
+    "kind": "BL",
+    "role": "Write barrier after the store at 0x20863ac (str xzr, [x19, #0x18]!); exact internals unknown (U5).",
+    "site": "0x20863b8",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "Null-sink helper (converging cbz target at window end); effect unknown (U1).",
+    "site": "0x20863e0",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "42/42",
+   "calls_match_census": "4/4",
+   "taken_edges_match_census": "4/4 taken edges (+1 RET edge = 5 non-fallthrough edges)",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x208633c..0x20863e4 (168 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x208634c ldr w20,[x0,#0x10] (state); 0x2086350 cmp w20,#1; 0x2086354 b.hi 0x20863c4 (state>1 unsigned -> terminal check)",
+   "0x20863c4 cmp w20,#2; 0x20863d4 cset w0,lo (return state<2 unsigned)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/02000f1f.json",
+  "reachable_instructions": 42,
+  "sha256": "9e87e3fbb278714d7eebf64d56017d54d7ebe3a894d3cbeddc53c1d239bbc6dc",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x208633c..0x20863e4 (168 bytes, next metadata start, capped=False)"
+ },
+ "inspection_windows": {
+  "move": {
+   "bytes": 168,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x20863e4",
+   "sha256": "55a700b7e3780399df626ccbde6cf34c55f1ad210efe519afe7d537886049ef8",
+   "start": "0x208633c"
+  },
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "machine": "<Animate>d__5",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "site": "0x2086380",
+    "shape": "BL 0x3cd1b3c at 0x2086380",
+    "receiver": "UnityEngine.Time.get_deltaTime (static, x0=0)",
+    "effect": "Frame delta time (float32 in s0/v0); the value and its timescale behavior are scheduler/engine behavior (U4)."
+   },
+   {
+    "site": "0x20863a8",
+    "shape": "BL 0x3f19dd0 at 0x20863a8",
+    "receiver": "UnityEngine.UI.RawImage.set_uvRect (x0=_rawImage, x1=0, s0/s1=new offset)",
+    "effect": "Writes the advanced uvRect offset (offset + _speed * deltaTime). Which Rect components s0/s1 carry and where width/height come from is inferred from the loads at 0x2086374-0x2086378 (U3)."
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: UnityEngine.Time.get_deltaTime, UnityEngine.UI.RawImage.set_uvRect. All other callees are IL2CPP runtime helpers (0x1b88694, 0x1b88980). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U8).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x2086364 (states 0 and 1 alike), before any allocation/callback work",
+   "<>2__current (+0x18) = null at 0x20863ac (every yield), with write barrier at 0x20863b8",
+   "state (+0x10) = 1 at 0x20863c0 (every yield; stur [x19,#-8] after the pre-indexed Current store advanced x19 by +0x18)"
+  ],
+  "no_writes_on_completion": "On the terminal path and the other-state path, Current is never cleared and no field other than state=-1 (already written at entry) is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<Animate>d__5",
+   "file_offset": "0x204633c",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 22651,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x0600587c",
+   "vaddr": "0x208633c"
+  },
+  "ctor": {
+   "declaring_type": "<Animate>d__5",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 25); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<Animate>d__5",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 33); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<Animate>d__5",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 30); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "reset": {
+   "declaring_type": "<Animate>d__5",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 36); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<Animate>d__5",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 39); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PWC.RawImageOffsetTweener",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census; fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null (verified against reports/recon/tasks.json rev 2087, downloaded in this run). This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c",
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured."
+  },
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/callback targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/02000f1f",
+ "temporal_boundaries": {
+  "first_yield": "State 0 advances the offset and yields null on its first call; there is no setup phase before the first yield.",
+  "loop_yield": "States 0 and 1 execute the SAME body: offset += _speed * deltaTime, set_uvRect, yield null with state=1. Every resume re-runs the body.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; MoveNext never writes state 2, so no internal termination exists.",
+  "terminal": "Return false happens only if MoveNext is entered with state==2 (or state==-1, which takes the unsigned-hi path and fails the cset lo test); neither value is ever produced by this MoveNext. Termination is external (OnDisable/StopCoroutine/host destruction, U2/U6).",
+  "wait_durations_unknown": "The yield is 'yield return null' (Current = null); there is no WaitForSeconds and no duration literal in this window. Frame timing is a Unity scheduler behavior (U2).",
+  "yield_value": "Current on every yield is null (stored +0x18 with a write barrier immediately before state is set to 1)."
+ },
+ "title": "Contrato temporal de <Animate>d__5 — recorte local condicionado",
+ "transitions": [
+  {
+   "id": "T0",
+   "operation": "factory Animate (start)",
+   "state_after": "0 (presumed, not measured)",
+   "result": "new iterator (presumed state 0)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:51",
+    "owner.cs:52"
+   ],
+   "steps": [
+    "factory signature only, from owner.cs lines 51-52"
+   ],
+   "note": "Factory is [IteratorStateMachine(typeof(<Animate>d__5))] private IEnumerator Animate(). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U7). State 0 after construction is presumed per C# iterator convention, NOT measured."
+  },
+  {
+   "id": "T1",
+   "operation": "MoveNext (state 0 or 1: advance offset, yield null)",
+   "state_after": "1",
+   "result": "True",
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x208634c",
+    "0x2086350",
+    "0x2086354",
+    "0x2086358",
+    "0x208635c",
+    "0x2086360",
+    "0x2086364",
+    "0x2086368",
+    "0x208636c",
+    "0x2086370",
+    "0x2086374",
+    "0x2086378",
+    "0x208637c",
+    "0x2086380",
+    "0x2086384",
+    "0x2086388",
+    "0x208638c",
+    "0x2086390",
+    "0x2086394",
+    "0x2086398",
+    "0x208639c",
+    "0x20863a0",
+    "0x20863a4",
+    "0x20863a8",
+    "0x20863ac",
+    "0x20863b0",
+    "0x20863b4",
+    "0x20863b8",
+    "0x20863bc",
+    "0x20863c0",
+    "0x20863c4",
+    "0x20863c8",
+    "0x20863cc",
+    "0x20863d0",
+    "0x20863d4",
+    "0x20863d8",
+    "0x20863dc"
+   ],
+   "steps": [
+    "state 0 or 1 (b.hi not taken): state=-1 at 0x2086364",
+    "current uvRect read at 0x2086374-0x2086378 (d10=[x8,#0xe0], s8/s9=[x8,#0xe8])",
+    "deltaTime at 0x2086380; _speed loaded at 0x208638c ([x21,#0x28])",
+    "new offset = offset + _speed * deltaTime (fmul 0x208639c, fadd 0x20863a0)",
+    "set_uvRect at 0x20863a8; yield null, state=1, return true (cset lo at 0x20863d4)"
+   ],
+   "note": "States 0 and 1 are NOT distinguished: both fall through the same body and both yield with state=1, so the coroutine re-runs the body on every resume indefinitely."
+  },
+  {
+   "id": "T2",
+   "operation": "MoveNext (state 2 or -1 on entry: terminal check)",
+   "state_after": "unchanged",
+   "result": "False",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x208634c",
+    "0x2086350",
+    "0x2086354",
+    "0x20863c4",
+    "0x20863c8",
+    "0x20863cc",
+    "0x20863d0",
+    "0x20863d4",
+    "0x20863d8",
+    "0x20863dc"
+   ],
+   "steps": [
+    "state>1 unsigned (b.hi at 0x2086354) jumps to the terminal check at 0x20863c4",
+    "cmp w20,#2 then cset w0,lo: state==2 -> false; state==-1 (0xFFFFFFFF) -> also false"
+   ],
+   "note": "This path is unreachable from within the machine: MoveNext never writes state 2 or -1-on-entry-then-return (it writes -1 only as a transient before work). It exists so the scheduler's false return is defined for foreign states."
+  },
+  {
+   "id": "T3",
+   "operation": "MoveNext (null checks)",
+   "state_after": "-1",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x2086368",
+    "0x2086370",
+    "0x2086388",
+    "0x20863e0"
+   ],
+   "steps": [
+    "cbz <>4__this at 0x2086368",
+    "cbz _rawImage at 0x2086370 (before reading the rect) and 0x2086388 (before set_uvRect)",
+    "all three converge on BL 0x1b88980 at 0x20863e0 (last instruction of the window)"
+   ],
+   "note": "Whether helper 0x1b88980 throws, returns, or never returns is UNKNOWN (U1); the modeled path treats it as not returning."
+  },
+  {
+   "id": "T4",
+   "operation": "Dispose / get_Current / Reset / .ctor (unmeasured)",
+   "state_after": "unknown",
+   "result": "UNKNOWN — bodies not in evidence",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:25",
+    "owner.cs:27",
+    "owner.cs:30",
+    "owner.cs:33",
+    "owner.cs:36",
+    "owner.cs:39"
+   ],
+   "steps": [
+    "identities only, from the owner .cs stubs"
+   ],
+   "note": "Factory, .ctor, Dispose, get_Current (x2) and Reset were NOT measured in this run — no .bin/.asm.txt exists for them (U7). In particular Dispose CANNOT be claimed to be a noop here. The owner field _coroutine (+0x30, line 47) is never touched in MoveNext; who starts/stops this coroutine (OnEnable/OnDisable, lines 54/56) is unmeasured."
+  }
+ ],
+ "type_definition_index": 3869,
+ "type_token": "0x02000f1f",
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 — exact semantics on all null paths in this machine (null <>4__this, null _rawImage).",
+   "evidence": "3 cbz sites (0x2086368, 0x2086370, 0x2086388) converge on BL 0x1b88980 at 0x20863e0, the last instruction of the window; no metadata target in the census.",
+   "what_would_resolve_it": "A disassembly/identification of helper 0x1b88980 (T024/T025 scope) plus the null-path behavior it implements."
+  },
+  {
+   "id": "U2",
+   "unknown": "Unity scheduler semantics of the per-frame null yield and StartCoroutine — resumption timing, pause/timescale, host destruction and StopCoroutine dispatch unobserved; termination of this coroutine is entirely external (OnDisable is the probable stop, unmeasured).",
+   "evidence": "Only the yield (Current=null, state=1, return true) is measured; no scheduler body and no OnDisable/OnEnable body is in this window.",
+   "what_would_resolve_it": "Scheduler contract from T022/T023/T024 plus measured OnEnable/OnDisable bodies."
+  },
+  {
+   "id": "U3",
+   "unknown": "Exact Rect argument layout of set_uvRect (which components s0/s1 carry; whether s8/s9 loaded at 0x2086378 are width/height, and whether width/height are preserved or recomputed).",
+   "evidence": "ldp s8,s9,[x8,#0xe8] at 0x2086378 and mov s1,v0.s[1] at 0x20863a4 are measured, but the Rect struct layout of RawImage.uvRect is not in this window.",
+   "what_would_resolve_it": "The UnityEngine.UI Rect layout plus a register-level trace of the set_uvRect call."
+  },
+  {
+   "id": "U4",
+   "unknown": "Time.get_deltaTime value and its timescale behavior (scaled vs unscaled time, pause behavior).",
+   "evidence": "Only the call site at 0x2086380 (token 0x06000819) is measured; the value is engine-provided per frame.",
+   "what_would_resolve_it": "Engine documentation/observation; outside this static recut."
+  },
+  {
+   "id": "U5",
+   "unknown": "Helper write-barrier internals (0x1b88694).",
+   "evidence": "BL 0x1b88694 at 0x20863b8; no metadata target in the census.",
+   "what_would_resolve_it": "Identification of the IL2CPP runtime helper (T024/T025 scope)."
+  },
+  {
+   "id": "U6",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Dispose CANNOT be claimed to be a single RET here.",
+   "evidence": "No Dispose .bin/.asm.txt exists for this child; only the .cs stub (line 39).",
+   "what_would_resolve_it": "A measured Dispose body (out of scope for this child)."
+  },
+  {
+   "id": "U7",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started/stopped (StartCoroutine call site, OnEnable/OnDisable, _coroutine field).",
+   "evidence": "Owner.cs stubs only (lines 25, 27, 30, 33, 36, 39, 51-52, 54, 56); no .bin/.asm.txt exists for these methods.",
+   "what_would_resolve_it": "Measured bodies for .ctor/Dispose/get_Current/Reset/OnEnable/OnDisable and the StartCoroutine call site (out of scope for this child)."
+  },
+  {
+   "id": "U8",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "evidence": "Parent acceptance inputs/t026_acceptance.json; queue record dependencies T022/T023/T024/T025.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U5 and scheduler semantics U2)."
+  },
+  {
+   "id": "U9",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

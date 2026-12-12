@@ -28,18 +28,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
       "sha256": "d0f9232171d95343a43af650a32d74a5393515977c2cc6bf15f70c2ba10335cb"
     },
@@ -173,20 +161,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -201,9 +175,9 @@
   },
   "classification_breakdown": {
     "auxiliary_data": 213,
-    "gameplay_logic": 347,
-    "ui_infrastructure": 257,
-    "gameplay_ui": 83
+    "gameplay_logic": 348,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 256
   },
   "finding": "Level_KpopMusicStudio_L178 tem 900 GOs, 10 raízes e 3.232 componentes; seis PDPrefabs locais e 19/19 LightSource/LevelLight. Dez broadcasters IDs0–9/type186. IDs5/6 são contadores de dupla combinação filme+vinil; os botões de vinil têm eventos de clique independentes que publicam IDs0/1. Handlers de avatar múltiplo em GO504 filtram listas de avatar e labels para contadores/segredos, e a chave do cofre GO569 tem label serializado Key_L178 apesar do prefab Safe_Key_L187. O broadcaster ID4 em GO533 não tem UnityEvent emissor nem handler exportado que o conecte; unknown. Switcher aponta para StudiosStreet.",
   "features": [
@@ -665,8 +639,6 @@
       "avatar_multi_drop": {
         "go": 504,
         "component_ids": [
-          3526,
-          3527,
           3528,
           3529
         ],
@@ -722,7 +694,7 @@
       ]
     }
   },
-  "acceptance_coverage": "BuildSettings/navigation-map e conteúdo corroboram estaticamente; associação do payload levelN ao índice continua inferida. Objetos, raízes, componentes e referências locais reconciliados; não prova runtime.",
+  "acceptance_coverage": "Objetos, raízes, componentes e referências locais reconciliados; não prova runtime. A rota da cena e a associação do payload level171 ao índice seguem inferidas pela convenção de índice de build: out/recon/building_scenes.json (65 buildings, sceneCount 254) não contém entrada para esta cena (nenhuma cena de StarDustCity, nenhum file level171, nenhum defaultLevel 171) e out/navigation-map/* não existe no repositório.",
   "new_verification_performed_this_task": [
     "Contagens reconciliadas com o contrato T042 e hierarquia completa.",
     "Classificação de cada componente e objeto; regra local do LightSystem preservada.",
@@ -743,5 +715,32 @@
     "building_scenes_json_entry_present": false,
     "matched_building": null,
     "note": "Factual cross-check only; absence does not by itself imply the scene is miscategorized -- that judgment is out of scope for this mechanical pass. See docs/RECON_T015_SCENE_CITATION_FIX.md."
+  },
+  "reuse_provenance": {
+    "scope": "file-level",
+    "reused_from": "out/recon/tasks/T042/scene-contracts/level171",
+    "files": [
+      {
+        "path": "out/recon/tasks/T042/scene-contracts/level171/scene-contract.json",
+        "sha256": "c6390e8a3506f0d8f00e84f4d22f6300e506597f42f63b377f40bc3f1339d343"
+      },
+      {
+        "path": "out/recon/tasks/T042/scene-contracts/level171/objects.jsonl",
+        "sha256": "cf986dc761c4f8a85f1e892ad5d6b7eed40a2531dc41cce5889b46778578f2f3"
+      },
+      {
+        "path": "out/recon/tasks/T042/scene-contracts/level171/cached-roots.jsonl",
+        "sha256": "58bb4ad26103dcaec093b239313f1f17d360ced4087b64d10944ad62213bf21a"
+      },
+      {
+        "path": "out/recon/tasks/T042/scene-contracts/level171/result.json",
+        "sha256": "8e6da7c196e85d65832d5db0d614b5039f4878d25ebd07d12719394ac458682a"
+      },
+      {
+        "path": "out/recon/tasks/T042/scene-contracts/level171/unknowns.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "note": "Proveniência declarada ao nível do arquivo (alternativa à proveniência por objeto): os arquivos desta cena reutilizam as fontes T042 listadas; _provenance por objeto não foi registrado porque o arquivo T042 objects.jsonl não pôde ser baixado para comparação linha a linha (API do GitHub retornou 429 durante a coleta de evidências)."
   }
 }

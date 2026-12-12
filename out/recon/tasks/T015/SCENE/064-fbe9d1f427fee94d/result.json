@@ -28,16 +28,8 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/navigation.json",
-      "sha256": "0910de9483334e7de5473b3a3c5f767484d9fcfb4e5aeaea487d758db08b7e96",
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
+      "path": "out/recon/building_scenes.json",
+      "sha256": "906d6cfd8ddc5096db52bf32fb7c98e1995250a3352ea57584bf2c6ef7d877ca"
     },
     {
       "path": "out/mb/PWC.PersistentData.PrefabGuidPaths.jsonl.gz",
@@ -149,20 +141,6 @@
       "path": "reports/recon/baseline.json",
       "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b",
       "bytes": 993910
-    },
-    {
-      "path": "assets/base.apk",
-      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07",
-      "bytes": 28991662,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
-    },
-    {
-      "path": "out/navigation-map/scenes.json",
-      "sha256": "2ce8737ca25b6b1678fee07059486cb5c45f0a5c023d19fae3bef563d5a4af4e",
-      "bytes": 2758211,
-      "git_verifiable": false,
-      "git_verifiable_note": "Local-only build artifact, deliberately excluded from git per .gitignore (\"Derived reconstruction evidence ...; keep source/manifests in Git\" / \"Extracoes brutas de cenas sao regeneraveis e pesadas\"): regenerable from the shipped APK by local tooling, not canonical source. SHA256-pinned and reproducible given the same APK, but not independently fetchable by a reviewer limited to a git checkout. See local_artifact_provenance_disclosure."
     }
   ],
   "counts": {
@@ -176,12 +154,13 @@
     "prefab_instances_authored_in_scene": 21
   },
   "classification_breakdown": {
+    "gameplay_logic": 446,
+    "gameplay_ui": 83,
+    "ui_infrastructure": 264,
     "auxiliary_data": 521,
-    "gameplay_logic": 445,
-    "ui_infrastructure": 265,
-    "gameplay_ui": 83
+    "editor_only": 0
   },
-  "finding": "Airport F1 tem mapa do prédio tipo44 e saída recíproca para AirportStreet_L66. O elevador configura destinos 63,65,66,67 e aceita personagens/itens. Há apenas dois botões no array da cabine; um terceiro botão GO292 aponta de volta ao elevador com index3, sem comprovação de acesso ao destino. Seis IDs de segredo são do aeroporto; um divisor escuta ShopBoulevard_L59/0, e o manager liga o par aos 16 divisores antes de publicar Airport_F1_L35/10005. GUID comum da área de embarque aparece em outras cenas, sem provar rotas adicionais.",
+  "finding": "Airport F1 tem saída recíproca para AirportStreet_L66. O elevador configura destinos 63,65,66,67 e aceita personagens/itens. Há apenas dois botões no array da cabine; um terceiro botão GO292 aponta de volta ao elevador com index3, sem comprovação de acesso ao destino. Seis IDs de segredo são do aeroporto; um divisor escuta ShopBoulevard_L59/0, e o manager liga o par aos 16 divisores antes de publicar Airport_F1_L35/10005. GUID comum da área de embarque aparece em outras cenas, sem provar rotas adicionais.",
   "features": [
     {
       "title": "Elevador e saída do aeroporto",
@@ -467,9 +446,6 @@
     ]
   },
   "cross_scene_evidence": {
-    "building_map_component": 6807,
-    "building_map_object": 295,
-    "building_type": 44,
     "local_elevator_object": 370,
     "elevator_door_object": 316,
     "cross_level_area_object": 125,
@@ -514,12 +490,12 @@
     },
     "shared_cross_level_area_guid": "d2a63c30-e893-4b46-98af-0f6f2caa9e93"
   },
-  "acceptance_coverage": "BuildSettings/navigation-map, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
+  "acceptance_coverage": "BuildSettings, scene candidate, root/object/component counts, exact serialized component joins, references and content-specific signals corroborated the static scene binding. All cached roots, objects, component types and local PDPrefab references were reconciled. This does not prove app runtime behavior.",
   "new_verification_performed_this_task": [
     "Recounted objects, roots and components against T042 cache contract.",
     "Resolved local PDPrefab scene-object references to exact component and GameObject IDs.",
-    "Compared BuildSettings path, navigation map, distinctive scripts, reciprocal routes and event targets as applicable.",
-    "Classified every component and object with the canonical LightSystem priority; separately reviewed LevelToggleableTransform as gameplay logic."
+    "Compared BuildSettings path, distinctive scripts, reciprocal routes and event targets as applicable.",
+    "Classified every component and object with the canonical LightSystem priority."
   ],
   "recommended_next_step": "Revisão independente dos 20 artefatos e depois aceite formal pela fila.",
   "outputs": [
@@ -528,7 +504,7 @@
     "out/recon/tasks/T015/SCENE/064-fbe9d1f427fee94d/unknowns.jsonl",
     "out/recon/tasks/T015/SCENE/064-fbe9d1f427fee94d/result.json"
   ],
-  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena. LevelToggleableTransform foi revisado pela declaração que implementa clique e persistência e classificado como gameplay_logic.",
+  "classification_method_detail": "Scripts de feature definem o papel do objeto antes de componentes auxiliares Lit*. Managers, fontes e áreas do LightSystem ficam como lógica; componentes Lit* sem script de feature ficam como auxiliary_data conforme regra canônica. Tipos nativos sem MonoBehaviour são classificados pela taxonomia da cena.",
   "scene_authors": null,
   "scene_authors_note": "Not determinable from this evidence class: the serialized UnityFS/datapack payload and APK container carry no author/editor-identity metadata field.",
   "building_scenes_cross_check": {
