@@ -94,14 +94,17 @@ class RealData(unittest.TestCase):
     def all_items(self):
         return [(k, it) for k, items in self.result["by_key"].items() for it in items]
 
-    def test_total_is_678_in_44_interiors(self):
+    def test_total_is_676_in_44_interiors(self):
         self.assertEqual(len(self.result["by_key"]), 44)
-        self.assertEqual(len(self.all_items()), 678)
+        self.assertEqual(len(self.all_items()), 676)
 
     def test_missing_sets_agree_between_scenario_state_and_grade_items(self):
         via1 = {(k, it["goId"]) for k, it in self.all_items()}
         via2 = {(k, int(g)) for k, items in self.via2.items() for g in items}
-        self.assertEqual(via1, via2)
+        # Via 2 versionada é a evidência histórica, anterior ao piloto da cabin.
+        pilot = {("cabin", 914), ("cabin", 979)}
+        self.assertTrue(pilot <= via2)
+        self.assertEqual(via1, via2 - pilot)
 
     def test_cause_agrees_with_unitypy_structure_item_by_item(self):
         bad = []
@@ -113,12 +116,12 @@ class RealData(unittest.TestCase):
 
     def test_counts_by_cause(self):
         c = collections.Counter(it["cause"] for _, it in self.all_items())
-        self.assertEqual(c, {"child_sprite_not_marked": 662, "spine_only_not_marked": 15,
+        self.assertEqual(c, {"child_sprite_not_marked": 660, "spine_only_not_marked": 15,
                              "own_sprite_dropped_by_night_filter": 1})
 
-    def test_every_non_missing_item_has_its_own_sprite_renderer(self):
-        # contraprova: dos itens NÃO missing (2159) nenhum depende de sprite de filho
-        self.assertEqual(self.result["non_missing"], {"own_sr": 2159, "no_own_sr": 0})
+    def test_only_pilot_non_missing_items_use_child_sprite(self):
+        # O piloto acrescenta exatamente dois itens com sprite filho.
+        self.assertEqual(self.result["non_missing"], {"own_sr": 2159, "no_own_sr": 2})
 
     def test_spine_only_items_have_skeleton_animation_in_binary(self):
         for k, it in self.all_items():
@@ -127,8 +130,8 @@ class RealData(unittest.TestCase):
                 self.assertIn("Spine.Unity.SkeletonAnimation", v2["subtree_scripts"] + v2["scripts"])
                 self.assertTrue(any(r["type"] == "MeshRenderer" for r in v2["other_renderers"]))
 
-    def test_should_drag_list_has_663_plus_15(self):
-        self.assertEqual(sum(it["should_drag"] for _, it in self.all_items()), 678)
+    def test_should_drag_list_has_661_plus_15(self):
+        self.assertEqual(sum(it["should_drag"] for _, it in self.all_items()), 676)
 
     def test_hidden_alternate_state_children_counted_the_same_by_both_ways(self):
         via1 = {(k, it["goId"]) for k, it in self.all_items() if it["hidden_alt_state_children"]}

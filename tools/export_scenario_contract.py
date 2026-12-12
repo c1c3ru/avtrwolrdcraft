@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 import scenario_contract as sc
+from interior_item_pilot import resolve
 
 
 def _resolve_renderer_indexes(scene_items: list[dict], client_renderers: list[dict]) -> dict[int, int | None]:
@@ -73,6 +74,12 @@ def build(key: str, level: str) -> dict:
     interior_path = ROOT / f"client/AvatarWorldClient/Assets/Resources/Interiors/{key}/{key}.json"
     client_renderers = json.loads(interior_path.read_text())["renderers"] if interior_path.exists() else []
     resolved = _resolve_renderer_indexes(scene_items, client_renderers) if client_renderers else {}
+    if client_renderers:
+        pilot = resolve(key, client_renderers, (i for i in resolved.values() if i is not None))
+        for item_id in pilot:
+            if item_id not in resolved:
+                raise ValueError(f"{key}: LevelItem {item_id} do piloto ausente na fonte")
+        resolved.update(pilot)
     items = [
         {"id": it["goId"], "tipo": it["go"], "handlers": [], "posicao": {"x": it["x"], "y": it["y"]},
          "client_renderer_index": resolved.get(it["goId"]),
