@@ -65,6 +65,8 @@ namespace AvatarWorld.Runtime
         SceneCAInstancesFile _caFile;
         SceneMusicSession _music;
 
+        SceneInteractionsScreen _interactions;
+
         public WorldMapData Data => _data;
 
         public void Begin(string key, SaveStore saves, PlayerState state, Action onBack)
@@ -123,17 +125,22 @@ namespace AvatarWorld.Runtime
 
         void OnDestroy() => _music?.Restore();
 
-        /// <summary>Piloto da Fase 4 (2026-12-01): mostra as interações desta cena com nome de catálogo já
-        /// resolvido (sem desmontagem - ver tools/export_scene_ca_instances.py). Só informativo: o avatar
-        /// aqui usa AvatarGpuRuntime, não CharacterDragController, então ainda não reproduz a animação.</summary>
         void OpenSceneInteractions()
         {
-            var catalog = CACatalogLoader.Load();
-            var resolved = SceneCAInstances.ResolveAgainst(_caFile, catalog);
+            if (_interactions != null) return;
+            if (_walking && _avatar != null) _avatar.PlayAnimation("Idle_Stand_1", true);
+            _walking = false;
+            var resolved = SceneCAInstances.ResolveAgainst(_caFile, CACatalogLoader.Load());
             var go = new GameObject("SceneInteractions");
             go.transform.SetParent(transform, false);
-            go.AddComponent<SceneInteractionsScreen>().Begin(resolved, null);
+            _interactions = go.AddComponent<SceneInteractionsScreen>();
+            _interactions.Begin(resolved, () => _interactions = null, CanPreview, TryPreview);
         }
+
+        bool CanPreview(string clip) => _avatar != null && _avatar.Kind == AvatarKind.Adult &&
+            _avatar.HasAnimation(clip) && _avatar.HasAnimation("Idle_Stand_1");
+
+        bool TryPreview(string clip) => CanPreview(clip) && _avatar.TryPreviewAnimation(clip, "Idle_Stand_1");
 
         void BuildCamera()
         {
@@ -319,7 +326,7 @@ namespace AvatarWorld.Runtime
 
         void Update()
         {
-            if (_phone != null && _phone.IsOpen)
+            if ((_phone != null && _phone.IsOpen) || _interactions != null)
             {
                 _walking = false;
                 _pressing = false;
