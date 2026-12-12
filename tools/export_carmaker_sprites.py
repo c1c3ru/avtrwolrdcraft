@@ -49,6 +49,11 @@ CATEGORY_NODE_NAMES = {
 # Nos do aro da roda: tem um sprite padrao visivel (igual as demais pecas fixas) mas tambem
 # precisam ser editaveis - ao contrario dos 4 acima, aqui o sprite da pose de repouso e mantido.
 HUB_CAPS_NODE_NAMES = {"Hub_Caps", "Hub_Caps_01"}
+# Estofado do banco (nome "Center" sob cada Seat_XX/ScaleParent): mesmo padrao do hub_caps - sprite
+# padrao visivel + editavel. Confirmado pela aba propria "seat" em avatarmaker/thumbs/car/seat (so
+# essa parte do banco tem variedade real: seat_center tem 18 itens no catalogo contra 1-3 das
+# outras 4 sub-partes do banco, que ficam fixas no padrao).
+SEAT_CENTER_PARENT_PREFIX = "Seat_"
 
 
 def sprite_renderer_info(objs, go_pid):
@@ -108,8 +113,9 @@ def walk_breed(objs, transform_pid, abs_x=0.0, abs_y=0.0, path="", active=True, 
 
 def build_shell(nodes):
     """Pecas fixas (porta fechada, farol apagado, porta-malas fechado - igual ao CM01 original)
-    + os 5 slots editaveis (hub_caps mantem o aro padrao visivel; car_charm/roof_elements/
-    sticker_f/sticker_full comecam vazios - mesmos 4 em toda carroceria, ver CarMakerState)."""
+    + os 6 slots editaveis (hub_caps e seat_center mantem o sprite padrao visivel; car_charm/
+    roof_elements/sticker_f/sticker_full comecam vazios - mesmos 4 em toda carroceria, ver
+    CarMakerState)."""
     shell = []
     for n in nodes:
         if n["name"] in CATEGORY_NODE_NAMES:
@@ -119,6 +125,10 @@ def build_shell(nodes):
         if n["name"] in HUB_CAPS_NODE_NAMES and n["active"] and n["sprite"]:
             shell.append({"path": n["path"], "x": n["x"], "y": n["y"], "order": n["order"],
                           "sprite": n["sprite"], "category": "hub_caps"})
+            continue
+        if (n["name"] == "Center" and SEAT_CENTER_PARENT_PREFIX in n["path"] and n["active"] and n["sprite"]):
+            shell.append({"path": n["path"], "x": n["x"], "y": n["y"], "order": n["order"],
+                          "sprite": n["sprite"], "category": "seat_center"})
             continue
         if n["active"] and n["sprite"]:
             shell.append({"path": n["path"], "x": n["x"], "y": n["y"], "order": n["order"], "sprite": n["sprite"]})

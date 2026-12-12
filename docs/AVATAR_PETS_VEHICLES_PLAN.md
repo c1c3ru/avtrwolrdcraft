@@ -1,6 +1,6 @@
 # Pets e veículos no slot de avatar: levantamento e plano
 
-Data: 2026-11-06 (veículos atualizado em 2026-12-11/12). Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos: editor do carro implementado com as 4 carrocerias (CM01-CM04) e persistência** (rodas, amuleto, teto, adesivo e adesivo grande - pintura/body_base ainda sem efeito visual, ver gap registrado abaixo), a partir de uma fonte mais completa obtida depois - ver "Atualização 2026-12-11 (2)" e os fechamentos abaixo.
+Data: 2026-11-06 (veículos atualizado em 2026-12-11/12). Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos: editor do carro implementado com as 4 carrocerias (CM01-CM04) e persistência** (rodas, amuleto, teto, adesivo, adesivo grande e banco - pintura/body_base ainda sem efeito visual, ver gap registrado abaixo), a partir de uma fonte mais completa obtida depois - ver "Atualização 2026-12-11 (2)" e os fechamentos abaixo.
 
 ## Implementado: pets simples
 - Espécies com variantes prontas (skin completo): coelho 4, hamster 4, pássaro 9, galinha 3, tartaruga 2, lagarto 4, cobra 2, peixe 4 (32 variantes; as `Party_Hat_Skin_*` ficaram de fora).
@@ -140,8 +140,32 @@ não é legível neste build IL2CPP - mesma limitação já documentada na extra
 posição para não arriscar reproduzir um efeito errado; fica como gap registrado para quando houver
 mais evidência (ex. um vídeo específico mostrando a pintura mudando).
 
+### Fechamento 2026-12-12 (4): aba de banco (seat_center)
+
+Evidência que confirma o escopo: `avatarmaker/thumbs/car/*` tem **um** ícone de aba por categoria
+real do editor (`body_base`, `breed`, `car_charm`, `hood_ornament`, `hub_caps`, `roof_elements`,
+`seat`, `sticker_b`, `sticker_f`, `sticker_full`) - ou seja, "banco" é mesmo **uma** aba no
+original, não cinco. As 5 sub-partes extraídas do banco (`seat_base`: 1 item, `seat_center`: 18,
+`seat_headrest`: 3, `seat_handle_f`: 2, `seat_handle_b`: 1) são muito assimétricas em variedade;
+`seat_center` concentra praticamente toda ela (estofado/padrão do banco), as outras 4 têm só 1-3
+variantes cada (prováveis peças quase fixas). Decisão: a aba "Banco" nova expõe só `seat_center`;
+as outras 4 sub-partes continuam fixas no padrão (`CarMakerState.DefaultSelection` já as fixava
+desde o fechamento de persistência, nenhuma mudança nelas).
+
+Mesma correção de bug do hub_caps: os nós `Seat_0X/ScaleParent/Center` tinham sprite fixo
+(`Seat_Center_01`) mas nenhuma `category` no shell - `build_shell` (tools/export_carmaker_sprites.py)
+passou a marcar qualquer nó chamado `"Center"` sob um `Seat_` como `category: "seat_center"`.
+Contagem de nós editáveis por carroceria subiu de 6 para 12 (cm01, 6 bancos), 8 (cm02, 2 bancos),
+10 (cm03/cm04, 4 bancos cada) - nenhum nó novo, só a marcação que faltava. `CarEditorScreen` ganhou
+a 7ª aba (`car.cat.seat` = "Banco"), não-opcional (sempre tem um item selecionado, como rodas).
+
+As outras 3 abas evidenciadas pelos thumbs mas ainda não implementadas (`hood_ornament`,
+`sticker_b`, e `breed` como aba própria em vez de faixa de ícones) ficam fora desta rodada - não
+pedidas e sem dados extraídos ainda para as duas primeiras.
+
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
-3. Veículos: editor do carro com as 4 carrocerias e persistência implementados (ver fechamentos
-   acima); falta a tela própria de bancos e resolver o gap da aba "Pintura" (body_base).
+3. Veículos: editor do carro com as 4 carrocerias, persistência e a aba de banco implementados
+   (ver fechamentos acima); falta resolver o gap da aba "Pintura" (body_base) e, se houver
+   evidência/demanda, as abas `hood_ornament`/`sticker_b`.

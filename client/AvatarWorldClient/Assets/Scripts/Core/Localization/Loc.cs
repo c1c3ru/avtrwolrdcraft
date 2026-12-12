@@ -197,6 +197,7 @@ namespace AvatarWorld.Core.Localization
             ["car.cat.roof"] = new[] { "Teto", "Roof", "Techo", "Atap" },
             ["car.cat.sticker"] = new[] { "Adesivo", "Sticker", "Pegatina", "Stiker" },
             ["car.cat.stickerfull"] = new[] { "Adesivo grande", "Full sticker", "Pegatina grande", "Stiker penuh" },
+            ["car.cat.seat"] = new[] { "Banco", "Seat", "Asiento", "Jok" },
             ["car.locked"] = new[] { "Item de pacote: nao disponivel offline", "Pack item: not available offline", "Articulo de paquete: no disponible sin conexion", "Item paket: tidak tersedia offline" },
             ["car.savefail"] = new[] { "Não foi possível salvar.", "Could not save.", "No se pudo guardar.", "Tidak dapat menyimpan." },
             // tipos de avatar e especies de pet

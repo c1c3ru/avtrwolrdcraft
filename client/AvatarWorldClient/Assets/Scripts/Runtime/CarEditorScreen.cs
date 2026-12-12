@@ -11,8 +11,10 @@ namespace AvatarWorld.Runtime
     /// Editor do carro CM01 (video 3 da evidencia de gameplay: fundo rosa, cadeado nos itens de pacote
     /// DLC): preview ao vivo a esquerda (CarGpuRuntime) e, a direita, abas de categoria + grade de
     /// miniaturas com a arte real extraida de resources.assets (ver docs/AVATAR_PETS_VEHICLES_PLAN.md,
-    /// atualizacao 2026-12-11). So as 6 categorias do jogador: pintura, rodas, amuleto, teto, adesivo e
-    /// adesivo grande; banco fica fixo no padrao (sem tela propria ainda). 4 carrocerias (CM01-CM04)
+    /// atualizacao 2026-12-11). 7 categorias do jogador: pintura, rodas, amuleto, teto, adesivo,
+    /// adesivo grande e banco (seat_center - a unica sub-parte do banco com variedade real,
+    /// confirmada pela aba propria "seat" em avatarmaker/thumbs/car/seat; base/encosto/puxador
+    /// ficam fixos no padrao, ver CarMakerState.DefaultSelection). 4 carrocerias (CM01-CM04)
     /// trocaveis por uma faixa de icones (so CM01 tem icone proprio extraido - as demais usam o icone
     /// generico "UI_Icon_Car_Preview" com o numero sobreposto, ver tools/export_carmaker_sprites.py).
     /// Itens com sufixo de pacote (_p232/_p235/_p246) aparecem com cadeado e nao sao aplicaveis aqui -
@@ -26,6 +28,7 @@ namespace AvatarWorld.Runtime
         {
             ("body_base", "car.cat.body"), ("hub_caps", "car.cat.wheels"), ("car_charm", "car.cat.charm"),
             ("roof_elements", "car.cat.roof"), ("sticker_f", "car.cat.sticker"), ("sticker_full", "car.cat.stickerfull"),
+            ("seat_center", "car.cat.seat"),
         };
         const float TabHeight = 110f, CellSize = 180f;
         static readonly Vector3 CarCenter = new Vector3(1.2f, 2.3f, 0f);
