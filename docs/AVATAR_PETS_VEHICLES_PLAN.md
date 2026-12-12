@@ -1,6 +1,6 @@
 # Pets e veículos no slot de avatar: levantamento e plano
 
-Data: 2026-11-06. Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos não são implementáveis com os dados extraídos** (ver abaixo).
+Data: 2026-11-06 (veículos atualizado em 2026-12-11/12). Estado: **pets simples, cão, gato, cavalo e vaca implementados** (sem validação de render); roupas de pet (cão, gato, cavalo) implementadas; **veículos: editor do carro CM01 implementado** (pintura, rodas, amuleto, teto, adesivo e adesivo grande), a partir de uma fonte mais completa obtida depois - ver "Atualização 2026-12-11 (2)" e o fechamento abaixo.
 
 ## Implementado: pets simples
 - Espécies com variantes prontas (skin completo): coelho 4, hamster 4, pássaro 9, galinha 3, tartaruga 2, lagarto 4, cobra 2, peixe 4 (32 variantes; as `Party_Hat_Skin_*` ficaram de fora).
@@ -81,8 +81,30 @@ de `apk/apk-20261211T141920Z-1-001.zip` → `apk/split_UnityDataAssetPack.apk` �
 `assets/bin/Data/datapack.unity3d` com `tools/unityfs_extract.py --extract resources.assets
 resources.assets.resS --out <pasta>`.
 
+### Fechamento 2026-12-12: editor de carro CM01 implementado
+
+Com o `resources.assets` completo (atualização anterior), o carro se revelou uma árvore de
+`SpriteRenderer`s 2D (não o esqueleto Spine `SpineType 17` suposto no levantamento original, nem
+malha 3D) - mesmo estilo de composição por peças já usado nas roupas do avatar. Implementado em
+PR #195 (branch `worktree-gameplay-evidence-basquete-erase`):
+
+- `tools/export_carmaker_sprites.py`: extrai a carroceria CM01 em repouso (porta fechada, farol
+  apagado, porta-malas fechado - 59 nós com posição/ordem de desenho corretas) + as categorias
+  trocáveis (`hub_caps`, `car_charm`, `roof_elements`, `sticker_f`, `sticker_full`, `seat_*`,
+  `body_base`) para `Resources/CarsMaker/` com `catalog.json`.
+- `Core/Economy/CarMakerCatalog.cs` + `CarMakerState.cs` (seleção pura, testada) +
+  `CarGpuRuntime.cs` (desenha a carroceria) + `CarEditorScreen.cs` (preview ao vivo + 6 abas:
+  pintura/rodas/amuleto/teto/adesivo/adesivo grande, com miniaturas reais; itens de pacote DLC
+  `_p232/_p235/_p246` aparecem com cadeado, como no vídeo 3 da evidência, e não são aplicáveis -
+  posse de pacote não é simulada, ver `NOT_REPRODUCED.md`).
+- `AvatarSlotsScreen.cs`: o slot de veículo desbloqueado (CarSlot2) agora abre esse editor.
+
+Pendente: persistir a seleção em `PlayerState`/`SaveStore` (hoje é só da sessão, perdida ao
+fechar); carrocerias CM02-04 (só CM01 foi extraída/mapeada); tela própria para os bancos
+(`seat_*` fica fixo no padrão desta rodada).
+
 ## Recomendação
 1. Validar o render de criança/bebê e de pets num Editor/aparelho.
 2. Roupas e acessórios de pet (cão, gato, cavalo) via paths SUT.
-3. Veículos: a referência ao car-maker existe no índice de recursos, mas falta a fonte completa
-   (resources.assets com o payload binário) para extrair de fato — ver atualização 2026-12-11 acima.
+3. Veículos: editor do carro CM01 implementado (ver fechamento acima); persistência e as outras
+   carrocerias ficam para uma próxima rodada.

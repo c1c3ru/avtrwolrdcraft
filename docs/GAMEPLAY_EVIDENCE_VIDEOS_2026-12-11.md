@@ -60,8 +60,12 @@ Confirma, não contradiz, as exclusões de `NOT_REPRODUCED.md`:
 
 - Editor de avatar em tela cheia com categorias só por ícone, undo/redo e aplicação imediata —
   hoje `AvatarEditorScreen.cs` é uma aproximação (miniaturas, não ícones); não mexido aqui.
-- Editor de carro com cores/adesivos e editor de corpo/bebê com grade de silhuetas — sem
-  implementação ainda (`WorldCarSim.cs` só simula movimento; sem skeleton de carro extraído).
+- Editor de carro com cores/adesivos — **implementado em 2026-12-12** (`CarEditorScreen.cs`/
+  `CarGpuRuntime.cs`/`CarMakerCatalog.cs`, PR #195), depois que o usuário baixou do Google Drive o
+  split de conteúdo que faltava e a arte real do car-maker (carroceria CM01 + hub_caps/car_charm/
+  roof_elements/sticker_f/sticker_full) pôde ser extraída de `resources.assets`; ver
+  `docs/AVATAR_PETS_VEHICLES_PLAN.md` para o histórico completo da investigação. Editor de corpo/
+  bebê com grade de silhuetas continua sem implementação.
 - Interior em "modo de mobília" (mobiliar cômodos por categoria) — `InteriorRuntime.cs` existe,
   mas sem esse modo de edição.
 - Tema sazonal do mapa (neve/Natal) — `HolidayMode.cs` já documenta, em comentário, que o enum
