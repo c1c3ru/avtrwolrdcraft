@@ -56,7 +56,7 @@ namespace AvatarWorld.Core.Tests
             Assert.IsFalse(snowOnly.VisibleIn(WorldWeather.Rain));
             Assert.IsTrue(WorldWeather.IsSupported(WorldWeather.Rain));
             Assert.IsTrue(WorldWeather.IsSupported(8), "Halloween entra pelo modo feriado (HolidayMode)");
-            Assert.IsFalse(WorldWeather.IsSupported(7), "Snow_Xmas continua fora do mapa");
+            Assert.IsTrue(WorldWeather.IsSupported(7), "Snow_Xmas tambem entra pelo modo feriado (HolidayMode)");
         }
 
         [Test]

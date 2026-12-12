@@ -68,8 +68,15 @@ Confirma, não contradiz, as exclusões de `NOT_REPRODUCED.md`:
   bebê com grade de silhuetas continua sem implementação.
 - Interior em "modo de mobília" (mobiliar cômodos por categoria) — `InteriorRuntime.cs` existe,
   mas sem esse modo de edição.
-- Tema sazonal do mapa (neve/Natal) — `HolidayMode.cs` já documenta, em comentário, que o enum
-  original tem `Snow_Xmas = 7` ao lado de `Halloween = 8`, mas só o Halloween está de fato ligado
-  ao botão de feriado (`HalloweenWeather`); não há constante nem lógica para o Natal/inverno.
+- Tema sazonal do mapa (neve/Natal) — **implementado em 2026-12-12**. `HolidayMode.cs` ganhou
+  `SnowXmasWeather = 7` e `ActiveHolidayWeather(mes)` (outubro → Halloween, novembro a janeiro →
+  Natal/neve, aproximação local do que o original decide por config remota - não reproduzida); o
+  botão de feriado agora aplica o clima certo conforme a data real. `tools/export_sky.py` exporta
+  o gradiente de céu do clima 7 reusando a config de `snow` (confirmado no próprio
+  `PWC.BackgroundSky` do original: só existem campos `_clear/_rain/_snow/_halloween`, nenhum
+  `_xmas` - o jogo de fato não tem um céu próprio para o Natal, só reusa o de neve).
+  `WorldMapRuntime.cs` trata `SnowXmas` igual a `Snow` para partículas/cor de fundo. Nenhuma
+  decoração específica de Natal foi encontrada nos 6 mapas extraídos (nenhum `weathers:[7]` em
+  `Resources/WorldSlice/*.json`) - só o céu/partículas mudam, igual ao Halloween hoje.
 
-Cada um desses é um ciclo de implementação à parte (escopo maior, alguns sem arte extraída).
+Cada um dos restantes é um ciclo de implementação à parte (escopo maior, alguns sem arte extraída).
