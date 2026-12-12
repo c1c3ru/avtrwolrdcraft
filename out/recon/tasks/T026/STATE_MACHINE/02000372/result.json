@@ -1,0 +1,705 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "91983211",
+  "queue_revision": 2124,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x1cee54c",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper 0x1b886e8; the class pointer is loaded from the static slot [0x41ae000+0x550] (adrp 0x1cee544, ldr 0x1cee548) immediately before the call; runs only when the flag byte at [x20,#0x35] (x20 = adrp 0x44fa000) is clear; the class identity is unknown (U2/U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cee584",
+   "target": "0x1b8885c",
+   "note": "Guard helper 0x1b8885c before the IsReady call; runs only when the flag at [x0,#0xe0] is 0 (x0 = [[0x41ae000+0x550]], loaded at 0x1cee56c-0x1cee578, flag loaded at 0x1cee57c, cbnz 0x1cee580 skips the guard); exact semantics unknown (U2/U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cee58c",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PazuCore.KeychainManager",
+    "name": "IsReady",
+    "token": "0x06000f99",
+    "method_definition_index": 3992,
+    "parameter_count": 0,
+    "vaddr": "0x1c9a210",
+    "file_offset": "0x1c96210"
+   },
+   "note": "PazuCore.KeychainManager.IsReady (x0 = xzr, static call; returns bool in w0); body NOT measured (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cee59c",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PazuCore.PazuCloud.PazuCloudOfflineManager",
+    "name": "Init",
+    "token": "0x06001613",
+    "method_definition_index": 5650,
+    "parameter_count": 0,
+    "vaddr": "0x1ceda44",
+    "file_offset": "0x1ce9a44"
+   },
+   "note": "PazuCore.PazuCloud.PazuCloudOfflineManager.Init (x0 = <>4__this); called only when IsReady returned true; after it MoveNext returns false (completion). Body NOT measured (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cee5cc",
+   "target": "0x1b88980",
+   "note": "Null-failure sink helper 0x1b88980 (1 cbz site at 0x1cee594 converges here); exact semantics unknown (U1)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cee5b4",
+   "target": "0x1b88694",
+   "note": "Write barrier after storing null into Current (+0x18) at 0x1cee5a8 on the yield path."
+  }
+ ],
+ "cancellation": {
+  "current_not_cleared_on_completion": "On the return-false paths (out-of-range state at 0x1cee5a0, completion after Init at 0x1cee5a0) MoveNext returns false without writing Current; after Init the Current value is whatever the last yield stored (null from the state-1 yield, or uninitialized on a first-call completion).",
+  "dispose_unmeasured": "Dispose body NOT in local evidence (no .bin/.asm.txt; only the .cs signature, owner.cs line 90). Whether Dispose cancels, clears state, or is a no-op is UNKNOWN (U8). Do NOT assume the pilot's single-RET Dispose applies to this machine.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-04-sub-batch-16-group-C"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the yield path: null at 0x1cee5a8 (pre-indexed str xzr,[x19,#0x18]!, write barrier at 0x1cee5b4). No clear of Current on termination is observed in the measured window (both return-false paths write no field). The get_Current bodies were NOT measured in this run (only the .cs Length: 8 hints, owner.cs lines 66 and 72), so the read itself is not certified here (U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 3866,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/PazuCloud/PazuCloudOfflineManager.cs)",
+   "note": "Machine class <Start>d__6 lines 57-92 (3 fields, offsets +0x10/+0x18/+0x20); get_Current Length: 8 (lines 66, 72); ctor line 76; MoveNext line 78; get_Current lines 81, 84; Reset line 87; Dispose line 90; factory Start() with [IteratorStateMachine] lines 142-143; Init() line 119; sibling machine <OfflineTimer>d__10 lines 18-54",
+   "sha256": "fec2b4778a6e2d536ee35293bfe793a75080663b8afbe4f04c68cd84ec32f14a"
+  },
+  {
+   "bytes": 10473,
+   "file": "census.json (out/recon/t026-flow-census/02000372.json)",
+   "note": "41 reachable instructions, 164-byte MoveNext window, bounded_flow_only; SHA verified against the spec before use; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "27879a7404c59ed9b689ecd5278d5aed1d97b0acf77bff928245d2053a90e1c0"
+  },
+  {
+   "bytes": 164,
+   "file": "census.bin (out/recon/t026-flow-census/02000372.bin)",
+   "note": "MoveNext window 0x1cee52c..0x1cee5d0; SHA verified against census inspection.sha256; disassembled in this run with capstone 5.0.7",
+   "sha256": "6550e6a96ab9c91d5bc8f3433d200a4fde21997753f5aa2c36bf88bbd813965b"
+  },
+  {
+   "bytes": 1531,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "3e8530cf1a317650685ef57e8f13ea0617bd6306444b91331b18b9fff9dc54c5"
+  },
+  {
+   "bytes": 1930,
+   "file": "crosscheck.json",
+   "note": "Independent cross-check produced in this run: 41/41 addresses, 6/6 calls, 6/6 taken edges match the census; +0 linear-only instructions, +0 linear-only calls, +0 linear-only taken edges",
+   "sha256": "9a77c2e122aef9bda2864a57d58ae186b43278c4056238a4420521e9cb9e2a6e"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "02000372 entry: bounded_flow_only, 41 reachable instructions, 164 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "batch-04/tasks_base.json (queue rev 2124, verified local copy of main tasks.json)",
+   "note": "Child record: state pending, disposition conditional_dependency_pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run. Verified against main HEAD 91983211 (tasks.json SHA 40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa).",
+   "sha256": "40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa"
+  },
+  {
+   "file": "batch-04/specs_sub-batch-16.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02000372/**), batch 16 group C, external_inputs_missing",
+   "sha256": "91577145d1b460d28c03a50763564835fb1d1e6a08d81ef4335a848f2d6b5190"
+  },
+  {
+   "file": "batch-04/sub-batch-14/02000199/result.json",
+   "note": "FORMAT MODEL ONLY for the batch-04 contract shape (transition table / unknowns / provenance / review_gate structure). No content copied; every address, call and edge here was re-measured from this child's own .bin in this run.",
+   "sha256": "782d75ff3931bd1d8490d816d920341ae83f2b49f22096ced04018da3226827f"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any callee throws (IsReady, Init, the guard/allocation helpers), MoveNext propagates it (no catch/finally in the pinned 164-byte window); state is already -1 (stored at 0x1cee568 on the body path), so a later MoveNext takes the out-of-range path (b.hs 0x1cee560 -> 0x1cee5a0) and returns false — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 is stored at 0x1cee564-0x1cee568 before the guard-helper check and any managed call on the body path.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to the managed callees, the runtime helpers and the guard helper return normally unless an error path is explicitly described.",
+  "null_checks": "1 cbz site (0x1cee594, <>4__this null before Init) converges on helper 0x1b88980 at 0x1cee5cc (T7). Whether that helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through past the window end (0x1cee5d0 = next metadata start) — NOT modeled.",
+  "reset": "NOT measured in this run — the Reset body is unknown (U8); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory is Start() on the owner (private IEnumerator, [IteratorStateMachine(typeof(<Start>d__6))], owner.cs lines 142-143). No vaddr, token, method_definition_index or body bytes are in local evidence: allocation details and the state supplied to .ctor are NOT measured (U8).",
+  "owner": "<Start>d__6",
+  "typedef_index": 880
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 59: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 60: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 61: 'public PazuCloudOfflineManager <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior producer contract exists for this child; the census is the only prior graph. On the census reachable set, every census address/call/taken edge is consistent with the independent disassembly (41/41, 6/6, 6/6). The census reachable set is COMPLETE for this child: the linear disassembly of the same verified .bin finds exactly the same 41 instructions (no linear-only instructions, calls or taken edges).",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "6550e6a96ab9c91d5bc8f3433d200a4fde21997753f5aa2c36bf88bbd813965b",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "Lazy class-init guard helper 0x1b886e8; class pointer from static slot [0x41ae000+0x550]; class identity unknown (U2/U6).",
+    "site": "0x1cee54c",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "Guard helper 0x1b8885c before the IsReady call; runs when the flag at [x0,#0xe0] is 0; exact semantics unknown (U2/U6).",
+    "site": "0x1cee584",
+    "target": "0x1b8885c"
+   },
+   {
+    "kind": "BL",
+    "role": "PazuCore.KeychainManager.IsReady (x0 = xzr, static call); body NOT measured (U4).",
+    "site": "0x1cee58c",
+    "target": "0x1c9a210"
+   },
+   {
+    "kind": "BL",
+    "role": "PazuCore.PazuCloud.PazuCloudOfflineManager.Init (x0 = <>4__this); body NOT measured (U4).",
+    "site": "0x1cee59c",
+    "target": "0x1ceda44"
+   },
+   {
+    "kind": "BL",
+    "role": "Null-failure sink helper 0x1b88980 (1 cbz site converges here); exact semantics unknown (U1).",
+    "site": "0x1cee5cc",
+    "target": "0x1b88980"
+   },
+   {
+    "kind": "BL",
+    "role": "Write barrier after storing null into Current (+0x18) on the yield path.",
+    "site": "0x1cee5b4",
+    "target": "0x1b88694"
+   }
+  ],
+  "calls_only_in_linear_disassembly": [],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": true,
+  "dispatch_edges_confirmed": [
+   {
+    "site": "0x1cee540",
+    "target": "0x1cee558",
+    "kind": "tbnz (lazy-init flag set -> skip guard)"
+   },
+   {
+    "site": "0x1cee560",
+    "target": "0x1cee5a0",
+    "kind": "b.hs (state >= 2 unsigned, incl. -1 -> return false)"
+   },
+   {
+    "site": "0x1cee580",
+    "target": "0x1cee588",
+    "kind": "cbnz (guard flag set -> skip guard helper)"
+   },
+   {
+    "site": "0x1cee590",
+    "target": "0x1cee5a8",
+    "kind": "tbz (IsReady false -> yield null, state 1)"
+   },
+   {
+    "site": "0x1cee594",
+    "target": "0x1cee5cc",
+    "kind": "cbz (<>4__this null -> null-failure sink)"
+   },
+   {
+    "site": "0x1cee5a4",
+    "target": "0x1cee5c0",
+    "kind": "b (return-false path -> epilogue)"
+   }
+  ],
+  "exception_edges_recovered": false,
+  "file": "census.json (out/recon/t026-flow-census/02000372.json)",
+  "reachable_instructions": 41,
+  "sha256": "27879a7404c59ed9b689ecd5278d5aed1d97b0acf77bff928245d2053a90e1c0",
+  "status": "MATCH — census == independent disassembly on addresses, calls and taken edges (41/41, 6/6, 6/6); RET counted separately (1 site, 0x1cee5c8).",
+  "unknown_control": [],
+  "window": "0x1cee52c..0x1cee5d0"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "note": "Not in local evidence: no vaddr/token/bytes; only the .cs constructor signature (owner.cs line 76).",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for both get_Current bodies (owner.cs lines 66, 72) — a length hint only, not a body.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 90). Do NOT assume the pilot's single-RET Dispose.",
+   "start": null
+  },
+  "factory": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature + [IteratorStateMachine] attribute (owner.cs lines 142-143).",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; .cs Length: 8 hint only (owner.cs line 66).",
+   "start": null
+  },
+  "move": {
+   "bytes": 164,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1cee5d0",
+   "sha256": "6550e6a96ab9c91d5bc8f3433d200a4fde21997753f5aa2c36bf88bbd813965b",
+   "start": "0x1cee52c"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 87).",
+   "start": null
+  },
+  "start": {
+   "complete_body_proven": false,
+   "note": "The outer start (who calls the factory and StartCoroutine on it) is not in local evidence.",
+   "start": null
+  }
+ },
+ "machine": "<Start>d__6",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Checks whether the keychain is ready (KeychainManager.IsReady, census-pinned 0x1c9a210, x0 = xzr, static call; returns bool in w0); body NOT measured (U4). The result gates the only two continuations of this machine.",
+    "receiver": "PazuCore.KeychainManager (static)",
+    "shape": "BL 0x1c9a210 at 0x1cee58c (body path)",
+    "site": "0x1cee58c BL"
+   },
+   {
+    "effect": "Runs the owner's initialization (Init, census-pinned 0x1ceda44, x0 = <>4__this); body NOT measured (U4). No return value is read in this window; after it MoveNext returns false.",
+    "receiver": "<>4__this (+0x20, PazuCloudOfflineManager)",
+    "shape": "BL 0x1ceda44 at 0x1cee59c (IsReady-true path)",
+    "site": "0x1cee59c BL"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext (census-confirmed): PazuCore.KeychainManager.IsReady 0x1c9a210 (1 site) and PazuCloudOfflineManager.Init 0x1ceda44 (1 site). Runtime helpers: 0x1b886e8 (lazy class init, 1 site), 0x1b8885c (guard helper, 1 site), 0x1b88694 (write barrier, 1 site), 0x1b88980 (null-failure sink, 1 site). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1cee568 (body entry, states 0 and 1), before the guard-helper check and any managed call",
+   "Current (+0x18) = null at 0x1cee5a8 (pre-indexed str xzr,[x19,#0x18]!, which also advances x19 by 0x18; write barrier BL 0x1b88694 at 0x1cee5b4) on the IsReady-false yield path",
+   "next state = 1 is stored at 0x1cee5bc via stur w0,[x19,#-8] (x19 already advanced by the pre-indexed Current store, so [x19,#-8] is the original +0x10 state slot); w0 = 1 was set at 0x1cee5b8"
+  ],
+  "no_writes_on_completion": "On the return-false paths (out-of-range state, completion after Init) Current is never cleared and no field other than state=-1 is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<Start>d__6",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 5678,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x0600162f",
+   "vaddr": "0x1cee52c"
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "PazuCore.PazuCloud.PazuCloudOfflineManager",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "NO PRIOR CONTRACT — this child has no prior producer contract to reconcile. The flow census (41 reachable instructions) was reconciled instruction-by-instruction against an independent capstone disassembly of the verified .bin: 41/41 addresses, 6/6 calls, 6/6 taken edges match; the linear disassembly finds no additional instructions, calls or taken edges. Field offsets in the .cs match the disassembly's accesses (+0x10 state, +0x18 Current, +0x20 <>4__this). No state, transition or effect was invented; factory/ctor/Dispose/Current/Reset are recorded as unmeasured, not assumed from the pilot.",
+  "what_changed_vs_prior_contract": []
+ },
+ "review_gate": {
+  "note": "No prior contract and no recorded independent review exist for this child; the queue record (batch-04/tasks_base.json, rev 2124, main HEAD 91983211) has attempts=[], review=null. The additions in this run (MoveNext disassembly, transition table, scheduler_boundary, unknowns) have NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the null-yield frame behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding null makes the coroutine resume on the next frame. This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured. No BL to 0x3ccbf8c exists in this MoveNext window.",
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c"
+  },
+  "outer_start_unknown": "Who calls the factory Start() and StartCoroutine on THIS machine's enumerator is not in local evidence. The only yield in this window is null (next state 1, resume on the next frame).",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS"
+ },
+ "schema_version": 2,
+ "scope": "MoveNext window 0x1cee52c..0x1cee5d0 (164 bytes). Census reachable set covers the whole window: entry lazy-init guard, state dispatch (states 0/1 share one body; state >= 2 returns false), the guard-helper check, the IsReady test, the null yield (state 1), the Init-then-complete path and the out-of-range/epilogue path: 41/41 instructions. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the callee bodies and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "semantic_completion": false,
+ "status": null,
+ "task": "T026/STATE_MACHINE/02000372",
+ "temporal_boundaries": {
+  "completion": "Two return-false paths: out-of-range state (state >= 2 unsigned, incl. -1) at 0x1cee5a0 via b.hs 0x1cee560, and completion after Init when IsReady is true (0x1cee598-0x1cee5a0). State 1 resumes into the same body as state 0 (the dispatch only separates state >= 2), so the machine polls IsReady once per frame until it becomes true, then initializes and completes.",
+  "no_absolute_deadline": "No instruction in the measured window imposes an absolute deadline or timeout; the polling loop is unbounded in this recut (U3).",
+  "per_frame_yield": "The null yield (Current=null, next state 1, 0x1cee5a8-0x1cee5bc) resumes on the next frame; the resume interval is the Unity frame rate (U3).",
+  "wait_yields": "No WaitForSeconds or other timed yield exists in this window; the only yield is null."
+ },
+ "title": "Contrato temporal de <Start>d__6 — recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T0",
+   "note": "Factory Start() (owner.cs lines 142-143): private IEnumerator, [IteratorStateMachine(typeof(<Start>d__6))]. No vaddr, token, method_definition_index or body bytes in local evidence — allocation, .ctor argument and field stores NOT measured (U8).",
+   "operation": "factory Start",
+   "precondition": "unknown",
+   "result": "new iterator (unmeasured)",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee52c",
+    "0x1cee530",
+    "0x1cee534",
+    "0x1cee538",
+    "0x1cee53c",
+    "0x1cee540",
+    "0x1cee544",
+    "0x1cee548",
+    "0x1cee54c",
+    "0x1cee550",
+    "0x1cee554"
+   ],
+   "id": "T1",
+   "note": "Entry: prologue at 0x1cee52c-0x1cee530; x19 = x0 (this) at 0x1cee53c. Lazy-init guard: flag byte at [x20,#0x35] (x20 = adrp 0x44fa000, ldrb 0x1cee538); if set, tbnz 0x1cee540 -> 0x1cee558 (skip); if clear, 1 lazy class-init BL 0x1b886e8 (class pointer from [0x41ae000+0x550]) at 0x1cee54c, then mov w8,#1 / strb flag at 0x1cee550-0x1cee554.",
+   "operation": "MoveNext (entry + lazy-init guard)",
+   "precondition": "any state",
+   "result": "guard",
+   "state_after": "guard"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee558",
+    "0x1cee55c",
+    "0x1cee560"
+   ],
+   "id": "T2",
+   "note": "Dispatch: state loaded at 0x1cee558 (ldr w8,[x19,#0x10]); cmp #2 at 0x1cee55c; b.hs 0x1cee560 -> 0x1cee5a0 (state >= 2 unsigned, incl. -1 = 0xFFFFFFFF, -> return false, T6). States 0 and 1 both fall through to the shared body at 0x1cee564 (T3): the dispatch does NOT distinguish them.",
+   "operation": "MoveNext (dispatch)",
+   "precondition": "state in {0, 1} or >= 2",
+   "result": "dispatch to T3/T6",
+   "state_after": "unchanged"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee564",
+    "0x1cee568",
+    "0x1cee56c",
+    "0x1cee570",
+    "0x1cee574",
+    "0x1cee578",
+    "0x1cee57c",
+    "0x1cee580",
+    "0x1cee584",
+    "0x1cee588",
+    "0x1cee58c",
+    "0x1cee590"
+   ],
+   "id": "T3",
+   "note": "Shared body, states 0 and 1 (0x1cee564-0x1cee590): state=-1 (mov w8,#-1 at 0x1cee564, str at 0x1cee568); static object x8 = [[0x41ae000+0x550]] (0x1cee56c-0x1cee570); <>4__this loaded into x20 (0x1cee574); flag at [x0,#0xe0] loaded (0x1cee578-0x1cee57c); cbnz 0x1cee580 skips the guard helper when the flag is set, else BL 0x1b8885c at 0x1cee584; BL KeychainManager.IsReady 0x1c9a210 at 0x1cee58c (x0 = xzr); tbz w0,#0,0x1cee5a8 at 0x1cee590 branches on the result (false -> yield null T4; true -> Init path T5).",
+   "operation": "MoveNext (shared body: readiness test)",
+   "precondition": "state == 0 or state == 1",
+   "result": "IsReady() bool in w0",
+   "state_after": -1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee5a8",
+    "0x1cee5ac",
+    "0x1cee5b0",
+    "0x1cee5b4",
+    "0x1cee5b8",
+    "0x1cee5bc",
+    "0x1cee5c0",
+    "0x1cee5c4",
+    "0x1cee5c8"
+   ],
+   "id": "T4",
+   "note": "Yield null, next state 1 (0x1cee5a8-0x1cee5c8): str xzr,[x19,#0x18]! at 0x1cee5a8 (Current = null, pre-indexed; x19 advances by 0x18); mov x0,x19 at 0x1cee5ac; mov x1,xzr at 0x1cee5b0; write barrier BL 0x1b88694 at 0x1cee5b4; mov w0,#1 at 0x1cee5b8; stur w0,[x19,#-8] at 0x1cee5bc (state = 1, at the original +0x10 slot); epilogue at 0x1cee5c0-0x1cee5c4; ret at 0x1cee5c8. MoveNext returns true; the resume re-enters the shared body (T3).",
+   "operation": "MoveNext (yield null, wait one frame)",
+   "precondition": "IsReady() == false",
+   "result": "Current = null",
+   "state_after": 1
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee594",
+    "0x1cee598",
+    "0x1cee59c",
+    "0x1cee5a0",
+    "0x1cee5a4",
+    "0x1cee5c0",
+    "0x1cee5c4",
+    "0x1cee5c8"
+   ],
+   "id": "T5",
+   "note": "Init-then-complete path (0x1cee594-0x1cee5c8): cbz x20,0x1cee5cc at 0x1cee594 (null <>4__this -> sink T7); mov x0,x20 at 0x1cee598; BL Init 0x1ceda44 at 0x1cee59c; mov w0,wzr at 0x1cee5a0; b 0x1cee5c0 at 0x1cee5a4; epilogue; ret at 0x1cee5c8. MoveNext returns false: the coroutine completes after Init.",
+   "operation": "MoveNext (ready: Init then complete)",
+   "precondition": "IsReady() == true, <>4__this != null",
+   "result": "Init() called; False",
+   "state_after": -1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee5a0",
+    "0x1cee5a4",
+    "0x1cee5c0",
+    "0x1cee5c4",
+    "0x1cee5c8"
+   ],
+   "id": "T6",
+   "note": "Out-of-range state (0x1cee5a0): mov w0,wzr; b 0x1cee5c0 at 0x1cee5a4; epilogue; ret at 0x1cee5c8. MoveNext returns false. This is the terminal behavior after completion and after a callback throw (state already -1). No field is written on this path.",
+   "operation": "MoveNext (out-of-range state -> completion)",
+   "precondition": "state >= 2 unsigned (incl. -1)",
+   "result": "False",
+   "state_after": "unchanged"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cee594",
+    "0x1cee5cc"
+   ],
+   "id": "T7",
+   "note": "Null-failure sink (0x1cee5cc): the single cbz site at 0x1cee594 (x20 = <>4__this null before Init) branches here; BL 0x1b88980 is the last instruction of the window (0x1cee5cc..0x1cee5d0). Whether the helper throws, returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through past the window end (0x1cee5d0 = next metadata start) — NOT modeled.",
+   "operation": "MoveNext (null <>4__this failure sink)",
+   "precondition": "IsReady() == true, <>4__this == null",
+   "result": "UNKNOWN_failure_helper",
+   "state_after": -1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T8",
+   "note": "Dispose: only the .cs signature exists (owner.cs line 90). No body bytes in local evidence — whether it clears state/Current, cancels, or is a no-op is UNKNOWN (U8). The pilot's single-RET Dispose is NOT evidence for this machine.",
+   "operation": "Dispose",
+   "precondition": "unknown",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T9",
+   "note": "get_Current (both interfaces): only the .cs Length: 8 hints exist (owner.cs lines 66, 72) and the signatures (owner.cs lines 81, 84). No body bytes in local evidence — the read shape (which offset is read) is NOT certified here (U8).",
+   "operation": "get_Current (both interfaces)",
+   "precondition": "unknown",
+   "result": "unmeasured (Length: 8 hint only)",
+   "state_after": "unmeasured"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "id": "T10",
+   "note": "Reset: only the .cs signature exists (owner.cs line 87). No body bytes in local evidence — whether it throws NotSupportedException (as in the pilot) or does something else is UNKNOWN (U8).",
+   "operation": "Reset",
+   "precondition": "unknown",
+   "result": "unmeasured",
+   "state_after": "unmeasured"
+  }
+ ],
+ "type_definition_index": 880,
+ "type_token": "0x02000372",
+ "unassigned_case_bodies": [],
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 (null-failure sink) — exact semantics on the null <>4__this path in this machine.",
+   "evidence": "1 cbz site at 0x1cee594 converges on BL 0x1b88980 at 0x1cee5cc, the last instruction of the window; no return/fallthrough is modeled.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "id": "U2",
+   "unknown": "Guard helper 0x1b8885c (exact semantics of the pre-call guard gated by the flag at [x0,#0xe0]) and the identities of the class initialized by 0x1b886e8 and of the static object at [0x41ae000+0x550] whose +0xe0 flag gates the guard.",
+   "evidence": "Guard BL 0x1b8885c at 0x1cee584 with x0 = [[0x41ae000+0x550]] and the flag read at 0x1cee57c; lazy-init BL 0x1b886e8 at 0x1cee54c with x0 = [0x41ae000+0x550]; the slot is a GOT/static address, not a named type in the owner .cs.",
+   "what_would_resolve_it": "global-metadata.dat (absent locally) to name the static slot, plus the DiffableCs files for the owner and its base classes."
+  },
+  {
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the `yield return null` and StartCoroutine — no measured frame duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "id": "U4",
+   "unknown": "Bodies of the managed callees (KeychainManager.IsReady at 0x1cee58c; PazuCloudOfflineManager.Init at 0x1cee59c); in particular what IsReady reads, what Init does to the offline manager, and whether either can throw.",
+   "evidence": "Called at 0x1cee58c (BL 0x1c9a210) and 0x1cee59c (BL 0x1ceda44); none of their bodies was disassembled.",
+   "what_would_resolve_it": "Narrow-range disassembly of each callee at its vaddr (libil2cpp.so absent locally) plus runtime observation of the waits."
+  },
+  {
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window).",
+   "evidence": "Window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "id": "U6",
+   "unknown": "Helper internals: 0x1b886e8 (lazy class init), 0x1b8885c (pre-call guard), 0x1b88694 (write barrier).",
+   "evidence": "Called from the MoveNext window; the class-init helper 0x1b886e8 (1 time), the guard helper 0x1b8885c (1 time) and the write barrier 0x1b88694 (1 time) are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "id": "U7",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Unlike the pilot children, Dispose CANNOT be claimed to be a single RET here.",
+   "evidence": "Dispose body was NOT measured in this run (no .bin/.asm.txt); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved.",
+   "what_would_resolve_it": "A disassembly of the Dispose window (libil2cpp.so absent locally) plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started (StartCoroutine call site, host-null behavior).",
+   "evidence": "No local .bin/.asm.txt exists for the factory, .ctor, Dispose, get_Current (both) or Reset; only names/signatures from the owner .cs stubs (lines 66, 72, 76, 78, 81, 84, 87, 90) and the factory signature (owner.cs lines 142-143).",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the five unmeasured method vaddrs (libil2cpp.so absent locally) plus the factory/start windows."
+  },
+  {
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "evidence": "Queue record (batch-04/tasks_base.json, rev 2124): this child lists T022, T023, T024, T025 as dependencies; no T022/T023/T024/T025 record was examined in this run and their scope is not in the local inputs.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they certify."
+  },
+  {
+   "id": "U10",
+   "unknown": "Static identities: what the object at [0x41ae000+0x550] is (its +0xe0 flag gates the pre-IsReady guard helper), and what class the lazy-init guard initializes from the same slot.",
+   "evidence": "The same GOT slot [0x41ae000+0x550] supplies the lazy-init class pointer (0x1cee548) and the guarded object (0x1cee570, dereferenced at 0x1cee578); no named type for it exists in the owner .cs.",
+   "what_would_resolve_it": "global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive) to name the statics and the callees."
+  },
+  {
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

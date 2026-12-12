@@ -1,0 +1,730 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/0200027b",
+ "title": "Contrato temporal de <SetSecondsTickTimer>d__32 — recorte local condicionado",
+ "owner": "PazuCore.Utils",
+ "machine": "<SetSecondsTickTimer>d__32",
+ "type_definition_index": 633,
+ "type_token": "0x0200027b",
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "91983211",
+  "queue_revision": 2124,
+  "state_in_queue": "pending"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the dynamic delegate/callback targets and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "semantic_completion": false,
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x1cbf6f0",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper 0x1b886e8; the class pointer is loaded from static slot #0x41ac000+[x0 immediately before the call; the class identity is unknown (U2/U6)."
+  },
+  {
+   "kind": "BLR",
+   "site": "0x1cbf744",
+   "target": null,
+   "note": "Indirect delegate invoke (blr x9) of onTickAction (+0x20); the method pointer is loaded from [x8,#0x18] and two qwords from [x8,#0x40] and [x8,#0x28] are passed in x0/x1; the exact callee is not statically known (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cbf764",
+   "target": "0x1b88970",
+   "note": "Allocation helper 0x1b88970 for a WaitForSeconds (class pointer from 0x41ac000+0xf80, loaded at 0x1cbf758-0x1cbf760); exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cbf774",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "name": ".ctor",
+    "token": "0x060007e5",
+    "method_definition_index": 87101,
+    "parameter_count": 1,
+    "vaddr": "0x3cd11cc",
+    "file_offset": "0x3ccd1cc"
+   },
+   "note": "UnityEngine.WaitForSeconds..ctor (x0 = new WaitForSeconds, s0 = 1.0f via fmov at 0x1cbf768, x1 = null); constructs the 1-second scaled wait; body NOT measured (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cbf784",
+   "target": "0x1b88694",
+   "note": "Write barrier after storing the new WaitForSeconds(1.0) into Current (+0x18) on the state-1 yield."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1cbf7a4",
+   "target": "0x1b88980",
+   "note": "Null-failure sink helper 0x1b88980 (1 cbz site converges here); exact semantics unknown (U1)."
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18), onTickAction (+0x20), duration (+0x28), <secondsPassed>5__2 (+0x2c) or anything else (U7).",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed. NOTE: if the host is destroyed while waiting, the remaining ticks never run — whether anything invokes or cancels them is outside this window (U7)."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-04-sub-batch-15"
+ },
+ "current_limit": "Current (+0x18) is written only on the yield path (WaitForSeconds(1.0) at 0x1cbf778, with write barrier at 0x1cbf784). No clear of Current on normal termination is observed in the measured window (the completion path writes no field into +0x18). The get_Current bodies were NOT measured, so the read itself is not certified here (U8).",
+ "divergences": [],
+ "evidence_provenance": [
+  {
+   "bytes": 12053,
+   "file": "batch-04/sub-batch-15/0200027b/census.json",
+   "note": "54 reachable instructions, 216-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "8ecdaadbf8bf0c225166d0c4270f93db436fe7c4d11e7573e662bb0a1dcadafe"
+  },
+  {
+   "bytes": 216,
+   "file": "batch-04/sub-batch-15/0200027b/census.bin",
+   "note": "MoveNext window 0x1cbf6d0..0x1cbf7a8; disassembled in this run with capstone 5.0.7",
+   "sha256": "c5546883c6b3df954eabda525aae887c6c73f44b181ad1ca674c8b6c9b8ae8e8"
+  },
+  {
+   "bytes": 28301,
+   "file": "batch-04/sub-batch-15/0200027b/owner.cs",
+   "note": "<SetSecondsTickTimer>d__32 class lines 499–536; 5 fields, factory lines 854–855; confirmed by read",
+   "sha256": "de7e1a8a2bca90b4dfcfa183b0eac8b7818c5c204989c07bfd246ef01e765431"
+  },
+  {
+   "bytes": 1916,
+   "file": "batch-04/sub-batch-15/0200027b/move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)",
+   "sha256": "146f5c7095cbcebf6b181323d8a0a3ffb12dcdfb210c15012c3a43d4c8ae8cbd"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "note": "0200027b entry: bounded_flow_only, 54 reachable instructions, 216 bytes, semantic_completion=false",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  },
+  {
+   "file": "batch-04/tasks_base.json (queue rev 2124, verified local copy of main HEAD 91983211)",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run.",
+   "sha256": "40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa"
+  },
+  {
+   "file": "batch-04/specs_sub-batch-15.json",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/0200027b/**), batch 15, external_inputs_missing",
+   "sha256": "bf0d4777befccf84ebf2373c0a6db77530d7d96f51c78535e1d7e2aba2527622"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If the WaitForSeconds..ctor throws, or the onTickAction delegate throws, MoveNext propagates it (no catch/finally in the pinned 216-byte window); state is already -1 (stored at 0x1cbf710 on state 0, 0x1cbf728 on state 1), so a later MoveNext takes the T1 path (any state except 0/1 -> false) — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U3). A throw from onTickAction leaves secondsPassed already incremented; a throw from the .ctor leaves no new WaitForSeconds in Current.",
+  "exception_order": "state=-1 store precedes every call on both state paths: if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to the managed callee, the runtime helpers and the delegate target return normally unless an error path is explicitly described.",
+  "null_checks": "1 cbz site converges on helper 0x1b88980 at 0x1cbf7a4 (T5). Whether the helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run — the Reset body is unknown (U8); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (lines 854-855); allocation, .ctor call site and argument stores NOT measured in this run — no factory .bin/.asm.txt exists (U8). The public static Coroutine SetSecondsTickTimer(MonoBehaviour, int, Action) wrapper at owner.cs line 852 is the StartCoroutine entry; its body was NOT measured (U8).",
+  "owner": "<SetSecondsTickTimer>d__32",
+  "signature": "private static IEnumerator SetSecondsTickTimer(int duration, Action onTickAction) { }",
+  "typedef_index": 633
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 501: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 502: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 503: 'public Action onTickAction; //Field offset: 0x20'",
+   "name": "onTickAction",
+   "offset": 32
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 504: 'public int duration; //Field offset: 0x28'",
+   "name": "duration",
+   "offset": 40
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 505: 'private int <secondsPassed>5__2; //Field offset: 0x2C'",
+   "name": "<secondsPassed>5__2",
+   "offset": 44
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "bin_sha256": "c5546883c6b3df954eabda525aae887c6c73f44b181ad1ca674c8b6c9b8ae8e8",
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "Lazy class-init guard helper 0x1b886e8; the class pointer is loaded from static slot #0x41ac000+[x0 immediately before the call; the class identity is unknown (U2/U6).",
+    "site": "0x1cbf6f0",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BLR",
+    "role": "Indirect delegate invoke (blr x9) of onTickAction (+0x20); the method pointer is loaded from [x8,#0x18] and two qwords from [x8,#0x40] and [x8,#0x28] are passed in x0/x1; the exact callee is not statically known (U4).",
+    "site": "0x1cbf744",
+    "target": null
+   },
+   {
+    "kind": "BL",
+    "role": "Allocation helper 0x1b88970 for a WaitForSeconds (class pointer from 0x41ac000+0xf80, loaded at 0x1cbf758-0x1cbf760); exact internals unknown (U6).",
+    "site": "0x1cbf764",
+    "target": "0x1b88970"
+   },
+   {
+    "kind": "BL",
+    "role": "UnityEngine.WaitForSeconds..ctor (x0 = new WaitForSeconds, s0 = 1.0f via fmov at 0x1cbf768, x1 = null); constructs the 1-second scaled wait; body NOT measured (U4).",
+    "site": "0x1cbf774",
+    "target": "0x3cd11cc"
+   },
+   {
+    "kind": "BL",
+    "role": "Write barrier after storing the new WaitForSeconds(1.0) into Current (+0x18) on the state-1 yield.",
+    "site": "0x1cbf784",
+    "target": "0x1b88694"
+   },
+   {
+    "kind": "BL",
+    "role": "Null-failure sink helper 0x1b88980 (1 cbz site converges here); exact semantics unknown (U1).",
+    "site": "0x1cbf7a4",
+    "target": "0x1b88980"
+   }
+  ],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "54/54",
+   "calls_match_census": "6/6",
+   "taken_edges_match_census": "7/7",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1cbf6d0..0x1cbf7a8 (216 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x1cbf6fc ldr w8,[x19,#0x10] (state); 0x1cbf700 cmp w8,#1; 0x1cbf704 b.eq 0x1cbf71c (state==1)",
+   "0x1cbf708 cbnz w8,0x1cbf794 (any other state incl. -1 -> return false)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/0200027b.json",
+  "reachable_instructions": 54,
+  "sha256": "8ecdaadbf8bf0c225166d0c4270f93db436fe7c4d11e7573e662bb0a1dcadafe",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1cbf6d0..0x1cbf7a8 (216 bytes, next metadata start, complete_body_proven=false)"
+ },
+ "inspection_windows": {
+  "move": {
+   "bytes": 216,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1cbf7a8",
+   "sha256": "c5546883c6b3df954eabda525aae887c6c73f44b181ad1ca674c8b6c9b8ae8e8",
+   "start": "0x1cbf6d0"
+  },
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Constructs the 1-second scaled wait; body NOT measured (U4).",
+    "receiver": "new WaitForSeconds",
+    "shape": "BL 0x3cd11cc at 0x1cbf774",
+    "site": "0x1cbf774"
+   },
+   {
+    "effect": "Invokes onTickAction (+0x20) via the delegate method pointer; the exact callee is not statically known (U4).",
+    "receiver": "onTickAction (System.Action)",
+    "shape": "BLR x9 at 0x1cbf744",
+    "site": "0x1cbf744"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext: UnityEngine.WaitForSeconds..ctor, plus the onTickAction delegate (blr). The other callees are IL2CPP runtime helpers (0x1b886e8 x1, 0x1b88970 x1, 0x1b88694 x1, 0x1b88980) and no unidentified no-metadata targets. No managed callee body was measured in this run.",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1cbf710 (state 0) and 0x1cbf728 (state 1), before any work",
+   "<secondsPassed>5__2 (+0x2c) = 0 at 0x1cbf714 (state 0)",
+   "<secondsPassed>5__2 (+0x2c) += 1 at 0x1cbf72c-0x1cbf730 (state 1: add w9,w9,#1; str)",
+   "Current (+0x18) = new WaitForSeconds(1.0) at 0x1cbf778 (pre-indexed str with writeback; x19 becomes this+0x18; write barrier at 0x1cbf784)",
+   "state (+0x10) = 1 at 0x1cbf78c (stur [x19,#-8] after x19=this+0x18) on the state-1 yield"
+  ],
+  "no_writes_on_completion": "On the terminal path (secondsPassed >= duration, return false) and the other-state path, Current is never cleared and no machine field is written after the completion check; the last WaitForSeconds object is left in Current (its later fate is outside this window, U7)."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "move": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "file_offset": "0x1cbb6d0",
+   "file_offset_note": "Derived as vaddr - 0x4000, the delta pinned by this child's own census metadata_targets (WaitForSeconds..ctor vaddr 0x3cd11cc -> file_offset 0x3ccd1cc; 1 entry, all delta 0x4000); move vaddr 0x1cbf6d0 - 0x4000 = 0x1cbb6d0. Fix-up 2026-12-12: previous contract value 0x1c7f6d0 used delta 0x40000, corrected to 0x4000. Not independently proven from an ELF header (libil2cpp.so absent).",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 4732,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x0600127d",
+   "vaddr": "0x1cbf6d0"
+  },
+  "ctor": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 520); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 528); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 525); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "reset": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 531); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<SetSecondsTickTimer>d__32",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 534); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census; fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null. This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "image": "UnityEngine.CoreModule.dll",
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "method_definition_index": 86964,
+   "token": "0x0600075c",
+   "vaddr": "0x3ccbf8c",
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured."
+  },
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "stop_overloads_known_but_external": [
+   {
+    "method_definition_index": 86966,
+    "name": "StopCoroutine",
+    "parameter": "IEnumerator",
+    "token": "0x0600075e",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "method_definition_index": 86967,
+    "name": "StopCoroutine",
+    "parameter": "Coroutine",
+    "token": "0x0600075f",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "method_definition_index": 86968,
+    "name": "StopCoroutine",
+    "parameter": "String",
+    "token": "0x06000760",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "method_definition_index": 86969,
+    "name": "StopAllCoroutines",
+    "parameter_count": 0,
+    "token": "0x06000761",
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "method_definition_index": 86980,
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "vaddr": "0x3ccc07c"
+   },
+   {
+    "method_definition_index": 86982,
+    "name": "StopCoroutineFromEnumeratorManaged",
+    "token": "0x0600076e",
+    "vaddr": "0x3ccc1b4"
+   },
+   {
+    "method_definition_index": 86981,
+    "name": "StopCoroutineManaged",
+    "token": "0x0600076d",
+    "vaddr": "0x3ccc2e8"
+   }
+  ],
+  "wrapper_guards_measured": {
+   "start_enumerator": {
+    "entry": "0x3ccbf8c",
+    "icall": "StartCoroutineManaged2 at resolver site 0x3ccbfe0",
+    "invalid_host_path": "0x3ccc034",
+    "native_tail": "0x3ccbffc",
+    "null_guard": "0x3ccbf94",
+    "null_path": "0x3ccc000",
+    "object_kind_guard": "0x3ccbfc8"
+   }
+  }
+ },
+ "temporal_boundaries": {
+  "first_yield": "State 0 never ticks: it initializes secondsPassed=0 and reaches the shared check; if duration <= 0 it completes in the first call without invoking onTickAction; otherwise it yields WaitForSeconds(1.0) as state 1.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window beyond the secondsPassed >= duration check; termination is that check, or other-state dispatch.",
+  "terminal": "When secondsPassed >= duration (signed comparison at 0x1cbf750-0x1cbf754), MoveNext returns false; state stays -1; Current never cleared. onTickAction is invoked exactly duration times for duration >= 1 (once per elapsed second, in state 1), and zero times for duration <= 0.",
+  "wait_durations_unknown": "Each yield waits a fixed 1.0s WaitForSeconds (fmov s0,#1.0 at 0x1cbf768) — scaled time, so the real duration depends on Unity timeScale, which is engine behavior not measured here (U3/U4). No other wait is created in this window.",
+  "yield_value": "Current on every yield is a new WaitForSeconds(1.0) object (+0x18)."
+ },
+ "transitions": [
+  {
+   "added_in": "this run (no prior contract exists for this child)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:852",
+    "owner.cs:854",
+    "owner.cs:855"
+   ],
+   "id": "T0",
+   "note": "Factory is [IteratorStateMachine(typeof(<SetSecondsTickTimer>d__32))] private static IEnumerator SetSecondsTickTimer(int duration, Action onTickAction). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U8). State 0 after construction is presumed per C# iterator convention, NOT measured. The public Coroutine wrapper at owner.cs line 852 is the StartCoroutine entry; its body was NOT measured.",
+   "operation": "factory SetSecondsTickTimer (start)",
+   "result": "new iterator (presumed state 0)",
+   "state_after": "0 (presumed, not measured)",
+   "steps": [
+    "factory signature only, from owner.cs lines 854-855"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cbf6fc",
+    "0x1cbf700",
+    "0x1cbf704",
+    "0x1cbf708",
+    "0x1cbf794"
+   ],
+   "id": "T1",
+   "note": "Dispatch: ldr state at 0x1cbf6fc, cmp #1 -> state 1 (0x1cbf71c); cbnz w8 at 0x1cbf708 -> 0x1cbf794 (any other state incl. -1): mov w0,wzr, return false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callback throw. The lazy class-init guard (1 call at 0x1cbf6f0, byte [x20,#0xe32]) runs before the dispatch on every call while unset (U6).",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cbf70c",
+    "0x1cbf710",
+    "0x1cbf714",
+    "0x1cbf718"
+   ],
+   "id": "T2",
+   "note": "State 0: state=-1 (0x1cbf710); <secondsPassed>5__2 (+0x2c) = 0 (str wzr at 0x1cbf714); b 0x1cbf74c into the shared wait check (T4). No callback, no yield yet. On this path w8 still holds the state value 0, which equals the just-stored secondsPassed, so the shared check reads 0 >= duration.",
+   "operation": "MoveNext (state 0: initialize counter)",
+   "result": "falls through to the shared wait check",
+   "state_after": "-1, then shared check (T4)",
+   "state_before": "0",
+   "steps": [
+    "state=-1",
+    "secondsPassed = 0",
+    "fall into shared check (T4)"
+   ]
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cbf71c",
+    "0x1cbf720",
+    "0x1cbf724",
+    "0x1cbf728",
+    "0x1cbf72c",
+    "0x1cbf730",
+    "0x1cbf734",
+    "0x1cbf738",
+    "0x1cbf73c",
+    "0x1cbf740",
+    "0x1cbf744",
+    "0x1cbf748"
+   ],
+   "id": "T3",
+   "note": "State 1: <secondsPassed>5__2 is loaded (0x1cbf71c) and onTickAction (+0x20) is loaded (0x1cbf720); state=-1 (0x1cbf728); secondsPassed += 1 (add at 0x1cbf72c, store at 0x1cbf730); onTickAction is null-checked (cbz at 0x1cbf734 -> sink, T5) and invoked indirectly (blr x9 at 0x1cbf744; method pointer from [x8,#0x18], x0 = [x8,#0x40], x1 = [x8,#0x28]); secondsPassed is reloaded (0x1cbf748) and execution falls into the shared wait check (T4). The increment happens BEFORE the invoke, so a throw from onTickAction leaves secondsPassed already incremented.",
+   "operation": "MoveNext (state 1: tick)",
+   "result": "falls through to the shared wait check",
+   "state_after": "-1, then shared check (T4)",
+   "state_before": "1",
+   "steps": [
+    "state=-1",
+    "secondsPassed += 1",
+    "invoke onTickAction() via blr",
+    "fall into shared check (T4)"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cbf74c",
+    "0x1cbf750",
+    "0x1cbf754",
+    "0x1cbf758",
+    "0x1cbf75c",
+    "0x1cbf760",
+    "0x1cbf764",
+    "0x1cbf768",
+    "0x1cbf76c",
+    "0x1cbf770",
+    "0x1cbf774",
+    "0x1cbf778",
+    "0x1cbf77c",
+    "0x1cbf780",
+    "0x1cbf784",
+    "0x1cbf788",
+    "0x1cbf78c",
+    "0x1cbf790",
+    "0x1cbf794",
+    "0x1cbf798"
+   ],
+   "id": "T4",
+   "note": "Shared check at 0x1cbf74c: duration (+0x28) is loaded into w9 and compared with secondsPassed in w8 (signed cmp at 0x1cbf750); b.ge at 0x1cbf754 -> 0x1cbf794 (secondsPassed >= duration: mov w0,wzr, return false — completion, no tick beyond duration). Otherwise a WaitForSeconds is allocated (0x1b88970, class pointer from static [0x41ac000+0xf80]) and constructed with 1.0f (fmov s0,#1.0 at 0x1cbf768; .ctor at 0x1cbf774), stored into Current (+0x18, pre-indexed str at 0x1cbf778, write barrier at 0x1cbf784); state=1 (stur w0 at 0x1cbf78c, after x19=this+0x18); b 0x1cbf798: return true (yield). OnTickAction is therefore invoked exactly duration times for duration >= 1 (once per elapsed second), and zero times for duration <= 0 (state 0 completes in the first call).",
+   "operation": "MoveNext (shared wait check: yield 1s or complete)",
+   "result": "true (yield state 1) or false (terminal)",
+   "state_after": "1 (yield) or -1 (terminal)",
+   "state_before": "0 or 1 (after T2/T3)",
+   "steps": [
+    "cmp secondsPassed, duration",
+    ">= : return false (done)",
+    "< : WaitForSeconds(1.0) -> Current, state=1, return true"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1cbf734",
+    "0x1cbf7a4"
+   ],
+   "id": "T5",
+   "note": "1 cbz site (0x1cbf734, onTickAction null on state 1) converges on BL 0x1b88980 at 0x1cbf7a4 (null-failure sink, last instruction of the window, after the RET at 0x1cbf7a0). Whether the helper throws, returns, or never returns is UNKNOWN (U1); state is already -1 and secondsPassed is already incremented when it is reached.",
+   "operation": "MoveNext (null check)",
+   "result": "UNKNOWN — sink helper semantics not measured",
+   "state_after": "-1",
+   "state_before": "1"
+  },
+  {
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:507",
+    "owner.cs:510",
+    "owner.cs:513",
+    "owner.cs:516",
+    "owner.cs:520",
+    "owner.cs:522",
+    "owner.cs:525",
+    "owner.cs:528",
+    "owner.cs:531",
+    "owner.cs:534"
+   ],
+   "id": "T6",
+   "note": "Dispose, get_Current (both interfaces), Reset and .ctor were NOT measured in this run: only their names/signatures exist in the owner .cs stubs (.ctor line 520, MoveNext line 522, generic get_Current 525, get_Current 528, Reset 531, Dispose 534; both Current property getters carry a '//Length: 8' hint at lines 510/516, which is a stub-length hint, NOT a measured body or SHA). Unlike the pilot children, NO claim is made here that Dispose is a single RET or that get_Current reads +0x18 — those bodies are unknown (U7/U8).",
+   "operation": "Dispose / get_Current / Reset / .ctor (unmeasured)",
+   "result": "UNKNOWN — bodies not in evidence",
+   "state_after": "unknown"
+  }
+ ],
+ "unknowns": [
+  {
+   "evidence": "1 cbz site (0x1cbf734, onTickAction null) in the MoveNext window converges on BL 0x1b88980 at 0x1cbf7a4 (last instruction of the window).",
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 (null-failure sink) — exact semantics on the null path in this machine.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "evidence": "1 BL 0x1b886e8 site (0x1cbf6f0) loads its class pointer from a static slot with no recoverable name.",
+   "id": "U2",
+   "unknown": "The identity of the class initialized by the single lazy class-init call to 0x1b886e8 (static slot 0x41ac000+0xf80, also used as the WaitForSeconds class pointer).",
+   "what_would_resolve_it": "The libil2cpp.so / global-metadata.dat pair (not versioned; user PC/Drive only) or a metadata index mapping static slots to class pointers."
+  },
+  {
+   "evidence": "Each yield returns a new WaitForSeconds(1.0) object as Current (0x1cbf778); how Unity resumes MoveNext after the scaled second elapses was NOT observed in this window.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of yielding a WaitForSeconds(1.0) and StartCoroutine — no measured frame duration; resumption order, pause/timescale (scaled wait), host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "A measured scheduler trace or the Unity yield contract for WaitForSeconds."
+  },
+  {
+   "evidence": "1 BL site carries census metadata (0x1cbf774) but no body was disassembled in this run; the blr at 0x1cbf744 has no static target.",
+   "id": "U4",
+   "unknown": "Bodies of the managed callees (UnityEngine.WaitForSeconds..ctor) and of the onTickAction delegate target invoked by blr.",
+   "what_would_resolve_it": "Disassembly of the callee body (its own .bin window) or the delegate target's identity."
+  },
+  {
+   "evidence": "Window 0x1cbf6d0..0x1cbf7a8 (216 bytes), next_metadata_start 0x1cbf7a8, complete_body_proven=false, exception_edges_recovered=false (census).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window).",
+   "what_would_resolve_it": "Exception tables / landing-pad recovery, or the libil2cpp.so + global-metadata.dat pair."
+  },
+  {
+   "evidence": "1 call to 0x1b886e8, 1 call to 0x1b88970 (0x1cbf764), 1 call to 0x1b88694 (0x1cbf784); no body measured.",
+   "id": "U6",
+   "unknown": "Helper internals: 0x1b886e8 (lazy class init), 0x1b88970 (allocation) and 0x1b88694 (write barrier).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen helper addresses."
+  },
+  {
+   "evidence": "No Dispose .bin/.asm.txt exists for this child; if the host is destroyed while waiting, the remaining ticks never run — whether anything invokes or cancels them is outside this window.",
+   "id": "U7",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch — external to this machine. Unlike the pilot children, Dispose CANNOT be claimed to be a single RET here.",
+   "what_would_resolve_it": "Disassembly of Dispose/Reset/get_Current, or a measured StopCoroutine/host-destruction trace."
+  },
+  {
+   "evidence": "Only names/signatures in owner.cs (lines 507-534, factory lines 854-855, wrapper line 852); no .bin/.asm.txt for any of these methods.",
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started (StartCoroutine call site, host-null behavior).",
+   "what_would_resolve_it": "Disassembly of the factory/.ctor/Dispose/get_Current/Reset bodies."
+  },
+  {
+   "evidence": "Queue record (tasks_base.json rev 2124): dependencies T022/T023/T024/T025, state pending; inputs/t026_acceptance.json blockers T024/T025.",
+   "id": "U9",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Acceptance of T024/T025 (and examination of T022/T023) by their own owners."
+  },
+  {
+   "evidence": "The static slot is loaded by adrp/ldr only; its contents were not read.",
+   "id": "U10",
+   "unknown": "Static identities: the declared name of the static slot 0x41ac000+0xf80 (used as the WaitForSeconds class pointer); no .rodata/.data window was measured.",
+   "what_would_resolve_it": "A .rodata/.data read of the static slot, or the metadata index."
+  },
+  {
+   "evidence": "Scope of this run: one MoveNext window, one owner .cs class.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "The remaining T026 children and the T026 discovery round."
+  }
+ ]
+}
