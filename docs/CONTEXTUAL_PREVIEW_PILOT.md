@@ -30,3 +30,31 @@ não oferecem prévia. Cobrir uso em outro interior antes de expandir o piloto.
 
 A interação real ainda exige contratos por família: avatar, item/posição,
 condições, cancelamento, idle e validação diferencial no aparelho.
+
+## Os quatro eixos do catálogo completo (#197)
+
+A [classificação](../out/recon/contextual_animation_catalog_axes.json) cruza
+os 974 handlers e 3150 configs do catálogo inteiro (`ca-catalog.json`, não só
+cabin) contra os quatro eixos que a interação real precisa, confirmando com
+números reais o que este piloto deliberadamente não cobre:
+
+- **Interação com objetos**: 487 handlers têm `boneName` preenchido (osso do
+  avatar onde algo é preso), com 10 valores distintos — `Hold_Point_L`,
+  `Hold_Point_R`, `Cart`, `Trolley`, `Kite_Holder` entre eles. Não são mãos
+  vazias; é o avatar segurando um objeto real do mundo.
+- **Elegibilidade**: `spineType` por handler cobre 828 Character, 86 Toddler,
+  23 Dog, 8+7+7+2+1 em cinco tipos (5/8/11/15/16) sem esqueleto extraído —
+  `ContextualAnimationRules.SpineKind`/`HasCAPrefix` já cobrem só os seis
+  tipos com esqueleto conhecido; os cinco restantes seguem sem cobertura, não
+  por decisão, por falta de dado.
+- **Transições**: raras no catálogo inteiro — 1 config com `preAnimation`,
+  21 com `alternateIdleAnimation`, 6 com `keepCurrentAnimation`, 13 com
+  `isDisableOtherAnimations`. `ContextualAnimationRules.CAPlayType` já modela
+  os estados (`PlayingPreAnimation`/`PlayingAlternateIdle`), mas nenhuma
+  classe do client ainda lê esses quatro campos do catálogo.
+- **Variantes**: 819 dos 974 handlers (84%) têm mais de uma config — a
+  maioria das interações reais já é multi-variante, não a exceção como o
+  piloto (duas configs em cabin) sugere isoladamente.
+
+Isso não implementa nenhuma das quatro coisas; só documenta a escala real do
+que falta, pra priorizar antes de expandir o piloto além de cabin.
