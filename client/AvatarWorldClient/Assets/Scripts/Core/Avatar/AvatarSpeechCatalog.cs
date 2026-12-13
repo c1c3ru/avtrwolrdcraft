@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using AvatarWorld.Core.Localization;
 
 namespace AvatarWorld.Core.Avatar
@@ -8,6 +10,27 @@ namespace AvatarWorld.Core.Avatar
     public sealed class AvatarSpeechCatalog
     {
         public AvatarSpeechGroup[] groups = Array.Empty<AvatarSpeechGroup>();
+
+        /// <summary>Searches only the text that the player would actually see, including its fallback.</summary>
+        public IEnumerable<AvatarSpeechPhrase> Search(string query, Language language)
+        {
+            if (string.IsNullOrWhiteSpace(query) || groups == null) yield break;
+            string needle = query.Trim();
+            var comparison = CultureInfo.InvariantCulture.CompareInfo;
+            const CompareOptions options = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
+
+            foreach (var group in groups)
+            {
+                if (group == null || group.phrases == null) continue;
+                foreach (var phrase in group.phrases)
+                {
+                    if (phrase == null) continue;
+                    string text = phrase.Text(language);
+                    if (!string.IsNullOrWhiteSpace(text) && comparison.IndexOf(text, needle, options) >= 0)
+                        yield return phrase;
+                }
+            }
+        }
     }
 
     [Serializable]
