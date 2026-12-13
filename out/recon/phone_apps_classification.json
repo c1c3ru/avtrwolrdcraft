@@ -29,7 +29,8 @@
    "type": "Vehicles",
    "enumValue": 5,
    "offline": "parcial",
-   "evidence": "VehicleData.requiresPurchase (bool) separa veiculos gratis (usam levelDefaultData) dos que exigem requiredFlagType (InventoryFlagType, enum de ~150 pacotes de IAP reais, ex. StarterPack/PetsPack). So os veiculos com requiresPurchase=false entram no escopo offline."
+   "evidence": "VehicleData.requiresPurchase (bool) separa veiculos gratis (usam levelDefaultData) dos que exigem requiredFlagType (InventoryFlagType, enum de ~150 pacotes de IAP reais, ex. StarterPack/PetsPack). So os veiculos com requiresPurchase=false entram no escopo offline.",
+   "cloud_coupling_check": "Confirmado por varredura estatica: 0/10 arquivos de PWC.LevelPhone.VehicleApp/VehicleContent/VehiclePage referenciam tipo AWACloud* (ver out/recon/phone_apps_cloud_coupling.json) - diferente de Achievements, Vehicles nao tem nenhum service de nuvem equivalente a reivindicar; o unico gate e local (InventoryFlagType)."
   },
   {
    "type": "BWYW",
@@ -47,7 +48,8 @@
    "type": "Achievements",
    "enumValue": 8,
    "offline": "parcial",
-   "evidence": "HuntsAchievementData separa 3 fontes por path de Resources: 'Achievements/BuildHunts' (estatico local), 'Achievements/SeverDependentHunts' (chave SERVER_HUNT_DATA_KEY, metodo EnsureServerHuntsLoaded, evento OnNewServerHuntRequiresReloadAction - explicitamente dependente de servidor) e 'Achievements/EventHunts' (eventos, provavelmente tambem dependente de tempo/servidor). So BuildHunts entra no escopo offline."
+   "evidence": "HuntsAchievementData separa 3 fontes por path de Resources: 'Achievements/BuildHunts' (estatico local), 'Achievements/SeverDependentHunts' (chave SERVER_HUNT_DATA_KEY, metodo EnsureServerHuntsLoaded, evento OnNewServerHuntRequiresReloadAction - explicitamente dependente de servidor) e 'Achievements/EventHunts' (eventos, provavelmente tambem dependente de tempo/servidor). So BuildHunts entra no escopo offline.",
+   "reward_claim_evidence": "Mesmo pra BuildHunts (local), a exibicao (HuntData/AchievementData, ScriptableObjects sem campo de rede - 0/12 arquivos de PWC.LevelPhone.AchievementsApp referenciam tipo AWACloud*) e a reivindicacao da recompensa em moedas sao coisas diferentes: so PWC.Achievements.AWAManager chama ClaimAchievements/GetAchievementsWorth, que recebem AWACloudClaimResponse/AWACloudWorthResponse de PWC.Achievements.AWACloudBridge (ver out/recon/phone_apps_cloud_coupling.json, tools/evaluate_phone_apps_cloud_coupling.py). Avaliar/exibir hunts locais ja resolvidos (via PWC.PersistentData.PWCSecretsToAchievementsManager, tambem sem referencia a AWACloud*) e viavel offline; reivindicar a recompensa em moedas nao, sem reproduzir esse servico de nuvem."
   }
  ]
 }
