@@ -1,0 +1,660 @@
+{
+ "adjudication": "verdict standard, T026 batches 20-24 (91 excluded_reimplementation_scope_only children)",
+ "date": "2026-12-12",
+ "adjudicator": "independent (not a batch worker, not a batch reviewer)",
+ "base": {
+  "main_head": "5b583264",
+  "tasks_json_revision": 2210,
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "pr_204_open_not_merged": true
+ },
+ "standard": "see adjudication_verdict_standard.md section 4 (unique standard, fixed from the merged precedent)",
+ "counts": {
+  "total": 91,
+  "worker_accept": 25,
+  "worker_partial": 66,
+  "adjudicated_accept": 42,
+  "adjudicated_partial": 49,
+  "rises_partial_to_accept": 17,
+  "falls_accept_to_partial": 0
+ },
+ "children": [
+  {
+   "child": "020000dc",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only Unity Services SDK/mscorlib/UnityEngine/il2cpp-runtime callees; unnamed targets probed read-only in the .so and characterized (U1-U4); engine Start() lifecycle, no game code."
+  },
+  {
+   "child": "020000dd",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "627 call sites reach only the demo sibling, Unity SDKs, Newtonsoft, mscorlib, UnityEngine and runtime helpers; 13 unnamed managed targets probed read-only (U1); no PWC game code."
+  },
+  {
+   "child": "020000de",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "67 call sites reach only Authentication/Lobbies SDK entry points, mscorlib, UnityEngine.Debug and runtime helpers; unnamed targets probed (U1-U3); invoked by the demo sibling, not by game code."
+  },
+  {
+   "child": "020000df",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "41 call sites reach only demo siblings, mscorlib async primitives, UnityEngine and runtime helpers; unnamed targets probed (U1-U3); the machine IS the engine Start() entry."
+  },
+  {
+   "child": "02001388",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Review materially incomplete: census covers only the prologue (64 calls, 0 metadata_targets); the 1307-instruction switch bodies and 259 further call sites are uninventoried, so check (a) cannot be answered (verdict reason)."
+  },
+  {
+   "child": "02001389",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named game call is a QA->game query: LevelManager.IsManagerPostInit gates QA flow (return tested by tbz, U3); the other 7 targets are all 0x1b88xxx runtime helpers (U2); start function is private. It StartCoroutines QA sibling 02001388, which stays pending on its own incomplete record."
+  },
+  {
+   "child": "0200139b",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All metadata-resolved callees are Unity-engine or QA; unnamed targets are 0x1b88xxx runtime helpers (U2); private start function confines the trigger to the QA owner class."
+  },
+  {
+   "child": "0200139c",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Same profile as 0200139b: QA/UnityEngine callees only, 0x1b88xxx runtime helpers, private start function."
+  },
+  {
+   "child": "0200139d",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "The 5 unresolved generic targets were characterized by read-only .so disassembly as generic/LINQ plumbing with no direct call into game ranges (HDP); named callees are QA/UnityEngine; private start."
+  },
+  {
+   "child": "0200139e",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Unresolved target 0x25cb0d0 characterized by one-level-deep .so disassembly as engine/framework plumbing with no direct call into game ranges (HDP); named callees are QA; private start."
+  },
+  {
+   "child": "0200139f",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Census covers 37/178 instructions; state dispatch is an unresolved jump-table BR; 25 BLs to 13 targets, only 2 resolvable (op_Equality, QAAutoPlayLevel::Click); game-type fields — the callee set cannot be closed."
+  },
+  {
+   "child": "020013a0",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Census covers 60/246 instructions; state dispatch is an unresolved jump-table BR; the window holds an indirect BLR plus 40 BLs to 15 targets, none resolvable in-census."
+  },
+  {
+   "child": "020013a1",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Direct targets 0x25cb4f8 and 0x2eae6ec are uncharacterized in this record; 0x2eae6ec is characterized in sibling 0200139d, but 0x25cb4f8 is not characterized anywhere in the batch."
+  },
+  {
+   "child": "020013a2",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only gap is 0x25cb0d0, characterized in sibling 0200139e (one-level-deep disassembly: engine/framework plumbing, no call into game ranges) and in 020013b4 (generic-lookup call-site shape); remaining targets are 0x1b88xxx runtime helpers; private start."
+  },
+  {
+   "child": "020013a3",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Direct targets 0x28802a0, 0x25cd578 and 0x265dfc4 are uncharacterized (0x2eae6ec is characterized in sibling 0200139d, which does not cover them); the machine holds a closure field."
+  },
+  {
+   "child": "020013a4",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Virtual-dispatch wrappers 0x290daa0/0x29fb0c8 invoke vtable slots 0x168/0x38 whose ultimate callees depend on runtime type (U5); BL to 0x1914dc0 is characterized as non-code in sibling 020000dc and is not the deciding ground."
+  },
+  {
+   "child": "020013a5",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Game callees are two read-only queries (LevelAreaBase.GetWorldBounds, PWCUtils.GetRandomNumberInRange, U4); the 5 unnamed targets are IL2CPP runtime stubs/wrappers; private start."
+  },
+  {
+   "child": "020013a6",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BL to 0x25cb120, a ~0x250-byte il2cpp-section method (Vector3/object work) whose identity and purpose are unestablished (U4); 0x2eae6ec is characterized in sibling 0200139d, which does not cover 0x25cb120."
+  },
+  {
+   "child": "020013a7",
+   "batch": 20,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Same unclassified callees as sibling 020013a6: 0x25cb120 (substantial method, identity unestablished) and 0x2eae6ec."
+  },
+  {
+   "child": "020013a8",
+   "batch": 20,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Game callees are two read-only queries (LevelCharacterInteractionHandler.GetAreaByType, Area.GetWorldPosition, U4); the 4 unnamed targets are IL2CPP runtime stubs/wrappers; private start."
+  },
+  {
+   "child": "020013a9",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "The 4 unnamed BL targets are the 0x1b88xxx runtime helpers (lazy-init, write barrier, throw; U1, probed as small thunks), role-characterized corpus-wide including in merged dones; named callees are UnityEngine plus QA DragLevelItemTo; start function is private (U3)."
+  },
+  {
+   "child": "020013aa",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Jump-table state bodies add 25 BL sites with 15 distinct targets; 0x28802a0, 0x229e510, 0x22e8320 and 0x339e360 are uncharacterized (scope_exclusion_reviewed (a))."
+  },
+  {
+   "child": "020013ab",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Same profile as 020013a9: the 4 unnamed targets are 0x1b88xxx runtime helpers; named callees are UnityEngine plus QA DragLevelItemTo; start function is private."
+  },
+  {
+   "child": "020013ac",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Direct targets 0x2eae6ec (characterized in sibling 0200139d) and 0x25cb4f8 (genuine managed prologue, 'could be game code', U2); 0x25cb4f8 is not characterized anywhere in the batch."
+  },
+  {
+   "child": "020013ad",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BLR invokes the caller-supplied onFinish delegate (Action<LevelCharacter>) with unknown concrete target (U3); jump-table bodies add uncharacterized targets (0x28802a0, 0x25cd578, 0x25cb4f8, 0x2521fdc, 0x2cf0d84)."
+  },
+  {
+   "child": "020013ae",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "52-instruction window matches the census; named callees are UnityEngine or PWC.QA.Autoplay; the 4 unnamed BLs land on short runtime stubs whose first branches stay in the runtime address region."
+  },
+  {
+   "child": "020013af",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "90 unnamed BL sites (21 distinct targets), non-stub subset unclassified; 6 BLR sites with null targets; game-type fields. Named game calls are QA->game (not the ground)."
+  },
+  {
+   "child": "020013b0",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "106 unnamed BL sites (28 distinct targets) unclassified; 4 BLR sites with null targets. The mutating game call SetOrientation is QA->game (not the ground — the unclassified set is)."
+  },
+  {
+   "child": "020013b1",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "41 of 42 call sites unclassified, including 0x28fxxxx-0x2bfxxxx managed targets; 0x1914dc0 is characterized as non-code in sibling 020000dc and is not the ground."
+  },
+  {
+   "child": "020013b2",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only gap is 0x2eae6ec, characterized in sibling 0200139d as generic/LINQ plumbing with no direct call into game ranges and disassembled in 020013a6 U5 as a delegate-construction helper; named callee is the QA sibling DragVisibleLevelItemsToRandomConsumers; fields are QA/int only."
+  },
+  {
+   "child": "020013b3",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named game callee GetCameraBounds is a QA->game query into independently-scoped PWCUtils (check (a)); 0x24a8f90 is a generic-collection-helper shape (U5, calls[] note); private start function confines the trigger; no shared mutable game state."
+  },
+  {
+   "child": "020013b4",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Game-UI methods on ContactsContent (0x21122fc/0x2112304) are QA->game reads (U4); 0x25cb678/0x25cb0d0 have generic-lookup call-site shape (calls[] notes); 0x3cc60b0 is Unity region, 0x21ef180/0x21ef1f4 QA region; jump table resolved."
+  },
+  {
+   "child": "020013b5",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "TweenToXPosition is a QA->game drive into independently-scoped CameraMovementClampper; triggered by QA iterator 0200139e; unnamed targets are runtime helpers only; private start."
+  },
+  {
+   "child": "020013b6",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only non-helper callee is QA-internal QAAutoPlayUtils.MoveCamera; thin QA->QA delegation wrapper (92 bytes, one yield); private start; no game code touched."
+  },
+  {
+   "child": "020013b7",
+   "batch": 21,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only non-helper callee is QA-internal QAAutoPlayUtils.MoveCameraToTheRight; smallest machine (84 bytes); private start; no game code or game object touched."
+  },
+  {
+   "child": "020013b8",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named game callees are the same QA->game queries accepted in 020013a8 (GetAreaByType, Area.GetWorldPosition) plus TryGetHandItem; unnamed targets are 0x1b88xxx runtime helpers only (U2); fields holding LevelCharacter/LevelItem are test subjects, as in accepted 02001402."
+  },
+  {
+   "child": "020013b9",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Jump-table bodies call 17 distinct targets; 0x251279c, 0x2520358 and 0x2cf1f90 are uncharacterized (0x2eae6ec, 0x2b311e0, 0x2b31888, 0x2515c10, 0x2cf044c are covered by sibling characterizations in 0200139d/0200140b/020000dd — not the ground)."
+  },
+  {
+   "child": "020013ba",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only gap is the transitive call to PutItemInCharacterHand, factory of sibling 020013b8 (which rises to accept under this standard); QA->QA->game query chain; no uncharacterized targets, no BLR."
+  },
+  {
+   "child": "020013bb",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Transitive PutItemInCharacterHand call (as 020013ba) plus 0x2eae6ec, characterized in sibling 0200139d as generic/LINQ plumbing; no other gap."
+  },
+  {
+   "child": "020013bc",
+   "batch": 21,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "19-state jump-table bodies call 23 distinct targets; 0x28802a0, 0x31df5c8 and 0x32cd13c are uncharacterized outside the QA neighbourhood (plus 13 unnamed QA-neighbourhood targets)."
+  },
+  {
+   "child": "020013bd",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named callee is QA (QAAutoPlayUtils.WaitFor); only unnamed target is the write barrier; public static start with no enumerable caller is the 020013cf-U7 tolerated unknown (merged precedent: public static start, no caller visible, accepted); transitive WaitFor body unmeasured is the 0200019d-U4 tolerated unknown."
+  },
+  {
+   "child": "020013c9",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named callees are QA (WaitForGameObject, TryClickOnGameObject, SetPointerIndicatorPosition) or UnityEngine; unnamed targets are 0x1b88xxx runtime helpers; GameObject field is an engine type; public static start with no caller is the 020013cf-U7 tolerated unknown; QA helper bodies unmeasured is the 0200019d-U4 tolerated unknown."
+  },
+  {
+   "child": "020013ca",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Direct BLs 0x25cc588, 0x25751c8, 0x25256dc (and 0x25cbf8c, 0x28837a8) have no metadata target and no runtime-helper pattern (U4); named DragDrop/LeanTween calls are QA->game (not the ground). Secondary flag: add/remove_TryOverrideGetPointerPositionForDragAction subscribes a QA delegate the game invokes — a game->QA runtime edge, an open scope question."
+  },
+  {
+   "child": "020013cb",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BLR invokes the caller-supplied onLoopAction delegate with unknown concrete target (U5); 0x2b2b114 is classified async-infrastructure in sibling 0200140b and the named GetCameraBounds/TweenToXPosition calls are QA->game (not the grounds)."
+  },
+  {
+   "child": "020013cc",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named TweenToXPosition is a QA->game drive (same as accepted 020013b5); 0x2b2b114 is classified 'async awaiter-setup instantiation' in sibling 0200140b calls[].family; remaining targets are runtime helpers; no caller visible is the 020013cf-U7 tolerated unknown."
+  },
+  {
+   "child": "020013cd",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "MoveNext invokes a caller-supplied Func<Boolean> condition delegate via BLR (U2); the delegate's concrete target is unknown and unboundable without the caller. The five BL targets are all 0x1b88xxx runtime helpers (not the ground)."
+  },
+  {
+   "child": "020013ce",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Named callee ShouldConsiderObject is QA; the 7 unnamed BL targets are all 0x1b88xxx runtime helpers (U1); start function is private static; no caller located is the 020013cf-U7 tolerated unknown; QA callee internals unexamined is the 0200019d-U4 tolerated unknown."
+  },
+  {
+   "child": "020013d2",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "66 omitted call sites reach 29 distinct unresolved targets plus a virtual BLR dispatch (vtable slot, runtime-type-dependent, U1-U2); fields hold game-domain objects (WorldBuilding, WorldBuildingLevel)."
+  },
+  {
+   "child": "020013d7",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "31 BL targets unnameable, including Assembly-CSharp-range calls applied to the awaited level data (U1); a named callee is itself another T026 child under review; awaited data keyed by game level types."
+  },
+  {
+   "child": "020013da",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "27 BL targets unnameable, including Assembly-CSharp-range calls applied to the awaited level data (U1); same profile as 020013d7."
+  },
+  {
+   "child": "020013dc",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Awaited Task's producer is unidentified (static-field load + two indirections, no metadata target, U2); the 17 unresolved BL targets are all runtime/PLT/await-wiring (not the ground)."
+  },
+  {
+   "child": "020013df",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BL 0x2c558d0 uncharacterized — its return value is passed as an argument to StartTestsAsync (U2); remaining unresolved targets are runtime/PLT/await-wiring."
+  },
+  {
+   "child": "020013e1",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All 14 unresolved BL targets are runtime helpers, await-suspension wiring, PLT stubs, 0x1c4d150 or 0x1914dc0 — all characterized (U1); named callees are all same-QA-class (HidePanel/ShowPanel/ResetWorldAsync_Internal); awaited sibling 020013e2 rises under this standard; no caller visible is the 020013cf-U7 tolerated unknown."
+  },
+  {
+   "child": "020013e2",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All 27 unresolved BL targets are runtime helpers, await-suspension wiring (0x24d13bc), PLT stubs, 0x1c4d150 or 0x1914dc0 — all characterized (U1); named WindowManager.Show/HideClickBlocker calls are QA->game drives into independently-scoped WindowManager (same calls as accepted 02001402); awaited QA methods' internals unexamined is the 0200019d-U4 tolerated unknown."
+  },
+  {
+   "child": "020013e3",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BL 0x25d6298 and 0x25bb278 uncharacterized — they produce the object stored into a field and marked DontDestroyOnLoad (U2), a scene-persistence side effect on an unknown object; remaining unresolved targets are runtime/PLT/await-wiring."
+  },
+  {
+   "child": "020013e9",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Three targets uncharacterized: 0x23edc08, 0x23fd1d8, 0x2507400 (calls[], no metadata_target, no family); named SaveBuildingData is a QA->game call (not the ground). Promotable if re-review classifies those three."
+  },
+  {
+   "child": "020013eb",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "8 reachable BLR x8 indirect calls with data-dependent (vtable) targets, unresolved (U7); remaining immediate-BL targets likewise unidentified."
+  },
+  {
+   "child": "020013ec",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "14 uncharacterized targets (0x23f73fc, 0x25d6298, 0x28b00ac, 0x28b0e50, 0x28b1b90, 0x28b1c30, 0x28b1e24, 0x29bc288, 0x29bc28c, 0x2b5aab0, 0x2ca578c, 0x2ca5fe0, 0x2ca6b54, 0x2ca6c2c); named GetDictionary/GetSceneName are QA->game (not the ground)."
+  },
+  {
+   "child": "020013ed",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "11 uncharacterized targets (0x23f7610, 0x23fe6b0, 0x2509300, 0x250b264, 0x2513248, 0x28b18e0, 0x29c0b1c, 0x29c0b20, 0x2b2db6c, 0x2cf12b4, 0x2cf1e18); 0x2cefee8/0x2cf071c/0x2eae6ec are covered by sibling characterizations in 020000dd/0200139d. Named HideClickBlocker/ToggleEditMode are QA->game (not the ground)."
+  },
+  {
+   "child": "020013ee",
+   "batch": 22,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "3 uncharacterized targets (0x23f7824, 0x23fe8c4, 0x28fb570); 0x2cefee8/0x2cf071c are covered by sibling characterization in 020000dd. Named GetSceneName/HideClickBlocker/GetActiveSceneName are QA->game (not the ground)."
+  },
+  {
+   "child": "020013ef",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "27 of 49 distinct BL targets have no metadata_targets and are not characterized in this record (calls[] empty; U1 counts only); named GetSceneName is QA->game (not the ground)."
+  },
+  {
+   "child": "020013f0",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "39 of 67 distinct BL targets have no metadata_targets and are not characterized in this record (calls[] empty; U1 counts only); named HideClickBlocker is QA->game (not the ground)."
+  },
+  {
+   "child": "020013f1",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "29 of 43 distinct BL targets have no metadata_targets and are not characterized in this record (calls[] empty; U1 counts only); named GetActiveSceneName is QA->game (not the ground)."
+  },
+  {
+   "child": "020013f4",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "17 of 28 distinct BL targets have no metadata_targets and are not characterized in this record (calls[] empty; U1 counts only); named Hide/ShowClickBlocker are QA->game (not the ground)."
+  },
+  {
+   "child": "020013f5",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "24 of 48 distinct BL targets have no metadata_targets and are not characterized in this record (calls[] empty; U1 counts only)."
+  },
+  {
+   "child": "020013f6",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "20 of 31 call sites (13 distinct targets) unidentified; the worker states the call-site pattern is 'consistent with IL2CPP runtime helpers, but that is a pattern observation, not an identification' (U1); the targets are not enumerated in the record."
+  },
+  {
+   "child": "020013f8",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "51 of 59 call sites (18 distinct targets) unidentified; the worker states 'the unnamed managed-range targets cannot be excluded from being game code' (U1); named GetActiveWindow/GetCTAButton are QA->game reads (not the ground)."
+  },
+  {
+   "child": "020013f9",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "62 of 68 call sites (24 distinct targets) unidentified; named ShowClickBlocker is QA->game (not the ground)."
+  },
+  {
+   "child": "020013fe",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "143 of 162 call sites (29 distinct targets) unidentified; named ToggleEditMode/GetActiveScene are QA->game (not the ground)."
+  },
+  {
+   "child": "02001401",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "124 of 131 call sites (33 distinct targets) unidentified; the worker states 'the unnamed managed-range targets cannot be excluded from being game code' (U1); named GetStoreData/IsRequireRealMoneyPurchase are QA->game reads (not the ground)."
+  },
+  {
+   "child": "02001402",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Resolved Assembly-CSharp callees are PWC.QA.RTA.* except leaf game-UI call WindowManager.HideClickBlocker x5 (QA->game; WindowManager stays in required scope independently); remaining callees characterized from the .so (PLT veneers resolved via .rela.plt/.dynsym, 0x1b88xxx thunks sampled, 2 generic async-helper shapes, 15 framework-shaped targets); starter called only by QA manager machine (census 020013f5)."
+  },
+  {
+   "child": "02001403",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Resolved callees reach game systems (StoreManager event subscription, PWC.Level, UGCManager.ToggleEditMode, PWCUtils, WindowManager) because a store test must drive those systems — all calls INTO independently-scoped game classes; the only game->QA edge is a test-time subscription whose QA delegate only sets test-local state; private starter called only from QA sibling 02001402; unnamed targets are framework-shaped (U1-U2)."
+  },
+  {
+   "child": "02001404",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Resolved callees reach game code (StoreManager.ClaimItem, StoreViewManager.FocusOnItem, WindowManager.ShowClickBlocker) because a claim test must drive the store UI — all calls INTO independently-scoped game classes; private starter called only from QA sibling 02001403; unnamed targets sampled/disassembled (U1-U2)."
+  },
+  {
+   "child": "02001408",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only resolved game callee is GameSceneManager.LoadScene, a call INTO the independently-scoped game scene manager; public starter called only from QA sibling 02001403; unnamed targets sampled/disassembled (U1-U2)."
+  },
+  {
+   "child": "02001409",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "No resolved game-namespace callee at all (QA local functions, sibling 02001408, framework/UnityEngine); public starter called only from QA sibling 02001402; unnamed targets sampled (U1)."
+  },
+  {
+   "child": "0200140a",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All named callees are PWC.QA.RTA / UnityEngine / System; every unnamed BL target is family-classified by .so prologue + call-site pattern + batch-01 precedent (calls[].family) into runtime/awaiter/PLT families, none game code; no game-code driver observed."
+  },
+  {
+   "child": "0200140b",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All named callees are PWC.QA.RTA / System / UnityEngine; every unnamed BL target is family-classified (calls[].family), including 0x2b2b114 as async awaiter-setup; observed callers are QA siblings 0200140c/0200140d; start function is private static."
+  },
+  {
+   "child": "0200140c",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All named callees are System / UnityEngine / PWC.QA.RTA (only QA callee is sibling 0200140b, itself excluded in this batch); every unnamed BL target is family-classified (calls[].family); no game-code driver observed."
+  },
+  {
+   "child": "0200140d",
+   "batch": 23,
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "All named callees are System / UnityEngine / PWC.QA.RTA (only QA callee is sibling 0200140b); every unnamed BL target is family-classified (calls[].family); this machine is itself called by QA sibling 0200140a."
+  },
+  {
+   "child": "0200140f",
+   "batch": 23,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Only gap in the worker's record is the named TweenToXPosition call — a QA->game drive into independently-scoped CameraMovementClampper, identical to accepted 020013b5; all 16 unnamed targets are family-classified exactly as in accepted siblings 0200140a-0d (calls[].family); no BLR."
+  },
+  {
+   "child": "02001410",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "9 unnamed targets are real function prologues with no name pinned (U2); 0x23e2dc4, 0x23e3408 and 0x25256dc are not characterized anywhere in the batch (0x1c4d150, 0x2fc1134, 0x2fc1164, 0x2fdf860, 0x3077750, 0x3077980 are covered by sibling classifications — not the ground)."
+  },
+  {
+   "child": "02001411",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "10 unnamed targets are real function prologues with no name pinned (U2); 0x23e2fe0, 0x23e3624, 0x25256dc and 0x3cbbd00 are not characterized anywhere in the batch."
+  },
+  {
+   "child": "02001416",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "Unnamed targets include uncharacterized prologues (0x24d1438) and further unidentified targets (0x31dfffc, 0x32849c0, 0x32a6838, 0x3caca80, 0x3cb4d6c, 0x3ce67c4, ...) with no characterization (U2, calls[]); named WindowManager calls are QA->game (not the ground)."
+  },
+  {
+   "child": "02001419",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "0 of 31 call sites named; 2 BLR sites invoke caller-supplied predicates (Func<Boolean>/Func<Task<Boolean>>) with unknown targets (U2); 0x23e2bb0 uncharacterized."
+  },
+  {
+   "child": "0200141a",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "4 unnamed targets are real function prologues with no name pinned (U2), including 0x24d15ac and 0x24d3cec, plus further unidentified targets (0x32849c0, 0x3285b9c, 0x33d1e68, 0x3cd1b3c, ...); named callees are System/UnityEngine timing primitives (not the ground)."
+  },
+  {
+   "child": "0200141b",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "13 distinct BL targets without metadata identity (U1); 0x23e299c and 0x23e3838 are not characterized anywhere; the machine's fields are caller-supplied predicates invoked through the CheckPredicates local function (02001419, itself partial)."
+  },
+  {
+   "child": "0200141e",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Checks (a), (c) and (d) closed: callees are UnityEngine.WaitForEndOfFrame..ctor plus runtime helpers, no game types, exclusion reason matches; only (b) open — no caller of the public QA entry points visible — which is the 020013cf-U7 tolerated unknown (merged precedent: public static start, no caller visible, accepted as done)."
+  },
+  {
+   "child": "0200141f",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "reason": "Single BL is the write barrier; no game types; only (b) open — no caller of WaitNextFrame()/Run() visible — which is the 020013cf-U7 tolerated unknown."
+  },
+  {
+   "child": "02001420",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BL 0x24d14b4 uncharacterized (no .dynsym hit, U1); 0x1c4d150/0x1914dc0 are characterized in siblings (not the ground); check (b) open is the tolerated 020013cf-U7 unknown."
+  },
+  {
+   "child": "02001421",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "BL 0x24d1530 uncharacterized (no .dynsym hit, U1); otherwise as 02001420."
+  },
+  {
+   "child": "02001422",
+   "batch": 24,
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "reason": "All 4 BL callees unidentified (U2); the wrapped routine is caller-supplied (public Run(IEnumerator), U4) and no caller of Run() is visible — the machine's whole input is opaque."
+  }
+ ]
+}
