@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Para as 175 cenas sem interior exportado (`out/recon/uncovered_scenes_classification.json`,
+"""Para os valores de LevelType sem interior exportado (`out/recon/uncovered_scenes_classification.json`,
 #106), diz quantas já têm avatares reais (`PWC.Level.LevelSceneAvatarMap`) - sem precisar do binário
 de cena de nenhuma delas.
 
@@ -7,7 +7,7 @@ de cena de nenhuma delas.
 origem, já extraído pra `out/mb/` por uma sessão anterior - essa leitura aqui só usa o
 `.jsonl.gz` já pronto, não abre o `.assets` de 327 MB de novo) - diferente de
 `LevelItem`/`scene_items.json`, que precisa abrir o `.unity` de cada cena (não disponível aqui pra
-essas 175, ver LOOP_STATE.md 2026-12-02 "#106"). `m_Name` de cada entrada é literalmente `"Level_" +
+essas cenas, ver LOOP_STATE.md 2026-12-02 "#106"). `m_Name` de cada entrada é literalmente `"Level_" +
 <chave do enum PWC.Game.LevelType>` (ex. `LevelType.Bakery_L20 = 35` -> `m_Name ==
 "Level_Bakery_L20"`; o "_L20" já faz parte do NOME do enum, não é o número de build da cena) - então
 basta casar pelo nome, sem mapear `levelN`.
@@ -118,7 +118,7 @@ def main(argv=None) -> int:
         all_groups.extend(groups)
     with_avatars, zero_avatars, no_map = _totals(all_groups)
     total = with_avatars + zero_avatars + no_map
-    print(f"{total} cenas sem interior exportado: {with_avatars} com avatar real "
+    print(f"{total} valores de LevelType sem chave no catálogo: {with_avatars} com avatar real "
           f"(candidatas), {zero_avatars} com mapa vazio (baixa prioridade), "
           f"{no_map} sem objeto LevelSceneAvatarMap (mesma situação já vista nas 58 cobertas)")
 

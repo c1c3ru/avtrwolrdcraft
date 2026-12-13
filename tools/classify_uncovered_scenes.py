@@ -10,8 +10,7 @@ Duas perguntas reais, sem desmontar nada:
      navegar mobília, não necessariamente um "interior" jogável no sentido usual) ou prédio
      genérico (categoria padrão, não alega saber mais que isso).
 
-Não resolve QUAL cena corresponde a qual chave do catálogo (isso é feito à mão, por `levelN`); só
-agrupa e rotula pra priorizar, nada aqui decide implementação.
+A unidade aqui é LevelType. O índice de build levelN tem outra numeração.
 """
 from __future__ import annotations
 
@@ -53,10 +52,28 @@ def load_all_levels() -> dict[int, str]:
     return {int(v): k for k, v in pairs if k != "None"}
 
 
+def catalog_level_types(catalog: str) -> set[int]:
+    """Read the dictionary keys consumed by TryGetKey(defaultLevel)."""
+    body = re.search(r'\bKeys\s*=\s*new\s+Dictionary<[^>]+>\s*\{(.*?)\}\s*;', catalog, re.S)
+    if not body:
+        raise ValueError("InteriorCatalog.Keys ausente")
+    keys = set()
+    for line in body[1].splitlines():
+        entry = line.partition("//")[0].strip()
+        if not entry:
+            continue
+        match = re.fullmatch(r'\{\s*(\d+)\s*,\s*"[^"]+"\s*\}\s*,?', entry)
+        if not match or int(match[1]) in keys:
+            raise ValueError(f"Entrada inválida ou repetida em InteriorCatalog.Keys: {entry}")
+        keys.add(int(match[1]))
+    if not keys:
+        raise ValueError("InteriorCatalog.Keys vazio")
+    return keys
+
+
 def load_mapped_levels() -> set[int]:
-    catalog = (ROOT / "client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs").read_text()
-    return {int(level.removeprefix("level")) for _, _, level in
-            re.findall(r'"(\w+)" \}, // (.*?) -> (level\d+)', catalog)}
+    catalog = ROOT / "client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs"
+    return catalog_level_types(catalog.read_text())
 
 
 def classify_uncovered(all_levels: dict[int, str], mapped_levels: set[int]) -> dict:
@@ -80,7 +97,10 @@ def classify_uncovered(all_levels: dict[int, str], mapped_levels: set[int]) -> d
 
 
 def main(argv=None) -> int:
-    result = classify_uncovered(load_all_levels(), load_mapped_levels())
+    levels, mapped = load_all_levels(), load_mapped_levels()
+    if mapped - levels.keys():
+        raise ValueError(f"Chaves ausentes do enum LevelType: {sorted(mapped - levels.keys())}")
+    result = classify_uncovered(levels, mapped)
     extra = sum(len(g["uncovered"]) for g in result["extra_floor_of_covered_building"])
     by_cat = {cat: sum(len(g["uncovered"]) for g in groups)
               for cat, groups in result["new_groups_by_category"].items()}
