@@ -1,0 +1,1075 @@
+{
+  "schema_version": 1,
+  "kind": "t023_reconciliation_wave_a",
+  "base": {
+    "head": "5b583264",
+    "tasks_revision": 2210,
+    "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  "note": "T023 reconciliation (2026-12-13): parent with 0 children; 10 bounded Wave A children proposed from the inherited evidence. Wave B (per-type layout contracts + interfaceOffsets derivation + full validation against MetadataRegistration.fieldOffsets) is generated FROM the Wave A dictionary and cannot be enumerated yet. Parent record fix included in the queue proposal: spec_ref.path AVATAR_WORLD_MASTER_PLAN.md -> docs/AVATAR_WORLD_MASTER_PLAN.md (line 289 verified). Open PRs #204 (rev 2210->2220), #205 (rev 2210->2256) and #206 (rev 2210->2221) sit on the same base; if any merges, rebuild this proposal on the new base. Note: this proposal also claims revision 2221 from base 2210, like PR #206 — the two are alternatives on the same base; whoever merges first forces the other to rebuild.",
+  "sources": {
+    "tasks.json": {
+      "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+    },
+    "docs/AVATAR_WORLD_MASTER_PLAN.md": {
+      "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff"
+    },
+    "docs/AVATAR_WORLD_TASKS.json": {
+      "sha256": "ab08eee1673a35f904e7aef12ef4dec83ed0ea075d07bfcceee760d03f3ea437",
+      "note": "Seed document on main (101,227 bytes, verified by the coordinator). Its internal source_doc_sha256 is 7c2bd4db... — the plan changed since the seed (D2)."
+    },
+    "reports/recon/il2cpp_bootstrap.json": {
+      "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c"
+    }
+  },
+  "counts": {
+    "children": 10,
+    "batches": 1,
+    "by_group": {
+      "FIELD_OFFSETS": 2,
+      "TYPES": 1,
+      "LAYOUT": 1,
+      "STRINGS": 1,
+      "ARRAYS": 1,
+      "DELEGATES": 1,
+      "INTERFACES": 1,
+      "ABI": 1,
+      "RUNTIME": 1
+    },
+    "by_disposition": {
+      "wave_a_bounded": 10
+    }
+  },
+  "batches": {
+    "0": [
+      "T023/FIELD_OFFSETS/dictionary",
+      "T023/FIELD_OFFSETS/corroborate-dossiers",
+      "T023/TYPES/value-reference",
+      "T023/LAYOUT/dossier-contracts",
+      "T023/STRINGS/layout",
+      "T023/ARRAYS/layout",
+      "T023/DELEGATES/layout",
+      "T023/INTERFACES/inventory",
+      "T023/ABI/arm64-il2cpp",
+      "T023/RUNTIME/barriers-calls"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "T023/FIELD_OFFSETS/dictionary",
+      "title": "Dicionário de field offsets versionado a partir do DiffableCs",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "field_offset_dictionary",
+      "group": "FIELD_OFFSETS",
+      "dependencies": [
+        "T021",
+        "T022"
+      ],
+      "acceptance": "Versioned JSONL field-offset dictionary: per type, per field, offset or 0x0-placeholder flag. Every entry cites its .cs file and line. Counts reconciled to the DiffableCs tree (11,413 .cs files, 12,357 entries, 19,377,262 bytes; Assembly-CSharp 4,197). 0x0 placeholders flagged unknown, never asserted as real offsets. No field renamed, no managed object confused with a native struct. Independent review per child; nothing is marked done without it.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/FIELD_OFFSETS/dictionary/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/FIELD_OFFSETS/dictionary/result.json",
+        "out/recon/tasks/T023/FIELD_OFFSETS/dictionary/field_offsets.jsonl"
+      ],
+      "resource_locks": [
+        "task-output:T023/FIELD_OFFSETS/dictionary"
+      ],
+      "questions": [
+        "How many fields per type carry a real offset vs a 0x0 placeholder?",
+        "Which types have no offsets at all?",
+        "Does the dictionary cover the 16,859 typeDefs of the bootstrap?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "sample_cs": {
+          "path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelMakerSwitcher.cs",
+          "sha256": "823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d",
+          "bytes": 421
+        },
+        "field_offsets_doc": {
+          "path": "docs/RECON_FIELD_OFFSETS_2026-11-23.md",
+          "sha256": "2600e2362d55e60e32932608550e855c587b8704c54d148aa18d119cc2e49807",
+          "bytes": 2166,
+          "note": "Only offset artifact in the repo: 7 fields, 6 types, 1 case."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/dictionary_missing",
+        "T023/placeholder_0x0_unmeasured",
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "FIELD_OFFSETS",
+        "kind": "field_offset_dictionary",
+        "tools": [
+          "tools/recon_pd_schema.py (PD-only .cs offset extractor — pattern to generalize; SHA measured)"
+        ],
+        "prior_proof": "RECON_FIELD_OFFSETS_2026-11-23.md: 7 fields, 6 types, 1 case; LevelMakerSwitcher.cs _directionType 0x48."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/FIELD_OFFSETS/corroborate-dossiers",
+      "title": "Corroborar offsets dos dossiês por re-medição em assembly",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "field_offset_corroboration",
+      "group": "FIELD_OFFSETS",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary"
+      ],
+      "acceptance": "For each of the 4 dossier cases (T025/HANDLER/00008659, 00002d72, 000032a8, T026 execute-next-frame), every cited field offset re-measured from ldr/str in libil2cpp.so; match/mismatch table per field. The 000032a8 dual corroboration (metadata table + assembly) re-checked. 0x0 placeholders stay unknown. The execute-next-frame result.json SHA mismatch vs the queue (D5) is recorded, not silently fixed. Independent review; nothing is marked done without it.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/FIELD_OFFSETS/corroborate-dossiers/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/FIELD_OFFSETS/corroborate-dossiers/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/FIELD_OFFSETS/corroborate-dossiers"
+      ],
+      "questions": [
+        "Which dossier offsets hold under assembly re-measurement, and which do not?",
+        "Does the 000032a8 dual corroboration still hold?",
+        "Which fields have Cpp2IL-only provenance (no assembly check)?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "libil2cpp_so": {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        "contract_00008659": {
+          "path": "out/recon/tasks/T025/HANDLER/00008659/method-contract.json",
+          "sha256": "944df937faf6208a5ed0dedddb52a4d0c2c4993e6c731de2318e42548575e499",
+          "bytes": 11976
+        },
+        "contract_00002d72": {
+          "path": "out/recon/tasks/T025/HANDLER/00002d72/method-contract.json",
+          "sha256": "2bbcc00352791e6e7049da2b22ac1a1616be69567fcce2b43b5dc7d1b4787de9",
+          "bytes": 3893
+        },
+        "contract_000032a8": {
+          "path": "out/recon/tasks/T025/HANDLER/000032a8/method-contract.json",
+          "sha256": "7e237310a3313c7ac3fd2c172d5729af5ed6816515cacb0323800100e1d72f62",
+          "bytes": 5595
+        },
+        "execute_next_frame_claim": {
+          "path": "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/claim.json",
+          "sha256": "a4271f268f8f29a6c2730a37b75709f90e25e772ce74388508f533f1bb70423f",
+          "bytes": 613
+        },
+        "execute_next_frame_result": {
+          "path": "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/result.json",
+          "sha256": "61f0bf2930040e348d4c5e184bc96f4897a12243fcc29abcf46fc299b0119da4",
+          "bytes": 37437,
+          "note": "Measured SHA differs from the queue evidence_ref (f90b96c3...); divergence D5."
+        },
+        "field_offsets_tool": {
+          "path": "tools/il2cpp_field_offsets.py",
+          "sha256": "cef049a1cb77ddbd6870cb196b640be2c367ebca4dd38fe48e808a88391f1891",
+          "bytes": 3332
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/execute_next_frame_sha_mismatch",
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "FIELD_OFFSETS",
+        "kind": "field_offset_corroboration",
+        "tools": [
+          "tools/il2cpp_field_offsets.py (authoritative table reader; needs the .dat, so assembly re-measurement is the in-repo path)"
+        ],
+        "prior_proof": "000032a8 is the only dossier case with dual corroboration (metadata table + assembly); 00002d72 is Cpp2IL-only."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/TYPES/value-reference",
+      "title": "Classificação value vs reference por tipo a partir do DiffableCs",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "value_reference_classification",
+      "group": "TYPES",
+      "dependencies": [
+        "T021",
+        "T022"
+      ],
+      "acceptance": "Every Assembly-CSharp type in the DiffableCs dump classified value vs reference from its .cs declaration (struct vs class), reconciled to the 16,859 typeDefs of the bootstrap (stride 88). Unclassified types listed as unknown with the reason. No classification by name alone. Metadata-backed validation: unknown (global-metadata.dat outside the repo). Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/TYPES/value-reference/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/TYPES/value-reference/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/TYPES/value-reference"
+      ],
+      "questions": [
+        "How many of the 16,859 typeDefs are value types vs reference types?",
+        "Which types cannot be classified from the .cs alone, and why?",
+        "Do generic instantiations change the classification of any type?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "type_fields_tool": {
+          "path": "tools/recon_type_fields.py",
+          "sha256": "b1e195b4d04ab14b062c14b85de39b7c6aee6f22dd257fef4c9c0aa75eed2260",
+          "bytes": 1855
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "TYPES",
+        "kind": "value_reference_classification",
+        "tools": [
+          "tools/recon_type_fields.py (lists fields per type from metadata; prints byvalTypeIndex, does not classify)"
+        ],
+        "prior_proof": "Bootstrap counts 16,859 typeDefs (stride 88); no per-type classification exists anywhere in the repo."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/LAYOUT/dossier-contracts",
+      "title": "Contratos de layout versionados para as estruturas dos dossiês done",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "layout_contracts",
+      "group": "LAYOUT",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary",
+        "T023/FIELD_OFFSETS/corroborate-dossiers",
+        "T023/TYPES/value-reference"
+      ],
+      "acceptance": "Versioned layout contract per structure used in the done dossiers (LevelMakerSwitcher, WorldMakerDataManager, GameSceneManager, LevelDigHoleArea, LevelSpawnOnLevelPostInit, PDSceneObject, InventoryManager, LevelUtils, InventoryItemsTracker, PazuCore.Utils, FixedArray3<T>). Every field offset justified (Cpp2IL + assembly, or flagged unknown); managed object never confused with a native struct; 0x0 stays unknown. This is the parent acceptance applied to the dossiers. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/LAYOUT/dossier-contracts/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/LAYOUT/dossier-contracts/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/LAYOUT/dossier-contracts"
+      ],
+      "questions": [
+        "Which dossier structures have fully justified offsets?",
+        "Which fields stay unknown, and why?",
+        "Do any two dossiers disagree on the same structure's layout?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "contract_00008659": {
+          "path": "out/recon/tasks/T025/HANDLER/00008659/method-contract.json",
+          "sha256": "944df937faf6208a5ed0dedddb52a4d0c2c4993e6c731de2318e42548575e499",
+          "bytes": 11976
+        },
+        "contract_00002d72": {
+          "path": "out/recon/tasks/T025/HANDLER/00002d72/method-contract.json",
+          "sha256": "2bbcc00352791e6e7049da2b22ac1a1616be69567fcce2b43b5dc7d1b4787de9",
+          "bytes": 3893
+        },
+        "contract_000032a8": {
+          "path": "out/recon/tasks/T025/HANDLER/000032a8/method-contract.json",
+          "sha256": "7e237310a3313c7ac3fd2c172d5729af5ed6816515cacb0323800100e1d72f62",
+          "bytes": 5595
+        },
+        "execute_next_frame_result": {
+          "path": "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/result.json",
+          "sha256": "61f0bf2930040e348d4c5e184bc96f4897a12243fcc29abcf46fc299b0119da4",
+          "bytes": 37437
+        },
+        "fixed_array_result": {
+          "path": "out/recon/tasks/T026/STATE_MACHINE/020000e8/result.json",
+          "sha256": "e162e8f2033eb0ccb9c2e1f824f596077b89a8a9f444f4d897c476de38be0cdb",
+          "bytes": 22458,
+          "note": "6 fields, all 0x0 placeholders."
+        },
+        "field_offsets_doc": {
+          "path": "docs/RECON_FIELD_OFFSETS_2026-11-23.md",
+          "sha256": "2600e2362d55e60e32932608550e855c587b8704c54d148aa18d119cc2e49807",
+          "bytes": 2166
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/execute_next_frame_sha_mismatch",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "LAYOUT",
+        "kind": "layout_contracts",
+        "tools": [
+          "tools/il2cpp_field_offsets.py (reference for the authoritative table)"
+        ],
+        "prior_proof": "Scattered offsets exist per contract (§5 of the evidence review); no consolidated layout contract exists."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/STRINGS/layout",
+      "title": "Contrato de layout de System.String",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "string_layout",
+      "group": "STRINGS",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary"
+      ],
+      "acceptance": "System.String layout contract (length/chars offsets); managed string distinguished from a native buffer, as the parent acceptance requires. String-literal xrefs cited. Metadata-backed validation: unknown (global-metadata.dat outside the repo). Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/STRINGS/layout/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/STRINGS/layout/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/STRINGS/layout"
+      ],
+      "questions": [
+        "Where do length and chars sit in the IL2CPP String object?",
+        "Which literal xrefs corroborate the layout?",
+        "What stays unknown without the metadata?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        },
+        "string_xrefs_tool": {
+          "path": "tools/recon_string_xrefs.py",
+          "sha256": "accae7d9f61de5f480672c284a6f6dd7f2ac03babaeef5099a4a7749e417bbf0",
+          "bytes": 11823
+        },
+        "usage_table_doc": {
+          "path": "docs/RECON_IL2CPP_USAGE_TABLE_2026-11-24.md",
+          "sha256": "0cec2fe7a1e5c4786d5774e7d938831ee40a51d6674e693644a4c48b99b4b49b",
+          "bytes": 6643
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "STRINGS",
+        "kind": "string_layout",
+        "tools": [
+          "tools/recon_string_xrefs.py (resolves literals/xrefs; does not validate String layout)"
+        ],
+        "prior_proof": "String literals resolve via metadata-usage (e.g. GAME_CURRENT_WORLD, index 6540); no String layout contract exists."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/ARRAYS/layout",
+      "title": "Contrato de layout de SZARRAY",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "array_layout",
+      "group": "ARRAYS",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary"
+      ],
+      "acceptance": "SZARRAY layout contract (header, length, element stride). The FixedArray3<T> case (6 fields, all 0x0 placeholders) is recorded as unknown, not asserted. recon_static_array.py reads the content of initialized static arrays only — its scope is noted, not mistaken for layout validation. Metadata-backed validation: unknown. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/ARRAYS/layout/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/ARRAYS/layout/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/ARRAYS/layout"
+      ],
+      "questions": [
+        "Where do length and bounds sit in the SZARRAY header?",
+        "What is the element stride rule for value vs reference element types?",
+        "What stays unknown without the metadata?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        },
+        "fixed_array_result": {
+          "path": "out/recon/tasks/T026/STATE_MACHINE/020000e8/result.json",
+          "sha256": "e162e8f2033eb0ccb9c2e1f824f596077b89a8a9f444f4d897c476de38be0cdb",
+          "bytes": 22458
+        },
+        "static_array_tool": {
+          "path": "tools/recon_static_array.py",
+          "sha256": "daec9ac62acae3a63cb3243a0597492434311801af4f9c2ff7a96d928122d386",
+          "bytes": 4267
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "ARRAYS",
+        "kind": "array_layout",
+        "tools": [
+          "tools/recon_static_array.py (reads initialized static array content; no SZARRAY layout)"
+        ],
+        "prior_proof": "No array layout contract exists; the only array tool reads content, not layout."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/DELEGATES/layout",
+      "title": "Contrato de layout de MulticastDelegate",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "delegate_layout",
+      "group": "DELEGATES",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary"
+      ],
+      "acceptance": "MulticastDelegate layout contract (target/method/invocation-list offsets). The invoke idiom is cross-checked against stage_dispatch.json (467 raw occurrences) and RECON_STAGE_DELEGATE_INVOKE.md. Targets per site stay unknown (runtime). No delegate target presumed by name. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/DELEGATES/layout/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/DELEGATES/layout/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/DELEGATES/layout"
+      ],
+      "questions": [
+        "Where do target, method and invocation list sit in MulticastDelegate?",
+        "Does the invoke idiom in stage_dispatch.json match the layout?",
+        "Which delegate fields stay unknown, and why?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "stage_dispatch": {
+          "path": "reports/recon/stage_dispatch.json",
+          "sha256": "4910504a298a784ec025b74973c5615c8c55c8396758f00423352c91a44e8206",
+          "bytes": 7376,
+          "note": "467 raw occurrences of the invoke idiom."
+        },
+        "delegate_invoke_doc": {
+          "path": "docs/RECON_STAGE_DELEGATE_INVOKE.md",
+          "sha256": "0af6bab0cb2ce6e7f7b2d434166f79f49e0e6cf9c8d4e7e0e306126a814e4e9a",
+          "bytes": 5494
+        },
+        "stage_dispatch_tool": {
+          "path": "tools/recon_stage_dispatch.py",
+          "sha256": "a5d3f358f5db056f87355231ab58898d1df8261b91a74d57d4cf736baceba30c",
+          "bytes": 9963
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "DELEGATES",
+        "kind": "delegate_layout",
+        "tools": [
+          "tools/recon_stage_dispatch.py (behind stage_dispatch.json; not read in the tools review — read it before using it for delegates)"
+        ],
+        "prior_proof": "Invoke idiom decoded (3 dispatches Stage); no delegate layout contract exists."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/INTERFACES/inventory",
+      "title": "Inventário de interfaces por tipo a partir do DiffableCs",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "interface_inventory",
+      "group": "INTERFACES",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/FIELD_OFFSETS/dictionary"
+      ],
+      "acceptance": "Inventory of interface declarations and implementers per type from the DiffableCs dump (pattern: recon_pd_schema.py:implementers(), today only for IHasPersistentData). interfaceOffsets derivation: unknown (needs the metadata). No interface dispatch presumed by name. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/INTERFACES/inventory/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/INTERFACES/inventory/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/INTERFACES/inventory"
+      ],
+      "questions": [
+        "Which interfaces does each Assembly-CSharp type implement?",
+        "Which types implement each interface?",
+        "What blocks the interfaceOffsets derivation?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "diffablecs": {
+          "path": "out/cpp2il/DiffableCs/",
+          "counts": {
+            "cs_files": 11413,
+            "tree_entries": 12357,
+            "cs_bytes": 19377262,
+            "assembly_csharp_cs": 4197
+          },
+          "note": "No single file SHA for a directory; pinned by HEAD 5b583264. Sample file LevelMakerSwitcher.cs: 421 bytes, SHA-256 823efc15ee77c82d83f7b5b9600f2fcb5dd9fc4f8f4847e6cb502d73a2a95f0d. A fraction of the .cs files carries //Field offset: 0x0 placeholders (count unknown until child 1 runs)."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        },
+        "pd_schema_tool": {
+          "path": "tools/recon_pd_schema.py",
+          "sha256": "87e61f68b9e2bf00c1f18116006d680378085bd8621fbfac3b2cca33fb57fc82",
+          "bytes": 4889
+        },
+        "vtable_doc": {
+          "path": "docs/RECON_LEVELITEM_VTABLE_2026-11-23.md",
+          "sha256": "05774736e66166169ee2851470c671a105f9698ff2c9e57e040bb6a5629fb397",
+          "bytes": 1740,
+          "note": "3 LevelItem vtable slots proved."
+        },
+        "vtable_tool": {
+          "path": "tools/il2cpp_vtable.py",
+          "sha256": "124904e715935ec9ba43b01a8823d9b0fbc5c64d173fa5df0894dbb39883b9ae",
+          "bytes": 2290
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "INTERFACES",
+        "kind": "interface_inventory",
+        "tools": [
+          "tools/recon_pd_schema.py (implementers() only for IHasPersistentData, via .cs)",
+          "tools/il2cpp_vtable.py (slot formula (offset - 0x138) / 16)"
+        ],
+        "prior_proof": "3 LevelItem vtable slots proved; no interface inventory exists."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/ABI/arm64-il2cpp",
+      "title": "Documento de ABI arm64/IL2CPP",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "abi_document",
+      "group": "ABI",
+      "dependencies": [
+        "T021",
+        "T022"
+      ],
+      "acceptance": "ABI document for arm64/IL2CPP: calling convention, Il2CppClass/Il2CppObject layout anchors (vtable slot formula (offset - 0x138) / 16; static_fields at +0xb8 — both already measured), ELF/metadata facts from the bootstrap. Marshalling and packing unknowns listed explicitly. No claim beyond measured bytes. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/ABI/arm64-il2cpp/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/ABI/arm64-il2cpp/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/ABI/arm64-il2cpp"
+      ],
+      "questions": [
+        "What is the arm64 calling convention for IL2CPP methods?",
+        "Which Il2CppClass/Il2CppObject fields are measured vs assumed?",
+        "What marshalling/packing questions stay open?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "libil2cpp_so": {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        "bootstrap": {
+          "path": "reports/recon/il2cpp_bootstrap.json",
+          "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c",
+          "bytes": 56727,
+          "note": "Canonical census source: 36,421 Assembly-CSharp methods, 35,831 resolved pointers, 590 nulls, 120,743 methods in 96 images, 16,859 typeDefs (stride 88), 55 pilot targets."
+        },
+        "bootstrap_doc": {
+          "path": "docs/RECON_IL2CPP_BOOTSTRAP.md",
+          "sha256": "812ad6101c20b4586c6abfeaf131252b7d67b0b8f42b28c3530e0b8c8a719e3b",
+          "bytes": 9655,
+          "note": "SHA as measured by the evidence review; not re-downloaded by the coordinator."
+        },
+        "vtable_tool": {
+          "path": "tools/il2cpp_vtable.py",
+          "sha256": "124904e715935ec9ba43b01a8823d9b0fbc5c64d173fa5df0894dbb39883b9ae",
+          "bytes": 2290
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "ABI",
+        "kind": "abi_document",
+        "tools": [
+          "tools/il2cpp_vtable.py (slot formula, validated 2026-11-23)",
+          "tools/recon_il2cpp.py (ELF/metadata library)"
+        ],
+        "prior_proof": "ELF EM_AARCH64, metadata v31, record strides; no consolidated ABI document exists."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    },
+    {
+      "id": "T023/RUNTIME/barriers-calls",
+      "title": "Inventário de GC/write barriers e chamadas runtime",
+      "state": "pending",
+      "disposition": "wave_a_bounded",
+      "kind": "runtime_inventory",
+      "group": "RUNTIME",
+      "dependencies": [
+        "T021",
+        "T022",
+        "T023/LAYOUT/dossier-contracts"
+      ],
+      "acceptance": "Inventory of GC/write-barrier sites and runtime-helper call sites observed in the dossier contracts (write-barrier helper 0x1b88694; helpers 0x1b88980, 0x1b88988, 0x1b8885c, 0x1b886e8). Roles inferred by flow position are marked inferred, never resolved to runtime names without metadata/symbols. No runtime name asserted without evidence. Independent review.",
+      "allowed_paths": [
+        "out/recon/tasks/T023/RUNTIME/barriers-calls/**"
+      ],
+      "outputs": [
+        "out/recon/tasks/T023/RUNTIME/barriers-calls/result.json"
+      ],
+      "resource_locks": [
+        "task-output:T023/RUNTIME/barriers-calls"
+      ],
+      "questions": [
+        "Which stores in the dossiers go through a write barrier?",
+        "Which runtime helpers are called, and from where?",
+        "Which helper roles are measured vs inferred?"
+      ],
+      "evidence": {
+        "master_plan": {
+          "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+          "sha256": "de0a67c31a9ccd41954990d8d438d69e49244ec7654374be706a2748a634f9ff",
+          "bytes": 57766,
+          "note": "T023 section at line 289 (verified). Queue source_doc_sha256 (7c2bd4db...) does NOT match this SHA — plan changed since the queue seed; recorded as divergence D2, not changed here."
+        },
+        "libil2cpp_so": {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        "contract_00008659": {
+          "path": "out/recon/tasks/T025/HANDLER/00008659/method-contract.json",
+          "sha256": "944df937faf6208a5ed0dedddb52a4d0c2c4993e6c731de2318e42548575e499",
+          "bytes": 11976
+        },
+        "runtime_helpers_doc": {
+          "path": "docs/RECON_RUNTIME_HELPERS_2026-11-23.md",
+          "sha256": "cfd4ae096aac922eb45e25906473e012dc7a14f6988bafa335d30d90daa3d978",
+          "bytes": 2080
+        },
+        "generic_usages_doc": {
+          "path": "docs/RECON_GENERIC_USAGES_2026-11-23.md",
+          "sha256": "3312a9316e788415493557cd1e89517834a6887fb4ea38f5297f1f6199e47450",
+          "bytes": 2235
+        }
+      },
+      "external_inputs_missing": [
+        {
+          "path": "il2cpp_in/libil2cpp.so",
+          "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+          "bytes": 74680624,
+          "note": "IN REPO at il2cpp_in/libil2cpp.so (commit d59ef7f3); read-only use. The '404 on main' status for out/recon/il2cpp/libil2cpp.so in older proposals is stale for this input."
+        },
+        {
+          "path": "out/recon/il2cpp/global-metadata.dat",
+          "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+          "bytes": 16072324,
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/metadata_methods.jsonl",
+          "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+          "status": "404 on main (not versioned; user PC/Drive only)"
+        },
+        {
+          "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+          "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8",
+          "bytes": 25894414,
+          "status": "404 on main in all 17 paths tested (evidence-review §2); user PC/Drive only"
+        }
+      ],
+      "unknown_ids": [
+        "T023/metadata_missing",
+        "T023/t022_inventory_incomplete"
+      ],
+      "scope": {
+        "group": "RUNTIME",
+        "kind": "runtime_inventory",
+        "tools": [
+          "tools/recon_t031_dispatch.py (re-derives field accesses per call site from metadata; T031 scope only)"
+        ],
+        "prior_proof": "Write-barrier helper 0x1b88694 observed in 00008659/0000849c; helper roles inferred by flow position, not resolved to runtime names."
+      },
+      "next_action": "Reconciliation done 2026-12-13 (base rev 2210): bounded child proposed; execute with independent review; parent T023 acceptance requires justified offsets for the structures used in the dossiers."
+    }
+  ]
+}
