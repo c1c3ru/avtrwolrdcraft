@@ -1,0 +1,236 @@
+{
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "tasks_json_bytes": 4567858,
+  "counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked_external": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "pr_204_open_not_merged": true,
+  "tasks_json_reverified": "re-baixado de raw.githubusercontent.com/main em 2026-12-12; byte-idêntico à cópia tasks_main.json (SHA e contagens iguais); PR #204 segue sem efeito na base (revisão ainda 2210, não 2220); os 20 filhos conferidos pending na fila"
+ },
+ "date": "2026-12-12",
+ "reviewer": "independent-review-batch-23",
+ "review": "independent-review-batch-23",
+ "method": "Revisão independente, sem deferência aos trabalhadores nem à adjudicação: tasks.json rev 2210 re-baixado da main e SHA-verificado; para cada um dos 20 filhos, censo JSON + .bin + owner .cs re-baixados da main um arquivo por vez com pausa (60 arquivos, zero 429) e comparados byte a byte com a spec (SHA do censo) e com os arquivos locais dos trabalhadores; desassembly linear independente com capstone 5.0.7 do .bin verificado; conjunto alcançável, calls BL/BLR, taken estrito (pares site→alvo restritos ao conjunto alcançável; RET nomeado separadamente, nunca contado como taken), BR/BLR, file_offset (delta re-derivado dos metadata_targets do próprio filho + casamento cabeça-do-.bin vs .so no file_offset alegado), citações .cs, callees nomeados vs metadata_targets do censo, e caracterização de cada alvo unnamed por sonda própria no libil2cpp.so (SHA b63661fa…, 74.680.624 bytes, só leitura, nunca executado). Julgamento sob o padrão adjudicado P1–P6 (adjudication_verdict_standard.md §4), com reclassificação própria por filho. Nenhuma escrita no GitHub, nenhum clone, ~/workspace/avtrwolrdcraft não tocado, nenhum código do repo executado. Scripts: review/fetch_batch23.py, review/mech_batch23.py, review/mech2_batch23.py, review/mech3_batch23.py, review/mech4_batch23.py, review/mech5_batch23.py; saídas mecânicas: review/review_batch-23_mechanical.json, review_batch-23_mechanical2.json, review_batch-23_mechanical3.json, review_batch-23_probes.json, review_batch-23_mechanical5.json, review/_fresh23/fetch_log.json.",
+ "counts": {
+  "total": 20,
+  "accept": 10,
+  "partial": 9,
+  "reject": 1,
+  "worker_accept": 9,
+  "worker_partial": 11,
+  "adjudicated_accept": 10,
+  "adjudicated_partial": 10
+ },
+ "adjudication_agreement": "CONCORDO com a reclassificação adjudicada em 19/20 filhos (10 accept / 10 partial), INCLUSIVE com a subida de 0200140f, medida por mim: TweenToXPosition é o mesmo endereço/token/mdi de 020013b5. DISCORDO em 1 filho: 020013f9 passa de partial (adjudicado) para reject, por um defeito material que medi — file_offset '0x22211c' em vez de '0x222111c' (a cabeça do .bin não casa com o .so no valor alegado e casa no valor correto). O desacordo é sobre a qualidade do registro, não sobre a exclusão: após o fix-up estreito, 020013f9 é partial pelo mesmo fundamento adjudicado.",
+ "shared_checks": [
+  "Base re-confirmada: tasks.json da main byte-idêntico (4.567.858 bytes, SHA c1c36dfa…), revisão 2210, done=667, ready=11, pending=209, blocked=20, rejected=1, total 908; os 20 filhos pending; PR #204 (lote 3) ainda sem efeito na base.",
+  "SHAs: os 20 census.json re-baixados casam com a spec (specs_batch-23.json); os 20 .bin re-baixados casam com inspection.sha256 do censo e com os arquivos locais dos trabalhadores (byte-idênticos); os 5 owner .cs re-baixados casam com os locais; libil2cpp.so local (batch-23) SHA b63661fa…, 74.680.624 bytes.",
+  "Disassembly independente (capstone 5.0.7): contagem linear == alegada pelos trabalhadores em 20/20 (1388, 2097, 659, 243, 1104, 163, 345, 358, 870, 759, 1656, 3589, 1130, 186, 201, 510, 380, 300, 300, 305); pares de branch restritos ao conjunto alcançável == arestas 'taken' do censo em 20/20 (108, 180, 56, 24, 116, 18, 40, 32, 85, 94, 157, 348, 85, 16, 15, 41, 37, 18, 18, 30); exatamente 1 RET por filho, nomeado separadamente; zero BLR em todos os 20 filhos (censo e linear); BR de dispatch em 7 filhos (020013ef, 020013f0, 020013f1, 020013fe, 02001402, 02001403, 02001404), 1 por filho, registrado como kind BR no censo.",
+  "Calls: calls[] dos trabalhadores == censo em 15/15 filhos que trazem calls[] (020013f6, 020013f8, 020013f9, 020013fe, 02001401, 02001402, 02001403, 02001404, 02001408, 02001409, 0200140a, 0200140b, 0200140c, 0200140d, 0200140f); os 5 do grupo ef/f0/f1/f4/f5 não trazem calls[] (só contagens em U1) — conferido contra o censo diretamente. file_offsets de calls[] == target − 0x4000 em todos os filhos (0 divergências).",
+  "file_offset: delta 0x4000 re-derivado dos metadata_targets do próprio filho em 20/20 (55, 69, 17, 11, 41, 11, 8, 6, 19, 7, 61, 135, 27, 2, 11, 12, 8, 10, 10, 12 targets); cabeça do .bin casa byte a byte com o .so no file_offset alegado em 19/20 — a exceção é 020013f9 (ver reject).",
+  "Callees nomeados: conferidos contra os metadata_targets do censo em 20/20; nenhum callee nomeado de jogo é game→QA com lógica requerida — todos são QA→game (drives/queries/subscrição) em classes de escopo independente, exceto a subscrição de 02001403 (ver seu veredito).",
+  "Citações .cs: todas as linhas citadas como declaração resolvem no .cs re-baixado (os únicos 'bad' aparentes — linha 281 de RTAStoreTester.cs e 104 de RTAManager.cs — são o campo 'lines' = total de linhas do arquivo, não citações). Exemplos conferidos: 02001409 linhas 143/146/149/152 (4 local functions), 02001403 linha 108 (g__SetResponse|0).",
+  "Todos os 20 registros têm semantic_completion=false e can_accept_machine=false (onde o campo existe); nenhum propõe done de lifecycle; nenhum marca github_modified/queue_modified; unknowns explícitos em todos; T022–T025 abertos em todos. Nenhum accept desta revisão é verificação da exclusão para o T026 pai — é registro documentado da exclusão, como no precedente 020013cf.",
+  "Specs desatualizadas (divergência já conhecida, registrada pelos trabalhadores): specs_batch-23.json diz que libil2cpp.so é '404 on main'; ele está no repo desde o commit d59ef7f3 (il2cpp_in/libil2cpp.so). global-metadata.dat e metadata_methods.jsonl seguem fora do repo."
+ ],
+ "divergences_workers_missed": [
+  "020013f9: file_offset '0x22211c' em vez de '0x222111c' (result.json:157 e :1062, notes.md:66, build_result.py:111 e :125). A cabeça do .bin não casa com o .so no valor alegado. → REJECT com fix-up estreito.",
+  "Grupo ef/f0/f1/f4/f5 (020013ef, 020013f0, 020013f1, 020013f4, 020013f5): a nota 'linear-only decodes are embedded data words (jump-table / constant regions), NOT instructions' está ERRADA como afirmação geral. Medi: as regiões linear-only contêm instruções reais — blocos de restore de awaiter pós-BR (ex.: 020013ef 0x221d410 ldr x8,[x19,#0x68]; mov w9,#-1) e, em 020013f0/020013f5, blocos de cleanup de exceção com BLs reais (8 e 9 BLs: PLT __cxa, 0x29bc288/0x29c0b1c Dispose-shaped, 0x1b88978). Os trabalhadores de 02001402/02001403/02001404/020013fe descreveram as mesmas regiões corretamente (case blocks / dispatch resolvido), o que corrobora o erro. Não muda os vereditos (os alvos extras são todos formas non-game), mas a nota deve ser corrigida.",
+  "Blocos linear-only com BLs fora do censo (cleanup de exceção pós-RET / case bodies não alcançáveis): 020013f0 +8 BLs, 020013f5 +9, 02001401 +6, 02001402 +3, 02001403 +9. Nenhum trabalhador os inventariou (calls[] == censo). Medi cada alvo extra por sonda: todos PLT __cxa, Dispose-shaped (0x29bc288/0x29c0b1c/0x29bb8d0), runtime 0x1b88978 ou data 0x1914dc0 — nenhum é game code. Divergência de completude do inventário, não de veredito; o censo é bounded_flow_only com complete_body_proven=false em todos, e os trabalhadores de 02001402/02001403 ao menos enumeraram as runs linear-only.",
+  "02001402: 0x1914dc0 e 0x2fdf860 não são enumerados em characterized_unresolved (só aparecem nos calls[]); 02001404: 0x1914dc0 não é enumerado (só nos calls[]). Ambos são pinados por cross-record (0x1914dc0 data-region em 02001408/02001409 e adjudicação §4; 0x2fdf860 awaiter-infra na adjudicação §4 e family em 0200140a) e confirmados pela minha sonda — por isso o accept se mantém, mas o registro está incompleto nesses 2 pontos.",
+  "02001403: tentativa de pin direto do alvo do delegate via slot GOT (adrp 0x2229a40 → GOT) é inconclusiva no .so em disco — o slot contém relocação não aplicada (valor 0 lido com o mapeamento de segmento RW); o trabalhador fez certo em não alegar o pin e registrar o limite. O delegate g__SetResponse|0 segue identificado só pela declaração .cs:108 + assinatura, não pelo endereço medido.",
+  "Residuais dos partials após aplicar TODOS os pins same-address (adjudicação §4 + families/buckets dos accepts do lote 23): 020013ef 3 (0x23ed5cc, 0x23f7a38, 0x23fead8), 020013f0 9, 020013f1 2, 020013f4 2, 020013f5 2, 020013f6 1 (0x24d1340), 020013f8 1 (0x23e2574), 020013f9 2, 020013fe 4, 02001401 10. Minhas sondas mostram que todos os residuais têm a forma recorrente de helpers gerados pelo IL2CPP (instanciações AwaitUnsafeOnCompleted 0x23e, wrappers de instanciação genérica 0x24d, helpers de coleção/enumerador genérico 0x2c5/0x2ca, acessores mínimos 0x28b/0x30d, stubs de dispatch virtual 0x2b5, acessores de awaiter 0x24f/0x250/0x25c) — nenhum mostra comportamento de jogo no prólogo. Ou seja: cada partial é promovível por um re-review estreito que pine a family de cada alvo residual por sonda de um nível — mas, como registros, os partials estão corretos, e é por isso que concordo com a adjudicação.",
+  "Consistência nomeada medida: os mesmos callees decidem diferente por causa do unnamed, não do nomeado — WindowManager em 02001402 (accept) vs 020013f8/020013f9 (partial); ToggleEditMode em 02001403 (accept) vs 020013fe (partial); TweenToXPosition em 020013b5 (accept, lote 21) vs 0200140f (agora accept). A direção QA→game é a mesma nos três pares; o discriminador medido é sempre a caracterização do conjunto unnamed."
+ ],
+ "recommendation": "Accept 10 filhos como registro de exclusão (vão a done como registro documentado, NÃO como verificação da exclusão): 02001402, 02001403, 02001404, 02001408, 02001409, 0200140a, 0200140b, 0200140c, 0200140d, 0200140f. Partial 9 filhos (seguem pending, documentados): 020013ef, 020013f0, 020013f1, 020013f4, 020013f5, 020013f6, 020013f8, 020013fe, 02001401 — caminho de promoção: re-review estreito que pine a family de cada alvo residual listado (1–10 por filho) por sonda de um nível no .so; nenhum precisa de re-decisión de escopo. Reject 1 filho: 020013f9 — fix-up estreito: trocar '0x22211c' por '0x222111c' em result.json (file_offset_derivation.methods_move_file_offset e disassembly.methods.move.file_offset), notes.md:66 e build_result.py:111,125; re-verificar o casamento cabeça-do-.bin vs .so; após o fix-up, re-revisão vira partial (residual 0x23e2788, 0x24f0964). Nada aqui autoriza escrita no GitHub, mudança de fila ou marcação de done; o aceite do pai T026 segue NÃO provado até o conjunto requerido (T024/T025) ser conhecido.",
+ "verdicts": [
+  {
+   "child": "020013ef",
+   "machine": "<TestSwitcherFlowAsync_Internal>d__15",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 27 alvos BL distintos sem metadata; após aplicar faixas (9 runtime 0x1b88xxx, 4 PLT, 0x1c4d150, 0x1914dc0) e todos os pins same-address da adjudicação + accepts do lote 23, restam 3 sem caracterização em nenhum registro (0x23ed5cc, 0x23f7a38, 0x23fead8 — forma AwaitUnsafeOnCompleted, mas endereço nunca pinado). O callee de jogo nomeado (PWC.CoreExtensions.GetSceneName) é QA→game e não é o fundamento.",
+   "checks": []
+  },
+  {
+   "child": "020013f0",
+   "machine": "<TestWorldByNameAndGetErrorsAsync_Internal>d__13",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 39 alvos distintos sem metadata; residual após faixas+pins = 9 (0x23f7c4c, 0x23fecec, 0x29bc288, 0x29bc28c, 0x2c5c414, 0x2c5c978, 0x2c5cc94, 0x2ca6b54, 0x30dfd3c). HideClickBlocker nomeado é QA→game, não é o fundamento.",
+   "checks": []
+  },
+  {
+   "child": "020013f1",
+   "machine": "<TryMoveToWorld_Internal>d__9",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 29 alvos distintos sem metadata; residual após faixas+pins = 2 (0x23ed7e0, 0x23f7e60). GetActiveSceneName nomeado é QA→game, não é o fundamento.",
+   "checks": []
+  },
+  {
+   "child": "020013f4",
+   "machine": "<Init>d__3",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 17 alvos distintos sem metadata; residual após faixas+pins = 2 (0x24d0344, 0x24d12c4 — wrappers de instanciação genérica, endereço nunca pinado). Hide/ShowClickBlocker nomeados são QA→game, não são o fundamento.",
+   "checks": []
+  },
+  {
+   "child": "020013f5",
+   "machine": "<PerformTests_Internal>d__13",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 24 alvos distintos sem metadata; residual após faixas+pins = 2 (0x24d03c0, 0x28b18e0 — este último é um acessor mínimo de 4 instruções, mas sem pin em nenhum registro).",
+   "checks": []
+  },
+  {
+   "child": "020013f6",
+   "machine": "<StartTestsAsync>d__12",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 13 alvos distintos sem metadata, 12 caracterizáveis por faixa/pin; residual = 1 (0x24d1340, wrapper de instanciação genérica, endereço nunca pinado). Um único alvo sem caracterização basta para P2 falhar; o registro não o enumera.",
+   "checks": []
+  },
+  {
+   "child": "020013f8",
+   "machine": "<<TryClaimItem_Internal>g__EnsureClaimMade|13_1>d",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 18 alvos distintos sem metadata; residual após faixas+pins = 1 (0x23e2574, forma AwaitUnsafeOnCompleted, endereço nunca pinado). GetActiveWindow/GetCTAButton nomeados são QA→game reads, não são o fundamento — confrontado com os accepts 02001402/03/04, que têm os mesmos callees mas unnamed totalmente caracterizados.",
+   "checks": []
+  },
+  {
+   "child": "020013f9",
+   "machine": "<<TryClaimItem_Internal>g__TryClickClaimButton|13_2>d",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "reject",
+   "reason": "REJECT — defeito material no registro: methods.move.file_offset está '0x22211c' em file_offset_derivation.methods_move_file_offset e em disassembly.methods.move.file_offset (e em notes.md:66 e no gerador build_result.py:111,125), mas o correto é 0x222111c (vaddr 0x222511c − delta 0x4000, re-derivado dos 6 metadata_targets do próprio filho). Verificado: a cabeça do .bin NÃO casa com o .so em 0x22211c e CASA em 0x222111c. Todo o resto verificado (358/358 linear, 68/68 calls, taken 32, RET 0x222549c, calls[] file_offsets corretos). Após o fix-up estreito o veredito passa a partial (residual de 2 alvos: 0x23e2788, 0x24f0964).",
+   "checks": []
+  },
+  {
+   "child": "020013fe",
+   "machine": "<<TestStorePackItemAsync_Internal>g__ClickStoreButton|1>d",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 29 alvos distintos sem metadata; residual após faixas+pins = 4 (0x23ede24, 0x23fd3f4, 0x23ff53c, 0x250e30c). ToggleEditMode nomeado é QA→game (o mesmo callee do accept 02001403), não é o fundamento — o fundamento é o conjunto unnamed. Jump table resolvida pelo trabalhador e conferida (dispatch 0x2225ca4–0x2225cd0, BR x10).",
+   "checks": []
+  },
+  {
+   "child": "02001401",
+   "machine": "<CacheStoreDataItems>d__10",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "verdict": "partial",
+   "reason": "Partial mantido: 33 alvos distintos sem metadata (o maior residual do lote); residual após faixas+pins = 10 (0x24cf89c, 0x25c1828, 0x29bb8d0, 0x29bb8d4, 0x2b531ec, 0x2b543f0, 0x2c5438c, 0x2c54c0c, 0x2ca41f8, 0x30d7e38). GetStoreData/IsRequireRealMoneyPurchase nomeados são QA→game reads, não são o fundamento.",
+   "checks": []
+  },
+  {
+   "child": "02001402",
+   "machine": "<StartTestAsync>d__11",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: único callee de jogo nomeado é WindowManager.HideClickBlocker x5 (QA→game, WindowManager segue em escopo independente); 61/301 calls resolvidos, conferidos 1:1 contra o censo; unnamed cobertos por buckets (PLT __cxa, cluster 0x1b88xxx, 2 generic-await, 15 other-managed) — 2 alvos (0x1914dc0 data, 0x2fdf860 awaiter-infra) não enumerados nos buckets, mas pinados por cross-record (01408/01409 + adjudicação §4) e confirmados pela minha sonda; starter chamado só pela máquina QA 020013f5 (censo: StartTestAsync 0x2222d2c→0x2223af8).",
+   "checks": []
+  },
+  {
+   "child": "02001403",
+   "machine": "<TestStorePackItemAsync_Internal>d__12",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: callees de jogo nomeados (StoreManager.add_TryOverrideOnClaimItemSuccessAction, Level, UGCManager.ToggleEditMode, PWCUtils, WindowManager) são todos QA→game em classes de escopo independente; 135/633 calls resolvidos, conferidos 1:1; 42/42 unnamed cobertos pelos buckets. A única aresta game→QA é a subscrição do evento claim-success (sites 0x2229a58/.ctor 0x2229a64/add, conferidos na disassembly: delegate construído com method-pointer via GOT, target object = display class); o delegate aponta para g__SetResponse|0 (RTAStoreTester.cs:108, assinatura (StoreClaimItemCloudResponse, ref bool didOverride), corpo vazio no Cpp2IL) — efeito test-local; o trabalhador registra honestamente o limite (timing/argumentos não medidos, slot GOT com relocação não aplicada no .so em disco, tentativa de pin direto inconclusiva). Jump table resolvida e conferida (dispatch 0x2229518–0x2229550, BR x9).",
+   "checks": []
+  },
+  {
+   "child": "02001404",
+   "machine": "<TryClaimItem_Internal>d__13",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: callees de jogo nomeados (StoreManager.ClaimItem, StoreViewManager.FocusOnItem, WindowManager.ShowClickBlocker x7) são QA→game; 27/202 calls resolvidos, conferidos 1:1; 30/32 unnamed cobertos pelos buckets — 0x1914dc0/0x1c4d150 só aparecem nos calls[] e numa menção de passagem, mas ambos são pinados por cross-record (data region / landing-pad, adjudicação §4) e confirmados pela minha sonda. Jump table resolvida e conferida (dispatch 0x222cdf4–0x222ce1c, BR x10).",
+   "checks": []
+  },
+  {
+   "child": "02001408",
+   "machine": "<LoadSceneAsync>d__7",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: único callee de jogo nomeado é GameSceneManager.LoadScene (QA→game, 1 site 0x22301b4, vaddr 0x20728d4); 2/39 calls resolvidos; 20/20 unnamed cobertos (PLT, runtime, 0x23f6db0 generic-await, 0x2fdf860/0x2fc1134/0x2fc1164/0x307bb90/0x307bdc0, 0x1914dc0/0x1c4d150 low). Starter público chamado só pela máquina QA 02001403 (censo: LoadSceneAsync 4 sites).",
+   "checks": []
+  },
+  {
+   "child": "02001409",
+   "machine": "<ResetWorld>d__13",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: nenhum callee de jogo nomeado (4 local functions QA, LoadSceneAsync da máquina 02001408, UnityEngine/System); 11/44 resolvidos, conferidos 1:1; 17/17 unnamed cobertos (U1 enumera os 7 framework-looking + 2 low + thunks + PLT). Citações .cs das 4 local functions conferidas (linhas 143/146/149/152). Caller QA conferido: 02001402 site 0x2227f00→ResetWorld 0x2228fb8.",
+   "checks": []
+  },
+  {
+   "child": "0200140a",
+   "machine": "<TryClickBackButtonAsync>d__8",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: todos os callees nomeados são PWC.QA.RTA/UnityEngine/System (12 sites, 10 distintos); TODOS os 88 unnamed têm family em calls[] (nenhum unnamed sem family, nenhum nomeado com family); families conferidas por sonda própria (0x23ecf78/0x25bb11c/0x2b311e0/0x2fda800/0x2fdf860/0x2fc0e34/0e64/1134/1164/0x307bb90/bdc0/0x1c4d150/0x1914dc0 — 0x1914dc0: 0 instruções válidas em 32 bytes). Sem BLR/BR; taken 41 = censo, RET 0x2230dcc.",
+   "checks": []
+  },
+  {
+   "child": "0200140b",
+   "machine": "<WaitUntilSceneLoadedAsync_Internal>d__11",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: callees nomeados QA/System/UnityEngine (8 sites); todos os 61 unnamed têm family (0x2b2b114 awaiter-setup, 0x23e2360/0x23e31f4 AwaitUnsafeOnCompleted, 0x3077750/7980 SetResult/SetException — conferidos por sonda). Start private static; callers observados são os siblings QA 0200140c/0d.",
+   "checks": []
+  },
+  {
+   "child": "0200140c",
+   "machine": "<WaitUntilSceneUnloadedAsync>d__9",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: callees nomeados System/UnityEngine/QA (sibling 0200140b); todos os 49 unnamed têm family (0x23ed194 AwaitUnsafeOnCompleted, 0x307bb90/bdc0, Task/GetAwaiter — conferidos por sonda).",
+   "checks": []
+  },
+  {
+   "child": "0200140d",
+   "machine": "<WaitUntilScenesLoadedAsync>d__10",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept mantido: idêntico a 0200140c (mesmos counts: 59 calls, 286 reachable, taken 18, RET 0x2231f8c); todos os 49 unnamed têm family; chamado pela máquina QA 0200140a.",
+   "checks": []
+  },
+  {
+   "child": "0200140f",
+   "machine": "<PrepareInteractionAsync_Internal>d__5",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "verdict": "accept",
+   "reason": "Accept — CONCORDO com a subida adjudicada, por medição própria: o único gap do trabalhador era o callee nomeado PWC.CameraMovementClampper.TweenToXPosition (site 0x223264c), e ele é BIT-IDÊNTICO ao de 020013b5 (accept, lote 21): mesmo target 0x206d4bc, mesmo token 0x0600567e, mesmo mdi 22141 — QA→game drive no ClampPer, classe de escopo independente. Os 16 unnamed têm family exatamente como nos siblings 0200140a–d (0x23fe49c AwaitUnsafeOnCompleted, 0x307bb90/bdc0 SetResult/SetException, resto runtime/PLT/Task/GetAwaiter/landing-pad/data — todos conferidos por sonda). Sem BLR/BR; taken 30 = censo, RET 0x223280c.",
+   "checks": []
+  }
+ ]
+}

@@ -1,0 +1,535 @@
+{
+ "acceptance_gate_assessment": {
+  "assessment": "NOT MET as a lifecycle contract — and not claimable as one from this run, by design. The parent acceptance requires entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. This record is a VERDICT on the existing scope exclusion only: it reviews the recorded exclusion against the measured MoveNext bytes, the owner .cs, and a caller sweep, and proves no required dependency is hidden behind the exclusion (see scope_exclusion_reviewed). It is NOT a lifecycle contract and does NOT certify the machine, its coroutine status, or any state/transition semantics beyond the flow observations listed under flow_observed.",
+  "documented_acceptance": "exclusion review only (recorded exclusion + hidden-dependency proof + unknowns)",
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "start_function_note": "The start function alone does NOT certify the coroutine. FocusOnClickOn(GameObject) (lines 1759-1760) carries [IteratorStateMachine] in Cpp2IL, but its body is empty, no factory/ctor/wrapper bytes exist in this run, and no StartCoroutine call is present anywhere in the owner file (grep: 0 matches), so no entry claim is made at all. This child is the only one of the five whose trigger IS identified in the evidence: the QA iterator 0200139e <ClickOnLevelChanger>d__20 calls its factory (see check b)."
+ },
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type 1 of 2) — init helper, exact internals unknown (U5).",
+   "site": "0x21f818c",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type 2 of 2) — init helper, exact internals unknown (U5).",
+   "site": "0x21f81d0",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.GameObject.get_transform — reads the transform of the target GameObject.",
+   "site": "0x21f81fc",
+   "target": {
+    "declaring_type": "UnityEngine.GameObject",
+    "file_offset": "0x3cc6cdc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 86925,
+    "name": "get_transform",
+    "parameter_count": 0,
+    "token": "0x06000735",
+    "vaddr": "0x3ccacdc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.Transform.get_position — reads the transform position (Vector3).",
+   "site": "0x21f8208",
+   "target": {
+    "declaring_type": "UnityEngine.Transform",
+    "file_offset": "0x3cd0584",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87245,
+    "name": "get_position",
+    "parameter_count": 0,
+    "token": "0x06000875",
+    "vaddr": "0x3cd4584"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "PWC.CameraMovementClampper.TweenToXPosition — game-namespace camera tween (namespace PWC, outside QA); called with the loaded receiver (x20), a 0.2f float from .rodata 0xb30054, and zeroed integer registers. Callee direction QA->game (check a). Also recorded in coroutines.jsonl wait_calls for this child.",
+   "site": "0x21f8224",
+   "target": {
+    "declaring_type": "PWC.CameraMovementClampper",
+    "file_offset": "0x20694bc",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 22141,
+    "name": "TweenToXPosition",
+    "parameter_count": 3,
+    "token": "0x0600567e",
+    "vaddr": "0x206d4bc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation helper for the WaitForSeconds object; exact internals unknown (U5).",
+   "site": "0x21f8234",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor — the 0.3f yield object (s0 loaded from .rodata 0xb30110 = 0.30000001192092896, resolved from il2cpp_in/libil2cpp.so).",
+   "site": "0x21f8248",
+   "target": {
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "file_offset": "0x3ccd1cc",
+    "image": "UnityEngine.CoreModule.dll",
+    "method_definition_index": 87101,
+    "name": ".ctor",
+    "parameter_count": 1,
+    "token": "0x060007e5",
+    "vaddr": "0x3cd11cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier after the Current store; exact internals unknown (U5).",
+   "site": "0x21f8294",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Throw/null helper on the null paths (cbz x0 / cbz x20); exact semantics unknown (U5). Last instruction in the window; census RET is at 0x21f82a8.",
+   "site": "0x21f82ac",
+   "target": "0x1b88980"
+  },
+  {
+   "kind": "BL",
+   "note": "QA-internal: QAAutoPlayLevel.Click — builds the click enumerator for the target GameObject (x1 = gameObject +0x20); result stored into Current and yielded with state 2.",
+   "site": "0x21f827c",
+   "target": {
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayLevel",
+    "file_offset": "0x21eca54",
+    "image": "Assembly-CSharp.dll",
+    "method_definition_index": 28466,
+    "name": "Click",
+    "parameter_count": 1,
+    "token": "0x06006f33",
+    "vaddr": "0x21f0a54"
+   }
+  }
+ ],
+ "can_accept_machine": false,
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-21-child-3-of-5"
+ },
+ "classification": "VERDICT_exclusion_reviewed_bounded_flow",
+ "disposition": "excluded_reimplementation_scope_only",
+ "divergences": [
+  {
+   "correction": "The spec's external_inputs_missing entry for libil2cpp.so says '404 on main (not versioned; user PC/Drive only)' at out/recon/il2cpp/libil2cpp.so. That path IS 404, but the file IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD 200, ELF magic 7f 45 4c 46 verified from the first 4 bytes). The spec statement is outdated; the divergence is recorded in every verdict of this batch.",
+   "evidence": "curl -I il2cpp_in/libil2cpp.so -> 200; curl -I out/recon/il2cpp/libil2cpp.so -> 404; Range fetch bytes 0-3 = 7f 45 4c 46.",
+   "id": "D1"
+  },
+  {
+   "correction": "coroutines.jsonl records callee_count 2 for this child. No count derived here matches it (10 BL sites, 5 named callees, 10 distinct targets). Its counting basis is not defined in the file, so it is cited verbatim and NOT used as evidence.",
+   "evidence": "out/recon/tasks/T032/coroutines.jsonl line 254 (SHA cd2f04fb...).",
+   "id": "D2"
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "bytes": 18974,
+   "file": "batch-21/evidence/020013b5.json",
+   "note": "Flow census, re-downloaded from main and SHA-verified against the spec (4d04ba0f...). status bounded_flow_only, 81 reachable instructions, 10 calls, 11 taken edges, 1 RET.",
+   "sha256": "4d04ba0fcb54d62e18c1418800debdfb8260657fdf4db677ab24f5dd9a8b5340"
+  },
+  {
+   "bytes": 324,
+   "file": "batch-21/evidence/020013b5.bin",
+   "note": "MoveNext window bytes; SHA matches inspection.sha256 (41faa16b...). Disassembled in this run with capstone 5.0.7: 81/81 addresses, 10/10 calls, 11 taken edges, 1 RET.",
+   "sha256": "41faa16b09814e16a4da3294c2e4eb99198ca50cb54e08ac44034224191902cf"
+  },
+  {
+   "bytes": 56562,
+   "file": "batch-21/evidence/QAAutoPlayLevel.cs",
+   "note": "Owner .cs, downloaded from main. Class <FocusOnClickOn>d__21 lines 1310-1347; fields lines 1312-1315; start function lines 1759-1760. All method bodies empty in Cpp2IL. No StartCoroutine/StopCoroutine mention anywhere in the file (grep: 0 matches).",
+   "sha256": "e065409612cc19a10af7f4f67b621e79a14fcbc1edb10d2b9cd3d8ffe3d585af"
+  },
+  {
+   "bytes": 87603,
+   "file": "batch-21/evidence/coroutines.jsonl",
+   "note": "T032 coroutines list, SHA matches the queue input_ref (cd2f04fb...). Line 254: this child, vaddr 0x21f816c, bytes 324, wait_calls ['CameraMovementClampper.TweenToXPosition'], callee_count 2 (see D2). The wait_calls entry agrees with the census call at 0x21f8224. Used only as a cross-check of vaddr/bytes/wait_calls.",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601"
+  },
+  {
+   "bytes": 4567858,
+   "file": "batch-20-24/tasks_main.json",
+   "note": "Queue copy, base rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run.",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  {
+   "bytes": 53058,
+   "file": "batch-20-24/specs_batch-21.json",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing (3 il2cpp files, 404 on main — see D1), batch=21. Spec flow-census SHA/bytes/reachable/status all re-verified against the downloaded census in this run.",
+   "sha256": "fd47d6cd1c8b735470344a9a38be572d53fd4af5ae39ff7b5775f532a0e3c5ea"
+  },
+  {
+   "file": "batch-21/evidence/callers-sweep/*.json (35 files)",
+   "note": "Caller sweep: the flow census of every QAAutoPlayLevel T026 child (35 type tokens 0x0200139b-0x020013bd, from tasks_main.json) downloaded from main and searched for metadata_targets naming any of this batch's 5 start functions. Result for THIS child: the ONLY hits in the whole sweep — 0200139e <ClickOnLevelChanger>d__20 calls FocusOnClickOn twice (sites 0x21f28cc and 0x21f2958, factory vaddr 0x21ef76c). That caller is itself a QA iterator (T026 child, also excluded). No other census names this start function. Caveat: a census only lists calls in its reachable set, and non-iterator methods have no census, so the sweep cannot see every possible in-class caller; the private-modifier argument (check b) is what closes the game-trigger question, not the sweep alone."
+  },
+  {
+   "file": "batch-21/evidence/020013bc.bin + 020013bc.json",
+   "note": "RunGeneralCoroutine (020013bc, the QA orchestrator) census + full .bin, downloaded as caller evidence for check (b). Its census reachable set is only 55/440 instructions (10 init-helper calls). Independent capstone disassembly of the full 1760-byte window (440 insns, .bin SHA 3e154a8c... matches its inspection.sha256) shows 14 BL targets in the 0x21efxxx-0x21fxxxx QA method region (factories of QA iterators it chains) plus StartCoroutine at 0x21f9794. The factory address of THIS child (0x21ef76c, from the 0200139e census metadata target) is NOT among the 14 — so the orchestrator does NOT chain to this child. The other 13 factories are unnameable without metadata_methods.jsonl (U7)."
+  },
+  {
+   "file": "batch-21/evidence/libil2cpp_head.bin + sofetch.py + f_b5_a.bin + f_b4_a.bin",
+   "note": "Read-only Range fetches of il2cpp_in/libil2cpp.so. .rodata floats used by this child: 0xb30054 = 0.20000000298023224 (0.2f, passed to TweenToXPosition) and 0xb30110 = 0.30000001192092896 (0.3f, the WaitForSeconds duration). The .so build was verified against the census .bin (16 bytes at file offset 0x21f3ad8 match 020013b3.bin exactly)."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at the spec path — BUT the same file IS present at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD 200, ELF magic verified; see D1). Read-only Range fetches of it were used for the .rodata floats."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — confirmed by HEAD request in this run; not present, not used."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — confirmed by HEAD request in this run; not present, not used. Its absence is why the .ctor/Dispose/Current/Reset/factory vaddrs cannot be named (the factory vaddr 0x21ef76c comes from the sibling 0200139e census, not from metadata)."
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  }
+ ],
+ "flow_census": {
+  "bytes": 324,
+  "capped": false,
+  "complete_body_proven": false,
+  "file": "out/recon/t026-flow-census/020013b5.json",
+  "inspection": {
+   "bytes": 324,
+   "capped": false,
+   "complete_body_proven": false,
+   "exclusive_stop": "0x21f82b0",
+   "next_metadata_start": "0x21f82b0",
+   "raw_path": "out/recon/t026-flow-census/020013b5.bin",
+   "sha256": "41faa16b09814e16a4da3294c2e4eb99198ca50cb54e08ac44034224191902cf",
+   "start": "0x21f816c"
+  },
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<FocusOnClickOn>d__21",
+   "declaring_type_index": 5043,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28693,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28694,
+   "slot": 6,
+   "token": "0x06007016",
+   "vaddr": "0x21f816c"
+  },
+  "reachable_instructions": 81,
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "semantic_completion": false,
+  "sha256": "4d04ba0fcb54d62e18c1418800debdfb8260657fdf4db677ab24f5dd9a8b5340",
+  "status": "bounded_flow_only"
+ },
+ "flow_census_crosscheck": {
+  "bin_sha256": "41faa16b09814e16a4da3294c2e4eb99198ca50cb54e08ac44034224191902cf",
+  "calls_confirmed": "10/10 census calls confirmed by independent disassembly; no extra, no missing.",
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "81/81",
+   "calls_match_census": "10/10",
+   "taken_edges_match_census": "11/11 (strict: RET at 0x21f82a8 named separately, never counted as taken)",
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x21f816c..0x21f82b0 (324 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "0x21f8180 tbnz (class-init guard) -> 0x21f8198",
+   "0x21f81a4 b.eq (state==2) -> 0x21f825c (state=-1, return false)",
+   "0x21f81ac b.eq (state==1) -> 0x21f8264 (Click block)",
+   "0x21f81b0 cbnz (any other state incl. -1) -> 0x21f82a0 (epilogue, return false)",
+   "0x21f81c4 cbnz (second class-init guard) -> 0x21f81dc",
+   "0x21f81e0 / 0x21f8200 / 0x21f820c / 0x21f8270 cbz (null checks) -> 0x21f82ac (throw helper)"
+  ],
+  "notes": "The census reachable set (81) equals the full window (324/4 = 81 instructions): this census is complete for the window. The only RET in the window is at 0x21f82a8; the BL at 0x21f82ac (throw helper, last instruction in the window) is reached by cbz from the null checks."
+ },
+ "flow_observed": {
+  "direction": "QA drives the camera and clicks a game object: the machine reads the target GameObject's transform/position, tweens the camera X (game camera helper), waits 0.3s, then clicks the object via the QA Click helper. No flow edge enters this machine from game code; its identified trigger is the QA iterator 0200139e (see check b).",
+  "dispatch_shape": "State loaded from +0x10; state==2 goes to the return-false block (0x21f825c), state==1 goes to the Click block (0x21f8264), any other state except 0 goes to the epilogue (return false); state 0 falls through to the camera-tween block.",
+  "termination_observed": "Return-false paths at 0x21f825c (state 2: state=-1, return false) and at 0x21f82a0 (unexpected state) and at 0x21f82ac via the null/throw helper; the window's only RET is at 0x21f82a8.",
+  "what_is_not_claimed": "No semantic state/transition table is claimed: the state VALUES (0/1/2) and the 0.2f/0.3f floats are read from the bytes, but what the states MEAN for the game, the exact TweenToXPosition arguments, and the full Dispose/Current/Reset behavior, are not certified — those need the sibling windows and metadata that are absent (U1-U4).",
+  "yield_observed": "Two yield sites, both storing into Current (+0x18) with a write barrier and returning true: WaitForSeconds 0.3f (state 0->1, at 0x21f8248) and the Click enumerator (state 1->2, at 0x21f827c). No other Current store exists in the window."
+ },
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<FocusOnClickOn>d__21",
+  "owner": "PWC.QA.Autoplay.QAAutoPlayLevel",
+  "title": "Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayLevel::<FocusOnClickOn>d__21",
+  "type_definition_index": 5043,
+  "type_token": "0x020013b5"
+ },
+ "inspection_windows": {
+  "move": {
+   "bytes": 324,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x21f82b0",
+   "sha256": "41faa16b09814e16a4da3294c2e4eb99198ca50cb54e08ac44034224191902cf",
+   "start": "0x21f816c"
+  }
+ },
+ "methods": {
+  "ctor": {
+   "note": "No vaddr available: the .cs body is empty and metadata_methods.jsonl is absent (U3). Not fabricated.",
+   "vaddr": null
+  },
+  "current": {
+   "note": "No vaddr available: the .cs bodies are empty and metadata_methods.jsonl is absent (U3). The MoveNext bytes show Current (+0x18) written only on the two yield paths. Not fabricated.",
+   "vaddr": null
+  },
+  "dispose": {
+   "note": "No vaddr available: the .cs body is empty and metadata_methods.jsonl is absent (U3). Not fabricated.",
+   "vaddr": null
+  },
+  "factory": {
+   "declaring_type": "PWC.QA.Autoplay.QAAutoPlayLevel",
+   "file_offset": "0x21eb76c",
+   "file_offset_basis": "Sibling census 0200139e <ClickOnLevelChanger>d__20 metadata target (calls at 0x21f28cc and 0x21f2958): QAAutoPlayLevel.FocusOnClickOn, token 0x06006f13, method_definition_index 28434, vaddr 0x21ef76c, file_offset 0x21eb76c (delta 0x4000, as recorded in that census). The factory vaddr is therefore evidence-derived, not from this child's own census.",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 28434,
+   "name": "FocusOnClickOn",
+   "parameter_count": 1,
+   "token": "0x06006f13",
+   "vaddr": "0x21ef76c"
+  },
+  "move": {
+   "declaring_type": "<FocusOnClickOn>d__21",
+   "file_offset": "0x21f416c",
+   "file_offset_basis": "own census metadata_targets: 5/5 at delta 0x4000 (vaddr - file_offset).",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 28693,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06007016",
+   "vaddr": "0x21f816c"
+  },
+  "reset": {
+   "note": "No vaddr available: the .cs body is empty and metadata_methods.jsonl is absent (U3). Not fabricated.",
+   "vaddr": null
+  },
+  "start": {
+   "attribute": "[IteratorStateMachine(typeof(<FocusOnClickOn>d__21))]",
+   "cs_lines": "1759-1760",
+   "declaring_type": "PWC.QA.Autoplay.QAAutoPlayLevel",
+   "method_definition_index": 28434,
+   "name": "FocusOnClickOn",
+   "parameter": "GameObject gameObject",
+   "token": "0x06006f13",
+   "vaddr": "0x21ef76c",
+   "vaddr_basis": "Sibling census 0200139e metadata target (see methods.factory).",
+   "visibility": "private"
+  }
+ },
+ "owner_cs": {
+  "class_declaration": "private sealed class <FocusOnClickOn>d__21 : IEnumerator<Object>, IEnumerator, IDisposable",
+  "class_lines": "1310-1347",
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "The class is declared in namespace PWC.QA.Autoplay (line 1) — QA autoplay tooling. That is a naming/scope observation, corroborated by the MoveNext bytes (QA camera-focus + click automation), not a standalone proof.",
+   "The owner class QAAutoPlayLevel is a plain public class (line 3, no base class) — NOT a MonoBehaviour: Unity does not drive it via Awake/Start/Update; something must instantiate it and call its public RunGeneral() (line 1804). Who calls RunGeneral() is unknown (U7)."
+  ],
+  "field_offsets_crosscheck": "All four field offsets agree with the MoveNext bytes: state +0x10 (0x21f8198), Current +0x18 (0x21f8250/0x21f8288), gameObject +0x20 (0x21f81dc, 0x21f8274), <>4__this +0x28 (0x21f8264).",
+  "fields": [
+   {
+    "line": 1312,
+    "name": "<>1__state",
+    "offset": "0x10",
+    "type": "int"
+   },
+   {
+    "line": 1313,
+    "name": "<>2__current",
+    "offset": "0x18",
+    "type": "object"
+   },
+   {
+    "line": 1314,
+    "name": "gameObject",
+    "offset": "0x20",
+    "type": "GameObject"
+   },
+   {
+    "line": 1315,
+    "name": "<>4__this",
+    "offset": "0x28",
+    "type": "QAAutoPlayLevel"
+   }
+  ],
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs",
+  "methods_shown_empty": [
+   {
+    "line": 1330,
+    "name": ".ctor(int <>1__state)"
+   },
+   {
+    "line": 1332,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 1335,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current()"
+   },
+   {
+    "line": 1338,
+    "name": "System.Collections.IEnumerator.get_Current()"
+   },
+   {
+    "line": 1341,
+    "name": "System.Collections.IEnumerator.Reset()"
+   },
+   {
+    "line": 1344,
+    "name": "System.IDisposable.Dispose()"
+   }
+  ],
+  "owner_members": {
+   "start_function": {
+    "attribute": "[IteratorStateMachine(typeof(<FocusOnClickOn>d__21))]",
+    "line": 1759,
+    "name": "FocusOnClickOn(GameObject gameObject) — private, returns IEnumerator"
+   }
+  },
+  "sha256": "e065409612cc19a10af7f4f67b621e79a14fcbc1edb10d2b9cd3d8ffe3d585af",
+  "what_it_does_not_show": "No MoveNext bytes, no state values, no yield order, no completion/error/cancel behavior, no Dispose/Current/Reset behavior, no factory/ctor bytes, no caller of the start function visible in this file (all bodies empty), no StartCoroutine/StopCoroutine mention anywhere in the file."
+ },
+ "queue_modified": false,
+ "review_gate": {
+  "note": "No independent review exists for this record. The queue record for this child has attempts=[], review=null. This record is the worker output awaiting independent review; it does not close the child by itself.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a verdict awaiting independent review."
+ },
+ "schema_version": 2,
+ "scope": "EXCLUSION VERDICT ONLY. This file records that T026/STATE_MACHINE/020013b5's recorded QA/automation/lobby exclusion was reviewed against its measured MoveNext bytes, its owner .cs, and a 35-census caller sweep, and that no required dependency was found hidden behind the exclusion (scope_exclusion_reviewed). It is NOT a lifecycle contract: no states, transitions, effects or behaviors of MoveNext beyond the flow observations listed are certified, because the sibling windows and metadata needed for that are absent.",
+ "scope_exclusion_reviewed": {
+  "checks": {
+   "a_callees_reach_game_code": {
+    "closes": "YES. Resolved callees: Unity engine (GameObject.get_transform, Transform.get_position, WaitForSeconds..ctor), ONE game-namespace method (PWC.CameraMovementClampper.TweenToXPosition — also in coroutines.jsonl wait_calls), and ONE QA-internal method (QAAutoPlayLevel.Click). The game-namespace callee is a dependency OF this excluded machine (QA->game direction): excluding the caller hides nothing about the callee, which exists independently under its own owning type CameraMovementClampper and is not removed from scope by this exclusion. No callee is a required game state machine, and no game code is reachable only through this machine.",
+    "evidence": "calls[] in this file (10 sites, 5 with metadata_targets, all delta 0x4000); disassembly move-next.asm.txt; coroutines.jsonl wait_calls."
+   },
+   "b_triggered_by_game_or_qa_harness": {
+    "closes": "YES — this is the strongest (b) in the batch, because the trigger IS identified. The start function is private (QAAutoPlayLevel.cs line 1760) in a QA class, so no game code outside QAAutoPlayLevel can call it. The 35-census caller sweep found exactly one caller: the QA iterator 0200139e <ClickOnLevelChanger>d__20 calls the FocusOnClickOn factory (0x21ef76c) twice (sites 0x21f28cc, 0x21f2958) — QA triggering QA. The orchestrator RunGeneralCoroutine does NOT call this factory (its 14 factory BL targets, disassembled in this run, do not include 0x21ef76c). The residual unknown is who calls the public QA entry RunGeneral() (U7); it concerns the QA harness entry, not this machine, and cannot create a game->machine edge because any trigger must pass through the private start function.",
+    "evidence": "owner_cs (start function private, lines 1759-1760); callers-sweep (2 hits, both QA); 020013bc.bin disassembly (factory 0x21ef76c absent from its 14 BL targets)."
+   },
+   "c_shared_types_fields_with_game": {
+    "closes": "YES. Fields are machine locals plus a QA owner reference: state, Current, gameObject (Unity GameObject, the click target), <>4__this (QAAutoPlayLevel) — all offsets cross-checked against the bytes. The machine READS a game object (transform/position) and DRIVES the camera and a click on it, but owns no shared mutable game state and the game does not depend on it: the dependency direction is QA driving game, not game depending on QA.",
+    "evidence": "owner_cs fields lines 1312-1315 + field_offsets_crosscheck; calls[] (get_transform, get_position, TweenToXPosition, Click)."
+   },
+   "d_exclusion_reason_matches_bytes_and_cs": {
+    "closes": "YES. Queue scope.reason: 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' The owner namespace is PWC.QA.Autoplay, the class is a compiler-generated QA iterator, and the measured MoveNext is QA focus-and-click automation (tween camera X to the object, wait 0.3s, click it). The recorded reason matches what bytes + .cs show.",
+    "evidence": "flow_observed; owner_cs; queue record in tasks_main.json rev 2210."
+   }
+  },
+  "evidence": "Measured MoveNext bytes (81/81 addresses, 10/10 calls, 11 taken edges, 1 RET), owner .cs (class lines 1310-1347, private start function lines 1759-1760, 0 StartCoroutine mentions in the file), 35-census caller sweep (trigger identified: QA iterator 0200139e, 2 sites), orchestrator .bin disassembly (factory 0x21ef76c NOT among its 14 targets).",
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "PROVEN — within the stated evidence boundary: no required dependency was found hidden behind this exclusion, on the four checks (a)-(d) above. The proof is bounded by the explicit unknowns U1-U8 (notably the T022-T025 dependencies U6 and the harness-entry caller U7); none of them, as far as the evidence reaches, indicates a hidden required dependency — they limit how far the proof reaches, they do not contradict it."
+ },
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/020013b5",
+ "transitions": null,
+ "unknowns": [
+  {
+   "evidence": "No .bin/.json exists for the .ctor, Dispose, both Current getters, Reset or start-function windows; the .cs bodies are empty; metadata_methods.jsonl is 404 on main. Only MoveNext (324 bytes) was measured. The factory vaddr (0x21ef76c) is known from the sibling 0200139e census, but its body was not downloaded or disassembled in this run.",
+   "id": "U1",
+   "unknown": "Sibling windows — .ctor, Dispose, both Current getters, Reset, factory and start-function bodies. Whether Dispose clears anything, what Current returns besides the yield objects, and whether Reset throws, are unmeasured.",
+   "what_would_resolve_it": "metadata_methods.jsonl + global-metadata.dat (both 404 on main) mapping the sibling MethodDefs to native addresses, then narrow-range disassembly of those windows (and of the factory at 0x21ef76c)."
+  },
+  {
+   "evidence": "MoveNext window only (0x21f816c..0x21f82b0, 324 bytes, complete_body_proven false). The window ends with a BL to the throw helper at 0x21f82ac after the RET at 0x21f82a8; the next method starts at exclusive_stop 0x21f82b0.",
+   "id": "U2",
+   "unknown": "Complete-body proof for MoveNext — the inspection bound is the next metadata start, not a proven body end. The 0.2f/0.3f floats are read from the bytes and the .rodata, but no semantic state/transition table is certified.",
+   "what_would_resolve_it": "A body-extent proof (e.g. from metadata or from the following method's prologue analysis) plus the sibling windows (U1)."
+  },
+  {
+   "evidence": "The start function FocusOnClickOn(GameObject) carries [IteratorStateMachine] (lines 1759-1760) but its body is empty in Cpp2IL; the factory vaddr is known (0x21ef76c) but its body was not measured; no StartCoroutine call exists anywhere in QAAutoPlayLevel.cs.",
+   "id": "U3",
+   "unknown": "Entry/factory/ctor — how the machine is created, what initial state it starts in, and what the factory does with the GameObject argument. The start function alone would not certify the coroutine even if it were measured. The identified trigger (0200139e) is QA, but the factory body is unmeasured.",
+   "what_would_resolve_it": "Disassembly of the factory window at 0x21ef76c plus the ctor window (U1); the trigger itself is already identified (check b)."
+  },
+  {
+   "evidence": "MoveNext tweens the camera via a game helper and clicks a game object via the QA Click helper; the machine is triggered by the QA iterator 0200139e. The game types involved (GameObject, Transform, CameraMovementClampper) are used as data read/driven by QA.",
+   "id": "U4",
+   "unknown": "QA/game boundary in full — whether anything outside the QA harness (e.g. a game scene hook calling public RunGeneral()) ever runs this machine, on what timing, and what happens on stop/host destruction. No claim is made that it is a running Unity coroutine driven by the game.",
+   "what_would_resolve_it": "Call-site resolution for public RunGeneral() plus runtime observation; out of scope for this static child (see U7)."
+  },
+  {
+   "evidence": "Calls with no metadata target: 0x1b886e8 (x2, init), 0x1b88694 (write barrier), 0x1b88970 (alloc), 0x1b88980 (throw helper). All are in the shared 0x1b88xxx helper region also seen in every other machine (e.g. pilot 02000278 uses the same addresses for the same roles). Every non-helper call in this window HAS a metadata target.",
+   "id": "U5",
+   "unknown": "Exact internals of the IL2CPP runtime helpers (init, write barrier, alloc, throw). They cannot be game state machines by address (shared helper region), but their exact semantics are unmeasured.",
+   "what_would_resolve_it": "metadata_methods.jsonl (404 on main) mapping these addresses to MethodDefs, or a helper-contract record for the 0x1b88xxx region."
+  },
+  {
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; no T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "id": "U6",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited verdict work does NOT wait for their completion. The exclusion review is complete as far as this machine's own bytes reach; what T022-T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "evidence": "QAAutoPlayLevel.RunGeneral() is public void (line 1804) and RunGeneralCoroutine is its private [IteratorStateMachine] method; the orchestrator's MoveNext (.bin disassembled in this run) calls 14 QA-region factories, none of which is this child's factory (0x21ef76c absent). GitHub code search for RunGeneral returns 0 results with incomplete_results=true (index does not cover this repo) — inconclusive, recorded as such, not used as evidence of absence. The .cs bodies are empty, so no in-class caller is visible there beyond the sweep.",
+   "id": "U7",
+   "unknown": "Harness entry — who calls public RunGeneral(). The trigger of THIS machine is identified (0200139e, QA), so U7 concerns only the harness entry above it, not this machine's own trigger chain.",
+   "what_would_resolve_it": "A repo-wide call-graph or runtime observation for RunGeneral()."
+  },
+  {
+   "evidence": "This record covers exactly one machine; the batch-21 caller sweep covered the 35 QAAutoPlayLevel censuses, not the other owners or the 458 events / 1147 closure candidates.",
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage — no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts for the remaining children plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "verdict": {
+  "reason": "The recorded QA/automation/lobby exclusion was reviewed against measured evidence and holds — with the strongest trigger evidence in this batch: the machine is triggered by the QA iterator 0200139e <ClickOnLevelChanger>d__20 (two call sites to factory 0x21ef76c), its start function is private in a QA class so no game code can trigger it, and the orchestrator does not chain to it. MoveNext bytes show QA focus-and-click automation (camera tween 0.2f, 0.3s wait, click); every resolved callee is QA-internal, Unity engine, or a game helper that exists independently of this caller; the machine owns no shared mutable game state. Hidden-dependency proof PROVEN within the stated boundary (checks a-d); residual unknowns U1-U8 are explicit and do not contradict the proof. Awaits independent review before done.",
+  "recommendation": "accept_exclusion_record"
+ },
+ "what_would_resolve_the_slot": [
+  "1. metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...) to map the sibling MethodDefs (.ctor, Dispose, Current getters, Reset, start function) to native addresses — both 404 on main, only on the user PC/Drive.",
+  "2. Disassembly of the factory window at 0x21ef76c (known from the sibling census) and of the sibling windows, to complete the lifecycle picture (U1/U3) — needed only if this machine is ever moved back into required scope; not needed for the exclusion verdict.",
+  "3. The caller of public RunGeneral() (U7) — to map the QA harness entry.",
+  "4. Independent review of this record before the child can be marked done."
+ ]
+}

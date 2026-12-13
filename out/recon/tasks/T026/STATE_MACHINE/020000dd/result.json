@@ -1,0 +1,5530 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020000dd",
+ "title": "Reconcile lifecycle LobbyHelloWorld::<ExecuteLobbyDemoAsync>d__6",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<ExecuteLobbyDemoAsync>d__6",
+  "owner": "LobbyHelloWorld",
+  "type_definition_index": 219,
+  "type_token": "0x020000dd"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "queue_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "pr_204_lote_3": "open, not merged at base verification (2026-12-12 ~17:22)"
+ },
+ "scope": "EXCLUSION-REVIEW RECORD ONLY. This file reviews the recorded scope exclusion for T026/STATE_MACHINE/020000dd against the measured MoveNext bytes and the owner .cs, and records whether any required dependency is hidden behind the exclusion. It is NOT a lifecycle contract: no states, transitions, yields, completion/error/cancel behavior or temporal boundaries are certified, because the parent acceptance for lifecycle certification is not met by an exclusion review.",
+ "disposition": "excluded_reimplementation_scope_only",
+ "verdict": {
+  "recommendation": "accept_exclusion_record",
+  "reason": "The recorded exclusion matches what the measured bytes and the owner .cs show: the lobby-demo async state machine whose 627 call sites reach only the sibling demo method (GetPlayerFromAnonymousLoginAsync, same owner), Unity Services SDK entry points (Core InitializeAsync, Lobbies service and model ctors), Newtonsoft.Json, mscorlib async/string primitives, UnityEngine.Debug/Random, il2cpp runtime helpers, generic-instantiation wrappers of the awaiter machinery, PLT import stubs and shared exception-landing-pad helpers. No call site reaches PWC game code (no PWC namespace, no Assembly-CSharp game type) in any named target, and the remaining unnamed targets are characterized (runtime-helper trampolines, generic-wrapper prologues, import stubs, shared landing-pad helpers corroborated across unrelated machines) with the residual naming gap recorded as explicit unknowns U1-U4. The machine is driven by the Unity engine Start() lifecycle through the demo chain, not by game code, and holds no shared game-system types or fields. Parent lifecycle acceptance is NOT claimed."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees; spec disposition agrees.)",
+  "hidden_dependency_proof": "PROVEN",
+  "evidence": "Bounded proof on the measured evidence. (a) Callees: 627 call sites, 108 with named metadata targets across 26 distinct methods - Assembly-CSharp LobbyHelloWorld.GetPlayerFromAnonymousLoginAsync (sibling demo method, same owner, token 0x060007b0), Unity.Services.Core UnityServices.InitializeAsync, Unity.Services.Lobbies LobbyService.get_Instance plus CreateLobbyOptions/JoinLobbyByIdOptions/QueryLobbiesOptions/QuickJoinLobbyOptions/UpdateLobbyOptions/UpdatePlayerOptions/DataObject/PlayerDataObject/QueryFilter/QueryOrder ctors, Newtonsoft.Json.JsonConvert.SerializeObject, mscorlib String.Concat/Equals, Int32.ToString, Task.GetAwaiter, Task.Delay, TaskAwaiter.get_IsCompleted/GetResult, AsyncTaskMethodBuilder.SetResult/SetException, UnityEngine.Debug.Log and UnityEngine.Random.Range. No PWC namespace and no Assembly-CSharp game type among them. The 519 sites without metadata are dominated by il2cpp runtime helpers (0x1b88980 x117, 0x1b88694 x88, 0x1b886e8 x81, 0x1b8885c x50, 0x1b88988 x45, 0x1b88970 x31, 0x1b7ba44 x11, 0x1b887cc x9, 0x1b886fc x2, 0x1b88dac x1) plus 13 probed unnamed managed targets (generic-instantiation wrappers / awaiter machinery, see U1), 4 PLT import stubs and the shared landing-pad helpers 0x1c4d150/0x1914dc0 already characterized in child 020000dc. (b) Trigger: the start function Start() is a Unity MonoBehaviour lifecycle method (async void, [AsyncStateMachine]); no StartCoroutine exists (async methods, not coroutines) and no caller in game code is visible in the owner file. (c) Shared types/fields: the machine holds only <>4__this (LobbyHelloWorld), AsyncTaskMethodBuilder, <loggedInPlayer>5__2 (Player, SDK type) and TaskAwaiter / TaskAwaiter<Player> / TaskAwaiter<QueryResponse> / TaskAwaiter<Lobby>; the owner holds demo fields plus currentLobby of SDK type Lobby. No game-system type or field. (d) The recorded reason matches bytes + .cs. Residual naming gap for the unnamed targets is recorded as unknowns U1-U4 and does not change the verdict: the proof is that no required dependency was FOUND hidden, bounded to the measured window and the named metadata; it is not a claim about unmeasured runtime behavior."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020000dd.json",
+  "sha256": "5f7502a9716f7993e57dc2de0064dd8ec99627ea4bd9ef4358a65103e35a9614",
+  "file_bytes": 666228,
+  "status": "bounded_flow_only",
+  "bytes": 13776,
+  "reachable_instructions": 3006,
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<ExecuteLobbyDemoAsync>d__6",
+   "declaring_type_index": 219,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 1971,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 1972,
+   "slot": 4,
+   "token": "0x060007b4",
+   "vaddr": "0x20ed064"
+  },
+  "inspection": {
+   "start": "0x20ed064",
+   "exclusive_stop": "0x20f0634",
+   "bytes": 13776,
+   "sha256": "8483b2bd39b7373a15e5c494ae8c09d133bdda8911db0a09c8c7bbdb0ac7fb88",
+   "raw_path": "out/recon/t026-flow-census/020000dd.bin",
+   "next_metadata_start": "0x20f0634",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 3006,
+   "instruction_edges": 3282,
+   "calls": 627,
+   "unknown_control": 0,
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7, AArch64 LE, independent re-disassembly of census.bin",
+  "bin_file": "out/recon/t026-flow-census/020000dd.bin",
+  "bin_sha256": "8483b2bd39b7373a15e5c494ae8c09d133bdda8911db0a09c8c7bbdb0ac7fb88",
+  "bin_bytes": 13776,
+  "window": {
+   "start": "0x20ed064",
+   "exclusive_stop": "0x20f0634"
+  },
+  "disassembled_instructions": 3444,
+  "reachable_instructions": 3006,
+  "not_in_census_reachable_set": 438,
+  "not_reachable_blocks": [
+   [
+    "0x20ed498",
+    "0x20ed5d4",
+    80
+   ],
+   [
+    "0x20effc8",
+    "0x20f03e0",
+    263
+   ],
+   [
+    "0x20f03f0",
+    "0x20f0568",
+    95
+   ]
+  ],
+  "not_reachable_block_notes": "Block 0x20ed498-0x20ed5d4 (80 instr) is the switch jump-table case code (see state_dispatch_observed) - real code, NOT in the census reachable set. Blocks 0x20effc8-0x20f03e0 (263 instr, mostly b stubs) and 0x20f03f0-0x20f0568 (95 instr, landing-pad code with 16 BLs) are exception/finally stubs, NOT in the census reachable set. The 16 unreachable BLs call 0x3f939e0, 0x3f939f0, 0x1b886fc and 0x1b88dac.",
+  "control_counts_reachable": {
+   "tbnz": 1,
+   "b.hi": 1,
+   "cbnz": 50,
+   "cbz": 138,
+   "tbz": 17,
+   "b.hs": 9,
+   "b": 41,
+   "b.eq": 11,
+   "b.ne": 13,
+   "b.ls": 36
+  },
+  "reachable_branch_total": 317,
+  "ret_sites": [
+   "0x20efd38"
+  ],
+  "ret_note": "RET is named separately and NEVER counted as taken. Exactly 1 RET, at 0x20efd38.",
+  "br_indirect": [
+   [
+    "0x20ed494",
+    "x9"
+   ]
+  ],
+  "calls_confirmed": "All 627 census call sites re-verified by capstone: 616 BL + 11 BLR, sites and targets identical to the census; every capstone BL/BLR in the reachable set is in the census calls list.",
+  "state_dispatch_observed": "tbnz at 0x20ed088 targets 0x20ed460 (first branch in the window, state dispatch on <>1__state), then a switch jump table: adrp x8, #0xb55000 / add x8, x8, #0xad8 / adr x9, #0x20ed498 / ldrh w10, [x8, x26, lsl #1] / add x9, x9, x10, lsl #2 / br x9 at 0x20ed480-0x20ed494 (16-bit offsets in .rodata, indexed by state in x26). The 80-instruction case table at 0x20ed498-0x20ed5d4 holds 13 case entries (ldr/str/mov sequences ending in b to the main body). No state values or transitions are certified by this record.",
+  "landing_pad_region": "0x20effc8-0x20f0634: shared exception/cleanup tail (jump-table stubs + landing-pad code). SetException (AsyncTaskMethodBuilder) is called from the reachable body; PLT stubs and unnamed managed functions are called from this tail.",
+  "named_metadata_targets": [
+   "Unity.Services.Core.dll!Unity.Services.Core.UnityServices.InitializeAsync token 0x06000041",
+   "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422",
+   "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df",
+   "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1",
+   "Assembly-CSharp.dll!LobbyHelloWorld.GetPlayerFromAnonymousLoginAsync token 0x060007b0",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.PlayerDataObject..ctor token 0x06000205",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryOrder..ctor token 0x0600021c",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.QueryLobbiesOptions..ctor token 0x060000f9",
+   "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e",
+   "mscorlib.dll!System.String.Concat token 0x0600023d",
+   "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb",
+   "UnityEngine.CoreModule.dll!UnityEngine.Random.Range token 0x0600068d",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.JoinLobbyByIdOptions..ctor token 0x06000081",
+   "mscorlib.dll!System.String.Concat token 0x06000240",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.UpdatePlayerOptions..ctor token 0x06000114",
+   "mscorlib.dll!System.String.Equals token 0x0600022f",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.UpdateLobbyOptions..ctor token 0x0600010d",
+   "mscorlib.dll!System.Threading.Tasks.Task.Delay token 0x06001453",
+   "mscorlib.dll!System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult token 0x06002108",
+   "mscorlib.dll!System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException token 0x06002109",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.QuickJoinLobbyOptions..ctor token 0x060000fe",
+   "mscorlib.dll!System.Int32.ToString token 0x060007d2",
+   "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.CreateLobbyOptions..ctor token 0x0600005f"
+  ],
+  "unnamed_targets_characterized": {
+   "il2cpp_runtime_helpers": [
+    "0x1b88980 x117 (null-check helper)",
+    "0x1b88694 x88 (write-barrier trampoline)",
+    "0x1b886e8 x81 (lazy class init)",
+    "0x1b8885c x50 (helper jump table)",
+    "0x1b88988 x45 (null-check helper)",
+    "0x1b88970 x31 (allocation helper, per pilot U6)",
+    "0x1b7ba44 x11 (runtime function)",
+    "0x1b887cc x9 (helper trampolines)",
+    "0x1b886fc x2",
+    "0x1b88dac x1 (helper jump table)"
+   ],
+   "unnamed_managed_targets_probed": [
+    "0x2cf071c x9 (generic-context prologue: ldr [x2,#0x20], ldrsw [x0,#0x18])",
+    "0x2fdf860 x8 (tiny write-barrier-like wrapper: str, bl 0x1b88694, ret)",
+    "0x2fc1134 x8 (null-check + b #0x33cbc60, adjacent to Task.GetAwaiter region)",
+    "0x2fc1164 x8 (calls 0x3283bd8, adjacent to TaskAwaiter.GetResult 0x3283bd0)",
+    "0x24cffe0 x8 (generic-context prologue, ldr [x3,#0x38])",
+    "0x28f9d64 x7 (generic-sharing stub: ldr [x3,#0x20], mov w3,#2, b #0x28fa7e8)",
+    "0x24d0dec x6 (generic-context prologue, ldr [x3,#0x38])",
+    "0x28f9d50 x5 (generic-sharing stub: mov w3,#1, b #0x28fa7e8)",
+    "0x2cefee8 x3 (calls 0x339a46c)",
+    "0x2500f28 x1 (generic-context prologue, ldr [x1,#0x38])",
+    "0x2cf044c x1 (bounds check: ldr [x0,#0x18], cmp, b.hi)",
+    "0x28f8fa8 x1 (generic-sharing stub: ldr [x1,#0x20], mov w1/w2 zero, b #0x28f8ff0)",
+    "0x2e58b9c x1 (tiny flag setter: and/strb/ret)"
+   ],
+   "unnamed_managed_targets_note": "Structural hypothesis ONLY (not a name): the 13 targets above behave as generic-instantiation wrappers / awaiter machinery - generic-context loads ([x3,#0x38]/[x3,#0x20]), generic-sharing stubs distinguished by a type index (w3 #1 vs #2) dispatching to one shared implementation, and wrappers adjacent to the named TaskAwaiter.GetResult/GetAwaiter addresses. This fits the machine's awaiter fields (TaskAwaiter<Player>/TaskAwaiter<QueryResponse>/TaskAwaiter<Lobby>). The same addresses are known-unknowns in batch-01 (020008ca lists 0x2cf071c as 'sem identidade'). No name is claimed for any of them.",
+   "plt_import_stubs_exception_tail": [
+    "0x3f939e0",
+    "0x3f939f0",
+    "0x3f93aa0",
+    "0x3f93ab0"
+   ],
+   "shared_landing_pad_helpers": [
+    "0x1c4d150 x1",
+    "0x1914dc0 x1 (see U3; same non-decoding target as in child 020000dc)"
+   ]
+  }
+ },
+ "methods": {
+  "move": {
+   "method": "MoveNext",
+   "vaddr": "0x20ed064",
+   "file_offset": "0x20e9064",
+   "file_offset_derivation": "vaddr minus 0x4000; delta re-derived from the child's OWN census metadata_targets (26/26 distinct named targets: vaddr minus file_offset = 0x4000) and cross-checked against the ELF program headers of il2cpp_in/libil2cpp.so (RX LOAD delta 0x4000, verified in child 020000dc).",
+   "bytes": 13776,
+   "window_start": "0x20ed064",
+   "window_exclusive_stop": "0x20f0634",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "calls": [
+   {
+    "site": "0x20ed094",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0a0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0ac",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0b8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0c4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0d0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0dc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0e8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed0f4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed100",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed10c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed118",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed124",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed130",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed13c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed148",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed154",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed160",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed16c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed178",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed184",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed190",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed19c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1a8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1b4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1c0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1cc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1d8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1e4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1f0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed1fc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed208",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed214",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed220",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed22c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed238",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed244",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed250",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed25c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed268",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed274",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed280",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed28c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed298",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2a4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2b0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2bc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2c8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2d4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2e0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2ec",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed2f8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed304",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed310",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed31c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed328",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed334",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed340",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed34c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed358",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed364",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed370",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed37c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed388",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed394",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3a0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3ac",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3b8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3c4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3d0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3dc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3e8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed3f4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed400",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed40c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed418",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed424",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed430",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed43c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed448",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed454",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed5ec",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed5f4",
+    "kind": "BL",
+    "target": "0x3b8f7ec",
+    "file_offset": "0x3b8b7ec",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Core.dll!Unity.Services.Core.UnityServices.InitializeAsync token 0x06000041"
+   },
+   {
+    "site": "0x20ed600",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20ed610",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20ed620",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20ed624",
+    "kind": "BL",
+    "target": "0x20ec990",
+    "file_offset": "0x20e8990",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Assembly-CSharp.dll!LobbyHelloWorld.GetPlayerFromAnonymousLoginAsync token 0x060007b0"
+   },
+   {
+    "site": "0x20ed638",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed650",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed668",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed67c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed698",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed6b4",
+    "kind": "BL",
+    "target": "0x3bba680",
+    "file_offset": "0x3bb6680",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.PlayerDataObject..ctor token 0x06000205"
+   },
+   {
+    "site": "0x20ed6dc",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed6ec",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed700",
+    "kind": "BL",
+    "target": "0x2cefee8",
+    "file_offset": "0x2cebee8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed710",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed730",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ed77c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed7a0",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed7c0",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ed800",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed824",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed844",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ed884",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed8a8",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed8c0",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ed900",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed924",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed944",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ed984",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed9b0",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed9c4",
+    "kind": "BL",
+    "target": "0x2cefee8",
+    "file_offset": "0x2cebee8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed9d4",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed9e8",
+    "kind": "BL",
+    "target": "0x3bbb0f8",
+    "file_offset": "0x3bb70f8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryOrder..ctor token 0x0600021c"
+   },
+   {
+    "site": "0x20eda34",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eda58",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eda6c",
+    "kind": "BL",
+    "target": "0x3bbb0f8",
+    "file_offset": "0x3bb70f8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryOrder..ctor token 0x0600021c"
+   },
+   {
+    "site": "0x20edaac",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edad0",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edae4",
+    "kind": "BL",
+    "target": "0x3bbb0f8",
+    "file_offset": "0x3bb70f8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryOrder..ctor token 0x0600021c"
+   },
+   {
+    "site": "0x20edb24",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edb58",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edb60",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20edb74",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edb80",
+    "kind": "BL",
+    "target": "0x3baaf20",
+    "file_offset": "0x3ba6f20",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.QueryLobbiesOptions..ctor token 0x060000f9"
+   },
+   {
+    "site": "0x20edb9c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edbac",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edbf4",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc6c",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc80",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc98",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edcb0",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edccc",
+    "kind": "BL",
+    "target": "0x2500f28",
+    "file_offset": "0x24fcf28",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edce8",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edcf4",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20edd0c",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20edd28",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edd34",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20edd48",
+    "kind": "BL",
+    "target": "0x3cc6028",
+    "file_offset": "0x3cc2028",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Random.Range token 0x0600068d"
+   },
+   {
+    "site": "0x20edd60",
+    "kind": "BL",
+    "target": "0x2cf044c",
+    "file_offset": "0x2cec44c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edd7c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edd84",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20edda0",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eddac",
+    "kind": "BL",
+    "target": "0x3baa2a4",
+    "file_offset": "0x3ba62a4",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.JoinLobbyByIdOptions..ctor token 0x06000081"
+   },
+   {
+    "site": "0x20eddc0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede08",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee134",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee148",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee160",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee178",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee190",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee1a4",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee1cc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee1f0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee214",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee238",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee25c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee268",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ee284",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee290",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ee484",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee490",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20ee4a8",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20ee4c4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee4d0",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ee4ec",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee508",
+    "kind": "BL",
+    "target": "0x3bba680",
+    "file_offset": "0x3bb6680",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.PlayerDataObject..ctor token 0x06000205"
+   },
+   {
+    "site": "0x20ee530",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee544",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee560",
+    "kind": "BL",
+    "target": "0x3bba680",
+    "file_offset": "0x3bb6680",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.PlayerDataObject..ctor token 0x06000205"
+   },
+   {
+    "site": "0x20ee580",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee594",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee5b0",
+    "kind": "BL",
+    "target": "0x3bba680",
+    "file_offset": "0x3bb6680",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.PlayerDataObject..ctor token 0x06000205"
+   },
+   {
+    "site": "0x20ee5d0",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee5e8",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee5f0",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20ee61c",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee628",
+    "kind": "BL",
+    "target": "0x3bab000",
+    "file_offset": "0x3ba7000",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.UpdatePlayerOptions..ctor token 0x06000114"
+   },
+   {
+    "site": "0x20ee644",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee68c",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee6b8",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee6cc",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee6e4",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee700",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee718",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee72c",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee754",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee778",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee79c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee7c0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee7e4",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee7f0",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ee80c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee818",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ee834",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee840",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20ee858",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20ee860",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ee878",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee880",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20ee8d8",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee950",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee964",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee97c",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee994",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee9ac",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee9c8",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee9d4",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20ee9ec",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20eea08",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eea14",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20eea38",
+    "kind": "BL",
+    "target": "0x31defa0",
+    "file_offset": "0x31dafa0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Equals token 0x0600022f"
+   },
+   {
+    "site": "0x20eea58",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eea78",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20eeaa0",
+    "kind": "BL",
+    "target": "0x28f9d50",
+    "file_offset": "0x28f5d50",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeab4",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eead4",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20eeafc",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeb10",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeb30",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20eeb50",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeb64",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeb84",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20eeba4",
+    "kind": "BL",
+    "target": "0x28f9d64",
+    "file_offset": "0x28f5d64",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eebbc",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eebc4",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20eebe4",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eebf0",
+    "kind": "BL",
+    "target": "0x3baafc8",
+    "file_offset": "0x3ba6fc8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.UpdateLobbyOptions..ctor token 0x0600010d"
+   },
+   {
+    "site": "0x20eec0c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eec54",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef6c",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef80",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef98",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eefb0",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eefc8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eefdc",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef004",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef028",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef04c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef070",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef094",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef0a0",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ef0bc",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef0c8",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef0e4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef0f0",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20ef108",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20ef110",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef128",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef134",
+    "kind": "BL",
+    "target": "0x33d5628",
+    "file_offset": "0x33d1628",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.Delay token 0x06001453"
+   },
+   {
+    "site": "0x20ef140",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20ef150",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20ef160",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20ef178",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef180",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20ef1dc",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef254",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef260",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20ef270",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20ef280",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20ef294",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef2bc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef2e4",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef308",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef32c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef350",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef35c",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ef378",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef384",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef3a0",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef3ac",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20ef3c4",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20ef3cc",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef3e4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef3ec",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20ef444",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef4bc",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef4c8",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20ef4d8",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20ef4e8",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20ef4fc",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef524",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef550",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef574",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef598",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef5bc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef5c8",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ef5e4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef5f0",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef600",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef8c4",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef8d8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef8f4",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef91c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef940",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef964",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef988",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef9ac",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef9b8",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ef9d4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef9e0",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef9fc",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efa08",
+    "kind": "BL",
+    "target": "0x33e1ed8",
+    "file_offset": "0x33dded8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Newtonsoft.Json.dll!Newtonsoft.Json.JsonConvert.SerializeObject token 0x0600005e"
+   },
+   {
+    "site": "0x20efa20",
+    "kind": "BL",
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x0600023d"
+   },
+   {
+    "site": "0x20efa28",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20efa40",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efa48",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20efaac",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efb58",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efb64",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20efb74",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20efb84",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20efb98",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efbc0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efbe8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efc0c",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efc30",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efc54",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efc60",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20efc7c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efc88",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20efca4",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efcbc",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efcc8",
+    "kind": "BL",
+    "target": "0x32849c0",
+    "file_offset": "0x32809c0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetResult token 0x06002108"
+   },
+   {
+    "site": "0x20efe00",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe04",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe08",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe0c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe10",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe14",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe18",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe1c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe20",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe24",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe28",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe2c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe30",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe34",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe38",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe3c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe40",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe44",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe48",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe4c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe50",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe54",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe58",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe5c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe60",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe64",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe68",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe6c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe70",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe74",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe78",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe7c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe80",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe84",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe88",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe8c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe90",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe94",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe98",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efe9c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efea0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efea4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efea8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efeac",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efeb0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efeb4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efeb8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efebc",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efec0",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efec4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efec8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efecc",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efed0",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efed4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efed8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efedc",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efee0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efee4",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efee8",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efeec",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efef0",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efef4",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efef8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efefc",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff00",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff04",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff08",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff0c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff10",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff14",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff18",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff1c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff20",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff24",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff28",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff2c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff30",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff34",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff38",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff3c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff40",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff44",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff48",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff4c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff50",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff54",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff58",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff5c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff60",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff64",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff68",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff6c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff70",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff74",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff78",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff7c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff80",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff84",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff88",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff8c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff90",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff94",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff98",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eff9c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effa0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effa4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effa8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effac",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effb0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effb4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effb8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effbc",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20effc0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0578",
+    "kind": "BL",
+    "target": "0x3f939e0",
+    "file_offset": "0x3f8f9e0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0588",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0594",
+    "kind": "BL",
+    "target": "0x1b88dac",
+    "file_offset": "0x1b84dac",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f05b4",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f05cc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f05d8",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f05e4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f05f4",
+    "kind": "BL",
+    "target": "0x3284a64",
+    "file_offset": "0x3280a64",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.AsyncTaskMethodBuilder.SetException token 0x06002109"
+   },
+   {
+    "site": "0x20f0600",
+    "kind": "BL",
+    "target": "0x3f93aa0",
+    "file_offset": "0x3f8faa0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0618",
+    "kind": "BL",
+    "target": "0x3f93ab0",
+    "file_offset": "0x3f8fab0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0620",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f062c",
+    "kind": "BL",
+    "target": "0x1c4d150",
+    "file_offset": "0x1c49150",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20f0630",
+    "kind": "BL",
+    "target": "0x1914dc0",
+    "file_offset": "0x1910dc0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdfc",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdf8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdf4",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdf0",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdec",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efde8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efde4",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efde0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efce8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd00",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd1c",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdcc",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdd0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdd4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdd8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efddc",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdc8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdc4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdc0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdbc",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdb8",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdb4",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdb0",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efdac",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efda8",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efda4",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efda0",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efac8",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efadc",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20efd3c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd40",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd44",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd48",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd4c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd50",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd54",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd58",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd5c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd60",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd64",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd68",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd6c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd70",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd74",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd78",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd7c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd80",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd84",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd88",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd8c",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd90",
+    "kind": "BL",
+    "target": "0x1b88988",
+    "file_offset": "0x1b84988",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd94",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd98",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efd9c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef638",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef64c",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20ef664",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef66c",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20ef680",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef68c",
+    "kind": "BL",
+    "target": "0x3baaf50",
+    "file_offset": "0x3ba6f50",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.QuickJoinLobbyOptions..ctor token 0x060000fe"
+   },
+   {
+    "site": "0x20ef6a0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef6b0",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef6c4",
+    "kind": "BL",
+    "target": "0x2cefee8",
+    "file_offset": "0x2cebee8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef6d4",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef6f4",
+    "kind": "BL",
+    "target": "0x3bbada0",
+    "file_offset": "0x3bb6da0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.QueryFilter..ctor token 0x06000216"
+   },
+   {
+    "site": "0x20ef740",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef7c0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef808",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef880",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef894",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef8ac",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efafc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efb14",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20efb30",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef7b0",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef760",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef778",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef794",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef464",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef47c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef498",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef1fc",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef214",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef230",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef828",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef840",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ef85c",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eecc4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeccc",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20eed30",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eedac",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eedb8",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "file_offset": "0x33c7f2c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Threading.Tasks.Task.GetAwaiter token 0x06001422"
+   },
+   {
+    "site": "0x20eedc8",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "file_offset": "0x327fb04",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.get_IsCompleted token 0x060020df"
+   },
+   {
+    "site": "0x20eedd8",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "file_offset": "0x327fbd0",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Runtime.CompilerServices.TaskAwaiter.GetResult token 0x060020e1"
+   },
+   {
+    "site": "0x20eedec",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eee14",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eee40",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eee64",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eee88",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeeac",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeeb8",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20eeed4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeee0",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20eeef0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef10",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef28",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eef44",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eec74",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eec8c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eeca8",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee8f8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee910",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee92c",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee2b0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee2c8",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee2e4",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede1c",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede30",
+    "kind": "BL",
+    "target": "0x28f8fa8",
+    "file_offset": "0x28f4fa8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede40",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede60",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20ede88",
+    "kind": "BL",
+    "target": "0x28f9d50",
+    "file_offset": "0x28f5d50",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ede90",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edeb0",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20edecc",
+    "kind": "BL",
+    "target": "0x28f9d50",
+    "file_offset": "0x28f5d50",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ededc",
+    "kind": "BL",
+    "target": "0x3cc6028",
+    "file_offset": "0x3cc2028",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Random.Range token 0x0600068d"
+   },
+   {
+    "site": "0x20edeec",
+    "kind": "BL",
+    "target": "0x3354594",
+    "file_offset": "0x3350594",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Int32.ToString token 0x060007d2"
+   },
+   {
+    "site": "0x20edef8",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edf10",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20edf2c",
+    "kind": "BL",
+    "target": "0x28f9d50",
+    "file_offset": "0x28f5d50",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edf3c",
+    "kind": "BL",
+    "target": "0x3cc6028",
+    "file_offset": "0x3cc2028",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Random.Range token 0x0600068d"
+   },
+   {
+    "site": "0x20edf4c",
+    "kind": "BL",
+    "target": "0x3354594",
+    "file_offset": "0x3350594",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.Int32.ToString token 0x060007d2"
+   },
+   {
+    "site": "0x20edf58",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edf70",
+    "kind": "BL",
+    "target": "0x3bb0e18",
+    "file_offset": "0x3bace18",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.Models.DataObject..ctor token 0x060001b0"
+   },
+   {
+    "site": "0x20edf8c",
+    "kind": "BL",
+    "target": "0x28f9d50",
+    "file_offset": "0x28f5d50",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edfa4",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edfac",
+    "kind": "BL",
+    "target": "0x3baa44c",
+    "file_offset": "0x3ba644c",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.LobbyService.get_Instance token 0x06000085"
+   },
+   {
+    "site": "0x20edfcc",
+    "kind": "BL",
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edfd8",
+    "kind": "BL",
+    "target": "0x3ba9ff8",
+    "file_offset": "0x3ba5ff8",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "Unity.Services.Lobbies.dll!Unity.Services.Lobbies.CreateLobbyOptions..ctor token 0x0600005f"
+   },
+   {
+    "site": "0x20edfec",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee008",
+    "kind": "BL",
+    "target": "0x2e58b9c",
+    "file_offset": "0x2e54b9c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee020",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee068",
+    "kind": "BL",
+    "target": "0x1b7ba44",
+    "file_offset": "0x1b77a44",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee30c",
+    "kind": "BLR",
+    "target": null,
+    "file_offset": null,
+    "file_offset_source": "blr_indirect_no_target",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee320",
+    "kind": "BL",
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee338",
+    "kind": "BL",
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee350",
+    "kind": "BL",
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee368",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee37c",
+    "kind": "BL",
+    "target": "0x1b887cc",
+    "file_offset": "0x1b847cc",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee3a4",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee3c8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee3ec",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee410",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee434",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee440",
+    "kind": "BL",
+    "target": "0x31e0104",
+    "file_offset": "0x31dc104",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "mscorlib.dll!System.String.Concat token 0x06000240"
+   },
+   {
+    "site": "0x20ee45c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee468",
+    "kind": "BL",
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "file_offset_source": "metadata_pinned_verbatim",
+    "metadata_target": "UnityEngine.CoreModule.dll!UnityEngine.Debug.Log token 0x060001cb"
+   },
+   {
+    "site": "0x20eed50",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eed68",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eed84",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee088",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee0a0",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee0bc",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edb40",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edac8",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20eda50",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed9a0",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed91c",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed8a0",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed81c",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ed798",
+    "kind": "BL",
+    "target": "0x2cf071c",
+    "file_offset": "0x2cec71c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc14",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc2c",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20edc48",
+    "kind": "BL",
+    "target": "0x24cffe0",
+    "file_offset": "0x24cbfe0",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee0d8",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee0f0",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x20ee10c",
+    "kind": "BL",
+    "target": "0x24d0dec",
+    "file_offset": "0x24ccdec",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   }
+  ]
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/LobbyHelloWorld.cs",
+  "sha256": "b2d245fa794e69800cb3280035180a019779e388234456b7c1871ff1ef877f20",
+  "bytes": 2701,
+  "lines": 88,
+  "class_declaration": "public class LobbyHelloWorld : MonoBehaviour",
+  "class_line": 3,
+  "namespace": "global namespace (no PWC namespace)",
+  "machine_declaration": "private struct <ExecuteLobbyDemoAsync>d__6 : IAsyncStateMachine",
+  "machine_lines": "19-36",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x0"
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder",
+    "offset": "0x8"
+   },
+   {
+    "name": "<>4__this",
+    "type": "LobbyHelloWorld",
+    "offset": "0x20"
+   },
+   {
+    "name": "<loggedInPlayer>5__2",
+    "type": "Player (Unity.Services.Lobbies, SDK type)",
+    "offset": "0x28"
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter",
+    "offset": "0x30"
+   },
+   {
+    "name": "<>u__2",
+    "type": "TaskAwaiter<Player>",
+    "offset": "0x38"
+   },
+   {
+    "name": "<>u__3",
+    "type": "TaskAwaiter<QueryResponse>",
+    "offset": "0x40"
+   },
+   {
+    "name": "<>u__4",
+    "type": "TaskAwaiter<Lobby>",
+    "offset": "0x48"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 33,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 36,
+    "name": "SetStateMachine(IAsyncStateMachine stateMachine) [DebuggerHidden]"
+   }
+  ],
+  "owner_fields": [
+   {
+    "name": "newLobbyName",
+    "type": "string",
+    "offset": "0x20"
+   },
+   {
+    "name": "maxPlayers",
+    "type": "int",
+    "offset": "0x28"
+   },
+   {
+    "name": "isPrivate",
+    "type": "bool",
+    "offset": "0x2C"
+   },
+   {
+    "name": "currentLobby",
+    "type": "Lobby (Unity.Services.Lobbies, SDK type)",
+    "offset": "0x30"
+   }
+  ],
+  "start_functions": [
+   {
+    "line": "76-77",
+    "name": "CleanupDemoLobbyAsync() - private Task, [AsyncStateMachine(typeof(<CleanupDemoLobbyAsync>d__5)) ]"
+   },
+   {
+    "line": "79-80",
+    "name": "ExecuteLobbyDemoAsync() - private Task, [AsyncStateMachine(typeof(<ExecuteLobbyDemoAsync>d__6))]"
+   },
+   {
+    "line": "82-83",
+    "name": "GetPlayerFromAnonymousLoginAsync() - private static Task<Player>, [AsyncStateMachine(typeof(<GetPlayerFromAnonymousLoginAsync>d__7))]"
+   },
+   {
+    "line": "85-86",
+    "name": "Start() - private void, [AsyncStateMachine(typeof(<Start>d__4))]"
+   }
+  ],
+  "start_function_note": "The start function alone does NOT certify the coroutine. Start() is a Unity MonoBehaviour lifecycle method; its body is empty in Cpp2IL output and no StartCoroutine call exists anywhere in the file (async methods, not coroutines). No caller in game code is visible in this file. No entry claim beyond the attribute and the method shape is made.",
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "Field offsets in this file ARE recovered (0x0-0x48 for this machine)."
+  ],
+  "what_it_does_not_show": "No MoveNext behavior, no state values, no yield order, no completion/error/cancel behavior, no evidence that any game code calls this demo machine."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET for lifecycle certification - and not claimed. This record is an exclusion review only: it reviews the recorded exclusion against measured bytes and the owner .cs, and records the bounded hidden-dependency proof in scope_exclusion_reviewed. No lifecycle contract is fabricated. Documented acceptance for this child is EXCLUSION REVIEW ONLY.",
+  "documented_acceptance": "exclusion review only (recorded exclusion + bounded hidden-dependency proof + unknowns)"
+ },
+ "divergences": [
+  {
+   "id": "D1",
+   "spec_claim": "external_inputs_missing: out/recon/il2cpp/libil2cpp.so status '404 on main (not versioned; user PC/Drive only)'.",
+   "finding": "OUTDATED (same as child 020000dc). libil2cpp.so IS on main at il2cpp_in/libil2cpp.so (commit d59ef7f3, SHA b63661fa..., verified in child 020000dc: ELF magic, program headers, MoveNext bytes byte-identical to census.bin). The old path still returns 404. The spec's SHA matches the in-repo file.",
+   "impact": "Read-only use of the in-repo .so was possible and WAS used in this run (target prologues)."
+  },
+  {
+   "id": "D2",
+   "spec_claim": "Census file bytes 13776 (spec evidence.flow_census.bytes).",
+   "finding": "The spec 'bytes' value is the INSPECTION byte count (inspection.bytes 13776), not the census JSON file size: the downloaded census JSON is 666,228 bytes (SHA matches the spec exactly). No contradiction; recorded so the reviewer does not misread the spec field."
+  },
+  {
+   "id": "D3",
+   "spec_claim": "Census reachable set 3006 instructions, unknown_control 0.",
+   "finding": "Independent capstone disassembly finds 3444 instructions in the window: 3006 match the census reachable set, but 438 do not - including the 80-instruction switch jump-table case code at 0x20ed498-0x20ed5d4, which IS the target of the reachable indirect branch 'br x9' at 0x20ed494 (jump table computed from .rodata offsets at 0xb55000+0xad8). The census reachability analysis did not follow the indirect branch, so the switch cases are missing from the reachable set even though the dispatch itself is reachable. The other two unreachable blocks (0x20effc8-0x20f03e0, 0x20f03f0-0x20f0568) are exception/finally stubs. Recorded as U4; the verdict does not depend on the missing cases (they branch back into the measured main body)."
+  }
+ ],
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census calls: 519 sites without metadata_targets; 13 distinct unnamed managed targets probed read-only in il2cpp_in/libil2cpp.so (128 bytes each, probe_*.bin): 0x2cf071c, 0x2fdf860, 0x2fc1134, 0x2fc1164, 0x24cffe0, 0x28f9d64, 0x24d0dec, 0x28f9d50, 0x2cefee8, 0x2500f28, 0x2cf044c, 0x28f8fa8, 0x2e58b9c. All decode as real code (32/32 instructions each). Prologue shapes: generic-context loads ([x3,#0x38]/[x3,#0x20]), generic-sharing stubs distinguished by a type index (w3 #1 vs #2) dispatching to one shared implementation (0x28fa7e8 / 0x28f8ff0), wrappers adjacent to named TaskAwaiter.GetResult/GetAwaiter addresses (0x2fc1164 calls 0x3283bd8, next to GetResult 0x3283bd0; 0x2fc1134 branches to 0x33cbc60, next to Task.GetAwaiter 0x33cbf2c). Batch-01 contract 020008ca lists 0x2cf071c as 'sem identidade'.",
+   "unknown": "Identities and namespaces of the 13 unnamed managed targets - whether they are the generic TaskAwaiter<T>/AsyncTaskMethodBuilder<T> instantiations matching this machine's awaiter fields (TaskAwaiter<Player>/TaskAwaiter<QueryResponse>/TaskAwaiter<Lobby>), Unity Services async wrappers, or something else - and what each returns.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...), both 404 on main, user PC/Drive only."
+  },
+  {
+   "id": "U2",
+   "evidence": "Census calls: BL sites in the exception tail target PLT stubs 0x3f939e0, 0x3f939f0, 0x3f93aa0, 0x3f93ab0 (same stubs as child 020000dc, characterized there: adrp x16, #0x422f000; ldr x17, [x16, #off]; br x17; GOT page not covered by any PT_LOAD in the in-repo .so).",
+   "unknown": "Ultimate import targets of the 4 PLT stubs (which external functions the exception tail calls).",
+   "what_would_resolve_it": "A loaded image with resolved GOT, or the import table mapping GOT slots 0x422fa08/0x422fa10/0x422fa68/0x422fa70 to import names; not available from the file alone."
+  },
+  {
+   "id": "U3",
+   "evidence": "Census calls: BL targets 0x1c4d150 and 0x1914dc0 (1 site each), no metadata_targets. Both characterized in child 020000dc: 0x1c4d150 is a real managed function (paciasp, 0x480 frame) corroborated as shared landing-pad infrastructure in batch-01 contracts; 0x1914dc0 does not decode as code in the pinned .so (0 AArch64 instructions in 128 bytes, re-fetch identical).",
+   "unknown": "Identity of 0x1c4d150, and what the BL to 0x1914dc0 targets (census target mis-decode, non-code prefix of the RX segment, or unmapped target).",
+   "what_would_resolve_it": "metadata_methods.jsonl + global-metadata.dat (both 404 on main) and the census producer's target derivation for the 0x1914dc0 site."
+  },
+  {
+   "id": "U4",
+   "evidence": "Capstone disassembly vs census reachable set: 438 instructions in the window are NOT in the census reachable set (census unknown_control: 0). The 80-instruction block 0x20ed498-0x20ed5d4 is the switch jump-table case code reached by the reachable indirect branch 'br x9' at 0x20ed494; blocks 0x20effc8-0x20f03e0 (263 instr, mostly b stubs to 0x20f03e4/0x20f0564) and 0x20f03f0-0x20f0568 (95 instr, landing-pad code with 16 BLs) are exception/finally stubs.",
+   "unknown": "Why the census reachability analysis omits the switch case table and the landing-pad blocks, and what the 263-stub block dispatches (its b targets 0x20f03e4/0x20f0564 are inside the unreachable region).",
+   "what_would_resolve_it": "The census producer's reachability rule for indirect branches (br x9) and for the landing-pad blocks."
+  },
+  {
+   "id": "U5",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; all four are state pending in the queue (verified in child 020000dc). No T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is bounded to this child's bytes and owner .cs; whatever T022-T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U6",
+   "evidence": "No MoveNext lifecycle behavior is certified by this record: the census is bounded_flow_only with complete_body_proven false, exception edges not recovered, and the parent acceptance (states/yields/completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects, temporal boundaries) is not addressed. The .cs shows only empty method stubs. The switch dispatch (U4) shows state-indexed branching exists, but no state values are mapped.",
+   "unknown": "All lifecycle behavior: entry state, state values and their mapping through the jump table, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects of this machine.",
+   "what_would_resolve_it": "A full lifecycle contract (out of scope for an exclusion verdict); would require the complete MoveNext body (including the switch cases in U4) plus sibling windows and T024/T025."
+  },
+  {
+   "id": "U7",
+   "evidence": "ExecuteLobbyDemoAsync() carries [AsyncStateMachine(typeof(<ExecuteLobbyDemoAsync>d__6))] in Cpp2IL (lines 79-80), but its body is empty, no factory/ctor/wrapper bytes exist locally, and no StartCoroutine call exists anywhere in LobbyHelloWorld.cs (async methods, not coroutines). The demo chain Start -> ExecuteLobbyDemoAsync -> GetPlayerFromAnonymousLoginAsync is visible only as attributes and names, plus the named BL to GetPlayerFromAnonymousLoginAsync (0x20ec990) at site 0x20ed624.",
+   "unknown": "Entry/factory/ctor - how the async state machine is created, what initial state it starts in, and whether anything besides the Unity engine Start() lifecycle ever drives it. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Factory/ctor windows plus the Unity scheduler contract for Start(); out of scope for this static exclusion review."
+  },
+  {
+   "id": "U8",
+   "evidence": "The owner class LobbyHelloWorld is in the global namespace (no PWC namespace) with demo-named methods; the queue scope reason names the QA/automation/lobby exclusion. No caller of ExecuteLobbyDemoAsync is visible in the owner file besides Start() (Unity lifecycle).",
+   "unknown": "Lobby/demo boundary - whether anything in the game besides the Unity engine lifecycle and the demo's own chain runs this machine, and what happens on scene unload/host destruction. No claim is made that it is a running Unity coroutine (it is async, not a coroutine).",
+   "what_would_resolve_it": "Call-site resolution for ExecuteLobbyDemoAsync across Assembly-CSharp plus runtime observation; out of scope for this static child."
+  },
+  {
+   "id": "U9",
+   "evidence": "Parent T026 scope: 449 children, 458 events, 1147 closure candidates (inventory context).",
+   "unknown": "Global async/event/coroutine coverage - this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts/contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/020000dd.json (local copy batch-20/020000dd/census.json)",
+   "sha256": "5f7502a9716f7993e57dc2de0064dd8ec99627ea4bd9ef4358a65103e35a9614",
+   "bytes": 666228,
+   "note": "Census record: status bounded_flow_only, 3006 reachable instructions, 627 calls, inspection window 0x20ed064-0x20f0634, 13776 bytes. SHA matches the spec exactly; spec 'bytes' 13776 is the inspection byte count (see D2)."
+  },
+  {
+   "file": "out/recon/t026-flow-census/020000dd.bin (local copy batch-20/020000dd/census.bin)",
+   "sha256": "8483b2bd39b7373a15e5c494ae8c09d133bdda8911db0a09c8c7bbdb0ac7fb88",
+   "bytes": 13776,
+   "note": "Matches inspection.sha256. Independently re-disassembled with capstone 5.0.7: 3444 instructions; all 627 census call sites confirmed with identical targets; jump-table dispatch (br x9 at 0x20ed494) and 3 unreachable blocks measured."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/LobbyHelloWorld.cs (local copy batch-20/020000dd/owner.cs)",
+   "sha256": "b2d245fa794e69800cb3280035180a019779e388234456b7c1871ff1ef877f20",
+   "bytes": 2701,
+   "note": "88 lines; same file as child 020000dc (shared owner). Machine <ExecuteLobbyDemoAsync>d__6 lines 19-36; start functions lines 76-86. All method bodies empty in Cpp2IL output."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Queue rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, attempts [], lease null, review null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run (verified in child 020000dc)."
+  },
+  {
+   "file": "batch-20-24/specs_batch-20.json (child 2 of 5 in this worker's assignment)",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing (3 il2cpp files), batch 20. Spec libil2cpp.so '404 on main' claim is OUTDATED (see D1)."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so (in-repo .so, read-only range probes)",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "note": "74,680,624 bytes, commit d59ef7f3. Used read-only: prologues of the 13 unnamed managed targets (probe_*.bin, 128 bytes each, all decode as real code). Segment deltas and PLT/GOT findings established in child 020000dc."
+  },
+  {
+   "file": "inputs/t026_flow_census.json (global census, local workspace copy)",
+   "note": "Record for 0x020000dd agrees with the per-slot census file (same SHA, 13776 bytes, 3006 instructions, bounded_flow_only, capped false) - same cross-check pattern as child 020000dc."
+  },
+  {
+   "file": "pilot-results/020013cf/result.json + notes.md + claim.json",
+   "note": "FORMAT MODEL ONLY: unknowns / provenance / review_gate / external_inputs_absent structure. No content copied; this child has real MoveNext bytes, unlike the pilot null slot."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at THIS path - confirmed in child 020000dc; SUPERSEDED: the same file (same SHA) is versioned at il2cpp_in/libil2cpp.so and WAS used read-only in this run (see D1)."
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; local copy exists in workspace inputs/ but was NOT depended on (grep in child 020000dc finds no mention of LobbyHelloWorld or this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a worker verdict awaiting independent review; it does not close the child by itself.",
+  "note": "The queue record for this child has attempts=[], review=null. The reviewer should weigh in particular the bounded-proof wording in scope_exclusion_reviewed and unknowns U1-U4 (unnamed generic-wrapper targets, PLT stubs, non-decoding target, and the switch case table missing from the census reachable set)."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review record; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-20-child-2-of-5"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "transitions": null
+}

@@ -1,0 +1,373 @@
+{
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "tasks_json_bytes": 4567858,
+  "counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "pr_204": "still open, not merged (verified by GitHub MCP pull_request_read 2026-12-12 ~18:00 -03: state open, merged false, mergeable_state clean, head c8d3bf69, base main 5b583264). Base unchanged from the adjudication base."
+ },
+ "date": "2026-12-12",
+ "method": "Independent re-measurement: tasks.json rev 2210 re-verified (SHA c1c36dfa...); PR #204 state re-confirmed via GitHub MCP (open, not merged); all 60 evidence files (census.json/census.bin/owner.cs x 20) re-fetched from main via raw.githubusercontent.com one at a time with pauses and verified byte-identical to the local worker files (zero 429s, zero fetch failures); independent AArch64 disassembly of every .bin with capstone 5.0.7 (system tool, not repo code) and full comparison against census reachable_addresses/calls/edges, result.json calls[]/transitions/evidence_sites and owner.cs line citations; strict taken-edge counting (RET named separately, never counted as taken); file_offset == vaddr - 0x4000 verified against every census metadata_targets entry of each child's own census (and against the read-only libil2cpp.so bytes, which are byte-identical to each .bin at the correct file_offset); one-level-deep disassembly of 22 key unnamed targets from the SHA-verified local libil2cpp.so (b63661fa..., 74,680,624 bytes, read-only, never executed) plus a bounded CFG walk of 8 of them; first-instruction claims at BL-target file_offsets decoded from the .so; all hex addresses in every result.json swept against the linear disassembly; all 45 worker probe files re-verified against the .so slices; queue records verified against the fresh tasks.json; spec records verified against batch-20-24/specs_batch-20.json. The fixed bounded/directionality standard (adjudication_verdict_standard.md section 4, P1-P6) was applied as written, but every verdict below is this review's own measurement - including the two disagreements with the adjudication (020013a1 rises, 020000df/0200139c/0200139e fall to reject). No GitHub write, no clone, no repo code executed, no queue or contract modified, ~/workspace/avtrwolrdcraft not touched. Review scripts: review/fetch_batch20.py, review/mech_batch20.py, review/mech2_batch20.py, review/targets_batch20.py, review/cfgwalk_batch20.py, review/check3_batch20.py; mechanical outputs: review_batch-20_mechanical.json, review_batch-20_mechanical2.json, review_batch-20_targets.json, review_batch-20_cfgwalk.json, _fresh20/fetch_log.json.",
+ "review": "independent-review-batch-20",
+ "reviewer": "independent-review-batch-20",
+ "shared_checks": [
+  "SHAs recomputed and verified against main@5b583264 via raw.githubusercontent.com: 60/60 evidence files match the local worker files byte-for-byte; tasks.json rev 2210 SHA c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd, 4,567,858 bytes; all 20 children pending in the queue (dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null). PR #204 still open, not merged - base unchanged from the adjudication base.",
+  "libil2cpp.so local copy verified read-only: 74,680,624 bytes, SHA-256 b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728; never executed. The .so bytes at each child's correct file_offset (vaddr - 0x4000) are byte-identical to that child's .bin (20/20).",
+  "Taken edges counted STRICTLY in all 20 children (RET named separately, never counted as taken). Census taken counts match the linear disassembly exactly for the 13 complete-coverage children; the 7 incomplete-coverage children (020000dc, 020000dd, 020000de, 020000df, 02001388, 0200139f, 020013a0) have exactly the disclosed linear-only extra taken targets, all inside the disclosed regions.",
+  "file_offset delta 0x4000 holds for every child that derives it from its own census metadata_targets (17 children with targets; 3 children with 0 targets - 02001388, 0200139f, 020013a0 - correctly flag the batch delta, values consistent). THREE worker records state a different value in methods.move.file_offset (020000df 0x20e8ce8/delta 0x8000, 0200139c 0x21ef364/delta 0x3000, 0200139e 0x21e3f8/garbled) while their own derivation text and their own census metadata_targets say 0x4000 - these are the three rejects.",
+  "All 20 result.json files have semantic_completion=false and review_gate NOT YET DONE; all 20 claim.json files have github_modified=false, queue_modified=false; nothing is marked done; the T024/T025 dependency unknowns are present in all 20; all 20 record the parent acceptance gate as not met.",
+  "Hex sweep: every in-window address cited in any result.json is a real linear instruction (0 non-instruction addresses across all 20). Probe files: 45/45 match the .so slices at target-0x4000 byte-for-byte (including 0x1914dc0, which decodes 0 valid AArch64 instructions in 128 bytes).",
+  "RGCTX BLR judgment (applies to 020000dc 2 sites, 020000dd 11 sites, 020000de 5 sites): the uniform pattern (ldr w9,[x10]; add w9,#N; add x8,x8,w9,sxtw #4; add x0,x8,#0x138; ldp x8,xN,[x0]; blr x8) is the IL2CPP generic-instantiation dispatch - the pointer comes from a fixed table slot indexed by a compile-time constant, not from the caller and not from a vtable slot on a runtime-typed object. It is judged NOT a P3 failure (P3 bars targets 'supplied by the caller'); the concrete target names remain unidentified and are recorded as blr_indirect_no_target in calls[], but are not duplicated in the workers' unknowns[] lists - a minor documentation gap, noted, not a reject. Contrast 020013a0's BLR x9 (caller-supplied onFinish delegate) and 02001388's 7 vtable BLRs, which do fail P3.",
+  "Spec staleness (noted by the workers themselves in every record): specs_batch-20.json lists libil2cpp.so as '404 on main'; it is on main since commit d59ef7f3 at il2cpp_in/libil2cpp.so. global-metadata.dat and metadata_methods.jsonl remain outside the repo."
+ ],
+ "divergences_workers_missed": [
+  "020000df / 0200139c / 0200139e: methods.move.file_offset is wrong in each record (0x20e8ce8 delta 0x8000, 0x21ef364 delta 0x3000, 0x21e3f8 garbled) while the record's own derivation text and its own census metadata_targets say delta 0x4000; .so byte-identity proves the correct values (0x20ecce8, 0x21ee364, 0x21ee7f8). The adjudication accepted all three, having not re-derived the field. These are the three rejects - narrow fix-ups, 2 files each (result.json + notes.md).",
+  "020013a1: 0x25cb4f8 is a 15-instruction generic-lookup thunk (one BL to runtime 0x1b7b99c, tail to sibling lookup helper 0x25cc110), the same shape as the characterized 0x25cb0d0. The BL/BLR seen in a linear-to-first-RET run belong to the NEXT function at 0x25cb530 (stp x29,x30 prologue), not to 0x25cb4f8's body. This review characterizes it under P2(ii)/P2(iii) and rises 020013a1 to accept - disagreeing with the adjudication's partial.",
+  "020013a3 (+ 02001388/020013a0 inventories): 0x28802a0 is the same delegate-construction template as the characterized 0x2eae6ec (71-instruction walks, identical BL set of six 0x1b88xxx runtime helpers, same BR x3 dispatch, RET at the same relative offset; the 47 differing bytes in 240 are generic-context immediates, not structure). Characterized by shape under P2(ii). It does not change any batch-20 verdict (020013a3 stays partial on 0x25cd578/0x265dfc4; 02001388/020013a0 stay partial on P5/P3), but it is promotable evidence for batch-21 (020013aa/020013ad/020013bc) and for 020013ac, which the adjudication holds partial on 0x25cb4f8 + 0x2eae6ec - both now characterized.",
+  "020000dd: the 16 linear-only BL sites (jump-table case bodies + landing pads) had never been enumerated - this review enumerates them (10 distinct targets) and characterizes all of them by range (PLT 0x3f93xxx, runtime 0x1b88xxx, Unity 0x3ca60f0/0x3ca2944, the latter two disassembled one level down: BLs only to runtime helpers). The worker disclosed the 438 linear-only instructions but not their BL inventory; the adjudication accepted without enumerating them.",
+  "020000dc/020000dd/020000de: 18 RGCTX BLR sites (2/11/5) were inventoried as blr_indirect_no_target but their pattern was never classified by any worker or by the adjudication. This review classifies them (fixed-table generic-instantiation dispatch, bounded per site, not caller-supplied) and judges them not a P3 failure, with the reasoning recorded in the shared checks. Their target identities are not listed in the workers' unknowns[] - minor documentation gap.",
+  "020013a0: the start function takes a caller-supplied delegate - private IEnumerator ClickOnRandomCharacterContactButton(Action<LevelCharacter> onFinish) (owner.cs line 1691) - which is the load-bearing fact behind the P3 failure (BLR x9 at 0x21f3100 invokes it). The worker's U7 mentions the onFinish field; the .cs parameter is the precise ground.",
+  "0200139f/020013a0: two linear-only targets are small stub/wrapper shapes that are characterizable in principle - 0x21f1668 (12 insns, no BLs) and 0x21ef268 (28 insns; BLs to runtime helpers + QA-region 0x21f7dec) - but both children fail P5/P3 independently, so no verdict changes.",
+  "020013a6/020013a7: the worker's '~0x250-byte' claim for 0x25cb120 is verified exactly (first RET at 0x25cb364, 0x244 bytes from entry, frame teardown + ret) and its one-level-down BL set matches the worker's U4 exactly - the partial rests on the measured size-and-work distinction from the 0x25cb0d0/0x25cb4f8 thunks (40/60 bytes, tail branch, single runtime BL), not on a missing disassembly."
+ ],
+ "recommendation": "Accept 10 children (020000dc, 020000dd, 020000de, 02001389, 0200139b, 0200139d, 020013a1, 020013a2, 020013a5, 020013a8) as documented exclusion records (bounded accept, pilot-review sense - the record goes to done as a record of the exclusion, NOT as verification of it for parent T026). Partial 7 children (02001388, 0200139f, 020013a0, 020013a3, 020013a4, 020013a6, 020013a7) - they stay pending on the stated grounds. Reject 3 children (020000df, 0200139c, 0200139e) for the narrow move file_offset errors; after the surgical fix-up (one field + one notes.md line each) and re-review they are accepts - no re-investigation needed. Net vs the adjudication (12 accept / 8 partial): this review has 10 accept / 7 partial / 3 reject - agreeing with both rises (02001389, 020013a2) and with every other adjudicated verdict except 020013a1 (partial -> accept, new measurement) and 020000df/0200139c/0200139e (accept -> reject, file_offset defects the adjudication missed). No child requires a scope re-decision (disposition change) on current evidence: no game->QA edge carrying required logic, no required game logic owned by a machine, no machine-as-only-path to a required callee was found in any of the 20 windows. Nothing in this review authorizes any GitHub write, queue change, or done marking; all 20 records keep semantic_completion=false and the parent T026 acceptance remains NOT MET.",
+ "counts": {
+  "accept": 10,
+  "partial": 7,
+  "reject": 3,
+  "total": 20
+ },
+ "counts_vs_adjudication": {
+  "adjudicated_accept": 12,
+  "adjudicated_partial": 8,
+  "review_accept": 10,
+  "review_partial": 7,
+  "review_reject": 3,
+  "agreements": 16,
+  "disagreements": 4,
+  "disagreement_detail": "020013a1 partial->accept (0x25cb4f8 characterized by this review); 020000df/0200139c/0200139e accept->reject (move file_offset wrong, narrow fix-up; substantively accept-worthy after fix-up)."
+ },
+ "verdicts": [
+  {
+   "child": "020000dc",
+   "machine": "<CleanupDemoLobbyAsync>d__5",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 via raw.githubusercontent.com (one file at a time with pauses; 60/60 match local files, zero 429s): census.json SHA 5e627409... matches spec (1268 bytes); census.bin SHA matches census inspection.sha256; owner.cs (LobbyHelloWorld.cs) matches local file byte-for-byte; tasks.json rev 2210 SHA c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd, 4,567,858 bytes; child pending in queue (dependencies T022/T023/T024/T025).",
+    "PASS: independent capstone 5.0.7 disassembly of the SHA-verified .bin: 317 linear instructions; census reachable 295; the 22 linear-only instructions are all 'b #0x20ecf58' landing-pad stubs (worker U5, verified); census calls 62 == linear calls 62 (60 BL + 2 BLR); taken 37 linear == 37 census (strict; RET 0x20ece74 named separately, never counted as taken); every in-window address cited in result.json (70) is a real instruction; zero non-instruction addresses.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (10/10); methods.move.file_offset 0x20e8b08 == vaddr 0x20ecb08 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin; calls[] file_offsets all delta-0x4000-correct (0 bad).",
+    "PASS: P1 - named callees are Unity.Services.Authentication/Lobbies SDK entry points, mscorlib async/string primitives, UnityEngine.Debug and AsyncTaskMethodBuilder only (7 declaring types, 0 PWC); no named game callee. P2 - unnamed targets all characterized by read-only .so probes, re-verified here: 45 probe files across dc/dd/de/df/1388 match the .so slices at target-0x4000 byte-for-byte (0 mismatches); 0x1914dc0 decodes 0 valid AArch64 instructions in 128 bytes (non-code); 0x1c4d150 is a real managed landing-pad helper; 0x24d0d70 is a generic-context prologue (ldr [x3,#0x38], lazy-init 0x1b886e8); PLT stubs 0x3f93xxx are 16-byte import veneers.",
+    "PASS: P3 - the 2 BLR sites (0x20ecc48, 0x20ecd0c) are the uniform IL2CPP RGCTX generic-instantiation dispatch (ldr w9,[x10]; add w9,#N; add x8,x8,w9,sxtw #4; add x0,x8,#0x138; ldp x8,xN,[x0]; blr x8), verified instruction-by-instruction: the pointer is loaded from a fixed table slot indexed by a compile-time constant, not supplied by the caller and not a vtable slot on a runtime-typed object; the concrete target names remain unidentified (recorded as blr_indirect_no_target in calls[]) but the call class is bounded per site. See review notes for the full P3 reasoning; this is judged NOT a P3 failure (not a caller-supplied delegate, unlike 020013a0/020013cb-class BLRs).",
+    "PASS: P4 - trigger is the Unity engine Start() lifecycle (private void Start(), owner.cs line 85) plus the demo chain Start -> ExecuteLobbyDemoAsync -> GetPlayerFromAnonymousLoginAsync/CleanupDemoLobbyAsync; no StartCoroutine call anywhere in LobbyHelloWorld.cs; no game-code caller. P5 - the measured window is inventoried (295 reachable + 22 disclosed b-stubs, 0 linear-only BL sites). P6 - semantic_completion=false, no lifecycle fabricated, parent acceptance NOT MET and not claimed."
+   ],
+   "reason": "Accept: 62/62 calls inventoried; named callees are SDK/mscorlib/UnityEngine only; every unnamed target probed and re-verified against the .so; the 2 BLRs are bounded RGCTX generic-instantiation dispatches, not caller-supplied delegates; trigger is engine Start() + the demo chain. The record is a documented exclusion review, not verification of the exclusion for parent T026.",
+   "scope_notes": "Bounded accept (pilot-review sense). No scope re-decision needed."
+  },
+  {
+   "child": "020000dd",
+   "machine": "<ExecuteLobbyDemoAsync>d__6",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 5f7502a9... matches spec (13776 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 3444 linear instructions vs census reachable 3006; the 438 linear-only instructions are the switch jump-table case bodies (reached by br x9 at 0x20ed494, verified) plus landing-pad code (worker U4, verified). Census calls 627 (616 BL + 11 BLR); linear calls 643. The 16 linear-only BL sites (10 distinct targets) are enumerated here for the first time: 0x3f939e0/0x3f939f0/0x3f93aa0/0x3f93ab0 (PLT), 0x1b886fc/0x1b88dac/0x1b8885c/0x1b88980 (runtime helpers), 0x3ca60f0/0x3ca2944 (Unity region 0x3caxxxx) - all P2(i) range-characterized; 0x3ca60f0/0x3ca2944 were disassembled one level down in this review (298/141 insns to RET; BLs only to runtime helpers 0x1b7ba44/0x1b886e8/0x1b8885c/0x1b88970/0x1b88980 and 0x33bcff4/0x33bd028). Taken 331 linear vs 303 census (strict; the 28 extra taken targets are all inside the case bodies, in-window); RET 0x20efd38 named separately; every in-window address cited in result.json (641) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (108/108); methods.move.file_offset 0x20e9064 == vaddr 0x20ed064 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - named callees (26 distinct methods) are the demo sibling GetPlayerFromAnonymousLoginAsync, Unity.Services.Core/Lobbies SDKs, Newtonsoft.Json, mscorlib, UnityEngine.Debug/Random; no PWC game callee. P2 - the 13 unnamed managed targets were probed (128 bytes each) and the probe files re-verified against the .so here (45/45 probes match, 0 mismatches); 0x1c4d150/0x1914dc0 as in 020000dc. P3 - the 11 BLR sites are the same uniform RGCTX generic-instantiation dispatch as in 020000dc (verified at all 11 sites: table load +0x138, fixed index, blr x8), bounded per site, not caller-supplied. P4 - trigger is Unity Start() via the demo chain (only measured caller is Start(); owner.cs shows no StartCoroutine). P5 - the window's linear-only region is disclosed and its 16 BL sites are now inventoried and range-characterized (this review); no hidden bodies remain uninventoried. P6 - semantic_completion=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept: 627/627 census calls inventoried plus the 16 linear-only BL sites enumerated and range-characterized here; named callees are demo sibling + SDKs only; the 11 BLRs are bounded RGCTX dispatches. The linear-only jump-table case bodies are the one place the worker's inventory was incomplete, and this review closes it by measurement (all 10 distinct targets characterized).",
+   "scope_notes": "Bounded accept (pilot-review sense). The 438-instruction linear-only region is jump-table case code, not hidden state bodies: its BL inventory is now complete in this review."
+  },
+  {
+   "child": "020000de",
+   "machine": "<GetPlayerFromAnonymousLoginAsync>d__7",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA ffa2658b... matches spec (1488 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 372 linear instructions vs census reachable 355; the 17 linear-only instructions are all 'b #0x20f0bbc' landing-pad stubs (worker U4, verified); census calls 67 == linear calls 67 (62 BL + 5 BLR); taken 41 linear == 41 census (strict; RET 0x20f0ac8 named separately); every in-window address cited in result.json (76) is a real instruction; zero linear-only BL sites.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (13 targets, all 0x4000); methods.move.file_offset 0x20ec69c == vaddr 0x20f069c - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - named callees are AuthenticationService.get_Instance, Lobbies Player .ctor, TaskAwaiter, System.String, UnityEngine.Debug, InvalidOperationException .ctor; no PWC game callee. P2 - unnamed targets probed and re-verified: 0x307bb90/0x307bdc0 are near-identical static-flag twins (probe files match the .so), 0x23fe074 is a generic-context prologue, 0x28f8fa8 is the generic-sharing stub probed in 020000dd, PLT stubs + 0x1c4d150/0x1914dc0 as in 020000dc. P3 - the 5 BLR sites are the uniform RGCTX generic-instantiation dispatch (verified at all 5 sites), bounded per site, not caller-supplied. P4 - trigger is the sibling demo machine's named BL (020000dd site 0x20ed624); no StartCoroutine in the owner file. P5 - window inventoried (355 reachable + 17 disclosed b-stubs, 0 linear-only BL). P6 - semantic_completion=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept: 67/67 calls inventoried; named callees are SDK/mscorlib/UnityEngine only; unnamed targets probed and re-verified; the 5 BLRs are bounded RGCTX dispatches; trigger is the demo sibling.",
+   "scope_notes": "Bounded accept (pilot-review sense)."
+  },
+  {
+   "child": "020000df",
+   "machine": "<Start>d__4",
+   "verdict": "reject",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA b38a2d82... matches spec (824 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 206 linear instructions vs census reachable 187; the 19 linear-only instructions are b-stubs/mov plus exactly 1 extra BL at 0x20f0f84 -> 0x3f939f0 (PLT stub, characterized in 020000dc; worker U4 disclosed it); census calls 41 (41 BL, 0 BLR); taken 22 linear vs 21 census (strict; the +1 is the linear-only block's b #0x20f0f90; RET 0x20f0ea8 named separately); every in-window address cited in result.json (55) is a real instruction.",
+    "FAIL: methods.move.file_offset is WRONG. Recorded 0x20e8ce8 in result.json:173 and notes.md:89, i.e. vaddr 0x20f0ce8 - 0x8000. The child's own census metadata_targets (12 targets, all delta 0x4000) and the worker's own derivation text ('vaddr minus 0x4000') both require 0x20ecce8. Proof from the .so: bytes at the correct file_offset 0x20ecce8 are byte-identical to the .bin; bytes at the recorded 0x20e8ce8 are NOT. The calls[] file_offsets are all correct (0 bad) - only the move field (and its notes.md repetition) is wrong.",
+    "PASS (substance, for the fix-up): P1 - named callees are TaskAwaiter, UnityEngine.Debug/LogException, AsyncVoidMethodBuilder and the demo siblings CleanupDemoLobbyAsync/ExecuteLobbyDemoAsync; no PWC game callee. P2 - unnamed targets probed and re-verified (0x24e0d70 generic-context prologue, PLT stubs, 0x1c4d150, 0x1914dc0). P3 - 0 BLR sites in the window. P4 - this machine IS the engine Start() entry (private void Start(), owner.cs line 85). P5 - window inventoried (187 reachable + 19 disclosed, 1 extra BL characterized). P6 - semantic_completion=false, no lifecycle fabricated. The exclusion substance is accept-worthy; only the pinned location is wrong."
+   ],
+   "reason": "Reject (narrow fix-up): methods.move.file_offset 0x20e8ce8 is wrong (delta 0x8000); the correct value is 0x20ecce8 (delta 0x4000, proven by 12/12 own-census metadata_targets and by .so byte-identity). The exclusion substance itself is verified and accept-worthy, so after the fix-up this is an accept on re-review, not a re-investigation.",
+   "scope_notes": "Fix-up (surgical, 2 files): result.json methods.move.file_offset 0x20e8ce8 -> 0x20ecce8; notes.md:89 same correction. Nothing else changes; no call, transition or unknown needs rework. Re-review then accepts."
+  },
+  {
+   "child": "02001388",
+   "machine": "<Init>d__7",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 4c25e7b0... matches spec (7232 bytes); census.bin SHA matches inspection.sha256; owner.cs (LevelQAManager.cs) matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 1808 linear instructions vs census reachable 235 (13.0%); the 1573 linear-only instructions are the 1307-instruction switch body plus landing-pad code (worker U4, verified). Census calls 64 (all BL to 0x1b886e8); linear calls 323 (316 BL + 7 BLR). The 252 linear-only BL sites reach 72 distinct targets (measured here; worker said 72, confirmed) - only 8 probed by the worker (0x3cd11cc, 0x21ec690, 0x21ed02c, 0x21eedf8, 0x3ccab90, 0x2ca4ea4, 0x21ecc3c, 0x3f313b0; probe files re-verified against the .so). Dozens of managed-range targets remain uncharacterized, including game-range 0x227c294 (GetWorldBounds, pinned in 020013a5) and 0x22a4840, 0x28802a0, 0x2cf0010, 0x2cf11fc, 0x229742c, 0x2ca2e30, 0x216dbf8, 0x2ca41f8, 0x29bb8d4, 0x2331c28, 0x2ca3684, 0x2ca3394, 0x2331cbc, 0x2b5a3bc, 0x21dfa34, 0x2521fdc, 0x2520358, 0x2cf044c, 0x24f17fc, 0x229b3e8, 0x28f2950, 0x206d088, 0x206d4bc, 0x29bb8d0, 0x2187a88, 0x21732d4, 0x2b2fc74, 0x2521a34, 0x250ac44, 0x3544568, 0x216ee68, 0x260da4c, 0x2cefee8, 0x290c8b4, 0x24f0b84, 0x3cc79fc, 0x3f30380, 0x3cc84a8, 0x227c294, 0x22a4840, 0x2cf071c, 0x290d680, 0x206cf14, 0x229a0a4, 0x21ec554, 0x290d5fc, 0x29c0b20. Taken 142 linear vs 3 census (strict; RET 0x21ee9c4 named separately). State dispatch is br x10 at 0x21ed530 (verified), unresolved jump table.",
+    "PASS: P3 fails independently: the 7 linear-only BLR sites are vtable virtual dispatches (ldr x9,[x0]; ldr x8/x9,[x9,#slot]; blr x8/x9), slots 0x678, 0x1d8, 0x340/0x338, 0x2f8, 0x578, verified at all 7 sites - ultimate callees depend on runtime type.",
+    "PASS: file_offset 0x21e91b8 == vaddr 0x21ed1b8 - 0x4000 (flagged batch-delta: 0 metadata_targets in this census, so the delta cannot be re-derived from this child; the value is consistent with the batch delta proven on siblings and with the .so bytes, which are byte-identical to the .bin at that offset). Owner.cs: Init() is private (line 166) with [IteratorStateMachine]; machine fields hold game types (List<PDPrefab>, Dictionary<LevelCharacter, Vector2>, LevelCharacter, Bounds - lines 62-71); no StartCoroutine mention in the file.",
+    "FAIL (P5): the review is materially incomplete - census covers 235/1808 instructions (13%), the switch case bodies (1307 instructions, 252 BL sites, 72 distinct targets, 7 virtual BLRs) are uninventoried, so check (a) cannot be answered. P2 fails on the same ground (dozens of uncharacterized managed-range targets)."
+   ],
+   "reason": "Partial: census covers only the prologue (235/1808); the switch bodies with 252 call sites to 72 distinct targets plus 7 virtual-dispatch BLRs are uninventoried. The exclusion cannot be judged on this record.",
+   "scope_notes": "Stays pending. Re-evaluate after inventory (re-census with the switch followed, or jump-table resolution from the in-repo libil2cpp.so); the worker's check-(c) claim about game-system types is irrelevant under directionality, but the inventory gap is decisive. Note: 02001389 (accept) drives this sibling - record the dependency when the queue is built. This review's new characterization of 0x28802a0 (same delegate-construction template as 0x2eae6ec) does not change this verdict - dozens of targets remain."
+  },
+  {
+   "child": "02001389",
+   "machine": "<Start>d__6",
+   "verdict": "accept",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA cae3df12... matches spec (272 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 68/68 linear == census reachable; census calls 11 == linear calls 11 (11 BL, 0 BLR); result.json calls[] == census calls (11/11); taken 7 linear == 7 census (strict; RET 0x21eef9c named separately); every in-window address cited in result.json (24) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (4/4); methods.move.file_offset 0x21eae94 == vaddr 0x21eee94 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - the only named game callee is PWC.Level.LevelManager.IsManagerPostInit (token 0x06008498, vaddr 0x23045a0): a QA->game query - verified in the disassembly, BL at 0x21eefc followed by tbz w0,#0 at 0x21eef00 branching on its return value (gate of the QA flow: bit clear -> 0x21eef7c, set -> WaitForSeconds..ctor at 0x21eef24). The other named callees are UnityEngine WaitForSeconds..ctor, QA sibling LevelQAManager.Init (0x21ec4c0, BL at 0x21eef60) and UnityEngine MonoBehaviour.StartCoroutine (BL at 0x21eef70). The machine drives QA sibling 02001388 via StartCoroutine and returns true (mov w0,#1 at 0x21eef8c, RET 0x21eef9c). P2 - the 7 other sites are all 0x1b88xxx runtime helpers (0x1b886e8 x2, 0x1b8885c, 0x1b88970, 0x1b88694 x2, 0x1b88980). P3 - 0 BLR sites. P4 - Start() is private (owner.cs line 174) with [IteratorStateMachine] (line 173); no StartCoroutine mention in the owner file; no game-code caller. P5 - window complete (68/68, no jump table). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept (rise confirmed, agreeing with the adjudication): the named game call IsManagerPostInit is a QA->game query whose return value gates the QA loop (tbz verified); the other 7 targets are runtime helpers; private start; full window coverage. The worker's strict-standard partial is superseded by the fixed bounded standard measured on the merged precedent.",
+   "scope_notes": "Bounded accept (pilot-review sense). Dependency note: this machine StartCoroutines QA sibling 02001388, which stays partial on its own incomplete record - record the dependency when the queue is built."
+  },
+  {
+   "child": "0200139b",
+   "machine": "<Click>d__52",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 1448f3f0... matches spec (200 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 50/50 linear == census reachable; census calls 7 == linear calls 7 (7 BL, 0 BLR); result.json calls[] == census calls (7/7); taken 7 linear == 7 census (strict; RET 0x21f227c named separately); every in-window address cited in result.json (20) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (3/3: op_Equality, get_gameObject, ClickOnGameObjectWhenPossible); methods.move.file_offset 0x21ee1bc == vaddr 0x21f21bc - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - named callees are UnityEngine.Object.op_Equality, UnityEngine.Component.get_gameObject and QA QAAutoPlayUtils.ClickOnGameObjectWhenPossible; no game callee. P2 - the 4 unnamed sites are 0x1b88xxx runtime helpers (0x1b886e8, 0x1b8885c, 0x1b88694, 0x1b88980). P3 - 0 BLR sites. P4 - Click(MonoBehaviour) is private (owner.cs line 1677) with [IteratorStateMachine] (line 1676); no StartCoroutine mention in the file. P5 - window complete (50/50). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated. Machine fields verified in fresh owner.cs lines 268-270: int <>1__state, object <>2__current, MonoBehaviour monoBehaviour - engine types only; the [DebuggerHidden] accessors cited are declarations, not hidden bodies."
+   ],
+   "reason": "Accept: QA/UnityEngine callees only, runtime helpers only, private start, full window coverage.",
+   "scope_notes": "Bounded accept (pilot-review sense)."
+  },
+  {
+   "child": "0200139c",
+   "machine": "<Click>d__53",
+   "verdict": "reject",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 44e21b77... matches spec (184 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 46/46 linear == census reachable; census calls 5 == linear calls 5 (5 BL, 0 BLR); result.json calls[] == census calls (5/5); taken 6 linear == 6 census (strict; RET 0x21f2418 named separately); every in-window address cited in result.json (17) is a real instruction.",
+    "FAIL: methods.move.file_offset is WRONG. Recorded 0x21ef364 in result.json (methods.move.file_offset) and notes.md:77, i.e. vaddr 0x21f2364 - 0x3000. The child's own census metadata_targets (2/2: op_Equality vaddr 0x3ccb8d8/file_offset 0x3cc78d8, ClickOnGameObjectWhenPossible vaddr 0x21f2284/file_offset 0x21ee284) both give delta 0x4000, and the worker's own derivation text says '2/2 resolved targets agree on vaddr minus file_offset = 0x4000'. Correct value is 0x21ee364. Proof from the .so: bytes at 0x21ee364 are byte-identical to the .bin; bytes at the recorded 0x21ef364 are NOT. The calls[] file_offsets are all correct (0 bad) - only the move field (and its notes.md repetition) is wrong.",
+    "PASS (substance, for the fix-up): P1 - named callees are UnityEngine.Object.op_Equality and QA QAAutoPlayUtils.ClickOnGameObjectWhenPossible; no game callee. P2 - the 3 unnamed sites are 0x1b88xxx runtime helpers (0x1b886e8, 0x1b8885c, 0x1b88694). P3 - 0 BLR sites. P4 - Click(GameObject) is private (owner.cs line 1674) with [IteratorStateMachine] (line 1673); no StartCoroutine mention in the file. P5 - window complete (46/46). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated. The exclusion substance is accept-worthy; only the pinned location is wrong."
+   ],
+   "reason": "Reject (narrow fix-up): methods.move.file_offset 0x21ef364 is wrong (delta 0x3000); the correct value is 0x21ee364 (delta 0x4000, proven by 2/2 own-census metadata_targets and by .so byte-identity). After the fix-up this is an accept on re-review.",
+   "scope_notes": "Fix-up (surgical, 2 files): result.json methods.move.file_offset 0x21ef364 -> 0x21ee364; notes.md:77 same correction. Nothing else changes. Re-review then accepts."
+  },
+  {
+   "child": "0200139d",
+   "machine": "<ClickOnAllVisibleNonUIObjects>d__49",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 7197a6fe... matches spec (756 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 189/189 linear == census reachable; census calls 32 == linear calls 32 (32 BL, 0 BLR); result.json calls[] == census calls (32/32); taken 17 linear == 17 census (strict; RET 0x21f2778 named separately); every in-window address cited in result.json (189) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (4/4: GetVisibleObjects, op_Equality, ShouldConsiderObject, Click); methods.move.file_offset == vaddr 0x21f2490 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - named callees are QA GetVisibleObjects/ShouldConsiderObject/Click and UnityEngine.Object.op_Equality; no game callee. P2 - the 5 non-runtime unnamed targets were characterized by .so disassembly and re-verified independently here: 0x2eae6ec and 0x2b31888 are the same delegate-construction template (store 3 fields, write barrier 0x1b88694, type-check stubs 0x1b887e4/0x1b887dc/0x1b88d74, flag byte [x20,#0x52], BR x3 dispatch; BLs only to 0x1b88xxx runtime); 0x2515c10, 0x250b074 and 0x251dfb8 are generic-lookup shape (ldr [x?,#0x38], cbnz, single BL to runtime 0x1b7b99c, tail branch). No direct BL into game ranges in any of the five; the remaining unnamed sites are 0x1b88xxx runtime helpers. P3 - 0 BLR sites in the window. P4 - ClickOnAllVisibleNonUIObjects() is private (owner.cs line 1680) with [IteratorStateMachine] (line 1679); no StartCoroutine mention in the file. P5 - window complete (189/189). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept: QA/UnityEngine callees only; all 5 generic unnamed targets re-characterized by my own .so disassembly (delegate-construction template + generic-lookup shape, no game-range calls); private start; full coverage.",
+   "scope_notes": "Bounded accept (pilot-review sense). This record is the cross-record characterization source for 0x2eae6ec (used by 020013a1/020013a3/020013a6/020013a7 and batch-21/22/23/24 siblings) - its disassembly is verified here."
+  },
+  {
+   "child": "0200139e",
+   "machine": "<ClickOnLevelChanger>d__20",
+   "verdict": "reject",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 5ea0b815... matches spec (412 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 103/103 linear == census reachable; census calls 16 == linear calls 16 (16 BL, 0 BLR); result.json calls[] == census calls (16/16); taken 8 linear == 8 census (strict; RET 0x21f298c named separately); every in-window address cited in result.json (103) is a real instruction.",
+    "FAIL: methods.move.file_offset is WRONG. Recorded 0x21e3f8 in result.json:1166 and notes.md:87 - a garbled value (6 hex digits; not vaddr minus any plausible delta). The child's own census metadata_targets (3/3 distinct resolved targets: op_Inequality, get_gameObject, FocusOnClickOn) all give delta 0x4000, and the worker's own derivation text says so. Correct value is 0x21ee7f8 (vaddr 0x21f27f8 - 0x4000). Proof from the .so: bytes at 0x21ee7f8 are byte-identical to the .bin; bytes at the recorded 0x21e3f8 are NOT. The calls[] file_offsets are all correct (0 bad) - only the move field (and its notes.md repetition) is wrong.",
+    "PASS (substance, for the fix-up): P1 - named callees are UnityEngine.Object.op_Inequality, UnityEngine.Component.get_gameObject and QA QAAutoPlayLevel.FocusOnClickOn; no game callee. P2 - the only non-runtime unnamed target is 0x25cb0d0 (2 sites), characterized here by my own measurement: a 10-instruction generic-lookup thunk (stp frame; ldr x8,[x1,#0x38]; cbnz; mov; mov; one BL to runtime 0x1b7b99c at 0x25cb0e4; ldr x8,[x19,#0x38]; ldr x0,[x8]; frame teardown; tail b #0x25cbf38) - the tail target 0x25cbf38 is itself a function entry (stp frame prologue) with the same generic-lookup preamble, i.e. another helper in the same 0x25cbxxx cluster, not game code. No direct BL into game ranges; the remaining unnamed sites are 0x1b88xxx runtime helpers. P3 - 0 BLR sites. P4 - ClickOnLevelChanger() is private (owner.cs line 1685) with [IteratorStateMachine] (line 1684); no StartCoroutine mention in the file. P5 - window complete (103/103). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated. The exclusion substance is accept-worthy; only the pinned location is wrong."
+   ],
+   "reason": "Reject (narrow fix-up): methods.move.file_offset 0x21e3f8 is garbled/wrong; the correct value is 0x21ee7f8 (delta 0x4000, proven by 3/3 own-census metadata_targets and by .so byte-identity). After the fix-up this is an accept on re-review.",
+   "scope_notes": "Fix-up (surgical, 2 files): result.json:1166 methods.move.file_offset 0x21e3f8 -> 0x21ee7f8; notes.md:87 same correction. Nothing else changes. Re-review then accepts. Note: this record's 0x25cb0d0 characterization is the cross-record source for 020013a2's rise - it is verified here and stands."
+  },
+  {
+   "child": "0200139f",
+   "machine": "<ClickOnRandomCAAnimationUIItem>d__16",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 36f5c903... matches spec (712 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file (work/QAAutoPlayLevel.cs byte-identical to fresh download); child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 178 linear instructions vs census reachable 37 (20.8%); census calls 4; linear calls 25 (25 BL, 0 BLR in the reachable window - the extra 21 BL sites are in the uninventoried state bodies). State dispatch is br x10 at 0x21f2a80 (verified), unresolved jump table; worker's jump-table probe (U3) is honestly recorded as NOT RESOLVED. Taken 11 linear vs 3 census (strict; RET 0x21f2cc8 named separately).",
+    "PASS: the 21 linear-only BL sites reach 12 distinct targets: 0x25cb0d0 (characterized in 0200139e, verified here), 0x3ccb8d8 (op_Equality), 0x3cd11cc (WaitForSeconds..ctor), 0x1b88xxx helpers - but also uncharacterized 0x213654c (95 insns to RET; internal BLR x9 at 0x213669c and BLs to 0x2132d24/0x2135570/0x2135fa8/0x21366cc/0x24f17fc/0x3cc84a8/0x3cd48d8), 0x21f090c (110 insns; BLs to 0x21f2338 QA-region, 0x2521fdc, 0x25cb0f8, 0x2b311e0), 0x3cd1b3c (163 insns; internal BLR x8 at 0x3cd1d3c plus 9 BR x0 jump-table sites), 0x21ef684 and 0x25cb4f8 (the latter now characterized by this review as a generic-lookup thunk - see 020013a1 - which does not save this child).",
+    "PASS: file_offset 0x21eea08 == vaddr 0x21f2a08 - 0x4000 (flagged batch-delta: 0 metadata_targets in this census; value consistent with the batch delta and with the .so bytes). Owner.cs: ClickOnRandomCAAnimationUIItem() is private (line 1688) with [IteratorStateMachine] (line 1687); game-type fields present (LevelContextualAnimationMenu, LevelContextualAnimationItem[]).",
+    "FAIL (P5): census covers 37/178 instructions; state dispatch is an unresolved jump-table BR; 21 of 25 BL sites are uninventoried. P2 fails on the uncharacterized targets above."
+   ],
+   "reason": "Partial: census covers 37/178 with an unresolved jump-table dispatch; the state bodies' 21 call sites are uninventoried, including targets with internal BLR/BR dispatch.",
+   "scope_notes": "Stays pending. Re-evaluate after jump-table resolution (the in-repo libil2cpp.so now makes this possible in principle) and inventory of the state bodies. This review's new characterizations of 0x25cb4f8/0x25cb0d0 do not change this verdict."
+  },
+  {
+   "child": "020013a0",
+   "machine": "<ClickOnRandomCharacterContactButton>d__12",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 2add5b2d... matches spec (984 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file (work/QAAutoPlayLevel.cs byte-identical to fresh download); child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 246 linear instructions vs census reachable 60 (24.4%); census calls 12; linear calls 41 (40 BL + 1 BLR). State dispatch is br x10 at 0x21f2e1c (verified), unresolved jump table; worker's jump-table probe (U3) is honestly recorded as NOT RESOLVED. Taken 8 linear vs 2 census (strict; RET 0x21f3114 named separately).",
+    "PASS: the 28 linear-only BL sites reach 14 distinct targets: 0x2eae6ec (characterized in 0200139d), 0x25cb4f8 (now characterized by this review as a generic-lookup thunk), 0x28802a0 (now shape-characterized by this review - see 020013a3), 0x3cd11cc (WaitForSeconds..ctor), 0x1b88xxx helpers - but also uncharacterized 0x25cd578 (substantial, see 020013a3), 0x21f1668 (12 insns, no BLs - small stub shape), 0x21ef268 (28 insns; BLs to runtime helpers + 0x21f7dec QA-region), 0x2cf0d48 (15 insns; one BL to uncharacterized 0x2cf0f90), 0x2cf0d84 (40 insns; internal BLR x9 at 0x2cf0ddc) and 0x21ef684.",
+    "PASS: P3 fails independently: the linear-only BLR x9 at 0x21f3100 is a caller-supplied delegate invoke, verified instruction-by-instruction: ldr x8,[x19,#0x30] (machine field onFinish); cbz; ldr x9,[x8,#0x18] (delegate method pointer); ldr x0,[x8,#0x40] (delegate target); ldr x2,[x8,#0x28]; blr x9. The start function takes the delegate as a parameter: private IEnumerator ClickOnRandomCharacterContactButton(Action<LevelCharacter> onFinish) (owner.cs line 1691) with [IteratorStateMachine] (line 1690). The concrete target cannot be bounded without the caller.",
+    "PASS: file_offset 0x21eed44 == vaddr 0x21f2d44 - 0x4000 (flagged batch-delta: 0 metadata_targets; value consistent with the batch delta and the .so bytes).",
+    "FAIL (P5 + P3): census covers 60/246 with an unresolved jump-table dispatch, and the window holds an unbound caller-supplied delegate invoke."
+   ],
+   "reason": "Partial: census covers 60/246 with an unresolved jump-table dispatch; the state bodies are uninventoried and the window holds a caller-supplied onFinish delegate invoke (BLR x9) whose target cannot be bounded without the caller.",
+   "scope_notes": "Stays pending. Re-evaluate after jump-table resolution and inventory; the delegate target needs the caller (U3b). The new characterizations of 0x25cb4f8/0x28802a0/0x2eae6ec do not change this verdict - P5 and P3 fail independently."
+  },
+  {
+   "child": "020013a1",
+   "machine": "<ClickOnRandomClickableNonUIObject>d__48",
+   "verdict": "accept",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA f7ad2f40... matches spec (480 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file (work/QAAutoPlayLevel.cs byte-identical to fresh download); child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 120/120 linear == census reachable; census calls 18 == linear calls 18 (18 BL, 0 BLR); result.json calls[] == census calls (18/18); taken 11 linear == 11 census (strict; RET 0x21f3368 named separately); every in-window address cited in result.json (120) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (3/3: GetVisibleObjects, op_Equality, Click); methods.move.file_offset 0x21ef190 == vaddr 0x21f3190 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin; calls[] file_offsets all delta-0x4000-correct (0 bad).",
+    "PASS: P1 - named callees are QA GetVisibleObjects (0x21efb58), UnityEngine.Object.op_Equality (0x3ccb8d8) and QA Click (0x21ef684); no game callee. P2 - the 15 unnamed sites are 0x1b88xxx runtime helpers (0x1b886e8 x5, 0x1b8885c x3, 0x1b88694 x3, 0x1b88970, 0x1b88980) plus 0x2eae6ec (characterized in 0200139d as delegate-construction plumbing, re-verified here) plus 0x25cb4f8 - characterized HERE by my own measurement (see below). P3 - 0 BLR sites. P4 - ClickOnRandomClickableNonUIObject() is private (owner.cs line 1694) with [IteratorStateMachine] (line 1693); no StartCoroutine mention in the file. P5 - window complete (120/120, no jump table). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated.",
+    "PASS (decisive, this review's own measurement): 0x25cb4f8 is a 15-instruction generic-lookup thunk, the same shape as the adjudication's characterized 0x25cb0d0 (10 instructions): str x30; stp x20,x19; ldr x8,[x2,#0x38] (lazy-init slot); cbnz; mov; mov; exactly ONE BL, to runtime 0x1b7b99c at 0x25cb514; ldr x8,[x20,#0x38]; ldr x1,[x8,#8]; full frame teardown (ldp x20,x19; ldr x30); tail b #0x25cc110. Its tail target 0x25cc110 is itself a function entry (stp x30,x21 prologue) with the same generic-lookup preamble (ldr x8,[x1,#0x38]; lazy-init via 0x1b886e8/0x1b7b99c) - another helper in the same 0x25cbxxx cluster, not game code. The BL to 0x3f93ac0 and the BLR x8 at 0x25cb5a8 that a linear-to-first-RET run attributes to 0x25cb4f8 belong to the NEXT function at 0x25cb530 (stp x29,x30 frame-pointer prologue), which starts after 0x25cb4f8's tail branch - they are not in 0x25cb4f8's body. Under P2(ii) (generic-lookup shape) and P2(iii) (one-level-deep disassembly, no call into game ranges), 0x25cb4f8 is characterized. The adjudication's '0x25cb4f8 is not characterized anywhere in the batch' is true of the records but is superseded by this measurement."
+   ],
+   "reason": "Accept (RISE - disagreeing with the adjudication's partial): with 0x25cb4f8 characterized by this review's own disassembly (15-insn generic-lookup thunk, one runtime BL, tail to a sibling lookup helper) and 0x2eae6ec characterized in 0200139d, every call target is accounted for; named callees are QA/Unity only; no BLR; private start; full 120/120 coverage. All of P1-P6 hold under the fixed standard.",
+   "scope_notes": "Bounded accept (pilot-review sense). This is the one child where this review disagrees with the adjudication's reclassification (partial -> accept), on a new measurement, not on a different standard. Cross-batch consequence (flag, not a verdict here): batch-21's 020013ac stays partial per the adjudication on exactly this target (0x25cb4f8 + 0x2eae6ec); with 0x25cb4f8 now characterized, 020013ac becomes promotable on re-review - the batch-21 reviewer should re-measure it."
+  },
+  {
+   "child": "020013a2",
+   "machine": "<ClickPhoneButton>d__9",
+   "verdict": "accept",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 60442178... matches spec (168 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file (work/QAAutoPlayLevel.cs byte-identical to fresh download); child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 42/42 linear == census reachable; census calls 5 == linear calls 5 (5 BL, 0 BLR); result.json calls[] == census calls (5/5); taken 5 linear == 5 census (strict; RET 0x21f3484 named separately); every in-window address cited in result.json (42) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (1/1: Click); methods.move.file_offset 0x21ef3e4 == vaddr 0x21f33e4 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - the only named callee is QA Click (0x21ef684); no game callee. P2 - the unnamed sites are 0x1b886e8, 0x1b88694, 0x1b88980 (runtime helpers) plus 0x25cb0d0, characterized in 0200139e and re-verified here (10-insn generic-lookup thunk, one BL to runtime 0x1b7b99c, tail to sibling lookup helper 0x25cbf38). P3 - 0 BLR sites. P4 - ClickPhoneButton() is private (owner.cs line 1697) with [IteratorStateMachine] (line 1696); no StartCoroutine mention in the file. P5 - window complete (42/42, no jump table). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept (rise confirmed, agreeing with the adjudication): the only gap was 0x25cb0d0, characterized in 0200139e and re-verified here; all other targets are runtime helpers; private start; full coverage.",
+   "scope_notes": "Bounded accept (pilot-review sense)."
+  },
+  {
+   "child": "020013a3",
+   "machine": "<ClickPhoneContactsButton>d__10",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 0f014804... matches spec (580 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file (work/QAAutoPlayLevel.cs byte-identical to fresh download); child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 145/145 linear == census reachable; census calls 24 == linear calls 24 (24 BL, 0 BLR); result.json calls[] == census calls (24/24); taken 10 linear == 10 census (strict; RET 0x21f373c named separately); every in-window address cited in result.json (145) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (2/2); methods.move.file_offset 0x21ef500 == vaddr 0x21f3500 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS (new characterization, this review): 0x28802a0 is the same delegate-construction template as the characterized 0x2eae6ec - measured here, not claimed: both are 71-instruction walks over a 284-byte span, same BL set (0x1b88694, 0x1b887e4, 0x1b887dc, 0x1b88d74, 0x1b8899c, 0x1b8884c - all 0x1b88xxx runtime), same BR x3 delegate-invoke dispatch at the end, RET at the same relative offset (+0xEC); the 47 differing bytes in 240 are immediates/registers (different generic-context tokens), not structure. Under P2(ii) (disassembly shape) 0x28802a0 is a delegate-construction helper with no direct call into game ranges. 0x2eae6ec is characterized in 0200139d (re-verified here).",
+    "FAIL (P2): two targets remain uncharacterized. 0x25cd578 is a substantial method (315 instructions visited in a bounded CFG walk over a 1260-byte span; BLs to uncharacterized 0x31dfa68 and 0x2582b7c alongside runtime helpers, 0x2cefee8/0x2cf071c probed in 020000dd, and 0x287a9f4 - the latter is itself a 10-insn ctor thunk, BL to System.Object..ctor 0x339a46c, but that does not characterize its caller). 0x265dfc4 is a large method (bounded CFG walk hit the 1024-instruction/0x1000-byte limit) containing 10 internal BLR x8 sites and 2 BR x5 sites - unbound indirect dispatch inside the callee itself. The machine also holds a closure field (<>c__DisplayClass10_0 <>8__1). P1 - named callees are QA/Unity only; P3 - 0 BLR sites in the MoveNext window itself; P4 - ClickPhoneContactsButton() is private (owner.cs line 1700) with [IteratorStateMachine] (line 1699); P5 - window complete (145/145). The verdict turns only on P2."
+   ],
+   "reason": "Partial: 0x25cd578 (substantial, calls uncharacterized 0x31dfa68/0x2582b7c) and 0x265dfc4 (large, 10 internal BLR x8 + 2 BR x5) remain uncharacterized. The new characterization of 0x28802a0 does not save this child.",
+   "scope_notes": "Stays pending. What would promote it: characterization of 0x25cd578 and 0x265dfc4 (one-level-deep disassembly plus their transitive targets, or metadata_methods.jsonl). Flag: 0x28802a0's characterization is new - it also bears on batch-21 (020013aa/020013ad/020013bc) and on 02001388/020013a0 inventories, where it was listed as a blocker; those children stay partial on other grounds."
+  },
+  {
+   "child": "020013a4",
+   "machine": "<DragAllSavedLevelItemsToTheirSavedPositions>d__40",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 56e394eb... matches spec (640 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 160 linear instructions vs census reachable 154; the 6 linear-only instructions are 5x 'b' + 1x 'mov' (no calls - worker's reachable_equals_decoded=false disclosure verified); census calls 29 == linear calls 29 (29 BL, 0 BLR); result.json calls[] == census calls (29/29); taken 14 linear == 14 census (strict; RET 0x21f39a0 named separately); every in-window address cited in result.json (54) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (5/5); methods.move.file_offset 0x21ef7b8 == vaddr 0x21f37b8 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P3 fails - virtual dispatch, verified instruction-by-instruction: MoveNext calls 0x290daa0, whose body loads slot 0x168 (ldr x9,[x9,#0xc0]; ldr x3,[x9,#0x168] at 0x290dac0; tail b #0x29fb088), and 0x29fb0c8, whose body loads slot 0x38 (ldr x8,[x0,#0xc0]; ldr x2,[x8,#0x38] at 0x29fb18c) and calls helper 0x2c0e698 (BL verified in the one-level-down set). Both ultimate callees depend on the runtime type of the object - unbound without runtime observation. The BL to 0x1914dc0 is characterized as non-code (0 valid AArch64 instructions in the pinned .so, re-verified here) and is NOT the deciding ground.",
+    "PASS: P1 - named callees are QA DragLevelItemTo, UnityEngine op_Equality/get_isActiveAndEnabled/WaitForSeconds..ctor and StartCoroutine; no game callee. P4 - DragAllSavedLevelItemsToTheirSavedPositions() is private (owner.cs line 1703) with [IteratorStateMachine] (line 1702); no StartCoroutine mention in the file. P5 - window inventoried (154 reachable + 6 disclosed non-call instructions). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Partial: the window holds two virtual-dispatch wrappers (slots 0x168 and 0x38) whose ultimate callees depend on runtime type - an unbound indirect call under P3.",
+   "scope_notes": "Stays pending. What would promote it: resolution of the two vtable slots' concrete targets (runtime type of the iterated objects, or the helper 0x2c0e698's dispatch)."
+  },
+  {
+   "child": "020013a5",
+   "machine": "<DragAllVisibleLevelItemsToVisibleDropAreas>d__42",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 37c3a1a6... matches spec (656 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 164/164 linear == census reachable; census calls 23 == linear calls 23 (23 BL, 0 BLR); result.json calls[] == census calls (23/23); taken 13 linear == 13 census (strict; RET 0x21f3c58 named separately); every in-window address cited in result.json (48) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (13/13); methods.move.file_offset 0x21efaac == vaddr 0x21f3aac - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - the two named game callees are read-only queries consumed as data, verified in the disassembly: GetWorldBounds (PWC.Level.LevelAreaBase, 0x227c294, BL at 0x21f3c68) returns bounds floats on the stack (ldp s0,s1 / ldp s2,s3 at 0x21f3c70/0x21f3c78); fsub/fadd compute min/max; GetRandomNumberInRange (PWC.PWCUtils, 0x2083e3c, BLs at 0x21f3ca8 and 0x21f3cbc) takes the computed Vector2 bounds and returns random coordinates (mov v8/v9/v0/v1 around the calls); the results feed get_transform/get_position (BLs at 0x21f3ccc/0x21f3cd8) to compute drag targets. No delegate is stored, no callback is registered, no game logic is implemented by the machine; the game methods remain separate MethodDefs in independently-scoped classes. All other named callees are QA (GetVisibleLevelItems, GetVisibleDropAreas, DragLevelItemTo) or UnityEngine. P2 - the 5 unnamed distinct targets are IL2CPP runtime stubs/wrappers (0x1b88694 x3, 0x1b8885c x3, 0x1b886e8 x2, 0x1b88980, 0x1b88988). P3 - 0 BLR sites. P4 - DragAllVisibleLevelItemsToVisibleDropAreas() is private (owner.cs line 1706) with [IteratorStateMachine] (line 1705); no StartCoroutine mention in the file. P5 - window complete (164/164). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept: the game callees are two read-only queries (GetWorldBounds, GetRandomNumberInRange) whose float results are consumed as drag-target data - a QA->game query, not a hidden required dependency; all other targets are QA/UnityEngine/runtime; private start; full coverage.",
+   "scope_notes": "Bounded accept (pilot-review sense). The QA->game direction is verified at the call sites (return values used as data), not merely asserted from the callee names."
+  },
+  {
+   "child": "020013a6",
+   "machine": "<DragCharacterToClosestDropArea>d__28",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 09612cb8... matches spec (436 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 109/109 linear == census reachable; census calls 18 == linear calls 18 (18 BL, 0 BLR); result.json calls[] == census calls (18/18); taken 7 linear == 7 census (strict; RET 0x21f3f5c named separately); every in-window address cited in result.json (31) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (5/5); methods.move.file_offset 0x21efdb0 == vaddr 0x21f3db0 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: the worker's disassembly of 0x25cb120 is verified exactly by my own measurement: substantial method, first RET at 0x25cb364 (0x244 bytes from entry, frame teardown ldp d9,d8 + ret - consistent with the worker's '~0x250-byte' claim); Vector3/object work (stp d9,d8 prologue, mov v8/v9); one-level-down BLs are 0x2712668 (ctor thunk tail-calling System.Object..ctor 0x339a46c), 0x25cb0f8, 0x25cb370 (same generic-lookup cluster), 0x2b311e0 (async awaiter-setup), 0x2521fdc, 0x251dfb8, plus runtime helpers - the exact set in the worker's U4. Its identity and purpose remain unestablished: it is a substantial managed method (tens to hundreds of bytes, real prologue, real body work) in the Assembly-CSharp range, which P2 explicitly does NOT accept as characterized by prologue disassembly alone. 0x2eae6ec is characterized in 0200139d (re-verified here) and is not the ground.",
+    "PASS: P1 - named callees are QA DragLevelItemToDropArea, System.Object..ctor, op_Equality, get_transform, get_position; no game callee. P3 - 0 BLR sites in the window. P4 - DragCharacterToClosestDropArea(LevelCharacter) is private (owner.cs line 1709) with [IteratorStateMachine] (line 1708); no StartCoroutine mention in the file. P5 - window complete (109/109). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated.",
+    "FAIL (P2): BL to 0x25cb120, a substantial unidentified managed method."
+   ],
+   "reason": "Partial: 0x25cb120 is a substantial (~0x250-byte) unidentified managed method doing Vector3/object work; its identity and purpose are unestablished, so it is not characterized under P2.",
+   "scope_notes": "Stays pending. What would promote it: identification of 0x25cb120 (metadata_methods.jsonl, or naming it from its one-level-down call graph + its Vector3/object role). Contrast with 0x25cb0d0/0x25cb4f8 (10/15-insn thunks) - the size-and-work distinction is measured, not asserted: 0x25cb120's own body runs 0x244 bytes to its first RET with real float-register work, while the thunks end at a tail branch after 40/60 bytes with a single runtime BL."
+  },
+  {
+   "child": "020013a7",
+   "machine": "<DragCharacterToClosestRestArea>d__17",
+   "verdict": "partial",
+   "worker_verdict": "partial",
+   "adjudicated_verdict": "partial",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 10ddaa8e... matches spec (644 bytes); census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 161/161 linear == census reachable; census calls 22 == linear calls 22 (22 BL, 0 BLR); result.json calls[] == census calls (22/22); taken 12 linear == 12 census (strict; RET 0x21f41f8 named separately); every in-window address cited in result.json (44) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (5/5); methods.move.file_offset 0x21effd8 == vaddr 0x21f3fd8 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: same 0x25cb120 measurement as 020013a6 (verified once, applies to both children - same target, same bytes in the pinned .so): substantial ~0x250-byte method, Vector3/object work, first RET at 0x25cb364, identity/purpose unestablished; not characterized under P2. 0x2eae6ec is characterized in 0200139d (re-verified here) and is not the ground.",
+    "PASS: P1 - named callees are QA DragCharacterToSleepArea/DragCharacterToSitArea, op_Equality, get_transform, get_position; no game callee. P3 - 0 BLR sites. P4 - DragCharacterToClosestRestArea(LevelCharacter) is private (owner.cs line 1712) with [IteratorStateMachine] (line 1711); no StartCoroutine mention in the file. P5 - window complete (161/161). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated.",
+    "FAIL (P2): BL to 0x25cb120, a substantial unidentified managed method."
+   ],
+   "reason": "Partial: same ground as its sibling 020013a6 - 0x25cb120 is a substantial unidentified managed method.",
+   "scope_notes": "Stays pending. What would promote it: identification of 0x25cb120 (same as 020013a6 - one identification promotes both)."
+  },
+  {
+   "child": "020013a8",
+   "machine": "<DragCharacterToSitArea>d__44",
+   "verdict": "accept",
+   "worker_verdict": "accept_exclusion_record",
+   "adjudicated_verdict": "accept_exclusion_record",
+   "checks": [
+    "PASS: SHAs recomputed and verified against main@5b583264 (60/60, zero 429s): census.json SHA 098a8b62... matches spec; census.bin SHA matches inspection.sha256; owner.cs matches local file; child pending in queue.",
+    "PASS: independent capstone 5.0.7 disassembly: 89/89 linear == census reachable; census calls 12 == linear calls 12 (12 BL, 0 BLR); result.json calls[] == census calls (12/12); taken 7 linear == 7 census (strict; RET 0x21f442c named separately); every in-window address cited in result.json (29) is a real instruction.",
+    "PASS: file_offset delta 0x4000 re-derived from this child's own census metadata_targets (8/8); methods.move.file_offset == vaddr 0x21f42d0 - 0x4000; .so bytes at the correct file_offset are byte-identical to the .bin.",
+    "PASS: P1 - the two named game callees are read-only queries consumed as data, verified in the disassembly: GetAreaByType (PWC.Level.LevelCharacterInteractionHandler, 0x22a89b0, BL at 0x21f4380, areaType=4 in w1) returns an area object (cbz null-check at 0x21f4384); GetWorldPosition (Area, 0x22a8d68, BL at 0x21f438c) returns a Vector2 (mov v8/v9 at 0x21f439c/0x21f43a0) used with get_transform/get_position (BLs at 0x21f43a4/0x21f43b0) to compute the drag target. No delegate is stored, no callback is registered, no game logic is implemented by the machine; the game methods remain separate MethodDefs in independently-scoped classes. All other named callees are QA DragLevelItemTo or UnityEngine. P2 - the 4 unnamed distinct targets are IL2CPP runtime stubs/wrappers (0x1b886e8, 0x1b8885c, 0x1b88694, 0x1b88980). P3 - 0 BLR sites. P4 - DragCharacterToSitArea(LevelCharacter, LevelSitArea) is private (owner.cs line 1715) with [IteratorStateMachine] (line 1714); no StartCoroutine mention in the file. P5 - window complete (89/89). P6 - semantic_completion=false, can_accept_machine=false, no lifecycle fabricated."
+   ],
+   "reason": "Accept: the game callees are two read-only queries (GetAreaByType, GetWorldPosition) whose results are consumed as drag-target data - a QA->game query, not a hidden required dependency; all other targets are QA/UnityEngine/runtime; private start; full coverage.",
+   "scope_notes": "Bounded accept (pilot-review sense). The QA->game direction is verified at the call sites (return values used as data), not merely asserted from the callee names."
+  }
+ ]
+}
