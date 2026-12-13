@@ -25,13 +25,17 @@ set -eu
 project="$PWD/client/AvatarWorldClient"
 source_commit="$(git rev-parse HEAD)"
 evidence="$(mktemp -d)"
+# Preservar o caminho retornado para coletar XMLs, logs e manifestos.
+printf 'Evidências: %s\n' "$evidence"
 for mode in EditMode PlayMode; do
   "$UNITY_EDITOR" -batchmode -projectPath "$project" -runTests \
     -testPlatform "$mode" -testResults "$evidence/$mode.xml" \
     -logFile "$evidence/$mode.log"
 done
-# Conferir os dois XMLs (testes executados, incluindo CatalogSearchTests,
-# sem nenhuma falha); logs ou código de saída zero sozinhos não bastam.
+# Bloqueia o APK se faltar evidência de testes em qualquer modo.
+python3 tools/verify_unity_catalog_evidence.py \
+  --edit-mode "$evidence/EditMode.xml" --play-mode "$evidence/PlayMode.xml" \
+  --source-commit "$source_commit" > "$evidence/unity-tests.json"
 test ! -e "$project/Builds/AvatarWorldOffline-sidebyside.apk"
 "$UNITY_EDITOR" -batchmode -quit -projectPath "$project" -buildTarget Android \
   -executeMethod AvatarWorld.EditorTools.ProjectSetup.BuildAndroidSideBySide \
@@ -43,7 +47,13 @@ python3 tools/verify_android_sbs.py "$apk" \
   --asset-manifest "$ASSET_MANIFEST" > "$evidence/apk-identity.json"
 ```
 
-O validador confere identidade e integridade do APK e registra hashes; não
+A inspeção dos XMLs exige resultados para as duas assembleias do projeto,
+sem falha/inconclusivo, incluindo os sete casos atuais de `CatalogSearchTests`
+em EditMode. Salva contagens, inclusive casos pulados noutras suítes, e
+hashes. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
+mesmo checkout. Arquivos antigos, JUnit genérico e logs sem XML não valem.
+
+O validador do APK confere identidade e integridade e registra hashes; não
 confirma instalação, licença do conteúdo, nem que os recursos foram usados
 pelo runtime. Preserve os XMLs, logs, manifesto e versão efetiva de Unity/SDK
 junto ao SHA do commit para permitir repetir o processo. O teste automatizado
@@ -58,3 +68,10 @@ busca com e sem acento, mudança de categoria, paginação, detalhes, retorno
 e idioma. Verifique o layout e a ausência de Development Console e de erros
 repetidos. Não feche a issue com base apenas nos testes da lógica de busca ou
 na inspeção estática do manifesto.
+
+## Reflexion
+
+O build e a visita ao aparelho são provas diferentes. Antes, a checagem
+dos XMLs era manual; agora um comando explícito impede gerar evidência de
+entrega se os testes certos não rodaram. Os testes do novo validador usam
+XML sintético; não substituem a execução do Unity.
