@@ -92,8 +92,19 @@ os `<chave>_npcs.json` já commitados e encontra **7 sem look renderizado**
   mas confirmar o `SpineType` real exige `out/assets/TextAsset/*.txt`
   (`AvatarSpineDatas`), ausente neste checkout - não é um palpite.
 
-Além disso, `interior_npcs.json` tem uma chave extra,
-`office_build_t1s3_1`, sem pasta correspondente em `Resources/Interiors` -
-uma variante de cena extraída mas nunca ligada ao `InteriorCatalog.cs`;
-fica listada à parte, fora da reconciliação principal (pode pertencer ao
-domínio da #106, não investigado aqui).
+**Correção (#218):** o parágrafo anterior desta seção dizia que
+`office_build_t1s3_1` ficava "sem pasta correspondente... nunca ligada ao
+`InteriorCatalog.cs`". Isso estava **errado** - a chave existe na linha 51 de
+`InteriorCatalog.cs` (`{ 61, "office_build_t1s3_1" }, // Office_Build_T1S3
+(1) -> level59`) e a pasta `Resources/Interiors/office_build_t1s3_1/` tem
+geometria, itens, CA e música reais. O erro veio de checar só a existência
+de `<chave>_npcs.json` (ausente) sem checar o catálogo inteiro. A
+[auditoria de completude](../out/recon/interior_catalog_completeness.json)
+(`tools/audit_interior_catalog_completeness.py`) confirma: dos 58
+interiores do catálogo, só este tem um arquivo padrão faltando - exatamente
+o `_npcs.json`. Pela ordem dos commits (`git log`), `out/recon/
+interior_npcs.json` foi regenerado em 2026-12-01 (`ca0de9d46`, depois de
+`tools/build_npc_looks.py` ter rodado pela última vez em 2026-11-09,
+`625416765`, confirmado ancestral) - ou seja, esta chave entrou no catálogo
+**depois** da última vez que o NPCs foi gerado, não é cena órfã nem
+duplicada.
