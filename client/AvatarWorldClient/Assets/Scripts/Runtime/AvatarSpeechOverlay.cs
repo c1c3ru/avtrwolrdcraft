@@ -202,6 +202,7 @@ namespace AvatarWorld.Runtime
             }
             string text = phrase.Text(Loc.Current);
             if (string.IsNullOrWhiteSpace(text)) return;
+            _avatar.TryPreviewAnimation(phrase.animationName, AvatarKinds.IdleAnimation(_avatar.Kind));
             if (_bubble == null)
             {
                 _bubble = Rect("SpeechBubble", _canvas, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
