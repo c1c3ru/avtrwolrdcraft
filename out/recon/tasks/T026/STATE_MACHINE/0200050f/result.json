@@ -1,0 +1,753 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "d59ef7f3",
+  "queue_revision": 2210,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy method-init guard helper (il2cpp runtime helper, inferred: called with x0 = [GOT 0x41ac000+0xf80] when the flag byte at [x20,#0x3c5] (x20 = 0x44fa000) is clear; exact semantics NOT proven, U1).",
+   "site": "0x1d40e7c",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation helper (il2cpp runtime helper, inferred: called with x0 = *([GOT 0x41ac000+0xf80]) and returns the fresh WaitForSeconds instance in x0; exact semantics NOT proven, U1).",
+   "site": "0x1d40ec4",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForSeconds..ctor (x0 = fresh instance, s0 = _timeBetweenAnims [<>4__this+0x68]); body NOT measured (U4).",
+   "site": "0x1d40ed4",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "name": ".ctor",
+    "token": "0x060007e5",
+    "method_definition_index": 87101,
+    "parameter_count": 1,
+    "vaddr": "0x3cd11cc",
+    "file_offset": "0x3ccd1cc"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier (il2cpp runtime helper, inferred: x0 = address of the owner field _rotateDelay (+0xd8), x1 = stored value; exact semantics NOT proven, U1).",
+   "site": "0x1d40ee4",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "StarsPass.PacksWidgetsAnimator.SyncDots (x0 = <>4__this); body NOT measured (U4).",
+   "site": "0x1d40f30",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "StarsPass.PacksWidgetsAnimator",
+    "name": "SyncDots",
+    "token": "0x06001d55",
+    "method_definition_index": 7508,
+    "parameter_count": 0,
+    "vaddr": "0x1d3f9a0",
+    "file_offset": "0x1d3b9a0"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "StarsPass.PacksWidgetsAnimator.WidgetsCarouselAnim (x0 = <>4__this); body NOT measured (U4).",
+   "site": "0x1d40f38",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "StarsPass.PacksWidgetsAnimator",
+    "name": "WidgetsCarouselAnim",
+    "token": "0x06001d5a",
+    "method_definition_index": 7513,
+    "parameter_count": 0,
+    "vaddr": "0x1d4026c",
+    "file_offset": "0x1d3c26c"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier (il2cpp runtime helper, inferred: x0 = address of the Current field (+0x18) after the pre-indexed store and x1 = stored value; exact semantics NOT proven, U1).",
+   "site": "0x1d40f50",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "Failure sink (il2cpp runtime helper, inferred: reached only from cbz null checks); whether it throws or returns is UNKNOWN (U1). Last instruction of the window; no RET follows it in-window.",
+   "site": "0x1d40f78",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18) or touches the owner flags/fields (U6).",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token exists in the measured MoveNext window. Cancellation is by flag: clearing _isCarouselRunning (+0xd5) makes the next resume (or the yield block) return false (T4/T7); clearing _isRotateCarousel (+0xd4) only skips the rotation work while still yielding (T5). Who clears the flags is UNKNOWN (U2).",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-03-sub-batch-12"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the shared yield block (T7): the owner's cached _rotateDelay (WaitForSeconds, +0xd8) at 0x1d40f48 (with write barrier BL 0x1b88694 at 0x1d40f50). The same WaitForSeconds instance is yielded on every frame — it is created once (state 0, T3) and cached in the owner. No clear of Current on normal termination is observed in the measured window (the stop paths T4/T7-false write no field). The get_Current bodies were NOT measured, so the read itself is not certified here (U6).",
+ "divergences": [
+  {
+   "field": "spec.external_inputs_missing[0]",
+   "found": "libil2cpp.so IS on main now at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD); verified local copy SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728; used read-only for the file_offset/ELF cross-check in this run",
+   "impact": "Strengthens this contract: file_offset delta 0x4000 independently proven from ELF headers + byte-equality (not just census-pinned); no scope change.",
+   "spec_claim": "out/recon/il2cpp/libil2cpp.so 404 on main (not versioned; user PC/Drive only)"
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "bytes": 5338,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/StarsPass/PacksWidgetsAnimator.cs)",
+   "note": "<RotateCarouselLoop>d__32 class line 52 (3 fields, offsets +0x10..+0x20); get_Current Length: 8 (lines 61, 67); ctor line 71; MoveNext line 73; Reset line 82; Dispose line 85; owner fields: _dots (Image[]) line 101 (+0x50), _timeBetweenAnims line 109 (+0x68), _currentDotIndex line 125 (+0x98), _isRotateCarousel line 133 (+0xd4), _isCarouselRunning line 134 (+0xd5), _rotateDelay line 135 (+0xd8), _rotateCoroutine line 136 (+0xe0); factory RotateCarouselLoop() with [IteratorStateMachine] lines 164-165; SetIsRotateCarousel line 171; SyncDots line 177; WidgetsCarouselAnim line 179",
+   "sha256": "401818fc6165a188e81a333bb59276a913a4447db940067b0130b88c6147e3c7"
+  },
+  {
+   "bytes": 16998,
+   "file": "census.json (out/recon/t026-flow-census/0200050f.json)",
+   "note": "74 reachable instructions, 296-byte MoveNext window, bounded_flow_only; SHA verified against the spec and against a fresh download from main in this run; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "396899023e13bfec164f194d7b7fc1c240ffd02e109f560421df26752f117daf"
+  },
+  {
+   "bytes": 296,
+   "file": "census.bin (out/recon/t026-flow-census/0200050f.bin)",
+   "note": "MoveNext window 0x1d40e54..0x1d40f7c (296 bytes); SHA verified against census inspection.sha256 and against a fresh download from main in this run; bytes at file_offset 0x1d3ce54 in libil2cpp.so (verified copy) are byte-identical; disassembled in this run with capstone 5.0.7",
+   "sha256": "d5e0f9476e7de6dbcf714b77ef3da01f4556f2317b049c3949221ca50b3de2ab"
+  },
+  {
+   "bytes": 2499,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (capstone 5.0.7, workspace venv — NOT repo code), AArch64 LE, base 0x1d40e54; 74 instructions",
+   "sha256": "ad32c3598379fee7900876930c95b4c9abd11fd8ddd562de381a874d1878a598"
+  },
+  {
+   "bytes": 3821,
+   "file": "crosscheck.json",
+   "note": "Cross-check produced in this run: 74/74 addresses, 8/8 calls, 13/13 taken edges match the census (RET counted separately: census nonfallthrough 14 = taken 13 + 1 RET)",
+   "sha256": "8ad665edfa39b4bd0cd7274e43449d1affa60ccb583360e4eddbfbb600b2705a"
+  },
+  {
+   "bytes": 4567858,
+   "file": "tasks.json (fresh download from main in this run)",
+   "note": "Child record: state pending, disposition unresolved_scope_pending (proposal), dependencies T022/T023/T024/T025, attempts=[], review=null; read-only in this run. Verified against main HEAD d59ef7f3 (tasks.json SHA c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd, rev 2210).",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  {
+   "file": "batch-03/specs_sub-batch-12.json",
+   "note": "Child spec (id, acceptance, allowed_paths out/recon/tasks/T026/STATE_MACHINE/0200050f/**, batch 12); every field re-verified against current evidence in this run — see divergences[] (libil2cpp.so presence).",
+   "sha256": "f0deff5486e522d2a666a93f4835dc1a611b734e2dbc7f0aa4091a96eb57d556"
+  },
+  {
+   "bytes": 74680624,
+   "file": "libil2cpp.so (verified local copy, batch-03/inputs/libil2cpp.so)",
+   "note": "Read-only use in this run: ELF program-header proof of the file_offset delta 0x4000 (RX LOAD segment vaddr 0x1914d6c..0x3f95d80) and byte-equality check of the MoveNext window at file_offset; never executed.",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  {
+   "file": "out/recon/tasks/T026/STATE_MACHINE/0200019d/result.json (on main)",
+   "note": "FORMAT MODEL ONLY — merged done child (schema_version 2); no content copied, only the result.json key structure and the done-standard calibration (Dispose/Reset/get_Current/factory unmeasured, explicit unknowns, independent review before done).",
+   "sha256": "acc645119c2f7e60b70c87bf8bfb897f64b2106588a2469fafd24f69a5e0ee1b"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any callee throws (the allocation helper, WaitForSeconds..ctor, SyncDots, WidgetsCarouselAnim, or the runtime helpers), MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored at state-0 and state-1 entry), so a later MoveNext takes the other-states path (T2) and returns false — but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes the work on both state paths: at 0x1d40ea0 on the state-0 path (before the null check and the cached-delay setup) and at 0x1d40ef0 on the state-1 path (before the flag checks and the rotation work); if any callee throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to the managed callees and the runtime helpers return normally unless an error path is explicitly described.",
+  "null_checks": "3 cbz site(s) in the window (0x1d40ea4, 0x1d40ef4, 0x1d40f18); all converge on helper 0x1b88980 at 0x1d40f78 (T-sink transitions T8). Whether the sink helper throws (e.g. NullReferenceException/ArgumentNullException), returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run — the Reset body is unknown (U6); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — re-confirmed in this run (HTTP 404); NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — re-confirmed in this run (HTTP 404); NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (lines 164-165); allocation, .ctor call site and argument stores NOT measured in this run — no factory .bin/.asm.txt exists (U4/U9). The owner field _rotateCoroutine (Coroutine, owner.cs line 136) is the likely storage for the started handle, but no write to it was measured in this window (U9/U10).",
+  "owner": "<RotateCarouselLoop>d__32",
+  "signature": "private IEnumerator RotateCarouselLoop() { }",
+  "typedef_index": 1293
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 54: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 55: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 56: 'public PacksWidgetsAnimator <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "d5e0f9476e7de6dbcf714b77ef3da01f4556f2317b049c3949221ca50b3de2ab",
+  "calls_confirmed": "8/8 — see calls[] (3 with census metadata_targets, 1 method-init guard helper, 1 allocation helper, 2 write barriers, 1 failure sink)",
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "74/74",
+   "calls_match_census": "8/8",
+   "taken_edges_match_census": "13/13 (strict taken; RET 0x1d40f74 named separately, never counted as taken)",
+   "tool": "capstone 5.0.7 (python, workspace .venv-capstone — NOT repo code); stored move-next.asm.txt produced in this run from the SHA-verified .bin",
+   "window": "0x1d40e54..0x1d40f7c (296 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "lazy method-init guard precedes dispatch: ldrb flag at [x20,#0x3c5] (x20 = 0x44fa000) at 0x1d40e68; tbnz w8,#0 at 0x1d40e70 -> 0x1d40e88 (skip init when set); init helper BL 0x1b886e8 at 0x1d40e7c then flag=1 at 0x1d40e84",
+   "ldr state at 0x1d40e88 +0x10 and ldr x20,[x19,#0x20] (<>4__this) at 0x1d40e8c; cmp w8,#1; b.eq -> state-1 body; cbnz w8 -> return-false path (any other state incl. -1)",
+   "state 0 falls through to the setup body; state 1 enters the rotation body; no jump table, no indirect branch in the dispatch",
+   "single RET at 0x1d40f74 (census RET edge, counted separately from the 13 taken edges)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/0200050f.json",
+  "reachable_instructions": 74,
+  "sha256": "396899023e13bfec164f194d7b7fc1c240ffd02e109f560421df26752f117daf",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x1d40e54..0x1d40f7c (296 bytes), next metadata start, capped=false"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "move": {
+   "bytes": 296,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x1d40f7c",
+   "sha256": "d5e0f9476e7de6dbcf714b77ef3da01f4556f2317b049c3949221ca50b3de2ab",
+   "start": "0x1d40e54"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "machine": "<RotateCarouselLoop>d__32",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Lazy method-init guard helper (il2cpp runtime helper, inferred: called with x0 = [GOT 0x41ac000+0xf80] when the flag byte at [x20,#0x3c5] (x20 = 0x44fa000) is clear; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b886e8 at 0x1d40e7c",
+    "site": "0x1d40e7c"
+   },
+   {
+    "effect": "Allocation helper (il2cpp runtime helper, inferred: called with x0 = *([GOT 0x41ac000+0xf80]) and returns the fresh WaitForSeconds instance in x0; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88970 at 0x1d40ec4",
+    "site": "0x1d40ec4"
+   },
+   {
+    "effect": "UnityEngine.WaitForSeconds..ctor (x0 = fresh instance, s0 = _timeBetweenAnims [<>4__this+0x68]); body NOT measured (U4).",
+    "receiver": "fresh WaitForSeconds",
+    "shape": "BL META:.ctor at 0x1d40ed4",
+    "site": "0x1d40ed4"
+   },
+   {
+    "effect": "Write barrier (il2cpp runtime helper, inferred: x0 = address of the owner field _rotateDelay (+0xd8), x1 = stored value; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88694 at 0x1d40ee4",
+    "site": "0x1d40ee4"
+   },
+   {
+    "effect": "StarsPass.PacksWidgetsAnimator.SyncDots (x0 = <>4__this); body NOT measured (U4).",
+    "receiver": "<>4__this / PacksWidgetsAnimator",
+    "shape": "BL META:SyncDots at 0x1d40f30",
+    "site": "0x1d40f30"
+   },
+   {
+    "effect": "StarsPass.PacksWidgetsAnimator.WidgetsCarouselAnim (x0 = <>4__this); body NOT measured (U4).",
+    "receiver": "<>4__this / PacksWidgetsAnimator",
+    "shape": "BL META:WidgetsCarouselAnim at 0x1d40f38",
+    "site": "0x1d40f38"
+   },
+   {
+    "effect": "Write barrier (il2cpp runtime helper, inferred: x0 = address of the Current field (+0x18) after the pre-indexed store and x1 = stored value; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88694 at 0x1d40f50",
+    "site": "0x1d40f50"
+   },
+   {
+    "effect": "Failure sink (il2cpp runtime helper, inferred: reached only from cbz null checks); whether it throws or returns is UNKNOWN (U1). Last instruction of the window; no RET follows it in-window.",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88980 at 0x1d40f78",
+    "site": "0x1d40f78"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext (census-confirmed, 3 with metadata_targets): WaitForSeconds..ctor 0x3cd11cc, SyncDots 0x1d3f9a0, WidgetsCarouselAnim 0x1d4026c. Runtime helpers: 0x1b886e8 (method-init guard, 1x), 0x1b88970 (allocation, 1x), 0x1b88694 (write barrier, 2x), 0x1b88980 (failure sink, 1x). No BLR/dynamic delegate invocation in this window. The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U7).",
+  "field_writes_in_movenext": [
+   "static-init flag byte at [x20,#0x3c5] (x20 = 0x44fa000) = 1 at 0x1d40e84, only on the first MoveNext call (guard path)",
+   "state (+0x10) = -1 at 0x1d40ea0 on the state-0 path before the null check and the cached-delay setup, and at 0x1d40ef0 on the state-1 path before the flag checks and the rotation work; state = 1 at 0x1d40f58 (yield, next state 1)",
+   "owner field _rotateDelay (+0xd8) = fresh WaitForSeconds at 0x1d40ee0 (state 0, only when the cached value is null) with write barrier BL 0x1b88694 at 0x1d40ee4",
+   "owner field _currentDotIndex (+0x98) += 1 at 0x1d40f10-0x1d40f14 (state 1, rotate path), wrapped to 0 at 0x1d40f28 when it equals _dots.Length",
+   "Current (+0x18) = cached _rotateDelay at 0x1d40f48 (yield, next state 1) with write barrier BL 0x1b88694 at 0x1d40f50",
+   "no other field is written in the measured window; enumerators and <>4__this are read-only here"
+  ],
+  "no_writes_on_completion": "On the return-false paths (other-states dispatch T2, stop paths T4/T7-false), Current is never cleared and no field other than state=-1 (and _currentDotIndex on the rotate path) is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 71); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 79); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 85); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 76); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "move": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "file_offset": "0x1d3ce54",
+   "file_offset_note": "Derived as vaddr - 0x4000, the delta pinned by this child's own census metadata_targets (3 entries, all delta 0x4000: WaitForSeconds..ctor vaddr 0x3cd11cc -> file_offset 0x3ccd1cc; SyncDots vaddr 0x1d3f9a0 -> file_offset 0x1d3b9a0; WidgetsCarouselAnim vaddr 0x1d4026c -> file_offset 0x1d3c26c) AND independently proven from the ELF program headers of libil2cpp.so (verified local copy, SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728): the RX LOAD segment spans vaddr 0x1914d6c..0x3f95d80 with file offset = vaddr - 0x4000; the bytes at the MoveNext file_offset in libil2cpp.so are byte-identical to the census .bin.",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 7539,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06001d74",
+   "vaddr": "0x1d40e54"
+  },
+  "reset": {
+   "declaring_type": "<RotateCarouselLoop>d__32",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 82); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "StarsPass.PacksWidgetsAnimator",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census: 74/74 addresses, 8/8 calls, 13/13 taken edges match (FULL coverage; strict taken vs RET: RET 0x1d40f74 counted separately). State dispatch is FULLY RESOLVED from the bytes (cmp #1, two states, no jump table, no indirect branch) — no unassigned case bodies. A lazy method-init guard precedes dispatch (measured). Fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null (fresh tasks.json, rev 2210). This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the yielded-value wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding an IEnumerator makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "note": "NO StartCoroutine call site was measured for this child: the MoveNext window contains no StartCoroutine call, and the factory RotateCarouselLoop() is private with no measured caller. The owner field _rotateCoroutine (Coroutine, owner.cs line 136) is the likely storage for the started handle, but no write to it was measured in this window (U9/U10). Engine scheduling semantics remain external/unobserved (U3)."
+  },
+  "status": "NO_MEASURED_ENTRY_CALL_SITE",
+  "stop_overloads_known_but_external": "NOT measured in this run — no StopCoroutine/StopAllCoroutines vaddr is claimed for this child; Unity docs reference only (see documented_contract_reference_only). The only stop-related evidence is the flag-based stop in this machine itself (_isCarouselRunning, owner.cs line 134) and the SetIsRotateCarousel(bool) signature (owner.cs line 171), bodies NOT measured (U2)."
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the managed callee bodies and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs). State dispatch is FULLY RESOLVED from the bytes (cmp #1, two states, no jump table, no indirect branch in the dispatch) — unlike jump-table children, there are no unassigned case bodies. A lazy method-init guard precedes dispatch (measured, T1).",
+ "semantic_completion": false,
+ "status": null,
+ "task": "T026/STATE_MACHINE/0200050f",
+ "temporal_boundaries": {
+  "first_yield": "State 0 ensures the cached _rotateDelay exists (creating it from _timeBetweenAnims on the first call only) and yields it with next state 1 in a single call — unless _isCarouselRunning is already clear, in which case the first call returns false with no yield.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; termination is the _isCarouselRunning-cleared path (T4/T7-false) or the other-states dispatch (T2). The loop otherwise runs indefinitely, one rotation per _timeBetweenAnims interval.",
+  "terminal": "Clearing _isCarouselRunning (+0xd5) makes the next resume return false with state -1 (T4, or T7-false from the yield block); any state except 0 and 1 also returns false without side effects (T2). Clearing _isRotateCarousel (+0xd4) alone does NOT terminate the loop — it only skips the rotation work while still yielding (T5).",
+  "wait_durations_unknown": "The yielded WaitForSeconds duration is _timeBetweenAnims (+0x68, owner-set, value NOT measured); the actual frame scheduling after yielding is a Unity engine behavior, not measured here (U3).",
+  "yield_value": "Current on every yield is the owner's cached _rotateDelay (WaitForSeconds, +0xd8), stored at 0x1d40f48 with a write barrier immediately after, before state is set to 1. The same instance is re-yielded on every frame."
+ },
+ "title": "Contrato temporal de <RotateCarouselLoop>d__32 — recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:164",
+    "owner.cs:165"
+   ],
+   "id": "T0",
+   "note": "Factory is [IteratorStateMachine(typeof(<RotateCarouselLoop>d__32))] private IEnumerator RotateCarouselLoop(). Allocation, .ctor call site, argument stores and any StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U4/U9). State 0 after construction is presumed per C# iterator convention, NOT measured. The owner field _rotateCoroutine (Coroutine, owner.cs line 136) is the likely storage for the started handle, but no write to it was measured in this window (U9/U10).",
+   "operation": "factory RotateCarouselLoop (start)",
+   "result": "new iterator (presumed state 0)",
+   "state_after": "0 (presumed, not measured)",
+   "state_before": null,
+   "steps": [
+    "factory signature only, from owner.cs lines 164-165"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40e64",
+    "0x1d40e68",
+    "0x1d40e6c",
+    "0x1d40e70",
+    "0x1d40e74",
+    "0x1d40e78",
+    "0x1d40e7c",
+    "0x1d40e80",
+    "0x1d40e84",
+    "0x1d40e88"
+   ],
+   "id": "T1",
+   "note": "Lazy method-init guard, runs before dispatch on every MoveNext call: adrp x20,#0x44fa000 at 0x1d40e64; ldrb flag [x20,#0x3c5] at 0x1d40e68 (flag byte vaddr 0x44fa3c5, in the RW segment of libil2cpp.so); tbnz w8,#0 at 0x1d40e70 -> 0x1d40e88 skips init when set; otherwise x0 = [GOT 0x41ac000+0xf80] and BL 0x1b886e8 at 0x1d40e7c, then flag = 1 at 0x1d40e84. The GOT slot value itself is NOT resolvable from the file on disk (relocated at load time; reads 0x0 in the verified copy) — only its address is pinned (U1). Dispatch follows unchanged.",
+   "operation": "MoveNext entry guard (lazy method-init)",
+   "result": "proceeds to dispatch",
+   "state_after": "unchanged",
+   "state_before": "any (entry)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40e88",
+    "0x1d40e8c",
+    "0x1d40e90",
+    "0x1d40e94",
+    "0x1d40e98",
+    "0x1d40f60",
+    "0x1d40f64",
+    "0x1d40f68",
+    "0x1d40f6c",
+    "0x1d40f70",
+    "0x1d40f74"
+   ],
+   "id": "T2",
+   "note": "Dispatch: ldr state at 0x1d40e88, ldr x20,[x19,#0x20] (<>4__this) at 0x1d40e8c; cmp #1 at 0x1d40e90, b.eq at 0x1d40e94 -> 0x1d40eec (state 1); cbnz w8 at 0x1d40e98 -> 0x1d40f60 (any other state incl. -1): mov w0,wzr, epilogue, ret at 0x1d40f74, return false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callee throw (state was set to -1 at state-1 entry).",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1 (incl. -1)"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40e9c",
+    "0x1d40ea0",
+    "0x1d40ea4",
+    "0x1d40ea8",
+    "0x1d40eac",
+    "0x1d40eb0",
+    "0x1d40eb4",
+    "0x1d40eb8",
+    "0x1d40ebc",
+    "0x1d40ec0",
+    "0x1d40ec4",
+    "0x1d40ec8",
+    "0x1d40ecc",
+    "0x1d40ed0",
+    "0x1d40ed4",
+    "0x1d40ed8",
+    "0x1d40edc",
+    "0x1d40ee0",
+    "0x1d40ee4",
+    "0x1d40ee8"
+   ],
+   "id": "T3",
+   "note": "State 0: state=-1 at 0x1d40ea0 BEFORE the null check and the cached-delay setup; cbz x20 at 0x1d40ea4 -> sink (T8; <>4__this null); mov x21,x20 at 0x1d40ea8; ldr x8,[x21,#0xd8]! at 0x1d40eac (x8 = cached _rotateDelay, x21 becomes its address); cbnz x8 at 0x1d40eb0 -> 0x1d40f3c (already cached, skip creation); otherwise adrp x8,#0x41ac000 at 0x1d40eb4; ldr s8,[x20,#0x68] at 0x1d40eb8 (_timeBetweenAnims, float); ldr x8,[x8,#0xf80] at 0x1d40ebc; ldr x0,[x8] at 0x1d40ec0; BL 0x1b88970 at 0x1d40ec4 (allocation helper, fresh WaitForSeconds in x0); mov v0.16b,v8.16b at 0x1d40ec8 (duration into s0); mov x1,xzr at 0x1d40ecc; mov x22,x0 at 0x1d40ed0; BL WaitForSeconds..ctor at 0x1d40ed4; mov x0,x21 at 0x1d40ed8 (field address); mov x1,x22 at 0x1d40edc; str x22,[x20,#0xd8] at 0x1d40ee0 (_rotateDelay = fresh WaitForSeconds); write barrier BL 0x1b88694 at 0x1d40ee4; b 0x1d40f3c at 0x1d40ee8 (yield block, T7).",
+   "operation": "MoveNext (state 0, ensure cached delay)",
+   "result": "cached _rotateDelay ready; proceeds to the yield block (T7)",
+   "state_after": -1,
+   "state_before": 0
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40eec",
+    "0x1d40ef0",
+    "0x1d40ef4",
+    "0x1d40ef8",
+    "0x1d40efc",
+    "0x1d40f60",
+    "0x1d40f64",
+    "0x1d40f68",
+    "0x1d40f6c",
+    "0x1d40f70",
+    "0x1d40f74"
+   ],
+   "id": "T4",
+   "note": "State 1, loop stopped: state=-1 at 0x1d40ef0 BEFORE the flag checks; cbz x20 at 0x1d40ef4 -> sink (T8; <>4__this null); ldrb w8,[x20,#0xd5] at 0x1d40ef8 (_isCarouselRunning); cbz w8 at 0x1d40efc -> 0x1d40f60: mov w0,wzr, epilogue, ret at 0x1d40f74, return false. The loop terminates; Current keeps the last _rotateDelay (never cleared).",
+   "operation": "MoveNext (state 1, _isCarouselRunning false)",
+   "result": false,
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40eec",
+    "0x1d40ef0",
+    "0x1d40ef4",
+    "0x1d40ef8",
+    "0x1d40efc",
+    "0x1d40f00",
+    "0x1d40f04",
+    "0x1d40f3c"
+   ],
+   "id": "T5",
+   "note": "State 1, rotation paused: same prefix as T4 through the _isCarouselRunning check (set); ldrb w8,[x20,#0xd4] at 0x1d40f00 (_isRotateCarousel); cbz w8 at 0x1d40f04 -> 0x1d40f3c (yield block, T7) WITHOUT doing the rotation work. The loop keeps yielding (and the iterator stays alive) while rotation is paused; only _isCarouselRunning=false terminates it.",
+   "operation": "MoveNext (state 1, _isRotateCarousel false)",
+   "result": "skips the rotation work; proceeds to the yield block (T7)",
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40f08",
+    "0x1d40f0c",
+    "0x1d40f10",
+    "0x1d40f14",
+    "0x1d40f18",
+    "0x1d40f1c",
+    "0x1d40f20",
+    "0x1d40f24",
+    "0x1d40f28",
+    "0x1d40f2c",
+    "0x1d40f30",
+    "0x1d40f34",
+    "0x1d40f38",
+    "0x1d40f3c"
+   ],
+   "id": "T6",
+   "note": "State 1, rotation work: ldr w8,[x20,#0x98] at 0x1d40f08 (_currentDotIndex); ldr x9,[x20,#0x50] at 0x1d40f0c (_dots array); add w8,w8,#1 at 0x1d40f10; str w8,[x20,#0x98] at 0x1d40f14 (_currentDotIndex++); cbz x9 at 0x1d40f18 -> sink (T8; _dots null); ldr w9,[x9,#0x18] at 0x1d40f1c (_dots.Length); cmp w8,w9 at 0x1d40f20; b.ne at 0x1d40f24 -> 0x1d40f2c (no wrap); str wzr,[x20,#0x98] at 0x1d40f28 (_currentDotIndex = 0 when it equals the length — wrap-around); mov x0,x20 at 0x1d40f2c; BL SyncDots at 0x1d40f30; mov x0,x20 at 0x1d40f34; BL WidgetsCarouselAnim at 0x1d40f38; falls through to the yield block at 0x1d40f3c (T7).",
+   "operation": "MoveNext (state 1, rotate)",
+   "result": "_currentDotIndex advanced (wrapped); SyncDots + WidgetsCarouselAnim run; proceeds to the yield block (T7)",
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40f3c",
+    "0x1d40f40",
+    "0x1d40f44",
+    "0x1d40f48",
+    "0x1d40f4c",
+    "0x1d40f50",
+    "0x1d40f54",
+    "0x1d40f58",
+    "0x1d40f5c",
+    "0x1d40f60",
+    "0x1d40f64",
+    "0x1d40f68",
+    "0x1d40f6c",
+    "0x1d40f70",
+    "0x1d40f74"
+   ],
+   "id": "T7",
+   "note": "Shared yield block (reached from T3, T5 and T6): ldrb w8,[x20,#0xd5] at 0x1d40f3c (_isCarouselRunning); cbz w8 at 0x1d40f40 -> 0x1d40f60 (return false — the loop stops even mid-yield if the flag was cleared since the last resume); ldr x1,[x20,#0xd8] at 0x1d40f44 (cached _rotateDelay); str x1,[x19,#0x18]! at 0x1d40f48 (Current = _rotateDelay, x19 becomes its address); mov x0,x19 at 0x1d40f4c; write barrier BL 0x1b88694 at 0x1d40f50; mov w0,#1 at 0x1d40f54; stur w0,[x19,#-8] at 0x1d40f58 (state = 1, since x19 = this+0x18); b 0x1d40f64 at 0x1d40f5c, return true.",
+   "operation": "MoveNext (yield cached _rotateDelay)",
+   "result": true,
+   "state_after": 1,
+   "state_before": "0 (via T3) or 1 (via T5/T6)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1d40ea4",
+    "0x1d40ef4",
+    "0x1d40f18",
+    "0x1d40f78"
+   ],
+   "id": "T8",
+   "note": "Null checks: cbz x20 at 0x1d40ea4 (<>4__this null, state 0), cbz x20 at 0x1d40ef4 (<>4__this null, state 1), cbz x9 at 0x1d40f18 (_dots null); all -> 0x1d40f78 BL 0x1b88980. The sink is the last instruction of the window; no RET follows it in-window; whether it throws (e.g. NullReferenceException/ArgumentNullException), returns, or never returns is UNKNOWN (U1); if it returned, control would fall through into the next method's bytes at 0x1d40f7c, which are not part of this machine.",
+   "operation": "MoveNext (null check failure)",
+   "result": "unknown — control reaches BL 0x1b88980 (U1)",
+   "state_after": -1,
+   "state_before": "0 or 1"
+  }
+ ],
+ "type_definition_index": 1293,
+ "type_token": "0x0200050f",
+ "unassigned_case_bodies": [],
+ "unknowns": [
+  {
+   "evidence": "BL 0x1b886e8 at 0x1d40e7c (method-init guard, x0=[GOT 0x41ac000+0xf80]); BL 0x1b88970 at 0x1d40ec4 (allocation, x0=*([GOT 0x41ac000+0xf80])); BL 0x1b88694 at 0x1d40ee4 (after the _rotateDelay store) and 0x1d40f50 (after the Current store); BL 0x1b88980 at 0x1d40f78 (last instruction of the window, reached only from cbz null checks at 0x1d40ea4, 0x1d40ef4, 0x1d40f18). No helper body was disassembled; only call sites and the return-normal assumption are measured. The GOT slot value is not resolvable from the file on disk (relocated at load time; reads 0x0 in the verified copy).",
+   "id": "U1",
+   "unknown": "Helpers 0x1b886e8 (method-init guard), 0x1b88970 (allocation), 0x1b88694 (write barrier) and 0x1b88980 (failure sink) — exact semantics on the paths of this machine.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a narrow-range disassembly of 0x1b886e8/0x1b88970/0x1b88694/0x1b88980 against the now-present libil2cpp.so (read-only)."
+  },
+  {
+   "evidence": "The loop is controlled by two owner flags: _isCarouselRunning (+0xd5, owner.cs line 134) terminates the loop when clear (T4/T7-false); _isRotateCarousel (+0xd4, owner.cs line 133) only pauses the rotation work (T5). SetIsRotateCarousel(bool) (owner.cs line 171) is the visible setter for _isRotateCarousel; NO setter for _isCarouselRunning is declared in the measured owner.cs, and neither setter body was measured.",
+   "id": "U2",
+   "unknown": "Loop control provenance: who sets _isCarouselRunning (and when it is cleared to stop the loop), and the body of SetIsRotateCarousel.",
+   "what_would_resolve_it": "Call-site recovery for the flag writes (global-metadata.dat + metadata_methods.jsonl, both absent) or runtime observation."
+  },
+  {
+   "evidence": "No StartCoroutine call site was measured for this child; the yielded value is the owner's cached WaitForSeconds (_rotateDelay). No scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of yielding (WaitForSeconds) and of the (unmeasured) start call — no measured frame duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Called at 0x1d40ed4 (WaitForSeconds..ctor, metadata_target in census), 0x1d40f30 (SyncDots, metadata_target in census) and 0x1d40f38 (WidgetsCarouselAnim, metadata_target in census); no body was disassembled.",
+   "id": "U4",
+   "unknown": "Bodies of the managed callees (WaitForSeconds..ctor, SyncDots, WidgetsCarouselAnim); in particular what SyncDots and WidgetsCarouselAnim do with _currentDotIndex and the widget images.",
+   "what_would_resolve_it": "Narrow-range disassembly of each callee at its vaddr against the now-present libil2cpp.so (read-only) plus runtime observation."
+  },
+  {
+   "evidence": "Window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false. Window 0x1d40e54..0x1d40f7c (296 bytes).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat (still absent, 404 on main) + narrow-range disassembly against the now-present libil2cpp.so."
+  },
+  {
+   "evidence": "owner.cs lines 71, 73, 76, 79, 82, 85: stubs only ([DebuggerHidden], get_Current Length: 8 hints). No .bin/.asm.txt exists for any of them. In particular whether Dispose clears Current or sets state is UNKNOWN; do NOT reuse the pilot's single-RET Dispose finding, which belongs to different machines.",
+   "id": "U6",
+   "unknown": "Dispose / Reset / get_Current (both) / .ctor bodies — NOT measured in this run (signatures only, from the owner .cs).",
+   "what_would_resolve_it": "Recovery of the four method bodies (vaddr/token/bytes) from global-metadata.dat + metadata_methods.jsonl (both absent) and disassembly against libil2cpp.so."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (fresh tasks.json download, rev 2210, main HEAD d59ef7f3): this child lists T022/T023/T024/T025 as dependencies; T022/T023/T024/T025 all pending; T025 children 7 done / 9 ready / 1 rejected; T024 has no children.",
+   "id": "U7",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is pending with 0 children (unreconciled); T025 is pending (7 done, 9 ready, 1 rejected); T022/T023 are pending and were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1 and scheduler semantics U3)."
+  },
+  {
+   "evidence": "inspection: start 0x1d40e54, exclusive_stop 0x1d40f7c, bytes 296, capped=false, complete_body_proven=false, next_metadata_start 0x1d40f7c. The trailing BL 0x1b88980 at 0x1d40f78 is the last instruction of the window; any bytes after it belong to the next method by the census bound, not by body-extent proof.",
+   "id": "U8",
+   "unknown": "Window completeness: the MoveNext body beyond the inspection window (if any) is unproven.",
+   "what_would_resolve_it": "Method-body extent proof from global-metadata.dat (absent) or a decompiler run with a narrow range."
+  },
+  {
+   "evidence": "Factory RotateCarouselLoop() is private (owner.cs lines 164-165); no call site of the factory and no StartCoroutine call site for this machine was measured in this run. The owner field _rotateCoroutine (Coroutine, owner.cs line 136) is the likely storage for the started handle.",
+   "id": "U9",
+   "unknown": "Caller / start provenance: who calls the private factory, with which arguments, and how the coroutine is started (StartCoroutine call site not measured).",
+   "what_would_resolve_it": "Call-site recovery for the factory (global-metadata.dat + metadata_methods.jsonl, both absent) or runtime observation."
+  },
+  {
+   "evidence": "owner.cs line 136 declares 'private Coroutine _rotateCoroutine; //Field offset: 0xE0' (signature only). No write to +0xe0 was measured in the MoveNext window, and the yielded value (the cached _rotateDelay) is stored only as Current. The OnDestroy() signature (owner.cs line 160) is the only destruction-related evidence, body NOT measured.",
+   "id": "U10",
+   "unknown": "Coroutine-handle tracking: whether _rotateCoroutine is ever assigned (and by whom), and how the loop is stopped from outside (OnDestroy body NOT measured).",
+   "what_would_resolve_it": "Bodies of the factory caller and of OnDestroy (global-metadata.dat + metadata_methods.jsonl, both absent) plus runtime observation of a stop."
+  },
+  {
+   "evidence": "Parent acceptance: 449 T026 children (297 done / 152 pending on main rev 2210); machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 event declarations or the 1,147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}

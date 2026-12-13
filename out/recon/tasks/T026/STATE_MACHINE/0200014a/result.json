@@ -1,0 +1,679 @@
+{
+ "base": {
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "main_head": "d59ef7f3",
+  "queue_revision": 2210,
+  "state_in_queue": "pending"
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy method-init guard helper (il2cpp runtime helper, inferred: called once with x0 = [GOT 0x41b05b0] when the flag byte at [x20,#0x6de] (x20 = 0x44fe000) is clear; exact semantics NOT proven, U1).",
+   "site": "0x23bcfc8",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Allocation helper (il2cpp runtime helper, inferred: called with x0 = *([GOT 0x41b05b0]) and returns the fresh WaitForEndOfFrame instance in x0; exact semantics NOT proven, U1).",
+   "site": "0x23bcff8",
+   "target": "0x1b88970"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.WaitForEndOfFrame..ctor (x0 = fresh instance, x1 = xzr); body NOT measured (U2).",
+   "site": "0x23bd004",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.WaitForEndOfFrame",
+    "name": ".ctor",
+    "token": "0x060007e3",
+    "method_definition_index": 87099,
+    "parameter_count": 0,
+    "vaddr": "0x3cd11b4",
+    "file_offset": "0x3ccd1b4"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Write barrier (il2cpp runtime helper, inferred from usage: called with x0 = address of the Current field (+0x18) after the pre-indexed store and x1 = stored value; exact semantics NOT proven, U1).",
+   "site": "0x23bd014",
+   "target": "0x1b88694"
+  },
+  {
+   "kind": "BL",
+   "note": "UnityEngine.UI.ScrollRect.get_normalizedPosition (x0 = field at <>4__this+0x40, the ScrollRect receiver; returns Vector2 in s0/s1 for the UpdateDistance call); body NOT measured (U2).",
+   "site": "0x23bd040",
+   "target": {
+    "image": "UnityEngine.UI.dll",
+    "declaring_type": "UnityEngine.UI.ScrollRect",
+    "name": "get_normalizedPosition",
+    "token": "0x060003fb",
+    "method_definition_index": 100508,
+    "parameter_count": 0,
+    "vaddr": "0x3f20164",
+    "file_offset": "0x3f1c164"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "SimpleUI.ScrollExtensions.DynamicScrollPoint.UpdateDistance (x0 = <>4__this, Vector2 normalizedPosition in s0/s1); body NOT measured (U2).",
+   "site": "0x23bd048",
+   "target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "SimpleUI.ScrollExtensions.DynamicScrollPoint",
+    "name": "UpdateDistance",
+    "token": "0x06000b9b",
+    "method_definition_index": 2970,
+    "parameter_count": 1,
+    "vaddr": "0x23bce94",
+    "file_offset": "0x23b8e94"
+   }
+  },
+  {
+   "kind": "BL",
+   "note": "Failure sink (il2cpp runtime helper, inferred: reached only from cbz null checks); whether it throws or returns is UNKNOWN (U1). Last instruction of the window; no RET follows it in-window.",
+   "site": "0x23bd05c",
+   "target": "0x1b88980"
+  }
+ ],
+ "cancellation": {
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18) or the <>4__this field (U6).",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse the pilot's single-RET finding, which belongs to different machines.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-03-sub-batch-12"
+ },
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "current_limit": "Current (+0x18) is written only on the state-0 yield path: a fresh WaitForEndOfFrame at 0x23bd00c (with write barrier BL 0x1b88694 at 0x23bd014). No clear of Current on normal termination is observed in the measured window (the completion path T4 and the other-states path T2 write no field). The get_Current bodies were NOT measured, so the read itself is not certified here (U6).",
+ "divergences": [
+  {
+   "field": "spec.external_inputs_missing[0]",
+   "found": "libil2cpp.so IS on main now at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD); verified local copy SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728; used read-only for the file_offset/ELF cross-check in this run",
+   "impact": "Strengthens this contract: file_offset delta 0x4000 independently proven from ELF headers + byte-equality (not just census-pinned); no scope change.",
+   "spec_claim": "out/recon/il2cpp/libil2cpp.so 404 on main (not versioned; user PC/Drive only)"
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "bytes": 1480,
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/SimpleUI/ScrollExtensions/DynamicScrollPoint.cs)",
+   "note": "<UpdateDistanceDelay>d__3 class line 6 (3 fields, offsets +0x10..+0x20); get_Current Length: 8 (lines 15, 21); ctor line 25; MoveNext line 27; Reset line 36; Dispose line 39; factory UpdateDistanceDelay() with [IteratorStateMachine] lines 53-54; UpdateDistance(Vector2) line 51",
+   "sha256": "8c61a745934f8a71e42a6a9785f2d4b65007494d34bc1df42ee8a157a3cc6a4d"
+  },
+  {
+   "bytes": 11864,
+   "file": "census.json (out/recon/t026-flow-census/0200014a.json)",
+   "note": "46 reachable instructions, 184-byte MoveNext window, bounded_flow_only; SHA verified against the spec and against a fresh download from main in this run; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run",
+   "sha256": "9a90ee3cb0d939d11d89a3181113ab6c5a91ec4afb31882ab51947ab7264c395"
+  },
+  {
+   "bytes": 184,
+   "file": "census.bin (out/recon/t026-flow-census/0200014a.bin)",
+   "note": "MoveNext window 0x23bcfa8..0x23bd060 (184 bytes); SHA verified against census inspection.sha256 and against a fresh download from main in this run; bytes at file_offset 0x23b8fa8 in libil2cpp.so (verified copy) are byte-identical; disassembled in this run with capstone 5.0.7",
+   "sha256": "e867ba0fbf754a06525ad0e9f897f1a7c8acbf510932452ccc09390da1782d30"
+  },
+  {
+   "bytes": 1660,
+   "file": "move-next.asm.txt",
+   "note": "Capstone disassembly produced in this run from the verified .bin (capstone 5.0.7, workspace venv — NOT repo code), AArch64 LE, base 0x23bcfa8; 46 instructions",
+   "sha256": "20549e457e82870a4762ed4f1bc636cf1e966b04e08bbd2a9e55212784212f7d"
+  },
+  {
+   "bytes": 3182,
+   "file": "crosscheck.json",
+   "note": "Cross-check produced in this run: 46/46 addresses, 7/7 calls, 6/6 taken edges match the census (RET counted separately: census nonfallthrough 7 = taken 6 + 1 RET)",
+   "sha256": "64fa0745b86f21048b611ba4f9efc10d7fa4ea407f079704667114a27efa538f"
+  },
+  {
+   "bytes": 4567858,
+   "file": "tasks.json (fresh download from main in this run)",
+   "note": "Child record: state pending, disposition unresolved_scope_pending (proposal), dependencies T022/T023/T024/T025, attempts=[], review=null; read-only in this run. Verified against main HEAD d59ef7f3 (tasks.json SHA c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd, rev 2210).",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  {
+   "file": "batch-03/specs_sub-batch-12.json",
+   "note": "Child spec (id, acceptance, allowed_paths out/recon/tasks/T026/STATE_MACHINE/0200014a/**, batch 12); every field re-verified against current evidence in this run — see divergences[] (libil2cpp.so presence).",
+   "sha256": "f0deff5486e522d2a666a93f4835dc1a611b734e2dbc7f0aa4091a96eb57d556"
+  },
+  {
+   "bytes": 74680624,
+   "file": "libil2cpp.so (verified local copy, batch-03/inputs/libil2cpp.so)",
+   "note": "Read-only use in this run: ELF program-header proof of the file_offset delta 0x4000 (RX LOAD segment vaddr 0x1914d6c..0x3f95d80) and byte-equality check of the MoveNext window at file_offset; never executed.",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  {
+   "file": "out/recon/tasks/T026/STATE_MACHINE/0200019d/result.json (on main)",
+   "note": "FORMAT MODEL ONLY — merged done child (schema_version 2); no content copied, only the result.json key structure and the done-standard calibration (Dispose/Reset/get_Current/factory unmeasured, explicit unknowns, independent review before done).",
+   "sha256": "acc645119c2f7e60b70c87bf8bfb897f64b2106588a2469fafd24f69a5e0ee1b"
+  }
+ ],
+ "exception_and_error": {
+  "callback_throw": "If any callee throws (the allocation helper, WaitForEndOfFrame..ctor, get_normalizedPosition, UpdateDistance, or the runtime helpers), MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored before every call on both state paths), so a later MoveNext takes the other-states path (T2) and returns false — but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 store precedes every call on both state paths: at 0x23bcfe8 on the state-0 path (before the allocation) and at 0x23bd02c on the state-1 path (before the null checks and calls); if any of those throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to the managed callees, the runtime helpers and the allocation helper return normally unless an error path is explicitly described.",
+  "null_checks": "2 cbz site(s) in the window (0x23bd030, 0x23bd038); both converge on helper 0x1b88980 at 0x23bd05c (T-sink transitions T5/T6). Whether the sink helper throws (e.g. NullReferenceException/ArgumentNullException), returns, or never returns is UNKNOWN (U1).",
+  "reset": "NOT measured in this run — the Reset body is unknown (U6); no throw is claimed."
+ },
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — re-confirmed in this run (HTTP 404); NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — re-confirmed in this run (HTTP 404); NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": null,
+   "status": "Listed as an input_ref of this child in the spec; NOT fetched in this run; NOT depended on"
+  }
+ ],
+ "factory_allocated_type": {
+  "note": "Factory signature only, from the owner .cs (lines 53-54); allocation, .ctor call site and argument stores NOT measured in this run — no factory .bin/.asm.txt exists (U4/U9).",
+  "owner": "<UpdateDistanceDelay>d__3",
+  "signature": "private IEnumerator UpdateDistanceDelay() { }",
+  "typedef_index": 328
+ },
+ "fields": [
+  {
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'",
+   "name": "<>1__state",
+   "offset": 16
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'",
+   "name": "<>2__current",
+   "offset": 24
+  },
+  {
+   "cpp2il_confirmation": "owner.cs line 10: 'public DynamicScrollPoint <>4__this; //Field offset: 0x20'",
+   "name": "<>4__this",
+   "offset": 32
+  }
+ ],
+ "flow_census_crosscheck": {
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run.",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "bin_sha256": "e867ba0fbf754a06525ad0e9f897f1a7c8acbf510932452ccc09390da1782d30",
+  "calls_confirmed": "7/7 — see calls[] (3 with census metadata_targets, 1 allocation helper, 1 method-init guard helper, 1 write barrier, 1 failure sink)",
+  "complete_body_proven": false,
+  "disassembly_in_this_run": {
+   "addresses_match_census": "46/46",
+   "calls_match_census": "7/7",
+   "taken_edges_match_census": "6/6 (strict taken; RET 0x23bd058 named separately, never counted as taken)",
+   "tool": "capstone 5.0.7 (python, workspace .venv-capstone — NOT repo code); stored move-next.asm.txt produced in this run from the SHA-verified .bin",
+   "window": "0x23bcfa8..0x23bd060 (184 bytes)"
+  },
+  "dispatch_edges_confirmed": [
+   "lazy method-init guard precedes dispatch: ldrb flag at [x20,#0x6de] (x20 = 0x44fe000) at 0x23bcfb4; tbnz w8,#0 at 0x23bcfbc -> 0x23bcfd4 (skip init when set); init helper BL 0x1b886e8 at 0x23bcfc8 then flag=1 at 0x23bcfd0",
+   "ldr state at 0x23bcfd4 +0x10; cmp w8,#1; b.eq -> state-1 body; cbnz w8 -> return-false path (any other state incl. -1)",
+   "state 0 falls through to the yield body; state 1 enters the work body; no jump table, no indirect branch in the dispatch",
+   "single RET at 0x23bd058 (census RET edge, counted separately from the 6 taken edges)"
+  ],
+  "exception_edges_recovered": false,
+  "file": "out/recon/t026-flow-census/0200014a.json",
+  "reachable_instructions": 46,
+  "sha256": "9a90ee3cb0d939d11d89a3181113ab6c5a91ec4afb31882ab51947ab7264c395",
+  "status": "bounded_flow_only",
+  "unknown_control": [],
+  "window": "0x23bcfa8..0x23bd060 (184 bytes), next metadata start, capped=false"
+ },
+ "inspection_windows": {
+  "ctor": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "dispose": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "generic_current": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  },
+  "move": {
+   "bytes": 184,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true,
+   "exclusive_stop": "0x23bd060",
+   "sha256": "e867ba0fbf754a06525ad0e9f897f1a7c8acbf510932452ccc09390da1782d30",
+   "start": "0x23bcfa8"
+  },
+  "reset": {
+   "complete_body_proven": false,
+   "measured": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry.",
+   "start": null
+  }
+ },
+ "machine": "<UpdateDistanceDelay>d__3",
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "effect": "Lazy method-init guard helper (il2cpp runtime helper, inferred: called once with x0 = [GOT 0x41b05b0] when the flag byte at [x20,#0x6de] (x20 = 0x44fe000) is clear; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b886e8 at 0x23bcfc8",
+    "site": "0x23bcfc8"
+   },
+   {
+    "effect": "Allocation helper (il2cpp runtime helper, inferred: called with x0 = *([GOT 0x41b05b0]) and returns the fresh WaitForEndOfFrame instance in x0; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88970 at 0x23bcff8",
+    "site": "0x23bcff8"
+   },
+   {
+    "effect": "UnityEngine.WaitForEndOfFrame..ctor (x0 = fresh instance, x1 = xzr); body NOT measured (U2).",
+    "receiver": "fresh WaitForEndOfFrame",
+    "shape": "BL META:ctor at 0x23bd004",
+    "site": "0x23bd004"
+   },
+   {
+    "effect": "Write barrier (il2cpp runtime helper, inferred from usage: called with x0 = address of the Current field (+0x18) after the pre-indexed store and x1 = stored value; exact semantics NOT proven, U1).",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88694 at 0x23bd014",
+    "site": "0x23bd014"
+   },
+   {
+    "effect": "UnityEngine.UI.ScrollRect.get_normalizedPosition (x0 = field at <>4__this+0x40, the ScrollRect receiver; returns Vector2 in s0/s1 for the UpdateDistance call); body NOT measured (U2).",
+    "receiver": "field at <>4__this+0x40 (ScrollRect, U10)",
+    "shape": "BL META:get_normalizedPosition at 0x23bd040",
+    "site": "0x23bd040"
+   },
+   {
+    "effect": "SimpleUI.ScrollExtensions.DynamicScrollPoint.UpdateDistance (x0 = <>4__this, Vector2 normalizedPosition in s0/s1); body NOT measured (U2).",
+    "receiver": "<>4__this / DynamicScrollPoint",
+    "shape": "BL META:UpdateDistance at 0x23bd048",
+    "site": "0x23bd048"
+   },
+   {
+    "effect": "Failure sink (il2cpp runtime helper, inferred: reached only from cbz null checks); whether it throws or returns is UNKNOWN (U1). Last instruction of the window; no RET follows it in-window.",
+    "receiver": "runtime helper",
+    "shape": "BL 0x1b88980 at 0x23bd05c",
+    "site": "0x23bd05c"
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext (census-confirmed, 3 with metadata_targets): WaitForEndOfFrame..ctor 0x3cd11b4, ScrollRect.get_normalizedPosition 0x3f20164, DynamicScrollPoint.UpdateDistance 0x23bce94. Runtime helpers: 0x1b886e8 (method-init guard, 1x), 0x1b88970 (allocation, 1x), 0x1b88694 (write barrier, 1x), 0x1b88980 (failure sink, 1x). No BLR/dynamic delegate invocation in this window. The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U7).",
+  "field_writes_in_movenext": [
+   "static-init flag byte at [x20,#0x6de] (x20 = 0x44fe000) = 1 at 0x23bcfd0, only on the first MoveNext call (guard path)",
+   "state (+0x10) = -1 at 0x23bcfe8 on the state-0 path before the allocation, then 1 at 0x23bd01c (yield, next state 1); state (+0x10) = -1 at 0x23bd02c on the state-1 path before the null checks and calls",
+   "Current (+0x18) = fresh WaitForEndOfFrame at 0x23bd00c (yield, next state 1) with write barrier BL 0x1b88694 at 0x23bd014",
+   "no other field is written in the measured window; <>4__this is read-only here"
+  ],
+  "no_writes_on_completion": "On the return-false paths (other-states dispatch T2, completion T4), Current is never cleared and no field other than state=-1 is written."
+ },
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "methods": {
+  "ctor": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "measured": false,
+   "name": ".ctor",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 25); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 33); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "measured": false,
+   "name": "System.IDisposable.Dispose",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 39); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "measured": false,
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 30); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "move": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "file_offset": "0x23b8fa8",
+   "file_offset_note": "Derived as vaddr - 0x4000, the delta pinned by this child's own census metadata_targets (3 entries, all delta 0x4000: WaitForEndOfFrame..ctor vaddr 0x3cd11b4 -> file_offset 0x3ccd1b4; ScrollRect.get_normalizedPosition vaddr 0x3f20164 -> file_offset 0x3f1c164; UpdateDistance vaddr 0x23bce94 -> file_offset 0x23b8e94) AND independently proven from the ELF program headers of libil2cpp.so (verified local copy, SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728): the RX LOAD segment spans vaddr 0x1914d6c..0x3f95d80 with file offset = vaddr - 0x4000; the bytes at the MoveNext file_offset in libil2cpp.so are byte-identical to the census .bin.",
+   "image": "Assembly-CSharp.dll",
+   "method_definition_index": 2974,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "token": "0x06000b9f",
+   "vaddr": "0x23bcfa8"
+  },
+  "reset": {
+   "declaring_type": "<UpdateDistanceDelay>d__3",
+   "measured": false,
+   "name": "System.Collections.IEnumerator.Reset",
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 36); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "owner": "SimpleUI.ScrollExtensions.DynamicScrollPoint",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "reconciliation": {
+  "not_changed": [],
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census: 46/46 addresses, 7/7 calls, 6/6 taken edges match (FULL coverage; strict taken vs RET: RET 0x23bd058 counted separately). State dispatch is FULLY RESOLVED from the bytes (cmp #1, two states, no jump table, no indirect branch) — no unassigned case bodies. A lazy method-init guard precedes dispatch (measured). Fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ]
+ },
+ "review_gate": {
+  "note": "The queue record for this child has attempts=[], review=null (fresh tasks.json, rev 2210). This contract has NOT been independently reviewed yet.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review."
+ },
+ "scheduler_boundary": {
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the yielded-value wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding an IEnumerator makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "entry_used": {
+   "note": "NO StartCoroutine call site was measured for this child: the MoveNext window contains no StartCoroutine call, and the factory UpdateDistanceDelay() is private with no measured caller. Who starts this coroutine (and whether via StartCoroutine) is UNKNOWN (U9). Engine scheduling semantics remain external/unobserved (U3)."
+  },
+  "status": "NO_MEASURED_ENTRY_CALL_SITE",
+  "stop_overloads_known_but_external": "NOT measured in this run — no StopCoroutine/StopAllCoroutines vaddr is claimed for this child; Unity docs reference only (see documented_contract_reference_only)."
+ },
+ "schema_version": 2,
+ "scope": "One iterator lifecycle plus factory boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the managed callee bodies and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs). State dispatch is FULLY RESOLVED from the bytes (cmp #1, two states, no jump table, no indirect branch in the dispatch) — unlike jump-table children, there are no unassigned case bodies. A lazy method-init guard precedes dispatch (measured, T1).",
+ "semantic_completion": false,
+ "status": null,
+ "task": "T026/STATE_MACHINE/0200014a",
+ "temporal_boundaries": {
+  "first_yield": "State 0 yields a fresh WaitForEndOfFrame (allocated in this call) with next state 1 in a single call; no work runs before the first yield (apart from the lazy method-init guard on the very first call).",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; termination is the state-1 work path (T4) or the other-states dispatch (T2).",
+  "terminal": "State 1 runs the work once and returns false with state -1 (T4); any state except 0 and 1 also returns false without side effects (T2). Each instance runs at most two MoveNext calls (state 0, then state 1); there is no re-arm in this machine — repetition would require a fresh instance from the factory, whose caller is unknown (U9).",
+  "wait_durations_unknown": "The yielded WaitForEndOfFrame defers resumption to the end of the frame; the actual frame scheduling after yielding is a Unity engine behavior, not measured here (U3).",
+  "yield_value": "Current on the state-0 yield is a fresh WaitForEndOfFrame, stored at 0x23bd00c with a write barrier immediately after, before state is set to 1."
+ },
+ "title": "Contrato temporal de <UpdateDistanceDelay>d__3 — recorte local condicionado",
+ "transitions": [
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:53",
+    "owner.cs:54"
+   ],
+   "id": "T0",
+   "note": "Factory is [IteratorStateMachine(typeof(<UpdateDistanceDelay>d__3))] private IEnumerator UpdateDistanceDelay(). Allocation, .ctor call site, argument stores and any StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U4/U9). State 0 after construction is presumed per C# iterator convention, NOT measured.",
+   "operation": "factory UpdateDistanceDelay (start)",
+   "result": "new iterator (presumed state 0)",
+   "state_after": "0 (presumed, not measured)",
+   "state_before": null,
+   "steps": [
+    "factory signature only, from owner.cs lines 53-54"
+   ]
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bcfb0",
+    "0x23bcfb4",
+    "0x23bcfb8",
+    "0x23bcfbc",
+    "0x23bcfc0",
+    "0x23bcfc4",
+    "0x23bcfc8",
+    "0x23bcfcc",
+    "0x23bcfd0",
+    "0x23bcfd4"
+   ],
+   "id": "T1",
+   "note": "Lazy method-init guard, runs before dispatch on every MoveNext call: adrp x20,#0x44fe000 at 0x23bcfb0; ldrb flag [x20,#0x6de] at 0x23bcfb4 (flag byte vaddr 0x44fe6de, in the RW segment of libil2cpp.so; on-disk value 0x00, i.e. unset); tbnz w8,#0 at 0x23bcfbc -> 0x23bcfd4 skips init when set; otherwise x0 = [GOT 0x41b05b0] (adrp 0x41b0000 + 0x5b0) and BL 0x1b886e8 at 0x23bcfc8, then flag = 1 at 0x23bcfd0. The GOT slot value itself is NOT resolvable from the file on disk (relocated at load time; reads 0x0 in the verified copy) — only its address is pinned (U1). Dispatch follows unchanged.",
+   "operation": "MoveNext entry guard (lazy method-init)",
+   "result": "proceeds to dispatch",
+   "state_after": "unchanged",
+   "state_before": "any (entry)"
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bcfd4",
+    "0x23bcfd8",
+    "0x23bcfdc",
+    "0x23bcfe0",
+    "0x23bd04c",
+    "0x23bd050",
+    "0x23bd054",
+    "0x23bd058"
+   ],
+   "id": "T2",
+   "note": "Dispatch: ldr state at 0x23bcfd4, cmp #1 at 0x23bcfd8, b.eq at 0x23bcfdc -> 0x23bd024 (state 1); cbnz w8 at 0x23bcfe0 -> 0x23bd04c (any other state incl. -1): mov w0,wzr, epilogue, ret at 0x23bd058, return false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callee throw (state was set to -1 at state-1 entry).",
+   "operation": "MoveNext",
+   "result": false,
+   "state_after": "unchanged",
+   "state_before": "any int32 except 0 and 1 (incl. -1)"
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bcfe4",
+    "0x23bcfe8",
+    "0x23bcfec",
+    "0x23bcff0",
+    "0x23bcff4",
+    "0x23bcff8",
+    "0x23bcffc",
+    "0x23bd000",
+    "0x23bd004",
+    "0x23bd008",
+    "0x23bd00c",
+    "0x23bd010",
+    "0x23bd014",
+    "0x23bd018",
+    "0x23bd01c",
+    "0x23bd020",
+    "0x23bd050",
+    "0x23bd054",
+    "0x23bd058"
+   ],
+   "id": "T3",
+   "note": "State 0: state=-1 stored at 0x23bcfe8 BEFORE the allocation; x8 = [GOT 0x41b05b0] at 0x23bcff0, x0 = [x8] at 0x23bcff4, BL 0x1b88970 at 0x23bcff8 (allocation helper, returns the fresh instance in x0); mov x1,xzr at 0x23bcffc; mov x20,x0 at 0x23bd000; BL WaitForEndOfFrame..ctor at 0x23bd004; mov x0,x19 at 0x23bd008; str x20,[x0,#0x18]! at 0x23bd00c (pre-indexed store of Current, x0 becomes the field address); mov x1,x20 at 0x23bd010; write barrier BL 0x1b88694 at 0x23bd014; mov w0,#1 at 0x23bd018, stur state=1 at 0x23bd01c, b epilogue at 0x23bd020, return true. The yielded value is a fresh WaitForEndOfFrame; no frame wait is created here — Unity resumes the iterator at end of frame (U3).",
+   "operation": "MoveNext (state 0)",
+   "result": true,
+   "state_after": 1,
+   "state_before": 0
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bd024",
+    "0x23bd028",
+    "0x23bd02c",
+    "0x23bd030",
+    "0x23bd034",
+    "0x23bd038",
+    "0x23bd03c",
+    "0x23bd040",
+    "0x23bd044",
+    "0x23bd048",
+    "0x23bd04c",
+    "0x23bd050",
+    "0x23bd054",
+    "0x23bd058"
+   ],
+   "id": "T4",
+   "note": "State 1: ldr x20,[x19,#0x20] (<>4__this) at 0x23bd024; state=-1 at 0x23bd02c before the null checks and calls; cbz x20 at 0x23bd030 and cbz x0 at 0x23bd038 both skip to the sink (T5/T6); otherwise ldr x0,[x20,#0x40] at 0x23bd034 (ScrollRect receiver, U10), mov x1,xzr at 0x23bd03c, BL ScrollRect.get_normalizedPosition at 0x23bd040 (Vector2 result in s0/s1), mov x0,x20 at 0x23bd044, BL DynamicScrollPoint.UpdateDistance at 0x23bd048, then mov w0,wzr at 0x23bd04c, return false. Completion: the distance update ran once; Current keeps the last WaitForEndOfFrame (never cleared).",
+   "operation": "MoveNext (state 1, this and ScrollRect non-null)",
+   "result": false,
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bd024",
+    "0x23bd028",
+    "0x23bd02c",
+    "0x23bd030",
+    "0x23bd05c"
+   ],
+   "id": "T5",
+   "note": "cbz x20 at 0x23bd030 -> 0x23bd05c BL 0x1b88980; the sink is the last instruction of the window; no RET follows it in-window; whether it throws (e.g. NullReferenceException/ArgumentNullException) or returns is UNKNOWN (U1); if it returned, control would fall through into the next method's bytes at 0x23bd060, which are not part of this machine.",
+   "operation": "MoveNext (state 1, <>4__this null)",
+   "result": "unknown — control reaches BL 0x1b88980 (U1)",
+   "state_after": -1,
+   "state_before": 1
+  },
+  {
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23bd024",
+    "0x23bd028",
+    "0x23bd02c",
+    "0x23bd030",
+    "0x23bd034",
+    "0x23bd038",
+    "0x23bd05c"
+   ],
+   "id": "T6",
+   "note": "cbz x0 at 0x23bd038 -> 0x23bd05c BL 0x1b88980 (same sink as T5). The receiver field at <>4__this+0x40 is null here; its declared name/type are NOT in the measured owner.cs (ScrollPoint base class not measured) — U10. Result unknown (U1).",
+   "operation": "MoveNext (state 1, ScrollRect field null)",
+   "result": "unknown — control reaches BL 0x1b88980 (U1)",
+   "state_after": -1,
+   "state_before": 1
+  }
+ ],
+ "type_definition_index": 328,
+ "type_token": "0x0200014a",
+ "unassigned_case_bodies": [],
+ "unknowns": [
+  {
+   "evidence": "BL 0x1b886e8 at 0x23bcfc8 (method-init guard, x0=[GOT 0x41b05b0]); BL 0x1b88970 at 0x23bcff8 (allocation, x0=*([GOT 0x41b05b0])); BL 0x1b88694 at 0x23bd014 (after the Current store); BL 0x1b88980 at 0x23bd05c (last instruction of the window, reached only from cbz null checks at 0x23bd030, 0x23bd038). No helper body was disassembled; only call sites and the return-normal assumption are measured. The GOT slot value is not resolvable from the file on disk (relocated at load time; reads 0x0 in the verified copy).",
+   "id": "U1",
+   "unknown": "Helpers 0x1b886e8 (method-init guard), 0x1b88970 (allocation), 0x1b88694 (write barrier) and 0x1b88980 (failure sink) — exact semantics on the paths of this machine.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a narrow-range disassembly of 0x1b886e8/0x1b88970/0x1b88694/0x1b88980 against the now-present libil2cpp.so (read-only)."
+  },
+  {
+   "evidence": "Called at 0x23bd004 (WaitForEndOfFrame..ctor, metadata_target in census), 0x23bd040 (ScrollRect.get_normalizedPosition, metadata_target in census) and 0x23bd048 (DynamicScrollPoint.UpdateDistance, metadata_target in census); no body was disassembled.",
+   "id": "U2",
+   "unknown": "Bodies of the managed callees (WaitForEndOfFrame..ctor, ScrollRect.get_normalizedPosition, DynamicScrollPoint.UpdateDistance); in particular what UpdateDistance does with the normalized position and whether get_normalizedPosition has side effects.",
+   "what_would_resolve_it": "Narrow-range disassembly of each callee at its vaddr against the now-present libil2cpp.so (read-only) plus runtime observation."
+  },
+  {
+   "evidence": "No StartCoroutine call site was measured for this child; the yielded value is a fresh WaitForEndOfFrame (caller-independent). No scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of yielding (WaitForEndOfFrame) and of the (unmeasured) start call — no measured frame duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "evidence": "Factory signature private IEnumerator UpdateDistanceDelay() { } (owner.cs lines 53-54); no factory .bin/.asm.txt exists. The factory is private and no caller was measured.",
+   "id": "U4",
+   "unknown": "Factory body: what the factory stores into the fresh instance (in particular <>4__this) and when the instance is first resumed.",
+   "what_would_resolve_it": "Narrow-range disassembly of the factory at its vaddr (from global-metadata.dat + metadata_methods.jsonl, both absent) against the now-present libil2cpp.so, plus runtime observation of first resumption."
+  },
+  {
+   "evidence": "Window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false. Window 0x23bcfa8..0x23bd060 (184 bytes).",
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window).",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat (still absent, 404 on main) + narrow-range disassembly against the now-present libil2cpp.so."
+  },
+  {
+   "evidence": "owner.cs lines 25, 27, 30, 33, 36, 39: stubs only ([DebuggerHidden], get_Current Length: 8 hints). No .bin/.asm.txt exists for any of them. In particular whether Dispose clears Current or sets state is UNKNOWN; do NOT reuse the pilot's single-RET Dispose finding, which belongs to different machines.",
+   "id": "U6",
+   "unknown": "Dispose / Reset / get_Current (both) / .ctor bodies — NOT measured in this run (signatures only, from the owner .cs).",
+   "what_would_resolve_it": "Recovery of the four method bodies (vaddr/token/bytes) from global-metadata.dat + metadata_methods.jsonl (both absent) and disassembly against libil2cpp.so."
+  },
+  {
+   "dependency": "T022",
+   "evidence": "Queue record (fresh tasks.json download, rev 2210, main HEAD d59ef7f3): this child lists T022/T023/T024/T025 as dependencies; T022/T023/T024/T025 all pending; T025 children 7 done / 9 ready / 1 rejected; T024 has no children.",
+   "id": "U7",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is pending with 0 children (unreconciled); T025 is pending (7 done, 9 ready, 1 rejected); T022/T023 are pending and were not examined in this run. No required dependency is hidden or fabricated: whatever T022–T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1 and scheduler semantics U3)."
+  },
+  {
+   "evidence": "inspection: start 0x23bcfa8, exclusive_stop 0x23bd060, bytes 184, capped=false, complete_body_proven=false, next_metadata_start 0x23bd060. The trailing BL 0x1b88980 at 0x23bd05c is the last instruction of the window; any bytes after it belong to the next method by the census bound, not by body-extent proof.",
+   "id": "U8",
+   "unknown": "Window completeness: the MoveNext body beyond the inspection window (if any) is unproven.",
+   "what_would_resolve_it": "Method-body extent proof from global-metadata.dat (absent) or a decompiler run with a narrow range."
+  },
+  {
+   "evidence": "Factory UpdateDistanceDelay() is private (owner.cs lines 53-54); no call site of the factory and no StartCoroutine call site for this machine was measured in this run. The only start-related evidence is the factory signature itself. No call site of the public wrappers was measured.",
+   "id": "U9",
+   "unknown": "Caller / start provenance: who calls the private factory, with which arguments, and how the coroutine is started (StartCoroutine call site not measured).",
+   "what_would_resolve_it": "Call-site recovery for the factory (global-metadata.dat + metadata_methods.jsonl, both absent) or runtime observation."
+  },
+  {
+   "evidence": "MoveNext reads [x20,#0x40] at 0x23bd034 where x20 = <>4__this, and passes the value as the receiver of ScrollRect.get_normalizedPosition (BL at 0x23bd040). The measured owner.cs declares only OnFocusDistanceChanged at +0x58 for DynamicScrollPoint; the +0x40 field belongs to the ScrollPoint base class, whose .cs was NOT measured in this run.",
+   "id": "U10",
+   "unknown": "Declared name/type of the receiver field at <>4__this+0x40 (used as the ScrollRect for get_normalizedPosition).",
+   "what_would_resolve_it": "The ScrollPoint base-class .cs (out/cpp2il/DiffableCs/Assembly-CSharp/SimpleUI/ScrollExtensions/ScrollPoint.cs) from main, or global-metadata.dat."
+  },
+  {
+   "evidence": "Parent acceptance: 449 T026 children (297 done / 152 pending on main rev 2210); machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage — this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 event declarations or the 1,147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ]
+}
