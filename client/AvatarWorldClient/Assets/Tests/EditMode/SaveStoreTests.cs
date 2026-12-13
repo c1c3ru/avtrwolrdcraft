@@ -85,6 +85,82 @@ namespace AvatarWorld.Core.Tests
             Assert.AreEqual(7, new SaveStore(_file).LoadOrCreate(7).PazuCurrency);
         }
 
+        [Test]
+        public void LoadOrCreate_CorruptPrimary_RestoresPreviousTransactionAndPreservesCorruptFile()
+        {
+            var store = new SaveStore(_file);
+            var state = PlayerState.CreateNew(100);
+            var svc = new LocalStoreService(state);
+            svc.Claim(new StoreItem { ItemGuid = "hat", PazuCurrencyPrice = 40, LoyaltyPointsReward = 3 });
+            store.Save(state);
+            svc.Claim(new StoreItem { ItemGuid = "shirt", PazuCurrencyPrice = 10, LoyaltyPointsReward = 1 });
+            store.Save(state);
+            const string damaged = "{ damaged";
+            File.WriteAllText(_file, damaged);
+
+            UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Warning,
+                new System.Text.RegularExpressions.Regex("Save ilegivel.*recuperado"));
+            var recovered = store.LoadOrCreate(0);
+            Assert.AreEqual(60, recovered.PazuCurrency);
+            Assert.AreEqual(3, recovered.LoyaltyPoints);
+            Assert.AreEqual(1, recovered.GetClaimCount("hat"));
+            Assert.AreEqual(0, recovered.GetClaimCount("shirt"));
+            Assert.AreEqual(1, recovered.Ledger.Count);
+            Assert.AreEqual(damaged, File.ReadAllText(_file + ".corrupt"));
+            Assert.AreEqual(60, new SaveStore(_file).LoadOrCreate(0).PazuCurrency);
+            Assert.IsFalse(File.Exists(_file + ".tmp"));
+        }
+
+        [Test]
+        public void LoadOrCreate_TwoCorruptFiles_StartsFreshWithoutDeletingEither()
+        {
+            Directory.CreateDirectory(_dir);
+            File.WriteAllText(_file, "{ broken");
+            File.WriteAllText(_file + ".previous", "{ broken previous");
+            UnityEngine.TestTools.LogAssert.Expect(UnityEngine.LogType.Warning,
+                new System.Text.RegularExpressions.Regex("Save ilegivel"));
+
+            Assert.AreEqual(9, new SaveStore(_file).LoadOrCreate(9).PazuCurrency);
+            Assert.AreEqual("{ broken", File.ReadAllText(_file + ".corrupt"));
+            Assert.AreEqual("{ broken previous", File.ReadAllText(_file + ".previous"));
+        }
+
+        [Test]
+        public void LoadOrCreate_ValidPrimaryWinsOverPreviousAndTemporary()
+        {
+            var store = new SaveStore(_file);
+            store.Save(PlayerState.CreateNew(11));
+            store.Save(PlayerState.CreateNew(22));
+            File.WriteAllText(_file + ".tmp", "{\"PazuCurrency\":99}");
+            Assert.AreEqual(22, store.LoadOrCreate(0).PazuCurrency);
+            Assert.IsTrue(File.Exists(_file + ".previous"));
+        }
+
+        [Test]
+        public void ResetToNew_ClearsRecoveryCandidateAndDoesNotRestoreOldProgress()
+        {
+            var store = new SaveStore(_file);
+            store.Save(PlayerState.CreateNew(60));
+            store.Save(PlayerState.CreateNew(50));
+            store.ResetToNew();
+
+            Assert.IsFalse(File.Exists(_file));
+            Assert.IsFalse(File.Exists(_file + ".previous"));
+            Assert.IsTrue(File.Exists(_file + ".before-reset"));
+            Assert.AreEqual(10, store.LoadOrCreate(10).PazuCurrency);
+        }
+
+        [Test]
+        public void FirstSaveAfterMissingPrimary_DiscardsAnOrphanPreviousVersion()
+        {
+            Directory.CreateDirectory(_dir);
+            File.WriteAllText(_file + ".previous", "{\"PazuCurrency\":90}");
+            var store = new SaveStore(_file);
+            Assert.AreEqual(5, store.LoadOrCreate(5).PazuCurrency);
+            store.Save(PlayerState.CreateNew(5));
+            Assert.IsFalse(File.Exists(_file + ".previous"));
+        }
+
         // Ciclo 3 (docs/AVATAR_GAMEPLAY_PLAN.md): "Testes de roundtrip, IDs invalidos, campos
         // ausentes em saves antigos e reabertura do aplicativo mantendo aparencia."
 

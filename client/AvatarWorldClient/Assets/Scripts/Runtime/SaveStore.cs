@@ -8,11 +8,12 @@ namespace AvatarWorld.Runtime
 {
     /// <summary>
     /// Salva e carrega o PlayerState em JSON. Escrita atomica (arquivo temporario + troca) para que uma queda
-    /// no meio do save nao corrompa o anterior. Save ilegivel e preservado como .corrupt, nunca apagado.
+    /// no meio do save nao corrompa o anterior. A ultima versao substituida fica em .previous para recuperacao.
     /// </summary>
     public sealed class SaveStore
     {
         readonly string _path;
+        string PreviousPath => _path + ".previous";
 
         public SaveStore(string path)
         {
@@ -25,27 +26,54 @@ namespace AvatarWorld.Runtime
         public PlayerState LoadOrCreate(int startingPazuCurrency)
         {
             if (!File.Exists(_path)) return PlayerState.CreateNew(startingPazuCurrency);
+            // Erro de I/O não significa corrupção: propaga, em vez de apresentar um estado novo.
+            var state = Decode(File.ReadAllText(_path), out var problem);
+            if (state != null) return state;
+
+            string corrupt = _path + ".corrupt";
+            File.Copy(_path, corrupt, true);
+            if (File.Exists(PreviousPath))
+            {
+                string json = File.ReadAllText(PreviousPath);
+                state = Decode(json, out _);
+                if (state != null)
+                {
+                    // Restaura o JSON anterior sem usar o primário corrompido como novo backup.
+                    WriteAtomic(json, null);
+                    Debug.LogWarning("Save ilegivel (" + problem + "); estado anterior recuperado. Cópia em " + corrupt);
+                    return state;
+                }
+            }
+            Debug.LogWarning("Save ilegivel (" + problem + "); copia em " + corrupt + ". Iniciando estado novo.");
+            return PlayerState.CreateNew(startingPazuCurrency);
+        }
+
+        static PlayerState Decode(string json, out string problem)
+        {
+            PlayerState state;
             try
             {
-                var state = JsonUtility.FromJson<PlayerState>(File.ReadAllText(_path));
-                if (state == null || state.PazuCurrency < 0 || state.LoyaltyPoints < 0) throw new InvalidDataException("estado invalido");
-                // Aparencia invalida (save de catalogo antigo, ou campo ausente virando null em algum
-                // caminho de desserializacao) nao derruba o save inteiro - so volta ao default, sem
-                // perder moedas/desafios (criterio do Ciclo 3).
-                if (state.Appearance == null) state.Appearance = AvatarAppearance.CreateDefault();
-                else state.Appearance.SanitizeInPlace();
-                state.SanitizeAvatarSlots();
-                state.SanitizePets();
-                state.SanitizeCarSelection();
-                return state;
+                state = JsonUtility.FromJson<PlayerState>(json);
             }
-            catch (Exception e) when (e is ArgumentException || e is InvalidDataException || e is IOException)
+            catch (ArgumentException e)
             {
-                string backup = _path + ".corrupt";
-                try { File.Copy(_path, backup, true); } catch (IOException) { /* melhor esforco */ }
-                Debug.LogWarning("Save ilegivel (" + e.GetType().Name + "); copia em " + backup + ". Iniciando estado novo.");
-                return PlayerState.CreateNew(startingPazuCurrency);
+                problem = e.GetType().Name;
+                return null;
             }
+            if (state == null || state.PazuCurrency < 0 || state.LoyaltyPoints < 0)
+            {
+                problem = "estado invalido";
+                return null;
+            }
+
+            // Mantém a migração existente, sem jogar fora moedas e progresso por aparência antiga.
+            if (state.Appearance == null) state.Appearance = AvatarAppearance.CreateDefault();
+            else state.Appearance.SanitizeInPlace();
+            state.SanitizeAvatarSlots();
+            state.SanitizePets();
+            state.SanitizeCarSelection();
+            problem = null;
+            return state;
         }
 
         /// <summary>
@@ -56,6 +84,7 @@ namespace AvatarWorld.Runtime
         {
             if (!File.Exists(_path)) return;
             File.Copy(_path, _path + ".before-reset", true);
+            File.Delete(PreviousPath);
             File.Delete(_path);
         }
 
@@ -76,13 +105,23 @@ namespace AvatarWorld.Runtime
         public void Save(PlayerState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
+            WriteAtomic(JsonUtility.ToJson(state, true), PreviousPath);
+        }
+
+        void WriteAtomic(string json, string backup)
+        {
             string dir = Path.GetDirectoryName(_path);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
 
             string tmp = _path + ".tmp";
-            File.WriteAllText(tmp, JsonUtility.ToJson(state, true));
-            if (File.Exists(_path)) File.Replace(tmp, _path, null);
-            else File.Move(tmp, _path);
+            File.WriteAllText(tmp, json);
+            if (File.Exists(_path)) File.Replace(tmp, _path, backup);
+            else
+            {
+                // Um save novo não pode recuperar uma versão órfã de outro progresso.
+                if (backup != null) File.Delete(backup);
+                File.Move(tmp, _path);
+            }
         }
     }
 }
