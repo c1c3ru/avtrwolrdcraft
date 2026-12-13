@@ -24,6 +24,30 @@ remoto consultado; não se sobrescreveu a branch principal.
 - Camera e BWYW permanecem desconhecidos. Não apresentar atalhos que não
   funcionam offline nem exibir informação inventada como conteúdo real.
 
+### Avaliação de acoplamento à nuvem (#191)
+
+A [varredura estática](../out/recon/phone_apps_cloud_coupling.json) confirma, por
+ausência/presença do tipo `AWACloud*` (`PWC.Achievements.AWACloudBridge` e as
+três respostas `AWACloudClaimResponse`/`AWACloudGuidsListResponse`/
+`AWACloudWorthResponse`), uma distinção que a classificação original ainda não
+separava:
+
+- **Vehicles**: 0/10 arquivos de `PWC.LevelPhone.VehicleApp`/`VehicleContent`/
+  `VehiclePage` referenciam `AWACloud*`. O único gate é local
+  (`VehicleData.requiresPurchase` + `InventoryFlagType`); não há serviço de
+  nuvem equivalente a reivindicar. Veículos sem compra permanecem candidatos
+  diretos ao celular offline.
+- **Achievements/BuildHunts**: 0/12 arquivos de `PWC.LevelPhone.AchievementsApp`
+  referenciam `AWACloud*` — **exibir** hunts locais já resolvidos (via
+  `PWC.PersistentData.PWCSecretsToAchievementsManager`, também sem referência a
+  `AWACloud*`) é viável offline. Mas **reivindicar** a recompensa em moedas não:
+  isso passa só por `PWC.Achievements.AWAManager.ClaimAchievements`/
+  `GetAchievementsWorth`, que trocam `AWACloudClaimResponse`/
+  `AWACloudWorthResponse` com `AWACloudBridge` — reproduzir esse service de
+  nuvem está fora do escopo deste projeto offline.
+- Isso não investiga Camera/BWYW (fora do escopo desta varredura; seguem
+  "desconhecido", exigindo teste no aparelho antes de qualquer liberação).
+
 ## Validação de aceite em Unity/Android
 
 1. Execute `OfflinePhoneSessionTests` no EditMode. A lógica foi exercitada
