@@ -70,3 +70,30 @@ Total: **389** avatares em 52 de 57 interiores.
 - **`LevelSceneAvatarMap` = avatares padrão da cena.** Só `LevelManager.GetAllLevelDefaultAvatarsID` e `RestoreMakerExcludedSkinClothingIfNeeded` o leem (callers diretos, `tools/recon_callers.py`); `GetAllLevelDefaultAvatarsID` é chamado por `ContactsContent.EnsureLevelDefaults` (app Contatos do telefone). Logo, são os personagens que a cena cria por padrão, e os ids alimentam a lista de contatos.
 - **`isOnPhone` (mapa de cena): resolvido por disassembly.** `LevelManager.GetAllLevelDefaultAvatarsID` (0x2314150, `libil2cpp.so`) percorre os avatares do `LevelSceneAvatarMap` da cena e, para cada um, faz `ldrb w9,[avatar,#0x28]` (campo `isOnPhone`); se zero, pula; se não, adiciona `avatar.id` (+0x10) à lista de ids. Quem consome a lista é `ContactsContent.EnsureLevelDefaults` (app Contatos do telefone). **Logo `isOnPhone` = "este avatar padrão da cena aparece como contato no telefone"**, não é pose nem estado de chamada; os 389 valem 1 (todos são contatos). Os avatares existem na cena de qualquer forma (`TryGetAvatar` é usado em `AvatarAwake` para dar a eles o GUID da cena). `Config.isDisplayInPhone` (premade) é outro flag, true em 37 de 1.324.
 - **Implementado:** `tools/build_npc_looks.py` converte `SkinName` -> ids (`Shirt_Special/243` -> `shirt_special_243`; cabelo da frente fica `Hair_Front/N_Color`), cores RGB -> índice mais próximo nas paletas oficiais, e grava `Resources/Interiors/<chave>/<chave>_npcs.json` (367 NPCs adultos/crianças `SpineType 1` em 52 interiores). Itens usados só por NPCs entram no manifesto (PNG) mas não nas listas do editor (`avatar_catalog_build.py --hidden-items`). O cliente (`InteriorRuntime.SpawnNpcs` + `AvatarGpuRuntime.CaptureLook`) renderiza cada NPC uma vez com o esqueleto do avatar e o coloca como sprite parado. Fora do look: rosto/bochechas, meias, bolsas, pulseiras, piercing e barba (sem categoria no cliente); bebês, pets e personagens de fundo ficam para depois.
+
+## Reconciliação dos 7 avatares sem look (#203)
+
+A [reconciliação](../out/recon/npc_look_coverage_gaps.json) cruza
+`out/recon/interior_npcs.json` (389 avatares, 57 interiores do catálogo) contra
+os `<chave>_npcs.json` já commitados e encontra **7 sem look renderizado**
+(382/389 cobertos):
+
+- `900005` (family_house_t1s1) e `900009` (branding_kawaii_build_t1s3) - pets,
+  confirmado pela própria lista `pets` do interior.
+- `100762` (airportmetro_t1s6) - `scriptSpawn`, confirmado pela própria lista
+  `scriptSpawns` do interior.
+- `900017` (airport_t1s6) - achado novo: este parágrafo já dizia que é pet
+  (convenção de faixa de id 9xxxxx), mas a lista `pets` do PRÓPRIO interior
+  `airport_t1s6` está vazia - inconsistência na extração de
+  `tools/recon_interior_npcs.py`, não um pet não documentado.
+- `101234` (jellybean_street), `101249` e `101250` (toystore) - sem nenhuma
+  razão conhecida nos dados já commitados. Candidatos a Baby/Toddler que
+  `tools/merge_kind_npcs.py` ainda não processou para esses dois interiores,
+  mas confirmar o `SpineType` real exige `out/assets/TextAsset/*.txt`
+  (`AvatarSpineDatas`), ausente neste checkout - não é um palpite.
+
+Além disso, `interior_npcs.json` tem uma chave extra,
+`office_build_t1s3_1`, sem pasta correspondente em `Resources/Interiors` -
+uma variante de cena extraída mas nunca ligada ao `InteriorCatalog.cs`;
+fica listada à parte, fora da reconciliação principal (pode pertencer ao
+domínio da #106, não investigado aqui).
