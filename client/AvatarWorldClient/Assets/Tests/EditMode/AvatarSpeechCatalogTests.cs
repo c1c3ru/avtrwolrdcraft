@@ -27,6 +27,23 @@ namespace AvatarWorld.Core.Tests
         }
 
         [Test]
+        public void SearchUsesVisibleLanguageFallsBackAndIgnoresCaseAndMarks()
+        {
+            var greeting = new AvatarSpeechPhrase { id = "1", pt = "Olá!", en = "Hello!" };
+            var fallback = new AvatarSpeechPhrase { id = "2", en = "Hello, friend!" };
+            var catalog = new AvatarSpeechCatalog
+            {
+                groups = new[] { new AvatarSpeechGroup { phrases = new[] { greeting, fallback } } }
+            };
+
+            CollectionAssert.AreEqual(new[] { greeting }, catalog.Search(" OLA ", Language.Pt));
+            CollectionAssert.AreEqual(new[] { fallback }, catalog.Search("HELLO", Language.Pt));
+            CollectionAssert.AreEqual(new[] { greeting, fallback }, catalog.Search("hello", Language.En));
+            Assert.That(catalog.Search("  ", Language.Pt), Is.Empty);
+            Assert.That(catalog.Search("inexistente", Language.Pt), Is.Empty);
+        }
+
+        [Test]
         public void MissingTranslationUsesEnglishInsteadOfShowingAnEmptyPhrase()
         {
             var phrase = new AvatarSpeechPhrase { pt = " ", en = "Hello!", indonesian = "Halo!" };

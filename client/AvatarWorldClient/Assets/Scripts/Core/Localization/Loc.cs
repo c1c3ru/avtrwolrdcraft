@@ -46,6 +46,8 @@ namespace AvatarWorld.Core.Localization
             ["phone.empty"] = new[] { "Nenhum contato nesta cena", "No contacts in this scene", "No hay contactos en esta escena", "Tidak ada kontak di area ini" },
             ["phone.contact"] = new[] { "Avatar da cena · {0}", "Scene avatar · {0}", "Avatar de la escena · {0}", "Avatar area · {0}" },
             ["phone.close"] = new[] { "Fechar", "Close", "Cerrar", "Tutup" },
+            ["speech.search"] = new[] { "Buscar falas", "Search phrases", "Buscar frases", "Cari dialog" },
+            ["speech.search.empty"] = new[] { "Nenhuma fala encontrada", "No matching phrases", "No se encontraron frases", "Tidak ada dialog yang cocok" },
             ["speech.title"] = new[] { "Falas", "Speech", "Diálogos", "Dialog" },
             ["speech.Statement"] = new[] { "Expressões", "Expressions", "Expresiones", "Ekspresi" },
             ["speech.Navigation"] = new[] { "Lugares", "Places", "Lugares", "Tempat" },

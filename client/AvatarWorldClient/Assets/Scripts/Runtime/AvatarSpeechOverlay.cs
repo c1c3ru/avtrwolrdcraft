@@ -20,6 +20,9 @@ namespace AvatarWorld.Runtime
         Font _font;
         Text _title, _bubbleText, _pageLabel;
         Button _prev, _next, _back;
+        InputField _search;
+        Text _empty;
+        bool _searching;
         readonly List<Choice> _choices = new List<Choice>();
         AvatarSpeechCatalog _catalog;
         AvatarSpeechGroup _group;
@@ -90,11 +93,13 @@ namespace AvatarWorld.Runtime
             _menu.SetAsLastSibling();
             _category = null;
             _group = null;
+            _searching = false;
             Refresh();
         }
 
         void CloseMenu()
         {
+            _searching = false;
             if (_menu != null) _menu.gameObject.SetActive(false);
             if (!_showingBubble) _speaker = null;
             _category = null;
@@ -111,14 +116,47 @@ namespace AvatarWorld.Runtime
             MakeButton("Close", _panel, "×", CloseMenu, new Vector2(0.865f, 0.88f), new Vector2(0.99f, 0.99f));
             _back = MakeButton("Back", _panel, "‹", GoBack, new Vector2(0.01f, 0.88f), new Vector2(0.135f, 0.99f));
             _rows = Rect("Choices", _panel, new Vector2(0.035f, 0.13f), new Vector2(0.965f, 0.865f));
+            BuildSearch();
+            _empty = Label("NoSearchResults", _panel, Loc.Get("speech.search.empty"),
+                new Vector2(0.035f, 0.22f), new Vector2(0.965f, 0.60f), 36);
             _pageLabel = Label("Page", _panel, "", new Vector2(0.32f, 0.005f), new Vector2(0.68f, 0.115f), 32);
             _prev = MakeButton("PreviousPage", _panel, "‹", () => ChangePage(-1), new Vector2(0.15f, 0.01f), new Vector2(0.32f, 0.11f));
             _next = MakeButton("NextPage", _panel, "›", () => ChangePage(1), new Vector2(0.68f, 0.01f), new Vector2(0.85f, 0.11f));
         }
 
+        void BuildSearch()
+        {
+            var rect = Rect("SearchField", _panel, new Vector2(0.035f, 0.74f), new Vector2(0.965f, 0.86f));
+            var image = rect.gameObject.AddComponent<Image>();
+            image.color = new Color(0.29f, 0.20f, 0.43f);
+            var text = Label("Query", rect, "", new Vector2(0.025f, 0.04f), new Vector2(0.975f, 0.96f), 36);
+            text.alignment = TextAnchor.MiddleLeft;
+            text.resizeTextForBestFit = false;
+            var placeholder = Label("Placeholder", rect, Loc.Get("speech.search"),
+                new Vector2(0.025f, 0.04f), new Vector2(0.975f, 0.96f), 36);
+            placeholder.alignment = TextAnchor.MiddleLeft;
+            placeholder.color = new Color(1f, 1f, 1f, 0.64f);
+
+            _search = rect.gameObject.AddComponent<InputField>();
+            _search.targetGraphic = image;
+            _search.textComponent = text;
+            _search.placeholder = placeholder;
+            _search.lineType = InputField.LineType.SingleLine;
+            _search.characterLimit = 64;
+            _search.onValueChanged.AddListener(_ => { if (_searching) Refresh(); });
+        }
+
+        void OpenSearch()
+        {
+            _search.SetTextWithoutNotify("");
+            _searching = true;
+            Refresh();
+        }
+
         void GoBack()
         {
-            if (_group != null) _group = null;
+            if (_searching) _searching = false;
+            else if (_group != null) _group = null;
             else _category = null;
             Refresh();
         }
@@ -127,15 +165,17 @@ namespace AvatarWorld.Runtime
         {
             _page = 0;
             _choices.Clear();
-            if (_group != null)
+            _search.gameObject.SetActive(_searching);
+            _rows.anchorMax = new Vector2(0.965f, _searching ? 0.725f : 0.865f);
+            if (_searching)
+            {
+                _title.text = Loc.Get("speech.search");
+                AddPhrases(_catalog.Search(_search.text, Loc.Current));
+            }
+            else if (_group != null)
             {
                 _title.text = GroupLabel(_group);
-                foreach (var phrase in _group.phrases)
-                {
-                    string text = phrase.Text(Loc.Current);
-                    if (!string.IsNullOrWhiteSpace(text))
-                        _choices.Add(new Choice { Text = text, Pick = () => Speak(phrase) });
-                }
+                AddPhrases(_group.phrases);
             }
             else if (_category != null)
             {
@@ -147,6 +187,7 @@ namespace AvatarWorld.Runtime
             else
             {
                 _title.text = Loc.Get("speech.title");
+                _choices.Add(new Choice { Text = Loc.Get("speech.search"), Pick = OpenSearch });
                 var added = new HashSet<string>();
                 foreach (var group in _catalog.groups)
                 {
@@ -155,8 +196,20 @@ namespace AvatarWorld.Runtime
                         _choices.Add(new Choice { Text = Loc.Get("speech." + category), Pick = () => { _category = category; Refresh(); } });
                 }
             }
-            _back.gameObject.SetActive(_category != null);
+            _back.gameObject.SetActive(_searching || _category != null);
+            _empty.text = Loc.Get("speech.search.empty");
+            _empty.gameObject.SetActive(_searching && !string.IsNullOrWhiteSpace(_search.text) && _choices.Count == 0);
             RenderPage();
+        }
+
+        void AddPhrases(IEnumerable<AvatarSpeechPhrase> phrases)
+        {
+            foreach (var phrase in phrases)
+            {
+                string text = phrase.Text(Loc.Current);
+                if (!string.IsNullOrWhiteSpace(text))
+                    _choices.Add(new Choice { Text = text, Pick = () => Speak(phrase) });
+            }
         }
 
         static string GroupLabel(AvatarSpeechGroup group) => Loc.Get("speech." + group.subcategory);
