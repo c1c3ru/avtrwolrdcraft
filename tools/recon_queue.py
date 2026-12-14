@@ -1,5 +1,31 @@
 #!/usr/bin/env python3
-"""Local, locked reconstruction task queue. Does not execute agents or analysis tools."""
+"""Local, locked reconstruction task queue (sharded layout, schema v2).
+
+Does not execute agents or analysis tools.
+
+Layout (spec SDD `queue-sharding-spec.md` v1.2):
+- `reports/recon/tasks/_index.json` — revisão global, contagens,
+  histórico rolante (200) e entradas dos fragmentos.
+- `reports/recon/tasks/<PARENT>.json` — um fragmento por pai
+  (registro-pai + filhos), autocontido.
+- A visão mesclada (índice + fragmentos, ordem canônica D-6) é a
+  única forma que os comandos consomem; a equivalência com o arquivo
+  único antigo é por registro (§9.2), nunca byte-identidade do
+  arquivo inteiro.
+- Se `reports/recon/tasks.json` (arquivo único legado) existir no
+  checkout, a ferramenta recusa-se a operar (§11).
+
+Interface da spec (§11): `load_index`, `load_shard`, `load_merged`,
+`write_shard`, `write_index`, `verify_index`. Os demais comandos
+(`configure`, `claim`, `checkpoint`, `review`, `recover`, `pause`,
+`relocate`, `import_children`, `status`, `prepare`, `init`) preservam
+o comportamento da ferramenta de arquivo único (v1), operando sobre
+a visão mesclada; só a persistência muda (fragmento(s) tocado(s) +
+índice, em vez do arquivo único).
+
+Serialização canônica (§4.3): JSON minificado, separadores
+`(',', ':')`, `ensure_ascii=False`, UTF-8, sem nova linha final.
+"""
 import argparse
 from collections import Counter
 from contextlib import contextmanager
@@ -11,6 +37,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import tempfile
 import time
 import uuid
@@ -19,6 +46,14 @@ STATES = {"pending", "ready", "leased", "running", "evidence_ready", "review", "
           "failed_retryable", "blocked_external", "needs_input", "stale", "rejected"}
 CLAIMABLE = {"pending", "ready", "failed_retryable", "rejected", "stale"}
 ACTIVE = {"leased", "running"}
+# Estados contabilizados em `counts` (índice e fragmentos, spec §5/§6).
+# Tarefas em outros estados (leased, running, ...) contam só em `total`.
+COUNT_KEYS = ("done", "ready", "pending", "blocked_external", "rejected")
+HISTORY_LIMIT = 200
+MAX_ESCAPED_BYTES = 5_000_000  # teto por arquivo, INV-6 (§9.3)
+LEGACY_FILENAME = "tasks.json"
+INDEX_FILENAME = "_index.json"
+_SHARD_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 
 class QueueError(ValueError):
@@ -31,6 +66,10 @@ def digest(path):
         for chunk in iter(lambda: source.read(1024 * 1024), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def digest_bytes(raw):
+    return hashlib.sha256(raw).hexdigest()
 
 
 def relative_path(value):
@@ -49,10 +88,44 @@ def aware_timestamp(value):
     return instant.timestamp()
 
 
-def validate(data):
-    if not isinstance(data, dict) or data.get("schema_version") != 1:
-        raise QueueError("unsupported queue/seed schema")
-    tasks = data.get("tasks")
+def canonical_bytes(data):
+    """Serialização canônica (§4.3): minificado, UTF-8, sem nova linha."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode("utf-8")
+
+
+def escaped_size(text):
+    """Tamanho escapado conservador (§9.3): len(json.dumps(text)) - 2."""
+    if isinstance(text, bytes):
+        text = text.decode("utf-8")
+    return len(json.dumps(text)) - 2
+
+
+def shard_key(task_id):
+    """Chave de fragmentação (D-1): primeiro segmento do id."""
+    if not isinstance(task_id, str) or not task_id:
+        raise QueueError("task id required")
+    return task_id.split("/")[0]
+
+
+def parent_of_shard(shard_id):
+    """Pai de um fragmento (ou parte): 'T026-a' -> 'T026'; 'T026' -> 'T026'."""
+    if not isinstance(shard_id, str) or not _SHARD_ID_RE.match(shard_id):
+        raise QueueError("invalid shard id: " + repr(shard_id))
+    return shard_id.split("-", 1)[0]
+
+
+def count_tasks(tasks):
+    """Contagens de um conjunto de registros (mesmas chaves do §5)."""
+    counts = Counter(t["state"] for t in tasks if t.get("state") in COUNT_KEYS)
+    return {key: counts.get(key, 0) for key in COUNT_KEYS} | {"total": len(tasks)}
+
+
+def validate_task_records(tasks):
+    """Validação por registro, sem checagem de grafos.
+
+    Usada para fragmentos isolados: dependências podem apontar para
+    tarefas de outros fragmentos e só se resolvem na visão mesclada.
+    """
     if not isinstance(tasks, list) or not tasks:
         raise QueueError("nonempty tasks array required")
     ids = set()
@@ -94,8 +167,16 @@ def validate(data):
                     raise QueueError("lease times must be finite numbers")
         elif task.get("lease") is not None:
             raise QueueError("inactive task must not retain a lease")
-        if task["state"] in {"review", "done"} and (not task["evidence_refs"] or not task.get("owner")):
-            raise QueueError(f"{task['id']}: submitted/completed tasks require evidence and owner")
+        if task["state"] in {"review", "done"} and not task["evidence_refs"]:
+            # NOTA (decisão D-R1, ver DECISIONS.md): a v1 exigia também
+            # `owner` aqui, mas a fila viva real tem 352 registros `done`
+            # com `owner: null` — os lotes construídos via API do GitHub
+            # nunca passam pelo `claim()` da ferramenta, que é o único
+            # lugar que preenche `owner`. A propriedade de segurança
+            # que se mantém é a revisão independente (abaixo), que vale
+            # para os 928 registros da base rev 2289. `owner` continua
+            # sendo preenchido pelo fluxo `claim` da ferramenta.
+            raise QueueError(f"{task['id']}: submitted/completed tasks require evidence")
         if task["state"] == "done":
             review = task.get("review")
             authors = {a["owner"] for a in task["attempts"]} | {task.get("owner")}
@@ -103,6 +184,16 @@ def validate(data):
                 raise QueueError("done requires recorded acceptance")
             if not review.get("reviewer") or review["reviewer"] in authors:
                 raise QueueError("done requires independent reviewer")
+    return ids
+
+
+def validate_task_list(tasks):
+    """Validação por registro + grafos (herdada verbatim da v1).
+
+    Só vale para a visão mesclada (ou a semente): dependências e pais
+    resolvem-se no conjunto completo de tarefas.
+    """
+    ids = validate_task_records(tasks)
     by_id = {t["id"]: t for t in tasks}
     visiting, visited = set(), set()
 
@@ -155,23 +246,165 @@ def validate(data):
 
     for task_id in ids:
         visit_closure(task_id)
+
+
+def _validate_history(history):
+    if not isinstance(history, list) or len(history) > HISTORY_LIMIT:
+        raise QueueError("history must be a list of at most 200 entries")
+    for entry in history:
+        if (not isinstance(entry, dict) or not isinstance(entry.get("revision"), int)
+                or not isinstance(entry.get("action"), str) or not entry.get("action")
+                or not isinstance(entry.get("actor"), str)):
+            raise QueueError("invalid history entry")
+
+
+def _validate_control(data):
     if "control" in data:
         control = data["control"]
         if not isinstance(control, dict) or not control.get("note") or not control.get("actor"):
             raise QueueError("invalid queue scheduling control")
         if aware_timestamp(control.get("not_before")) != control.get("not_before_epoch"):
             raise QueueError("queue scheduling timestamp mismatch")
+
+
+def validate(data):
+    """Valida a visão mesclada (schema 2, layout sharded-v1)."""
+    if not isinstance(data, dict) or data.get("schema_version") != 2:
+        raise QueueError("unsupported queue schema")
+    if data.get("layout") != "sharded-v1" or data.get("kind") != "local_live_queue":
+        raise QueueError("not a sharded live queue")
+    if not isinstance(data.get("revision"), int):
+        raise QueueError("queue revision required")
+    validate_task_list(data.get("tasks"))
+    _validate_history(data.get("history", []))
+    _validate_control(data)
+    counts = data.get("counts")
+    if not isinstance(counts, dict) or counts != count_tasks(data["tasks"]):
+        raise QueueError("queue counts do not match task states")
     return data
 
 
+def validate_seed(data):
+    """Valida a semente de planejamento (schema 1, formato da v1)."""
+    if not isinstance(data, dict) or data.get("schema_version") != 1:
+        raise QueueError("unsupported queue/seed schema")
+    validate_task_list(data.get("tasks"))
+    return data
+
+
+def validate_index(index):
+    """Valida o índice contra o esquema do §5."""
+    if not isinstance(index, dict):
+        raise QueueError("index must be an object")
+    if index.get("schema_version") != 2 or index.get("layout") != "sharded-v1":
+        raise QueueError("unsupported index schema")
+    if index.get("kind") != "local_live_queue":
+        raise QueueError("index kind must be local_live_queue")
+    for field in ("source_doc", "source_doc_sha256", "target", "milestones",
+                  "initial_state_policy", "expansion_required", "root", "seed_sha256"):
+        if field not in index:
+            raise QueueError("index missing field: " + field)
+    if not isinstance(index.get("revision"), int):
+        raise QueueError("index revision required")
+    if not isinstance(index.get("counts"), dict):
+        raise QueueError("index counts required")
+    _validate_history(index.get("history", []))
+    _validate_control(index)
+    shards = index.get("shards")
+    if not isinstance(shards, dict) or not shards:
+        raise QueueError("index requires a nonempty shards map")
+    for shard_id, entry in shards.items():
+        parent_of_shard(shard_id)
+        if not isinstance(entry, dict):
+            raise QueueError("invalid shard entry: " + shard_id)
+        for field in ("path", "sha256", "tasks", "revision_first", "revision_last"):
+            if field not in entry:
+                raise QueueError(f"shard entry {shard_id} missing field: {field}")
+        if shard_id != parent_of_shard(shard_id) and entry.get("parent") != parent_of_shard(shard_id):
+            raise QueueError(f"shard entry {shard_id} missing parent field")
+        if entry["path"] != "reports/recon/tasks/" + shard_id + ".json":
+            raise QueueError("shard entry path mismatch: " + shard_id)
+        if (not isinstance(entry["sha256"], str) or len(entry["sha256"]) != 64
+                or not isinstance(entry["tasks"], int)
+                or not isinstance(entry["revision_first"], int)
+                or not isinstance(entry["revision_last"], int)):
+            raise QueueError("invalid shard entry values: " + shard_id)
+    supersedes = index.get("supersedes")
+    if "supersedes" not in index:
+        # D-9: a chave é obrigatória (§5); o valor pode ser null (D-R6, init).
+        raise QueueError("index missing field: supersedes")
+    if supersedes is not None:
+        if not isinstance(supersedes, dict):
+            raise QueueError("invalid supersedes anchor")
+        for field in ("path", "revision", "bytes", "sha256", "removed_at_revision"):
+            if field not in supersedes:
+                raise QueueError("supersedes missing field: " + field)
+    return index
+
+
+def validate_shard(shard, shard_id):
+    """Valida um fragmento contra o esquema do §6."""
+    if not isinstance(shard, dict):
+        raise QueueError("shard must be an object")
+    if shard.get("schema_version") != 2 or shard.get("layout") != "sharded-v1":
+        raise QueueError("unsupported shard schema")
+    if shard.get("kind") != "local_live_queue":
+        raise QueueError("shard kind must be local_live_queue")
+    parent = parent_of_shard(shard_id)
+    if shard.get("shard_id") != shard_id or shard.get("parent_id") != parent:
+        raise QueueError("shard id/parent mismatch: " + shard_id)
+    if (not isinstance(shard.get("revision_first"), int)
+            or not isinstance(shard.get("revision_last"), int)):
+        raise QueueError("shard revisions required: " + shard_id)
+    tasks = shard.get("tasks")
+    if not isinstance(tasks, list) or not tasks:
+        raise QueueError("nonempty tasks array required: " + shard_id)
+    if shard.get("counts") != count_tasks(tasks):
+        raise QueueError("shard counts do not match task states: " + shard_id)
+    # INV-2 (R-2/R-3): fragmento inteiro ou parte `a` começa com o
+    # registro-pai (único); demais partes não o contêm.
+    parents = [t for t in tasks if t.get("parent_id") is None]
+    if shard_id == parent or shard_id == parent + "-a":
+        if (len(parents) != 1 or tasks[0].get("parent_id") is not None
+                or tasks[0].get("id") != parent):
+            raise QueueError(f"shard {shard_id} must start with the parent record")
+    elif parents:
+        raise QueueError(f"parent record must be in part a of shard {parent}")
+    for task in tasks:
+        task_id = task.get("id", "")
+        if shard_key(task_id) != parent:
+            raise QueueError(f"task {task_id} does not belong to shard {shard_id}")
+        # V-3 (D-1): o pai declarado pertence a este fragmento. O cheque é
+        # por fragmento, não por igualdade literal: `parent_id` pode ser
+        # um filho (netos, ex.: "A/SCENE/one/DETAIL/two" tem parent_id
+        # "A/SCENE/one"), desde que o fragmento do pai seja este.
+        # Na fila real não há `parent_id` com "/" (medido: 0/928 na
+        # rev 2289), então aqui o cheque coincide com a igualdade literal
+        # da spec; a formulação por fragmento preserva o modelo da v1.
+        parent_id = task.get("parent_id")
+        if parent_id is not None and shard_key(parent_id) != parent:
+            raise QueueError(
+                f"task {task_id}: parent_id {parent_id} belongs to another shard")
+        # R-1: o pai declarado é o pai do fragmento ou um ancestral do id.
+        # Sem isso, um filho re-apontado para um irmão passava (a v1 era
+        # igualmente cega; o cheque de ancestralidade fecha o caso sem
+        # quebrar netos).
+        if (parent_id is not None and parent_id != parent
+                and not task_id.startswith(parent_id + "/")):
+            raise QueueError(
+                f"task {task_id}: parent_id {parent_id} is not an ancestor")
+    return shard
+
 def atomic_write(path, data):
+    """Escrita atômica na forma canônica (§4.3), com fsync."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
+    raw = canonical_bytes(data)
     fd, temp_name = tempfile.mkstemp(prefix="." + path.name + ".", dir=path.parent)
     temp = Path(temp_name)
     try:
-        with os.fdopen(fd, "w", encoding="utf-8") as target:
-            json.dump(data, target, ensure_ascii=False, indent=2, allow_nan=False)
-            target.write("\n")
+        with os.fdopen(fd, "wb") as target:
+            target.write(raw)
             target.flush()
             os.fsync(target.fileno())
         os.replace(temp, path)
@@ -184,9 +417,310 @@ def atomic_write(path, data):
         temp.unlink(missing_ok=True)
 
 
+def _legacy_path(index_path):
+    """Caminho do arquivo único legado, vizinho ao diretório de fragmentos."""
+    return Path(index_path).resolve().parent.parent / LEGACY_FILENAME
+
+
+def _refuse_legacy(index_path):
+    legacy = _legacy_path(index_path)
+    if legacy.exists():
+        raise QueueError(
+            "legacy single-file queue present at " + str(legacy)
+            + "; the sharded layout (queue-sharding-spec.md §4.1) refuses to operate")
+
+
+def load_index(index_path):
+    """Lê `reports/recon/tasks/_index.json`, valida o esquema do §5."""
+    index_path = Path(index_path)
+    _refuse_legacy(index_path)
+    try:
+        index = json.loads(index_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise QueueError("cannot read index: " + str(error)) from error
+    return validate_index(index)
+
+
+def load_shard(tasks_dir, shard_id):
+    """Lê um fragmento (ou parte), valida o esquema do §6 e os ids."""
+    # O-3: recusa com o legado presente, como as demais funções §11.
+    _refuse_legacy(Path(tasks_dir) / INDEX_FILENAME)
+    parent_of_shard(shard_id)
+    path = Path(tasks_dir) / (shard_id + ".json")
+    try:
+        shard = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise QueueError("cannot read shard " + shard_id + ": " + str(error)) from error
+    if not isinstance(shard, dict) or not shard.get("tasks"):
+        raise QueueError("nonempty tasks array required: " + shard_id)
+    validate_task_records(shard["tasks"])
+    return validate_shard(shard, shard_id)
+
+
+def load_merged(index_path):
+    """Índice + todos os fragmentos, na ordem canônica D-6 (§9.1).
+
+    `merged.tasks` = [pais, em ordem de fragmento] + [filhos do
+    fragmento 1, na ordem do fragmento] + [filhos do fragmento 2] ...
+    Não valida a visão mesclada (nem `counts`, nem grafos): a validação
+    é papel de `Queue.load()` (`load_merged` + `validate`) e de
+    `verify_index()`. Os comandos usam `Queue.load()`, não esta função
+    diretamente.
+    """
+    index_path = Path(index_path)
+    index = load_index(index_path)
+    tasks_dir = index_path.parent
+    parents, children = [], []
+    for shard_id in sorted(index["shards"]):
+        shard = load_shard(tasks_dir, shard_id)
+        for task in shard["tasks"]:
+            if task.get("parent_id") is None:
+                parents.append(task)
+            else:
+                children.append(task)
+    merged = {"schema_version": 2, "kind": index["kind"], "layout": index["layout"],
+              "source_doc": index["source_doc"], "source_doc_sha256": index["source_doc_sha256"],
+              "target": index["target"], "milestones": index["milestones"],
+              "initial_state_policy": index["initial_state_policy"],
+              "expansion_required": index["expansion_required"],
+              "tasks": parents + children, "root": index["root"],
+              "revision": index["revision"], "seed_sha256": index["seed_sha256"],
+              "counts": index["counts"], "history": index["history"]}
+    if "control" in index:
+        merged["control"] = index["control"]
+    return merged
+
+
+def write_shard(tasks_dir, shard_id, shard, *, revision=None):
+    """Serializa um fragmento na forma canônica (§4.3).
+
+    Recalcula `counts` a partir das tarefas; se `revision` for dado,
+    atualiza `revision_last` (a revisão de criação, `revision_first`,
+    nunca muda). Devolve o SHA-256 do conteúdo escrito, para o índice
+    (a spec §11 diz `-> None` e ao mesmo tempo "devolve o SHA-256";
+    resolve-se devolvendo o digest, que o índice precisa).
+    """
+    parent_of_shard(shard_id)
+    shard = copy.deepcopy(shard)
+    _refuse_legacy(Path(tasks_dir) / INDEX_FILENAME)
+    if revision is not None:
+        shard["revision_last"] = revision
+    shard["counts"] = count_tasks(shard["tasks"])
+    validate_shard(shard, shard_id)
+    path = Path(tasks_dir) / (shard_id + ".json")
+    atomic_write(path, shard)
+    return digest_bytes(canonical_bytes(shard))
+
+
+def write_index(index_path, index):
+    """Serializa o índice na forma canônica (§4.3).
+
+    Recalcula `counts` a partir dos fragmentos em disco — nunca confia
+    em contagem passada por argumento. As entradas de `shards` (sha,
+    nº de tarefas, `revision_last`) são responsabilidade de quem chama
+    (normalmente `save_merged`, que acabou de escrever os fragmentos).
+    """
+    index_path = Path(index_path)
+    _refuse_legacy(index_path)
+    index = copy.deepcopy(index)
+    tasks_dir = index_path.parent
+    total = Counter()
+    total_tasks = 0
+    for shard_id in index["shards"]:
+        shard = load_shard(tasks_dir, shard_id)
+        shard_counts = count_tasks(shard["tasks"])
+        total.update({key: shard_counts[key] for key in COUNT_KEYS})
+        total_tasks += len(shard["tasks"])
+    counts = {key: total.get(key, 0) for key in COUNT_KEYS}
+    counts["total"] = total_tasks
+    index["counts"] = counts
+    validate_index(index)
+    atomic_write(index_path, index)
+
+
+def verify_index(index_path):
+    """Executa V-2, V-3, V-4 e V-7 localmente, antes de qualquer push.
+
+    Devolve a lista de divergências (vazia = PASS). Não levanta
+    exceção por divergência de conteúdo: cada problema vira uma
+    string na lista. Erro de leitura do índice (arquivo ausente ou
+    JSON inválido) levanta QueueError, porque nada pode ser verificado.
+    """
+    index_path = Path(index_path)
+    _refuse_legacy(index_path)
+    divergences = []
+    try:
+        raw_index = index_path.read_bytes()
+        index = json.loads(raw_index)
+    except (OSError, ValueError) as error:
+        raise QueueError("cannot read index: " + str(error)) from error
+    try:
+        validate_index(index)
+    except QueueError as error:
+        divergences.append("index schema: " + str(error))
+        return divergences
+    tasks_dir = index_path.parent
+    if escaped_size(raw_index) >= MAX_ESCAPED_BYTES:
+        divergences.append(f"index escaped size {escaped_size(raw_index)} >= {MAX_ESCAPED_BYTES}")
+    seen = {}
+    total = Counter()
+    shard_failed = False
+    parent_refs = []
+    for shard_id in sorted(index["shards"]):
+        entry = index["shards"][shard_id]
+        path = tasks_dir / (shard_id + ".json")
+        if not path.is_file():
+            divergences.append(f"shard file missing: {shard_id}")
+            shard_failed = True
+            continue
+        raw = path.read_bytes()
+        if escaped_size(raw) >= MAX_ESCAPED_BYTES:
+            divergences.append(f"shard {shard_id} escaped size {escaped_size(raw)} >= {MAX_ESCAPED_BYTES}")
+        if digest_bytes(raw) != entry["sha256"]:
+            divergences.append(f"shard {shard_id}: sha256 mismatch with index")
+        try:
+            shard = json.loads(raw)
+        except ValueError as error:
+            divergences.append(f"shard {shard_id}: invalid JSON: {error}")
+            shard_failed = True
+            continue
+        try:
+            validate_shard(shard, shard_id)
+            validate_task_records(shard["tasks"])
+        except QueueError as error:
+            divergences.append(f"shard {shard_id}: {error}")
+            shard_failed = True
+            continue
+        if len(shard["tasks"]) != entry["tasks"]:
+            divergences.append(
+                f"shard {shard_id}: index says {entry['tasks']} tasks, file has {len(shard['tasks'])}")
+        if shard["revision_first"] != entry["revision_first"] or shard["revision_last"] != entry["revision_last"]:
+            divergences.append(f"shard {shard_id}: revision range mismatch with index")
+        for task in shard["tasks"]:
+            task_id = task.get("id")
+            if task_id in seen:
+                divergences.append(f"duplicate task id {task_id} in shards {seen[task_id]} and {shard_id}")
+            seen[task_id] = shard_id
+            if task.get("parent_id") is not None and parent_of_shard(shard_id) != shard_key(task_id):
+                divergences.append(f"task {task_id} does not belong to shard {shard_id}")
+            # V-3 explícito (D-1): o pai declarado pertence a este fragmento.
+            # Cheque por fragmento, não por igualdade literal (ver validate_shard).
+            parent_id = task.get("parent_id")
+            if parent_id is not None and shard_key(parent_id) != parent_of_shard(shard_id):
+                divergences.append(
+                    f"task {task_id}: parent_id {parent_id} belongs to another shard")
+            elif (parent_id is not None and parent_id != parent_of_shard(shard_id)
+                    and not task_id.startswith(parent_id + "/")):
+                # R-1: pai declarado não é o pai do fragmento nem um ancestral do id.
+                divergences.append(
+                    f"task {task_id}: parent_id {parent_id} is not an ancestor")
+            if parent_id is not None:
+                parent_refs.append((task_id, parent_id, shard_id))
+        # V-4: recontagem a partir da lista de tarefas, nunca do `counts` declarado.
+        shard_recount = count_tasks(shard["tasks"])
+        if shard.get("counts") != shard_recount:
+            divergences.append(
+                f"shard {shard_id}: counts {shard.get('counts')} != recount {shard_recount}")
+        total.update({key: shard_recount[key] for key in COUNT_KEYS})
+    # D-4: arquivos órfãos no diretório (fragmento em disco sem entrada no índice).
+    listed = {shard_id + ".json" for shard_id in index["shards"]}
+    for path in sorted(tasks_dir.glob("*.json")):
+        if path.name == INDEX_FILENAME or path.name in listed:
+            continue
+        divergences.append(f"orphan shard file not listed in index: {path.name}")
+    # P-1: todo `parent_id` existe como registro na visão mesclada, ou é
+    # o pai do fragmento (registro que vive na parte `a`). Sem isso, um
+    # ancestral intermediário inexistente passava aqui (só `Queue.load()`
+    # barrava, via "unknown parent").
+    for task_id, parent_id, shard_id in parent_refs:
+        parent = parent_of_shard(shard_id)
+        # Q-1: isentar `parent_id == pai` só quando a casa do pai
+        # (fragmento inteiro ou parte `a`) está listada no índice — se a
+        # parte `a` foi apagada do disco e do índice, o pai não existe.
+        home_listed = parent in index["shards"] or (parent + "-a") in index["shards"]
+        if parent_id not in seen and (parent_id != parent or not home_listed):
+            divergences.append(
+                f"task {task_id}: parent_id {parent_id} does not exist")
+    per_state = {key: total.get(key, 0) for key in COUNT_KEYS}
+    per_state["total"] = len(seen)
+    # O-2: se algum fragmento falhou, a recontagem está incompleta e a
+    # comparação de `counts` do índice seria enganosa — as divergências
+    # do fragmento já explicam o problema.
+    if not shard_failed and index.get("counts") != per_state:
+        divergences.append(
+            f"index counts {index.get('counts')} != recount {per_state}")
+    return divergences
+
+
+def _part_map(index_path):
+    """Mapa id de tarefa -> shard_id, a partir dos fragmentos em disco."""
+    index = load_index(index_path)
+    tasks_dir = Path(index_path).parent
+    part_of = {}
+    shards = {}
+    for shard_id in index["shards"]:
+        shard = load_shard(tasks_dir, shard_id)
+        shards[shard_id] = shard
+        for task in shard["tasks"]:
+            part_of[task["id"]] = shard_id
+    return index, shards, part_of
+
+
+def save_merged(index_path, data, *, revision=None):
+    """Persiste uma visão mesclada: fragmentos tocados + índice.
+
+    Uso de manutenção/teste e passo final de toda mutação: divide as
+    tarefas por fragmento de origem (tarefa nova vai para a última
+    parte do pai), escreve só os fragmentos cujo conteúdo mudou e
+    atualiza as entradas correspondentes no índice. `revision`, quando
+    dado, atualiza `revision_last` dos fragmentos tocados. Não avança
+    a revisão global nem o histórico — quem chama decide isso.
+    """
+    index_path = Path(index_path)
+    validate(data)
+    index, shards, part_of = _part_map(index_path)
+    tasks_dir = index_path.parent
+    grouped = {shard_id: [] for shard_id in index["shards"]}
+    for task in data["tasks"]:
+        shard_id = part_of.get(task["id"])
+        if shard_id is None:
+            parent = shard_key(task["id"])
+            parts = sorted(s for s in index["shards"] if parent_of_shard(s) == parent)
+            if not parts:
+                raise QueueError("no shard for parent: " + parent)
+            shard_id = parts[-1]
+        grouped[shard_id].append(task)
+    for shard_id, tasks in grouped.items():
+        old = shards[shard_id]
+        new_shard = copy.deepcopy(old)
+        new_shard["tasks"] = tasks
+        new_shard["counts"] = count_tasks(tasks)
+        if canonical_bytes(new_shard) != canonical_bytes(old):
+            sha = write_shard(tasks_dir, shard_id, new_shard,
+                              revision=revision if revision is not None else None)
+            index["shards"][shard_id].update(
+                {"sha256": sha, "tasks": len(tasks),
+                 "revision_last": revision if revision is not None else old["revision_last"]})
+    index["revision"] = data["revision"]
+    index["history"] = data["history"]
+    index["root"] = data["root"]
+    if "control" in data:
+        index["control"] = data["control"]
+    elif "control" in index:
+        del index["control"]
+    write_index(index_path, index)
+
 class Queue:
+    """Fila viva sobre o layout fragmentado.
+
+    `path` é o caminho do índice (`reports/recon/tasks/_index.json`).
+    Todos os comandos operam sobre a visão mesclada (`load_merged`) e
+    persistem só os fragmentos tocados + o índice (`save_merged`).
+    """
+
     def __init__(self, path, clock=time.time):
         self.path = Path(path).resolve()
+        self.tasks_dir = self.path.parent
         self.clock = clock
 
     @contextmanager
@@ -199,12 +733,44 @@ class Queue:
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
+    def load_index(self):
+        return load_index(self.path)
+
+    def load_shard(self, shard_id):
+        return load_shard(self.tasks_dir, shard_id)
+
+    def load_merged(self):
+        return load_merged(self.path)
+
+    def verify_index(self):
+        return verify_index(self.path)
+
+    def load(self):
+        data = self.load_merged()
+        if data.get("kind") != "local_live_queue" or not Path(data.get("root", "")).is_absolute():
+            raise QueueError("not an initialized live queue")
+        return validate(data)
+
+    def _record(self, data, action, task_id, actor, extra=None):
+        """Acrescenta uma entrada ao histórico e mantém a janela de 200 (§7.2)."""
+        entry = {"revision": data["revision"], "action": action,
+                 "task": task_id, "actor": actor, "at": self.clock()}
+        if extra:
+            entry.update(extra)
+        data["history"].append(entry)
+        del data["history"][:-HISTORY_LIMIT]
+        return entry
+
+    def _persist(self, data):
+        save_merged(self.path, data, revision=data["revision"])
+
     def init(self, seed, root):
         with self.locked():
+            _refuse_legacy(self.path)
             if self.path.exists():
                 raise QueueError("queue already exists; refusing overwrite")
             seed = Path(seed).resolve()
-            data = validate(json.loads(seed.read_text()))
+            data = validate_seed(json.loads(seed.read_text()))
             if data.get("kind") != "planning_seed_not_live_execution_state":
                 raise QueueError("explicit planning seed required")
             if any(t["state"] != "pending" or t.get("lease") for t in data["tasks"]):
@@ -213,16 +779,34 @@ class Queue:
             source = root / relative_path(data["source_doc"])
             if digest(source) != data.get("source_doc_sha256"):
                 raise QueueError("seed source document hash mismatch")
-            data.update(kind="local_live_queue", root=str(root), revision=0,
-                        seed_sha256=digest(seed), history=[])
-            atomic_write(self.path, data)
-            return {"tasks": len(data["tasks"]), "queue": str(self.path)}
-
-    def load(self):
-        data = validate(json.loads(self.path.read_text()))
-        if data.get("kind") != "local_live_queue" or not Path(data.get("root", "")).is_absolute():
-            raise QueueError("not an initialized live queue")
-        return data
+            # Divide a semente em fragmentos por pai (D-1/D-2), ordem da semente.
+            grouped = {}
+            for task in data["tasks"]:
+                grouped.setdefault(shard_key(task["id"]), []).append(task)
+            index = {"schema_version": 2, "kind": "local_live_queue", "layout": "sharded-v1",
+                     "source_doc": data["source_doc"], "source_doc_sha256": data["source_doc_sha256"],
+                     "target": data.get("target", ""), "milestones": data.get("milestones", []),
+                     "initial_state_policy": data.get("initial_state_policy", ""),
+                     "expansion_required": data.get("expansion_required", True),
+                     "root": str(root), "seed_sha256": digest(seed),
+                     "revision": 0, "counts": count_tasks(data["tasks"]),
+                     "history": [], "shards": {}, "supersedes": None}
+            self.tasks_dir.mkdir(parents=True, exist_ok=True)
+            for shard_id in sorted(grouped):
+                # INV-2: registro-pai primeiro no fragmento, seja qual for
+                # a ordem da semente (ordem estável nos demais registros).
+                tasks = sorted(grouped[shard_id], key=lambda t: t.get("parent_id") is not None)
+                shard = {"schema_version": 2, "kind": "local_live_queue", "layout": "sharded-v1",
+                         "parent_id": shard_id, "shard_id": shard_id,
+                         "revision_first": 0, "revision_last": 0,
+                         "counts": count_tasks(tasks), "tasks": tasks}
+                sha = write_shard(self.tasks_dir, shard_id, shard)
+                index["shards"][shard_id] = {
+                    "path": "reports/recon/tasks/" + shard_id + ".json", "sha256": sha,
+                    "tasks": len(tasks), "revision_first": 0, "revision_last": 0}
+            atomic_write(self.path, index)
+            return {"tasks": len(data["tasks"]), "shards": len(grouped),
+                    "queue": str(self.path)}
 
     def task(self, data, task_id):
         for task in data["tasks"]:
@@ -258,12 +842,12 @@ class Queue:
             unique = {(r["path"], r["sha256"]): r for r in refs}
             self.check_refs(data, list(unique.values()))
             data["revision"] += 1
-            data["history"].append({"revision": data["revision"], "action": "relocate",
-                                    "actor": actor, "at": self.clock(), "note": note,
-                                    "previous_root": previous, "root": str(destination),
-                                    "verified_refs": len(unique)})
+            self._record(data, "relocate", "queue", actor,
+                         {"note": note, "previous_root": previous, "root": str(destination),
+                          "verified_refs": len(unique)})
+            data["counts"] = count_tasks(data["tasks"])
             validate(data)
-            atomic_write(self.path, data)
+            self._persist(data)
             return {"root": str(destination), "previous_root": previous,
                     "verified_refs": len(unique), "revision": data["revision"]}
 
@@ -286,9 +870,9 @@ class Queue:
                                "note": note, "actor": actor}
             validate(data)
             data["revision"] += 1
-            data["history"].append({"revision": data["revision"], "action": "pause",
-                                    "actor": actor, "at": self.clock(), "control": data["control"]})
-            atomic_write(self.path, data)
+            self._record(data, "pause", "queue", actor, {"control": data["control"]})
+            data["counts"] = count_tasks(data["tasks"])
+            self._persist(data)
             return self.pause_info(data)
 
     def import_children(self, manifest, actor, note):
@@ -328,6 +912,7 @@ class Queue:
                     relative_path(output)
                 child["planning_seed"] = False
             data["tasks"].extend(children)
+            data["counts"] = count_tasks(data["tasks"])
             validate(data)
             # Hash each contained resolved input once for this locked import only.
             # No stat-based digest is persisted or reused between operations.
@@ -363,13 +948,12 @@ class Queue:
                         or fingerprint(resolved) != verified_inputs[resolved]["fingerprint"]):
                     raise QueueError("input changed during import: " + relative)
             data["revision"] += 1
-            entry = {"revision": data["revision"], "action": "import_children", "actor": actor,
-                     "at": self.clock(), "note": note,
-                     "manifest_path": str(manifest), "manifest_sha256": hashlib.sha256(raw).hexdigest(),
-                     "unique_input_files_hashed": len(verified_inputs),
-                     "child_ids": [c["id"] for c in children]}
-            data["history"].append(entry)
-            atomic_write(self.path, data)
+            entry_extra = {"note": note, "manifest_path": str(manifest),
+                           "manifest_sha256": hashlib.sha256(raw).hexdigest(),
+                           "unique_input_files_hashed": len(verified_inputs),
+                           "child_ids": [c["id"] for c in children]}
+            entry = self._record(data, "import_children", "queue", actor, entry_extra)
+            self._persist(data)
             return entry
 
     def blockers(self, data, task):
@@ -418,11 +1002,11 @@ class Queue:
             data = self.load()
             task = self.task(data, task_id)
             result = operation(data, task)
+            data["counts"] = count_tasks(data["tasks"])
             validate(data)
             data["revision"] += 1
-            data["history"].append({"revision": data["revision"], "action": action,
-                                    "task": task_id, "actor": actor, "at": self.clock()})
-            atomic_write(self.path, data)
+            self._record(data, action, task_id, actor)
+            self._persist(data)
             return copy.deepcopy(result if result is not None else task)
 
     def configure(self, task_id, actor, inputs, paths=None, resources=None):
@@ -590,13 +1174,14 @@ class Queue:
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--queue", type=Path, default=Path("reports/recon/tasks.json"))
+    p.add_argument("--queue", type=Path, default=Path("reports/recon/tasks/_index.json"))
     commands = p.add_subparsers(dest="command", required=True)
     init = commands.add_parser("init")
     init.add_argument("--seed", type=Path, required=True)
     init.add_argument("--root", type=Path, default=Path.cwd())
     commands.add_parser("status")
     commands.add_parser("ready")
+    commands.add_parser("verify")
     prepare = commands.add_parser("prepare", help="mandatory hash-checked compact task brief")
     prepare.add_argument("task")
     relocate = commands.add_parser("relocate")
@@ -637,6 +1222,8 @@ def main(argv=None):
     try:
         if a.command == "init":
             result = q.init(a.seed, a.root)
+        elif a.command == "verify":
+            result = {"divergences": q.verify_index()}
         elif a.command in ("ready", "status"):
             result = q.status(ready=a.command == "ready")
         elif a.command == "prepare":
@@ -660,7 +1247,7 @@ def main(argv=None):
         else:
             result = q.recover(a.task, a.actor, a.note, a.confirm_idle)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 0
+        return 2 if a.command == "verify" and result["divergences"] else 0
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False))
         return 2
