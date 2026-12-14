@@ -26,3 +26,34 @@ python3 -m unittest discover -s tools -p 'test_parity*.py'
 ```
 
 O relatório inclui hashes SHA-256 e dimensões, todos os pares original × original e original × cliente, SSIM em luminância por blocos 8×8 agregados por região, fração de pixels RGB diferentes, erro absoluto RGB normalizado e distância Hamming de um hash perceptual DCT de 63 bits. Os extremos observados no original são **medições de ruído**, não limites de aceite. O status é sempre `measurement_only`; não muda V/L/C, não fecha cenário e não substitui a validação das seis dimensões. Os testes automatizados usam imagens sintéticas e não provam paridade no Android. Registre versão de Python, Pillow e NumPy junto às evidências quando executar a coleta real.
+
+## Proveniência para novas coletas (manifesto v2)
+
+Use o roteiro de aparelho da #185 e o APK instalável da #229. Preserve o manifesto
+v1 para medições históricas; para novas evidências, acrescente
+`"schema_version": 2` no nível raiz e mantenha as chaves existentes.
+
+| Campo adicional | Onde | Como preencher |
+| --- | --- | --- |
+| `session_id` | Cada captura | ID da execução, registrado durante a coleta. Use um ID diferente em cada execução do roteiro, inclusive para o cliente. |
+| `display_profile` | Cada captura | Mesmo perfil em todas: por exemplo, orientação, escala de interface e configurações de renderização. Use `device` para identificar o mesmo aparelho, não só o modelo, sem expor serial. |
+| `image_sha256` | Cada captura | SHA-256 do PNG original arquivado; calcule com `sha256sum`. |
+| `apk_sha256` | Cada captura | SHA-256 do APK utilizado. Os originais devem declarar o mesmo hash. |
+| `apk` | Só no cliente | Caminho do APK arquivado, relativo ao manifesto. Mantenha o binário em armazenamento autorizado, não no Git. |
+| `source_commit` | Só no cliente | SHA Git completo (40 caracteres) do código usado para compilar o APK. |
+
+```sh
+python3 tools/parity_visual_compare.py out/device/cabin/manifest.json \
+  --require-provenance --out out/device/cabin/comparison.json
+```
+
+Use um arquivo de saída novo por coleta e só arquive o relatório se o comando
+terminar com código zero. O modo estrito rejeita manifestos legados; o v2 sempre
+verifica os hashes dos PNGs e do APK local do cliente, mesmo sem a flag. Registra
+sessões, perfil, digest do binário e revisão no relatório. O APK original não
+é lido: seu hash e os demais metadados de coleta são declarações do operador.
+Os checks não provam que as sessões ocorreram, que o APK foi instalado ou que veio
+do commit declarado. Arquive o comprovante de build/instalação e o roteiro junto
+com as evidências. PNGs idênticos podem resultar de sessões distintas e não são
+rejeitados só por terem o mesmo hash. O status continua `measurement_only`;
+calibração real, limiares e aceite Android não foram realizados por esta entrega.

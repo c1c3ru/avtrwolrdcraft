@@ -7,6 +7,7 @@ import hashlib
 import io
 import itertools
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -39,6 +40,44 @@ def read_capture(capture, directory):
         pixels = np.asarray(im, dtype=np.float64) / 255.0
     context.update(image=path, sha256=hashlib.sha256(data).hexdigest())
     return context, pixels, (directory / path).resolve()
+
+
+def required_hex(obj, key, length):
+    value = required_text(obj, key)
+    if re.fullmatch(rf"[0-9a-fA-F]{{{length}}}", value) is None:
+        raise ValueError(f"{key} must be {length} hexadecimal characters")
+    return value.lower()
+
+
+def verify_provenance(manifest, originals, client, directory):
+    """Verify file digests and consistency of declared capture metadata."""
+    capture_specs = [*manifest["originals"], manifest["client"]]
+    captures = [entry for entry, _, _ in [*originals, client]]
+    for spec, entry in zip(capture_specs, captures):
+        if required_hex(spec, "image_sha256", 64) != entry["sha256"]:
+            raise ValueError(f"{entry['image']}: image_sha256 mismatch")
+        entry.update(
+            session_id=required_text(spec, "session_id").strip(),
+            display_profile=required_text(spec, "display_profile"),
+            apk_sha256=required_hex(spec, "apk_sha256", 64),
+        )
+    if len({entry["session_id"] for entry in captures}) != len(captures):
+        raise ValueError("captures must declare distinct session_id values")
+    if len({entry["display_profile"] for entry in captures}) != 1:
+        raise ValueError("captures must use the same display_profile")
+    if len({entry["apk_sha256"] for entry in captures[:-1]}) != 1:
+        raise ValueError("calibration captures must use the same original APK digest")
+    client_spec = manifest["client"]
+    client_info = captures[-1]
+    client_info["source_commit"] = required_hex(client_spec, "source_commit", 40)
+    apk = required_text(client_spec, "apk")
+    digest = hashlib.sha256()
+    with (directory / apk).open("rb") as archive:
+        for chunk in iter(lambda: archive.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != client_info["apk_sha256"]:
+        raise ValueError("client APK digest mismatch")
+    client_info["apk"] = apk
 
 
 def luma(rgb):
@@ -95,7 +134,12 @@ def measure(left, right, regions, included):
     return scores
 
 
-def compare(manifest, directory):
+def compare(manifest, directory, *, require_provenance=False):
+    version = manifest.get("schema_version", 1)
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("unsupported manifest schema_version")
+    if require_provenance and version != 2:
+        raise ValueError("--require-provenance requires manifest schema_version 2")
     scenario = required_text(manifest, "scenario")
     originals = [read_capture(entry, directory) for entry in manifest["originals"]]
     if len(originals) < 2 or len({entry[2] for entry in originals}) != len(originals):
@@ -111,6 +155,8 @@ def compare(manifest, directory):
             raise ValueError("captures must use the same resolution, device and scenario state")
     if any(entry["build"] != reference["build"] for entry, _, _ in originals):
         raise ValueError("calibration captures must use the same original build")
+    if version == 2:
+        verify_provenance(manifest, originals, client, directory)
     height, width = reference_pixels.shape[:2]
     masks = manifest.get("masks", [])
     included = np.ones((height, width), dtype=bool)
@@ -131,7 +177,7 @@ def compare(manifest, directory):
     calibration = [pair(a, b) for a, b in itertools.combinations(originals, 2)]
     comparison = [pair(original, client) for original in originals]
     return {
-        "schema_version": 1, "scenario": scenario, "width": width, "height": height,
+        "schema_version": version, "scenario": scenario, "width": width, "height": height,
         "originals": [entry for entry, _, _ in originals], "client": client[0],
         "masks": masks, "regions": declared_regions,
         "original_vs_original": calibration, "original_vs_client": comparison,
@@ -149,10 +195,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--require-provenance", action="store_true",
+                        help="reject legacy manifests without capture provenance")
     args = parser.parse_args(argv)
     try:
         raw_manifest = args.manifest.read_bytes()
-        report = compare(json.loads(raw_manifest), args.manifest.parent)
+        report = compare(json.loads(raw_manifest), args.manifest.parent,
+                         require_provenance=args.require_provenance)
         report["manifest_sha256"] = hashlib.sha256(raw_manifest).hexdigest()
         args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
                             encoding="utf-8")
