@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -40,13 +41,81 @@ class VisualComparisonCliTests(unittest.TestCase):
     def write_image(self, name, pixels):
         Image.fromarray(pixels).save(self.root / name)
 
-    def run_cli(self):
+    def run_cli(self, *options):
         manifest = self.root / "input.json"
         manifest.write_text(json.dumps(self.manifest), encoding="utf-8")
         return subprocess.run(
-            [sys.executable, str(SCRIPT), str(manifest), "--out", str(self.root / "report.json")],
+            [sys.executable, str(SCRIPT), str(manifest), "--out", str(self.root / "report.json"), *options],
             capture_output=True, text=True, check=False,
         )
+
+    def enable_provenance(self):
+        self.manifest["schema_version"] = 2
+        apk = self.root / "client.apk"
+        apk.write_bytes(b"APK digest fixture; not an APK")
+        for index, capture in enumerate([*self.manifest["originals"], self.manifest["client"]]):
+            capture.update(
+                session_id=f"session-{index}", display_profile="portrait-60hz",
+                image_sha256=hashlib.sha256((self.root / capture["image"]).read_bytes()).hexdigest(),
+                apk_sha256="a" * 64,
+            )
+        self.manifest["client"].update(
+            apk=apk.name, apk_sha256=hashlib.sha256(apk.read_bytes()).hexdigest(),
+            source_commit="b" * 40,
+        )
+
+    def test_verified_manifest_accepts_identical_png_bytes_in_distinct_declared_sessions(self):
+        self.manifest.pop("regions")
+        (self.root / "repeat.png").write_bytes((self.root / "original.png").read_bytes())
+        self.enable_provenance()
+        result = self.run_cli("--require-provenance")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = json.loads((self.root / "report.json").read_bytes())
+        self.assertEqual(report["schema_version"], 2)
+        self.assertEqual(report["status"], "measurement_only")
+        self.assertEqual(report["client"]["apk_sha256"], self.manifest["client"]["apk_sha256"])
+        self.assertEqual(report["client"]["source_commit"], "b" * 40)
+        self.assertEqual(report["originals"][1]["session_id"], "session-1")
+
+    def test_strict_mode_rejects_legacy_and_unsupported_manifest_versions(self):
+        for version in (1, 3, True):
+            with self.subTest(version=version):
+                self.manifest["schema_version"] = version
+                result = self.run_cli("--require-provenance")
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("schema_version", result.stderr)
+        self.assertFalse((self.root / "report.json").exists())
+
+    def test_rejects_reused_session_or_mismatched_display_profile(self):
+        for field, value, expected in (
+            ("session_id", "session-0", "distinct session_id"),
+            ("display_profile", "landscape-60hz", "same display_profile"),
+            ("source_commit", "main", "source_commit"),
+        ):
+            with self.subTest(field=field):
+                self.enable_provenance()
+                self.manifest["client"][field] = value
+                result = self.run_cli()
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(expected, result.stderr)
+
+    def test_rejects_wrong_image_original_build_digest_or_tampered_apk(self):
+        for field, value, expected in (
+            ("image_sha256", "c" * 64, "image_sha256 mismatch"),
+            ("apk_sha256", "c" * 64, "same original APK digest"),
+        ):
+            with self.subTest(field=field):
+                self.enable_provenance()
+                self.manifest["originals"][1][field] = value
+                result = self.run_cli()
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(expected, result.stderr)
+        self.enable_provenance()
+        (self.root / "client.apk").write_bytes(b"different bytes")
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("client APK digest mismatch", result.stderr)
+        self.assertFalse((self.root / "report.json").exists())
 
     def test_reports_repeat_noise_and_measures_unmasked_regression(self):
         self.manifest["regions"] = {"bottom": [16, 16, 32, 32]}
