@@ -2,6 +2,7 @@
 """Index the verified T013 UnityFS member in base.apk without extracting payloads."""
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -39,7 +40,8 @@ def directory(source, size):
     }
 
 
-def build(apk, inventory):
+@contextmanager
+def verified_member(apk, inventory):
     raw_inventory = inventory.read_bytes()
     packages = json.loads(raw_inventory)["apks"]
     records = [entry for entry in packages if entry["name"] == "base.apk"
@@ -71,9 +73,14 @@ def build(apk, inventory):
             if h.hexdigest() != member["sha256"]:
                 raise ValueError("UnityFS member hash does not match T013")
             buffered.seek(0)
-            info = directory(buffered, entry.file_size)
+            yield buffered, parent, member, sha256(raw_inventory).hexdigest()
+
+
+def build(apk, inventory):
+    with verified_member(apk, inventory) as (source, parent, member, inventory_hash):
+        info = directory(source, member["bytes"])
     return {"schema_version": 1, "scope": "static_unityfs_directory_only",
-            "t013_report_sha256": sha256(raw_inventory).hexdigest(),
+            "t013_report_sha256": inventory_hash,
             "apk_sha256": parent["expected_sha256"], "member": member, **info}
 
 
