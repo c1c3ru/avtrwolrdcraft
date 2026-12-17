@@ -1,0 +1,966 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020001bb",
+ "title": "Contrato temporal de <Start>d__15 \u2014 recorte local condicionado (PARCIAL: jump table ileg\u00edvel)",
+ "machine": "<Start>d__15",
+ "owner": "PazuCore.HomeLayout",
+ "type_definition_index": 441,
+ "type_token": "0x020001bb",
+ "base": {
+  "main_head": "91983211",
+  "queue_revision": 2124,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "producer_sha256": null,
+ "queue_modified": false,
+ "pending_candidate": {
+  "blocking_unknown": "U13",
+  "candidate": true,
+  "reason": "U13: the state-to-body mapping is unresolved - the jump table (4 byte entries at 0xb56a1f, in libil2cpp.so) is absent from local evidence; the 4 case bodies are described without state assignment. Independent review (review_sub-batch-14, 2026-12-12) adjudicated this as blocking done after the two narrow fixes (file_offset delta 0x4000, value 0x23d29bc; body-D state=-1 store at 0x23d6c98): this is a documented partial (accept-partial) and does NOT become done. Do NOT mark done on this contract alone."
+ },
+ "scope": "MoveNext window 0x23d69bc..0x23d6da8 (1004 bytes). Census reachable set covers ONLY the entry lazy-init guard, the switch dispatch (cmp #3, b.hi, jump-table indirection via br x10) and the out-of-range/epilogue path: 61/61 instructions. The 4 switch-case bodies are present as bytes in the .bin (linear disassembly 251 instructions) but are NOT in the census reachable set because the census could not follow the indirect BR at 0x23d6a8c (edge target null). Their contents are described from the independent linear disassembly in unassigned_case_bodies; the state-to-body mapping is UNRESOLVED because the jump table (4 byte entries at 0xb56a1f, in libil2cpp.so) is absent from local evidence. No state number is assigned to any case body. PARTIAL CONTRACT (recorte verificado): dispatch and shared tails certified; case bodies described without state assignment; factory/ctor/Dispose/Current/Reset unmeasured.",
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "semantic_completion": false,
+ "status": null,
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "token": "0x06000e0e",
+   "method_definition_index": 3597,
+   "parameter_count": 0,
+   "vaddr": "0x23d69bc",
+   "file_offset": "0x23d29bc",
+   "file_offset_note": "Derived as vaddr - 0x4000, the delta pinned by the sibling census 0200019d metadata_targets (LoadIcon vaddr 0x23d35f4 -> file_offset 0x23cf5f4) and for the UnityEngine/iTween callees in the same image; not independently proven from an ELF header (libil2cpp.so absent). The census method record for this child carries no image and no file_offset field.",
+   "declaring_type": "<Start>d__15",
+   "file_offset_derivation": {
+    "method": "LoadIcon (sibling child 0200019d)",
+    "vaddr": "0x23d35f4",
+    "file_offset": "0x23cf5f4",
+    "source": "sibling census 0200019d metadata_targets; delta vaddr - file_offset = 0x4000"
+   }
+  }
+ },
+ "factory_allocated_type": {
+  "owner": "<Start>d__15",
+  "typedef_index": 441,
+  "signature": "private IEnumerator Start() { }",
+  "note": "Factory is Start() on the owner (private IEnumerator, [IteratorStateMachine(typeof(<Start>d__15))], owner.cs lines 128-129). No vaddr, token, method_definition_index or body bytes are in local evidence: allocation details and the state supplied to .ctor are NOT measured (U8)."
+ },
+ "fields": [
+  {
+   "name": "<>1__state",
+   "offset": 16,
+   "cpp2il_confirmation": "owner.cs line 22: 'private int <>1__state; //Field offset: 0x10'"
+  },
+  {
+   "name": "<>2__current",
+   "offset": 24,
+   "cpp2il_confirmation": "owner.cs line 23: 'private object <>2__current; //Field offset: 0x18'"
+  },
+  {
+   "name": "<>4__this",
+   "offset": 32,
+   "cpp2il_confirmation": "owner.cs line 24: 'public HomeLayout <>4__this; //Field offset: 0x20'"
+  },
+  {
+   "name": "<safeTimer>5__2",
+   "offset": 40,
+   "cpp2il_confirmation": "owner.cs line 25: 'private float <safeTimer>5__2; //Field offset: 0x28'"
+  }
+ ],
+ "transitions": [
+  {
+   "id": "T0",
+   "operation": "factory Start",
+   "state_before": null,
+   "state_after": "0 (presumed, not measured)",
+   "result": "new iterator (presumed state 0)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:128",
+    "owner.cs:129"
+   ],
+   "note": "Factory is [IteratorStateMachine(typeof(<Start>d__15))] private IEnumerator Start(). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run \u2014 no factory .bin/.asm.txt (U8). State 0 after construction is presumed per C# iterator convention, NOT measured. Start is a Unity lifecycle method: the engine starts this coroutine, not user code \u2014 the start wrapper was NOT measured (U8)."
+  },
+  {
+   "id": "T1",
+   "operation": "MoveNext (entry + lazy-init guard)",
+   "state_before": "any",
+   "state_after": "unchanged",
+   "result": null,
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23d69bc",
+    "0x23d69c0",
+    "0x23d69c4",
+    "0x23d69c8",
+    "0x23d69cc",
+    "0x23d69d0",
+    "0x23d69d4",
+    "0x23d69d8",
+    "0x23d69dc",
+    "0x23d69e0",
+    "0x23d69e4",
+    "0x23d69e8",
+    "0x23d69ec",
+    "0x23d69f0",
+    "0x23d69f4",
+    "0x23d69f8",
+    "0x23d69fc",
+    "0x23d6a00",
+    "0x23d6a04",
+    "0x23d6a08",
+    "0x23d6a0c",
+    "0x23d6a10",
+    "0x23d6a14",
+    "0x23d6a18",
+    "0x23d6a1c",
+    "0x23d6a20",
+    "0x23d6a24",
+    "0x23d6a28",
+    "0x23d6a2c",
+    "0x23d6a30",
+    "0x23d6a34",
+    "0x23d6a38",
+    "0x23d6a3c",
+    "0x23d6a40",
+    "0x23d6a44",
+    "0x23d6a48",
+    "0x23d6a4c",
+    "0x23d6a50",
+    "0x23d6a54",
+    "0x23d6a58",
+    "0x23d6a5c",
+    "0x23d6a60",
+    "0x23d6a64"
+   ],
+   "note": "Entry: prologue str d8,[sp,#-0x30]! (saves the callee-saved float register d8/s8, used for <safeTimer>5__2) and stp x30/x22/x21/x20/x19. Lazy-init guard: 11 BL 0x1b886e8 behind the flag byte [x20,#0x7c7] (x20 = adrp 0x44fe000); if the flag is set, tbnz at 0x23d69d8 skips to the dispatch at 0x23d6a68. This guard runs before the dispatch on every call while unset (U6)."
+  },
+  {
+   "id": "T2",
+   "operation": "MoveNext (dispatch, out-of-range state)",
+   "state_before": "any int32 > 3 (unsigned, incl. -1)",
+   "state_after": "unchanged",
+   "result": false,
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23d6a68",
+    "0x23d6a6c",
+    "0x23d6a70",
+    "0x23d6d68",
+    "0x23d6d6c",
+    "0x23d6d8c"
+   ],
+   "note": "Dispatch: ldr state at 0x23d6a68, cmp w8,#3 at 0x23d6a6c; b.hi at 0x23d6a70 -> 0x23d6d68 (state > 3 unsigned, including -1): mov w20,wzr; b 0x23d6d8c -> mov w0,w20; epilogue; MoveNext returns false. No state write, no callback, no field write. This is the terminal behavior after completion and after a callback throw."
+  },
+  {
+   "id": "T3",
+   "operation": "MoveNext (dispatch, jump table)",
+   "state_before": "0, 1, 2 or 3",
+   "state_after": "UNRESOLVED (U13)",
+   "result": "UNRESOLVED (U13)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x23d6a74",
+    "0x23d6a78",
+    "0x23d6a7c",
+    "0x23d6a80",
+    "0x23d6a84",
+    "0x23d6a88",
+    "0x23d6a8c"
+   ],
+   "note": "Jump-table dispatch: ldr x20,[x19,#0x20] (<>4__this); adrp x9,#0xb56000; add x9,x9,#0xa1f (table base 0xb56a1f, 4 byte entries, in libil2cpp.so \u2014 ABSENT from local evidence); adr x10,#0x23d6a90; ldrb w11,[x9,x8] (table[state]); add x10,x10,x11,lsl #2; br x10 at 0x23d6a8c (census BR edge, target null). Target = 0x23d6a90 + (table[state] << 2). The 4 candidate body entries are 0x23d6a90, 0x23d6b30, 0x23d6c3c and 0x23d6c8c (each reachable ONLY through the table: each is preceded by a branch). WHICH state maps to WHICH body is UNRESOLVED (U13): no state number is assigned to any case body. The bodies are described without state assignment in unassigned_case_bodies."
+  },
+  {
+   "id": "T4",
+   "operation": "MoveNext (yield, Current=null, state 1)",
+   "state_before": "UNRESOLVED \u2014 one of the case bodies (body A tail)",
+   "state_after": 1,
+   "result": true,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt"
+   ],
+   "evidence_sites": [
+    "0x23d6b18",
+    "0x23d6b1c",
+    "0x23d6b20",
+    "0x23d6b24",
+    "0x23d6b28",
+    "0x23d6b2c"
+   ],
+   "note": "Yield tail of body A (linear disassembly, NOT census-reachable): str xzr,[x19,#0x18]! (Current=null, write barrier at 0x23d6b24); stur w20,[x19,#-8] (state 1, w20 set to 1 at 0x23d6b0c); b 0x23d6d8c -> mov w0,w20; MoveNext returns true. Which state ENTERS body A is unresolved (U13); the next state (1) is measured from the yield tail."
+  },
+  {
+   "id": "T5",
+   "operation": "MoveNext (yield, Current=heap object, state 2)",
+   "state_before": "UNRESOLVED \u2014 shared continuation E (reached from body A or body B)",
+   "state_after": 2,
+   "result": true,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt"
+   ],
+   "evidence_sites": [
+    "0x23d6c24",
+    "0x23d6c28",
+    "0x23d6c2c",
+    "0x23d6c30",
+    "0x23d6c34",
+    "0x23d6c38"
+   ],
+   "note": "Yield tail of the shared continuation E (linear disassembly, NOT census-reachable): str x21,[x19,#0x18]! (Current = object built by BL 0x3cd1388, write barrier at 0x23d6c30); mov w8,#2; b 0x23d6d84 -> stur w8,[x19,#-8] (state 2); mov w20,#1; MoveNext returns true. Which state ENTERS the bodies that reach E is unresolved (U13); the next state (2) is measured from the yield tail. The yield object is built by BL 0x3cd1388 from a Func<Boolean> delegate built by BL 0x2b2b114 \u2014 the same helper pair as the proven WaitUntil..ctor in 0200019e, but the callee 0x3cd1388 itself is NOT pinned by any census (U14)."
+  },
+  {
+   "id": "T6",
+   "operation": "MoveNext (yield, Current=null, state 3)",
+   "state_before": "UNRESOLVED \u2014 flag-check block (reached from body C or body D)",
+   "state_after": 3,
+   "result": true,
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt"
+   ],
+   "evidence_sites": [
+    "0x23d6d70",
+    "0x23d6d74",
+    "0x23d6d78",
+    "0x23d6d7c",
+    "0x23d6d80",
+    "0x23d6d84"
+   ],
+   "note": "Yield tail at 0x23d6d70 (linear disassembly, NOT census-reachable): str xzr,[x19,#0x18]! (Current=null, write barrier at 0x23d6d7c); mov w8,#3; stur w8,[x19,#-8] (state 3); mov w20,#1; MoveNext returns true. Reached from the flag-check block at 0x23d6cf0 when the [x8,#0x88] byte is 0 (cbz w8 -> 0x23d6d70). Which state ENTERS bodies C/D is unresolved (U13); the next state (3) is measured from the yield tail."
+  },
+  {
+   "id": "T7",
+   "operation": "MoveNext (completion)",
+   "state_before": "UNRESOLVED \u2014 shared finish block F (reached from body C or body D)",
+   "state_after": -1,
+   "result": false,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt"
+   ],
+   "evidence_sites": [
+    "0x23d6d10",
+    "0x23d6d14",
+    "0x23d6d18",
+    "0x23d6d1c",
+    "0x23d6d20",
+    "0x23d6d24",
+    "0x23d6d28",
+    "0x23d6d2c",
+    "0x23d6d30",
+    "0x23d6d34",
+    "0x23d6d38",
+    "0x23d6d3c",
+    "0x23d6d40",
+    "0x23d6d44",
+    "0x23d6d48",
+    "0x23d6d4c",
+    "0x23d6d50",
+    "0x23d6d54",
+    "0x23d6d58",
+    "0x23d6d5c",
+    "0x23d6d60",
+    "0x23d6d64"
+   ],
+   "note": "Completion block F at 0x23d6d10 (linear disassembly, NOT census-reachable): cbz x20 -> null sink; guard for [0x41ac000+0xbb8]; ldr x19,[x20,#0x20] (owner); BL 0x25bb278 (x0 = owner, x1 = [0x41ae000+0xe18]); cbz x0 -> null sink; BL 0x2573f38 (x1 = [0x41dd000+0xc28]); str x0,[x20,#0x28]! (owner._homeButtonsCanvas +0x28, write barrier at 0x23d6d64); falls through to 0x23d6d68 (w20=0) -> return false. The machine is terminal after this block. No per-state completion is certified because the state-to-body mapping is unresolved (U13)."
+  },
+  {
+   "id": "T8",
+   "operation": "MoveNext (null failure sink)",
+   "state_before": "any case body",
+   "state_after": -1,
+   "result": "UNKNOWN_failure_helper",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt"
+   ],
+   "evidence_sites": [
+    "0x23d6da4"
+   ],
+   "note": "Failure sink: 5 cbz sites -> 0x23d6da4 (BL 0x1b88980, null-failure sink), the last instruction of the window \u2014 NOT in the census reachable set. Helper semantics unknown (U1): whether it throws, returns, or never returns is NOT established. If it returned, execution would fall through past the window end into the next method \u2014 not modeled. State is already -1 on the case-entry paths. No bounds-failure or cast-failure sink exists in this window (no array construction, no cast check)."
+  },
+  {
+   "id": "T9",
+   "operation": "Dispose",
+   "state_before": null,
+   "state_after": "unmeasured",
+   "result": "unmeasured",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "note": "Dispose: only the .cs signature exists (owner.cs line 54). No body bytes in local evidence \u2014 whether it clears state/Current, cancels, or is a no-op is UNKNOWN (U8). The pilot's single-RET Dispose is NOT evidence for this machine."
+  },
+  {
+   "id": "T10",
+   "operation": "get_Current (both interfaces)",
+   "state_before": null,
+   "state_after": "unmeasured",
+   "result": "unmeasured (Length: 8 hint only)",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "note": "get_Current (both interfaces): only the .cs Length: 8 hints exist (owner.cs lines 30, 36). No body bytes in local evidence \u2014 the read shape (which offset is read) is NOT certified here (U8)."
+  },
+  {
+   "id": "T11",
+   "operation": "Reset",
+   "state_before": null,
+   "state_after": "unmeasured",
+   "result": "unmeasured",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [],
+   "note": "Reset: only the .cs signature exists (owner.cs line 51). No body bytes in local evidence \u2014 whether it throws NotSupportedException (as in the pilot) or does something else is UNKNOWN (U8)."
+  }
+ ],
+ "calls": [
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ae000+0x408]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d69e4",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41dd000+0xc28]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d69f0",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ae000+0xe18]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d69fc",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ac000+0xbb8]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a08",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ac000+0xc90]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a14",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ae000+0xe28]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a20",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41dd000+0xc30]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a2c",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41dd000+0xc20]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a38",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ae000+0x828]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a44",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41dd000+0xc38]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a50",
+   "target": "0x1b886e8"
+  },
+  {
+   "kind": "BL",
+   "note": "Lazy class-init guard (type from GOT [0x41ac000+0xc98]); entry guard, only if the flag at [x20,#0x7c7] is clear.",
+   "site": "0x23d6a5c",
+   "target": "0x1b886e8"
+  }
+ ],
+ "unassigned_case_bodies": [
+  {
+   "name": "body A (checks + BL 0x3cdc214 + yield null, next state 1)",
+   "entry": "0x23d6a90",
+   "content": "state=-1 (0x23d6a98); mov x0,xzr; BL 0x1ca6610 (x0 = 0); tbz w0,#0 -> 0x23d6b64 (shared continuation E) at 0x23d6aa0; else walk the static chain [0x41ae000+0xe28] -> [0x41ac000+0xbb8] and BL 0x3ccb8d8 (x0, x1 = 0, x2 = 0) at 0x23d6adc; tbz w0,#0 -> 0x23d6b64 (E) at 0x23d6ae0; else guard for [0x41ac000+0xc90] and BL 0x3cdc214 (x0 = [0x41ac000+0xc98], w1 = 1, x2 = 0) at 0x23d6b14 with w20 = 1; then the yield tail T4 (Current=null, state 1, return true).",
+   "exits": "yield null, next state 1 (via T4); or continue into the shared continuation E at 0x23d6b64 when either tbz test is clear.",
+   "yield_next_state": 1
+  },
+  {
+   "name": "body B (BL 0x3cdc65c, then shared continuation E)",
+   "entry": "0x23d6b30",
+   "content": "state=-1 (0x23d6b34); guard for [0x41ac000+0xc90]; BL 0x3cdc65c (x0 = [0x41ac000+0xc98], x1 = 0) at 0x23d6b60; falls through into the shared continuation E at 0x23d6b64.",
+   "exits": "into the shared continuation E at 0x23d6b64 (yield object, next state 2 via T5; or the flag-check block at 0x23d6c44 when the [x8,#0x20] byte is 0).",
+   "yield_next_state": 2
+  },
+  {
+   "name": "body C (safeTimer reset + flag check)",
+   "entry": "0x23d6c3c",
+   "content": "state=-1 (0x23d6c40); 0x23d6c44: lazy-init guard for [0x41ae000+0x780] (flag [x21,#0xccf]); walk the static chain [x8,#0xb8] -> [x8] -> [x8,#0x88] byte; cbz x8 -> null sink 0x23d6da4; ldrb w8,[x8,#0x88]; cbnz w8 -> 0x23d6d10 (shared finish F); else safeTimer = 0.0 (str wzr,[x19,#0x28] at 0x23d6c84); b 0x23d6cf0 (re-check the flag); 0x23d6cf0: walk the chain again; cbz x8 -> null sink; ldrb w8,[x8,#0x88]; cbz w8 -> 0x23d6d70 (yield null, next state 3 via T6); else fall through to the shared finish F at 0x23d6d10.",
+   "exits": "yield null, next state 3 (via T6) when the flag byte is 0 on re-check; or the shared finish F at 0x23d6d10 when the flag byte is set.",
+   "yield_next_state": 3
+  },
+  {
+   "name": "body D (safeTimer accumulate + 3.0s check + error log)",
+   "entry": "0x23d6c8c",
+   "content": "ldr s8,[x19,#0x28] (safeTimer); state=-1 (0x23d6c98); BL 0x3cd1b3c (x0 = 0) at 0x23d6c9c; fadd s0,s8,s0 (safeTimer += result); fmov s1,#3.0; fcmp s0,s1; str s0,[x19,#0x28] (safeTimer updated); b.le 0x23d6cd0 (re-check the flag at 0x23d6cf0) when safeTimer <= 3.0; else SystemLogError (BL 0x1ca5714, sibling-pinned, x0 = [0x41dd000+0xc38] string, x1 = 0, x2 = 0) at 0x23d6cc8; b 0x23d6d10 (shared finish F).",
+   "exits": "re-check the flag at 0x23d6cf0 (yield null, next state 3 via T6, or finish F) when safeTimer <= 3.0; or the shared finish F at 0x23d6d10 after logging the error when safeTimer > 3.0.",
+   "yield_next_state": 3
+  },
+  {
+   "name": "shared continuation E (delegate + yield object, next state 2; or flag-check block)",
+   "entry": "0x23d6b64",
+   "content": "Walk the static chain [0x41ae000+0xe28] -> [x8,#0xb8] -> [x8]; cbz x8 -> null sink 0x23d6da4; ldrb w8,[x8,#0x20]; cbz w8 -> 0x23d6c44 (the flag-check block shared with bodies C/D); else load the static [0x41dd000+0xc20], walk its vtable chain and read the cached delegate slot [x0,#0xb8]+8 into x20; if x20 is null, guard + allocate the Func class [0x41ae000+0x408] and build the delegate with BL 0x2b2b114 (x1 = vtable object, x3 = 0), store it at [x0,#8]! with write barrier; allocate the yield class [0x41ae000+0x828] and BL 0x3cd1388 (x1 = delegate, x2 = 0); then the yield tail T5 (Current = that object, state 2, return true).",
+   "exits": "yield object, next state 2 (via T5); or the flag-check block at 0x23d6c44 when the [x8,#0x20] byte is 0.",
+   "yield_next_state": 2
+  },
+  {
+   "name": "shared finish F (resolve canvas + return false)",
+   "entry": "0x23d6d10",
+   "content": "cbz x20 -> null sink 0x23d6da4; guard for [0x41ac000+0xbb8]; ldr x19,[x20,#0x20] (owner); BL 0x25bb278 (x0 = owner, x1 = [0x41ae000+0xe18]) at 0x23d6d40; cbz x0 -> null sink; BL 0x2573f38 (x1 = [0x41dd000+0xc28]) at 0x23d6d54; str x0,[x20,#0x28]! (owner._homeButtonsCanvas +0x28, write barrier at 0x23d6d64); falls through to 0x23d6d68 (w20 = 0) -> return false.",
+   "exits": "return false (completion) via the epilogue at 0x23d6d8c.",
+   "yield_next_state": null
+  },
+  {
+   "name": "yield tail G (Current=null, next state 3)",
+   "entry": "0x23d6d70",
+   "content": "str xzr,[x19,#0x18]! (Current=null, write barrier at 0x23d6d7c); mov w8,#3; stur w8,[x19,#-8] (state 3); mov w20,#1; b 0x23d6d8c -> mov w0,w20; MoveNext returns true.",
+   "exits": "yield null, next state 3.",
+   "yield_next_state": 3
+  }
+ ],
+ "current_limit": "Current (+0x18) is written by the case bodies (linear disassembly, NOT census-reachable): a heap object built by BL 0x3cd1388 at 0x23d6c24 (yield, next state 2); null at 0x23d6b18 (yield, next state 1) and at 0x23d6d70 (yield, next state 3). Each store is followed by write barrier BL 0x1b88694 at the next instruction. The get_Current bodies were NOT measured in this run (only the .cs Length: 8 hints, owner.cs lines 30 and 36); the read shape is therefore not certified here (U8). No read of Current inside MoveNext was measured.",
+ "temporal_boundaries": {
+  "completion": "Return-false paths (completion): state out of range (state > 3 unsigned, incl. -1) at 0x23d6a70 -> 0x23d6d68; the shared finish block F at 0x23d6d10 (resolves owner._homeButtonsCanvas, then returns false). No per-state completion is certified because the state-to-body mapping is unresolved (U13).",
+  "no_absolute_deadline": "No instruction in the certified slice or in the case bodies imposes an absolute deadline or timeout. Body D compares <safeTimer>5__2 against 3.0f and logs an error when it exceeds 3.0, but the machine continues (finish F) rather than timing out.",
+  "per_frame_yield": "The null yields (Current=null, next states 1 and 3, bodies A and G) resume on the next frame; the resume interval is the Unity frame rate (U3).",
+  "wait_yields": "One yield stores a heap object built by BL 0x3cd1388 with next state 2 (shared continuation E, 0x23d6c24-0x23d6c38); the object is built from a Func<Boolean> delegate via BL 0x2b2b114 \u2014 the same helper pair as the proven WaitUntil..ctor in 0200019e \u2014 but the callee 0x3cd1388 itself is NOT pinned by any census, so its wait semantics are unknown (U14)."
+ },
+ "exception_and_error": {
+  "callback_throw": "If any called method throws, MoveNext propagates it (no catch/finally in the pinned window); state is already -1 (stored at entry on the case paths 0x23d6a98, 0x23d6b34, 0x23d6c40, 0x23d6c98), so a later MoveNext takes the out-of-range path and returns false \u2014 but whether Unity ever calls MoveNext again after a callee throw is UNKNOWN (scheduler handling, U3).",
+  "exception_order": "state=-1 is stored before any null-check/call work on the case paths.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "normal_path_precondition": "Calls to initialization, constructors, write barriers, helpers and managed methods return normally unless an error path is explicitly described.",
+  "null_checks": "Null-check sites throughout the case bodies (linear disassembly): 5 cbz sites -> 0x23d6da4 (BL 0x1b88980, null-failure sink). Whether the helper throws, returns, or never returns is UNKNOWN (U1). If it returned, execution would fall through past the window end into the next method at 0x23d6da8 \u2014 NOT modeled.",
+  "reset": "NOT measured: Reset body is not in local evidence (U8). No claim is made about its behavior."
+ },
+ "cancellation": {
+  "current_not_cleared_on_completion": "On the return-false paths (out-of-range state at 0x23d6d68, shared finish F at 0x23d6d10) MoveNext returns false without writing Current; Current keeps the last yielded value.",
+  "dispose_unmeasured": "Dispose body NOT in local evidence (no .bin/.asm.txt; only the .cs signature, owner.cs line 54). Whether Dispose cancels, clears state, or is a no-op is UNKNOWN (U8). Do NOT assume the pilot's single-RET Dispose applies to this machine.",
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the pinned MoveNext window.",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "memory_callback_dependency_effects": {
+  "callback_sites": [
+   {
+    "site": "0x23d6a9c BL",
+    "shape": "BL 0x1ca6610 at 0x23d6a9c (body A)",
+    "receiver": "unknown (x0 = 0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); result in w0 tested by tbz at 0x23d6aa0."
+   },
+   {
+    "site": "0x23d6adc BL",
+    "shape": "BL 0x3ccb8d8 at 0x23d6adc (body A)",
+    "receiver": "static-chain object (x0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); called with (x0, 0, 0); result in w0 tested by tbz at 0x23d6ae0."
+   },
+   {
+    "site": "0x23d6b14 BL",
+    "shape": "BL 0x3cdc214 at 0x23d6b14 (body A)",
+    "receiver": "static [0x41ac000+0xc98] (x0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); called with (x0, 1, 0)."
+   },
+   {
+    "site": "0x23d6b60 BL",
+    "shape": "BL 0x3cdc65c at 0x23d6b60 (body B)",
+    "receiver": "static [0x41ac000+0xc98] (x0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); called with (x0, 0)."
+   },
+   {
+    "site": "0x23d6bec BL",
+    "shape": "BL 0x2b2b114 at 0x23d6bec (shared continuation E)",
+    "receiver": "delegate construction helper",
+    "effect": "Builds the Func<Boolean> delegate (same helper as in 02000199 body A and 0200019e state 0); exact semantics unknown (U6)."
+   },
+   {
+    "site": "0x23d6c20 BL",
+    "shape": "BL 0x3cd1388 at 0x23d6c20 (shared continuation E)",
+    "receiver": "new yield object (x0)",
+    "effect": "Constructs the yield object from the delegate (x1); identity NOT pinned by any census (U14) \u2014 0x54 past the proven WaitUntil..ctor 0x3cd1334 (sibling census 0200019e), but that proximity proves nothing."
+   },
+   {
+    "site": "0x23d6c9c BL",
+    "shape": "BL 0x3cd1b3c at 0x23d6c9c (body D)",
+    "receiver": "unknown (x0 = 0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); returns a float in s0 added to <safeTimer>5__2."
+   },
+   {
+    "site": "0x23d6cc8 BL",
+    "shape": "BL 0x1ca5714 at 0x23d6cc8 (body D)",
+    "receiver": "error string static [0x41dd000+0xc38] (x0)",
+    "effect": "Logs the error (PazuCore.Utils.SystemLogError, sibling-pinned by the 0200019e census: token 0x0600120c, mdi 4619, pc 2); body NOT measured (U4)."
+   },
+   {
+    "site": "0x23d6d40 BL",
+    "shape": "BL 0x25bb278 at 0x23d6d40 (shared finish F)",
+    "receiver": "owner (x0 = <>4__this)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); called with (x0 = owner, x1 = [0x41ae000+0xe18])."
+   },
+   {
+    "site": "0x23d6d54 BL",
+    "shape": "BL 0x2573f38 at 0x23d6d54 (shared finish F)",
+    "receiver": "unknown (x0)",
+    "effect": "UNKNOWN target/side effects/exceptions (U4); called with (x1 = [0x41dd000+0xc28]); result stored into owner._homeButtonsCanvas (+0x28)."
+   }
+  ],
+  "dependency_effects": "Managed callees from MoveNext (census-confirmed slice): only the 11 lazy class-init helpers 0x1b886e8. Managed callees in the case bodies (linear disassembly; identities resolved only where a sibling contract's census pins the same target, U14): SystemLogError 0x1ca5714 (sibling-pinned by the 0200019e census). All other case-body callees are raw addresses (U14): 0x1ca6610, 0x3ccb8d8, 0x3cdc214, 0x3cdc65c, 0x3cd1388, 0x3cd1b3c, 0x25bb278, 0x2573f38. Runtime helpers: 0x1b886e8 (lazy class init, 13x linear), 0x1b88694 (write barrier, 5x), 0x1b8885c (pre-call guard, 6x), 0x1b88970 (allocation, 2x), 0x2b2b114 (delegate construction, 1x), 0x1b88980 (null-failure sink). The queue-level dependencies T022/T023/T024/T025 are recorded as explicit unknowns (U9).",
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at every case entry (0x23d6a98, 0x23d6b34, 0x23d6c40, 0x23d6c98) before any call work on those paths",
+   "Current (+0x18) = null at 0x23d6b18 (yield, next state 1) and at 0x23d6d70 (yield, next state 3); Current (+0x18) = heap object built by BL 0x3cd1388 at 0x23d6c24 (yield, next state 2); each with write barrier BL 0x1b88694 at the next instruction",
+   "next state is carried in w8/w20 and stored once at the yield tails: stur w20,[x19,#-8] at 0x23d6b28 (state 1, w20 set to 1 at 0x23d6b0c); stur w8,[x19,#-8] at 0x23d6d84 (state 2, w8 set to 2 at 0x23d6c34 and reached via b 0x23d6d84; state 3, w8 set to 3 at 0x23d6d80 and reached by fall-through)",
+   "<safeTimer>5__2 (+0x28, float) = 0.0 at 0x23d6c84 (body C) and += BL 0x3cd1b3c result at 0x23d6cac (body D)",
+   "owner._homeButtonsCanvas (+0x28) = BL 0x2573f38 result at 0x23d6d58 (shared finish F, pre-indexed, write barrier at 0x23d6d64)"
+  ],
+  "no_writes_on_completion": "On the return-false paths (out-of-range state at 0x23d6d68, shared finish F at 0x23d6d10) Current is never cleared and no field other than state=-1 (case entries) is written."
+ },
+ "flow_census_crosscheck": {
+  "file": "out/recon/t026-flow-census/020001bb.json",
+  "sha256": "7df0fddb534c90a03e1f40fe5a80ab97eed245a161a218b250a8996f4075bf7e",
+  "bin_sha256": "acb331dd62d4fa2b7c964bcc2d4d4600a71f452ce2fb60b00a32d0fb1db3cee8",
+  "window": "0x23d69bc..0x23d6da8 (1004 bytes, next metadata start, capped=false)",
+  "status": "bounded_flow_only",
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "reachable_instructions": 61,
+  "calls_confirmed": [
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ae000+0x408])",
+    "site": "0x23d69e4",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41dd000+0xc28])",
+    "site": "0x23d69f0",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ae000+0xe18])",
+    "site": "0x23d69fc",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ac000+0xbb8])",
+    "site": "0x23d6a08",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ac000+0xc90])",
+    "site": "0x23d6a14",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ae000+0xe28])",
+    "site": "0x23d6a20",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41dd000+0xc30])",
+    "site": "0x23d6a2c",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41dd000+0xc20])",
+    "site": "0x23d6a38",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ae000+0x828])",
+    "site": "0x23d6a44",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41dd000+0xc38])",
+    "site": "0x23d6a50",
+    "target": "0x1b886e8"
+   },
+   {
+    "kind": "BL",
+    "role": "lazy class-init guard (GOT [0x41ac000+0xc98])",
+    "site": "0x23d6a5c",
+    "target": "0x1b886e8"
+   }
+  ],
+  "disassembly_in_this_run": {
+   "tool": "capstone 5.0.7 (python, pip-installed system tool \u2014 NOT repo code)",
+   "window": "0x23d69bc..0x23d6da8 (1004 bytes)",
+   "addresses_match_census": "61/61",
+   "calls_match_census": "11/11",
+   "taken_edges_match_census": "3/3"
+  },
+  "dispatch_edges_confirmed": [
+   "0x23d6a68 ldr w8,[x19,#0x10] (state); 0x23d6a6c cmp w8,#3",
+   "0x23d6a70 b.hi 0x23d6d68 (state > 3 unsigned -> return false)",
+   "0x23d6a74 ldr x20,[x19,#0x20] (<>4__this); 0x23d6a78 adrp x9,#0xb56000; 0x23d6a7c add x9,x9,#0xa1f (table base 0xb56a1f); 0x23d6a80 adr x10,#0x23d6a90; 0x23d6a84 ldrb w11,[x9,x8]; 0x23d6a88 add x10,x10,x11,lsl #2; 0x23d6a8c br x10 (census BR edge, target null)"
+  ],
+  "unknown_control": [],
+  "agreement_with_prior_contract": "No prior producer contract exists for this child; the census is the only prior graph. On the census reachable set, every census address/call/taken edge is consistent with the independent disassembly (61/61, 11/11, 3/3). The census reachable set is INCOMPLETE for this child: it covers only the entry guard, the switch dispatch and the out-of-range/epilogue path, because the census could not follow the indirect jump-table BR at 0x23d6a8c (its edge record has target null, inside false). The independent linear disassembly of the same verified .bin finds 251 instructions in the window; the 190 beyond the census set are the 4 switch-case bodies plus the shared continuations, described without state assignment in unassigned_case_bodies (U13).",
+  "assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction.",
+   "The 190 instructions beyond the census reachable set are real code (linear capstone disassembly of the verified .bin, single ret at 0x23d6da0, consistent state=-1 entry stores and write-barrier yield tails); their state assignment is NOT assumed."
+  ]
+ },
+ "inspection_windows": {
+  "move": {
+   "start": "0x23d69bc",
+   "exclusive_stop": "0x23d6da8",
+   "bytes": 1004,
+   "sha256": "acb331dd62d4fa2b7c964bcc2d4d4600a71f452ce2fb60b00a32d0fb1db3cee8",
+   "disassembled_in_this_run": true,
+   "complete_body_proven": false
+  },
+  "ctor": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not in local evidence: no vaddr/token/bytes; only the .cs constructor signature (owner.cs line 40)."
+  },
+  "generic_current": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for the generic get_Current body (owner.cs line 30) \u2014 a length hint only, not a body."
+  },
+  "current": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt. The .cs records Length: 8 for both get_Current bodies (owner.cs lines 30, 36) \u2014 a length hint only, not a body."
+  },
+  "reset": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 51)."
+  },
+  "dispose": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature (owner.cs line 54). Do NOT assume the pilot's single-RET Dispose."
+  },
+  "factory": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "Not measured: no .bin/.asm.txt; only the .cs signature + [IteratorStateMachine] attribute (owner.cs lines 128-129)."
+  },
+  "start": {
+   "start": null,
+   "complete_body_proven": false,
+   "note": "The outer start (who calls the factory and StartCoroutine on it) is not in local evidence; Start is a Unity lifecycle method."
+  }
+ },
+ "scheduler_boundary": {
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "entry_used": {
+   "method": "UnityEngine.MonoBehaviour.StartCoroutine",
+   "token": "0x0600075c",
+   "method_definition_index": 86964,
+   "vaddr": "0x3ccbf8c",
+   "image": "UnityEngine.CoreModule.dll",
+   "note": "Identity from inputs/t026_scheduler.json (KNOWN-BUT-EXTERNAL); this child's own StartCoroutine call site was NOT measured. Start is a Unity lifecycle coroutine: the engine starts it."
+  },
+  "stop_overloads_known_but_external": [
+   {
+    "name": "StopCoroutine",
+    "token": "0x0600075e",
+    "method_definition_index": 86966,
+    "parameter": "IEnumerator",
+    "vaddr": "0x3ccc0c4"
+   },
+   {
+    "name": "StopCoroutine",
+    "token": "0x0600075f",
+    "method_definition_index": 86967,
+    "parameter": "Coroutine",
+    "vaddr": "0x3ccc1f8"
+   },
+   {
+    "name": "StopCoroutine",
+    "token": "0x06000760",
+    "method_definition_index": 86968,
+    "parameter": "String",
+    "vaddr": "0x3ccc32c"
+   },
+   {
+    "name": "StopAllCoroutines",
+    "token": "0x06000761",
+    "method_definition_index": 86969,
+    "parameter_count": 0,
+    "vaddr": "0x3ccc370"
+   },
+   {
+    "name": "StartCoroutineManaged2",
+    "token": "0x0600076c",
+    "method_definition_index": 86980,
+    "vaddr": "0x3ccc07c"
+   }
+  ],
+  "exception_constructors_in_wrappers": "NullReferenceException .ctor (token 0x060008a3, vaddr 0x3359434) and ArgumentException .ctor (token 0x060003c1, vaddr 0x32cd86c) are constructed on the null/invalid-host paths; dispatch helper behavior remains external. Literals measured: 'routine is null', 'Coroutines can only be stopped on a MonoBehaviour'.",
+  "documented_contract_reference_only": "Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). Yielding an IEnumerator makes the outer coroutine wait until the inner one finishes. This is an external API reference, NOT evidence the original APK executed those paths \u2014 no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed.",
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, the yield-object wait behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "outer_start_unknown": "Start is a Unity lifecycle method; who triggers it and on which host is not in local evidence."
+ },
+ "evidence_provenance": [
+  {
+   "file": "owner.cs (out/cpp2il/DiffableCs/Assembly-CSharp/PazuCore/HomeLayout.cs)",
+   "sha256": "071e955431e46c0250ce531b1de042a18170508cfa2167ad4de6ed22e07320d5",
+   "bytes": 3086,
+   "note": "<Start>d__15 class lines 20-55 (4 fields, offsets +0x10/+0x18/+0x20/+0x28); <>c class lines 6-18 (predicate <Start>b__15_0 line 15, static <>9__15_0 line 9); get_Current Length: 8 (lines 30, 36); ctor line 40; MoveNext line 42; get_Current lines 45, 48; Reset line 51; Dispose line 54; factory Start() with [IteratorStateMachine] lines 128-129; owner fields prefab +0x20 (line 61), _homeButtonsCanvas +0x28 (line 62)"
+  },
+  {
+   "file": "census.json (out/recon/t026-flow-census/020001bb.json)",
+   "sha256": "7df0fddb534c90a03e1f40fe5a80ab97eed245a161a218b250a8996f4075bf7e",
+   "bytes": 13461,
+   "note": "61 reachable instructions, 1004-byte MoveNext window, bounded_flow_only; SHA verified against the spec before use; all census addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run"
+  },
+  {
+   "file": "census.bin (out/recon/t026-flow-census/020001bb.bin)",
+   "sha256": "acb331dd62d4fa2b7c964bcc2d4d4600a71f452ce2fb60b00a32d0fb1db3cee8",
+   "bytes": 1004,
+   "note": "MoveNext window 0x23d69bc..0x23d6da8; SHA verified against census inspection.sha256; disassembled in this run with capstone 5.0.7 (251 linear instructions)"
+  },
+  {
+   "file": "move-next.asm.txt",
+   "sha256": "b5abb86339fe9099255d66f72b91f811ddd037c52a5656b7b17528f650b943f6",
+   "bytes": 7459,
+   "note": "Capstone disassembly produced in this run from the verified .bin (supporting evidence, not a repo file)"
+  },
+  {
+   "file": "crosscheck.json",
+   "sha256": "4c9d6e0952fa6f7b61691a4a1ba6c1f45625e93997ea82df2f874334f9c6b34d",
+   "bytes": 6885,
+   "note": "Independent cross-check produced in this run: 61/61 addresses, 11/11 calls, 3/3 taken edges match the census; 190 linear-only instructions (the 4 case bodies + shared continuations + null sink) are outside the census reachable set"
+  },
+  {
+   "file": "inputs/t026_scheduler.json",
+   "sha256": "1fe20c4f1964cac7b09eb4d21e78cf02581b9cc30b239afee0657bc19ec0328f",
+   "note": "Start/StopCoroutine wrapper identities, guards, icalls (reused as KNOWN-BUT-EXTERNAL; this child's own start wrapper was NOT measured)"
+  },
+  {
+   "file": "inputs/t026_flow_census.json",
+   "sha256": "f1cdf5e525fde533a974be72e6ad32aa5e3300bbfb13950a8d95fe7f3b5c3e56",
+   "note": "020001bb entry: bounded_flow_only, 61 reachable instructions, 1004 bytes, semantic_completion=false"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false"
+  },
+  {
+   "file": "batch-04/tasks_base.json (queue rev 2124, verified local copy of main tasks.json)",
+   "sha256": "40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa",
+   "note": "Child record: state pending, disposition conditional_dependency_pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null; read-only in this run. Verified against main HEAD 91983211 (tasks.json SHA 40c1695398c0309b995918b6dd94b268bfa2279a3e6c28712c23a65b0670c1aa)."
+  },
+  {
+   "file": "batch-04/specs_sub-batch-14.json",
+   "sha256": "0c721ad7fe4db0918bb695ab4c20ea10d88751d093a050aae1f08c53ccbcdd59",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020001bb/**), batch 14 group A, external_inputs_missing"
+  },
+  {
+   "file": "batch-02/sub-batch-10/02000644/result.json",
+   "sha256": "43aa82cdf3edb5e1d4f634430495ba63c7da55961ba6ea4117fe911ef2c47afc",
+   "note": "FORMAT MODEL ONLY: transition table / unknowns / provenance / review_gate structure. No content copied; every address, call and edge here was re-measured from this child's own .bin and census in this run."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on in this run"
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main \u2014 user PC/Drive only; NOT depended on"
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "reconciliation": {
+  "prior_contract": null,
+  "verdict": "NO PRIOR CONTRACT \u2014 this child has no prior producer contract to reconcile. The flow census (61 reachable instructions) was reconciled instruction-by-instruction against an independent capstone disassembly of the verified .bin: 61/61 addresses, 11/11 calls, 3/3 taken edges match. Field offsets in the .cs match the disassembly's accesses (+0x10 state, +0x18 Current, +0x20 <>4__this, +0x28 <safeTimer>5__2; owner fields prefab +0x20, _homeButtonsCanvas +0x28). No state, transition or effect was invented; factory/ctor/Dispose/Current/Reset are recorded as unmeasured, not assumed from the pilot.",
+  "what_changed_vs_prior_contract": [],
+  "not_changed": []
+ },
+ "review_gate": {
+  "status": "NOT YET DONE in this run \u2014 this contract is the worker output awaiting independent review.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "note": "Independently reviewed 2026-12-12 (review_sub-batch-14, base main HEAD 91983211, rev 2124): measurements confirmed (251 instructions, 11 calls, 3 taken + 1 RET); verdict REJECT on two narrow errors - the file_offset delta (corrected to 0x4000, value 0x23d29bc) and the body-D state=-1 store site (corrected to 0x23d6c98, one instruction later) - both corrected in the fix-up; the contract is a documented partial (accept-partial) and does NOT become done; the child stays pending. Re-review of the corrected lines is still required. The queue record for this child has attempts=[], review=null."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "github_modified": false,
+  "queue_modified": false,
+  "worker": "batch-04-sub-batch-14-group-A"
+ },
+ "divergences": [],
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Helper 0x1b88980 (null-failure sink) \u2014 exact semantics on the null paths in this machine.",
+   "evidence": "5 cbz sites in the MoveNext window converge on BL 0x1b88980 at 0x23d6da4 (the last instruction of the window, NOT in the census reachable set).",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembler run able to analyze a narrow address range without a full-program pass."
+  },
+  {
+   "id": "U2",
+   "unknown": "Names and types of the static-chain objects read in the case bodies ([0x41ae000+0xe28] chain with the [x8,#0x20] byte, [0x41ae000+0x780] chain with the [x8,#0x88] byte, [0x41dd000+0xc20] delegate cache, [0x41ac000+0xbb8]/[0x41ac000+0xc90]/[0x41ac000+0xc98] statics, [0x41ae000+0xe18] and [0x41dd000+0xc28] argument statics, [0x41dd000+0xc38] error string).",
+   "evidence": "Static slots read from the linear disassembly; no metadata_targets exist in this child's census.",
+   "what_would_resolve_it": "global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive) to name the statics."
+  },
+  {
+   "id": "U3",
+   "unknown": "Unity scheduler semantics of the null yields, the heap-object yield and Start \u2014 no measured frame duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "evidence": "t026_scheduler.json: wrapper identities/guards/icalls measured, but engine pointers are not statically bound to libunity implementations; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "id": "U4",
+   "unknown": "Bodies of the managed callees in the case bodies (0x1ca6610, 0x3ccb8d8, 0x3cdc214, 0x3cdc65c, 0x3cd1388, 0x3cd1b3c, 0x25bb278, 0x2573f38, 0x1ca5714); in particular what 0x3cd1388 constructs, what 0x3cd1b3c returns (a float added to <safeTimer>5__2), and what 0x25bb278/0x2573f38 do to resolve _homeButtonsCanvas.",
+   "evidence": "Called from the linear disassembly; none of their bodies was disassembled and this child's census has no metadata_targets. Only SystemLogError 0x1ca5714 is sibling-pinned (0200019e census).",
+   "what_would_resolve_it": "Narrow-range disassembly of each callee at its vaddr (libil2cpp.so absent locally) plus runtime observation."
+  },
+  {
+   "id": "U5",
+   "unknown": "Full exception regions and complete method bodies for all methods of this machine (only MoveNext was measured, and only inside its inspection window; the case bodies are linear disassembly, not census-reachable).",
+   "evidence": "Window ends at the next metadata start (complete_body_proven=false); flow census: exception_edges_recovered=false, complete_body_proven=false.",
+   "what_would_resolve_it": "Recovery of exception tables / non-contiguous body regions from global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive); or a decompiler run with a narrow range and no full-program timeout."
+  },
+  {
+   "id": "U6",
+   "unknown": "Helper internals: 0x1b886e8 (lazy class init, 13x linear), 0x1b88694 (write barrier, 5x), 0x1b8885c (pre-call guard, 6x), 0x1b88970 (allocation, 2x), 0x2b2b114 (delegate construction, 1x).",
+   "evidence": "Called from the MoveNext window (linear disassembly); all are IL2CPP runtime helpers outside the managed MethodDef range; only their call sites and return-normal assumption are measured.",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "id": "U7",
+   "unknown": "Dispose effect, StopCoroutine, host destruction, pause/timescale and cancellation dispatch \u2014 external to this machine. Unlike the pilot children, Dispose CANNOT be claimed to be a single RET here.",
+   "evidence": "Dispose body was NOT measured in this run (no .bin/.asm.txt); StopCoroutine overload identities are known (scheduler_boundary) but their engine behavior is unobserved.",
+   "what_would_resolve_it": "A disassembly of the Dispose window (libil2cpp.so absent locally) plus runtime observation (U3) or libunity analysis."
+  },
+  {
+   "id": "U8",
+   "unknown": "Internal structure of the factory, .ctor, Dispose, get_Current and Reset beyond the .cs stubs; in particular whether the factory passes state 0, what Dispose clears (if anything), what get_Current returns, whether Reset throws, and how the coroutine is started (StartCoroutine call site, host-null behavior). Start is a Unity lifecycle method.",
+   "evidence": "No local .bin/.asm.txt exists for the factory, .ctor, Dispose, get_Current (both) or Reset; only names/signatures from the owner .cs stubs (lines 30, 36, 40, 42, 45, 48, 51, 54) and the factory signature (lines 128-129).",
+   "what_would_resolve_it": "Narrow-range disassembly of libil2cpp.so at the five unmeasured method vaddrs (libil2cpp.so absent locally) plus the factory/start windows."
+  },
+  {
+   "id": "U9",
+   "dependency": "T022",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. T024 is unreconciled (parent acceptance blocker, 'Parent prerequisite not accepted'); T025 is partial (parent acceptance blocker, same reason); T022/T023 were not examined in this run. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "evidence": "Queue record (batch-04/tasks_base.json, rev 2124): this child lists T022, T023, T024, T025 as dependencies; T024 is unreconciled and T025 is partial per inputs/t026_acceptance.json; T022/T023 were not examined in this run and their scope is not in the local inputs.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this contract against what they establish (especially helper identities U1/U2/U6 and scheduler semantics U3/U7)."
+  },
+  {
+   "id": "U10",
+   "unknown": "Static identities and float meanings: what the [x8,#0x20] and [x8,#0x88] flag bytes denote, what BL 0x3cd1b3c returns, what the 3.0f comparison on <safeTimer>5__2 means in game terms, and what the error string [0x41dd000+0xc38] says.",
+   "evidence": "Flag bytes read at 0x23d6b7c ([x8,#0x20]) and 0x23d6c7c/0x23d6d08 ([x8,#0x88]); float accumulate at 0x23d6c9c-0x23d6cac with fmov s1,#3.0 at 0x23d6ca4; SystemLogError with the string static [0x41dd000+0xc38] at 0x23d6cc8.",
+   "what_would_resolve_it": "global-metadata.dat + libil2cpp.so (both absent locally, hash-pinned to the user PC/Drive) to name the statics, plus the callee bodies (U4)."
+  },
+  {
+   "id": "U11",
+   "unknown": "Global async/event/coroutine coverage \u2014 this contract covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "evidence": "t026_acceptance.json: 449 children, 1 ready; machine inventory and bounded-flow census are discovery, not 449 recovered contracts.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  },
+  {
+   "id": "U12",
+   "unknown": "Helper 0x1b8885c \u2014 exact semantics (w9==0 / [x0,#0xe0]==0 guard before a call); target/identity unknown.",
+   "evidence": "Called 6 times in the linear disassembly (0x23d6acc, 0x23d6af8, 0x23d6b4c, 0x23d6b98, 0x23d6bb4, 0x23d6d2c), always after loading a flag word from [x0,#0xe0] and branching past the call when the flag is set.",
+   "what_would_resolve_it": "Same non-managed runtime/codegen index as U1."
+  },
+  {
+   "id": "U13",
+   "unknown": "STATE-TO-BODY MAPPING UNRESOLVED (key gap for this child): which case body runs for each state 0, 1, 2, 3.",
+   "evidence": "Dispatch at 0x23d6a68-0x23d6a8c: cmp w8,#3; b.hi 0x23d6d68; table base 0xb56a1f (adrp 0xb56000 + 0xa1f); adr x10,#0x23d6a90; ldrb w11,[x9,x8]; add x10,x10,x11,lsl #2; br x10 at 0x23d6a8c (census BR edge, target null). The 4 byte entries live in libil2cpp.so, which is absent from local evidence (hash-pinned to the user PC/Drive). The 4 candidate body entries (0x23d6a90, 0x23d6b30, 0x23d6c3c, 0x23d6c8c) are each reachable ONLY through the table. The yield tails measure the NEXT state (1, 2, 3) but never the ENTERING state.",
+   "what_would_resolve_it": "The 4 bytes at file offset 0xb56a1f in libil2cpp.so (user PC/Drive only), or runtime observation of the original APK stepping through states 0-3."
+  },
+  {
+   "id": "U14",
+   "unknown": "Callee identities for case-body calls are NOT in this child's census. The sibling contracts pin only: SystemLogError 0x1ca5714 (0200019e census, token 0x0600120c, mdi 4619, pc 2) and the delegate-construction helper 0x2b2b114 (same helper in 02000199 body A and 0200019e state 0). The yield callee 0x3cd1388 is 0x54 past the proven WaitUntil..ctor 0x3cd1334 (0200019e census) but that proximity proves NOTHING about its identity. All other case-body callees (0x1ca6610, 0x3ccb8d8, 0x3cdc214, 0x3cdc65c, 0x3cd1b3c, 0x25bb278, 0x2573f38) are raw addresses.",
+   "evidence": "This child's census has zero metadata_targets; the 9 managed calls in the case bodies are raw BL targets in the linear disassembly.",
+   "what_would_resolve_it": "metadata_methods.jsonl / global-metadata.dat + libil2cpp.so (absent locally, hash-pinned to the user PC/Drive) to name the callees."
+  },
+  {
+   "id": "U15",
+   "unknown": "Whether 0x23d6d70 (yield tail G, Current=null, next state 3) or any other address is also a jump-table target, and the exact reachability of the shared blocks E/F/G from each body.",
+   "evidence": "0x23d6d70 is reached by the cbz at 0x23d6d0c only in the linear disassembly; the table contents are unknown (U13), so a 5th table entry cannot be ruled out from the bytes alone \u2014 but the dispatch is cmp w8,#3 with 4 byte entries, so exactly 4 bodies are expected. The shared blocks E (0x23d6b64), F (0x23d6d10) and G (0x23d6d70) are reached from multiple bodies; their per-state reachability follows the unresolved mapping.",
+   "what_would_resolve_it": "The 4 table bytes (U13) plus the per-state entry mapping."
+  }
+ ]
+}
