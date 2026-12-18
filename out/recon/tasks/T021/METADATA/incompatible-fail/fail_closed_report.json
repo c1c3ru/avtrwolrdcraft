@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "child": "T021/METADATA/incompatible-fail",
+  "validator": {
+    "kind": "independent re-implementation (Python stdlib), NOT the repo code",
+    "reference": "tools/recon_il2cpp.py Metadata class + self_test(), SHA 5b07fad8003143f5d9e41f4711e0e20f587ea76c0f84aa3b842400ba12a0bb73, read-only as reference; never executed",
+    "implementation": "metadata_validator.py",
+    "repo_validator_tested": false,
+    "repo_validator_pending_reason": "hard restriction: no repo code may be executed locally, including tools/recon_il2cpp.py"
+  },
+  "source_metadata": {
+    "path": "inputs/global-metadata.dat",
+    "bytes": 16072324,
+    "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "magic": "0xfab11baf",
+    "version": 31
+  },
+  "positive_control": {
+    "constructor": "accepted",
+    "tables": {
+      "strings": 2305256,
+      "methods": 120743,
+      "types": 16859,
+      "images": 96
+    },
+    "image_methods_all_images": "accepted",
+    "image_count": 96,
+    "total_methods_all_images": 120743,
+    "assembly_csharp_methods": 36421
+  },
+  "unknown_image_call": {
+    "outcome": "rejected",
+    "exception_type": "ValueError",
+    "exception_message": "expected one metadata image"
+  },
+  "cases": [
+    {
+      "fixture": "wrong-magic.dat",
+      "fixture_sha256": "ebc4a2363dee94b4f1b085f437b4d70b4803a92a65e9fcd14c528a4c39dd449c",
+      "fixture_bytes": 16072324,
+      "failure_mode": "wrong magic (0xDEADBEEF)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "requires plaintext metadata magic FAB11BAF, version 31",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "version-29.dat",
+      "fixture_sha256": "d841754fa5cf7874231712eb94077f2c298091c4cff35e9d0d53d89d753b4863",
+      "fixture_bytes": 16072324,
+      "failure_mode": "version 29 (repo self_test guard already covers this)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "requires plaintext metadata magic FAB11BAF, version 31",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "version-30.dat",
+      "fixture_sha256": "2507556ce5e5cc2c346d00d0295c17e0a743a9e514039306dae50ab249ff748c",
+      "fixture_bytes": 16072324,
+      "failure_mode": "version 30",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "requires plaintext metadata magic FAB11BAF, version 31",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "truncated-1MB.dat",
+      "fixture_sha256": "2b6917f4013e876c2eb81e898970e5d543b5214a52038f294e3e32523a87c978",
+      "fixture_bytes": 1000000,
+      "failure_mode": "file truncated to 1,000,000 bytes (tables cut)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata strings incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "truncated-header-only.dat",
+      "fixture_sha256": "79962c4b72386da06493ca3aee529e97c3d49b325526005a5f459a076b29a5f6",
+      "fixture_bytes": 256,
+      "failure_mode": "file truncated to 256 bytes (header only)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata strings incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "truncated-4-bytes.dat",
+      "fixture_sha256": "d31de414e240f2e71015a3024b07272ef990bf63baf6aa4550d074ddc0a96661",
+      "fixture_bytes": 4,
+      "failure_mode": "file truncated to 4 bytes (header unreadable)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "error",
+      "exception_message": "unpack_from requires a buffer of at least 8 bytes for unpacking 8 bytes at offset 0 (actual buffer size is 4)",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "strings-start-below-256.dat",
+      "fixture_sha256": "af5d722a397e3aad58d0f3921e34f93242203156d74ce973d00a45b0251da2ae",
+      "fixture_bytes": 16072324,
+      "failure_mode": "strings table start 100 (< 256 header)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata strings incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "strings-size-overflow.dat",
+      "fixture_sha256": "90b297435f51d403dd4661bdcf7e2c3e53ad116cf149f86310067158581277f2",
+      "fixture_bytes": 16072324,
+      "failure_mode": "strings table size 0xFFFFFFFF (end past EOF)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata strings incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "methods-size-not-multiple.dat",
+      "fixture_sha256": "939a1225829ff1ced2de172eb57251586382eca0acf29c06cbc8d9e10840636c",
+      "fixture_bytes": 16072324,
+      "failure_mode": "methods table size - 1 (not divisible by stride 36)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata methods incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "methods-size-minus-one-row.dat",
+      "fixture_sha256": "405eca7b4186d5841ec3032bb08a9cc91908708ee65910fc44a0860e9d0ee190",
+      "fixture_bytes": 16072324,
+      "failure_mode": "methods table size - 36 (one row short; constructor accepts)",
+      "stage_tested": "image_methods",
+      "outcome": "rejected_on_full_walk",
+      "exception_type": "ValueError",
+      "exception_message": "type methods exceed metadata method table",
+      "accepted_detail": {
+        "image": "Assembly-CSharp.dll",
+        "method_count": 36421,
+        "assembly_csharp_stage": "accepted",
+        "full_walk_rejected_by": [
+          {
+            "image": "__Generated",
+            "exception_type": "ValueError",
+            "exception_message": "type methods exceed metadata method table"
+          }
+        ]
+      }
+    },
+    {
+      "fixture": "types-size-not-multiple.dat",
+      "fixture_sha256": "b426b0eb14f27a91792cb73e3819101678f165fe784fb1704474873a02f91398",
+      "fixture_bytes": 16072324,
+      "failure_mode": "types table size - 1 (not divisible by stride 88)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata types incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "images-size-not-multiple.dat",
+      "fixture_sha256": "5d8a63ac3fae6a2d7984c5a95b1e27aaf977ff1718a68cc9e53265f860ffdcbf",
+      "fixture_bytes": 16072324,
+      "failure_mode": "images table size - 1 (not divisible by stride 40)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "metadata images incompatible with narrow v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "image-type-range.dat",
+      "fixture_sha256": "6dded557b575dc368be690b0831c78666563e828106ec24d0a76b3975f16ebc0",
+      "fixture_bytes": 16072324,
+      "failure_mode": "image 0 type_count 99999 (type range exceeds types table)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "image type range exceeds table",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "string-index-out-of-range.dat",
+      "fixture_sha256": "4aee7e84166dff57a07a6745a6a7a85c36bef8f979b3378ac411ca09b0699e5c",
+      "fixture_bytes": 16072324,
+      "failure_mode": "type 0 name index 0xFFFFFFFF (outside strings table)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "string index outside metadata string table",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "unterminated-string.dat",
+      "fixture_sha256": "22841fa6dc0fa92fddb118b002d767d1ddd092627794eed15761b51c5d05205b",
+      "fixture_bytes": 16072324,
+      "failure_mode": "type 0 name points at last strings-table byte, set to 'X' (no NUL)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "unterminated metadata string",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "invalid-utf8-string.dat",
+      "fixture_sha256": "4b24a7ae48aadf153fa43de07e84438daee3f7dcee288fea157a7cf504626c14",
+      "fixture_bytes": 16072324,
+      "failure_mode": "type 0 name first byte 0xFF (invalid UTF-8 in a string)",
+      "stage_tested": "constructor",
+      "outcome": "rejected",
+      "exception_type": "UnicodeDecodeError",
+      "exception_message": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "method-owner-mismatch.dat",
+      "fixture_sha256": "5e61e693f1df22b91e6f954651f584fc5af12e8899563667364f71b4423a2914",
+      "fixture_bytes": 16072324,
+      "failure_mode": "method 0 declaring-type 0xFFFFFFFF (repo self_test guard)",
+      "stage_tested": "image_methods",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "method declaring type/token inconsistent with v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "method-token-high-byte.dat",
+      "fixture_sha256": "b0f4b70c0f2aec36ef9ce58e1f30ab5d54a08cf9cb7bd5c579324f1ea6733dde",
+      "fixture_bytes": 16072324,
+      "failure_mode": "method 0 token 0x07000001 (token table byte != 6)",
+      "stage_tested": "image_methods",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "method declaring type/token inconsistent with v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "method-duplicate-rid.dat",
+      "fixture_sha256": "cb4c2997b8147951d3a74f3bc97f7f357c472c2b0512bf5eb619c6821d6ceeba",
+      "fixture_bytes": 16072324,
+      "failure_mode": "method 1 token rid copied from method 0 (duplicate RID)",
+      "stage_tested": "image_methods",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "method declaring type/token inconsistent with v31 layout",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "method-non-dense-rid.dat",
+      "fixture_sha256": "a23cbfaff8cd3fab3a8e42e1296d8d4fccf986679de9e7abbf213587a741b9cc",
+      "fixture_bytes": 16072324,
+      "failure_mode": "method 0 token rid 999999 (RIDs not dense 1..N)",
+      "stage_tested": "image_methods",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "image method tokens are not dense and unique",
+      "accepted_detail": null
+    },
+    {
+      "fixture": "duplicate-image-name.dat",
+      "fixture_sha256": "2c0b39883078e591b6b9214be0ac752d0d8925087d1541fa2dc93671a44c1a7f",
+      "fixture_bytes": 16072324,
+      "failure_mode": "image 1 name index = image 0 name index (two 'Assembly-CSharp.dll')",
+      "stage_tested": "image_methods",
+      "outcome": "rejected",
+      "exception_type": "ValueError",
+      "exception_message": "expected one metadata image",
+      "accepted_detail": null
+    }
+  ],
+  "summary": {
+    "cases_total": 21,
+    "rejected": 21,
+    "rejected_with_value_error": 19,
+    "rejected_with_other_exception": 2,
+    "rejected_only_on_full_96_image_walk": 1,
+    "accepted_incompatible_fixtures": 0,
+    "defects": [
+      {
+        "fixture": "truncated-4-bytes.dat",
+        "failure_mode": "file truncated to 4 bytes (header unreadable)",
+        "response": "error: unpack_from requires a buffer of at least 8 bytes for unpacking 8 bytes at offset 0 (actual buffer size is 4)",
+        "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+      },
+      {
+        "fixture": "invalid-utf8-string.dat",
+        "failure_mode": "type 0 name first byte 0xFF (invalid UTF-8 in a string)",
+        "response": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+        "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+      },
+      {
+        "fixture": "methods-size-minus-one-row.dat",
+        "failure_mode": "methods table size - 36 (one row short; constructor accepts)",
+        "response": "ACCEPTED by the Assembly-CSharp-only stage; rejected only on the full 96-image walk",
+        "note": "a caller checking image_methods('Assembly-CSharp.dll') alone accepts this incompatible fixture; the repo run() walks all images (bounded_disassembly) and would reject it",
+        "full_walk_rejected_by": [
+          {
+            "image": "__Generated",
+            "exception_type": "ValueError",
+            "exception_message": "type methods exceed metadata method table"
+          }
+        ]
+      }
+    ]
+  }
+}

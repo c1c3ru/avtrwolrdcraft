@@ -1,0 +1,185 @@
+{
+  "child": "T021/TOOLS/requirements",
+  "generator": {
+    "tool": "tools_requirements_scan.py (trabalhador B) + verificacao manual do trabalhador B2 (shell/python -c)",
+    "version": "tools-requirements-1.0 + b2-verification-1.0",
+    "command": "python3 tools_requirements_scan.py; venv-pin/bin/python -m pip list; venv-pin/bin/python -c \"import elftools/fsb5/lz4/numpy/capstone/PIL/UnityPy\"; python3 -c \"import numpy/PIL/capstone/UnityPy\"",
+    "collector_sha256": "cbe8f1e257728e21d30d0eb2637d2b98aa86570470b611099ee7c1ba63ae43e3",
+    "note": "Nenhum codigo do repo foi executado. Verificacao B2: imports + versao lida do pacote, no venv-pin e no python3 do sistema (3.12.3, interpretador-base do venv)."
+  },
+  "inputs": {
+    "tools/requirements-recon.txt (repo)": {
+      "sha256": "956e4eb49040046db8aa998143c1fdd46a0a46f114e08dc7a2d12828de4824d5",
+      "content": "capstone>=5.0\n"
+    },
+    "tools/requirements-avatar.txt (repo)": {
+      "sha256": "0186b670d394886834ca47ffd4192c5a66546047f3c2a103c9aedddcdd916b07",
+      "content": "# Ambiente isolado: python3 -m venv tools/venv\nUnityPy==1.25.4\n"
+    },
+    "tools/recon_baseline.py": {
+      "sha256": "d105cf6e177e449fa66420f0a6846d09063d856ce97231c390ab1a76c560dfc1"
+    }
+  },
+  "scan": {
+    "files_scanned": 309,
+    "parse_errors": [],
+    "third_party_modules": {
+      "elftools": {
+        "used_by": [
+          "il2cpp_callers.py",
+          "il2cpp_field_offsets.py",
+          "il2cpp_lsda.py",
+          "il2cpp_method_usage.py"
+        ],
+        "declared_in_repo": null,
+        "finding": "D11 confirmado por recontagem: exatamente os 4 arquivos il2cpp_*"
+      },
+      "numpy": {
+        "used_by": [
+          "device_visual_diff.py",
+          "device_world_smoke.py",
+          "parity_visual_compare.py",
+          "recon_callers.py",
+          "recon_camera_drag.py",
+          "recon_string_xrefs.py",
+          "test_parity_visual_compare.py"
+        ],
+        "declared_in_repo": null,
+        "finding": "F3 confirmado: exigido por tools/recon_callers.py (entre 7 arquivos)"
+      },
+      "PIL": {
+        "used_by": [
+          "device_visual_diff.py",
+          "device_world_smoke.py",
+          "parity_visual_compare.py",
+          "test_parity_visual_compare.py"
+        ],
+        "declared_in_repo": null
+      },
+      "UnityPy": {
+        "used_by_count": 50,
+        "declared_in_repo": "tools/requirements-avatar.txt",
+        "declared_spec": "UnityPy==1.25.4"
+      },
+      "capstone": {
+        "used_by_count": 9,
+        "declared_in_repo": "tools/requirements-recon.txt",
+        "declared_spec": "capstone>=5.0"
+      },
+      "fsb5": {
+        "used_by": [
+          "import_audio_original.py",
+          "recon_audio_original.py"
+        ],
+        "declared_in_repo": null
+      },
+      "lz4": {
+        "used_by": [
+          "unityfs_extract.py"
+        ],
+        "declared_in_repo": null
+      }
+    }
+  },
+  "pin_verification": {
+    "environment_venv_pin": "venv-pin/ (python3 -m venv, Python 3.12.3, include-system-site-packages=false)",
+    "environment_system_python": "python3 do sistema da VM (Python 3.12.3, interpretador-base do venv)",
+    "pins": {
+      "pyelftools==0.33": {
+        "proposed_in": "requirements-recon.txt",
+        "venv_pin": "INSTALADO E VERIFICADO (pip list + import elftools ok)",
+        "system_python": "nao verificado",
+        "status": "verified"
+      },
+      "fsb5==1.0": {
+        "proposed_in": "requirements-avatar.txt",
+        "venv_pin": "INSTALADO E VERIFICADO (pip list + import fsb5 ok)",
+        "system_python": "nao verificado",
+        "status": "verified"
+      },
+      "lz4==4.4.5": {
+        "proposed_in": "requirements-avatar.txt",
+        "venv_pin": "INSTALADO E VERIFICADO (pip list + import lz4, __version__ 4.4.5)",
+        "system_python": "4.0.2+dfsg (DIFERENTE do pin; nao e o ambiente de verificacao)",
+        "status": "verified"
+      },
+      "numpy==1.26.4": {
+        "proposed_in": "requirements-recon.txt",
+        "venv_pin": "NAO INSTALADO (ModuleNotFoundError)",
+        "system_python": "INSTALADO E VERIFICADO (import numpy, __version__ 1.26.4)",
+        "status": "partially-verified",
+        "finding": "O pin 1.26.4 corresponde a versao instalada no python3 do sistema, mas NAO foi instalado nem verificado no venv-pin. O requirements_reconciliation.json nao registra nenhuma verificacao de instalacao (0 ocorrencias de '1.26.4', 'installed' ou 'verified'). Correcao de registro: verificado no python do sistema, nao no venv-pin."
+      },
+      "Pillow==10.2.0": {
+        "proposed_in": "requirements-recon.txt",
+        "venv_pin": "NAO INSTALADO (ModuleNotFoundError)",
+        "system_python": "INSTALADO E VERIFICADO (import PIL, __version__ 10.2.0)",
+        "status": "partially-verified",
+        "finding": "Mesmo caso do numpy: pin corresponde ao python do sistema, ausente no venv-pin; sem registro de verificacao no reconciliation JSON (0 ocorrencias de 'Pillow')."
+      },
+      "capstone>=5.0": {
+        "proposed_in": "requirements-recon.txt (faixa herdada do repo)",
+        "venv_pin": "NAO INSTALADO",
+        "system_python": "NAO INSTALADO",
+        "status": "cannot-pin-from-this-environment",
+        "finding": "Faixa, nao pin fixo — viola o padrao de proveniencia §3 ('fixadas, nunca faixas'). Nenhuma versao instalada em nenhum dos dois ambientes; nao ha versao a fixar a partir deste ambiente. Registro explicito (alternativa prevista no acceptance)."
+      },
+      "UnityPy==1.25.4": {
+        "proposed_in": "requirements-avatar.txt (pin herdado do repo)",
+        "venv_pin": "NAO INSTALADO",
+        "system_python": "NAO INSTALADO",
+        "status": "cannot-pin-from-this-environment",
+        "finding": "Pin herdado do arquivo do repo, mas a versao 1.25.4 nao esta instalada nem foi verificada em nenhum dos dois ambientes. Registro explicito (alternativa prevista no acceptance); fixacao exige instalacao e verificacao posterior."
+      }
+    }
+  },
+  "divergences": [
+    "numpy==1.26.4 proposto sem registro de verificacao no reconciliation JSON e ausente no venv-pin (verificado apenas no python3 do sistema).",
+    "Pillow==10.2.0 proposto sem registro de verificacao no reconciliation JSON e ausente no venv-pin (verificado apenas no python3 do sistema).",
+    "capstone>=5.0 e faixa, nao pin fixo; instalado em nenhum ambiente — nao pode ser fixado a partir deste ambiente.",
+    "UnityPy==1.25.4 nao instalado nem verificado em nenhum ambiente — pin herdado do repo, nao verificado.",
+    "venv-pin nao reproduz o ambiente recon completo: contem apenas pyelftools 0.33, fsb5 1.0, lz4 4.4.5 (+ pip)."
+  ],
+  "corrections_by_b2": "Nenhum artefato do trabalhador B foi alterado. Os pins numpy==1.26.4 e Pillow==10.2.0 NAO sao numeros falsos: sao exatamente as versoes instaladas no python3 do sistema (verificado por import nesta retomada). O defeito era a ausencia do registro de verificacao — suprido por este result.json e por notes.md, conforme a alternativa prevista no acceptance ('registro explicito de que nao pode ser fixada'). Nenhuma instalacao foi feita para justificar retroativamente um pin.",
+  "follow_up_F12": "Lacuna da matriz T004 (tool_capability_matrix.json, task T004): sem cobertura de validacao v31, leitura ELF, registrations, module map e deteccao de versao Unity. REGISTRADO como follow-up para o coordenador do T004; NAO corrigido aqui, conforme o acceptance deste filho.",
+  "verdict_proposed": "accept-partial",
+  "verdict_reason": "Relatorio de reconciliacao completo (309 arquivos, 0 erros de parse, 7 modulos de terceiros), arquivos propostos produzidos e padrao de proveniencia entregue; pyelftools/fsb5/lz4 com pins verificados no venv-pin. Parcial porque capstone nao tem pin fixo nem instalacao em nenhum ambiente e UnityPy==1.25.4 nao foi verificado em nenhum ambiente (registro explicito acima), e porque numpy/Pillow foram verificados apenas no python do sistema, nao no venv-pin.",
+  "outputs": [
+    {
+      "file": "requirements_reconciliation.json",
+      "bytes": 271959,
+      "sha256": "004d8810d4cd10ed795523202b0d8f3ef211b2e30ce36bb01e0b672bc79bab3b"
+    },
+    {
+      "file": "requirements-recon.txt",
+      "bytes": 60,
+      "sha256": "ffbc436f2eb2281d6c08f413a72dd7deb82594a63f2399d611bf1a1779b2d745"
+    },
+    {
+      "file": "requirements-avatar.txt",
+      "bytes": 84,
+      "sha256": "a08fd14c0c0143f651d35234e2ea4ee28a345652db704eb581785478aa24fd3b"
+    },
+    {
+      "file": "provenance-standard.md",
+      "bytes": 4841,
+      "sha256": "f03e1f3590423d200468a5513450434078d9bafd1d490c9cce284e0d4044d75c"
+    },
+    {
+      "file": "tools_requirements_scan.py",
+      "bytes": 5236,
+      "sha256": "cbe8f1e257728e21d30d0eb2637d2b98aa86570470b611099ee7c1ba63ae43e3"
+    },
+    {
+      "file": "result.json",
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "file": "notes.md",
+      "bytes": null,
+      "sha256": null
+    }
+  ],
+  "notes": "Nada deste filho foi aplicado a tools/ — os .txt sao propostas. Este filho desbloqueia os filhos 4-5 (ferramentas baseadas em pyelftools): pyelftools==0.33 esta instalado e verificado no venv-pin."
+}
