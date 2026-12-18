@@ -1,0 +1,875 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/02000698",
+ "title": "Contrato temporal de <OnWeatherChangeCoroutine>d__13 — recorte local condicionado",
+ "machine": "<OnWeatherChangeCoroutine>d__13",
+ "owner": "Game.World.LevelWeatherInteractionHandler",
+ "type_definition_index": 1686,
+ "type_token": "0x02000698",
+ "base": {
+  "main_head": "08a0ac61",
+  "queue_revision": 2087,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "scope": "One iterator lifecycle plus factory/StartCoroutine boundary. LOCAL CONDITIONED GRAPH ONLY: every claim below holds under the normal-return precondition for callees and inside the measured MoveNext inspection window (0x1db485c..0x1db49fc, 416 bytes, 104 instructions). The two jump tables are unreadable without libil2cpp.so, so the per-weather-value mapping is an explicit unknown (U1) and the contract certifies the bounded effect set, not the value->event mapping. Unity scheduler effects, StopCoroutine, full exception regions, the runtime helpers, the call target 0x3cda874 and the T022/T023/T024/T025 dependencies are outside this recut and listed as explicit unknowns. Factory, .ctor, Dispose, get_Current and Reset were NOT measured in this run (names/signatures only, from the owner .cs).",
+ "classification": "STATIC_bytes_metadata_derived_transition_table",
+ "semantic_completion": false,
+ "queue_modified": false,
+ "pending_candidate": {
+  "candidate": true,
+  "reason": "U1: the semantic core of this machine — which WeatherType value fires which UnityEvent, and which state-1 cases re-yield vs terminate — depends on 18 jump-table bytes in libil2cpp.so data (0xb55965 state 1, 0xb5596e state 0) that are not in the repo and not in the census .bin. The contract below certifies the bounded effect set and the full instruction-level structure, but NOT the value->event mapping. Independent review decides done vs pending; do NOT mark done on this contract alone.",
+  "blocking_unknown": "U1"
+ },
+ "reconciliation": {
+  "prior_contract": null,
+  "verdict": "BUILT FRESH — no prior producer contract exists for this child. MoveNext was disassembled instruction-by-instruction from the SHA-verified .bin and cross-checked against the flow census; fields and the factory signature were read from the owner .cs. No state, transition or effect was invented; everything beyond the MoveNext window is recorded as an explicit unknown.",
+  "what_changed_vs_prior_contract": [
+   "No prior contract; see verdict."
+  ],
+  "not_changed": []
+ },
+ "divergences": [
+  {
+   "kind": "census_incomplete_vs_disassembly",
+   "detail": "Flow census reports 69 reachable instructions (bounded_flow_only); the independent capstone disassembly of the same 416-byte .bin decodes 104 instructions. The 35 extra instructions are the two jump-table dispatch regions (case blocks, second invoke site, null-failure sink) that the census could not reach past the two indirect BRs at 0x1db48d0 and 0x1db4970. calls[] and the crosscheck below are therefore rewritten against the disassembly (9 calls, not the census 6). This is a census limitation, not a contradiction: every census address/call/edge is present in the disassembly."
+  },
+  {
+   "kind": "asm_formatting_only",
+   "detail": "Regenerated capstone output matches move-next.asm.txt on all 104 lines except trailing whitespace on the single 'ret' line (0x1db49f4). Content identical; the .asm file was NOT rewritten."
+  }
+ ],
+ "fields": [
+  {
+   "name": "<>1__state",
+   "offset": 16,
+   "cpp2il_confirmation": "owner.cs line 8: 'private int <>1__state; //Field offset: 0x10'"
+  },
+  {
+   "name": "<>2__current",
+   "offset": 24,
+   "cpp2il_confirmation": "owner.cs line 9: 'private object <>2__current; //Field offset: 0x18'"
+  },
+  {
+   "name": "weatherType",
+   "offset": 32,
+   "cpp2il_confirmation": "owner.cs line 10: 'public WeatherType weatherType; //Field offset: 0x20'"
+  },
+  {
+   "name": "<>4__this",
+   "offset": 40,
+   "cpp2il_confirmation": "owner.cs line 11: 'public LevelWeatherInteractionHandler <>4__this; //Field offset: 0x28'"
+  }
+ ],
+ "handler_event_fields": [
+  {
+   "name": "_onClearStartEvent",
+   "offset": 32,
+   "cpp2il_confirmation": "owner.cs line 45"
+  },
+  {
+   "name": "_onClearEndEvent",
+   "offset": 40,
+   "cpp2il_confirmation": "owner.cs line 47"
+  },
+  {
+   "name": "_onRainStartEvent",
+   "offset": 48,
+   "cpp2il_confirmation": "owner.cs line 49"
+  },
+  {
+   "name": "_onRainEndEvent",
+   "offset": 56,
+   "cpp2il_confirmation": "owner.cs line 51"
+  },
+  {
+   "name": "_onSnowStartEvent",
+   "offset": 64,
+   "cpp2il_confirmation": "owner.cs line 53"
+  },
+  {
+   "name": "_onSnowEndEvent",
+   "offset": 72,
+   "cpp2il_confirmation": "owner.cs line 55"
+  },
+  {
+   "name": "_onHalloweenStartEvent",
+   "offset": 80,
+   "cpp2il_confirmation": "owner.cs line 57"
+  },
+  {
+   "name": "_onHalloweenEndEvent",
+   "offset": 88,
+   "cpp2il_confirmation": "owner.cs line 59"
+  }
+ ],
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "image": "Assembly-CSharp.dll",
+   "token": "0x060024a5",
+   "method_definition_index": 9380,
+   "parameter_count": 0,
+   "vaddr": "0x1db485c",
+   "file_offset": null,
+   "note": "Token/index/vaddr from the flow census method record; file_offset NOT stated by the census and not claimed here."
+  },
+  "ctor": {
+   "name": ".ctor",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "measured": false,
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 26); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "current": {
+   "name": "System.Collections.IEnumerator.get_Current",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "measured": false,
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 34); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "generic_current": {
+   "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "measured": false,
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 31); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "reset": {
+   "name": "System.Collections.IEnumerator.Reset",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "measured": false,
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 37); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  },
+  "dispose": {
+   "name": "System.IDisposable.Dispose",
+   "declaring_type": "<OnWeatherChangeCoroutine>d__13",
+   "measured": false,
+   "note": "Identity (name/signature) only, from the owner .cs stub (line 40); vaddr/token/bytes NOT measured in this run — no .bin/.asm.txt exists for this method."
+  }
+ },
+ "factory_allocated_type": {
+  "owner": "<OnWeatherChangeCoroutine>d__13",
+  "typedef_index": 1686,
+  "signature": "private IEnumerator OnWeatherChangeCoroutine(WeatherType weatherType) { }",
+  "note": "Factory signature only, from the owner .cs (lines 71-72, [IteratorStateMachine(typeof(<OnWeatherChangeCoroutine>d__13))]); allocation, .ctor call site, argument stores and the StartCoroutine call site NOT measured in this run — no factory .bin/.asm.txt exists (U8). Caller is OnWeatherChange (owner.cs line 69), also a stub."
+ },
+ "calls": [
+  {
+   "kind": "BL",
+   "site": "0x1db487c",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper (flag byte at 0x44fa8ca); exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4888",
+   "target": "0x1b886e8",
+   "note": "Lazy class-init guard helper; exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db48e4",
+   "target": "0x3cda874",
+   "note": "Event-invoke site A (x0 = UnityEvent field, x1 = 0); target identity NOT certified — no metadata target in the census (U5). Disassembly-only call: absent from the census 6."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db48f4",
+   "target": "0x1b88970",
+   "note": "Allocation helper for the WaitForSeconds object (x0 = type pointer from 0x5f60f80); exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4904",
+   "target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.WaitForSeconds",
+    "name": ".ctor",
+    "token": "0x060007e5",
+    "method_definition_index": 87101,
+    "parameter_count": 1,
+    "vaddr": "0x3cd11cc",
+    "file_offset": "0x3ccd1cc"
+   },
+   "note": "WaitForSeconds..ctor; s0 = 2.5f immediate (fmov at 0x1db48f8) — the duration IS measured here, unlike rodata-literal waits."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4914",
+   "target": "0x1b88694",
+   "note": "Write barrier after storing the wait into Current (+0x18)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4940",
+   "target": "0x1b8885c",
+   "note": "Guard helper in the state-1 value read (before ldr x0,[x19]); exact semantics unknown (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db49e4",
+   "target": "0x3cda874",
+   "note": "Event-invoke site B (x0 = UnityEvent field, x1 = 0); target identity NOT certified (U5). Disassembly-only call: absent from the census 6."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db49f8",
+   "target": "0x1b88980",
+   "note": "Null-failure sink helper (8 cbz x20 sites converge here); exact semantics unknown (U3). Disassembly-only call: absent from the census 6; last instruction of the window, fall-through leaves the window (U11)."
+  }
+ ],
+ "calls_confirmed": [
+  {
+   "kind": "BL",
+   "site": "0x1db487c",
+   "target": "0x1b886e8",
+   "role": "Lazy class-init guard helper (flag byte at 0x44fa8ca); exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4888",
+   "target": "0x1b886e8",
+   "role": "Lazy class-init guard helper; exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db48e4",
+   "target": "0x3cda874",
+   "role": "Event-invoke site A (x0 = UnityEvent field, x1 = 0); identity NOT certified (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db48f4",
+   "target": "0x1b88970",
+   "role": "Allocation helper for the WaitForSeconds object; exact internals unknown (U6)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4904",
+   "target": "0x3cd11cc",
+   "role": "WaitForSeconds..ctor (s0 = 2.5f immediate)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4914",
+   "target": "0x1b88694",
+   "role": "Write barrier after storing the wait into Current (+0x18)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db4940",
+   "target": "0x1b8885c",
+   "role": "Guard helper in the state-1 value read; exact semantics unknown (U4)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db49e4",
+   "target": "0x3cda874",
+   "role": "Event-invoke site B (x0 = UnityEvent field, x1 = 0); identity NOT certified (U5)."
+  },
+  {
+   "kind": "BL",
+   "site": "0x1db49f8",
+   "target": "0x1b88980",
+   "role": "Null-failure sink helper (8 cbz x20 sites converge here); exact semantics unknown (U3)."
+  }
+ ],
+ "flow_census_crosscheck": {
+  "file": "out/recon/t026-flow-census/02000698.json",
+  "sha256": "b2092848aeaae53875710770c1e6570cc306ad5106f7955d0692e247f7b2b696",
+  "status": "bounded_flow_only",
+  "window": "0x1db485c..0x1db49fc (416 bytes, next metadata start, capped=False)",
+  "bin_sha256": "f80796f525235d0e8cd1955884e6d0de99c9a73be1dd0e430b96d14cc027337e",
+  "reachable_instructions": 69,
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "unknown_control": [],
+  "census_assumptions_adopted": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ],
+  "disassembly_in_this_run": {
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x1db485c..0x1db49fc (416 bytes)",
+   "instructions": 104,
+   "addresses_match_census": "69/69 census addresses present in disassembly; 35 additional instructions decoded past the two indirect BRs",
+   "calls_match_census": "6/6 census calls present in disassembly; 3 additional BL sites (0x1db48e4, 0x1db49e4, 0x1db49f8) found by disassembly",
+   "taken_edges_match_census": "10/10 census non-fallthrough edges present in disassembly; 22 additional taken edges decoded in the dispatch regions (29 branch sites in the disassembly vs 7 taken in the census)",
+   "asm_matches_regeneration": "104/104 lines (trailing-whitespace-only difference on the ret line, see divergences)"
+  },
+  "indirect_control": [
+   {
+    "site": "0x1db48d0",
+    "kind": "BR",
+    "target": "computed: 0x1db48d4 + table[weatherType]*4, table at 0xb5596e (9 bytes, in libil2cpp.so data — NOT in the .bin, NOT in the repo)",
+    "reachable_targets_layout_bounded": [
+     "0x1db48d4",
+     "0x1db48d8",
+     "0x1db48dc",
+     "0x1db48e0",
+     "0x1db48e4",
+     "0x1db48e8"
+    ],
+    "note": "All six layout-plausible targets invoke-or-skip the SAME single event field _onSnowEndEvent (+0x48) and then fall into the yield path; the per-value mapping is unknown (U1)."
+   },
+   {
+    "site": "0x1db4970",
+    "kind": "BR",
+    "target": "computed: 0x1db4974 + table[value]*4, table at 0xb55965 (9 bytes, in libil2cpp.so data — NOT in the .bin, NOT in the repo)",
+    "reachable_targets_layout_bounded": [
+     "0x1db4974",
+     "0x1db4984",
+     "0x1db4994",
+     "0x1db49a4",
+     "0x1db49b4",
+     "0x1db49c4",
+     "0x1db49d4",
+     "0x1db49e0",
+     "0x1db49e8",
+     "0x1db49ec"
+    ],
+    "note": "Seven 16-byte case blocks (0x1db4974 + 16*i); the per-value mapping is unknown (U1)."
+   },
+   {
+    "site": "0x1db49f4",
+    "kind": "RET",
+    "target": null,
+    "note": "Normal epilogue return."
+   }
+  ],
+  "agreement_with_prior_contract": "No prior contract exists for this child; the census is cross-checked against the independent capstone disassembly produced in this run."
+ },
+ "transitions": [
+  {
+   "id": "T0",
+   "operation": "factory OnWeatherChangeCoroutine (start)",
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:69",
+    "owner.cs:71",
+    "owner.cs:72"
+   ],
+   "result": "new iterator (presumed state 0)",
+   "state_after": "0 (presumed, not measured)",
+   "note": "Factory is [IteratorStateMachine(typeof(<OnWeatherChangeCoroutine>d__13))] private IEnumerator OnWeatherChangeCoroutine(WeatherType weatherType) (owner.cs lines 71-72), called from OnWeatherChange (owner.cs line 69, stub). Allocation, .ctor call site, argument stores and the StartCoroutine call site were NOT measured in this run — no factory .bin/.asm.txt (U8). State 0 after construction is presumed per C# iterator convention, NOT measured. The start function alone does NOT certify the coroutine (see scheduler_boundary).",
+   "steps": [
+    "factory signature only, from owner.cs lines 71-72"
+   ]
+  },
+  {
+   "id": "T1",
+   "operation": "MoveNext",
+   "state_before": 0,
+   "state_after": 1,
+   "result": true,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1db4894",
+    "0x1db4898",
+    "0x1db489c",
+    "0x1db48a0",
+    "0x1db48a4",
+    "0x1db48a8",
+    "0x1db48ac",
+    "0x1db48b0",
+    "0x1db48b4",
+    "0x1db48b8",
+    "0x1db48bc",
+    "0x1db48c0",
+    "0x1db48c4",
+    "0x1db48c8",
+    "0x1db48cc",
+    "0x1db48d0",
+    "0x1db48d4",
+    "0x1db48d8",
+    "0x1db48dc",
+    "0x1db48e0",
+    "0x1db48e4",
+    "0x1db48e8",
+    "0x1db48ec",
+    "0x1db48f0",
+    "0x1db48f4",
+    "0x1db48f8",
+    "0x1db48fc",
+    "0x1db4900",
+    "0x1db4904",
+    "0x1db4908",
+    "0x1db490c",
+    "0x1db4910",
+    "0x1db4914",
+    "0x1db4918",
+    "0x1db491c",
+    "0x1db4920"
+   ],
+   "note": "Lazy class-init guard first: flag byte at 0x44fa8ca; if unset, two init BLs 0x1b886e8 (0x1db487c, 0x1db4888) run and the flag is set (0x1db488c/0x1db4890). State dispatch: ldr state at 0x1db4894, cmp #1 / b.eq 0x1db4924 (state 1), cbnz -> 0x1db49e8 (any other state -> false, T4). State 0: weatherType (field +0x20) loaded at 0x1db48a8; state=-1 stored at 0x1db48b0 (str w9,[x19,#0x10]; 0x1db48ac is mov w9,#-1) BEFORE any event work; cmp #8 / b.hi 0x1db48e8 (weatherType > 8 skips the switch and still yields). Switch at 0x1db48bc-0x1db48d0: table byte at 0xb5596e indexed by weatherType, target = 0x1db48d4 + table*4 via BR — the per-value mapping is UNKNOWN (U1). The only case block (0x1db48d4-0x1db48e4) loads _onSnowEndEvent (+0x48), invokes it via 0x3cda874 (x1=0) if non-null, and skips to the yield if null; a null handler (<>4__this) goes to the sink (T5). All layout-plausible switch targets invoke-or-skip that SAME single event, so state 0 can never fire any other UnityEvent. Yield: fresh WaitForSeconds(2.5f) allocated (0x1db48f4) and constructed (0x1db4904, s0 = 2.5f immediate at 0x1db48f8), stored into Current (+0x18) with a write barrier (0x1db4908/0x1db4914), state=1 (stur [x19,#-8], x19 = object+0x18), return true.",
+   "steps": [
+    "lazy class-init guard (2 init helpers)",
+    "state=-1",
+    "switch on weatherType via jump table (mapping unknown, U1) — at most _onSnowEndEvent fires",
+    "create WaitForSeconds(2.5f), Current = wait, state = 1, return true"
+   ]
+  },
+  {
+   "id": "T2",
+   "operation": "MoveNext (state 1: terminal)",
+   "state_before": 1,
+   "state_after": -1,
+   "result": false,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1db4924",
+    "0x1db4928",
+    "0x1db492c",
+    "0x1db4930",
+    "0x1db4934",
+    "0x1db4938",
+    "0x1db493c",
+    "0x1db4940",
+    "0x1db4944",
+    "0x1db4948",
+    "0x1db494c",
+    "0x1db4950",
+    "0x1db4954",
+    "0x1db4958",
+    "0x1db495c",
+    "0x1db4960",
+    "0x1db4964",
+    "0x1db4968",
+    "0x1db496c",
+    "0x1db4970",
+    "0x1db4974",
+    "0x1db4978",
+    "0x1db497c",
+    "0x1db4980",
+    "0x1db49b4",
+    "0x1db49b8",
+    "0x1db49bc",
+    "0x1db49c0",
+    "0x1db49c4",
+    "0x1db49c8",
+    "0x1db49cc",
+    "0x1db49d0",
+    "0x1db49d4",
+    "0x1db49d8",
+    "0x1db49dc",
+    "0x1db49e0",
+    "0x1db49e4",
+    "0x1db49e8",
+    "0x1db49ec",
+    "0x1db49f0",
+    "0x1db49f4"
+   ],
+   "note": "State-1 resume: state=-1 stored at 0x1db4928 BEFORE any work. The switched value is read from a GOT-loaded object (GOT slot 0x41ad410 -> [x0,#0xb8] -> [x8], 0x1db492c-0x1db4950; the [x0,#0xe0] load at 0x1db4938 is a guard tested by cbnz at 0x1db493c, not the switched value; guard helper BL 0x1b8885c at 0x1db4940); WHICH value this is — presumed a current-weather value, NOT certified (U2). cmp #8 / b.hi 0x1db49ec (value > 8 -> return false). Switch at 0x1db495c-0x1db4970: table byte at 0xb55965, target = 0x1db4974 + table*4 via BR — per-value mapping UNKNOWN (U1). Terminal case blocks: B0 (0x1db4974, _onSnowEndEvent +0x40: invoke via 0x1db49e0/0x1db49e4 if non-null, else fall through — always terminates); B4 (0x1db49b4, _onClearStartEvent +0x20) and B5 (0x1db49c4, _onRainStartEvent +0x30): null -> terminate; non-null invokes via 0x1db49e0/0x1db49e4, which falls through to 0x1db49e8 (mov w0,wzr) and the epilogue — always terminate (not a re-yield); B6 (0x1db49d4, _onHalloweenEndEvent +0x58: invoke via 0x1db49e0/0x1db49e4 if non-null, else terminate — always terminates). After an invoke at 0x1db49e0/0x1db49e4 the path falls to 0x1db49e8 (mov w0,wzr) and the epilogue returns false. Current is never cleared on termination.",
+   "steps": [
+    "state=-1",
+    "read switched value (identity unknown, U2)",
+    "switch via jump table (mapping unknown, U1)",
+    "terminal case block: optional event invoke, return false"
+   ]
+  },
+  {
+   "id": "T3",
+   "operation": "MoveNext (state 1: re-yield)",
+   "state_before": 1,
+   "state_after": 1,
+   "result": true,
+   "callback_invoked": true,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1db4984",
+    "0x1db4988",
+    "0x1db498c",
+    "0x1db4990",
+    "0x1db4994",
+    "0x1db4998",
+    "0x1db499c",
+    "0x1db49a0",
+    "0x1db49a4",
+    "0x1db49a8",
+    "0x1db49ac",
+    "0x1db49b0",
+    "0x1db48e0",
+    "0x1db48e4",
+    "0x1db48e8",
+    "0x1db48ec",
+    "0x1db48f0",
+    "0x1db48f4",
+    "0x1db48f8",
+    "0x1db48fc",
+    "0x1db4900",
+    "0x1db4904",
+    "0x1db4908",
+    "0x1db490c",
+    "0x1db4910",
+    "0x1db4914",
+    "0x1db4918",
+    "0x1db491c",
+    "0x1db4920"
+   ],
+   "note": "Re-yield case blocks (same state-1 dispatch as T2; mapping unknown, U1): B1 (0x1db4984, _onClearEndEvent +0x28), B2 (0x1db4994, _onRainEndEvent +0x38), B3 (0x1db49a4, _onHalloweenEndEvent +0x58) always re-yield — invoke via 0x1db48e0/0x1db48e4 if the event is non-null, skip the invoke if null, then fall into the yield path at 0x1db48e8. B4 (0x1db49b4, _onClearStartEvent +0x20) and B5 (0x1db49c4, _onRainStartEvent +0x30) do NOT re-yield: on non-null they invoke via 0x1db49e0/0x1db49e4, which falls through to 0x1db49e8 (mov w0,wzr) and the epilogue (return false); on null they branch straight to the epilogue (0x1db49ec) — both always terminate (T2). The yield is a FRESH WaitForSeconds(2.5f) each time (allocated 0x1db48f4, constructed 0x1db4904), stored into Current (+0x18) with a write barrier, state=1, return true — so the coroutine polls again after 2.5s. No counter or max-wait rule exists in the window: the number of re-yields is decided by the (unknown, U1/U2) switch value over time.",
+   "steps": [
+    "state-1 dispatch (as T2)",
+    "re-yield case block: optional event invoke",
+    "create fresh WaitForSeconds(2.5f), Current = wait, state = 1, return true"
+   ]
+  },
+  {
+   "id": "T4",
+   "operation": "MoveNext (any state except 0/1)",
+   "state_before": "any int32 except 0 and 1",
+   "state_after": "unchanged",
+   "result": false,
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1db4894",
+    "0x1db4898",
+    "0x1db489c",
+    "0x1db48a0",
+    "0x1db48a4",
+    "0x1db49e8",
+    "0x1db49ec",
+    "0x1db49f0",
+    "0x1db49f4"
+   ],
+   "note": "cbnz w8, 0x1db49e8 at 0x1db48a4 sends every state except 0 and 1 (including -1, the post-entry and post-termination value) straight to mov w0,wzr (0x1db49e8) and the epilogue: return false, no field written on this path, Current untouched.",
+   "steps": [
+    "state != 0 and != 1 -> return false"
+   ]
+  },
+  {
+   "id": "T5",
+   "operation": "MoveNext (null-handler sink)",
+   "state_before": "0 or 1",
+   "state_after": "unknown",
+   "result": "UNKNOWN_failure_helper_does_not_return_in_modeled_path",
+   "callback_invoked": false,
+   "evidence_files": [
+    "move-next.asm.txt",
+    "census.json"
+   ],
+   "evidence_sites": [
+    "0x1db48d4",
+    "0x1db4974",
+    "0x1db4984",
+    "0x1db4994",
+    "0x1db49a4",
+    "0x1db49b4",
+    "0x1db49c4",
+    "0x1db49d4",
+    "0x1db49f8"
+   ],
+   "note": "Eight cbz x20 sites (null <>4__this) converge on BL 0x1b88980 at 0x1db49f8, the last instruction of the window. Whether that helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U3); its fall-through leaves the measured window (U11). State is already -1 on both paths that can reach the sink.",
+   "steps": [
+    "<>4__this null -> BL 0x1b88980 (semantics unknown, U3)"
+   ]
+  },
+  {
+   "id": "T6",
+   "operation": "Dispose / get_Current / Reset / .ctor",
+   "state_before": null,
+   "state_after": "unknown",
+   "result": "UNKNOWN — bodies not in evidence",
+   "callback_invoked": false,
+   "evidence_files": [
+    "owner.cs"
+   ],
+   "evidence_sites": [
+    "owner.cs:26",
+    "owner.cs:28",
+    "owner.cs:31",
+    "owner.cs:34",
+    "owner.cs:37",
+    "owner.cs:40"
+   ],
+   "note": "Only stubs exist in the owner .cs: .ctor (line 26), MoveNext declaration (line 28), generic get_Current (line 31), non-generic get_Current (line 34), Reset (line 37), Dispose (line 40). No .bin/.asm.txt exists for any of them in this run, so no claim is made about whether Dispose clears Current (+0x18) or weatherType (+0x20), what get_Current returns, or what Reset throws (U8). Do NOT reuse another machine's Dispose finding here.",
+   "steps": [
+    "stubs only — not measured"
+   ]
+  }
+ ],
+ "temporal_boundaries": {
+  "first_yield": "State 0 yields only AFTER the state-0 switch (at most one UnityEvent invoke, T1); no yield precedes the event work.",
+  "wait_duration_measured": "Every yield waits on a freshly allocated WaitForSeconds(2.5f): the 2.5f is an fmov immediate at 0x1db48f8, measured in the window — not a rodata literal.",
+  "re_yield_polling": "State 1 re-yields (T3) while the switched value selects a re-yield case block; each re-yield waits a fresh 2.5s and re-reads the switched value. Termination (T2) happens when the value selects a terminal case block or exceeds 8.",
+  "no_timeout": "No timeout, counter or max-wait rule exists in the measured window; termination depends on the (unknown, U1/U2) switch value changing over time.",
+  "terminal": "Return false with state -1 and Current never cleared; the coroutine ends only via T2 (state-1 terminal case / value > 8) or T4 (other state). State 0 has no direct false path except the null sink (T5).",
+  "yield_value": "Current on every yield is the freshly created WaitForSeconds(2.5f) for that yield (stored +0x18 with a write barrier immediately before state is set to 1).",
+  "waits_are_distinct_objects": "Each yield allocates its own WaitForSeconds; no wait object is reused across yields."
+ },
+ "memory_callback_dependency_effects": {
+  "field_writes_in_movenext": [
+   "state (+0x10) = -1 at 0x1db48b0 (state 0), before any event work",
+   "state (+0x10) = -1 at 0x1db4928 (state 1), before any event work",
+   "Current (+0x18) = fresh WaitForSeconds(2.5f) at 0x1db4908 (pre-indexed store), with write barrier at 0x1db4914",
+   "state (+0x10) = 1 at 0x1db491c (stur [x19,#-8], x19 = object+0x18), after the write barrier, on every yield path (T1 and T3)"
+  ],
+  "no_writes_on_completion": "On the terminal paths (T2, T4) Current is never cleared and no field other than state=-1 (already written at entry) is written. weatherType (+0x20) and <>4__this (+0x28) are never written in MoveNext.",
+  "callback_sites": [
+   {
+    "site": "0x1db48e4",
+    "shape": "BL 0x3cda874 (x0 = UnityEvent field, x1 = 0)",
+    "receiver": "UnityEvent field of <>4__this (at most _onSnowEndEvent in state 0; _onClearEndEvent/_onRainEndEvent/_onHalloweenEndEvent/_onClearStartEvent/_onRainStartEvent in state 1, per case block)",
+    "effect": "Invokes the UnityEvent if non-null; target identity NOT certified (U5); side effects, exceptions and subscriber behavior unknown."
+   },
+   {
+    "site": "0x1db49e4",
+    "shape": "BL 0x3cda874 (x0 = UnityEvent field, x1 = 0)",
+    "receiver": "UnityEvent field of <>4__this (_onSnowEndEvent in B0, _onHalloweenEndEvent in B6)",
+    "effect": "Invokes the UnityEvent if non-null; target identity NOT certified (U5); always followed by termination (T2)."
+   }
+  ],
+  "dependency_effects": "Managed callee from MoveNext with a metadata target: UnityEngine.WaitForSeconds..ctor only. All other callees are IL2CPP runtime helpers (0x1b886e8, 0x1b88694, 0x1b88970, 0x1b8885c, 0x1b88980) or the uncertified target 0x3cda874. The queue-level dependencies T022/T023/T024/T025 are recorded as an explicit unknown (U10)."
+ },
+ "current_limit": "Current (+0x18) is written only on the yield paths (T1, T3); each yield stores a FRESH WaitForSeconds(2.5f) object. No clear of Current on normal termination is observed in the measured window (the terminal paths write no field). The get_Current bodies were NOT measured, so the read itself is not certified here (U8).",
+ "cancellation": {
+  "no_cancellation_token": "No cancellation token, flag or explicit cancellation path exists in the measured MoveNext window.",
+  "dispose_is_noop": "UNKNOWN in this run — no Dispose .bin/.asm.txt exists for this child; do NOT reuse another machine's finding, which belongs to a different machine.",
+  "current_and_action_not_cleared": "NOT measured in this run: Dispose/get_Current bodies were not disassembled, so no claim is made about whether Dispose clears Current (+0x18) or weatherType (+0x20) (U8).",
+  "stop_coroutine_external": "StopCoroutine/StopAllCoroutines/host destruction are Unity-engine behaviors (see scheduler_boundary). How Unity invokes Dispose/MoveNext when stopping or destroying the host was NOT observed."
+ },
+ "exception_and_error": {
+  "normal_path_precondition": "Calls to initialization, allocation, constructors, write barriers and the event-invoke target return normally unless an error path is explicitly described.",
+  "exception_order": "state=-1 is stored before any event work on both state paths (0x1db48b0 state 0, 0x1db4928 state 1): if an event invoke throws after entry, this local state write has already occurred; subsequent scheduler handling unknown.",
+  "callback_throw": "If the UnityEvent invoke (0x3cda874) or an allocation/helper throws, MoveNext propagates it (no catch/finally in the pinned 416-byte window); state is already -1, so a later MoveNext takes the T4 path (return false) — but whether Unity ever calls MoveNext again after a callback throw is UNKNOWN (scheduler handling, U7).",
+  "null_checks": "Eight cbz x20 sites converge on helper 0x1b88980 at 0x1db49f8 (T5). Whether that helper throws (e.g. NullReferenceException), returns, or never returns is UNKNOWN (U3). A null UnityEvent field is NOT an error: it is checked (cbz/cbnz) and skipped per case block.",
+  "full_exception_regions": "NOT recovered: no exception table / landing pads were proven; the window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+  "reset": "NOT measured in this run — the Reset body is unknown (U8); no throw is claimed."
+ },
+ "inspection_windows": {
+  "move": {
+   "start": "0x1db485c",
+   "exclusive_stop": "0x1db49fc",
+   "bytes": 416,
+   "sha256": "f80796f525235d0e8cd1955884e6d0de99c9a73be1dd0e430b96d14cc027337e",
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true
+  },
+  "ctor": {
+   "start": null,
+   "measured": false,
+   "complete_body_proven": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry."
+  },
+  "current": {
+   "start": null,
+   "measured": false,
+   "complete_body_proven": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry."
+  },
+  "generic_current": {
+   "start": null,
+   "measured": false,
+   "complete_body_proven": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry."
+  },
+  "reset": {
+   "start": null,
+   "measured": false,
+   "complete_body_proven": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry."
+  },
+  "dispose": {
+   "start": null,
+   "measured": false,
+   "complete_body_proven": false,
+   "note": "NOT measured in this run — no .bin/.asm.txt; see methods[] entry."
+  }
+ },
+ "scheduler_boundary": {
+  "status": "KNOWN_IDENTITY_EXTERNAL_SEMANTICS",
+  "consequence_for_parent_acceptance": "The start function alone does NOT certify the coroutine: scheduling, resumption timing, WaitForSeconds scaled-time behavior, stop and host-destruction behavior all live outside this recut. This contract certifies only the local iterator graph and its entry boundary. This child's own start wrapper was NOT measured in this run (U8).",
+  "entry_used": null,
+  "note": "No scheduler input file was present for this child in this run (no inputs/t026_scheduler.json in the batch-02 work area); no StartCoroutine/StopCoroutine wrapper identity is claimed for this child. Unity docs (StartCoroutine/StopCoroutine/StopAllCoroutines, 2022.3) state coroutines resume on later frames unless stopped/completed, stop by matching name/enumerator/Coroutine on the receiving behaviour, and stop on MonoBehaviour destruction or GameObject deactivation (component disable alone does not stop them). This is an external API reference, NOT evidence the original APK executed those paths — no scheduler timing, disposal order, exception propagation or host lifecycle execution was observed."
+ },
+ "evidence_provenance": [
+  {
+   "file": "batch-02/sub-batch-10/02000698/census.json",
+   "bytes": 14452,
+   "sha256": "b2092848aeaae53875710770c1e6570cc306ad5106f7955d0692e247f7b2b696",
+   "note": "69 reachable instructions, 416-byte MoveNext window, bounded_flow_only; all addresses/calls/edges re-verified against an independent capstone disassembly of the .bin in this run; spec SHA matches t026_proposed_tasks.json evidence.flow_census.sha256"
+  },
+  {
+   "file": "batch-02/sub-batch-10/02000698/census.bin",
+   "bytes": 416,
+   "sha256": "f80796f525235d0e8cd1955884e6d0de99c9a73be1dd0e430b96d14cc027337e",
+   "note": "MoveNext window 0x1db485c..0x1db49fc; disassembled in this run with capstone 5.0.7"
+  },
+  {
+   "file": "batch-02/sub-batch-10/02000698/owner.cs",
+   "bytes": 2226,
+   "sha256": "fd5eb3c9ce1e798d95813bb8edf8d703dd7ebdb131fdec1c5913b536062b4b68",
+   "note": "<OnWeatherChangeCoroutine>d__13 class lines 6-42 (4 fields); handler UnityEvent fields lines 45-59; factory OnWeatherChangeCoroutine lines 71-72; confirmed by read"
+  },
+  {
+   "file": "batch-02/sub-batch-10/02000698/move-next.asm.txt",
+   "bytes": 3360,
+   "sha256": "6227e72ae7628ee6d6eeca49dd416d99d475d08f41531ea92a28b283ebf60556",
+   "note": "Capstone disassembly produced in a prior run from the verified .bin (supporting evidence, not a repo file); regenerated identically in this run (104/104 lines, trailing-whitespace-only difference on ret)"
+  },
+  {
+   "file": "batch-02/sub-batch-10/02000698/_evidence.json",
+   "bytes": 8227,
+   "sha256": "4e5032c128943c83ad2a64d742742b142bd2b636fc8935c66a8ba26a8ee20e63",
+   "note": "Prior-run verification record: SHAs, crosscheck counts and owner.cs parse; all SHA claims re-verified in this run"
+  },
+  {
+   "file": "t026_proposed_tasks.json",
+   "bytes": 1237166,
+   "sha256": "60d8cd7ae6002d089b1ffd32b353bc1079635ae18c3880478fcb9fa13c59d88e",
+   "note": "Child spec: id, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/02000698/**), batch 10, evidence.flow_census.sha256, external_inputs_missing"
+  },
+  {
+   "file": "batch-02/tasks-main.json",
+   "bytes": 4381846,
+   "sha256": "dd1564be762723c26f1e76cbd869ffb12e306976e657b78f67f434e9ed836ab7",
+   "note": "Queue rev 2087, main HEAD 08a0ac61: child record state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null; read-only in this run"
+  },
+  {
+   "file": "inputs/t026_acceptance.json",
+   "note": "Parent acceptance gate: 449 children, 1 ready; blockers T024, T025, child-acceptance, universe, events-callbacks, semantic-gaps; can_close_t026=false",
+   "sha256": "004ec6e2e0990dbdabad968b3b9bb1e966d46c479b2ae19658a8a764ab486005"
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — user PC/Drive only; NOT present locally. Blocks U1: the jump tables (0xb55965, 0xb5596e) live in its data."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — user PC/Drive only; NOT present locally. Blocks U2/U5 identity resolution."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — user PC/Drive only; NOT present locally."
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "claim": {
+  "claimed_locally": "2026-12-11",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only reconciliation + temporal contract; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-02-sub-batch-10"
+ },
+ "review_gate": {
+  "status": "NOT YET DONE in this run — this contract is the worker output awaiting independent review.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "note": "The queue record for this child has attempts=[], review=null. This contract has NOT been independently reviewed yet. Additionally, pending_candidate=true (U1): the reviewer must decide done vs pending — the value->event mapping cannot be certified from this evidence."
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Jump-table bytes: state-0 table at 0xb5596e and state-1 table at 0xb55965 (9 bytes each, in libil2cpp.so data). Which WeatherType value maps to which case block — i.e. which weather fires which UnityEvent, and which state-1 values re-yield vs terminate — is UNRESOLVED.",
+   "evidence": "Two indirect BRs (0x1db48d0, 0x1db4970) with table bases computed from adrp+add (0x1db48bc-0x1db48c8, 0x1db495c-0x1db496c); the tables are outside the 416-byte census .bin and the census status is bounded_flow_only with complete_body_proven=false. Layout bounds the target sets (state 0: 0x1db48d4..0x1db48e8; state 1: seven 16-byte blocks from 0x1db4974) and the effect sets (state 0: at most _onSnowEndEvent; state 1: one of six event fields per block), but not the per-value mapping.",
+   "what_would_resolve_it": "The 18 table bytes from libil2cpp.so (user PC/Drive only), or a disassembly that includes the .so data section at 0xb55965/0xb5596e. Until then this child is a PENDING CANDIDATE (see pending_candidate)."
+  },
+  {
+   "id": "U2",
+   "unknown": "Identity of the value switched on in state 1 (GOT slot 0x41ad410 -> [x0,#0xb8] -> [x8], 0x1db492c-0x1db4950; the [x0,#0xe0] load at 0x1db4938 is a guard tested by cbnz at 0x1db493c, not the switched value): which object and field holds it, and whether it is the current weather value.",
+   "evidence": "No metadata target for the GOT slot or the [x0,#0xb8]/[x8] chain; the value is only known to be compared against 8 and used as a jump-table index, like weatherType.",
+   "what_would_resolve_it": "libil2cpp.so + global-metadata.dat (both absent) to resolve the GOT slot and the field chain; or runtime observation."
+  },
+  {
+   "id": "U3",
+   "unknown": "Helper 0x1b88980 — exact semantics on all null paths in this machine (null <>4__this on 8 cbz sites).",
+   "evidence": "BL 0x1b88980 at 0x1db49f8 (last instruction of the window); same helper address as the pilot's U1; no metadata target.",
+   "what_would_resolve_it": "A broader index of IL2CPP runtime/codegen (non-managed) helper addresses, or a disassembly covering the helper body."
+  },
+  {
+   "id": "U4",
+   "unknown": "Helper 0x1b8885c — exact semantics of the guard call in the state-1 value read (does it throw, return, or only validate?).",
+   "evidence": "BL 0x1b8885c at 0x1db4940; no metadata target; same helper shape as the batch-1 U2 family (0x1b8884c/0x1b8885c range).",
+   "what_would_resolve_it": "Same as U3: non-managed runtime/codegen address index or narrow-range disassembly."
+  },
+  {
+   "id": "U5",
+   "unknown": "Call target 0x3cda874 — identity of the event-invoke callee (x0 = UnityEvent field, x1 = 0; consistent with UnityEvent.Invoke shape but NOT certified).",
+   "evidence": "BL 0x3cda874 at 0x1db48e4 and 0x1db49e4; no metadata target in the census; the address is outside the managed MethodDef range used by the census.",
+   "what_would_resolve_it": "libil2cpp.so + global-metadata.dat to resolve the target address to a method."
+  },
+  {
+   "id": "U6",
+   "unknown": "Runtime helpers 0x1b886e8 (lazy class-init), 0x1b88970 (allocation), 0x1b88694 (write barrier) — exact internals.",
+   "evidence": "BL sites 0x1db487c, 0x1db4888, 0x1db48f4, 0x1db4914; no metadata targets; standard IL2CPP codegen shapes, not certified here.",
+   "what_would_resolve_it": "Same as U3: non-managed runtime/codegen address index."
+  },
+  {
+   "id": "U7",
+   "unknown": "Unity scheduler semantics of the WaitForSeconds(2.5f) yields and StartCoroutine — no measured frame/time duration; resumption order, pause/timescale, host destruction and StopCoroutine dispatch unobserved.",
+   "evidence": "No scheduler input file present for this child in this run; no original scheduler timing, disposal order, exception propagation or host lifecycle execution observed.",
+   "what_would_resolve_it": "Runtime observation of the original APK (or a faithful Unity run) with the coroutine started, stopped and host-destroyed; or a libunity-side analysis binding the icalls. Out of scope for this static child."
+  },
+  {
+   "id": "U8",
+   "unknown": "Factory allocation/.ctor/argument stores/StartCoroutine call site, .ctor, Dispose, get_Current and Reset bodies; state 0 after construction is presumed, not measured.",
+   "evidence": "Only .cs stubs (owner.cs lines 26, 28, 31, 34, 37, 40, 71-72); no .bin/.asm.txt for any of them in this run.",
+   "what_would_resolve_it": "Disassembly of the factory and the four accessor/dispose bodies from libil2cpp.so (absent)."
+  },
+  {
+   "id": "U9",
+   "unknown": "Exception behavior: no exception table / landing pads recovered; whether a throwing event invoke is observed by Unity and whether MoveNext is ever called again after a throw.",
+   "evidence": "No catch/finally in the 416-byte window; exception_edges_recovered=false in the census; window ends at the next metadata start.",
+   "what_would_resolve_it": "Exception-table recovery from libil2cpp.so, or runtime observation of a throwing subscriber."
+  },
+  {
+   "id": "U10",
+   "unknown": "Queue-level dependencies T022/T023/T024/T025 — their contents and whether they block acceptance of this child.",
+   "evidence": "Recorded as dependencies of this child in the queue (rev 2087) and in the spec; T024/T025 are known parent-level blockers.",
+   "what_would_resolve_it": "Parent acceptance review of T022/T023/T024/T025."
+  },
+  {
+   "id": "U11",
+   "unknown": "Body extent beyond the window: complete_body_proven=false; the fall-through after BL 0x1b88980 at 0x1db49f8 leaves the window at 0x1db49fc (next metadata start).",
+   "evidence": "Census inspection: exclusive_stop 0x1db49fc, next_metadata_start 0x1db49fc, capped=False, complete_body_proven=False.",
+   "what_would_resolve_it": "A wider disassembly window from libil2cpp.so, or proof that the next metadata start is the true body end."
+  }
+ ],
+ "native_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+ "metadata_sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+ "producer_sha256": null
+}
