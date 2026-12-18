@@ -14,21 +14,26 @@ from UnityPy.files import SerializedFile
 from reconcile_unityfs_directory import directory, verified_member
 
 
-def inventory(rows, files):
+def serialized_entries(rows, files):
     paths = [row["path"] for row in rows]
     if len(set(paths)) != len(paths):
         raise ValueError("ambiguous UnityFS directory: duplicate path")
     if set(paths) != set(files):
         raise ValueError("UnityPy and UnityFS directory paths differ")
-    by_path = {row["path"]: row["index"] for row in rows}
-    result = []
-    counts = Counter()
     for row in rows:
         parsed = files[row["path"]]
         if not isinstance(parsed, SerializedFile):
             raise ValueError(f"not a serialized file: {row['path']}")
         if parsed.header.file_size != row["size"]:
             raise ValueError(f"serialized size differs: {row['path']}")
+        yield row, parsed
+
+
+def inventory(rows, files):
+    by_path = {row["path"]: row["index"] for row in rows}
+    result = []
+    counts = Counter()
+    for row, parsed in serialized_entries(rows, files):
         externals = []
         for file_id, ref in enumerate(parsed.externals, 1):
             target = by_path.get(ref.path)
@@ -51,7 +56,7 @@ def inventory(rows, files):
     }
 
 
-def build(apk, t013, t014):
+def inspect_verified_bundle(apk, t013, t014, inspect):
     evidence = t014.read_bytes()
     with verified_member(apk, t013) as (source, parent, member, inventory_hash):
         observed = {
@@ -65,11 +70,17 @@ def build(apk, t013, t014):
         env = UnityPy.load(source.read())
         if len(env.files) != 1:
             raise ValueError("expected one UnityFS bundle")
-        result = inventory(observed["entries"], next(iter(env.files.values())).files)
+        result = inspect(observed["entries"], next(iter(env.files.values())).files)
     return {
-        "schema_version": 1, "scope": "static_external_file_tables_base_unityfs_only",
         "t014_report_sha256": sha256(evidence).hexdigest(),
         "member_sha256": member["sha256"], **result,
+    }
+
+
+def build(apk, t013, t014):
+    return {
+        "schema_version": 1, "scope": "static_external_file_tables_base_unityfs_only",
+        **inspect_verified_bundle(apk, t013, t014, inventory),
     }
 
 
