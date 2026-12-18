@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "child": "T021/METADATA/incompatible-fail",
+  "proposed_verdict": "accept-partial",
+  "verdict_reason": "All 21 incompatible fixtures are rejected by the re-implemented validator (0 accepted) and the positive control reproduces the bootstrap counts exactly; but the validator tested is an independent re-implementation, NOT the repo code (hard no-execute restriction), so the repo validator itself remains untested; and 3 findings escape or partially escape the repo's ValueError-only fail-closed contract (2 non-ValueError rejections, 1 Assembly-CSharp-only acceptance).",
+  "counts": {
+    "cases_total": 21,
+    "rejected": 21,
+    "rejected_with_value_error": 19,
+    "rejected_with_other_exception": 2,
+    "rejected_only_on_full_96_image_walk": 1,
+    "accepted_incompatible_fixtures": 0
+  },
+  "positive_control": {
+    "constructor": "accepted",
+    "tables": {
+      "strings": 2305256,
+      "methods": 120743,
+      "types": 16859,
+      "images": 96
+    },
+    "image_methods_all_images": "accepted",
+    "image_count": 96,
+    "total_methods_all_images": 120743,
+    "assembly_csharp_methods": 36421
+  },
+  "defects": [
+    {
+      "fixture": "truncated-4-bytes.dat",
+      "failure_mode": "file truncated to 4 bytes (header unreadable)",
+      "response": "error: unpack_from requires a buffer of at least 8 bytes for unpacking 8 bytes at offset 0 (actual buffer size is 4)",
+      "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+    },
+    {
+      "fixture": "invalid-utf8-string.dat",
+      "failure_mode": "type 0 name first byte 0xFF (invalid UTF-8 in a string)",
+      "response": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+    },
+    {
+      "fixture": "methods-size-minus-one-row.dat",
+      "failure_mode": "methods table size - 36 (one row short; constructor accepts)",
+      "response": "ACCEPTED by the Assembly-CSharp-only stage; rejected only on the full 96-image walk",
+      "note": "a caller checking image_methods('Assembly-CSharp.dll') alone accepts this incompatible fixture; the repo run() walks all images (bounded_disassembly) and would reject it",
+      "full_walk_rejected_by": [
+        {
+          "image": "__Generated",
+          "exception_type": "ValueError",
+          "exception_message": "type methods exceed metadata method table"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "fail_closed_report.json": "full per-case report (exact exception type + message per fixture)",
+    "metadata_validator.py": "independent re-implementation of the Metadata validator (SHA below)",
+    "run_incompatible_fail.py": "fixture builder + runner (regenerates all fixtures deterministically)",
+    "make_self_test_patch.py": "patch generator",
+    "self_test_patch.diff": "proposed self_test() extension patch for tools/recon_il2cpp.py (NOT applied)",
+    "fixtures/": "21 fixture files, SHA-256 each in fail_closed_report.json",
+    "notes.md": "execution notes"
+  },
+  "file_sha256": {
+    "metadata_validator.py": "a50969423632b4f332eb8120e1d4f77451e1e339abd74194dedb622f37f36418",
+    "run_incompatible_fail.py": "6973d60879150786d62536d511a5c6d35f48ee1e18179d149a9347b890115895",
+    "make_self_test_patch.py": "b1ec857d1fe341564830cfc8506e6c3d7568c3af6b1d083bc483a3b26cb6fe04",
+    "self_test_patch.diff": "d13f9d2b2cf5130f92e59ceeabf39b2687ce6fc8950a1e72eb0fda747dadbc1e",
+    "fail_closed_report.json": "d96bd17aa1b2d13c74acd0d6b982060d006c149144c9ba2d9cbd488e85c04886"
+  },
+  "inputs_verified": {
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "recon_il2cpp.py_reference_only": "5b07fad8003143f5d9e41f4711e0e20f587ea76c0f84aa3b842400ba12a0bb73"
+  },
+  "pending": [
+    "repo validator (tools/recon_il2cpp.py Metadata + self_test()) itself still untested \u2014 hard no-execute restriction; re-run self_test() with the proposed patch once execution is allowed"
+  ],
+  "divergences": [
+    {
+      "fixture": "truncated-4-bytes.dat",
+      "failure_mode": "file truncated to 4 bytes (header unreadable)",
+      "response": "error: unpack_from requires a buffer of at least 8 bytes for unpacking 8 bytes at offset 0 (actual buffer size is 4)",
+      "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+    },
+    {
+      "fixture": "invalid-utf8-string.dat",
+      "failure_mode": "type 0 name first byte 0xFF (invalid UTF-8 in a string)",
+      "response": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "note": "rejected, but NOT with ValueError \u2014 escapes the repo self_test() rejects() contract, which catches ValueError only"
+    },
+    {
+      "fixture": "methods-size-minus-one-row.dat",
+      "failure_mode": "methods table size - 36 (one row short; constructor accepts)",
+      "response": "ACCEPTED by the Assembly-CSharp-only stage; rejected only on the full 96-image walk",
+      "note": "a caller checking image_methods('Assembly-CSharp.dll') alone accepts this incompatible fixture; the repo run() walks all images (bounded_disassembly) and would reject it",
+      "full_walk_rejected_by": [
+        {
+          "image": "__Generated",
+          "exception_type": "ValueError",
+          "exception_message": "type methods exceed metadata method table"
+        }
+      ]
+    }
+  ]
+}

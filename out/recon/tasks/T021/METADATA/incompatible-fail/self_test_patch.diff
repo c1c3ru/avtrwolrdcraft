@@ -1,0 +1,99 @@
+--- a/tools/recon_il2cpp.py
++++ b/tools/recon_il2cpp.py
+@@ -436,20 +436,94 @@
+     struct.pack_into("<H", altered, 18, 62)
+     rejects("unsupported x86-64 machine", lambda: Elf(altered))
+     altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 0, 0xDEADBEEF)
++    rejects("wrong metadata magic", lambda: Metadata(altered))
++    altered = bytearray(metadata)
+     struct.pack_into("<I", altered, 4, 29)
+     rejects("unsupported metadata version", lambda: Metadata(altered))
+     altered = bytearray(metadata)
+-    struct.pack_into("<I", altered, 52, 1)
+-    rejects("method table stride mismatch", lambda: Metadata(altered))
++    struct.pack_into("<I", altered, 4, 30)
++    rejects("unsupported metadata version 30", lambda: Metadata(altered))
++    rejects("truncated metadata file", lambda: Metadata(metadata[:1000000]))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 24, 100)
++    rejects("strings table start below header", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 28, 0xffffffff)
++    rejects("strings table size past EOF", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 52, struct.unpack_from("<I", metadata, 52)[0] - 1)
++    rejects("method table size not multiple of stride", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 164, struct.unpack_from("<I", metadata, 164)[0] - 1)
++    rejects("type table size not multiple of stride", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 172, struct.unpack_from("<I", metadata, 172)[0] - 1)
++    rejects("image table size not multiple of stride", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    image_offset = struct.unpack_from("<I", metadata, 168)[0]
++    struct.pack_into("<I", altered, image_offset + 12, 99999)
++    rejects("image type range exceeds table", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    type_offset = struct.unpack_from("<I", metadata, 160)[0]
++    struct.pack_into("<I", altered, type_offset, 0xffffffff)
++    rejects("string index outside metadata string table", lambda: Metadata(altered))
++    altered = bytearray(metadata)
++    string_offset, string_size = struct.unpack_from("<II", metadata, 24)
++    struct.pack_into("<B", altered, string_offset + string_size - 1, 0x58)
++    struct.pack_into("<I", altered, type_offset, string_size - 1)
++    rejects("unterminated metadata string", lambda: Metadata(altered))
+     altered = bytearray(metadata)
+     method_offset = struct.unpack_from("<I", metadata, 48)[0]
+     struct.pack_into("<I", altered, method_offset + 4, 0xffffffff)
+     rejects("method/type owner mismatch", lambda: Metadata(altered).image_methods("Assembly-CSharp.dll"))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, method_offset + 24, 0x07000001)
++    rejects("method token table byte mismatch", lambda: Metadata(altered).image_methods("Assembly-CSharp.dll"))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, method_offset + 36 + 24, 0x06000001)
++    rejects("duplicate method token RID", lambda: Metadata(altered).image_methods("Assembly-CSharp.dll"))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, method_offset + 24, 0x060f423f)
++    rejects("method token RIDs not dense", lambda: Metadata(altered).image_methods("Assembly-CSharp.dll"))
++    altered = bytearray(metadata)
++    image0_name = struct.unpack_from("<I", metadata, image_offset)[0]
++    struct.pack_into("<I", altered, image_offset + 40, image0_name)
++    rejects("duplicate metadata image name", lambda: Metadata(altered).image_methods("Assembly-CSharp.dll"))
++    altered = bytearray(metadata)
++    struct.pack_into("<I", altered, 52, struct.unpack_from("<I", metadata, 52)[0] - 36)
++    # The short table's exceeding type (16856, System.__Il2CppComDelegate,
++    # method_start 120742, count 1) lives in image "__Generated"; the
++    # Assembly-CSharp-only stage accepts this fixture, so the guard names
++    # the owning image directly (see T021/METADATA/incompatible-fail).
++    rejects("method table one row short (owning image)", lambda: Metadata(altered).image_methods("__Generated"))
+     elf = Elf(binary)
+     rejects("unmapped address", lambda: elf.offset(0xffffffffffffffff))
+     meta = Metadata(metadata)
+     _, methods = meta.image_methods("Assembly-CSharp.dll")
++    rejects("unknown metadata image", lambda: meta.image_methods("NoSuchImage.dll"))
+     rejects("codegen/metadata method-count mismatch", lambda: codegen_module(elf, "Assembly-CSharp.dll", len(methods) + 1))
++    # NOTE (T021/METADATA/incompatible-fail): these two inputs ARE rejected,
++    # but NOT with ValueError, so the rejects() helper above does not cover
++    # them — they escape the fail-closed contract as written. They are
++    # recorded here explicitly instead of being hidden; tightening the
++    # contract (e.g. catching struct.error/UnicodeDecodeError in Metadata)
++    # is a separate fix, not part of this guard extension.
++    try:
++        Metadata(metadata[:4])
++    except struct.error:
++        passed.append("truncated 4-byte metadata raises struct.error (not ValueError)")
++    else:
++        raise AssertionError("negative guard accepted invalid input: truncated 4-byte metadata")
++    altered = bytearray(metadata)
++    type0_name = struct.unpack_from("<I", metadata, type_offset)[0]
++    struct.pack_into("<B", altered, string_offset + type0_name, 0xff)
++    try:
++        Metadata(altered)
++    except UnicodeDecodeError:
++        passed.append("invalid UTF-8 metadata string raises UnicodeDecodeError (not ValueError)")
++    else:
++        raise AssertionError("negative guard accepted invalid input: invalid UTF-8 metadata string")
+     result = {"passed": len(passed), "failed": 0, "checks": passed,
+               "scope": "negative guards; complete structural mapping checked separately by normal command"}
+     atomic_json(output / "self_test.json", result)
