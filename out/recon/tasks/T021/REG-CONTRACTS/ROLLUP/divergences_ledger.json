@@ -1,0 +1,81 @@
+{
+ "child_id": "T021/REG-CONTRACTS/ROLLUP",
+ "items": [
+  {
+   "source": "work/G4/divergences.json",
+   "group": "G4",
+   "item": {
+    "kind": "acceptance-premise-not-applicable",
+    "acceptance_item": "enumeration.md §4 item 4 (typeDefinitions == type_count)",
+    "finding": "Il2CppCodeGenModule (Unity 2022.3.70f1, metadata v31) has no typeDefinitions/typeDefinitionCount field: 17-qword (136-byte) struct, stride 136 confirmed between consecutive modules; fields are moduleName/methodPointerCount/methodPointers/adjustorThunkCount/adjustorThunks/invokerIndices/reversePInvokeWrapperCount/reversePInvokeWrapperIndices/rgctxRangesCount/pRgctxRanges/rgctxsCount/rgctxs/debuggerMetadata/moduleInitializer/staticConstructorTypeIndices/metadataRegistration/codeRegistration (Cpp2IL Il2CppCodeGenModule.cs Read() for v31; generated CodeGen.c initializer order matches). Types were verified instead via the metadata image/type tables, MetadataRegistration.fieldOffsets correlation, and per-module rgctxRanges token ownership.",
+    "scope": "all 18 images of G4 (and, by the same layout, all groups G1-G6)",
+    "substitute_checks": {
+     "image_rows_rederived": 18,
+     "types_checked": 2606,
+     "types_sum_method_count_matches": true,
+     "types_rids_dense": true,
+     "fieldOffsets_mismatches_total": 0,
+     "rgctxRanges_bad_total": 0,
+     "typeDefinitionsSizes_all_zero_in_file": true
+    }
+   },
+   "status": "documented"
+  },
+  {
+   "id": "L1-criterion-section4-item4",
+   "source": "work/G4/divergences.json (kind acceptance-premise-not-applicable) + review/G4/review.json",
+   "title": "Criterio §4 item 4 nao executavel como escrito: Il2CppCodeGenModule v31 nao tem typeDefinitions/typeDefinitionCount",
+   "evidence": "17 qwords / 136 B por modulo (stride 136 confirmado); +24 != type_count em 0/96 imagens (soma 9874 vs 16859); +24 = adjustorThunkCount; +32 = tabela adjustorThunks; via substituta: linhas de imagem, RIDs densos, fieldOffsets 0/16859",
+   "scope": "G1-G6 + ROLLUP (criterio, nao dados)",
+   "status": "documented — emenda do §4 item 4 para a via substituta recomendada pela revisao do G4"
+  },
+  {
+   "id": "L2-header-labels-shift",
+   "source": "review/G3/notes.md + review/G2/notes.md + re-derivacao propria (ROLLUP)",
+   "title": "Rotulos das tabelas do metadata deslocados de um par a partir de pos 72 (par extra); rotulos genericContainers/nestedTypes trocados em tables_verification.json",
+   "evidence": "7 igualdades re-derivadas (par 10=parameters, 11=fields, 12=genericParameters, 15=nestedTypes, 16=interfaces, 17=vtableMethods, 18=interfaceOffsets); genericContainers na base 12258824 (2663x16); 10492 B = genericParameterConstraints (2623x4); nestedTypes em pos 128 (5446 links 5446/5446); par extra em pos 72 (pair_index 8) = blob de dados dos valores padrao (dataIndex de fieldDefaultValues/parameterDefaultValues cabem em 1339200 B); par 9 (pos 80) = fieldMarshaledSizes (5518 trios); revisao do 'a partir de pos 80' de G2/G3 — o mapeamento dos pares 10-18 e identico",
+   "scope": "filho T021/METADATA/tables-verify (rotulos), nao os dados da Onda B",
+   "status": "documented — mapa corrigido completo em header_pairs_corrected.json; par extra refinado para pos 72 (blob de dados dos valores padrao); par 9 = fieldMarshaledSizes; par 30 segue sem identificacao definitiva"
+  },
+  {
+   "id": "L3-g6-d1-internalcall-label",
+   "source": "review/G6/review.json + review/G6-rereview/review.json",
+   "title": "G6 rotulou 129 nulas como internalcall testando flags & 0x1000 (RTSpecialName) em vez de iflags & 0x1000 (InternalCall)",
+   "evidence": "fix-up aplicado: classify() testa iflags; result.json null_internalcall 129->0, null_generic_type 505->634; exatamente 16 campos mudaram; re-revisao 8/8 PASS, veredito final accept",
+   "scope": "G6 (129 entradas); G1, G2, G4, G5 verificados nao afetados",
+   "status": "resolved — fix-up + re-revisao concluidos"
+  },
+  {
+   "id": "L4-g1-label-runtime-internal-call",
+   "source": "review/G1/review.json + review/G1-rereview/review.json",
+   "title": "G1 rotulou 4 entradas runtime-impl como runtime_internal_call_no_il_body",
+   "evidence": "7 ocorrencias renomeadas para runtime_impl_no_il_body (result.json, null_pointer_classification.json mdi 5410-5413, notes.md, verify_g1.py); contagens inalteradas; re-revisao adjudicou accept",
+   "scope": "G1 (4 entradas)",
+   "status": "resolved — fix-up + re-revisao concluidos"
+  },
+  {
+   "id": "L5-g4-f2-static-constructor-type-indices",
+   "source": "review/G4/notes.md + re-derivacao propria (ROLLUP)",
+   "title": "Imagens 5 (Unity.Mathematics) e 8 (UnityEngine.CoreModule) tem staticConstructorTypeIndices (+112) nao-nulo via relocacao",
+   "evidence": "re-derivado: apenas as imagens 5 e 8 entre as 96 tem +112 nao-nulo; demais trailing pointers nulos nas 96 imagens",
+   "scope": "fato do struct, nao divergencia do G3 nem do G4",
+   "status": "documented"
+  },
+  {
+   "id": "L6-g4-cosmetic-primary-class",
+   "source": "work/G4-check-internalcall/out.json + re-derivacao propria (ROLLUP)",
+   "title": "Classe primaria 'internal-call-or-runtime' do G4 e 100% runtime-impl (0% internal-call)",
+   "evidence": "42/42 entradas com iflags & 0x1000 == 0 e codetype == runtime (iflags & 3 == 3); nenhuma InternalCall de fato",
+   "scope": "G4 (42 entradas)",
+   "status": "documented — cosmetico, sem impacto nos numeros"
+  }
+ ],
+ "group_divergences_files": {
+  "G1": 0,
+  "G2": 0,
+  "G3": 0,
+  "G4": 1,
+  "G5": 0,
+  "G6": 0
+ }
+}
