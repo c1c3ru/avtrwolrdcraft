@@ -41,16 +41,16 @@ def directory(source, size):
 
 
 @contextmanager
-def verified_member(apk, inventory):
+def verified_member(apk, inventory, *, apk_name="base.apk", member_path=MEMBER):
     raw_inventory = inventory.read_bytes()
     packages = json.loads(raw_inventory)["apks"]
-    records = [entry for entry in packages if entry["name"] == "base.apk"
+    records = [entry for entry in packages if entry["name"] == apk_name
                and entry["status"] == "inventoried"]
     if len(records) != 1:
-        raise ValueError("expected one verified base.apk record in T013")
+        raise ValueError(f"expected one verified {apk_name} record in T013")
     parent = records[0]
     members = [row for row in parent["members"]
-               if row["path"] == MEMBER and row["kind"] == "unityfs"]
+               if row["path"] == member_path and row["kind"] == "unityfs"]
     if len(members) != 1:
         raise ValueError("expected one verified UnityFS member in T013")
     member = members[0]
@@ -63,7 +63,7 @@ def verified_member(apk, inventory):
         source.seek(0)
         with ZipFile(source) as archive, TemporaryFile() as buffered:
             entry = archive.infolist()[member["index"]]
-            if entry.filename != MEMBER or entry.file_size != member["bytes"]:
+            if entry.filename != member_path or entry.file_size != member["bytes"]:
                 raise ValueError("ZIP occurrence does not match T013")
             h = sha256()
             with archive.open(entry) as payload:
