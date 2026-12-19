@@ -34,3 +34,20 @@ class ImagePriorityTargetsTest(unittest.TestCase):
                             (entries + [entries[0]], {"a": (0, 10)})]:
             with self.subTest(files=files), self.assertRaisesRegex(ValueError, "unexpected datapack"):
                 check_directory(rows, files)
+
+    def test_remaining_uses_exact_matches_and_excludes_priority(self):
+        from reconcile_image_priority_targets import remaining_files
+
+        summary = {"external_targets": [
+            {"path": "sharedassets5.assets", "status": "exact_datapack_path", "datapack_indices": [0]},
+            {"path": "sharedassets21.assets", "status": "exact_datapack_path", "datapack_indices": [1]},
+            {"path": "unknown", "status": "no_exact_datapack_path", "datapack_indices": []},
+        ]}
+        directory = [{"path": "sharedassets21.assets", "index": 1, "size": 10}]
+        self.assertEqual(remaining_files(summary, directory), {"sharedassets21.assets": (1, 10)})
+        for invalid in [[], directory * 2, [{**directory[0], "index": 2}]]:
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "directory disagree"):
+                remaining_files(summary, invalid)
+        summary["external_targets"].pop(1)
+        with self.assertRaisesRegex(ValueError, "no remaining external"):
+            remaining_files(summary, directory)
