@@ -41,11 +41,11 @@ class VisualComparisonCliTests(unittest.TestCase):
     def write_image(self, name, pixels):
         Image.fromarray(pixels).save(self.root / name)
 
-    def run_cli(self, *options):
+    def run_cli(self, *options, output="report.json"):
         manifest = self.root / "input.json"
         manifest.write_text(json.dumps(self.manifest), encoding="utf-8")
         return subprocess.run(
-            [sys.executable, str(SCRIPT), str(manifest), "--out", str(self.root / "report.json"), *options],
+            [sys.executable, str(SCRIPT), str(manifest), "--out", str(self.root / output), *options],
             capture_output=True, text=True, check=False,
         )
 
@@ -134,8 +134,37 @@ class VisualComparisonCliTests(unittest.TestCase):
         self.assertGreater(report["original_vs_client"][0]["regions"]["bottom"]["phash_hamming"], 0)
         self.assertEqual(len(report["manifest_sha256"]), 64)
         self.assertEqual(len(report["client"]["sha256"]), 64)
-        self.assertEqual(self.run_cli().returncode, 0)
-        self.assertEqual(path.read_bytes(), initial)
+        self.assertEqual(self.run_cli(output="repeat-report.json").returncode, 0)
+        self.assertEqual((self.root / "repeat-report.json").read_bytes(), initial)
+
+    def test_refuses_to_replace_report_or_input_evidence(self):
+        self.manifest.pop("regions")
+        self.enable_provenance()
+        for name in ("report.json", "original.png", "input.json", "client.apk"):
+            with self.subTest(output=name):
+                path = self.root / name
+                if not path.exists():
+                    if name == "input.json":
+                        path.write_text(json.dumps(self.manifest), encoding="utf-8")
+                    else:
+                        path.write_bytes(b"previous report")
+                original = path.read_bytes()
+                result = self.run_cli("--require-provenance", output=name)
+                actual = path.read_bytes()
+                path.write_bytes(original)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("already exists", result.stderr)
+                self.assertEqual(actual, original)
+
+    def test_refuses_output_symlink_even_with_missing_target(self):
+        self.manifest.pop("regions")
+        target = self.root / "missing.json"
+        (self.root / "alias.json").symlink_to(target)
+        result = self.run_cli(output="alias.json")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("already exists", result.stderr)
+        self.assertFalse(target.exists())
+        self.assertTrue((self.root / "alias.json").is_symlink())
 
     def test_ignores_changes_only_in_masked_pixels(self):
         self.manifest.pop("regions")
