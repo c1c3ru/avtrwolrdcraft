@@ -1,0 +1,40 @@
+{
+  "child": "T024/GENERICS/instantiation-identity",
+  "reviewer": "independent-reviewer (grupo A, Onda A do T024)",
+  "verdict": "accept-partial",
+  "verdict_proposed_by_worker": "accept-partial",
+  "inputs_verified": {
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb (120.743 linhas)"
+  },
+  "checks": [
+    {"name": "contagens de linhas dos artefatos", "result": "PASS", "evidence": "method_specs_identity.jsonl 97.827; generic_method_functions.jsonl 75.923 (75.923 specs distintos, 0 duplicados); generic_insts.jsonl 9.494; generic_classes.jsonl 13.115."},
+    {"name": "aritmetica pointer_source", "result": "PASS", "evidence": "direct_row 75.923 + shared_canonical 13.693 + unknown_uncanonizable_args 7.021 + unknown_no_registered_instantiation 1.190 = 97.827. has_direct_row true 75.923 / false 21.904."},
+    {"name": "generic_insts (argc / sharing)", "result": "PASS", "evidence": "argc 1: 5.834, 2: 3.033, 3: 262, 4+: 365 (soma 9.494). Args: referencia 4.477, valor 6.694, sharing unknown 3.693."},
+    {"name": "canonizacao: 0 conflitos", "result": "PASS", "evidence": "Recomputado: 13.693 linhas shared_canonical, 2.195 specs canonicos distintos, 0 conflitos de ponteiro; 13.693/13.693 alvos canonicos sao direct_row com ponteiro igual. Chave de tipo-valor com typedef confirmada em efeito (116 nomes curtos mapeiam >1 typedef e sao mantidos distintos)."},
+    {"name": "Il2CppGenericClass +0 e ponteiro (correcao 1 do filho)", "result": "PASS", "evidence": "Amostra de 200 generic_classes re-derivada do .so (RELA-aware): +0 -> Il2CppType type 0x11/0x12 com data == type_definition_index da linha em 200/200."},
+    {"name": "generic_method_functions vs tabela genericMethodPointers", "result": "PASS", "evidence": "Amostra de 500 linhas: ponteiro == genericMethodPointers[method_index] lido do .so em 500/500 (incl. nulls, onde a tabela tem 0). method_pointer nao-nulo sempre executavel; invoker_index sempre em [0, 16.451)."},
+    {"name": "gmf vs method_specs_identity (ponteiro direto)", "result": "PASS", "evidence": "Acordo 75.923/75.923 entre generic_method_functions.method_pointer e method_specs_identity.direct_method_pointer."},
+    {"name": "7 joins provados do t025", "result": "PASS", "evidence": "5 method joins re-verificados (spec -> canonico -> ponteiro na gmf + executavel): HashSet 90082->31746 0x2b5a3bc, 90084->31753 0x2b5b5a0, 90086->31759 0x2b5aab0; Dictionary.Clear 86334->15142 0x28f3898, 86341->15252 0x28f9eec. 2 field joins: nomes '<IsMultiplayerGame>k__BackingField' e '_availableSceneNames' existem nas strings de metadata (token/offset nao re-derivados alem disso)."},
+    {"name": "unknown_uncanonizable_args tem arg nao-canonizavel", "result": "PASS", "evidence": "7.021/7.021 linhas tem VAR#/MVAR#/PTR/BYREF/FNPTR nos args (6.852 com marcador no inicio do nome, 169 com VAR# aninhado em nome de instancia generica, ex. 'AsyncOperationHandle`1<VAR#3476>')."},
+    {"name": "generic_classes: cached_class nulo / class_inst presente", "result": "PASS", "evidence": "13.115 linhas; cached_class nao-nulo 0; sem class_inst 0."},
+    {"name": "specs com class_inst / method_inst", "result": "PASS", "evidence": "com class_inst 80.824; com method_inst 18.468 (confere result.json)."},
+    {"name": "ponteiros resolvidos (contagem alegada 89.616 = 91,6%)", "result": "FAIL", "evidence": "D1: 241 linhas direct_row tem direct_method_pointer null (genericMethodPointers[0] == 0x0 no .so, confirmado pelo revisor: a tabela de registro tem 241 entradas nulas, method_index 0, invoker_index 0) e 2 linhas shared_canonical (specs 96781, 96782 -> canonicos 81057, 81058, eles proprios direct_row null) tem canonical_method_pointer null. Total com ponteiro nao-nulo: 75.682 direto + 13.691 compartilhado = 89.373 (91,35%), nao 89.616 (91,6%). Sem ponteiro: 8.211 + 243 = 8.454 (8,64%), nao 8.211. result.json conta linhas ('method_specs_pointer_direct = method_specs_with_direct_row'), nao ponteiros."}
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "material-corrigivel (contagem de resolvidos superestimada em 243 specs; linhas subjacentes estao corretas e carregam null fielmente)",
+      "file": "work/T024__GENERICS__instantiation-identity/result.json, counts.method_specs_pointer_direct / counts.method_specs_pointer_shared_canonical / counts.method_specs_pointer_unknown; e notes.md ('Ponteiro direto (linha propria): 75.923'; 'ponteiros resolvidos para 89.616/97.827 specs (91,6%)')",
+      "wrong": "method_specs_pointer_direct: 75923; method_specs_pointer_shared_canonical: 13693; method_specs_pointer_unknown: 8211; '89.616/97.827 (91,6%) resolvidos'",
+      "right": "method_specs_pointer_direct_nonnull: 75682 (+ 241 direct_row com ponteiro null); method_specs_pointer_shared_canonical_nonnull: 13691 (+ 2 shared_canonical com ponteiro null, specs 96781 e 96782 -> canonicos 81057 e 81058); com ponteiro: 89373 (91,35%); sem ponteiro: 8454 (8,64%)",
+      "fix": "Em child2_generics_identity.py, contar 'resolvido' so quando o ponteiro e nao-nulo (stats['method_specs_pointer_direct'] = soma de has_direct_row E direct_method_pointer is not None, idem compartilhado) e reclassificar as 243 specs de ponteiro null como unknown_null_pointer (241 direct_row + specs 96781, 96782); atualizar os tres counts em result.json e os dois trechos de notes.md. As linhas de method_specs_identity.jsonl e generic_method_functions.jsonl NAO precisam mudar (o null ja esta la, fiel ao binario: genericMethodPointers[0] == 0x0)."
+    }
+  ],
+  "observations": [
+    "O1: a razao 'accept-partial' proposta (correcao do sharing em runtime desconhecida) continua valida e nao foi re-testada alem da consistencia interna (0 conflitos); segue como unknown registrado.",
+    "O2: os 241 ponteiros null correspondem a entradas da tabela generica com method_index 0; sao metodos abstratos/interface (ex. ArrayPool`1.Rent, IJwtDecoder.Decode). O null e fiel ao binario, nao erro de leitura."
+  ],
+  "pending_for_accept": "D1 (correcao das contagens + reclassificacao das 243 specs) e a razao original do accept-partial (sharing em runtime)."
+}
