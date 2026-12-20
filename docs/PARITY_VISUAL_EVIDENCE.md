@@ -48,7 +48,11 @@ python3 tools/parity_visual_compare.py out/device/cabin/manifest.json \
 ```
 
 Use um arquivo de saída novo por coleta e só arquive o relatório se o comando
-terminar com código zero. O modo estrito rejeita manifestos legados; o v2 sempre
+terminar com código zero. O CLI retorna código 2 se `--out` já existir,
+inclusive se for um link simbólico. Isso evita sobrescrever o PNG, o manifesto,
+o APK ou uma medição anterior por engano. Para repetir a medição, use um novo
+nome de saída. Os testes do CLI cobrem essas colisões com arquivos sintéticos.
+O modo estrito rejeita manifestos legados; o v2 sempre
 verifica os hashes dos PNGs e do APK local do cliente, mesmo sem a flag. Registra
 sessões, perfil, digest do binário e revisão no relatório. O APK original não
 é lido: seu hash e os demais metadados de coleta são declarações do operador.

@@ -194,7 +194,7 @@ def compare(manifest, directory, *, require_provenance=False):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path, help="new report file; never overwrites")
     parser.add_argument("--require-provenance", action="store_true",
                         help="reject legacy manifests without capture provenance")
     args = parser.parse_args(argv)
@@ -203,8 +203,11 @@ def main(argv=None):
         report = compare(json.loads(raw_manifest), args.manifest.parent,
                          require_provenance=args.require_provenance)
         report["manifest_sha256"] = hashlib.sha256(raw_manifest).hexdigest()
-        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
-                            encoding="utf-8")
+        payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        with args.out.open("x", encoding="utf-8") as output:
+            output.write(payload)
+    except FileExistsError:
+        parser.exit(2, f"visual comparison not produced: output already exists: {args.out}\n")
     except (KeyError, OSError, ValueError, TypeError, AttributeError) as exc:
         parser.exit(2, f"visual comparison not produced: {exc}\n")
     return 0
