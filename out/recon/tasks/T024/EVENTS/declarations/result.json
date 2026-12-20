@@ -1,31 +1,56 @@
 {
- "child": "T024/EVENTS/declarations",
- "verdict_proposed": "accept-partial",
- "evidence": "STATIC",
- "game_executed": false,
- "census_lines_recounted": 458,
- "counts": {
-  "events_total": 458,
-  "add_resolved": 449,
-  "add_null_vaddr": 9,
-  "remove_resolved": 449,
-  "remove_null_vaddr": 9,
-  "with_static_subscriber": 359,
-  "with_static_remover": 354,
-  "no_static_subscriber": 90,
-  "no_static_remover": 95,
-  "subscriber_edges": 1281,
-  "remover_edges": 1306,
-  "accessor_not_in_metadata": 0
- },
- "no_static_subscriber_resolved_add": 90,
- "unknown_ids": [
-  "T024/subscriber_graph_incomplete",
-  "T024/invocation_order_unknown",
-  "T024/runtime_validation_absent",
-  "T024/non_token_block_6390",
-  "T024/t022_inventory_incomplete",
-  "T024/t023_unreconciled"
- ],
- "notes": "accept-partial: accessors resolvidos por item e subscribers estaticos levantados por BL direto; effects sao unknown em todos os 458 (evidencia STATIC, sem observacao de runtime); eventos sem subscriber estatico ficam unknown, nao 'sem subscribers'. Ordem de invocacao nao determinada."
+  "id": "T024/EVENTS/declarations",
+  "state": "accept-partial",
+  "justification": "effects determinados por item para os 458 eventos a partir de evidencia estatica (arestas BL com handler resolvido + atribuicoes diretas ao campo backing); os residuos sao unknowns documentados com o motivo exato, nao veredictos forcados.",
+  "counts": {
+    "events_total": 458,
+    "effects_status": {
+      "unknown": 104,
+      "resolved": 345,
+      "resolved_virtual": 2,
+      "partial": 6,
+      "virtual_no_override": 1
+    },
+    "unresolved_reasons": {
+      "no_subscriber_no_direct": 99,
+      "closure_capture": 1,
+      "runtime_lookup": 2,
+      "unresolved_load": 2,
+      "forwarded_delegate": 10,
+      "cached_delegate_field": 2
+    },
+    "events_with_backing_field": 449,
+    "events_with_add_vaddr": 449,
+    "bl_edges_total": 2587,
+    "bl_edges_resolved": 2557,
+    "bl_edges_resolved_virtual": 6,
+    "bl_edges_virtual_no_override": 2,
+    "bl_edges_likely": 5,
+    "bl_edges_unresolved": 17,
+    "direct_assignments_total": 2,
+    "direct_assignments_resolved": 0,
+    "direct_assignments_clear": 2,
+    "direct_assignments_unresolved": 0
+  },
+  "unknown_ids": [
+    "T024/subscriber_graph_incomplete",
+    "T024/invocation_order_unknown",
+    "T024/runtime_validation_absent",
+    "T024/non_token_block_6390",
+    "T024/t022_inventory_incomplete",
+    "T024/t023_unreconciled"
+  ],
+  "residues": [
+    "effects unknown em eventos sem assinante estatico nem atribuicao direta (ver effects.unresolved por item).",
+    "ordem de invocacao dos handlers: unknown_runtime_only em todos os eventos (evidencia estatica nao a determina).",
+    "5 arestas `likely` (2 via Dictionary/get_Item em LevelCatTunnel.Awake, 2 via round-trip por array em EnsureOnReadyPostLoad, 1 via slot store/load em OnAnimationBeginHandler) e handlers virtuais com multiplos candidatos: conjunto conhecido, instancia exata em runtime.",
+    "T024/t022_inventory_incomplete e T024/t023_unreconciled herdados da Onda A (fora do escopo deste filho)."
+  ],
+  "inputs_verified": {
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  },
+  "child_id": "T024/EVENTS/declarations",
+  "verdict_proposed": "accept-partial"
 }
