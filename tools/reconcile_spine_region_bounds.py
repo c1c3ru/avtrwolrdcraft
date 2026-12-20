@@ -24,7 +24,7 @@ def fits(x, y, w, h, width, height):
     return x >= 0 and y >= 0 and w > 0 and h > 0 and x+w <= width and y+h <= height
 
 
-def parse(raw):
+def parse(raw, *, include_trim=False):
     names = page_names(raw)
     blocks = re.split(r"\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*", raw.decode("utf-8-sig").strip())
     for page, block in zip(names, blocks):
@@ -56,11 +56,15 @@ def parse(raw):
                 raise ValueError(f"unknown rotation: {rotation!r}")
             direct = fits(x, y, w, h, width, height)
             swapped = fits(x, y, h, w, width, height)
-            yield {
+            row = {
                 "page": page, "region": name, "layout": layout, "rotation": rotation,
                 "rect": [x, y, w, h], "page_size": [width, height],
                 "direct_fits": direct, "swapped_fits": swapped,
             }
+            if include_trim:
+                row["trim_properties"] = {key: props[key] for key in ("orig", "offset", "offsets")
+                                          if key in props}
+            yield row
 
 
 def audit(index, atlases):
