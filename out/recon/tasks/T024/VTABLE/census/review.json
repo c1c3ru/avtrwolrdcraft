@@ -1,0 +1,39 @@
+{
+  "child": "T024/VTABLE/census",
+  "reviewer": "independent-reviewer (grupo A, Onda A do T024)",
+  "verdict": "accept-partial",
+  "verdict_proposed_by_worker": "accept",
+  "inputs_verified": {
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 (74.680.624 B, SHA conferido; copia local em t021-onda-a/inputs, mesmos bytes)",
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6 (16.072.324 B, SHA conferido)",
+    "metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb (120.743 linhas, SHA conferido)"
+  },
+  "checks": [
+    {"name": "header tables (posicoes 136/144/152/160)", "result": "PASS", "evidence": "Leitura independente do header: interfaces @12323216 (25.616 B = 6.404 u32), vtableMethods @12348832 (884.080 B = 221.020 u32), interfaceOffsets @13232912 (150.944 B = 18.868 pares), typeDefinitions @13383856 (1.483.592 B = 16.859 x 88 B). Confirma o deslocamento de rotulos alegado (par 120 = genericContainers) e as posicoes usadas pelo filho."},
+    {"name": "tiling TypeDefinition (vtable/interfaces/interfaceOffsets)", "result": "PASS", "evidence": "Re-derivacao propria das linhas TypeDefinition v31 (88 B): vtable 16.114 intervalos, soma 221.020, 0 gaps, 0 overlaps; interfaces soma 6.404, 0/0; interfaceOffsets soma 18.868, 0/0."},
+    {"name": "contagens (tipos/slots)", "result": "PASS", "evidence": "16.859 tipos; 16.114 com vtable; 745 sem; 221.020 slots. Tags re-derivadas da tabela: {3: 215.759, 6: 3.846, 0: 1.415} = result.json slot_value_tags exato."},
+    {"name": "LevelItem re-validacao (slots 96/97/61 + 0..3 + 98)", "result": "PASS", "evidence": "typedef 5880, PWC.Level.LevelItem, vtable_count 103: slot 96 OnBeforeDestroyWhileInGameplay, 97 AddToCustomRestoreDataBeforeDestroyWhileInGameplay, 61 DetachFromParentIfExists, 98 OnBeforeDestroyDueToItemsCountClamp; slots 0..3 = Equals/Finalize/GetHashCode/ToString (UnityEngine.Object/System.Object). Re-derivado da tabela, nao do censo."},
+    {"name": "censo x slots (consistencia interna dos artefatos)", "result": "PASS", "evidence": "vtable_census.jsonl 16.114 linhas; vtable_slots.jsonl 221.020 linhas; slots_resolved+slots_unknown == vtable_count em 16.114/16.114 tipos; intervalos de slots contiguos 0..vtable_count-1 em todos; status {resolved: 215.759, resolved_generic_methodref: 3.846, unknown_null_slot_marker: 1.415}."},
+    {"name": "unknowns sao todos marcador 0x1", "result": "PASS", "evidence": "1.415/1.415 unknown com raw '0x1'. Nenhum mdi fora de [0, 120743). MethodRef specs distintos: 3.029 (confere notes)."},
+    {"name": "slot 0..3 distribution", "result": "PASS", "evidence": "Recontagem propria a partir de vtable_slots.jsonl: 0 divergencias em 1.361 chaves de result.json slot_0_3_distribution; totais slot0..3 = 16.114 cada."},
+    {"name": "raw spot-check vs tabela de metadata", "result": "PASS", "evidence": "2.000/2.000 slots amostrados (seed 1) com raw identico ao u32 lido direto de vtableMethods."},
+    {"name": "interfaces: indices + offsets vs bytes", "result": "PASS", "evidence": "interface_offsets.jsonl 18.868 linhas; amostra aleatoria de 300 nomes decodificados via array types (RELA-aware): 278/300; os 22 restantes sao o defeito D1 (abaixo), nao erro de indice/offset. LevelItem: 16/16 pares re-decodificados com nome e offset corretos. interface_types_index sempre em [0, 46.980)."},
+    {"name": "interface offsets >= vtable_count (282 linhas)", "result": "PASS (nao-defeito)", "evidence": "Valores conferem byte a byte com a tabela interfaceOffsets (ex.: tipo 82, pares (21882,4) e (22276,6)). offset == vtable_count ocorre em interfaces sem metodos (marcadoras, ex. IRequirePDSceneObject, IEventSystemHandler): inicio de bloco vazio, nao erro."},
+    {"name": "nomes de interfaces genericas instanciadas", "result": "FAIL", "evidence": "D1: 1.618/18.868 linhas (8,6%) com interface '<Module><...>' em interface_offsets.jsonl e 1.361 ocorrencias nas listas 'interfaces' de vtable_census.jsonl. Todas as 1.618 sao decodificaveis (RELA-aware): IEnumerator`1 (541), IEquatable`1 (329), IEnumerable`1 (183), IComparable`1 (112), ICollection`1 (66), etc. Causa raiz em child1_vtable.py, ramo GENERICINST de types_array_name: le +0 de Il2CppGenericClass com elf.u32(gc) como indice de typedef; +0 e ponteiro (RELA, bytes 0 no arquivo) -> td=0 -> '<Module>'. E o mesmo erro de layout que o filho 2 encontrou e corrigiu."}
+  ],
+  "defects": [
+    {
+      "id": "D1",
+      "severity": "material-corrigivel (nomes errados em 8,6% das linhas de interface; contagens e offsets intactos)",
+      "file": "work/T024__VTABLE__census/child1_vtable.py, funcao types_array_name, ramo typ == 0x15 (GENERICINST)",
+      "wrong": "gc = elf.pointer(p); td = elf.u32(gc); base = meta.type_full_name(td) ... return base + '<...>'  -> produz '<Module><...>' para toda interface generica instanciada (1.618 linhas em interface_offsets.jsonl; 1.361 ocorrencias em vtable_census.jsonl)",
+      "right": "gc = elf.pointer(p); tptr = elf.pointer(gc); decodificar o Il2CppType em tptr (type 0x12/0x11 -> typedef -> nome base) e os argumentos da instancia (class_inst em gc+8, como em decode_il2cpptype do filho 2/3), compondo 'Base<T1, T2>'",
+      "fix": "Corrigir o ramo GENERICINST em child1_vtable.py e re-gerar interface_offsets.jsonl e vtable_census.jsonl (listas 'interfaces'); result.json nao muda em contagens (slots/tipos/offsets verificados). Exemplos de valor certo: types[8603] -> 'System.Collections.Generic.IEnumerator`1<System.Object>' (hoje '<Module><...>'); verificar as 1.618 linhas apos a re-geracao (amostra minima: os 12 bases mais frequentes listados no check)."
+    }
+  ],
+  "observations": [
+    "O1: 745 tipos sem vtable nao foram classificados individualmente (interfaces sem implementacao / abstratos nesse conjunto). Dentro do acceptance ('every class with a vtable'); registrado, nao e defeito.",
+    "O2: impacto do bloco nao-token por slot nao foi medido aqui (medicao herdada 9.364/35.831 nao re-executada). Registrado nas notes; fora do escopo estrito do censo, que nao depende do bloco."
+  ],
+  "pending_for_accept": "D1 (re-geracao dos nomes de interface generica)."
+}

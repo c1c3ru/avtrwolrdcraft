@@ -1,0 +1,30 @@
+{
+  "child": "T024/GENERICS/invokers-rgctx",
+  "reviewer": "independent-reviewer (grupo A, Onda A do T024)",
+  "verdict": "accept",
+  "verdict_proposed_by_worker": "accept",
+  "inputs_verified": {
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb (120.743 linhas)"
+  },
+  "checks": [
+    {"name": "CodeRegistration (17 qwords @0x3f9a2d0)", "result": "PASS", "evidence": "Leitura propria do .so (RELA-aware): reversePInvoke 71, genericMethodPointers 75.683 @0x403d3a8, invokers 16.451 @0x3f9a358, unresolvedIndirectCall 2.701, interopData 638, codeGenModules 96 @0x4276ef8. Todos conferem."},
+    {"name": "MetadataRegistration (8 pares @0x40d10c0)", "result": "PASS", "evidence": "genericClasses 13.115, genericInsts 9.494, genericMethodTable 75.923, types 46.980 @0x410cb80, methodSpecs 97.827, fieldOffsets 16.859, typeDefinitionSizes 16.859, metadataUsages 0."},
+    {"name": "modulos (96, tabela CGM @0x4276ef8)", "result": "PASS", "evidence": "Re-leitura propria dos 96 modulos: methodPointerCount/rgctxsCount/rgctxRangesCount/module_vaddr conferem em 96/96; soma methodPointerCount = 120.743. 4 modulos com 0 metodos: UnityEngine.dll, UnityEngine.GridModule.dll, UnityEngine.SpriteShapeModule.dll, UnityEngine.TilemapModule.dll."},
+    {"name": "invoker_map (120.743 linhas)", "result": "PASS", "evidence": "invoker_index sempre em [0, 16.451), 0 fora de faixa; amostra de 500 ponteiros == tabela global de invokers 500/500; invokerIndices[0:5] do modulo 0 lidos do .so = (480, 9616, 9616, 16396, 845) == invoker_map."},
+    {"name": "invokers: 16.451/16.451 executaveis, 0 nulos", "result": "PASS", "evidence": "Tabela global de invokers lida integralmente pelo revisor: 0 nulos, 0 nao-executaveis (segmentos PF_X)."},
+    {"name": "uso global dos invokers / 4 sem uso", "result": "PASS", "evidence": "Recomputado de invoker_map + generic_method_functions: modulos 8.264 distintos, specs 9.128, so-specs 8.183, so-modulos 7.319, ambos 945, sem uso [914, 2264, 6830, 8090]. invoker_usage.json confere."},
+    {"name": "cross-check filho 2 (241 iguais / 75.682 diferentes)", "result": "PASS", "evidence": "Recomputado com o join correto (generic_method_index -> mdi -> invoker do modulo): 241 iguais / 75.682 diferentes, mesmo conjunto de 241 matches (todos invoker 0, as 241 specs de ponteiro null do filho 2). O join do trabalhador usa gmf 'index' (linha da tabela) em vez de 'generic_method_index' como chave em spec_to_mdi — ver O1 — mas os numeros verificam identicos neste build."},
+    {"name": "RGCTX contagens por tipo", "result": "PASS", "evidence": "rgctx_map.jsonl 15.458 linhas recontadas: CLASS 8.154, METHOD 6.637, CONSTRAINED 408, TYPE 259, ARRAY 0."},
+    {"name": "RGCTX ranges particionam [0, 15458)", "result": "PASS", "evidence": "2.386 ranges em 49 modulos com ranges: 0 descobertos, 0 sobrepostos, 0 fora de faixa. Tokens 0x02 (typedef, 643) / 0x06 (method, 1.743)."},
+    {"name": "RGCTX decodificacao completa (15.458 entradas)", "result": "PASS", "evidence": "Todas as entradas re-decodificadas pelo revisor (RELA-aware): 0 ruins. CLASS/METHOD conferidos por amostra (200+200, 0 divergencias). CONSTRAINED 408/408 com formula __encodedMethodIndex: tag 3 = 313 MethodDef, tag 6 = 95 MethodRef."},
+    {"name": "staticConstructorTypeIndices", "result": "PASS", "evidence": "Nao-nulo em 2/96 modulos: UnityEngine.CoreModule.dll (9) e Unity.Mathematics.dll (71); demais trailing pointers NULL em 96/96."}
+  ],
+  "defects": [],
+  "observations": [
+    "O1: o cross-check do filho 2 em child3_invokers_rgctx.py usa r['index'] (numero da linha em generic_method_functions.jsonl) como chave em spec_to_mdi, quando a chave correta e r['generic_method_index'] (index != generic_method_index em 75.923/75.923 linhas; gmf e monotona em generic_method_index). Neste build os numeros verificam identicos pelo join correto (241/75.682, mesmo conjunto de matches), entao nao ha defeito numerico — mas a chave deve ser corrigida para robustez, pois o resultado depende de uma coincidencia estrutural (matches so ocorrem com invoker 0).",
+    "O2: 'map_slot_equals_image_index' e False em 94/96 modulos — ordem da tabela CGM difere da ordem das imagens em metadata; esperado, nao e divergencia (method_count e method_pointers conferem)."
+  ],
+  "pending_for_accept": "nenhum."
+}

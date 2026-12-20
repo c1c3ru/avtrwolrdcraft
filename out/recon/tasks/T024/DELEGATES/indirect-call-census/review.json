@@ -1,0 +1,28 @@
+{
+  "child": "T024/DELEGATES/indirect-call-census",
+  "reviewer": "independent-reviewer (grupo A, Onda A do T024)",
+  "verdict": "accept",
+  "verdict_proposed_by_worker": "accept",
+  "inputs_verified": {
+    "libil2cpp.so": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+    "global-metadata.dat": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+    "metadata_methods.jsonl": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb (120.743 linhas)"
+  },
+  "checks": [
+    {"name": "varredura exata (16 bytes, segmentos executaveis)", "result": "PASS", "evidence": "Varredura propria (find do padrao 090d40f9 002140f9 011540f9 20013fd6, alinhado a 4 B): 467 hits, conjunto identico ao do trabalhador (0 so meus, 0 so dele)."},
+    {"name": "disassembly dos 467 hits", "result": "PASS", "evidence": "Capstone proprio (sem detail): 467/467 decodificam exatamente como 'ldr x9,[x8,#0x18]; ldr x0,[x8,#0x40]; ldr x1,[x8,#0x28]; blr x9'. 0 divergencias."},
+    {"name": "3 BLRs LoadScene no conjunto", "result": "PASS", "evidence": "Sites 0x2072b64, 0x2072b94, 0x2072bc4 (BLRs 0x2072b70/0x2072ba0/0x2072bd0 = site+0xC) presentes."},
+    {"name": "varredura generalizada (qualquer Xb/Xt)", "result": "PASS", "evidence": "Varredura propria por palavras (word0 = 0xF9400C00|(Xb<<5)|Xt, word1 = 0xF9402000|(Xb<<5), word2 = 0xF9401400|(Xb<<5)|1, word3 = 0xD63F0000|(Xt<<5)): 505 hits; pares x8/x9 467, x20/x8 10, x9/x8 9, x19/x8 6, x21/x8 4, x24/x8 4, x10/x8 2, x23/x8 1, x25/x8 1, x1/x8 1; conjunto (site, base, alvo) identico ao generalized_scan.jsonl."},
+    {"name": "donos (metodo dono por maior start <= site)", "result": "PASS", "evidence": "Recontagem propria: 467/467 sites com mesmo dono que o censo; 85 sem dono; top identico (LocalizationManager..ctor 25, BurstCompilerOptions.Clone 5, iTween Apply* 4). 282 nomes de dono distintos (285 starts distintos — 3 pares de overloads com mesmo nome)."},
+    {"name": "origem da base (field-load / other-write / unknown)", "result": "PASS", "evidence": "base_origin_class recontado: field-load 379, other-write 3, unknown 85. Amostra field-load 30/30 com a instrucao citada decodificando como 'ldr x8, [...]'. Os 3 other-write verificados por disassembly nos enderecos citados: 0x1d379a0 'ldr x8, [sp, #8]', 0x34dbbb4 'ldr x8, [sp, #0x58]', 0x34dbdbc 'ldr x8, [sp, #0x48]' (spill reloads)."},
+    {"name": "extents", "result": "PASS", "evidence": "inside_owner_extent: True 235, null 232 (confere notes: 207 em imagens sem extents + 25 Assembly-CSharp). is_loadscene_site: 3."},
+    {"name": "file_offset delta 0x4000 (segmento executavel)", "result": "PASS", "evidence": "PHDR proprio: segmento exec vaddr 0x1914d6c / file_offset 0x1910d6c, delta 0x4000; metadata_methods.jsonl confere (ex. mdi 0: vaddr 0x1c51210, file_offset 0x1c4d210)."}
+  ],
+  "defects": [],
+  "observations": [
+    "O1: alvo de cada site segue unknown estaticamente (instancia de delegate so existe em runtime) — registrado nas notes e conforme o acceptance (censo + classificacao com unknown explicito).",
+    "O2: rotulos delegate+0x18/+0x40/+0x28 (invoke_impl/m_target/method) seguem candidatos, nao confirmados contra headers deste build — registrado nas notes.",
+    "O3: 85 hits sem metodo dono e 232 sem extent conhecido: dono por 'proximo start' e best-effort nesses casos — registrado nas notes."
+  ],
+  "pending_for_accept": "nenhum."
+}
