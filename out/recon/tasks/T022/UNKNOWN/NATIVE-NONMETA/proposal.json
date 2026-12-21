@@ -1,0 +1,62 @@
+{
+  "acceptance": "Cada ELF tem inventário de funções nativas (símbolo/VA/offset, ou unknown com motivo); lib_burst_generated.so tem veredito explícito sobre a relação Burst↔C# (sem afirmar mapeamento MethodDef); classes.dex registrado só como fronteira, não mapeado; contagens reconciliadas por ELF.",
+  "allowed_paths": [
+    "out/recon/tasks/T022/UNKNOWN/NATIVE-NONMETA/**"
+  ],
+  "blocks": "R6.a (fecha o resíduo 'funções nativas sem metadata') e R6.c.",
+  "depends_on": "T013 (inventário aceito em R5.2/R5.3); leitura do shard T008 antes de atribuir, para não duplicar o escopo do classes.dex.",
+  "does_not_certify": "Mapeamento nativa→MethodDef; semântica de nenhuma função; que o universo nativo está completo (só que o inventariado está listado); o pai T022.",
+  "id_proposto": "T022/UNKNOWN/NATIVE-NONMETA",
+  "inputs": [
+    {
+      "bytes": 74680624,
+      "path": "out/recon/il2cpp/libil2cpp.so",
+      "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+    },
+    {
+      "bytes": 444528,
+      "path": "lib/arm64-v8a/lib_burst_generated.so (membro do split arm64, idx 1)",
+      "sha256": "7429c5c8a1812ae392f4dbc2d971c1d044771646dbec334ff437272437f04e6a"
+    },
+    {
+      "bytes": 19335584,
+      "path": "lib/arm64-v8a/libunity.so (membro do split arm64, idx 5)",
+      "sha256": "747a0c0a5e7342b04b27a56dbf1eae5395da24bff785dcabdfac15a8a9971ecc"
+    },
+    {
+      "bytes": 608896,
+      "path": "lib/arm64-v8a/libpairipcore.so (membro do split arm64, idx 4)",
+      "sha256": "fdd1d4e1a34392b95cd65ed11629002fcc7fabd0f8c0b0ec9757e7b340b487c6"
+    },
+    {
+      "bytes": 6728,
+      "path": "lib/arm64-v8a/libmain.so (membro do split arm64, idx 3)",
+      "sha256": "08908f5de738150bde1103ad7045549480be4a4cc0a06ea31a400fe6306fe6d3"
+    },
+    {
+      "path": "reports/recon/t013_apk_members_full.json",
+      "sha256": "226f0151407c78011ac88c8b41a606937e2763a6cadee6e084af6e1311e0e556"
+    },
+    {
+      "path": "reports/recon/il2cpp_bootstrap.json",
+      "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c"
+    }
+  ],
+  "resource_locks": [
+    "native-analysis:avatar-arm64",
+    "task-output:T022/UNKNOWN/NATIVE-NONMETA"
+  ],
+  "role": "unknown",
+  "scope": "Exato: funções nativas fora do metadata em (1) libil2cpp.so fora do join MethodDef (ex.: .dynsym — 59160 bytes — e demais símbolos/exportações, sem usá-los como universo do T022); (2) os outros 4 ELFs — lib_burst_generated.so (444528 B), libunity.so (19335584 B), libpairipcore.so (608896 B), libmain.so (6728 B); (3) fronteira: registrar classes.dex (1996756 B) como universo Java/Kotlin separado e NÃO mapeá-lo (fora do T022; pertence a T008 ou a filho futuro, a decidir após leitura do shard T008). Saída: lista de funções nativas com VA/file_offset/tamanho quando determinável, ou unknown quando não. Não mapear nenhuma delas para MethodDef.",
+  "title": "Inventariar funções nativas sem metadata nos 5 ELFs (+ fronteira do classes.dex)",
+  "queue_proposal": {
+    "proposal": "T022 reconciliation",
+    "base_revision": 2389,
+    "revision": 2393,
+    "decision": "APROVAR COMO PROPOSTO",
+    "reviewer": "REVISOR INDEPENDENTE 1 (reconciliacao T022)",
+    "reviewed_at": 1797821697.250492,
+    "source": "work/worker-c-t013-gaps/child_proposals.json (corrected copy staged at out/recon/tasks/T022/reconciliation/child_proposals.json)",
+    "state": "pending"
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "counts_exact": {
+    "assembly_csharp_non_null": 35831,
+    "assembly_csharp_null": 590,
+    "assembly_csharp_rows": 36421,
+    "col3_variant_rows": 293,
+    "dynsym_entries": 2465,
+    "dynsym_func_distinct_nonzero": 1568,
+    "exec_bytes_covered_by_fde": 40362912,
+    "exec_bytes_total": 40378388,
+    "exec_bytes_uncovered": 15476,
+    "exec_loads": 2,
+    "fde_distinct_starts": 242877,
+    "fde_records": 242878,
+    "fde_with_metadata": 110407,
+    "fde_without_metadata": 132470,
+    "fde_without_metadata_il2cpp": 76165,
+    "fde_without_metadata_text": 56305,
+    "flags_mismatch_vs_assembly": 137,
+    "generic_container_set": 1840,
+    "metadata_distinct_vaddr": 110407,
+    "metadata_duplicate_vaddr": 0,
+    "metadata_non_null_vaddr": 110407,
+    "metadata_null_vaddr": 10336,
+    "metadata_total": 120743,
+    "metadata_vaddr_without_fde": 0,
+    "other_images_methods": 84322
+  },
+  "date": "2026-12-20/21",
+  "file_shas": {
+    "census.py": "dbd0fb12914867ad759908bb36ed304d9e415bc0d292feb1b216532d4acdf2d5",
+    "census_r3.json": "766a76bb79cd3afbe04a90ce2c4500ae1fbac775c0446c36008afc4b7373ab5c",
+    "census_r4.json": "ddae656e3f7d4f47f6eb1884a89778fb068fb376abf3da1d7a9ad79c71d948db",
+    "fde_starts_mine.txt": "9067cef6292696219c738c89a605e142901099d19558624f0f57106912ef46f8",
+    "per_image.csv": "30eb5b3a0be1093d6e05f0058f8587a17dc21b7fd536a28fc4679b5d3fac263b"
+  },
+  "files": {
+    "census_r3_json": "census_r3.json",
+    "census_r4_json": "census_r4.json",
+    "census_script": "census.py (stdlib only, 1784 lines)",
+    "fde_starts": "fde_starts_mine.txt (242878 lines, sorted)",
+    "notes": "notes.md",
+    "per_image_csv": "per_image.csv (92 rows)",
+    "result": "result.json"
+  },
+  "inputs": {
+    "assembly_csharp_methods.jsonl": {
+      "lines": 36421,
+      "path": "~/workspace/avtrwolrdcraft-t026/t021-onda-a/work/T021__METADATA__tables-verify/assembly_csharp_methods.jsonl",
+      "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+    },
+    "global-metadata.dat": {
+      "magic": "0xfab11baf",
+      "path": "~/workspace/avtrwolrdcraft-t026/t021-onda-a/inputs/global-metadata.dat",
+      "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+      "size_bytes": 16072324,
+      "version": 31
+    },
+    "libil2cpp.so": {
+      "path": "~/workspace/avtrwolrdcraft-t026/t021-onda-a/inputs/libil2cpp.so",
+      "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+      "size_bytes": 74680624
+    },
+    "metadata_methods.jsonl": {
+      "lines": 120743,
+      "path": "~/workspace/avtrwolrdcraft-t026/t021-onda-a/work/T021__METADATA__tables-verify/metadata_methods.jsonl",
+      "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+    }
+  },
+  "not_verified": [
+    "Cpp2IL output (not present in this workspace).",
+    "Anything in the GitHub repo (no GitHub access used; no clone; ~/workspace/avtrwolrdcraft untouched).",
+    "Runtime behaviour of the game.",
+    "The 4 zero-method images' types (UnityEngine.dll, Tilemap, Grid, SpriteShape) beyond their header-table presence."
+  ],
+  "repo": "c1c3ru/avtrwolrdcraft",
+  "residuals_open": [
+    "Non-token block: EXISTS — 6390 consecutive non-token entries (0x42e55f8..0x42f1da8), reproduced in the metadata-usage table; what remains unknown is the block's nature/decoder — follow-up unknown child needed for that.",
+    "T024 claim of 2404 FDE functions without metadata: EXPLAINED — scoped cut (functions with >=1 reflection call site, 7503 sites); corrected distinct-start census 132470 / 76165 / 56305.",
+    "col3 field [3] of Il2CppMethodDefinition: 293 variant rows (292 distinct values) (delta 3..18250) unexplained — not attributeTypes index, not parameterStart.",
+    "Identification of wrappers/invokers/thunks/generic-instantiations among the 76165 il2cpp FDEs without metadata — needs Cpp2IL output or .symtab, neither in this workspace.",
+    "Declared outputs methods.jsonl + executable-interval classification — not produced here.",
+    "Game execution / runtime verification — not done, not in scope."
+  ],
+  "status": "proposed verdicts adjudicated by independent reviewer 2 (2026-12-21): R4.c1/R4.c2 elevated pending -> accept with corrections applied in this staged copy; R3.8 claim corrected (flags = width artifact); see review/reviewer-2-b/review.json and package_manifest.json (reviewer_corrections). Nothing marked done.",
+  "task": "T022 reconciliation — worker B: metadata-intervals (R3 recount + R4 executable intervals)",
+  "verdicts": [
+    {
+      "claim": "120743 lines, mdi contiguous 0..120742, per-image counts match the types table",
+      "evidence": "census_r3.json:r3_metadata_census; per_image.csv",
+      "id": "R3.1",
+      "item": "Recount of the metadata universe (metadata_methods.jsonl)",
+      "measured": {
+        "distinct_image_token_pairs": 120743,
+        "distinct_images_in_file": 92,
+        "distinct_token_strings_global": 36421,
+        "duplicate_image_token_pairs": 0,
+        "file_order_equals_mdi_order": false,
+        "image_assignment_mismatch_vs_types_table": 0,
+        "mdi_contiguous": true,
+        "mdi_max": 120742,
+        "mdi_min": 0,
+        "per_image_method_count_mismatch_vs_types_table": {},
+        "token_rid_mismatch_total": 0,
+        "total_lines": 120743
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "92 images have methods in the file; 4 images have types but zero methods",
+      "evidence": "census_r3.json:images_table; per_image.csv",
+      "id": "R3.2",
+      "item": "Per-image breakdown (96 images in the header table)",
+      "measured": {
+        "images_in_header_table": 96,
+        "images_with_methods_in_file": 92,
+        "images_with_types_but_zero_methods": [
+          "UnityEngine.dll",
+          "UnityEngine.TilemapModule.dll",
+          "UnityEngine.GridModule.dll",
+          "UnityEngine.SpriteShapeModule.dll"
+        ],
+        "largest_image": "Assembly-CSharp.dll: 36421 methods (590 null, 35831 non-null)"
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "10336 null, 110407 non-null; all nulls also have null file_offset",
+      "evidence": "census_r3.json:r3_metadata_census; per_image.csv",
+      "id": "R3.3",
+      "item": "Null vs non-null vaddr",
+      "measured": {
+        "images_with_zero_nulls": 33,
+        "non_null_vaddr": 110407,
+        "null_vaddr": 10336,
+        "null_vaddr_and_null_file_offset": 10336,
+        "null_vaddr_but_file_offset": 0,
+        "top_null_images": {
+          "Assembly-CSharp.dll": 590,
+          "Newtonsoft.Json.dll": 426,
+          "System.Core.dll": 652,
+          "Unity.Collections.dll": 1482,
+          "UnityEngine.UIElementsModule.dll": 1474,
+          "mscorlib.dll": 1884
+        }
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "No duplicated pointers in the metadata universe: 110407 distinct non-null vaddrs, 0 duplicates",
+      "evidence": "census_r3.json:r3_metadata_census; census_r4.json:coverage",
+      "id": "R3.4",
+      "item": "Pointer uniqueness / aliases / shared bodies (by vaddr)",
+      "measured": {
+        "distinct_non_null_vaddr": 110407,
+        "duplicate_vaddr_count": 0,
+        "duplicate_vaddr_extra_rows": 0,
+        "vaddr_multiplicity_distribution": {
+          "1": 110407
+        }
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "mdi set identical to the Assembly-CSharp rows of metadata; 0 field mismatches; 35831 first-16-bytes match, 0 mismatch; .rela.dyn RELATIVE relocs resolve 35831/35831 pointer slots",
+      "evidence": "census_r3.json:assembly_cross",
+      "id": "R3.5",
+      "item": "Assembly-CSharp cross-check (36421 rows)",
+      "measured": {
+        "asm_lines": 36421,
+        "field_mismatches": {},
+        "first16_match": 35831,
+        "first16_mismatch": 0,
+        "first16_null": 590,
+        "mdi_set_equal": true,
+        "null_with_reloc": 0,
+        "reloc_bad": 0,
+        "reloc_ok": 35831
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "Ordinary method definitions of the other 91 images in the file (framework + engine libraries); quantified per image in per_image.csv",
+      "evidence": "per_image.csv",
+      "id": "R3.6",
+      "item": "The other 84322 entries (non-Assembly-CSharp)",
+      "measured": {
+        "images_besides_assembly_csharp": 91,
+        "non_assembly_csharp": 84322,
+        "top_other_images": {
+          "Newtonsoft.Json.dll": 4181,
+          "System.Core.dll": 3371,
+          "System.Data.dll": 3326,
+          "System.Xml.dll": 6663,
+          "System.dll": 5065,
+          "Unity.Burst.dll": 3677,
+          "Unity.Mathematics.dll": 9338,
+          "UnityEngine.CoreModule.dll": 2903,
+          "UnityEngine.UIElementsModule.dll": 7488,
+          "mscorlib.dll": 12599
+        }
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "Not distinguishable from metadata: the v31 Il2CppMethodDefinition (36 B) has no invokerIndex/delegateWrapperIndex; only 17 method names contain 'Wrapper' or 'Invoker'",
+      "evidence": "census_r3.json:raw_methods_table + r3_metadata_census.name_patterns",
+      "id": "R3.7",
+      "item": "Wrappers / invokers / thunks in metadata",
+      "measured": {
+        "generic_container_set": 1840,
+        "methods_with_attribute_types_entry": 18479,
+        "name_contains_Wrapper_or_Invoker": 17,
+        "name_is_Invoke_BeginInvoke_EndInvoke": 655
+      },
+      "note": "Negative finding proven (no field exists to distinguish them). Positive identification of which of the 76165 il2cpp FDE-without-metadata functions are wrappers/invokers/thunks/generic-instantiations is NOT done here — needs Cpp2IL output or .symtab, neither available in this workspace.",
+      "verdict": "accept-partial"
+    },
+    {
+      "claim": "Layout verified against the JSONL: token 0 mismatches, parameterStart tiling bad=0 (endpoint 120178), parameterCount high16 0 mismatches, slot low16 0 mismatches; flags differ in 137 rows, all explained (136 delegate-pattern xor 0x30000 + 1 xor 0x1000000)",
+      "evidence": "census_r3.json:raw_methods_table",
+      "id": "R3.8",
+      "item": "Raw methods table layout (v31, 36 B records)",
+      "measured": {
+        "col3_constant_0x08000000_rows": 120450,
+        "col3_variant_delta_max": 18250,
+        "col3_variant_delta_min": 3,
+        "col3_variant_distinct_values": 292,
+        "col3_variant_rows": 293,
+        "flags_mismatch_all_explained": true,
+        "flags_mismatch_delegate_name_endswith_count": 96,
+        "flags_mismatch_delegate_pattern_count": 136,
+        "flags_mismatch_vs_assembly": 137,
+        "flags_mismatch_xor_0x1000000_count": 1,
+        "flags_mismatch_xor_0x1000000_example": {
+          "declaring_type": "UnitySourceGeneratedAssemblyMonoScriptTypes_v1",
+          "flags_assembly": 145,
+          "flags_raw": 16777361,
+          "mdi": 1989,
+          "name": "Get"
+        },
+        "parameter_count_high16_mismatch_vs_jsonl": 0,
+        "parameter_start_tiling_bad": 0,
+        "parameter_start_tiling_endpoint": 120178,
+        "slot_low16_mismatch_vs_assembly": 0,
+        "token_mismatch_vs_jsonl": 0
+      },
+      "note": "The 293 col3 variant rows (292 distinct values) (field [3], constant 0x08000000 in 120450 rows) remain UNEXPLAINED: not an attributeTypes index (0/293 by token match), not parameterStart (0/293). The flags differences are fully explained; col3 is not.",
+      "verdict": "accept-partial"
+    },
+    {
+      "claim": "2 exec LOADs: idx2 vaddr 0x1914d6c..0x3f95d80 (offset 0x1910d6c..0x3f91d80, filesz 40374292, R E) and idx6 vaddr 0x4730000..0x4731000 (offset 0x471c000..0x471d000, filesz 4096, R E); idx6 is DT_INIT (e_entry 0x1914d6c)",
+      "evidence": "census_r4.json:elf",
+      "id": "R4.a",
+      "item": "Executable LOAD segments of libil2cpp.so (ELF, measured)",
+      "measured": {
+        "dt_init": "0x4730000",
+        "e_entry": "0x1914d6c",
+        "exec_load_idx2": {
+          "filesz": 40374292,
+          "offset": "0x1910d6c..0x3f91d80",
+          "vaddr": "0x1914d6c..0x3f95d80"
+        },
+        "exec_load_idx6": {
+          "filesz": 4096,
+          "offset": "0x471c000..0x471d000",
+          "vaddr": "0x4730000..0x4731000"
+        },
+        "exec_loads": 2,
+        "loads": 8,
+        "machine": 183,
+        "phdrs": 14
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "All 110407 non-null metadata vaddrs fall inside exec LOAD filesz (110407 in idx2, 0 in idx6), all in section il2cpp, 0 outside; file_offset re-derived matches 110407/110407; 10336 nulls",
+      "evidence": "census_r4.json:coverage",
+      "id": "R4.b",
+      "item": "Coverage of metadata entries by executable intervals",
+      "measured": {
+        "file_offset_match": 110407,
+        "file_offset_mismatch": 0,
+        "inside_exec_load_filesz": 110407,
+        "null": 10336,
+        "outside_exec": 0,
+        "per_section": {
+          "il2cpp": 110407
+        }
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "REPRODUCED exactly in the metadata-usage table (.got -> .data, with .rela.dyn applied): 6390 consecutive non-token entries in 0x42e55f8..0x42f1da8; histogram identical to the source doc. The worker searched the wrong universes (methods table, .dynsym). What remains unknown is only the block's nature/decoder.",
+      "evidence": "census_r4.json:run_scan + dynsym",
+      "id": "R4.c1",
+      "item": "Non-token block of 6390 entries (prior waves said 6389 -- off-by-one in the source doc; RECON doc 6390)",
+      "measured": {
+        "closest_runs_mdi_order": {
+          "declaring_type_d__": {
+            "longest_run": [
+              28535,
+              28744,
+              210
+            ],
+            "total": 3810
+          },
+          "flags_bit_0x1000000": {
+            "longest_run": [
+              69055,
+              69760,
+              706
+            ],
+            "total": 9818
+          },
+          "has_attribute_types_entry": {
+            "longest_run": [
+              97160,
+              98272,
+              1113
+            ],
+            "total": 18479
+          },
+          "null_vaddr": {
+            "longest_run": [
+              93210,
+              93619,
+              410
+            ],
+            "total": 10336
+          },
+          "slot_65535": {
+            "longest_run": [
+              96042,
+              98994,
+              2953
+            ],
+            "total": 87077
+          }
+        },
+        "dynsym_cross": {
+          "any_equals_6389_or_6390": false,
+          "fde_starts_without_dynsym_func": 241309,
+          "metadata_vaddr_without_dynsym_func": 110407,
+          "stt_func_without_fde_start": 0,
+          "stt_func_without_metadata_entry": 1568
+        },
+        "runs_in_6000_7000": []
+      },
+      "note": "Correction (reviewer 2, R4.c1 accept): the block EXISTS -- reproduced exactly in the metadata-usage table. The 6389/6390 discrepancy is an off-by-one in the source document itself (the written interval ends one slot before the real block). The worker's negative results in the methods table / .dynsym are confirmed but irrelevant to the block's existence. A follow-up unknown child is still needed for the block's nature/decoder, not for its existence.",
+      "verdict": "accept"
+    },
+    {
+      "claim": "EXPLAINED: 2404 = .eh_frame functions without a metadata entry containing >=1 direct call site to one of the 91 reflection APIs (7503 sites), re-derived exactly from reflection_call_sites.jsonl of child T024/REFLECTION. Measured distinct FDE starts without a metadata entry: 132470 (76165 in il2cpp, 56305 in .text); all 110407 metadata vaddrs ARE FDE starts (metadata_vaddr_without_fde_start = 0)",
+      "evidence": "census_r4.json:eh_frame; fde_starts_mine.txt (242878 lines)",
+      "id": "R4.c2",
+      "item": "FDE functions without a metadata entry (T024 Onda A claim: 2404)",
+      "measured": {
+        "duplicate_detail": "two FDE records at .eh_frame offsets 0x64d490 (range 0) and 0x64d4a8 (range 248); confirmed by readelf independently",
+        "duplicate_start": "0x1b55b34",
+        "fde_count": 242878,
+        "fde_duplicate_starts": 1,
+        "fde_starts_with_metadata_entry": 110407,
+        "fde_starts_without_metadata_by_section": {
+          ".text": 56305,
+          "il2cpp": 76165
+        },
+        "fde_starts_without_metadata_entry": 132470,
+        "il2cpp_no_meta_inside_metadata_span": 76165,
+        "il2cpp_no_meta_outside_metadata_span": 0,
+        "metadata_vaddr_without_fde_start": 0
+      },
+      "note": "Correction (reviewer 2, R4.c2 accept): 2404 is a scoped cut (functions containing >=1 reflection call site), not a global census -- that is why no global cut reproduces it. Global census in distinct starts corrected to 132470 (76165 il2cpp + 56305 .text): the worker counted records (242878) and double-counted the range-0 FDE at 0x1b55b34. The 76165 il2cpp functions without metadata are the population where generic instantiations / wrappers / thunks live, but they are not identified individually here.",
+      "verdict": "accept"
+    },
+    {
+      "claim": "FDE count 242878 matches readelf exactly; .eh_frame_hdr table has 242877 entries (distinct starts), all in exec, ascending, all 242877 fde_ptrs inside .eh_frame; the 1-count difference is exactly the duplicated zero-length FDE at 0x1b55b34; hdr set == FDE start set",
+      "evidence": "census_r4.json:eh_frame; readelf --debug-dump=frames-interp (independent count 242878)",
+      "id": "R4.c3",
+      "item": ".eh_frame / .eh_frame_hdr cross-validation",
+      "measured": {
+        "fde_count_mine": 242878,
+        "fde_count_readelf": 242878,
+        "fde_coverage_of_exec_bytes": "40362912/40378388 (0.999617)",
+        "fde_ranges_merged": [
+          "0x1914d6c..0x1c510dc",
+          "0x1c51210..0x3f93240"
+        ],
+        "fde_ranges_merged_count": 2,
+        "hdr_fde_count": 242877,
+        "hdr_table_ascending": true,
+        "hdr_table_entries_beyond_section_size": 0,
+        "hdr_table_entries_decoded": 242877,
+        "hdr_table_fde_ptrs_inside_eh_frame": 242877,
+        "hdr_table_list_matches_fde_starts": false,
+        "hdr_table_set_matches_fde_starts": true,
+        "hdr_table_spare_bytes_inside_section": 8,
+        "hdr_table_starts_inside_exec_load": 242877,
+        "uncovered_breakdown": {
+          ".plt_no_fde": 9184,
+          "dt_init_stub_page_no_fde": 4096,
+          "intra_idx2_gaps": 2196
+        },
+        "uncovered_exec_bytes": 15476
+      },
+      "verdict": "accept"
+    },
+    {
+      "claim": "Tested and rejected: .dynsym has 2465 entries (1826 STT_FUNC, 1734 nonzero, 1568 distinct nonzero, 166 duplicate values); none of the cross counts equals 6389/6390; all 1568 distinct dynsym FUNC values have an FDE start; no metadata vaddr has a dynsym FUNC symbol (dynsym FUNCs are native .text functions, e.g. il2cpp_image_get_name)",
+      "evidence": "census_r4.json:dynsym",
+      "id": "R4.c4",
+      "item": ".dynsym hypothesis for the 6390 block",
+      "measured": {
+        "by_type": {
+          "0": 4,
+          "1": 635,
+          "2": 1826
+        },
+        "dynsym_entries": 2465,
+        "fde_starts_without_dynsym_func": 241309,
+        "metadata_vaddr_without_dynsym_func": 110407,
+        "stt_func_by_shndx": {
+          ".text": 1734,
+          "undefined": 92
+        },
+        "stt_func_distinct_nonzero": 1568,
+        "stt_func_duplicate_values": 166,
+        "stt_func_nonzero": 1734,
+        "stt_func_total": 1826,
+        "stt_func_without_fde_start": 0,
+        "stt_func_without_metadata_entry": 1568
+      },
+      "note": "Negative result, but a first: .dynsym was never examined before in this reconciliation.",
+      "verdict": "accept"
+    },
+    {
+      "claim": "Still absent: no methods.jsonl and no interval classification exist in the repo (404, verified by coordinator) or in this workspace. This work maps the universes and cross-checks them, but does NOT produce methods.jsonl.",
+      "evidence": "coordinator verification 2026-12-20 23:06 (404 in repo); this workspace file listing",
+      "id": "R4.d",
+      "item": "Missing declared outputs of parent T022 (methods.jsonl + executable-interval classification)",
+      "measured": {
+        "interval_classification_produced": false,
+        "methods_jsonl_in_repo": false,
+        "methods_jsonl_in_workspace": false,
+        "universes_mapped": {
+          "dynsym_func_distinct": 1568,
+          "fde_distinct_starts": 242877,
+          "fde_records": 242878,
+          "metadata_methods": 120743,
+          "metadata_non_null_vaddr": 110407
+        }
+      },
+      "note": "Producing methods.jsonl (one row per executable interval with token/definition/pointer/VA/offset/range) is the remaining build step; the measured universes above are its inputs.",
+      "verdict": "pending"
+    }
+  ],
+  "worker": "B (metadata-intervals)"
+}

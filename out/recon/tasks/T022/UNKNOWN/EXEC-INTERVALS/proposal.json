@@ -1,0 +1,48 @@
+{
+  "acceptance": "Artefato de intervalos cobre os 40378388 bytes do R-X sem lacuna nem sobreposição; cada intervalo tem classe e evidência (VA/file_offset/tamanho); intervalos não-explicados têm registro unknown próprio; soma das classes = 40378388; nenhum corpo de método afirmado além do start + first-bytes.",
+  "allowed_paths": [
+    "out/recon/tasks/T022/UNKNOWN/EXEC-INTERVALS/**"
+  ],
+  "blocks": "R6.e (é a própria classificação pedida) e R6.c (gera unknowns).",
+  "depends_on": "assembly_csharp_methods.jsonl no repo (bloqueado até lá — ver inputs).",
+  "does_not_certify": "Extensão de corpo de nenhum método; semântica; alvos de chamadas indiretas/virtuais; o pai T022.",
+  "id_proposto": "T022/UNKNOWN/EXEC-INTERVALS",
+  "inputs": [
+    {
+      "bytes": 74680624,
+      "note": "Derivado de split_config.arm64_v8a.apk idx 2 (ver R5.1); extração conforme T013/T001.",
+      "path": "out/recon/il2cpp/libil2cpp.so",
+      "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+    },
+    {
+      "path": "reports/recon/il2cpp_bootstrap.json",
+      "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c"
+    },
+    {
+      "path": "reports/recon/review_navigation_wave2.json",
+      "sha256": "8354afbb94a2be4b1622fa482ca547c0aaf53550f0e3bc2c0f8e15a68565be7a"
+    },
+    {
+      "note": "BLOQUEADO até o arquivo entrar no repo ou o coordenador fornecer cópia verificada com SHA completo. Sem ele, o filho só pode classificar intervalos contra os 5 métodos piloto + contagens do bootstrap — escopo reduzido que deve ser declarado no resultado.",
+      "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+      "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+    }
+  ],
+  "resource_locks": [
+    "native-analysis:avatar-arm64",
+    "task-output:T022/UNKNOWN/EXEC-INTERVALS"
+  ],
+  "role": "unknown",
+  "scope": "Exato: o segmento R-X do libil2cpp.so, 40378388 bytes em 2 LOADs (correção do revisor 1, D2): LOAD idx2 (file_offset 26283372, file_size 40374292, flags 5; seções .text 3392676 B + il2cpp 36972432 B + .plt 9184 B) + LOAD idx6 (file_offset 0x471c000, VA 0x4730000, file_size 4096 B, DT_INIT; 70 bytes não-zero com aparência de código AArch64 e nenhuma seção cobrindo o intervalo). Particionar os 40378388 bytes em intervalos: (i) coberto por start de método mapeado (VA do join metadata→ponteiro, sem afirmar extensão de corpo), (ii) thunk/wrapper/invoker identificado estruturalmente, (iii) não-explicado — cada intervalo (iii) vira registro unknown próprio com VA/file_offset/tamanho. Não inferir extensão de corpo a partir do próximo ponteiro (limitação registrada no bootstrap).",
+  "title": "Classificar os intervalos executáveis do libil2cpp.so",
+  "queue_proposal": {
+    "proposal": "T022 reconciliation",
+    "base_revision": 2389,
+    "revision": 2391,
+    "decision": "APROVAR COM CORREÇÃO DE ESCOPO",
+    "reviewer": "REVISOR INDEPENDENTE 1 (reconciliacao T022)",
+    "reviewed_at": 1797821697.250492,
+    "source": "work/worker-c-t013-gaps/child_proposals.json (corrected copy staged at out/recon/tasks/T022/reconciliation/child_proposals.json)",
+    "state": "pending"
+  }
+}

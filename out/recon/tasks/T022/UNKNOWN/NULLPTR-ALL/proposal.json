@@ -1,0 +1,43 @@
+{
+  "acceptance": "10336 métodos nulos enumerados (reconciliado: 10336 = classificados + unknown); 590 de Assembly-CSharp reconciliados separadamente; cada registro tem token, imagem, flags e classe/motivo; nenhum nulo deixado sem classe ou sem registro unknown.",
+  "allowed_paths": [
+    "out/recon/tasks/T022/UNKNOWN/NULLPTR-ALL/**"
+  ],
+  "blocks": "R6.c (gera unknowns) e R6.b (alimenta a regra de aliases/corpos compartilhados com os casos genéricos/compartilhados).",
+  "depends_on": "metadata_methods.jsonl no repo (bloqueado até lá — ver inputs).",
+  "does_not_certify": "Que um método nulo é inalcançável ou inexistente em runtime; corpos; semântica; o pai T022.",
+  "id_proposto": "T022/UNKNOWN/NULLPTR-ALL",
+  "inputs": [
+    {
+      "bytes": 16072324,
+      "note": "Derivado de base.apk idx 36 (ver R5.1).",
+      "path": "out/recon/il2cpp/global-metadata.dat",
+      "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+    },
+    {
+      "note": "BLOQUEADO até o arquivo entrar no repo ou o coordenador fornecer cópia verificada com SHA completo. É o insumo primário deste filho; sem ele não há trabalho a fazer — não inventar o índice.",
+      "path": "out/recon/il2cpp/metadata_methods.jsonl",
+      "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+    },
+    {
+      "path": "reports/recon/il2cpp_bootstrap.json",
+      "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c"
+    }
+  ],
+  "resource_locks": [
+    "task-output:T022/UNKNOWN/NULLPTR-ALL"
+  ],
+  "role": "unknown",
+  "scope": "Exato: os 10336 ponteiros nulos do cross_image_index do bootstrap (de 120743 métodos, 96 imagens), incluindo os 590 nulos de Assembly-CSharp (de 36421). Para cada método nulo: classificar a partir dos flags do metadata (abstract / genérico / compartilhado / resolvido em runtime / sem corpo) ou marcá-lo unknown com o motivo. Não re-mapear ponteiros não-nulos (fora de escopo).",
+  "title": "Enumerar e classificar os ponteiros nulos de método (120743 métodos, 96 imagens)",
+  "queue_proposal": {
+    "proposal": "T022 reconciliation",
+    "base_revision": 2389,
+    "revision": 2392,
+    "decision": "APROVAR COMO PROPOSTO",
+    "reviewer": "REVISOR INDEPENDENTE 1 (reconciliacao T022)",
+    "reviewed_at": 1797821697.250492,
+    "source": "work/worker-c-t013-gaps/child_proposals.json (corrected copy staged at out/recon/tasks/T022/reconciliation/child_proposals.json)",
+    "state": "pending"
+  }
+}

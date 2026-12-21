@@ -1,0 +1,50 @@
+{
+  "acceptance": "methods.jsonl com 120743 linhas, 1 por MethodDef; reconciliação exata: 36421 Assembly-CSharp, 35831 starts únicos não-nulos, 590 nulos CSharp, 10336 nulos totais; 0 VAs duplicados fora do campo aliases; os 5 métodos piloto reproduzem VA/file_offset/first-16-bytes da revisão (tokens 0x060054ef, 0x060056fe, 0x060056ff, 0x06005708, 0x06006081); nenhuma linha afirma body_extent.",
+  "allowed_paths": [
+    "out/recon/tasks/T022/METHODS-JSONL/**"
+  ],
+  "blocks": "R6.d (é a saída declarada) e R6.b (é o artefato auditável da regra de aliases).",
+  "depends_on": "metadata_methods.jsonl e assembly_csharp_methods.jsonl no repo (bloqueado até lá — ver inputs); T022/UNKNOWN/NULLPTR-ALL para a classificação dos nulos (pode rodar em paralelo e ser referenciado, ou ser pré-requisito — decisão do coordenador).",
+  "does_not_certify": "Extensão de corpo; semântica; alvos de chamadas indiretas/virtuais/genéricas; completude das outras 95 imagens além do índice leve; o pai T022.",
+  "id_proposto": "T022/METHODS-JSONL",
+  "inputs": [
+    {
+      "note": "BLOQUEADO até o arquivo entrar no repo ou o coordenador fornecer cópia verificada com SHA completo.",
+      "path": "out/recon/il2cpp/metadata_methods.jsonl",
+      "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+    },
+    {
+      "note": "BLOQUEADO até o arquivo entrar no repo ou o coordenador fornecer cópia verificada com SHA completo.",
+      "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+      "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+    },
+    {
+      "path": "reports/recon/il2cpp_bootstrap.json",
+      "sha256": "6668aaef31e7d1474fa4504ec40f9649806d147f9d0b1c239f03d141ffa1dd9c"
+    },
+    {
+      "path": "reports/recon/review_navigation_wave2.json",
+      "sha256": "8354afbb94a2be4b1622fa482ca547c0aaf53550f0e3bc2c0f8e15a68565be7a"
+    },
+    {
+      "path": "reports/recon/baseline.json",
+      "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b"
+    }
+  ],
+  "resource_locks": [
+    "task-output:T022/METHODS-JSONL"
+  ],
+  "role": "lógica",
+  "scope": "Exato: gerar out/recon/tasks/T022/METHODS-JSONL/methods.jsonl a partir de metadata_methods.jsonl (120743 linhas) + assembly_csharp_methods.jsonl (36421 linhas) + bootstrap + revisão do piloto. Regras: 1 linha por MethodDef (120743); join token/definição→ponteiro→VA→offset quando houver ponteiro não-nulo; ponteiro nulo → status null com classe (ver T022/UNKNOWN/NULLPTR-ALL); dedupe por VA — um registro canônico por start, demais tokens no campo aliases; nenhum VA duplicado fora de aliases; contagens reconciliadas (36421 Assembly-CSharp; 35831 starts não-nulos únicos; 590 nulos; 10336 nulos no total). Não afirmar extensão de corpo.",
+  "title": "Gerar o methods.jsonl canônico (dedupe por VA + lista de aliases)",
+  "queue_proposal": {
+    "proposal": "T022 reconciliation",
+    "base_revision": 2389,
+    "revision": 2394,
+    "decision": "APROVAR COMO PROPOSTO",
+    "reviewer": "REVISOR INDEPENDENTE 1 (reconciliacao T022)",
+    "reviewed_at": 1797821697.250492,
+    "source": "work/worker-c-t013-gaps/child_proposals.json (corrected copy staged at out/recon/tasks/T022/reconciliation/child_proposals.json)",
+    "state": "pending"
+  }
+}
