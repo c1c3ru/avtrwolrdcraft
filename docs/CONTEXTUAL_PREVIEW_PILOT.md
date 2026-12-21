@@ -79,3 +79,33 @@ Testes: `CAEligibilityTests` (6) e `SceneCAPreviewTests` (3) passam no harness
 .NET fora do Unity. Falta o aceite em Unity/Android: abrir Interações com
 adulto e criança num interior misto (por exemplo `hospital_t1s4`) e conferir
 a lista e a mensagem.
+
+## Páginas por animação (#219, etapa 2)
+
+Lido nos bytes da 1.227 com `tools/recon_disasm.py`:
+
+- `LevelContextualAnimationMenu.InitPages` (`0x2133520`) cria `Page(menu, caHandler)`
+  para cada handler e coloca as configs desse handler em ordem; quando a página
+  chega ao máximo, abre outra do mesmo handler. Variantes de handlers diferentes
+  nunca dividem página. O índice de cada config (`LevelCAConfig.index`, `+0x28`)
+  recebe a posição na lista do handler.
+- `GetMaxAnimationItemsPerPage` (`0x213543c`) devolve 7 quando o alvo é
+  `ILevelAvatar` (`LevelCharacter`, `LevelToddler`, `LevelBaby`), 6 quando é
+  `LevelAnimal` e 0, com o log "Selected target is not alive!", quando o alvo
+  não está vivo.
+- `LevelCAHandlerBase.IsSingleCAInMenu` devolve `false`; nos handlers com dados
+  (`LevelCAHandlerWithData`, `0x2246050`) devolve `Data.IsSingleCA`. Onde o menu
+  usa esse valor não foi lido; fica fora desta etapa.
+
+`CAMenuPages` (`Core/Avatar/CAMenuPages.cs`) reproduz a paginação, e o menu de
+interações passa a mostrar uma página por handler, com até 7 variantes para os
+avatares humanos. Nos 58 interiores exportados, o adulto tem 127 handlers com
+351 variantes, nenhum com mais de 7: antes eram 51 páginas misturando
+animações, agora são 127, uma por animação.
+
+Não reproduzido: a ordem dos handlers (o original percorre a lista do alvo do
+último para o primeiro, e a lista do cliente vem de outra fonte), categorias,
+miniaturas, a página inicial e `IsSingleCAInMenu`. Testes: `CAMenuPagesTests`
+(5) no harness .NET, 49 no total. O teste em Unity e no aparelho fica para
+depois: abrir Interações na cabana e no hospital e conferir uma animação por
+página e a navegação entre páginas.
