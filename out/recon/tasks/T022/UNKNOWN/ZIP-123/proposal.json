@@ -1,0 +1,53 @@
+{
+  "acceptance": "As 123 entradas têm, cada uma, veredito (sem-código com evidência | unknown com registro próprio) em artefato JSONL; os 2 diretórios UnityFS estão listados membro a membro; nenhum veredito 'sem-código' se apoia só na assinatura externa do ZIP; contagem reconciliada: 123 = sem-código + unknown, e bytes somam 212009370.",
+  "allowed_paths": [
+    "out/recon/tasks/T022/UNKNOWN/ZIP-123/**"
+  ],
+  "blocks": "R6.c (parcial: gera os primeiros filhos unknown reais) e R5.4/R5.5 (fecha os resíduos).",
+  "depends_on": "T013 reconciliado de fato no nível do inventário (já aceito em R5.2); sem dependência de T008 conhecida — verificar o shard T008 antes de atribuir, caso ele cubra UnityFS/assets.",
+  "does_not_certify": "Conteúdo semântico de nenhum bundle/asset; execução Unity/Android; o aceite do T013 como um todo (este filho é só a triagem de código-relevância); o pai T022.",
+  "id_proposto": "T022/UNKNOWN/ZIP-123",
+  "inputs": [
+    {
+      "note": "SHA da cópia local no diretório de reconciliação; o path é o do repo",
+      "path": "reports/recon/t013_apk_members_full.json",
+      "sha256": "226f0151407c78011ac88c8b41a606937e2763a6cadee6e084af6e1311e0e556"
+    },
+    {
+      "path": "reports/recon/baseline.json",
+      "sha256": "4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b"
+    },
+    {
+      "bytes": 28991662,
+      "path": "apk/base.apk (membro via T001)",
+      "sha256": "c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07"
+    },
+    {
+      "bytes": 28984016,
+      "path": "apk/split_config.arm64_v8a.apk (membro via T001)",
+      "sha256": "5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5"
+    },
+    {
+      "bytes": 1537516203,
+      "note": "Extração dos 3 payloads conforme procedimento de reprodução do doc T013 (git show ccad28e0:apk/<nome> sem substituição LFS); não versionar binários.",
+      "path": "apk/split_UnityDataAssetPack.apk (membro via T001)",
+      "sha256": "66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792"
+    }
+  ],
+  "resource_locks": [
+    "task-output:T022/UNKNOWN/ZIP-123"
+  ],
+  "role": "unknown",
+  "scope": "Exato: as 123 entradas kind=unknown do reports_recon_t013_apk_members_full.json (212009370 bytes). Para cada entrada: abrir/inspecionar por magia/estrutura (não só assinatura externa) e classificar como (i) sem relação com código, com evidência, ou (ii) candidata a código/conteúdo aninhado, com registro unknown próprio. Inclui obrigatoriamente: abrir os diretórios internos dos 2 UnityFS (data.unity3d, datapack.unity3d) e listar seus membros; incluir explicitamente (ajuste do revisor 1, R1-D3) META-INF/com.android.games.engine.build_fingerprint (68 B) e assets/bin/Data/boot.config (205 B, .config), omitidos na composição do trabalhador C; inspecionar os 20 assets/<nome-ofuscado> em base.apk, assets/android-devices.db, resources.resource, sharedassets13.resource, 'unity default resources', RuntimeInitializeOnLoads.json e ScriptingAssemblies.json. Não re-fazer o inventário ZIP externo (já aceito em R5.2).",
+  "title": "Triar as 123 entradas 'unknown' do inventário T013 quanto a código executável",
+  "queue_proposal": {
+    "proposal": "T022 reconciliation",
+    "base_revision": 2389,
+    "revision": 2390,
+    "decision": "APROVAR COM AJUSTES",
+    "reviewer": "REVISOR INDEPENDENTE 1 (reconciliacao T022)",
+    "reviewed_at": 1797821697.250492,
+    "source": "work/worker-c-t013-gaps/child_proposals.json (corrected copy staged at out/recon/tasks/T022/reconciliation/child_proposals.json)",
+    "state": "pending"
+  }
+}

@@ -1,0 +1,147 @@
+{
+ "census_basis": {
+  "index_counts": {
+   "blocked_external": 20,
+   "done": 747,
+   "pending": 165,
+   "ready": 11,
+   "rejected": 1,
+   "total": 944
+  },
+  "index_revision": 2389,
+  "index_sha256": "67933b539a1315326317a9c8ed40cb6db4868e64fa323ce69069a55574a52eb1",
+  "note": "Index revision/counts read back from local copy of _index.json in the reconciliation dir; T022/T013/T008 shard records themselves were read from T022.json / T013.json local copies, not from _index.json (which carries only shard pointers)."
+ },
+ "child_proposals_count": 6,
+ "counts_exact": {
+  "t013_apks_expected": 3,
+  "t013_apks_inventoried": 3,
+  "t013_classified_by_signature": 78,
+  "t013_duplicate_payload_groups": 5,
+  "t013_elf_bytes_total": 95076360,
+  "t013_entry_kinds": {
+   "android_binary_manifest": 3,
+   "android_resource_table": 1,
+   "dex": 1,
+   "elf": 5,
+   "il2cpp_metadata": 1,
+   "png": 65,
+   "unityfs": 2,
+   "unknown": 123
+  },
+  "t013_members_per_apk": {
+   "base.apk": 182,
+   "split_UnityDataAssetPack.apk": 9,
+   "split_config.arm64_v8a.apk": 10
+  },
+  "t013_obfuscated_top_level_assets_base_apk": 20,
+  "t013_obfuscated_top_level_assets_bytes": 4766739,
+  "t013_unityfs_bytes_total": 1349553288,
+  "t013_unknown": 123,
+  "t013_unknown_bytes_total": 212009370,
+  "t013_zip_entries_expected": 201,
+  "t013_zip_entries_inventoried": 201,
+  "t022_all_images_null_pointers": 10336,
+  "t022_assembly_csharp_methods": 36421,
+  "t022_assembly_csharp_nonzero_pointers": 35831,
+  "t022_assembly_csharp_null_pointers": 590,
+  "t022_assembly_csharp_unique_nonzero_starts": 35831,
+  "t022_children_done": 1,
+  "t022_children_pending": 1,
+  "t022_children_total": 2,
+  "t022_metadata_images": 96,
+  "t022_metadata_methods_total": 120743,
+  "t022_pilot_methods_reviewed": 5,
+  "t022_pilot_target_methods_in_bootstrap": 55,
+  "t022_rx_load_file_bytes_libil2cpp": 40374292,
+  "t022_rx_loads": 2,
+  "t022_rx_total_bytes_libil2cpp": 40378388,
+  "t022_unknown_children_existing": 0
+ },
+ "depends_on_t013_t008_reconciliation": [
+  "O filho T022/UNKNOWN/ZIP-123 (triagem dos 123 unknown) é, na prática, o fechamento do aceite do próprio T013 ('todos os bytes/ocorrências do escopo físico classificados ou pendência explícita'); sem ele, o T013 segue pending e o T022 herda 212009370 bytes não classificados + 1349553288 bytes de UnityFS não abertos.",
+  "Os filhos T022/METHODS-JSONL e T022/UNKNOWN/NULLPTR-ALL dependem de metadata_methods.jsonl / assembly_csharp_methods.jsonl estarem no repo (ou de cópia verificada fornecida pelo coordenador): hoje estão só locais e este trabalhador não pode atestar o SHA completo deles (só os prefixos da base).",
+  "O aceite final do T021 depende de T013/T008 reconciliados de fato; o do T023 depende de T021/T022; o do T024 depende de T023 — cadeia reafirmada, sem mudança.",
+  "T008: escopo desconhecido neste material; se o T008 cobrir o universo de código Java/Kotlin (classes.dex) ou a execução Unity/Android, os filhos T022/UNKNOWN/NATIVE-NONMETA e T022/UNKNOWN/ZIP-123 podem colidir ou duplicar escopo — verificar o shard T008 antes de atribuir."
+ ],
+ "not_verified": [
+  "Conteúdo de metadata_methods.jsonl (120743 linhas) e assembly_csharp_methods.jsonl (36421 linhas): locais, fora do repo, fora do diretório de reconciliação; não lidos nem re-hashed por este trabalhador.",
+  "Conteúdo/escopo do T008 (dependência do T013): _index.json traz só o shard pointer (reports/recon/tasks/T008.json); o arquivo do shard não está no diretório de reconciliação.",
+  "Conteúdo interno dos 2 UnityFS e dos 20 assets ofuscados: não abertos por ninguém até aqui (inventário é static_outer_zip_only).",
+  "Estado do repo no GitHub além da base verificada entregue pelo coordenador (main rev 2389, PR #246): nenhuma chamada ao GitHub foi feita por este trabalhador.",
+  "methods.jsonl: ausência no repo reafirmada a partir da base verificada do coordenador (404 em todos os caminhos testados); este trabalhador não refez o teste de 404 (sem acesso ao repo e sem necessidade — a base já o estabelece)."
+ ],
+ "parent_id": "T022",
+ "produced_at": "2026-12-21T02:15:00-03:00",
+ "schema_version": 1,
+ "task": "T022 reconciliation — R5 (T013 x T022 cross-check) + R6 (parent T022 acceptance gaps)",
+ "verdicts": [
+  {
+   "evidence": "libil2cpp.so: split_config.arm64_v8a.apk, índice ZIP 2, 74680624 bytes, sha256 b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728, crc32 a8245777 — idêntico ao registrado no T022/PILOT_INDEX e no il2cpp_bootstrap.json. global-metadata.dat: base.apk, índice ZIP 36, 16072324 bytes, sha256 1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6, crc32 6beb8e2d — idêntico ao registrado. Ambos confirmados também contra os selected_members do baseline T001.",
+   "item": "R5.1",
+   "title": "Insumos do T022 ancorados no inventário físico T013 (PR #246)",
+   "verdict": "accept"
+  },
+  {
+   "evidence": "expected_apks 3, inventoried_apks 3, expected_zip_entries 201, inventoried_zip_entries 201; status 'inventoried' nos 3; membros 182 + 10 + 9 = 201. expected_sha256/bytes de cada APK conferem com o baseline T001: base.apk c7edf76ff14254ecab9dc4162962f5d49d8e13be6e2e74e38f7d992f8c77ca07 / 28991662; split_config.arm64_v8a.apk 5c304f889fe02d6544071d5504a275be66c4235ff839b53022a746651cdc71d5 / 28984016; split_UnityDataAssetPack.apk 66fd0e2732064ddfeaf2d4f596b8f25d81376a703e7b5878c2d9585c5e3ec792 / 1537516203. baseline_sha256 do inventário (4d38fac01457cca71127a285223c09dde8c169ecc649976c3097967c4d77e51b) é o SHA-256 do próprio arquivo reports_recon_baseline.json, conferido por re-hash local.",
+   "item": "R5.2",
+   "title": "Os 3 APKs da baseline estão todos inventariados",
+   "verdict": "accept"
+  },
+  {
+   "evidence": "entry_kinds: elf 5, il2cpp_metadata 1. Os 5 ELFs, todos em split_config.arm64_v8a.apk lib/arm64-v8a/: lib_burst_generated.so idx 1, 444528 B, sha 7429c5c8a1812ae392f4dbc2d971c1d044771646dbec334ff437272437f04e6a; libil2cpp.so idx 2 (ver R5.1); libmain.so idx 3, 6728 B, sha 08908f5de738150bde1103ad7045549480be4a4cc0a06ea31a400fe6306fe6d3; libpairipcore.so idx 4, 608896 B, sha fdd1d4e1a34392b95cd65ed11629002fcc7fabd0f8c0b0ec9757e7b340b487c6; libunity.so idx 5, 19335584 B, sha 747a0c0a5e7342b04b27a56dbf1eae5395da24bff785dcabdfac15a8a9971ecc. Todos os 5 SHAs conferem com os selected_members do baseline T001. Total ELF: 95076360 bytes. il2cpp_metadata: 1 ocorrência, o global-metadata.dat (ver R5.1).",
+   "item": "R5.3",
+   "title": "5 ELFs e 1 il2cpp_metadata batem com o esperado (T001)",
+   "verdict": "accept"
+  },
+  {
+   "evidence": "Nenhum .so, metadata ou bundle com código entre os 123 por NOME/caminho: 0 entradas .so fora dos 5 ELFs já classificados; 0 outros arquivos de metadata; 0 arquivos .dll. Grupos de duplicate_payloads (5): 4 grupos são arquivos META-INF/*.version de 6 bytes e stamp-cert-sha256 de 32 bytes; 1 grupo são 2 XMLs de ícone idênticos (448 B). Nenhum grupo envolve código. RESÍDUO: a classificação é só por assinatura de formato no ZIP externo (evidence: static_outer_zip_only); 20 membros assets/<nome-ofuscado> em base.apk (idx 22-34 e 47-53, 127584-412588 B cada, soma 4766739 B) + assets/android-devices.db (idx 35, 1400832 B) + assets/bin/Data/resources.resource e sharedassets13.resource no datapack + os diretórios internos dos 2 UnityFS NÃO foram abertos; portanto ausência de código nesses blobs NÃO está provada, só não-indicada por nome/assinatura. Ver notas.md §4.",
+   "item": "R5.4",
+   "title": "Os 123 'unknown' incluem arquivo relevante para o T022?",
+   "verdict": "accept-partial"
+  },
+  {
+   "evidence": "Datapack = split_UnityDataAssetPack.apk idx 2, assets/bin/Data/datapack.unity3d, 1333310829 bytes, sha256 8da06aab5a6a227081ac0e906b7d28ce434184b6215c1ecee6ee43b3c63a3dfb, kind unityfs. Identidade provada pelo inventário; diretório interno NÃO aberto (doc T013: 'não abre seu diretório interno'; 'dados aninhados (inclusive diretórios UnityFS)' fora do recorte). Nenhuma relação com código executável provada nem refutada. O outro UnityFS, data.unity3d (base.apk idx 44, 16242459 B, sha da96c7f34a3c3974d88954716bb2c33dc576eb26f36c96b63cb427051d586a1a), está na mesma situação. Total UnityFS: 1349553288 bytes não-inspecionados internamente.",
+   "item": "R5.5",
+   "title": "Datapack identificado na #246 tem relação com código executável?",
+   "verdict": "pending"
+  },
+  {
+   "evidence": "O join usado (bootstrap + pilot review) NÃO usa .dynsym como universo: usa tabela MethodDef do metadata (120743 métodos) + ponteiros do CodeGenModule via relocações RELATIVE (477256) + LOAD executável. .dynsym existe no ELF (59160 bytes, file_offset 74580160) mas não há evidência de que delimite o universo. RESÍDUO BLOQUEADOR DE ESCOPO: o input_and_steps do pai exige 'funções nativas sem metadata' e o próprio bootstrap registra como limitação 'native functions outside metadata remain unindexed'. Além do libil2cpp.so, há 4 ELFs com código nativo fora do universo atual (lib_burst_generated.so 444528 B — código Burst compilado a partir de C#, libunity.so 19335584 B, libpairipcore.so 608896 B, libmain.so 6728 B) e o classes.dex (1996756 B) é um universo de código Java/Kotlin separado, não endereçado pelo T022.",
+   "item": "R6.a",
+   "title": "Acceptance (a): universo limitado ao .dynsym?",
+   "verdict": "accept-partial"
+  },
+  {
+   "evidence": "No escopo conferido (Assembly-CSharp): unique_nonzero_method_starts 35831 == nonzero_executable_method_pointers 35831, de 36421 métodos — nenhum start duplicado entre os ponteiros verificados, logo nenhuma inflação por alias demonstrada NESSE escopo. MAS: (1) methods.jsonl não existe (ver R6.d), então nenhuma métrica foi sequer computada — não há o que auditar; (2) body_extent é UNKNOWN para todos os métodos mapeados (bootstrap: 'No complete method body size is asserted; next pointer is not a reliable function bound'); (3) métodos genéricos/compartilhados e ponteiros nulos 'remain unknown' (590 nulos só em Assembly-CSharp; 10336 nulos em 120743 métodos no total); (4) as outras 95 imagens não tiveram starts deduplicados — só um índice estrutural leve. A regra de aceite não pode ser aceita até existir o artefato com dedupe por VA + lista de aliases.",
+   "item": "R6.b",
+   "title": "Acceptance (b): aliases e corpos compartilhados não inflam métricas",
+   "verdict": "pending"
+  },
+  {
+   "evidence": "Zero filhos unknown existem: T022.unknown_ids [] e só há 1 filho (PILOT_INDEX, done, escopo estrito de 5 métodos). Regiões não explicadas JÁ DOCUMENTADAS e sem filho: 590 ponteiros nulos em Assembly-CSharp; 10336 ponteiros nulos em 120743 métodos; body extents desconhecidos nos 35831 métodos mapeados; funções nativas fora do metadata não indexadas; 123 entradas ZIP unknown (212009370 bytes); 2 UnityFS com diretório interno não aberto (1349553288 bytes); 4 ELFs além do libil2cpp.so não examinados. O acceptance exige a geração; nada foi gerado.",
+   "item": "R6.c",
+   "title": "Acceptance (c): regiões não explicadas geram filhos unknown",
+   "verdict": "pending"
+  },
+  {
+   "evidence": "Saída declarada do pai (outputs: 'methods.jsonl e classificação de intervalos executáveis'): 404 no repo em todos os caminhos testados (base verificada do coordenador). Existem só arquivos locais, fora do repo: metadata_methods.jsonl (120743 linhas) e assembly_csharp_methods.jsonl (36421 linhas) — este trabalhador NÃO os leu nem verificou (não estão no diretório de reconciliação e o clone local em ~/workspace/avtrwolrdcraft é intocável por restrição da tarefa). O filho PILOT_INDEX/done cobre só 5 métodos e declara explicitamente 'No method size, semantics or whole-parent completion inferred' e 'parent_completion_claimed: false'.",
+   "item": "R6.d",
+   "title": "Acceptance/output (d): methods.jsonl existe?",
+   "verdict": "pending"
+  },
+  {
+   "evidence": "Não existe artefato de classificação. O que existe: o ELF tem 2 segmentos R-X, total 40378388 bytes em arquivo (correção do revisor 1, D2): LOAD idx2 file_size 40374292 (.text 3392676 + seção 'il2cpp' 36972432 + .plt 9184) + LOAD idx6 (DT_INIT) file_size 4096 (file_offset 0x471c000, VA 0x4730000, 70 bytes não-zero, nenhuma seção cobrindo o intervalo) e 35831 starts de método mapeados, sem extensão de corpo e sem partição coberto/não-explicado. Nenhum intervalo foi classificado como thunk/wrapper/método sem corpo/função nativa sem metadata. Os 5 métodos piloto têm VA/file_offset/first-16-bytes conferidos, mas 'whole_body_extents_proven: false' (review_navigation_wave2.json).",
+   "item": "R6.e",
+   "title": "Acceptance/output (e): classificação de intervalos executáveis existe?",
+   "verdict": "pending"
+  },
+  {
+   "evidence": "1 filho done de escopo estrito (PILOT_INDEX, 5 métodos, accept_narrow_child), pai pending, outputs declarados ausentes do repo (R6.d, R6.e), acceptance (c) sem nenhum filho unknown gerado, acceptance (b) sem artefato para auditar. Nada aqui certifica o pai como done; a reconciliação ancora os insumos (R5.1-R5.3 accept) mas não fecha os gaps. Filhos bounded propostos em child_proposals.json (6 itens).",
+   "item": "T022-PARENT",
+   "title": "Pai T022 — veredito global proposto",
+   "verdict": "pending"
+  }
+ ],
+ "worker": "worker-c"
+}
