@@ -1,0 +1,69 @@
+{
+ "checks": [
+  {
+   "check": "String.cs:23-24 declaram _stringLength 0x10 e _firstChar 0x14",
+   "detail": [
+    "private int _stringLength; //Field offset: 0x10",
+    "private char _firstChar; //Field offset: 0x14"
+   ],
+   "result": "PASS"
+  },
+  {
+   "check": "instruções citadas lidas nos bytes",
+   "detail": {
+    "0x31db020": "ldrsw x8, [x0, #0x10]",
+    "0x31db044": "ldrh w0, [x8, #0x14]",
+    "0x31dffe0": "ldr w8, [x0, #0x10]",
+    "0x31e68b0": "ldr w0, [x0, #0x10]"
+   },
+   "result": "PASS"
+  }
+ ],
+ "evidence_refs": [
+  {
+   "path": "out/recon/tasks/T023/STRINGS/layout/evidence.json",
+   "sha256": "055375cd57e0b74a611b3dc990c017c2cfccae2aa964450f69d926bcb9db78a8"
+  },
+  {
+   "path": "out/recon/tasks/T023/STRINGS/layout/notes.md",
+   "sha256": "7784cc665799996776e87cac9dd6a31ab886eefe8ac88adfb735714d43b8e965"
+  },
+  {
+   "path": "out/recon/tasks/T023/STRINGS/layout/result.json",
+   "sha256": "59d9fdc2cac7c526f07a24e0b0e9cebf59a7b5aeb44d3166a0cf497461c78f0e"
+  },
+  {
+   "path": "out/recon/tasks/T023/STRINGS/layout/review.json",
+   "sha256": "99c0af3928ec3c8a536610f4f81943718c973584d3a51457b4ca67b4ea00d015"
+  },
+  {
+   "path": "out/recon/tasks/T023/STRINGS/layout/review.md",
+   "sha256": "9c5575b16f94298cb5a36e02979da76929778e3c5647b3e4e24cf91befa3a1c9"
+  }
+ ],
+ "game_executed": false,
+ "inputs": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  {
+   "path": "out/recon/il2cpp/assembly_csharp_methods.jsonl",
+   "sha256": "30dbb43d44e8e984d1382c3afd6511c8ff09ecca99b1f78ec88896ad59da13d8"
+  },
+  {
+   "path": "out/recon/method-extents.jsonl",
+   "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717"
+  },
+  {
+   "path": "out/recon/t026-inventory/events.jsonl",
+   "sha256": "488d1b84b40169fc166a753e2021e5baac78350ce01a9b089f565424b2fafd04"
+  }
+ ],
+ "notes": [
+  "Depende de T023/FIELD_OFFSETS/dictionary, que não foi aceito nesta revisão; o contrato de String foi conferido direto no .cs e nos bytes, sem usar o dicionário."
+ ],
+ "reviewer": "hash-review-187 (re-revisão independente, #187)",
+ "task": "T023/STRINGS/layout",
+ "verdict": "accept"
+}
