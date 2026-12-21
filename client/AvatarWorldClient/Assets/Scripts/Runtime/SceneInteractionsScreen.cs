@@ -9,8 +9,8 @@ namespace AvatarWorld.Runtime
     /// <summary>Scene-specific catalog with isolated animation previews; no item interaction is implied.</summary>
     public sealed class SceneInteractionsScreen : MonoBehaviour
     {
-        const int PageSize = 7;
-        readonly List<(string label, string clip)> _rows = new List<(string, string)>();
+        // Uma página por handler, com até CAMenuPages.MaxItemsPerPage variantes (#219, etapa 2).
+        readonly List<List<(string label, string clip)>> _pages = new List<List<(string, string)>>();
         readonly List<GameObject> _displayed = new List<GameObject>();
         RectTransform _panel;
         Font _font;
@@ -32,19 +32,13 @@ namespace AvatarWorld.Runtime
             _canPreview = canPreview;
             _tryPreview = tryPreview;
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            if (interactions != null)
+            foreach (var page in CAMenuPages.Build(interactions, CAMenuPages.MaxItemsPerPage(avatarSpineType)))
             {
-                foreach (var (info, handler) in interactions)
-                {
-                    if (handler?.configs == null) continue;
-                    for (int i = 0; i < handler.configs.Length; i++)
-                    {
-                        var config = handler.configs[i];
-                        if (config == null || string.IsNullOrEmpty(config.name)) continue;
-                        _rows.Add(($"{handler.folderName} / {config.name} ({info.Count}×)",
-                            SceneCAPreview.ClipFor(info, handler, i, avatarSpineType)));
-                    }
-                }
+                var rows = new List<(string, string)>();
+                foreach (int i in page.ConfigIndices)
+                    rows.Add(($"{page.Handler.folderName} / {page.Handler.configs[i].name} ({page.Source.Count}×)",
+                        SceneCAPreview.ClipFor(page.Source, page.Handler, i, avatarSpineType)));
+                _pages.Add(rows);
             }
 
             var canvasGo = new GameObject("SceneInteractionsCanvas", typeof(RectTransform), typeof(Canvas),
@@ -72,7 +66,7 @@ namespace AvatarWorld.Runtime
             RenderPage();
         }
 
-        int PageCount => Math.Max(1, (_rows.Count + PageSize - 1) / PageSize);
+        int PageCount => Math.Max(1, _pages.Count);
 
         void Move(int direction)
         {
@@ -89,15 +83,15 @@ namespace AvatarWorld.Runtime
                 else DestroyImmediate(row);
             }
             _displayed.Clear();
-            if (_rows.Count == 0)
+            if (_pages.Count == 0)
                 _status.text = _otherAvatarCount > 0
                     ? $"Nenhuma interação para este avatar ({_otherAvatarCount} de outro tipo)."
                     : "Nenhuma interação resolvida nesta cena.";
-            int start = _page * PageSize;
-            for (int i = start; i < Math.Min(start + PageSize, _rows.Count); i++)
+            var rows = _pages.Count == 0 ? new List<(string label, string clip)>() : _pages[_page];
+            for (int i = 0; i < rows.Count; i++)
             {
-                var row = _rows[i];
-                int top = 236 - (i - start) * 70;
+                var row = rows[i];
+                int top = 236 - i * 70;
                 _displayed.Add(Label(row.label, 26, -508, top - 61, 296, top).gameObject);
                 string clip = row.clip;
                 bool ready = clip != null && _canPreview?.Invoke(clip) == true;
