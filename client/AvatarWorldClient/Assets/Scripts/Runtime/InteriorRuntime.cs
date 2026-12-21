@@ -134,7 +134,8 @@ namespace AvatarWorld.Runtime
             var go = new GameObject("SceneInteractions");
             go.transform.SetParent(transform, false);
             _interactions = go.AddComponent<SceneInteractionsScreen>();
-            _interactions.Begin(resolved, () => _interactions = null, CanPreview, TryPreview);
+            int spineType = _avatar != null ? CAEligibilityRules.SpineTypeOf(_avatar.Kind) : -1;
+            _interactions.Begin(resolved, () => _interactions = null, CanPreview, TryPreview, spineType);
         }
 
         bool CanPreview(string clip) => _avatar != null && _avatar.Kind == AvatarKind.Adult &&

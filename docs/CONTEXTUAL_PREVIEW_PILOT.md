@@ -58,3 +58,24 @@ números reais o que este piloto deliberadamente não cobre:
 
 Isso não implementa nenhuma das quatro coisas; só documenta a escala real do
 que falta, pra priorizar antes de expandir o piloto além de cabin.
+
+## Elegibilidade por tipo de avatar (#219, etapa 1)
+
+`CAEligibilityRules` (`Core/Avatar/CAEligibility.cs`) decide se uma interação
+contextual da cena é oferecida ao avatar atual. Ela só é oferecida quando o
+`spineType` do handler é o do avatar (adulto 1, criança 13, bebê 2) e esse
+tipo tem esqueleto extraído. Handlers dos tipos 0, 5, 8, 11, 15 e 16 nunca são
+oferecidos, sem palpite. O menu de interações passa a listar só as elegíveis
+e, quando nenhuma é, informa quantas são de outro tipo de avatar.
+
+Nos 58 interiores exportados há 136 entradas de handler: 127 do adulto, 7 da
+criança, 1 do gato e 1 do cachorro. Com o adulto, as 9 restantes (em
+`ballet`, `countryclubstreet_l187`, `hospital_t1s4`, `jellybean_street` e
+`yoga_build_t1s3`) saem da lista em vez de aparecer como indisponíveis.
+
+A prévia continua só no adulto e com as mesmas restrições. Isso não implementa
+variantes, transições nem objeto preso ao osso (etapas 2 a 4 da #219).
+Testes: `CAEligibilityTests` (6) e `SceneCAPreviewTests` (3) passam no harness
+.NET fora do Unity. Falta o aceite em Unity/Android: abrir Interações com
+adulto e criança num interior misto (por exemplo `hospital_t1s4`) e conferir
+a lista e a mensagem.

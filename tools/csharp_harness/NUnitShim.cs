@@ -14,6 +14,7 @@ namespace NUnit.Framework
         static void Fail(string message) { throw new AssertionException(message); }
         public static void IsTrue(bool condition) { if (!condition) Fail("expected true"); }
         public static void IsFalse(bool condition) { if (condition) Fail("expected false"); }
+        public static void IsNull(object value) { if (value != null) Fail($"expected null but was {value}"); }
         public static void AreEqual(float expected, float actual) { if (expected != actual) Fail($"expected {expected} but was {actual}"); }
         public static void AreEqual(float expected, float actual, float delta)
         { if (Math.Abs(expected - actual) > delta) Fail($"expected {expected} +/- {delta} but was {actual}"); }
