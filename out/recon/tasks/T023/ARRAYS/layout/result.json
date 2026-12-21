@@ -1,0 +1,126 @@
+{
+ "acceptance": {
+  "fixedarray3": "9 fields in .cs (3 Item fields + 6 nested-enumerator fields), all 0x0 placeholders, recorded as unknown, not asserted",
+  "metadata_validation": "attempted with local .dat (not unknown): System.Array 0 fields; FixedArray3`1 3 fields Item0/1/2 tokens 0x0400057a-0x0400057c",
+  "recon_static_array_scope": "reads content of initialized static arrays only (fieldDefaultValues blob via .cctor GOT slot); not layout validation; tool NOT executed (needs assembly_csharp_methods.jsonl, absent from repo D7 and from local inputs)",
+  "szarray_contract": "header + length + element stride, assembly-corroborated where stated"
+ },
+ "base": {
+  "index_revision": 2379,
+  "t023_counts": "744/11/168/20/1, total 944",
+  "t023_fragment_sha256": "e7f0bd4b899e5557b90f3a9d3d696f9a3a9401a8b2337c98d23426abb7885683"
+ },
+ "child": "T023/ARRAYS/layout",
+ "counts": {
+  "array_cs_fields_with_offset": "RawData nested class: Bounds 0x10, Count 0x18, Data 0x20 (Cpp2IL mirror, 3 fields)",
+  "assembly_length_loads_in_000032a8": 2,
+  "assembly_sites_measured": {
+   "data_start_plus_0x20": 1,
+   "element_stride_8_reference_type": 1,
+   "length_plus_0x18": 2
+  },
+  "fixedarray3_fields_metadata": 3,
+  "fixedarray3_fields_with_real_offset": 0,
+  "system_array_fields_metadata": 0
+ },
+ "cross_check_group_a_dictionary": "DONE 2026-12-20 (dictionary ready 18:39) \u2014 see cross_check_dictionary_group_a.",
+ "evidence": "STATIC",
+ "evidence_detail": {
+  "000032a8_disassembly_capstone": {
+   "bounds_check": "b.hs 0x1e64b88 (bl 0x1b88988 IOORE) after cmp w21,w8; length re-read at 0x1e64b64 each iteration",
+   "data_access": "add x8, x20, w21, sxtw #3 (index scaled x8 = reference stride 8); ldr x19, [x8, #0x20] at 0x1e64b20",
+   "field_load": "ldr x20, [x19, #0x30] (_points Transform[], matches contract 000032a8)",
+   "length_access": "ldr w8, [x20, #0x18] at 0x1e64afc and 0x1e64b64 (32-bit load)",
+   "null_checks": "cbz x20 -> bl 0x1b88980 (NRE) at 0x1e64b84"
+  },
+  "array_cs_rawdata": {
+   "bytes": 15717,
+   "path": "out/cpp2il/DiffableCs/mscorlib/System/Array.cs",
+   "sha256_first16": "ebd921b385886be6"
+  },
+  "fixedarray3_cs": {
+   "bytes": 2122,
+   "fields": [
+    "Item0 0x0",
+    "Item1 0x0",
+    "Item2 0x0"
+   ],
+   "path": "out/cpp2il/DiffableCs/Assembly-CSharp/Poly2Tri/Utility/FixedArray3`1.cs",
+   "sha256_first16": "ab3a18c7b510425c"
+  },
+  "metadata_validation": {
+   "array_fields": [],
+   "array_type_index": 6631,
+   "delegate_note": "fieldStart=row[8], fieldCount=row[18] (H[2]) of the 88-byte TypeDefinition record; verified by exact name/token match on Delegate (13 fields), MulticastDelegate (1), String (7), FixedArray3 (3)",
+   "fixedarray3_fields": [
+    [
+     "Item0",
+     "0x400057a"
+    ],
+    [
+     "Item1",
+     "0x400057b"
+    ],
+    [
+     "Item2",
+     "0x400057c"
+    ]
+   ],
+   "fixedarray3_type_index": 231,
+   "method": "local global-metadata.dat, SHA verified; field table stride 12, token at +8, high byte 0x04 on 400/400 sampled entries"
+  },
+  "szarray_contract": {
+   "bounds_ptr": "+0x10 (Cpp2IL RawData only; NOT observed in assembly this pass)",
+   "data_start": "+0x20 (RawData + assembly: ldr x19,[x8,#0x20])",
+   "element_stride_reference": "8 bytes (assembly: sxtw #3)",
+   "element_stride_value": "UNKNOWN (no value-type array indexing site measured)",
+   "header_klass_monitor": "+0x00 klass / +0x08 monitor (Il2CppObject anchor; inferred from structure: every Cpp2IL instance field starts at 0x10; not directly measured as loads)",
+   "length": "+0x18, 32-bit (RawData Count + assembly: ldr w8,[x20,#0x18] x2)"
+  }
+ },
+ "game_executed": false,
+ "inputs": {
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+  },
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "lines": 120743,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  }
+ },
+ "method": "Fresh raw downloads (raw.githubusercontent.com, sequential) of Array.cs, FixedArray3`1.cs; metadata field-table read from the local verified .dat (fieldStart/fieldCount re-derived by name/token match, not copied from any tool); full Capstone disassembly of T025/HANDLER/000032a8 extent (0x1e64abc, 208 bytes, file offsets via re-measured exec-segment delta 0x4000); recon_static_array.py read, not executed (its input assembly_csharp_methods.jsonl is absent).",
+ "next_steps": [
+  "Measure a value-type array indexing site (e.g. int[] loop) to fix the value-element stride rule.",
+  "Observe a multi-dimensional array access to confirm the bounds-pointer role at +0x10.",
+  "Cross-check FixedArray3 item offsets against the Group A field-offset dictionary when it lands (residue R-ARR-3).",
+  "Decode the MetadataRegistration.fieldOffsets table in the .so for a definitive per-field offset source (Wave B)."
+ ],
+ "residues": [
+  "R-ARR-1: bounds pointer at +0x10 is Cpp2IL-only (RawData mirror); no assembly site observed dereferencing it.",
+  "R-ARR-2: element stride for value-type elements unmeasured (only reference stride 8, via sxtw #3).",
+  "R-ARR-4: recon_static_array.py not executed (missing input file); its scope is documented from reading the tool only.",
+  "R-ARR-3 DONE (cross-check performed 2026-12-20): dictionary confirms _points/_isNewEveryLoad; FixedArray3 absent from the dictionary (partial coverage) \u2014 unknown stands."
+ ],
+ "unknowns": [
+  "T023/ARRAYS/bounds_ptr_assembly_unobserved",
+  "T023/ARRAYS/value_stride_unmeasured",
+  "T023/ARRAYS/fixedarray3_offsets_unknown (3 fields, all 0x0 placeholders)",
+  "T023/metadata_missing (repo-side; local .dat used instead)",
+  "T023/t022_inventory_incomplete"
+ ],
+ "verdict_proposed": "accept-partial",
+ "cross_check_dictionary_group_a": {
+  "dictionary": "T023/FIELD_OFFSETS/dictionary (Group A, accept-partial)",
+  "dictionary_rows": 10829,
+  "dictionary_files_sha_verified": "2,248/11,413",
+  "dictionary_coverage": "Assembly-CSharp 10,822 rows + mscorlib 7 rows; 9,165 files missing/unverified",
+  "checked_at": "2026-12-20 after dictionary result.json (18:39)",
+  "outcome": "LevelSpawnOnLevelPostInit _points 0x30 real + _isNewEveryLoad 0x38 real in the dictionary \u2014 exactly the offsets the 000032a8 contract cites and that my disassembly reads (ldr x20,[x19,#0x30]; ldrb w8,[x19,#0x38]). Independent .cs confirmation of the array-base load used in the SZARRAY corroboration. FixedArray3 NOT in the dictionary (Poly2Tri files absent \u2014 0 rows); the dictionary's own offset_zero_rule cites FixedArray3<T> Item1/Item2 as the placeholder-unknown example, agreeing with this child's unknown treatment."
+ }
+}

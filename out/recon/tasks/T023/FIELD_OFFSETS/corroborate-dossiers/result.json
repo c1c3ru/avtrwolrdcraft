@@ -1,0 +1,349 @@
+{
+ "artifacts": [
+  "T023__FIELD_OFFSETS__corroborate-dossiers/result.json (this file)",
+  "T023__FIELD_OFFSETS__corroborate-dossiers/notes.md",
+  "T023__FIELD_OFFSETS__corroborate-dossiers/evidence.json (machine-readable: all accesses, claims, metadata rows, GOT resolutions)",
+  "T023__FIELD_OFFSETS__corroborate-dossiers/asm_00008659.txt, asm_00002d72_helper.txt, asm_exec_move.txt, asm_exec_ctor.txt, asm_destroy_level_item.txt (full capstone disassembly of the measured bodies)"
+ ],
+ "base": {
+  "main_head": "80f4ba81c1c6aa46b29861dca661a83d5e09a243",
+  "queue_counts": {
+   "blocked_external": 20,
+   "done": 744,
+   "pending": 168,
+   "ready": 11,
+   "rejected": 1,
+   "total": 944
+  },
+  "queue_revision": 2379,
+  "repo": "c1c3ru/avtrwolrdcraft"
+ },
+ "cases": {
+  "00002d72": {
+   "fields": [
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x1e29a34: ldr x8, [x19, #0x78]; 0x1e29ab8: ldr x0, [x19, #0x78]; x19=this (mov x19, x0 at 0x1e299cc)",
+     "claimed": "0x78",
+     "cpp2il": "0x78",
+     "field": "_containerAreaLevelItems",
+     "metadata_table": "0x78",
+     "type": "Game.Level.LevelDigHoleArea"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x1e29a60: ldr x0, [x19, #0x68]; x19=this",
+     "claimed": "0x68",
+     "cpp2il": "0x68",
+     "field": "_containerArea",
+     "metadata_table": "0x68",
+     "type": "Game.Level.LevelDigHoleArea"
+    },
+    {
+     "assembly": "NOT corroborated in this body",
+     "assembly_evidence": "The only 0x70 immediate in the helper is 0x1e29b14: ldr x2, [x8, #0x70], in the bounds-check-failure path; x8 there is a runtime structure reached via [x9, #0x20] then [x8, #0xc0] (x9 = *class-info from GOT 0x41bb1e0), NOT this. No load of [this, #0x70] exists in the 596-byte helper.",
+     "claimed": "0x70",
+     "cpp2il": "0x70",
+     "field": "_spawner",
+     "metadata_table": "0x70",
+     "type": "Game.Level.LevelDigHoleArea"
+    },
+    {
+     "assembly": "NOT corroborated in this body",
+     "assembly_evidence": "No ldr/str with immediate 0x98 anywhere in the 596-byte helper. The field may be accessed in other methods of the type; not measured here.",
+     "claimed": "0x98",
+     "cpp2il": "0x98",
+     "field": "_index",
+     "metadata_table": "0x98",
+     "type": "Game.Level.LevelDigHoleArea"
+    }
+   ],
+   "file_offset": "0x1e25da8",
+   "file_offset_elf_match": true,
+   "helper_bytes": 596,
+   "helper_insns_disassembled": 149,
+   "helper_vaddr": "0x1e299b4",
+   "method": "Game.Level.LevelDigHoleArea.OnBeforeSceneLoadStage1 (4-byte tail branch) + helper DetachContainerAreaChildrenIfNeeded",
+   "note": "Prior contract already flagged this case Cpp2IL-only ('raw metadata field-offset corroboration remains outstanding'). Metadata table now supplies that corroboration for all 4 fields; assembly corroborates 2 of 4 in the cited helper body.",
+   "thunk_insns": 1,
+   "vaddr": "0x1e29da8",
+   "verdict": "accept-partial"
+  },
+  "000032a8": {
+   "callee_bytes": 1512,
+   "callee_insns_disassembled": 378,
+   "callee_vaddr": "0x232b9ac",
+   "doc_fields_remeasured_in_callee": [
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x232bc4c: ldr x0, [x8, #0x20] — the exact form cited in RECON_FIELD_OFFSETS_2026-11-23.md (after TryGetComponent, object from [sp, #0x10]). Other +0x20 loads in the callee (0x232bc84, 0x232bcb4, 0x232bcbc, 0x232be00, 0x232be84) are unattributed and NOT counted; 0x232ba30 is a GOT slot offset, not a field load.",
+     "claimed": "0x20",
+     "field": "sceneGuid",
+     "metadata_table": "0x20",
+     "type": "PWC.PersistentData.PDSceneObject"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x232bde0: ldr x9, [x8, #8]; 0x232be6c: ldr x9, [x8, #8]; x8=InventoryManager statics ([class, #0xb8]; class from GOT slot 0x41ad7b8, token-decoded to PWC.Inventory.InventoryManager)",
+     "claimed": "0x8",
+     "field": "<Instance>k__BackingField",
+     "metadata_table": "0x8",
+     "type": "PWC.Inventory.InventoryManager (static)"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x232bdf8: ldr x0, [x9, #0x38]; 0x232be7c: ldr x0, [x9, #0x38]; x9=InventoryManager.Instance (the +8 static just loaded). This is the doc's corrected chain (Instance +8, then ItemsTracker +0x38), not a bare static +0xb8.",
+     "claimed": "0x38",
+     "field": "<ItemsTracker>k__BackingField",
+     "metadata_table": "0x38",
+     "type": "PWC.Inventory.InventoryManager"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x232bb8c: ldr x8, [x8, #8]; x8=LevelUtils statics ([class, #0xb8]; class from GOT slot 0x41da0b8, token-decoded to PWC.Level.LevelUtils). The loaded value is null-checked and invoked as Action<LevelItem> at 0x232bba0-0x232bbb0 (delegate invoke idiom: methodPtr [x26, #0x18], blr), with fallback to the previous handler in x26 — exactly the documented hook behaviour.",
+     "claimed": "0x8",
+     "field": "OnBeforeDestroyLevelItemAction",
+     "metadata_table": "0x8",
+     "type": "PWC.Level.LevelUtils (static)"
+    },
+    {
+     "assembly": "NOT corroborated in this body (by design)",
+     "assembly_evidence": "The only +0x10 immediates in the callee are stack spills (ldr x8, [sp, #0x10]) — not field loads. The doc itself records '(nao usado aqui)'. No field access to _itemsState exists in DestroyLevelItem.",
+     "claimed": "0x10",
+     "field": "_itemsState",
+     "metadata_table": "0x10",
+     "type": "PWC.Inventory.ItemsTracker.InventoryItemsTracker"
+    }
+   ],
+   "dual_corroboration_holds": true,
+   "extent_bytes": 208,
+   "fields_in_own_body": [
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x1e64af4: ldr x20, [x19, #0x30]; x19=this (mov x19, x0 at 0x1e64ad0)",
+     "claimed": "0x30",
+     "cpp2il": "0x30",
+     "field": "_points",
+     "metadata_table": "0x30",
+     "type": "Game.Level.LevelSpawnOnLevelPostInit"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x1e64aec: ldrb w8, [x19, #0x38]; x19=this",
+     "claimed": "0x38",
+     "cpp2il": "0x38",
+     "field": "_isNewEveryLoad",
+     "metadata_table": "0x38",
+     "type": "Game.Level.LevelSpawnOnLevelPostInit"
+    }
+   ],
+   "file_offset": "0x1e60abc",
+   "file_offset_elf_match": true,
+   "insns_disassembled": 52,
+   "method": "Game.Level.LevelSpawnOnLevelPostInit.DestroyCurrentItems (+ callee PWC.Level.LevelUtils.DestroyLevelItem)",
+   "vaddr": "0x1e64abc",
+   "verdict": "accept"
+  },
+  "00008659": {
+   "anchors_observed": [
+    "class+0xb8 static_fields loads at 0x233d3d8, 0x233d414, 0x233d438, 0x233d46c, 0x233d490, 0x233d4c0",
+    "class-init helper 0x1b886e8 called with both class slots",
+    "write-barrier tail branch 0x1b88694 at 0x233d4d8"
+   ],
+   "extent_bytes": 380,
+   "fields": [
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x233d390: ldr w8, [x19, #0x48]; x19=this (mov x19, x0 at 0x233d374)",
+     "claimed": "0x48",
+     "cpp2il": "0x48",
+     "field": "_directionType",
+     "metadata_table": "0x48",
+     "type": "PWC.Level.LevelMakerSwitcher"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x233d470: ldr x20, [x8] (imm 0); x8=WorldMakerDataManager statics block ([class, #0xb8] at 0x233d46c; class from GOT slot 0x41c8f18, token-decoded to WorldMakerDataManager)",
+     "claimed": "0x0",
+     "cpp2il": "0x0",
+     "field": "<CurrentMakerHouseID>k__BackingField",
+     "metadata_table": "0x0",
+     "type": "PWC.WorldMakerData.WorldMakerDataManager (static)"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x233d3dc: ldr w9, [x8, #0x10]; 0x233d418: ldr w9, [x8, #0x10]; 0x233d43c: str w20, [x8, #0x10]; 0x233d494: ldr w1, [x8, #0x10]; x8=statics block as above",
+     "claimed": "0x10",
+     "cpp2il": "0x10",
+     "field": "<CurrentMakerLevelID>k__BackingField",
+     "metadata_table": "0x10",
+     "type": "PWC.WorldMakerData.WorldMakerDataManager (static)"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "0x233d4cc: str x19, [x0, #0x18]! (pre-indexed store of the suffix); x0=GameSceneManager statics ([class, #0xb8] at 0x233d4c0; class from GOT slot 0x41b4e60); followed by tail branch to write-barrier helper 0x1b88694 at 0x233d4d8",
+     "claimed": "0x18",
+     "cpp2il": "0x18",
+     "field": "CurrentSceneSuffix",
+     "metadata_table": "0x18",
+     "type": "PWC.GameSceneManager (static)"
+    }
+   ],
+   "file_offset": "0x2339360",
+   "file_offset_elf_match": true,
+   "got_slots": [
+    {
+     "claimed_class": "PWC.GameSceneManager",
+     "loads_in_body": [
+      "0x233d380",
+      "0x233d474"
+     ],
+     "slot": "0x41b4e60",
+     "token_decode": "usage falls in the non-token block (0x42E55F8..0x42F1DA0); class identity by token NOT re-established in this pass — see unknowns. Cross-reference to T025/HANDLER/0000849c stands as cited."
+    },
+    {
+     "claimed_class": "PWC.WorldMakerData.WorldMakerDataManager",
+     "loads_in_body": [
+      "0x233d398",
+      "0x233d3bc",
+      "0x233d3f8",
+      "0x233d450"
+     ],
+     "slot": "0x41c8f18",
+     "token_decode": "token tag 1, index 33326 -> PWC.WorldMakerData.WorldMakerDataManager"
+    }
+   ],
+   "insns_disassembled": 95,
+   "last_insn_matches_contract": true,
+   "method": "PWC.Level.LevelMakerSwitcher.OnBeforeSceneLoadStage3",
+   "vaddr": "0x233d360",
+   "verdict": "accept"
+  },
+  "execute-next-frame": {
+   "factory_ctor_move": "Factory 0x1cb83f8 (29 insns): allocates via 0x1b88970 with class from GOT slot 0x41b0220 (token-decoded to <ExecuteNextFrameCoroutine>d__38), calls ctor 0x1cbed28, stores action at +0x20 with write barrier. MoveNext 0x1cbed54 (27 insns, 0x6c bytes). Dispose 0x1cbed50 is a single RET (1 insn) — confirms the result.json claim that Dispose is a no-op.",
+   "fields": [
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "MoveNext 0x1cbed58: ldr w8, [x0, #0x10] (x0=this); 0x1cbed98: str w9, [x19, #0x10] (x19=this); ctor 0x1cbed40: str w19, [x20, #0x10] (x20=this). Stack spills [sp, #0x10] in the same bodies are NOT counted.",
+     "claimed": "0x10",
+     "cpp2il": "Utils.cs line 338: 0x10",
+     "field": "<>1__state",
+     "field_index": 3092,
+     "metadata_offset_address": "0xb59b5c",
+     "metadata_table": "0x10",
+     "offset_address_verified": true,
+     "token": "0x4000c15"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "MoveNext 0x1cbed6c: str xzr, [x19, #0x18]! (pre-indexed clear of current; x19=this, then reused as this+0x18 for the state stores via stur [x19, #-8]); 0x1cbeda0: ldr x9, [x8, #0x18] is a DELEGATE field load (x8=action), not <>2__current — not counted.",
+     "claimed": "0x18",
+     "cpp2il": "Utils.cs line 339: 0x18",
+     "field": "<>2__current",
+     "field_index": 3093,
+     "metadata_offset_address": "0xb59b60",
+     "metadata_table": "0x18",
+     "offset_address_verified": true,
+     "token": "0x4000c16"
+    },
+    {
+     "assembly": "corroborated",
+     "assembly_evidence": "MoveNext 0x1cbed90: ldr x8, [x19, #0x20] (x19=this); factory 0x1cb844c: str x19, [x0, #0x20]! (store of the Action argument into the freshly allocated d__38, x0=new object; followed by write-barrier bl 0x1b88694). Stack restore [sp], #0x20 NOT counted.",
+     "claimed": "0x20",
+     "cpp2il": "Utils.cs line 340: 0x20",
+     "field": "action",
+     "field_index": 3094,
+     "metadata_offset_address": "0xb59b64",
+     "metadata_table": "0x20",
+     "offset_address_verified": true,
+     "token": "0x4000c17"
+    }
+   ],
+   "offset_address_resolution": "The three cited offset_address values (0xb59b5c/0xb59b60/0xb59b64) are exactly the three int32 entries of the type's fieldOffsets array: array vaddr 0xb59b5c (first LOAD segment, delta 0, so vaddr == file offset), holding values 0x10/0x18/0x20. All three match the metadata table, the Cpp2IL comments and the assembly.",
+   "task": "T026/STATE_MACHINE/execute-next-frame",
+   "type": "PazuCore.Utils+<ExecuteNextFrameCoroutine>d__38",
+   "type_definition_index": 629,
+   "verdict": "accept"
+  }
+ },
+ "counts": {
+  "fields_claimed_total": 18,
+  "fields_assembly_corroborated": 15,
+  "fields_metadata_corroborated": 18,
+  "fields_cpp2il_only_in_measured_bodies": 3,
+  "fields_refuted": 0
+ },
+ "group": "FIELD_OFFSETS",
+ "inputs_verified": {
+  "dossier_files": {
+   "docs/RECON_FIELD_OFFSETS_2026-11-23.md": "2600e2362d55e60e32932608550e855c587b8704c54d148aa18d119cc2e49807",
+   "out/recon/tasks/T025/HANDLER/00002d72/method-contract.json": "2bbcc00352791e6e7049da2b22ac1a1616be69567fcce2b43b5dc7d1b4787de9",
+   "out/recon/tasks/T025/HANDLER/000032a8/method-contract.json": "7e237310a3313c7ac3fd2c172d5729af5ed6816515cacb0323800100e1d72f62",
+   "out/recon/tasks/T025/HANDLER/00008659/method-contract.json": "944df937faf6208a5ed0dedddb52a4d0c2c4993e6c731de2318e42548575e499",
+   "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/claim.json": "a4271f268f8f29a6c2730a37b75709f90e25e772ce74388508f533f1bb70423f",
+   "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/result.json": "61f0bf2930040e348d4c5e184bc96f4897a12243fcc29abcf46fc299b0119da4"
+  },
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "match": true,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+  },
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "match": true,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "match": true,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  },
+  "note": "All dossier SHAs above are the LIVE file SHAs at pinned HEAD, verified by fresh download; they match base_T023.json input_refs exactly."
+ },
+ "method": {
+  "disassembler": "capstone 5.0.7 (AArch64, little-endian), bytes read from local libil2cpp.so; vaddr->file_offset derived mechanically from ELF LOAD segments (text segment delta re-derived as 0x4000, not copied).",
+  "matching_rule": "A claimed offset counts as assembly-corroborated only when an ldr/str with that immediate is found in the cited method body AND the base register is traced to the owning object (this, or a class statics block reached via class+0xb8). Bare immediate matches on other bases (stack slots, exception-path temporaries, GOT offsets) do NOT count.",
+  "metadata_table": "MetadataRegistration.fieldOffsets located by the qword pattern (N | ptr | N, N=16859) in .data.rel.ro, re-derived address 0x4235148; per-type int32 arrays read via RELA R_AARCH64_RELATIVE. Field table located by tiling (pair 11, 87759 x 12 B, token byte 0x04) — the pair-10 label trap was re-verified, not trusted."
+ },
+ "next_steps": [
+  "Independent review of this child (per the standing rule, nothing is marked done without it).",
+  "For 00002d72: if assembly corroboration of _spawner/_index is wanted, measure other LevelDigHoleArea method bodies (candidates from metadata_methods.jsonl) — or accept metadata-only for those two fields.",
+  "For _itemsState: measure an InventoryItemsTracker method body that touches the field (e.g. IsTrackingSceneGuid / AddItemToRestore) for assembly corroboration.",
+  "Queue decision (coordinator): D5 evidence_ref update for execute-next-frame; non-token block investigation is a separate RE task, not a T023 child.",
+  "The verified field-offset facts feed T023/LAYOUT/dossier-contracts (same wave, Group A)."
+ ],
+ "queue_divergences_recorded_not_fixed": [
+  {
+   "id": "D5",
+   "what": "T026/STATE_MACHINE/execute-next-frame/result.json on main has SHA 61f0bf2930040e348d4c5e184bc96f4897a12243fcc29abcf46fc299b0119da4, but the queue evidence_ref still cites f90b96c3... — the file was updated without updating the evidence_ref. Recorded here; NOT silently fixed; queue correction is a coordinator decision."
+  },
+  {
+   "id": "D6-note",
+   "what": "In t025_generic_bindings_investigation.json, tables.field_offsets.sha256 == tables.type_definition_sizes.sha256 (94394be6...). Not re-verified in this child (out of scope); the fieldOffsets table used here was located independently by pattern search (0x4235148) and cross-checked against Cpp2IL for 18 fields, so this child does not rely on that descriptor."
+  },
+  {
+   "id": "non-token-block",
+   "what": "GOT usage entries in 0x42E55F8..0x42F1DA0 do not decode as tokens. Fresh mechanical count: 6389 entries (T024 cited 6390 — off by one, or an inclusive bound). Sampled entries are high-entropy u64s (3117/6389 with bit0==1, only 3 token-like by chance), 0 RELA entries inside the block. The block's contents are NOT decoded in this pass; class identity for slot 0x41b4e60 (GameSceneManager, per 0000849c) is therefore not re-established by token here. The +0x18 store itself is still corroborated by instruction + metadata table."
+  },
+  {
+   "id": "nested-type-name",
+   "what": "type_full_name-style lookup by 'PazuCore.Utils+<ExecuteNextFrameCoroutine>d__38' fails: declaring_type_index is an index into the runtime types array (46980), not into typeDefs. The d__38 type was resolved mechanically by scanning typeDefs for the nested name and checking the declaring types-array entry (index 32683 -> CLASS, data 636 = PazuCore.Utils). Any consumer that builds nested names by string join against typeDefs will hit the same failure."
+  }
+ ],
+ "schema_version": 1,
+ "scripts": [
+  "work/scripts/t023_common.py (ELF/metadata/disassembly primitives, label verification by tiling)",
+  "work/scripts/child3_corroborate.py (re-measurement driver)"
+ ],
+ "task": "T023/FIELD_OFFSETS/corroborate-dossiers",
+ "unknowns": [
+  "00002d72 _spawner (0x70) and _index (0x98): metadata-confirmed, but no assembly access in the 596-byte helper body. Whether they are accessed in other LevelDigHoleArea methods was not measured.",
+  "000032a8 _itemsState (0x10): metadata-confirmed; not used in DestroyLevelItem by the doc's own record. Assembly corroboration would need a different method body (e.g. an ItemsTracker method).",
+  "GameSceneManager GOT slot 0x41b4e60: class identity by token not re-established (non-token block, see above). The slot loads and the +0x18 store are verified; only the token-level identity is open.",
+  "Contents and purpose of the non-token usage block (0x42E55F8..0x42F1DA0, 6389 entries) remain unknown; it may hold obfuscated pointers or runtime-private data.",
+  "Helper addresses 0x1b886e8 (class-init), 0x1b88694 (write barrier), 0x1b8885c (secondary init check), 0x1b88980 (null/throw helper) are roles inferred from flow position, as in the dossiers — not resolved to runtime names."
+ ],
+ "verdict_meaning": "3 of 4 dossier cases fully corroborated (assembly + metadata table + Cpp2IL agree on every cited offset); 00002d72 is partial (2 of 4 fields assembly-corroborated, 4 of 4 metadata-corroborated). No field was refuted. Verdict is a proposal for independent review; nothing is marked done by this child.",
+ "verdict_proposed": "accept-partial",
+ "wave": "T023 Onda A (Grupo A)"
+}
