@@ -165,11 +165,18 @@ namespace AvatarWorld.Runtime
         }
 
         /// <summary>
-        /// Toca uma animacao contextual do catalogo (docs/RECON_CHARACTER_CONTRACT.md, secoes 15 e 16): valida alvo e nome,
-        /// resolve o nome pela regra de CreateAnimationName, usa __Sitting no Character sentado, toca em loop=false na faixa da config
-        /// e, no fim, toca o idle alternativo (se houver) ou volta ao idle apropriado. Inferido: loop=false e o retorno ao idle.
+        /// Toca uma animacao contextual do catalogo (docs/RECON_CHARACTER_CONTRACT.md, secoes 15 e 16; #219 etapa 3): valida
+        /// alvo e nome, escolhe a pre-animacao quando a config tem uma (CATransitions.InitialPlayType), toca o passo com o
+        /// loop provado (normal em loop quando repetitions &lt; 1), usa __Sitting no Character sentado e, quando um passo
+        /// nao repetido termina, segue a ordem do original: pre-animacao, animacao normal, idle alternativo, idle apropriado.
+        /// keepCurrentAnimation nao troca a animacao atual.
         /// </summary>
         public bool PlayContextualAnimation(CAHandlerEntry handler, int configIndex)
+        {
+            return PlayContextualAnimation(handler, configIndex, null);
+        }
+
+        bool PlayContextualAnimation(CAHandlerEntry handler, int configIndex, CAPlayType? requested)
         {
             bool alive = handler != null && handler.configs != null && configIndex >= 0 && configIndex < handler.configs.Length;
             var check = ContextualAnimationRules.ValidateStart(alive, alive ? handler.configs[configIndex].name : null);
@@ -177,47 +184,57 @@ namespace AvatarWorld.Runtime
             if (check == CAStartCheck.ConfigNameEmpty) { Debug.LogError(ContextualAnimationRules.ConfigNameEmptyMessage); return false; }
 
             var cfg = handler.configs[configIndex];
-            string name = handler.AnimationName(configIndex);
-            if (Family == LocomotionFamily.Character)
+            var playType = requested ?? CATransitions.InitialPlayType(cfg);
+            var step = CATransitions.Step(handler, configIndex, playType);
+            string name = step.Animation;
+            if (step.SetsAnimation && Family == LocomotionFamily.Character)
                 name = ContextualAnimationRules.CharacterAnimationName(name, RestArea == RestAreaKind.Sit, HasAnimation);
 
             bool hasSkeleton = Skeleton != null && Skeleton.valid;
-            if (hasSkeleton && !HasAnimation(name))
+            if (playType == CAPlayType.PlayingAlternateIdle && hasSkeleton && !HasAnimation(name))
+            {
+                // Fallback do cliente (inferido, mantido do comportamento anterior): o original passa o texto cru, mas
+                // um idle alternativo do Toddler ("Crying_Loop") so existe no esqueleto com prefixo e pasta.
+                bool prefix = ContextualAnimationRules.HasCAPrefix(handler.spineType) ?? false;
+                string folder = string.IsNullOrEmpty(cfg.folderNameOverride) ? handler.folderName : cfg.folderNameOverride;
+                string prefixed = (prefix ? "CA/" : "") + folder + "/" + cfg.alternateIdleAnimation;
+                if (HasAnimation(prefixed)) name = prefixed;
+            }
+            if (step.SetsAnimation && hasSkeleton && !HasAnimation(name))
             {
                 Debug.LogError("CharacterDragController: No animation found for animationName[" + name + "]");
                 return false;
             }
 
             ContextualAnimationCounter++;
-            CurrentCAPlayType = CAPlayType.PlayingNormalAnimation;
+            CurrentCAPlayType = playType;
             CurrentCAHandlerName = handler.name;
+            if (!step.SetsAnimation) return true;
             CurrentAnimation = name;
             if (hasSkeleton)
             {
-                var entry = Skeleton.AnimationState.SetAnimation(cfg.trackIndex, name, false);
-                entry.Complete += e => OnCAComplete(handler, cfg);
+                var entry = Skeleton.AnimationState.SetAnimation(cfg.trackIndex, name, step.Loop);
+                int counter = ContextualAnimationCounter;
+                if (!step.HasCompletion) Debug.LogError(CATransitions.NotSupportedMessage);
+                else if (!step.Loop) entry.Complete += e => OnCANotLoopedComplete(handler, configIndex, playType, counter);
             }
             return true;
         }
 
-        void OnCAComplete(CAHandlerEntry handler, CAConfigEntry cfg)
+        void OnCANotLoopedComplete(CAHandlerEntry handler, int configIndex, CAPlayType finished, int counter)
         {
-            if (!string.IsNullOrEmpty(cfg.alternateIdleAnimation))
+            if (counter != ContextualAnimationCounter) return;   // outra CA ja comecou
+            var cfg = handler.configs[configIndex];
+            switch (CATransitions.AfterNotLooped(finished, cfg))
             {
-                string alt = cfg.alternateIdleAnimation;
-                if (!HasAnimation(alt))
-                {
-                    bool prefix = ContextualAnimationRules.HasCAPrefix(handler.spineType) ?? false;
-                    string folder = string.IsNullOrEmpty(cfg.folderNameOverride) ? handler.folderName : cfg.folderNameOverride;
-                    alt = (prefix ? "CA/" : "") + folder + "/" + cfg.alternateIdleAnimation;
-                }
-                if (HasAnimation(alt))
-                {
-                    CurrentCAPlayType = CAPlayType.PlayingAlternateIdle;
-                    CurrentAnimation = alt;
-                    Skeleton.AnimationState.SetAnimation(cfg.trackIndex, alt, true);
+                case CACompletion.PlayNormal:
+                    if (PlayContextualAnimation(handler, configIndex, CAPlayType.PlayingNormalAnimation)) return;
+                    break;
+                case CACompletion.PlayAlternateIdle:
+                    if (PlayContextualAnimation(handler, configIndex, CAPlayType.PlayingAlternateIdle)) return;
+                    break;
+                case CACompletion.None:
                     return;
-                }
             }
             CurrentCAPlayType = CAPlayType.None;
             CurrentCAHandlerName = null;

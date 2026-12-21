@@ -109,3 +109,42 @@ miniaturas, a página inicial e `IsSingleCAInMenu`. Testes: `CAMenuPagesTests`
 (5) no harness .NET, 49 no total. O teste em Unity e no aparelho fica para
 depois: abrir Interações na cabana e no hospital e conferir uma animação por
 página e a navegação entre páginas.
+
+## Transições (#219, etapa 3)
+
+Lido nos bytes da 1.227 (`CATargetExtensionMethods.PlayContextualAnimation`,
+`0x23ab944`, e o fechamento `OnCompleteNotLooped`, `0x23aff1c`). Os métodos
+virtuais do handler foram identificados pelo slot no metadata:
+`ShouldPlayPreAnimation` (slot 37), `ShouldReturnToIdleAnimationAtEndOfAnimation`
+(35), `OnAnimationBegin` (18), `OnAnimationPostBegin` (19) e
+`GetLockedAnimationName` (27). Na base, os dois primeiros devolvem `true`; só
+oito classes sobrescrevem, e nenhuma é handler do catálogo exportado.
+
+- **Tipo inicial:** com `preAnimation` preenchida e `ShouldPlayPreAnimation`
+  verdadeiro, começa pela pré-animação; senão, pela normal.
+- **keepCurrentAnimation:** depois de `OnAnimationBegin`, não chama
+  `SetAnimation` (6 configs do helicóptero).
+- **Nomes:** a pré-animação e o idle alternativo usam o texto da config sem
+  montar nome; só a normal passa por `CreateAnimationName`.
+- **Repetição:** a normal fica em loop quando `repetitions < 1` (1.478 das
+  3.150 configs) e toca uma vez com `repetitions == 1` (1.672). Com mais de 1,
+  o original toca uma vez e registra `"Not supported!"` (nenhuma config do
+  catálogo). Pré-animação toca uma vez; idle alternativo, em loop.
+- **Fim de um passo não repetido:** ignora se outra CA começou (contador);
+  depois da pré-animação vem a normal; depois da normal vem o idle alternativo
+  (se houver e o handler aceitar), senão a animação travada do handler
+  travado, senão o idle apropriado. Uma animação em loop não termina sozinha.
+
+`CATransitions` (`Core/Avatar/CATransitions.cs`) guarda essas regras, com 6
+testes no harness .NET (55 no total). `CharacterDragController.PlayContextualAnimation`
+passou a usá-las: antes tocava toda CA uma vez e voltava ao idle, inclusive as
+1.478 que no original ficam em loop. O idle alternativo `Crying_Loop` do
+`IcecreamToddler` só existe no esqueleto como `CA/Ice_Cream/Crying_Loop`, então
+o cliente mantém o fallback com prefixo e pasta para o idle alternativo
+(inferido, não está nos bytes).
+
+Não reproduzido: callbacks do handler (`OnAnimationBegin`, `OnAnimationPostBegin`,
+fim de ciclo, interrupção), `delay`, `isDisableOtherAnimations`, o mix zerado
+antes de `IsManagerPostInit` e o handler travado (o cliente não tem). Fica para
+depois, no Unity: rodar `CharacterSpineDragPlayTests` e testar no aparelho uma
+CA com pré-animação, uma em loop e uma com idle alternativo.
