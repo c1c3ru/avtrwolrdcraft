@@ -79,9 +79,51 @@ certificaria arquivos que ninguém revisou com esse hash. Fica para decisão:
 uma nova revisão independente que cite os hashes, ou o rebaixamento dos 10
 registros para `review` até lá.
 
+## Re-revisão dos 10 registros (escolha do usuário: nova revisão com os hashes)
+
+Ferramenta: `tools/review_t023_t024_evidence_187.py` (precisa do
+`libil2cpp.so` com SHA-256 `b63661fa…`). Ela grava
+`out/recon/tasks/<id>/hash-review-187.json` com o veredito, as checagens e o
+SHA-256 de cada arquivo usado. Não altera a fila.
+
+Aceitos (6). Os arquivos estão versionados e as checagens passam:
+
+- `T023/TYPES/value-reference`: recontagem própria das declarações no
+  DiffableCs dá class 12.642, struct 2.152, enum 1.414, interface 651
+  (16.859), igual ao registro. A lista por tipo não está versionada, mas é
+  re-derivável pela regra declarada.
+- `T023/STRINGS/layout`: `String.cs:23-24` e as quatro instruções citadas
+  (`get_Length`, `get_Chars` ×2, `IsNullOrEmpty`) lidas nos bytes conferem.
+- `T024/DELEGATES/indirect-call-census`: varredura própria do padrão
+  ldr/ldr/ldr/blr acha exatamente os mesmos 467 sítios; o disassembly de
+  cada linha confere.
+- `T024/EVENTS/scene-subscribers`: cada desvio registrado aponta para o
+  add/remove do evento indicado, nos bytes.
+- `T024/EVENTS/declarations`: 458 eventos com os mesmos tokens do
+  inventário; os 898 acessores resolvidos conferem em nome, token e início
+  de método.
+- `T024/REFLECTION/call-sites`: os 11.078 sítios são B/BL para a API
+  registrada, e uma varredura própria acha os mesmos sítios. Ressalva: o
+  `result.json` afirma 1 alvo resolvido e 139 parciais, mas as linhas
+  versionadas trazem todos como unknown. Só o censo fica certificado.
+
+Não aceitos (4). Um entregável que a acceptance exige não está no
+repositório, então não há hash para citar:
+
+- `T023/FIELD_OFFSETS/dictionary`: falta `field_offsets.jsonl` (a acceptance
+  pede o JSONL versionado). Recontagem própria: 72.683 declarações com
+  `//Field offset:` fora do `<PrivateImplementationDetails>` (mais 395
+  ali), contra 72.682 no registro; a diferença de 1 não foi localizada.
+- `T024/VTABLE/census`: faltam `vtable_census.jsonl` e `vtable_slots.jsonl`.
+- `T024/GENERICS/instantiation-identity`: faltam
+  `generic_method_functions.jsonl` e `method_specs_identity.jsonl`.
+- `T024/GENERICS/invokers-rgctx`: falta `invoker_map.jsonl`.
+
 ## O que segue aberto na #187
 
-- Decidir o tratamento dos 10 registros sem evidências (acima).
+- Gravar na fila as evidências dos 6 aceitos e decidir o que fazer com os 4
+  não aceitos. Enquanto os 4 estiverem `done` sem evidência, a ferramenta da
+  fila continua sem carregar.
 - Decidir se `owner` deve continuar `null` nos 376 registros ou receber o
   identificador do lote, com nota de procedência. Esta etapa não decide isso.
 - As 20 classes T020 em `blocked_external`, os 97 filhos T026 pendentes e o
