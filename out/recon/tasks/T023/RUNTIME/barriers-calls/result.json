@@ -1,0 +1,189 @@
+{
+ "acceptance": {
+  "helper_roles": "roles from RECON_RUNTIME_HELPERS_2026-11-23.md (high / medium-high / medium confidence) cross-checked against disassembled guard patterns; flow-position roles marked inferred, never resolved to runtime names without metadata/symbols",
+  "inventory": "BL + B census per helper over executable LOAD segments + per-dossier call sites verified by Capstone disassembly; no runtime name asserted without evidence",
+  "write_barrier": "0x1b88694 sites inventoried (58,688 BL + 10,701 B); tail-B after reference store verified in 00008659"
+ },
+ "base": {
+  "index_revision": 2379,
+  "t023_counts": "744/11/168/20/1, total 944",
+  "t023_fragment_sha256": "e7f0bd4b899e5557b90f3a9d3d696f9a3a9401a8b2337c98d23426abb7885683"
+ },
+ "child": "T023/RUNTIME/barriers-calls",
+ "counts": {
+  "bl_census_total_5_named_helpers": 427776,
+  "bl_raw_total_reference_t024_census": 1244738,
+  "dossier_methods_disassembled": 2,
+  "extra_helpers_observed_in_execute_next_frame": 4,
+  "named_helpers": 5
+ },
+ "cross_check_group_a_dossier_contracts": "Group A LAYOUT/dossier-contracts (corroborate-dossiers) result.json present at write time of this update (18:08, 18,917 bytes); per-site comparison not run \u2014 see R-RUN-4.",
+ "evidence": "STATIC",
+ "evidence_detail": {
+  "bl_census_word_scan": {
+   "0x1b88694": {
+    "b": 10701,
+    "bl": 58688,
+    "role_inferred": "write barrier (after reference store; tail-B form common)"
+   },
+   "0x1b886e8": {
+    "b": 0,
+    "bl": 199390,
+    "role_inferred": "lazy metadata-usage resolve (GOT slot in x0; caller sets initialized byte after)"
+   },
+   "0x1b8885c": {
+    "b": 7,
+    "bl": 72606,
+    "role_inferred": "class static-constructor guard (ClassInit; caller tests [klass+0xe0] first)"
+   },
+   "0x1b88980": {
+    "b": 0,
+    "bl": 80246,
+    "role_inferred": "throw System.NullReferenceException (after null cbz)"
+   },
+   "0x1b88988": {
+    "b": 0,
+    "bl": 16846,
+    "role_inferred": "throw System.IndexOutOfRangeException (after bounds b.hs)"
+   },
+   "method": "exact BL/B word decode over the 2 executable LOAD segments (flags 5); BL = (w & 0xfc000000)==0x94000000, B = (w & 0xfc000000)==0x14000000; target = pc + sign-extended imm26 * 4; raw-word scan, NOT disassembly-verified per site (see limits)",
+   "sample_sites_first": {
+    "0x1b88694": [
+     "0x1923170",
+     "0x19231e8",
+     "0x1923250"
+    ],
+    "0x1b886e8": [
+     "0x1981868",
+     "0x1981874",
+     "0x1981a20"
+    ],
+    "0x1b8885c": [
+     "0x1981800",
+     "0x1981824",
+     "0x1981850"
+    ],
+    "0x1b88980": [
+     "0x192319c",
+     "0x1923214",
+     "0x192327c"
+    ],
+    "0x1b88988": [
+     "0x196cb48",
+     "0x1acc8b0",
+     "0x1ad1db8"
+    ]
+   }
+  },
+  "dossier_sites_disassembled": {
+   "00002d72_OnBeforeSceneLoadStage1": {
+    "helpers": "none in its 4-byte extent (unconditional tail branch to DetachContainerAreaChildrenIfNeeded at 0x1e299b4)"
+   },
+   "000032a8_DestroyCurrentItems": {
+    "bl_0x1b886e8": [
+     "0x1e64ae0 (lazy init: adrp/ldr GOT, then strb flag=1 at 0x1e64ae8)"
+    ],
+    "bl_0x1b88980": [
+     "0x1e64b84 (null array / null element / null GetChild result)"
+    ],
+    "bl_0x1b88988": [
+     "0x1e64b88 (index out of range, after b.hs)"
+    ]
+   },
+   "00008659_OnBeforeSceneLoadStage3": {
+    "b_0x1b88694": [
+     "0x233d4d8 (tail; word 0x17e12c6f decodes to B 0x1b88694; immediately after str x19,[x0,#0x18]! reference store to a static field)"
+    ],
+    "bl_0x1b886e8": [
+     "0x233d384",
+     "0x233d3c0",
+     "0x233d3fc",
+     "0x233d428",
+     "0x233d454",
+     "0x233d480"
+    ],
+    "bl_0x1b8885c": [
+     "0x233d4b8 (guarded: ldr w9,[x8,#0xe0]; cbnz w9,skip)"
+    ],
+    "str_without_barrier": [
+     "0x233d43c str w20,[x8,#0x10] (32-bit value store, no barrier \u2014 consistent with barrier applying to reference stores)"
+    ]
+   }
+  },
+  "extra_helpers_from_execute_next_frame_result": {
+   "0x1b886e4": {
+    "b": 1,
+    "bl": 0,
+    "role_inferred": "tail target (reset_exception_type tail_targets; B site 0x198c8e8, word 0x1407ef7f)",
+    "source": "out/recon/tasks/T026/STATE_MACHINE/execute-next-frame/result.json (fresh raw, SHA 61f0bf29...)"
+   },
+   "0x1b886fc": {
+    "b": 7,
+    "bl": 60145,
+    "role_inferred": "type-load guard (per that dossier's U6 note)",
+    "source": "same dossier, BL site 0x1cbedf0"
+   },
+   "0x1b8884c": {
+    "b": 0,
+    "bl": 23467,
+    "role_inferred": "inferred throw helper for the constructed NotSupportedException (per that dossier's U2/T8; exact semantics UNKNOWN)",
+    "source": "same dossier, BL site 0x1cbedfc"
+   },
+   "0x1b88970": {
+    "b": 1,
+    "bl": 56409,
+    "role_inferred": "allocation (per that dossier's U6 note)",
+    "source": "same dossier"
+   }
+  },
+  "limits": [
+   "Raw-word BL/B census: a data word inside an executable segment that happens to decode as BL/B to a helper would inflate a count; counts are a static census, not a per-method attribution.",
+   "Per-site roles are inferred from flow position (guard + call shape), not from runtime symbols; no helper is resolved to a runtime function name.",
+   "execute-next-frame extra helpers were NOT re-disassembled by me; their sites/roles are cited from that dossier's result.json (fresh raw download) and flagged as dossier-sourced."
+  ]
+ },
+ "game_executed": false,
+ "inputs": {
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+  },
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "lines": 120743,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  }
+ },
+ "method": "Fresh raw downloads of the 5 dossier contracts (SHAs match base_T023 evidence_refs); RECON_RUNTIME_HELPERS_2026-11-23.md local copy SHA-verified (cfd4ae09...); own BL/B word-scan census over executable LOAD segments; full Capstone disassembly of 000032a8 (52 insns) and 00008659 tail window; one BL sample site re-decoded by hand (0x1923170 -> 0x1b88694).",
+ "next_steps": [
+  "Attribute the BL census per method (disassembly-verified) for the 5 named helpers, replacing the raw-word census where it matters.",
+  "Resolve the 4 extra helpers (0x1b886e4, 0x1b886fc, 0x1b8884c, 0x1b88970) beyond the dossier's inferred labels, with a runtime/codegen index (same blocker as the dossiers' U1/U2/U6).",
+  "Cross-check the dossier sites against the Group A LAYOUT/dossier-contracts output when it lands (residue R-RUN-4).",
+  "Confirm the write-barrier tail-B pattern (store then B, no BL) as the dominant barrier shape with a per-site sample across images."
+ ],
+ "residues": [
+  "R-RUN-1: BL/B census is a raw-word scan; per-site attribution not done.",
+  "R-RUN-2: all 9 helper roles are inferred from flow position; none resolved to a runtime name.",
+  "R-RUN-3: extra helpers' roles are dossier-sourced (execute-next-frame), not re-disassembled here.",
+  "R-RUN-4 PARTIALLY DONE: Group A corroborate-dossiers result.json exists (18:08); full per-site comparison with its evidence.json not run in this pass \u2014 left for independent review."
+ ],
+ "unknowns": [
+  "T023/RUNTIME/helper_names_unresolved (no symbols/metadata for runtime helpers)",
+  "T023/RUNTIME/extra_helpers_roles_inferred_only",
+  "T023/metadata_missing (repo-side; local .dat used instead)",
+  "T023/t022_inventory_incomplete"
+ ],
+ "verdict_proposed": "accept-partial",
+ "cross_check_dictionary_group_a": {
+  "dictionary": "T023/FIELD_OFFSETS/dictionary (Group A, accept-partial)",
+  "dictionary_rows": 10829,
+  "dictionary_files_sha_verified": "2,248/11,413",
+  "dictionary_coverage": "Assembly-CSharp 10,822 rows + mscorlib 7 rows; 9,165 files missing/unverified",
+  "checked_at": "2026-12-20 after dictionary result.json (18:39)",
+  "outcome": "Not applicable: the dictionary is field offsets; this child inventories runtime-helper call sites. Cross-check against Group A LAYOUT/dossier-contracts was ALSO checked: its result.json exists (18:08) \u2014 see note below."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "acceptance": {
+  "abi_calling_convention": "from observed call sites (instance receiver in x0; args in x0/x1/x2, w0/w1/w2; return in w0/x0; link in x30; tail-call B); site-sampled, not exhaustive",
+  "anchors": {
+   "static_fields_plus_0xb8": "re-verified at 5 sites (LoadScene 3x ldr x8,[x0,#0xb8]; 00008659 2x)",
+   "vtable_slot_formula": "(offset - 0x138) / 16 re-derived from metadata tables for LevelItem slots 0-3, 60-62, 96-98, all matching RECON_LEVELITEM_VTABLE"
+  },
+  "elf_metadata_facts": "ELF EM_AARCH64 (183), entry 0x1914d6c, 8 PT_LOAD with per-segment deltas re-measured (exec segment delta 0x4000, NOT uniform); metadata sanity 0xFAB11BAF, version 31; methods 120743 x 36 B; typeDefinitions 16859 x 88 B; images 96 x 40 B; fields 87759 x 12 B; parameters 120178 x 12 B",
+  "marshalling_packing_unknowns": "listed explicitly in unknowns + residues"
+ },
+ "base": {
+  "index_revision": 2379,
+  "t023_counts": "744/11/168/20/1, total 944",
+  "t023_fragment_sha256": "e7f0bd4b899e5557b90f3a9d3d696f9a3a9401a8b2337c98d23426abb7885683"
+ },
+ "child": "T023/ABI/arm64-il2cpp",
+ "counts": {
+  "exec_segment_delta_remeasured": "0x4000",
+  "levelitem_slots_rederived": 9,
+  "metadata_fields": 87759,
+  "metadata_images": 96,
+  "metadata_methods": 120743,
+  "metadata_parameters": 120178,
+  "metadata_typedefs": 16859,
+  "pt_load_segments": 8,
+  "static_fields_sites_reverified": 5
+ },
+ "cross_check_group_a_dictionary": "DONE 2026-12-20 (dictionary ready 18:39) \u2014 see cross_check_dictionary_group_a.",
+ "evidence": "STATIC",
+ "evidence_detail": {
+  "calling_convention_observed": {
+   "instance_receiver": "x0 (000032a8: mov x19, x0; 00002d72 contract: tail branch does not rewrite x0, receiver forwarded)",
+   "integer_args": "x0/x1/x2, w0/w1/w2 (DestroyLevelItem call: mov w1,#1; mov x2,xzr; bl; GetChild: mov x0,x19; mov w1,wzr; bl)",
+   "return_value": "w0/x0 (get_childCount: cmp w0,#1 after bl)",
+   "tail_call": "B (not BL) for tail calls, e.g. b 0x1b88694 at 0x233d4d8"
+  },
+  "elf": {
+   "e_machine": 183,
+   "e_machine_is_EM_AARCH64": true,
+   "entry": "0x1914d6c",
+   "loads": [
+    {
+     "delta": "0x0",
+     "file_offset": "0x0",
+     "flags": 4,
+     "vaddr": "0x0"
+    },
+    {
+     "delta": "0x4000",
+     "file_offset": "0x1910d6c",
+     "flags": 5,
+     "vaddr": "0x1914d6c"
+    },
+    {
+     "delta": "0x8000",
+     "file_offset": "0x3f91d80",
+     "flags": 6,
+     "vaddr": "0x3f99d80"
+    },
+    {
+     "delta": "0xc000",
+     "file_offset": "0x4228bd8",
+     "flags": 6,
+     "vaddr": "0x4234bd8"
+    },
+    {
+     "delta": "0x10000",
+     "file_offset": "0x4718000",
+     "flags": 6,
+     "vaddr": "0x4728000"
+    },
+    {
+     "delta": "0x14000",
+     "file_offset": "0x471c000",
+     "flags": 5,
+     "vaddr": "0x4730000"
+    },
+    {
+     "delta": "0x18000",
+     "file_offset": "0x4720000",
+     "flags": 4,
+     "vaddr": "0x4738000"
+    },
+    {
+     "delta": "0x1c000",
+     "file_offset": "0x4738000",
+     "flags": 6,
+     "vaddr": "0x4754000"
+    }
+   ]
+  },
+  "label_check_fields_vs_parameters": {
+   "pair10_parameters": "stride 12, token at +4, high byte 0x08 on 400/400 sampled entries; 1442136 bytes / 12 = 120178",
+   "pair11_fields": "stride 12, token at +8, high byte 0x04 on 400/400 sampled entries; 1053108 bytes / 12 = 87759; bytes mod 16 = 4 (stride 16 refuted)",
+   "verdict": "header labels hold as written in recon_il2cpp.py / recon_static_array.py; the T024 displaced-labels warning was checked and does NOT apply to this pair"
+  },
+  "metadata": {
+   "sanity": "0xfab11baf",
+   "version": 31
+  },
+  "vtable_rederivation_levelitem_typeindex_5880": {
+   "slots": {
+    "0": "Equals",
+    "1": "Finalize",
+    "2": "GetHashCode",
+    "3": "ToString",
+    "60": "CacheLevelItemsUnderSelfForNotifyEvents",
+    "61": "DetachFromParentIfExists",
+    "62": "OnBeforeDetachFromParent",
+    "96": "OnBeforeDestroyWhileInGameplay",
+    "97": "AddToCustomRestoreDataBeforeDestroyWhileInGameplay",
+    "98": "OnBeforeDestroyDueToItemsCountClamp"
+   },
+   "vtable_count": 103,
+   "vtable_start_row14": 99797
+  }
+ },
+ "game_executed": false,
+ "inputs": {
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+  },
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "lines": 120743,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  }
+ },
+ "method": "Own stdlib measurements (measure_abi.py, measure_abi2.py): ELF program headers parsed directly; metadata header pairs parsed directly with token-tiling label check (fields vs parameters); vtable slots re-derived from the vtableMethods table (tag>>29==3, index=(v&0x1fffffff)>>1) and resolved through the methods table; static_fields +0xb8 re-read as raw words at 5 sites; calling convention read from Capstone disassembly of 000032a8 (52 insns) and 00008659 (tail window).",
+ "next_steps": [
+  "Systematic calling-convention survey (register use for float/SIMD args, large-struct returns, variadics) over a method sample instead of the site sample used here.",
+  "Decode MetadataRegistration.fieldOffsets in the .so for a definitive per-field offset source (Wave B).",
+  "Measure the Il2CppClass vtable-base load (+0x138) as an assembly pattern rather than only via the slot formula.",
+  "Cross-check anchors against the Group A field-offset dictionary when it lands (residue R-ABI-4)."
+ ],
+ "residues": [
+  "R-ABI-1: calling-convention evidence is site-sampled (2 methods + LoadScene idiom); float/vector args, struct returns and variadics not surveyed.",
+  "R-ABI-2: Il2CppClass vtable base +0x138 is a formula anchor validated via slots, not observed as a load instruction.",
+  "R-ABI-3: Il2CppObject header (klass +0x00, monitor +0x08) is inferred from structure (instance fields start at 0x10), not measured as loads.",
+  "R-ABI-5: MetadataRegistration.fieldOffsets table in the .so not decoded.",
+  "R-ABI-4 DONE (cross-check performed 2026-12-20): no contradiction; dictionary partial coverage excludes the anchor types."
+ ],
+ "unknowns": [
+  "T023/ABI/marshalling_rules_unmeasured",
+  "T023/ABI/struct_packing_rules_unmeasured",
+  "T023/ABI/float_simd_calling_convention_unsurveyed",
+  "T023/ABI/fieldoffsets_table_not_decoded",
+  "T023/metadata_missing (repo-side; local .dat used instead)",
+  "T023/t022_inventory_incomplete"
+ ],
+ "verdict_proposed": "accept-partial",
+ "cross_check_dictionary_group_a": {
+  "dictionary": "T023/FIELD_OFFSETS/dictionary (Group A, accept-partial)",
+  "dictionary_rows": 10829,
+  "dictionary_files_sha_verified": "2,248/11,413",
+  "dictionary_coverage": "Assembly-CSharp 10,822 rows + mscorlib 7 rows; 9,165 files missing/unverified",
+  "checked_at": "2026-12-20 after dictionary result.json (18:39)",
+  "outcome": "Anchors unaffected: the dictionary is a .cs offset list, not an ABI measurement. Consistency note: its reconciliation counts (11,413 blobs / 19,377,262 bytes / 4,197 Assembly-CSharp) match this child's tree enumeration. LevelMakerSwitcher (0 rows) and GameSceneManager (0 rows) are absent from the dictionary (partial coverage), so the +0xb8 static_fields anchor still rests on the assembly re-measurement in this child."
+ }
+}

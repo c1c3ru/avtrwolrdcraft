@@ -1,0 +1,181 @@
+{
+ "child": "T023/DELEGATES/layout",
+ "verdict_proposed": "accept-partial",
+ "evidence": "STATIC",
+ "game_executed": false,
+ "base": {
+  "index_revision": 2379,
+  "t023_fragment_sha256": "e7f0bd4b899e5557b90f3a9d3d696f9a3a9401a8b2337c98d23426abb7885683",
+  "t023_counts": "744/11/168/20/1, total 944"
+ },
+ "acceptance": {
+  "layout_contract": "Delegate 13 fields +0x10..+0x70 and MulticastDelegate.delegates +0x78, Cpp2IL-declared and metadata name/order/token-corroborated",
+  "idiom_cross_check": "re-measured 467 occurrences (exact 4-word scan, executable LOAD segments); first/last 5 sites identical to stage_dispatch.json; 3 LoadScene stage starts in the hit set; stage words re-verified byte by byte with re-derived delta 0x4000",
+  "invocation_list": "MulticastDelegate.delegates at +0x78 (Cpp2IL + metadata: 1 field, token 0x040006a8)",
+  "targets_per_site": "unknown (runtime) - no target presumed by name"
+ },
+ "counts": {
+  "delegate_fields_metadata": 13,
+  "multicastdelegate_fields_metadata": 1,
+  "idiom_occurrences_remeasured": 467,
+  "idiom_occurrences_in_stage_dispatch_json": 467,
+  "stage_sites_reverified": 3
+ },
+ "correction_finding": {
+  "id": "D-DEL-1",
+  "label_in_doc": "+0x40 = m_target (candidate), +0x28 = method (candidate)",
+  "label_per_delegate_cs": "+0x40 = method_code, +0x28 = method, +0x20 = m_target",
+  "detail": "RECON_STAGE_DELEGATE_INVOKE.md labels +0x40 as m_target candidate and +0x28 as method candidate. Delegate.cs (metadata-corroborated field order) says m_target is +0x20 (3rd field, token 0x0400067c), method is +0x28 (4th field, token 0x0400067d) and +0x40 is method_code (7th field, token 0x04000680). The idiom loads (method_code, method) into (x0, x1); m_target (+0x20) is NOT loaded by the idiom at any of the 467 sites. The doc's own caveat already marks the labels as candidates; this refines them, it does not refute the measured offsets."
+ },
+ "evidence_detail": {
+  "delegate_cs_fields": [
+   [
+    "method_ptr",
+    "0x10",
+    "0x0400067a"
+   ],
+   [
+    "invoke_impl",
+    "0x18",
+    "0x0400067b"
+   ],
+   [
+    "m_target",
+    "0x20",
+    "0x0400067c"
+   ],
+   [
+    "method",
+    "0x28",
+    "0x0400067d"
+   ],
+   [
+    "delegate_trampoline",
+    "0x30",
+    "0x0400067e"
+   ],
+   [
+    "extra_arg",
+    "0x38",
+    "0x0400067f"
+   ],
+   [
+    "method_code",
+    "0x40",
+    "0x04000680"
+   ],
+   [
+    "interp_method",
+    "0x48",
+    "0x04000681"
+   ],
+   [
+    "interp_invoke_impl",
+    "0x50",
+    "0x04000682"
+   ],
+   [
+    "method_info",
+    "0x58",
+    "0x04000683"
+   ],
+   [
+    "original_method_info",
+    "0x60",
+    "0x04000684"
+   ],
+   [
+    "data",
+    "0x68",
+    "0x04000685"
+   ],
+   [
+    "method_is_virtual",
+    "0x70",
+    "0x04000686"
+   ]
+  ],
+  "idiom_words": [
+   "0xf9400d09 ldr x9,[x8,#0x18]",
+   "0xf9402100 ldr x0,[x8,#0x40]",
+   "0xf9401501 ldr x1,[x8,#0x28]",
+   "0xd63f0120 blr x9"
+  ],
+  "metadata_validation": {
+   "method": "local global-metadata.dat, SHA verified; TypeDefinition fieldStart=row[8], fieldCount=row[18]; field table stride 12, token at +8",
+   "multicastdelegate": {
+    "fields": [
+     [
+      "delegates",
+      "0x40006a8"
+     ]
+    ],
+    "type_index": 6708
+   }
+  },
+  "stage_dispatch_json_sha256": "4910504a298a784ec025b74973c5615c8c55c8396758f00423352c91a44e8206 (fresh raw download = local copy = base_T023 evidence_ref)",
+  "stage_sites": {
+   "stage1": {
+    "blr": "0x2072b70",
+    "field_offset": "0x0",
+    "func_ptr_load": "0x2072b64 ldr x9,[x8,#0x18]",
+    "start": "0x2072b64"
+   },
+   "stage2": {
+    "blr": "0x2072ba0",
+    "field_offset": "0x8",
+    "start": "0x2072b94"
+   },
+   "stage3": {
+    "blr": "0x2072bd0",
+    "field_offset": "0x10",
+    "start": "0x2072bc4"
+   }
+  }
+ },
+ "inputs": {
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6"
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "lines": 120743,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  }
+ },
+ "method": "recon_stage_dispatch.py READ before use (as tasked); fresh raw downloads of Delegate.cs, MulticastDelegate.cs, stage_dispatch.json; local copies of RECON_STAGE_DELEGATE_INVOKE.md and RECON_RUNTIME_HELPERS_2026-11-23.md verified by SHA against base_T023; idiom recount by own exact-word scan over executable LOAD segments; stage words re-read from the .so with the re-derived exec-segment delta 0x4000; Delegate/MulticastDelegate field names/order/tokens read from the local metadata field table.",
+ "tools_read": [
+  "tools/recon_stage_dispatch.py (read before use; STAGES table, DELEGATE_FIELD_OFFSETS, IDIOM_WORDS, scan_idiom)"
+ ],
+ "cross_check_group_a_dictionary": "DONE 2026-12-20 (dictionary ready 18:39) \u2014 see cross_check_dictionary_group_a.",
+ "residues": [
+  "R-DEL-1: 10 of the 13 Delegate fields (method_ptr, m_target, delegate_trampoline, extra_arg, interp_*, method_info, original_method_info, data, method_is_virtual) are Cpp2IL-declared + metadata-order-corroborated but have no assembly-use observation in this pass.",
+  "R-DEL-2: delegates[] at +0x78 has no observed invocation-list walk in assembly this pass.",
+  "R-DEL-3 DONE (cross-check performed 2026-12-20): no Delegate rows in the dictionary (mscorlib out of its coverage) \u2014 nothing to confirm or refute."
+ ],
+ "unknowns": [
+  "T023/DELEGATES/targets_per_site_runtime_unknown",
+  "T023/DELEGATES/ten_fields_no_assembly_use_observed",
+  "T023/metadata_missing (repo-side; local .dat used instead)",
+  "T023/t022_inventory_incomplete"
+ ],
+ "next_steps": [
+  "Confirm D-DEL-1 in independent review (the +0x40 method_code correction).",
+  "Observe one multicast invocation-list walk in assembly (GetInvocationList loop) to corroborate delegates[] at +0x78 by use, not only by declaration.",
+  "Cross-check the 14 Delegate offsets against the Group A field-offset dictionary when it lands (residue R-DEL-3).",
+  "Per-site delegate targets stay runtime-unknown; resolve only via the T024 DELEGATES indirect-call census, not by name."
+ ],
+ "cross_check_dictionary_group_a": {
+  "dictionary": "T023/FIELD_OFFSETS/dictionary (Group A, accept-partial)",
+  "dictionary_rows": 10829,
+  "dictionary_files_sha_verified": "2,248/11,413",
+  "dictionary_coverage": "Assembly-CSharp 10,822 rows + mscorlib 7 rows; 9,165 files missing/unverified",
+  "checked_at": "2026-12-20 after dictionary result.json (18:39)",
+  "outcome": "No overlap: System.Delegate (0 rows), System.MulticastDelegate (0 rows) are not in the dictionary (only 7 mscorlib rows total). The dictionary neither confirms nor refutes the Delegate offsets; D-DEL-1 (+0x40 = method_code) still rests on Delegate.cs + metadata field order + the idiom's loads. No contradiction found."
+ }
+}

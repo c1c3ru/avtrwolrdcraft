@@ -30,10 +30,11 @@ O que ficou provado estaticamente:
 2. O despacho é sempre indireto através de um campo da instância do delegate (offset `+0x18`), nunca um branch direto a um handler fixo — consistente para os três estágios.
 3. Os dois primeiros argumentos inteiros da ABI AArch64 (`x0`, `x1`) vêm de outros dois campos fixos do mesmo objeto delegate (`+0x40`, `+0x28`).
 4. Os três estágios usam a *mesma* sequência de 4 instruções (`ldr x9,[x,#0x18]`; `ldr x0,[x,#0x40]`; `ldr x1,[x,#0x28]`; `blr x9`), e essa sequência exata ocorre **467 vezes** nos segmentos executáveis de todo o `.so` — em classes completamente não relacionadas (`UnityEngine.UIElements.Panel`, `UnityEngine.UIElements.DragAndDropUtility`, `WebSocketSharp.WebSocket.releaseServerResources`, closures `<>c__DisplayClass*`). Isso é evidência corroborante forte de que é o idioma genérico do IL2CPP para invocar diretamente um delegate de 0 argumentos/retorno void sempre que a instância já está em mãos — não algo específico destes três eventos.
+5. Rotular offset `+0x18` como `invoke_impl`, `+0x40` como `method_code` (7º campo, token `0x04000680`) e `+0x28` como `method` (4º campo, token `0x0400067d`) segue a ordem dos campos de `System.Delegate` no metadata desta build (correção D-DEL-1, T023/DELEGATES/layout) — só os offsets, registradores e papéis de argumento são fatos binários verificados.
+6. `m_target` é `+0x20` (3º campo, token `0x0400067c`) e nunca é carregado pelo idioma; o idioma carrega `(method_code, method)` em `(x0, x1)`. A redação anterior deste doc atribuía a `m_target` o offset de `method_code`.
 
 ## O que continua candidato, não provado
 
-- Rotular offset `+0x18` como `invoke_impl`, `+0x40` como `m_target` e `+0x28` como `method` segue a forma pública conhecida do ABI `Il2CppDelegate`, mas **não foi confirmado** contra o header exato desta build de IL2CPP/Unity — só os offsets, registradores e papéis de argumento são fatos binários verificados.
 - Qual(is) handler(s) de fato executam através desse `blr`, e em que ordem para os dois assinantes do Stage2, é propriedade do objeto delegate construído pelos `add_*` (ver `RECON_SCENE_SUBSCRIBERS.md`) — não algo que estes três pontos de chamada fixem por si.
 - Reflexão, delegates reconstruídos dinamicamente ou qualquer coisa fora do padrão Action single/multicast já descrito não são descartados.
 - Nenhuma observação em runtime/aparelho foi feita.

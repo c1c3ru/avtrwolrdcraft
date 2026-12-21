@@ -1,0 +1,437 @@
+{
+ "child": "T023/STRINGS/layout",
+ "verdict_proposed": "accept",
+ "base": {
+  "repo": "c1c3ru/avtrwolrdcraft",
+  "main_head": "80f4ba81c1c6aa46b29861dca661a83d5e09a243",
+  "queue_revision": 2379
+ },
+ "inputs_verified": {
+  "libil2cpp.so": {
+   "bytes": 74680624,
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "match": true
+  },
+  "global-metadata.dat": {
+   "bytes": 16072324,
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "match": true
+  },
+  "metadata_methods.jsonl": {
+   "bytes": 29150118,
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "match": true
+  }
+ },
+ "elf_deltas_rederived": {
+  "text_segment_vaddr_minus_file_offset": "0x4000",
+  "data_segment_vaddr_minus_file_offset": "0xc000",
+  "note": "re-derivado dos PT_LOAD; texto 0x4000 confere com o corroborate-dossiers"
+ },
+ "contract": {
+  "type": "System.String",
+  "type_definition_index": 6409,
+  "flags": "0x102101",
+  "parent_types_index": 27866,
+  "kind": "managed reference type (class, sealed); NOT a native buffer",
+  "layout": [
+   {
+    "field": "_stringLength",
+    "type": "int (System.Int32)",
+    "offset": "0x10",
+    "offset_dec": 16,
+    "evidence": [
+     "mscorlib/System/String.cs:23",
+     "metadata field-offset table entry",
+     "get_Length: ldr w0, [x0, #0x10] @0x31e68b0",
+     "get_Chars: ldrsw x8, [x0, #0x10] @0x31db020",
+     "IsNullOrEmpty: ldr w8, [x0, #0x10] @0x31dffe0"
+    ]
+   },
+   {
+    "field": "_firstChar",
+    "type": "char (System.Char, UTF-16 code unit)",
+    "offset": "0x14",
+    "offset_dec": 20,
+    "evidence": [
+     "mscorlib/System/String.cs:24",
+     "metadata field-offset table entry",
+     "get_Chars: ldrh w0, [x8, #0x14] @0x31db044 (x8 = this + index*2)"
+    ]
+   }
+  ],
+  "header_bytes_before_length": 16,
+  "note": "bytes 0..15 sao o cabecalho do objeto managed (sync block + method table pointer + ...); o layout acima nao afirma a decomposicao interna desses 16 bytes, apenas que _stringLength esta a +16. Os caracteres sao UTF-16 inline a partir de +20 (_firstChar), com terminador; nao ha ponteiro para buffer nativo.",
+  "placeholders_0x0": [
+   {
+    "field": "StackallocIntBufferSizeLimit",
+    "status": "unknown (0x0 placeholder: campo estatico/const, sem offset de instancia)",
+    "offset_hex": "0x0"
+   },
+   {
+    "field": "PROBABILISTICMAP_BLOCK_INDEX_MASK",
+    "status": "unknown (0x0 placeholder: campo estatico/const, sem offset de instancia)",
+    "offset_hex": "0x0"
+   },
+   {
+    "field": "PROBABILISTICMAP_BLOCK_INDEX_SHIFT",
+    "status": "unknown (0x0 placeholder: campo estatico/const, sem offset de instancia)",
+    "offset_hex": "0x0"
+   },
+   {
+    "field": "PROBABILISTICMAP_SIZE",
+    "status": "unknown (0x0 placeholder: campo estatico/const, sem offset de instancia)",
+    "offset_hex": "0x0"
+   },
+   {
+    "field": "Empty",
+    "status": "unknown (0x0 placeholder: campo estatico/const, sem offset de instancia)",
+    "offset_hex": "0x0"
+   }
+  ]
+ },
+ "string_cs": {
+  "path": "out/cpp2il/DiffableCs/mscorlib/System/String.cs",
+  "blob_sha1": "45baede3a421dc4ae6d5a46163b8e9e4ba54cd9c",
+  "blob_sha1_verified": true,
+  "bytes": 14869,
+  "bytes_expected": 14869,
+  "fetched_this_run": false,
+  "fetched_note": "false aqui porque o arquivo ja estava em _cs_cache, baixado pela tentativa imediatamente anterior deste mesmo script (que falhou apos o fetch, antes de gravar result.json); o blob SHA foi re-verificado nesta execucao",
+  "field_offset_lines": 7,
+  "length_chars_lines": [
+   {
+    "line": 23,
+    "text": "private int _stringLength; //Field offset: 0x10"
+   },
+   {
+    "line": 24,
+    "text": "private char _firstChar; //Field offset: 0x14"
+   }
+  ]
+ },
+ "metadata_fields": {
+  "field_start": 45441,
+  "field_count": 7,
+  "fields_table_pair": {
+   "offset": 11131224,
+   "second_word": 1053108
+  },
+  "parameters_pair_second_word": 1442136,
+  "sum_field_count_all_types": 87759,
+  "fields_region_bytes": 1053108,
+  "field_row_stride_bytes": 12,
+  "rows": [
+   {
+    "global_field_index": 45441,
+    "name": "StackallocIntBufferSizeLimit",
+    "type_index": 22726,
+    "token": "0x400019c"
+   },
+   {
+    "global_field_index": 45442,
+    "name": "PROBABILISTICMAP_BLOCK_INDEX_MASK",
+    "type_index": 22726,
+    "token": "0x400019d"
+   },
+   {
+    "global_field_index": 45443,
+    "name": "PROBABILISTICMAP_BLOCK_INDEX_SHIFT",
+    "type_index": 22726,
+    "token": "0x400019e"
+   },
+   {
+    "global_field_index": 45444,
+    "name": "PROBABILISTICMAP_SIZE",
+    "type_index": 22726,
+    "token": "0x400019f"
+   },
+   {
+    "global_field_index": 45445,
+    "name": "_stringLength",
+    "type_index": 22720,
+    "token": "0x40001a0"
+   },
+   {
+    "global_field_index": 45446,
+    "name": "_firstChar",
+    "type_index": 18188,
+    "token": "0x40001a1"
+   },
+   {
+    "global_field_index": 45447,
+    "name": "Empty",
+    "type_index": 30946,
+    "token": "0x40001a2"
+   }
+  ],
+  "field_offset_table": {
+   "vaddr": "0x4235148",
+   "vaddr_is_pointer_array": true,
+   "pointer_array_found_by_pattern": true,
+   "string_offsets_pointer": "0xb83138",
+   "string_offsets_file_offset": "0xb83138",
+   "entries": [
+    {
+     "field": "StackallocIntBufferSizeLimit",
+     "global_field_index": 45441,
+     "offset_dec": 0,
+     "offset_hex": "0x0"
+    },
+    {
+     "field": "PROBABILISTICMAP_BLOCK_INDEX_MASK",
+     "global_field_index": 45442,
+     "offset_dec": 0,
+     "offset_hex": "0x0"
+    },
+    {
+     "field": "PROBABILISTICMAP_BLOCK_INDEX_SHIFT",
+     "global_field_index": 45443,
+     "offset_dec": 0,
+     "offset_hex": "0x0"
+    },
+    {
+     "field": "PROBABILISTICMAP_SIZE",
+     "global_field_index": 45444,
+     "offset_dec": 0,
+     "offset_hex": "0x0"
+    },
+    {
+     "field": "_stringLength",
+     "global_field_index": 45445,
+     "offset_dec": 16,
+     "offset_hex": "0x10"
+    },
+    {
+     "field": "_firstChar",
+     "global_field_index": 45446,
+     "offset_dec": 20,
+     "offset_hex": "0x14"
+    },
+    {
+     "field": "Empty",
+     "global_field_index": 45447,
+     "offset_dec": 0,
+     "offset_hex": "0x0"
+    }
+   ]
+  }
+ },
+ "assembly_remeasured": {
+  "get_Length": {
+   "vaddr": "0x31e68b0",
+   "file_offset": "0x31e28b0",
+   "insns": 2,
+   "asm": [
+    [
+     "0x31e68b0",
+     "ldr",
+     "w0, [x0, #0x10]"
+    ],
+    [
+     "0x31e68b4",
+     "ret",
+     ""
+    ]
+   ],
+   "x0_loads": [
+    {
+     "addr": "0x31e68b0",
+     "mnemonic": "ldr",
+     "imm_dec": 16,
+     "imm_hex": "0x10"
+    }
+   ]
+  },
+  "get_Chars": {
+   "vaddr": "0x31db018",
+   "file_offset": "0x31d7018",
+   "insns": 15,
+   "asm": [
+    [
+     "0x31db018",
+     "str",
+     "x30, [sp, #-0x20]!"
+    ],
+    [
+     "0x31db01c",
+     "stp",
+     "x20, x19, [sp, #0x10]"
+    ],
+    [
+     "0x31db020",
+     "ldrsw",
+     "x8, [x0, #0x10]"
+    ],
+    [
+     "0x31db024",
+     "mov",
+     "w9, w1"
+    ],
+    [
+     "0x31db028",
+     "mov",
+     "x19, x0"
+    ],
+    [
+     "0x31db02c",
+     "mov",
+     "w20, w1"
+    ],
+    [
+     "0x31db030",
+     "cmp",
+     "x9, x8"
+    ],
+    [
+     "0x31db034",
+     "b.lt",
+     "#0x31db040"
+    ],
+    [
+     "0x31db038",
+     "mov",
+     "x0, xzr"
+    ],
+    [
+     "0x31db03c",
+     "bl",
+     "#0x3377adc"
+    ],
+    [
+     "0x31db040",
+     "add",
+     "x8, x19, w20, sxtw #1"
+    ],
+    [
+     "0x31db044",
+     "ldrh",
+     "w0, [x8, #0x14]"
+    ],
+    [
+     "0x31db048",
+     "ldp",
+     "x20, x19, [sp, #0x10]"
+    ],
+    [
+     "0x31db04c",
+     "ldr",
+     "x30, [sp], #0x20"
+    ],
+    [
+     "0x31db050",
+     "ret",
+     ""
+    ]
+   ],
+   "x0_loads": [
+    {
+     "addr": "0x31db020",
+     "mnemonic": "ldrsw",
+     "imm_dec": 16,
+     "imm_hex": "0x10"
+    }
+   ]
+  },
+  "IsNullOrEmpty": {
+   "vaddr": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "insns": 7,
+   "asm": [
+    [
+     "0x31dffdc",
+     "cbz",
+     "x0, #0x31dfff0"
+    ],
+    [
+     "0x31dffe0",
+     "ldr",
+     "w8, [x0, #0x10]"
+    ],
+    [
+     "0x31dffe4",
+     "cbz",
+     "w8, #0x31dfff0"
+    ],
+    [
+     "0x31dffe8",
+     "mov",
+     "w0, wzr"
+    ],
+    [
+     "0x31dffec",
+     "ret",
+     ""
+    ],
+    [
+     "0x31dfff0",
+     "mov",
+     "w0, #1"
+    ],
+    [
+     "0x31dfff4",
+     "ret",
+     ""
+    ]
+   ],
+   "x0_loads": [
+    {
+     "addr": "0x31dffe0",
+     "mnemonic": "ldr",
+     "imm_dec": 16,
+     "imm_hex": "0x10"
+    }
+   ]
+  }
+ },
+ "literals": {
+  "count": 22102,
+  "literal_6540": "GAME_CURRENT_WORLD",
+  "literal_6540_remeasured": true,
+  "got_slot": "0x41c85b8",
+  "slot_decoded": {
+   "kind": 5,
+   "literal_index": 6540,
+   "literal": "GAME_CURRENT_WORLD"
+  },
+  "xrefs_remeasured": [
+   {
+    "pc": "0x2073260",
+    "slot": "0x41c85b8",
+    "method_vaddr": "0x2073238",
+    "method": "PWC.GameSceneManager.GetCurrentWorldSceneName"
+   },
+   {
+    "pc": "0x207289c",
+    "slot": "0x41c85b8",
+    "method_vaddr": "0x2072888",
+    "method": "PWC.GameSceneManager.SetCurrentWorldSceneName"
+   }
+  ],
+  "xrefs_match_evidence": true,
+  "counts_from_evidence": {
+   "total_literals": 22102,
+   "got_slots_decoding_to_string_literals": 21926,
+   "adrp_ldr_pairs_scanned": 300682,
+   "tiling_mismatches": 0,
+   "blob_bytes": 583836
+  }
+ },
+ "checks": {
+  "length_offset_0x10_three_methods": true,
+  "chars_offset_0x14_get_Chars": true,
+  "metadata_table_agrees_with_cs": true,
+  "literal_6540_is_GAME_CURRENT_WORLD": true,
+  "slot_decodes_to_literal_6540": true,
+  "xref_count": 2
+ },
+ "pending_notes": [
+  "D5 (evidence_ref defasado do execute-next-frame) registrado, nao corrigido aqui: fora do escopo deste filho.",
+  "Validacao por metadata-backed (global-metadata.dat fora do repo) permanece unknown no sentido da acceptance original; aqui a metadata LOCAL verificada (SHA 1ea14cf5...) foi usada como fonte primaria das tabelas."
+ ],
+ "artifacts": [
+  "T023__STRINGS__layout/result.json (this file)",
+  "T023__STRINGS__layout/notes.md",
+  "T023__STRINGS__layout/evidence.json (medicao anterior, reutilizada e re-verificada)"
+ ]
+}
