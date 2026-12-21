@@ -1,0 +1,160 @@
+{
+ "batch": "t026-batch-27-exclusion",
+ "calls": [
+  {
+   "class": "native_runtime",
+   "kind": "BL",
+   "section": ".text",
+   "site": "0x2236ba0",
+   "target": "0x1b886e8"
+  },
+  {
+   "class": "native_runtime",
+   "kind": "BL",
+   "section": ".text",
+   "site": "0x2236bd0",
+   "target": "0x1b88694"
+  },
+  {
+   "class": "unnamed_outside_game_range_indirect_or_unbounded",
+   "kind": "BL",
+   "one_level_probe": "BLR no corpo",
+   "section": "il2cpp",
+   "site": "0x2236c00",
+   "target": "0x2fc1730"
+  },
+  {
+   "class": "native_runtime",
+   "kind": "BL",
+   "section": ".text",
+   "site": "0x2236c14",
+   "target": "0x1b88980"
+  }
+ ],
+ "calls_by_class": {
+  "native_runtime": 3,
+  "unnamed_outside_game_range_indirect_or_unbounded": 1
+ },
+ "checks": {
+  "P1_named_callees_classified": {
+   "detail": {
+    "named_game_qa_to_game": 0,
+    "named_non_game": 0,
+    "named_qa": 0
+   },
+   "pass": true
+  },
+  "P2_unnamed_targets_non_game": {
+   "detail": {
+    "inside_game_range": 0,
+    "managed_outside_game_range": 1,
+    "native_runtime": 3,
+    "plt_import": 0
+   },
+   "pass": true
+  },
+  "P3_no_unbound_indirect_call": {
+   "detail": {
+    "blr_in_window": 0,
+    "callee_with_indirect_call_or_unbounded": [
+     "0x2fc1730"
+    ]
+   },
+   "pass": true
+  },
+  "P4_trigger_confined_to_qa": {
+   "detail": {
+    "direct_callers": [
+     "PWC.QA.RTA.RTATaskCoroutineBridge.Run"
+    ],
+    "owner_method": "PWC.QA.RTA.RTATaskCoroutineBridge.Wrapper_Internal",
+    "owner_vaddrs": [
+     "0x2236320"
+    ]
+   },
+   "pass": true
+  },
+  "P5_window_inventory": {
+   "detail": {
+    "bytes": 152,
+    "call_sites_in_flow_census": 4,
+    "call_sites_swept": 4,
+    "capped": false,
+    "indirect_branches_br": [],
+    "method": "varredura linear de toda a janela",
+    "sha256_matches_raw": true,
+    "sha256_matches_so": true,
+    "window": [
+     "0x2236b80",
+     "0x2236c18"
+    ]
+   },
+   "pass": true
+  },
+  "P6_no_fabricated_lifecycle": {
+   "detail": "nenhum estado, yield ou conclusão é afirmado",
+   "pass": true
+  },
+  "directionality_no_game_to_qa_subscription": {
+   "detail": [],
+   "pass": true
+  }
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.",
+ "game_callees_qa_to_game": [],
+ "game_executed": false,
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<Wrapper_Internal>d__5",
+  "owner": "PWC.QA.RTA.RTATaskCoroutineBridge",
+  "type_definition_index": 5152,
+  "type_token": "0x02001422"
+ },
+ "inputs": {
+  "census": {
+   "path": "out/recon/t026-flow-census/02001422.json",
+   "sha256": "9ec71bf17e2ec99951e6ced76b0bafb409499e635560080982f33b0f8efd4853"
+  },
+  "out/recon/il2cpp/libil2cpp.so": {
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728"
+  },
+  "out/recon/il2cpp/metadata_methods.jsonl": {
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb"
+  }
+ },
+ "method": {
+  "method_definition_index": 29139,
+  "name": "MoveNext",
+  "token": "0x060071d4",
+  "vaddr": "0x2236b80"
+ },
+ "queue_modified": false,
+ "review_gate": "aguarda revisão independente; a fila não permite claim (T022-T025 pendentes)",
+ "schema_version": 1,
+ "semantic_completion": false,
+ "task": "T026/STATE_MACHINE/02001422",
+ "title": "Reconcile lifecycle PWC.QA.RTA.RTATaskCoroutineBridge::<Wrapper_Internal>d__5",
+ "unknowns": [
+  {
+   "id": "U6",
+   "targets": [
+    "0x2fc1730"
+   ],
+   "unknown": "funções gerenciadas sem nome, fora do código do jogo, que fazem chamada indireta no próprio corpo (internos do chamado, tolerados pelo padrão como U4 dos lotes 20-24); o alvo final dessas chamadas não foi seguido"
+  },
+  {
+   "id": "U9",
+   "unknown": "alvos gerenciados sem nome fora da faixa do Assembly-CSharp são classificados como não-jogo pela faixa de endereço; instâncias de genéricos definidos no jogo poderiam, em tese, estar fora dessa faixa e não foram descartadas"
+  },
+  {
+   "id": "U5",
+   "unknown": "a janela medida vai até o próximo método da metadata; corpo completo e caminhos de exceção não provados (complete_body_proven=false)"
+  }
+ ],
+ "verdict": {
+  "blocking_checks": [],
+  "meaning": "registro documentado da exclusão, não verificação dela; nenhum contrato de ciclo de vida; aceite do pai T026 não afirmado",
+  "recommendation": "accept_exclusion_record"
+ }
+}
