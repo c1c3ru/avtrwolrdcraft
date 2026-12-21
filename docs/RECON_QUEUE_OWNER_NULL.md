@@ -119,12 +119,32 @@ repositório, então não há hash para citar:
   `generic_method_functions.jsonl` e `method_specs_identity.jsonl`.
 - `T024/GENERICS/invokers-rgctx`: falta `invoker_map.jsonl`.
 
+## Aplicado na fila (revisão 2395 → 2405)
+
+Decisão do usuário: voltar os 4 não aceitos para `pending`. A gravação foi
+feita por `tools/apply_hash_review_187.py`, que lê os fragmentos crus (o
+`load_shard` recusava T023 e T024), aplica a mudança, roda a validação
+completa da fila e grava por `write_shard`/`write_index`, com uma revisão e
+uma entrada de histórico por registro. Rodar de novo é recusado.
+
+- Os 6 aceitos têm `evidence_refs` com os hashes citados (incluindo o
+  próprio `hash-review-187.json`) e o parecer novo; o parecer anterior fica
+  citado na nota e nos arquivos `review*.json` da pasta.
+- Os 4 não aceitos estão `pending`, sem parecer, com o motivo em
+  `next_action` e na última tentativa (`reopened_at`, `reopen_note`).
+- `recon_queue.py verify` volta a dar zero divergências e `status` carrega:
+  done 743, pending 175, ready 11, blocked_external 20, rejected 1.
+
+`T023/STRINGS/layout` continua `done` e depende de
+`T023/FIELD_OFFSETS/dictionary`, que agora está `pending`. O contrato de
+String foi conferido sem o dicionário, mas a ferramenta da fila não
+aceitaria esse parecer hoje por causa da dependência aberta.
+
 ## O que segue aberto na #187
 
-- Gravar na fila as evidências dos 6 aceitos e decidir o que fazer com os 4
-  não aceitos. Enquanto os 4 estiverem `done` sem evidência, a ferramenta da
-  fila continua sem carregar.
-- Decidir se `owner` deve continuar `null` nos 376 registros ou receber o
+- Decidir se `T023/STRINGS/layout` fica `done` com a dependência aberta.
+- Refazer os 4 registros reabertos, com os entregáveis versionados.
+- Decidir se `owner` deve continuar `null` nos 372 registros ou receber o
   identificador do lote, com nota de procedência. Esta etapa não decide isso.
 - As 20 classes T020 em `blocked_external`, os 97 filhos T026 pendentes e o
   HomePlay continuam como estavam.
