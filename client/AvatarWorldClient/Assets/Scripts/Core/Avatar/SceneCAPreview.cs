@@ -1,5 +1,3 @@
-using System;
-
 namespace AvatarWorld.Core.Avatar
 {
     /// <summary>Isolated avatar pose preview, not an avatar–item interaction.</summary>
@@ -7,12 +5,11 @@ namespace AvatarWorld.Core.Avatar
     {
         public static string ClipFor(SceneCAInstanceInfo source, CAHandlerEntry handler, int index, int avatarSpineType)
         {
+            // A prévia isolada só foi implementada e validada para o adulto (Character).
             if (avatarSpineType != (int)ContextualAnimationRules.SpineKind.Character ||
-                source.SpineType != avatarSpineType || source.Count < 1 || handler == null ||
-                handler.spineType != source.SpineType ||
-                !string.Equals(source.CatalogName, handler.name, StringComparison.Ordinal) ||
+                CAEligibilityRules.Check(source, handler, avatarSpineType) != CAEligibility.Eligible ||
                 !string.IsNullOrEmpty(handler.lockedAnimation) ||
-                handler.configs == null || index < 0 || index >= handler.configs.Length)
+                index < 0 || index >= handler.configs.Length)
                 return null;
 
             var cfg = handler.configs[index];

@@ -19,11 +19,16 @@ namespace AvatarWorld.Runtime
         Text _pageLabel, _status;
         Button _previous, _next;
         int _page;
+        int _otherAvatarCount;
 
         public void Begin(List<(SceneCAInstanceInfo info, CAHandlerEntry handler)> interactions, Action onClose,
-            Func<string, bool> canPreview = null, Func<string, bool> tryPreview = null)
+            Func<string, bool> canPreview = null, Func<string, bool> tryPreview = null,
+            int avatarSpineType = (int)ContextualAnimationRules.SpineKind.Character)
         {
             _onClose = onClose;
+            // Só oferece as interações do tipo de avatar atual (#219, etapa 1); as demais são contadas, não listadas.
+            interactions = CAEligibilityRules.ForAvatar(interactions, avatarSpineType, out var excluded);
+            excluded.TryGetValue(CAEligibility.OtherSpineType, out _otherAvatarCount);
             _canPreview = canPreview;
             _tryPreview = tryPreview;
             _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
@@ -37,7 +42,7 @@ namespace AvatarWorld.Runtime
                         var config = handler.configs[i];
                         if (config == null || string.IsNullOrEmpty(config.name)) continue;
                         _rows.Add(($"{handler.folderName} / {config.name} ({info.Count}×)",
-                            SceneCAPreview.ClipFor(info, handler, i, (int)ContextualAnimationRules.SpineKind.Character)));
+                            SceneCAPreview.ClipFor(info, handler, i, avatarSpineType)));
                     }
                 }
             }
@@ -85,7 +90,9 @@ namespace AvatarWorld.Runtime
             }
             _displayed.Clear();
             if (_rows.Count == 0)
-                _status.text = "Nenhuma interação resolvida nesta cena.";
+                _status.text = _otherAvatarCount > 0
+                    ? $"Nenhuma interação para este avatar ({_otherAvatarCount} de outro tipo)."
+                    : "Nenhuma interação resolvida nesta cena.";
             int start = _page * PageSize;
             for (int i = start; i < Math.Min(start + PageSize, _rows.Count); i++)
             {
