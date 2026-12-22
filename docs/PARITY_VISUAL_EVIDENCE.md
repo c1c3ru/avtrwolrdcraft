@@ -59,5 +59,8 @@ sessões, perfil, digest do binário e revisão no relatório. O APK original n�
 Os checks não provam que as sessões ocorreram, que o APK foi instalado ou que veio
 do commit declarado. Arquive o comprovante de build/instalação e o roteiro junto
 com as evidências. PNGs idênticos podem resultar de sessões distintas e não são
-rejeitados só por terem o mesmo hash. O status continua `measurement_only`;
-calibração real, limiares e aceite Android não foram realizados por esta entrega.
+rejeitados só por terem o mesmo hash. O CLI rejeita referências ao mesmo arquivo
+(inclusive hardlinks e links simbólicos) em qualquer par de capturas; isso não
+prova que cópias independentes sejam provenientes de sessões distintas. O status
+continua `measurement_only`; calibração real, limiares e aceite Android não foram
+realizados por esta entrega.

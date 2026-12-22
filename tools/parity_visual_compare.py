@@ -7,6 +7,7 @@ import hashlib
 import io
 import itertools
 import json
+import os
 import re
 from pathlib import Path
 
@@ -33,13 +34,17 @@ def required_text(obj, key):
 def read_capture(capture, directory):
     context = {key: required_text(capture, key) for key in ("device", "state", "build")}
     path = required_text(capture, "image")
-    data = (directory / path).read_bytes()
+    with (directory / path).open("rb") as source:
+        # Identify the opened file, not just its pathname (hardlinks are aliases).
+        stat = os.fstat(source.fileno())
+        file_identity = (stat.st_dev, stat.st_ino)
+        data = source.read()
     with Image.open(io.BytesIO(data)) as im:
         if im.format != "PNG" or im.mode != "RGB":
             raise ValueError(f"{path}: expected an RGB PNG capture")
         pixels = np.asarray(im, dtype=np.float64) / 255.0
     context.update(image=path, sha256=hashlib.sha256(data).hexdigest())
-    return context, pixels, (directory / path).resolve()
+    return context, pixels, file_identity
 
 
 def required_hex(obj, key, length):
