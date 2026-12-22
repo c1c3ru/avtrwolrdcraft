@@ -1,0 +1,34 @@
+{
+ "batch": "t026-batch-27",
+ "child": "T026/STATE_MACHINE/020013aa",
+ "claim": "The state machine <DragLevelItemTo>d__47 of PWC.QA.Autoplay.QAAutoPlayLevel exists in the DiffableCs source (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs, lines 855-894) with the fields and iterator link recorded in result.json. A prior exclusion-review verdict (batch-21) was independently reviewed as partial with blocking unknowns U1, U2, U3, U4, U5, U6; the child stays pending and no lifecycle is certified.",
+ "status": "pending_candidate (U1, U2, U3, U4, U5, U6)",
+ "blocking_unknowns": [
+  "U1",
+  "U2",
+  "U3",
+  "U4",
+  "U5",
+  "U6"
+ ],
+ "scheduler_unknown": "U3",
+ "blocking_unknowns_detail": {
+  "U1": "Identity of all unresolved BL targets: the 9 census sites (all 0x1b886e8) plus the 25 extra sites found by linear disassembly beyond the census reachable set \u2014 15 distinct targets (0x1b886e8, 0x1b88694, 0x1b8885c, 0x1b88970, 0x1b88980, 0x21f0ac8, 0x21f0b60, 0x339a46c, 0x3ccb8d8, 0x3ccab90, 0x28802a0, 0x229e510, 0x22e8320, 0x339e360, 0x2b2b114). Whether any of them reaches game code is unestablished. Two addresses coincide with resolved targets in sibling censuses (0x339a46c, 0x3ccb8d8) but that is not a metadata pin for this child.",
+  "U2": "Jump-table state-body semantics and the coroutines.jsonl callee_count: the census reachable set excludes the four state bodies, so their semantics are only what this run's linear disassembly + jump-table resolution shows (flow_observed), with no census pin; and callee_count 4 in coroutines.jsonl (line 243) is not reproducible from any count derived here.",
+  "U3": "Trigger/activation \u2014 who calls the private DragLevelItemTo factory besides the native calls from siblings 020013a9 (site 0x21f4568) and 020013ab (site 0x21f4ab8), what passes the LevelItem/position/duration arguments, and how (or whether) the returned enumerator is driven as a coroutine. No StartCoroutine call and no .cs caller is visible in the owner file.",
+  "U4": "All lifecycle behaviour beyond the measured window: entry/factory/ctor bytes, full state/yield set in semantic terms, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects. The window is bounded (892 bytes, complete_body_proven false) and the BL at 0x21f4980 is the last instruction, its fallthrough exiting the window.",
+  "U5": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. No required dependency is hidden or fabricated: whatever T022\u2013T025 certify (helpers, generics, scheduler contracts) is outside this verdict.",
+  "U6": "QA/autoplay boundary \u2014 whether anything in the game runs this machine at all, on what timing, and what happens on stop/host destruction. No claim is made that it is a running Unity coroutine. Two QA siblings do call its factory natively, which shows QA-internal driving, not game driving."
+ },
+ "evidence": [
+  "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs (blob 55340d7858da50881db0d15865f39a12b64ce7c4, lines 855-894)",
+  "reports/recon/tasks/T026.json (rev 2339, state pending)",
+  "prior-batch-21/020013aa/result.json + claim.json + notes.md (batch-21, base main 5b583264, queue rev 2210)"
+ ],
+ "limits": [
+  "MoveNext body is an empty stub in the DiffableCs output (`private override bool MoveNext() { }`, line 880); no state, transition, yield or error path is established from this file.",
+  "No lifecycle/temporal contract is claimed in this package for this child.",
+  "Disassembly of libil2cpp.so was not re-measured here; method-address resolution needs metadata_methods.jsonl, which is absent from the repo (known dominant blocker).",
+  "Prior verdict is PARTIAL (hidden_dependency_proof NOT PROVEN); it does not certify the lifecycle and does not propose done."
+ ]
+}

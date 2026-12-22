@@ -1,0 +1,34 @@
+{
+ "batch": "t026-batch-27",
+ "child": "T026/STATE_MACHINE/020013af",
+ "claim": "The state machine <DragVisibleLevelItemsToRandomConsumers>d__24 of PWC.QA.Autoplay.QAAutoPlayLevel exists in the DiffableCs source (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs, lines 1058-1101) with the fields and iterator link recorded in result.json. A prior exclusion-review verdict (batch-21) was independently reviewed as partial with blocking unknowns U1, U2, U3, U4, U5, U6; the child stays pending and no lifecycle is certified.",
+ "status": "pending_candidate (U1, U2, U3, U4, U5, U6)",
+ "blocking_unknowns": [
+  "U1",
+  "U2",
+  "U3",
+  "U4",
+  "U5",
+  "U6"
+ ],
+ "scheduler_unknown": "U4",
+ "blocking_unknowns_detail": {
+  "U1": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion.",
+  "U2": "Identities of the 21 unnamed BL targets and the 6 BLR targets \u2014 which methods they are, whether any is game code, and what the delegate invoked at 0x21f624c (consumerCondition Predicate<ILevelConsumer>) resolves to at runtime.",
+  "U3": "All lifecycle behavior beyond the measured window: entry, states, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects. No transition table is claimed.",
+  "U4": "Entry/factory/ctor \u2014 how the machine is created, what initial state it starts in, and whether any scheduler or caller ever drives it. The start function alone would not certify the coroutine even if it were measured.",
+  "U5": "Whether any of the game methods this machine calls is itself required-scope game logic whose only driver is this QA machine, and what each of those methods does (their own contracts live outside this child).",
+  "U6": "Field value semantics at runtime \u2014 which level items/consumers are collected, how the used-consumers counters evolve, and what the drag decisions depend on."
+ },
+ "evidence": [
+  "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs (blob 55340d7858da50881db0d15865f39a12b64ce7c4, lines 1058-1101)",
+  "reports/recon/tasks/T026.json (rev 2339, state pending)",
+  "prior-batch-21/020013af/result.json + claim.json + notes.md (batch-21, base main 5b583264, queue rev 2210)"
+ ],
+ "limits": [
+  "MoveNext body is an empty stub in the DiffableCs output (`private override bool MoveNext() { }`, line 1087); no state, transition, yield or error path is established from this file.",
+  "No lifecycle/temporal contract is claimed in this package for this child.",
+  "Disassembly of libil2cpp.so was not re-measured here; method-address resolution needs metadata_methods.jsonl, which is absent from the repo (known dominant blocker).",
+  "Prior verdict is PARTIAL (hidden_dependency_proof NOT PROVEN); it does not certify the lifecycle and does not propose done."
+ ]
+}

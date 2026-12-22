@@ -1,0 +1,32 @@
+{
+ "batch": "t026-batch-27",
+ "child": "T026/STATE_MACHINE/020013a6",
+ "claim": "The state machine <DragCharacterToClosestDropArea>d__28 of PWC.QA.Autoplay.QAAutoPlayLevel exists in the DiffableCs source (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs, lines 697-733) with the fields and iterator link recorded in result.json. A prior exclusion-review verdict (batch-20) was independently reviewed as partial with blocking unknowns U1, U2, U3, U4, U5; the child stays pending and no lifecycle is certified.",
+ "status": "pending_candidate (U1, U2, U3, U4, U5)",
+ "blocking_unknowns": [
+  "U1",
+  "U2",
+  "U3",
+  "U4",
+  "U5"
+ ],
+ "scheduler_unknown": "U3",
+ "blocking_unknowns_detail": {
+  "U1": "Dependency unknowns T022, T023, T024, T025 \u2014 the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion.",
+  "U2": "All lifecycle behavior: entry, states, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects; the inspection window is a bound, not a proven complete body.",
+  "U3": "Entry/driver \u2014 which QA code creates and drives this machine, on what timing, and what happens on stop/host destruction. The start function alone would not certify the coroutine even if it were measured.",
+  "U4": "Identity and purpose of 0x25cb120 \u2014 which managed method it is, whether it is game, QA or Unity code, and what game logic (if any) it implements.",
+  "U5": "Delegate type and purpose of 0x2eae6ec \u2014 which delegate is constructed and what it will invoke."
+ },
+ "evidence": [
+  "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs (blob 55340d7858da50881db0d15865f39a12b64ce7c4, lines 697-733)",
+  "reports/recon/tasks/T026.json (rev 2339, state pending)",
+  "prior-batch-20/020013a6/result.json + claim.json + notes.md (batch-20, base main 5b583264, queue rev 2210)"
+ ],
+ "limits": [
+  "MoveNext body is an empty stub in the DiffableCs output (`private override bool MoveNext() { }`, line 719); no state, transition, yield or error path is established from this file.",
+  "No lifecycle/temporal contract is claimed in this package for this child.",
+  "Disassembly of libil2cpp.so was not re-measured here; method-address resolution needs metadata_methods.jsonl, which is absent from the repo (known dominant blocker).",
+  "Prior verdict is PARTIAL (hidden_dependency_proof NOT PROVEN); it does not certify the lifecycle and does not propose done."
+ ]
+}
