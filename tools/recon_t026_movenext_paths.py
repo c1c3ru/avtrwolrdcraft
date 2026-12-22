@@ -65,8 +65,15 @@ def field_offsets(root, types):
 
 
 class Machine:
-    def __init__(self, binary, index, start, stop, state_off, current_off):
+    def __init__(self, binary, index, start, stop, state_off, current_off, eh_sites=None, max_paths=None,
+                 plt=None):
+        """eh_sites: optional call-site table (recon_eh_tables): a call inside a
+        protected range also forks to its landing pad, as the unwinder would
+        for a managed exception, with x1 = the selector of that range."""
         self.binary, self.index = binary, index
+        self.eh_sites = [s for s in (eh_sites or []) if s["landing_pad"]]
+        self.max_paths = max_paths or MAX_PATHS
+        self.plt = plt or {}  # PLT stub -> imported symbol, to name `import:` calls
         self.start, self.stop = start, stop
         self.state_off, self.current_off = state_off, current_off
         md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
@@ -107,6 +114,8 @@ class Machine:
     def label(self, target):
         section = self.binary.section_of(target)
         kind = {".text": "native", ".plt": "import", "il2cpp": "managed"}.get(section, section or "?")
+        if kind == "import" and target in self.plt:
+            return f"import:{self.plt[target]}"
         return f"{kind}:{target:#x}"
 
     # ------------------------------------------------------------ memory
@@ -139,8 +148,8 @@ class Machine:
         paths = []
         stack = [{"pc": self.start, "regs": {0: THIS, "sp": ("sp", 0)}, "state": initial_state, "writes": [],
                   "current": [], "calls": [], "conds": 0, "flags": None, "visits": collections.Counter(),
-                  "steps": 0, "frame": {}}]
-        while stack and len(paths) < MAX_PATHS:
+                  "steps": 0, "frame": {}, "eh_taken": [], "exceptions": []}]
+        while stack and len(paths) < self.max_paths:
             p = stack.pop()
             end = self.step_path(p, stack)
             paths.append(end)
@@ -150,16 +159,40 @@ class Machine:
     def finish(self, p, kind, ret=None):
         return {"end": kind, "state_after": p["writes"][-1] if p["writes"] else "unchanged",
                 "returns": ret, "current_writes": p["current"], "calls": p["calls"],
-                "open_conditions": p["conds"]}
+                "open_conditions": p["conds"], "exceptions": p["exceptions"]}
 
     def fork(self, p, stack, taken_pc, fall_pc):
         other = {**p, "regs": dict(p["regs"]), "frame": dict(p["frame"]), "writes": list(p["writes"]),
+                 "eh_taken": list(p["eh_taken"]), "exceptions": list(p["exceptions"]),
                  "current": list(p["current"]),
                  "calls": list(p["calls"]), "visits": collections.Counter(p["visits"]), "conds": p["conds"] + 1}
         other["pc"] = taken_pc
         stack.append(other)
         p["conds"] += 1
         p["pc"] = fall_pc
+
+    def exception_edge(self, p, stack, pc):
+        """Fork to the landing pad of the protected range holding the call at
+        `pc` (once per landing pad per path): the callee may throw."""
+        if not self.eh_sites:
+            return
+        for site in self.eh_sites:
+            if site["start"] <= pc < site["end"]:
+                break
+        else:
+            return
+        lp = site["landing_pad"]
+        if lp in p["eh_taken"]:
+            return
+        p["eh_taken"].append(lp)
+        other = {**p, "regs": {k: v for k, v in p["regs"].items() if k == "sp" or not isinstance(k, int) or k >= 19},
+                 "frame": dict(p["frame"]), "writes": list(p["writes"]), "current": list(p["current"]),
+                 "calls": list(p["calls"]), "visits": collections.Counter(p["visits"]), "conds": p["conds"] + 1,
+                 "eh_taken": list(p["eh_taken"]), "exceptions": p["exceptions"] + [[hex(pc), hex(lp)]],
+                 "flags": None, "pc": lp}
+        other["regs"][0] = unknown("exception")
+        other["regs"][1] = site["selector"]
+        stack.append(other)
 
     def cond_value(self, cc, flags):
         if flags is None:
@@ -197,6 +230,8 @@ class Machine:
             if m == "ret":
                 return self.finish(p, "ret", as_w(regs.get(0, unknown())) if is_const(regs.get(0)) else
                                    ("unknown" if not is_const(regs.get(0)) else regs.get(0)))
+            if m in ("bl", "blr"):
+                self.exception_edge(p, stack, pc)
             if m in ("bl",):
                 target = ops[0].imm
                 names = self.index.names(target)
@@ -422,10 +457,14 @@ def summarize(paths, classify=None):
     out = collections.OrderedDict()
     for path in paths:
         kind = classify(path) if classify else None
-        key = (kind, path["end"], str(path["state_after"]), str(path["returns"]))
+        via = bool(path.get("exceptions"))
+        key = (kind, via, path["end"], str(path["state_after"]), str(path["returns"]))
         row = out.setdefault(key, {"end": path["end"], "state_after": path["state_after"],
                                    "returns": path["returns"], "paths": 0, "current_writes": set(),
                                    "calls": collections.Counter(), "max_open_conditions": 0})
+        if via:
+            row["via_exception"] = True
+            row.setdefault("landing_pads", set()).update(lp for _, lp in path["exceptions"])
         if classify:
             row["kind"] = kind
         row["paths"] += 1
@@ -433,17 +472,19 @@ def summarize(paths, classify=None):
         row["calls"].update(dict.fromkeys(path["calls"], 1))
         row["max_open_conditions"] = max(row["max_open_conditions"], path["open_conditions"])
     return [{**r, "current_writes": sorted(r["current_writes"]),
+             **({"landing_pads": sorted(r["landing_pads"])} if "landing_pads" in r else {}),
              "calls": [c for c, _ in r["calls"].most_common()]} for r in out.values()]
 
 
-def analyze(binary, index, start, stop, state_off, current_off, classify=None, seeds=(-2, -1, 0)):
+def analyze(binary, index, start, stop, state_off, current_off, classify=None, seeds=(-2, -1, 0),
+            eh_sites=None, max_paths=None, plt=None):
     """Run every starting state reachable from `seeds` ({-2, -1, 0}), to a fixpoint over
     the states the walked paths store back; then one value above the largest,
     as 'other'. Returns (states, lexical-only immediates, executed addresses).
     Immediates that the lexical scan finds stored at the state
     offset but no walked path stores are listed apart, not run (the scan does
     not know the base register, so it can pick up stores to other objects)."""
-    machine = Machine(binary, index, start, stop, state_off, current_off)
+    machine = Machine(binary, index, start, stop, state_off, current_off, eh_sites, max_paths, plt)
     result, todo = {}, set(seeds)
     while todo:
         s = min(todo)
