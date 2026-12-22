@@ -1,28 +1,56 @@
-# T026/STATE_MACHINE/020013a6 — revisão da exclusão (t026-batch-27-exclusion)
+# Notes — T026/STATE_MACHINE/020013a6
 
-- Máquina: `<DragCharacterToClosestDropArea>d__28` de `PWC.QA.Autoplay.QAAutoPlayLevel` (enumerator_metadata_interface, token 0x020013a6).
-- Exclusão registrada: Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.
-- MoveNext em 0x21f3db0; janela medida ['0x21f3db0', '0x21f3f64'] (436 bytes, SHA-256 conferido no .so: True).
-- Chamadas por classe: {'named_non_game': 4, 'named_qa': 1, 'native_runtime': 11, 'unnamed_outside_game_range_indirect_or_unbounded': 2}.
+- Machine: `<DragCharacterToClosestDropArea>d__28` — Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayLevel::<DragCharacterToClosestDropArea>d__28
+- Owner: `PWC.QA.Autoplay.QAAutoPlayLevel` (type_definition_index 5028, type_token 0x020013a6)
+- Queue: state `pending`, disposition `excluded_reimplementation_scope_only`, kind `enumerator_metadata_interface`; dependencies T022, T023, T024, T025.
+- Base of this package: main HEAD `357deda8` (observed at download 2026-12-21 ~23:35), index rev 2405, T026 shard rev 2339 (SHA `5b01cfee3a2f...`, counts 353/0/97/0/0/450). Drift recorded by the coordinator: index revs 2396–2405 reopened 4 done children of T023/T024 (done 747→743); the T026 shard was not touched.
 
-## Critérios P1–P6
+## DiffableCs evidence
 
-- P1_named_callees_classified: passa — {"named_non_game": 4, "named_qa": 1, "named_game_qa_to_game": 0}
-- P2_unnamed_targets_non_game: passa — {"managed_outside_game_range": 2, "native_runtime": 11, "plt_import": 0, "inside_game_range": 0}
-- P3_no_unbound_indirect_call: passa — {"blr_in_window": 0, "callee_with_indirect_call_or_unbounded": ["0x25cb120", "0x2eae6ec"]}
-- P4_trigger_confined_to_qa: passa — {"owner_method": "PWC.QA.Autoplay.QAAutoPlayLevel.DragCharacterToClosestDropArea", "owner_vaddrs": ["0x21efb64"], "direct_callers": ["PWC.QA.Autoplay.QAAutoPlayLevel+<RunGeneralCoroutine>d__5.MoveNext"]}
-- P5_window_inventory: passa — {"window": ["0x21f3db0", "0x21f3f64"], "bytes": 436, "sha256_matches_so": true, "sha256_matches_raw": true, "capped": false, "method": "varredura linear de toda a janela", "call_sites_swept": 18, "call_sites_in_flow_census": 18, "indirect_branches_br": []}
-- P6_no_fabricated_lifecycle: passa — "nenhum estado, yield ou conclusão é afirmado"
-- directionality_no_game_to_qa_subscription: passa — []
+- File: `out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs` — 56562 bytes, blob `55340d7858da50881db0d15865f39a12b64ce7c4`, verified against main@357deda8 (git blob SHA recomputed locally from the downloaded bytes; byte-identical to the prior owner.cs, SHA-256 `e065409612cc19a10af7f4f67b621e79a14fcbc1edb10d2b9cd3d8ffe3d585af`).
+- Machine class: lines 697-733. Implements `IEnumerator<Object>, IEnumerator, IDisposable`.
+- Fields:
+  - `private int <>1__state; //Field offset: 0x10`
+  - `private object <>2__current; //Field offset: 0x18`
+  - `public LevelCharacter character; //Field offset: 0x20`
+  - `public QAAutoPlayLevel <>4__this; //Field offset: 0x28`
+- Iterator link: `[IteratorStateMachine(typeof(<DragCharacterToClosestDropArea>d__28))]` at line 1708; declaring method (line 1709): `private IEnumerator DragCharacterToClosestDropArea(LevelCharacter character) { }`.
+- MoveNext: line 719 — `private override bool MoveNext() { }` (empty stub in DiffableCs output).
+- No mention of `StartCoroutine`/`StopCoroutine` anywhere in the file (grep: 0 occurrences, re-checked on the fresh download) — nothing shows how, or whether, the machine is driven.
 
-## Desconhecidos
+## Limits
 
-- U6: funções gerenciadas sem nome, fora do código do jogo, que fazem chamada indireta no próprio corpo (internos do chamado, tolerados pelo padrão como U4 dos lotes 20-24); o alvo final dessas chamadas não foi seguido
-- U9: alvos gerenciados sem nome fora da faixa do Assembly-CSharp são classificados como não-jogo pela faixa de endereço; instâncias de genéricos definidos no jogo poderiam, em tese, estar fora dessa faixa e não foram descartadas
-- U5: a janela medida vai até o próximo método da metadata; corpo completo e caminhos de exceção não provados (complete_body_proven=false)
+- The DiffableCs file proves existence, structure, fields and the iterator link. It does not prove any state, transition, yield, completion, error or cancel path.
+- No lifecycle contract is claimed for this child in this package.
+- Disassembly re-measurement was not done here: method-address resolution needs `metadata_methods.jsonl`, absent from the repo (known dominant blocker; 404 on main, verified 2026-12-21).
 
-## Recomendação
+## Prior work (batch-20, base main 5b583264, queue rev 2210, 2026-12-12)
 
-**accept_exclusion_record**. registro documentado da exclusão, não verificação dela; nenhum contrato de ciclo de vida; aceite do pai T026 não afirmado.
+- Verdict: **partial — hidden_dependency_proof NOT PROVEN.** MoveNext calls 0x25cb120, a substantial il2cpp-section method (~0x250 bytes) whose identity and purpose cannot be established without metadata_methods.jsonl, and 0x2eae6ec, a delegate-construction-like helper whose delegate type and purpose are likewise unestablished.
+- Independent review (lotes 20–24, `batch-20-24-report.md` §2–3): this child is listed as Partial; final count 46 accept / 45 partial / 0 reject. Report partial reason: 0x25cb120, método gerenciado substancial sem identidade, P2.
+- The prior package was copied verbatim into `prior-batch-20/020013a6/` (SHA-256 verified file by file against the source; see `result.json` > `prior_work.files`). Nothing was re-measured here.
+- Prior `file_offset` (verbatim, not re-derived here): MoveNext vaddr 0x21f3db0 → file_offset 0x21efdb0; derivation recorded in the prior package: vaddr - 0x4000; delta re-derived from the R E LOAD program header of il2cpp_in/libil2cpp.so (offset 0x1910d6c, vaddr 0x1914d6c) and confirmed by every resolved metadata_target in this census (all delta 0x4000).
+- Prior-work check in the other earlier lots: batch-02/03/04 and batch-25 hold no work package for this child — the short id appears there only inside queue snapshots / queue-proposal JSONs (listings, not work). No disassembly contract with an independent accept-partial verdict exists for this child outside batch-20.
+- Queue-record discrepancy (read, not fixed): the live queue record (rev 2339) still lists `attempts=[]` and `review=null` for this child, although the batch-20 package above exists locally; the prior work was never imported into the queue. This package does not modify the queue.
 
-A tarefa segue `pending` na fila e aguarda revisão independente.
+## Blocking unknowns (verbatim from the prior result.json)
+
+Per the lot-26 decision applied to lot 27, the blocker is recorded as a list (`blocking_unknowns[]`), not a single slot. The scheduler/driver unknown is registered as a blocker, not as a detail (lot-26 "scheduler as blocker" rule).
+
+Fix-up revisor 2 (lote 27, 2026-12-22): U1, U2, U6 restaurado(s) em blocking_unknowns[] — estavam no result.json prévio verbatim e tinham sido retirados sem justificativa; nenhum id excluído.
+
+Exclusão adjudicada (lote 27, 2026-12-22): U6 excluído de blocking_unknowns[] — global-coverage scope statement, not a blocker of this child (adjudicação da re-revisão do revisor 2; precedente: U9 no grupo C, trabalhador 3).
+
+- **U1** — Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion.
+- **U2** — All lifecycle behavior: entry, states, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects; the inspection window is a bound, not a proven complete body.
+- **U3** — Entry/driver — which QA code creates and drives this machine, on what timing, and what happens on stop/host destruction. The start function alone would not certify the coroutine even if it were measured.
+- **U4** — Identity and purpose of 0x25cb120 — which managed method it is, whether it is game, QA or Unity code, and what game logic (if any) it implements.
+- **U5** — Delegate type and purpose of 0x2eae6ec — which delegate is constructed and what it will invoke.
+
+Excluded from `blocking_unknowns[]` (not blockers of this child):
+
+- U6: global-coverage scope statement, not a blocker of this child
+
+## Status in this package
+
+- Claim status: **pending_candidate (U1, U2, U3, U4, U5)**. The child stays pending in the queue.
