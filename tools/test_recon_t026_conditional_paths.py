@@ -135,3 +135,57 @@ class TextTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ldr w20,[x0,#0x10]; cmp w20,#2; cset w0,lo; ret  -> returns 1 for states 0 and 1, else 0
+CSET = [0xB9401014, 0x71000A9F, 0x1A9F27E0, RET]
+
+# Diamond repeated twice: two open conditions on x1 that join again, then
+# a store of state 1 and return 1. Without merging: 4 paths; with merging,
+# the second branch's join keeps one path per configuration.
+#   0x1000 cbz x1, +8      (open)
+#   0x1004 nop
+#   0x1008 cbz x2, +8      (join point; open)
+#   0x100c nop
+#   0x1010 mov w9,#1 ; str w9,[x0,#0x10] ; mov w0,#1 ; ret
+DIAMOND = [0xB4000041, 0xD503201F, 0xB4000042, 0xD503201F,
+           0x52800029, 0xB9001009, 0x52800020, RET]
+
+
+class CsetAndMergeTests(unittest.TestCase):
+    def test_cset_return_is_decided_by_the_state(self):
+        states, _, _ = run(CSET, classify=tool.classify_enumerator, seeds=(0, 1, 2))
+        self.assertEqual(states["0"]["outcomes"][0]["returns"], 1)
+        self.assertEqual(states["1"]["outcomes"][0]["returns"], 1)
+        self.assertEqual(states["2"]["outcomes"][0]["returns"], 0)
+
+    def test_merge_keeps_outcomes_and_counts_merged(self):
+        plain, _, _ = run(DIAMOND, seeds=(0,))
+        merged, _, _ = run(DIAMOND, seeds=(0,), merge_loops=True)
+        key = lambda st: [(o["end"], o["state_after"], o["returns"]) for o in st["0"]["outcomes"]]
+        self.assertEqual(key(plain), key(merged))
+        self.assertEqual(plain["0"]["paths"], 4)
+        # each diamond joins in the same configuration: at 0x1008 and again at
+        # 0x1010 one path goes on and the other is merged
+        self.assertEqual((merged["0"]["paths"], merged["0"]["merged_paths"]), (1, 2))
+
+
+class SelectTests(unittest.TestCase):
+    def test_scope_required_set(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "reports/recon/tasks").mkdir(parents=True)
+            tasks = [{"id": f"T026/STATE_MACHINE/{t}", "state": "pending", "scope": {"disposition": disp}}
+                     for t, disp in (("a", "unresolved_scope_pending"), ("b", "unresolved_scope_pending"),
+                                     ("c", "conditional_dependency_pending"), ("d", "unresolved_scope_pending"))]
+            (root / tool.base.SHARD).write_text(json.dumps({"tasks": tasks}), encoding="utf-8")
+            (root / "reports/recon/t026_scope_review_187.json").write_text(json.dumps({"rows": [
+                {"task": "T026/STATE_MACHINE/a", "proposal": "required_candidate"},
+                {"task": "T026/STATE_MACHINE/d", "proposal": "decision_needed"}]}), encoding="utf-8")
+            (root / "reports/recon/t026_scope_decisions_187.json").write_text(json.dumps({"rows": [
+                {"task": "T026/STATE_MACHINE/b", "decision": "required"},
+                {"task": "T026/STATE_MACHINE/d", "decision": "excluded"}]}), encoding="utf-8")
+            self.assertEqual(sorted(t["id"][-1] for t in tool.select(root, "scope_required")), ["a", "b"])
+            self.assertEqual([t["id"][-1] for t in tool.select(root, "conditional")], ["c"])

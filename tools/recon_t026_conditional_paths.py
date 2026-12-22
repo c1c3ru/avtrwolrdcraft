@@ -29,6 +29,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import recon_eh_tables as eh  # noqa: E402
 import recon_t026_exclusion_review as base  # noqa: E402
 import recon_t026_movenext_paths as mp  # noqa: E402
 
@@ -37,6 +38,12 @@ SUMMARY = "reports/recon/t026_conditional_paths_187.json"
 OUT_JSON = "movenext_paths_187.json"
 OUT_MD = "movenext_paths_187.md"
 DISPOSITION = "conditional_dependency_pending"
+EH_MAX_PATHS = 131072
+# Sets this tool can measure: summary file, and whether exception edges are followed.
+SETS = {
+    "conditional": {"summary": SUMMARY, "exceptions": False},
+    "scope_required": {"summary": "reports/recon/t026_scope_required_paths_187.json", "exceptions": True},
+}
 
 
 def machine_methods(index, type_name):
@@ -126,7 +133,7 @@ def diffable_fields(root, owner, machine):
     return str(path.relative_to(root)), fields
 
 
-def cross_check(root, task, binary, move, seen, outcomes):
+def cross_check(root, task, binary, move, seen, outcomes, with_eh=False):
     tok = task["id"].rsplit("/", 1)[1]
     scope = task["scope"]
     out = {}
@@ -144,8 +151,7 @@ def cross_check(root, task, binary, move, seen, outcomes):
             "census_reachable_walked": len(reach & seen),
             "walked_not_in_census": len(seen - reach),
         }
-    prior = root / "out/recon/tasks" / task["id"] / "prior-batch-04/result.json"
-    if prior.is_file():
+    for prior in sorted((root / "out/recon/tasks" / task["id"]).glob("prior-batch-*/result.json")):
         r = json.loads(prior.read_text(encoding="utf-8"))
         pc = r.get("pending_candidate") or {}
         windows = re.findall(r"(0x[0-9a-f]+)\.\.(0x[0-9a-f]+)", r.get("scope", ""))
@@ -156,8 +162,9 @@ def cross_check(root, task, binary, move, seen, outcomes):
             answer = ("the state dispatch is read from the jump table in libil2cpp.so"
                       + ("; a BR indexed by data other than the state stays unresolved (U7)" if unresolved else ""))
         elif topic == "exception_regions":
-            answer = "not answered: exception edges are not modeled here (U1)"
-        out["prior_batch_04"] = {
+            answer = ("exception edges read from the binary's exception table" if with_eh
+                      else "not answered: exception edges are not modeled here (U1)")
+        out[prior.parent.name.replace("-", "_")] = {
             "move_vaddr_equal": r.get("methods", {}).get("move", {}).get("vaddr") == move.get("vaddr"),
             "window_in_scope": list(windows[0]) if windows else None,
             "window_equal": (list(windows[0]) == move.get("window")) if windows else None,
@@ -171,7 +178,23 @@ def cross_check(root, task, binary, move, seen, outcomes):
     return out
 
 
-def review(root, task, index, binary, offsets):
+def classify_with_exceptions(base_classify):
+    """Paths that took an exception edge: fault if they reach SetException,
+    propagate if they end in a call that does not return (after the
+    `finally`), else the base class."""
+    def classify(path):
+        if path.get("exceptions"):
+            if any(c.endswith(".SetException") for c in path["calls"]):
+                return "fault"
+            if path["end"] == "noreturn_call":
+                return "propagate"
+        return base_classify(path)
+    return classify
+
+
+def review(root, task, index, binary, offsets, eh_ctx=None):
+    """eh_ctx: optional (EhReader, plt names): the MoveNext then also follows
+    the exception edges of its call-site table."""
     scope = task["scope"]
     type_name = f"{scope['owner']}+{scope['machine']}"
     fields = offsets.get(type_name, {})
@@ -180,6 +203,9 @@ def review(root, task, index, binary, offsets):
     kind = fields.get("<>1__state", (None, None))[1]
     is_async = kind == "struct"
     classify = classify_async if is_async else classify_enumerator
+    if eh_ctx:
+        classify = classify_with_exceptions(classify)
+    eh_info = None
     methods = sorted(machine_methods(index, type_name), key=lambda m: (m["name"] != "MoveNext", m["vaddr"]))
     analyses, move_seen, move_states = {}, set(), (-2, -1, 0)
     for m in methods:
@@ -188,9 +214,17 @@ def review(root, task, index, binary, offsets):
             analyses[m["name"]] = {"error": "campo <>1__state não achado no dicionário T023"}
             continue
         is_move = m["name"] == "MoveNext"
+        extra = {}
+        if is_move and eh_ctx:
+            reader, plt = eh_ctx
+            fn, sites = reader.call_sites(m["vaddr"])
+            for site in sites:
+                site["selector"] = eh.managed_selector(site["actions"])
+            extra = {"eh_sites": sites, "max_paths": EH_MAX_PATHS, "plt": plt, "eh_once": "run", "merge_loops": True}
+            eh_info = {"fde_range": [hex(fn[0]), hex(fn[1])] if fn else None, "sites": sites}
         states, lexical, seen = mp.analyze(binary, index, m["vaddr"], stop, state_off, current_off,
                                            classify if is_move else None,
-                                           seeds=(-2, -1, 0) if is_move else move_states)
+                                           seeds=(-2, -1, 0) if is_move else move_states, **extra)
         if is_move:  # the other methods start from every state MoveNext reached, except the probe
             move_states = tuple(int(k) for k, row in states.items() if not row.get("probe"))
         if is_async:
@@ -205,7 +239,8 @@ def review(root, task, index, binary, offsets):
             move_seen = seen
     move = analyses.get("MoveNext", {}).get("states", {})
     outcomes = list(flatten(move))
-    crosscheck = cross_check(root, task, binary, analyses.get("MoveNext", {}), move_seen, outcomes)
+    crosscheck = cross_check(root, task, binary, analyses.get("MoveNext", {}), move_seen, outcomes,
+                             with_eh=eh_ctx is not None)
     field_hex = {k: hex(v[0]) for k, v in sorted(fields.items(), key=lambda kv: kv[1][0])}
     if "diffable_cs" in crosscheck:
         dc = crosscheck["diffable_cs"]["fields"]
@@ -219,9 +254,21 @@ def review(root, task, index, binary, offsets):
     lexical = analyses.get("MoveNext", {}).get("lexical_state_immediates_not_reached", [])
     truncated = sorted(s for s, row in move.items() if row["truncated"])
     open_conds = max((o["max_open_conditions"] for _, o in outcomes), default=0)
+    u1 = {"id": "U1", "unknown": "arestas de exceção não modeladas; landing pads só aparecem quando alcançados por "
+                                "desvio comum"}
+    exceptions = None
+    if eh_info is not None:
+        landing = sorted({x["landing_pad"] for x in eh_info["sites"] if x["landing_pad"]})
+        exceptions = {"fde_range": eh_info["fde_range"],
+                      "fde_equals_window": eh_info["fde_range"] == analyses.get("MoveNext", {}).get("window"),
+                      "protected_ranges": sum(1 for x in eh_info["sites"] if x["landing_pad"]),
+                      "landing_pads": [hex(lp) for lp in landing],
+                      "landing_pads_reached": [hex(lp) for lp in landing if lp in move_seen]}
+        u1 = {"id": "U1", "unknown": "arestas de exceção lidas da tabela do binário, tomadas uma vez por landing pad "
+                                    "em cada estado de partida; se cada chamada protegida de fato lança não é "
+                                    "provado"}
     unknowns = [
-        {"id": "U1", "unknown": "arestas de exceção não modeladas; landing pads só aparecem quando alcançados por "
-                               "desvio comum"},
+        u1,
         {"id": "U2", "unknown": "condições que dependem de dados além do estado ficam abertas (os dois lados são "
                                "seguidos)", "max_open_conditions_on_a_path": open_conds},
         {"id": "U3", "unknown": "efeitos dos métodos chamados não foram seguidos"},
@@ -270,6 +317,7 @@ def review(root, task, index, binary, offsets):
         "movenext_kinds": dict(kinds),
         "unknowns": unknowns,
         "cross_check": crosscheck,
+        **({"exceptions": exceptions} if exceptions is not None else {}),
         "verdict_proposed": "evidence_for_review",
         "meaning": "corte medido dos bytes para revisão independente; não certifica ciclo de vida nem o aceite "
                    "do pai T026",
@@ -363,15 +411,22 @@ def md(r):
         lines.append(f"- DiffableCs (`{d['file']}`): campos e deslocamentos "
                      + ("iguais aos do dicionário T023." if d["fields_equal"]
                         else f"diferentes: {json.dumps(d['differences'], ensure_ascii=False)}."))
-    if c.get("prior_batch_04"):
-        pb = c["prior_batch_04"]
-        line = (f"- Lote 04 anterior: MoveNext no mesmo endereço ({'sim' if pb['move_vaddr_equal'] else 'não'})"
+    for key in sorted(k for k in c if k.startswith("prior_batch_")):
+        pb = c[key]
+        line = (f"- Lote {key.rsplit('_', 1)[1]} anterior: MoveNext no mesmo endereço "
+                f"({'sim' if pb['move_vaddr_equal'] else 'não'})"
                 + ("" if pb["window_equal"] is None else f", mesma janela ({'sim' if pb['window_equal'] else 'não'})"))
         if pb["blocking_unknown"]:
             line += f"; desconhecido bloqueante {pb['blocking_unknown']} ({pb['blocking_topic']})"
             if pb["this_walk"]:
                 line += f": {pb['this_walk']}"
         lines.append(line + ".")
+    if r.get("exceptions"):
+        e = r["exceptions"]
+        lines.append(f"- Tabela de exceções: FDE {e['fde_range'][0]}–{e['fde_range'][1]} "
+                     f"({'igual' if e['fde_equals_window'] else 'diferente'} à janela), "
+                     f"{e['protected_ranges']} trechos protegidos, {len(e['landing_pads_reached'])} de "
+                     f"{len(e['landing_pads'])} landing pads alcançados.")
     lines += ["", "## Desconhecidos", ""]
     for u in r["unknowns"]:
         extra = {k: v for k, v in u.items() if k not in ("id", "unknown")}
@@ -380,16 +435,37 @@ def md(r):
     return "\n".join(lines)
 
 
-def build(root):
+def select(root, which):
+    """The pending children of one set: `conditional` = the disposition
+    conditional_dependency_pending; `scope_required` = the scope review's
+    required_candidate (PR #288) plus the machines the 2026-12-22 scope
+    decisions put in scope (PR #291)."""
+    tasks = [t for t in json.loads((root / base.SHARD).read_text(encoding="utf-8"))["tasks"]
+             if t["id"] != "T026" and t["state"] == "pending"]
+    if which == "conditional":
+        return [t for t in tasks if t["scope"].get("disposition") == DISPOSITION]
+    scope = json.loads((root / "reports/recon/t026_scope_review_187.json").read_text(encoding="utf-8"))["rows"]
+    decided = json.loads((root / "reports/recon/t026_scope_decisions_187.json").read_text(encoding="utf-8"))["rows"]
+    wanted = ({r["task"] for r in scope if r["proposal"] == "required_candidate"}
+              | {r["task"] for r in decided if r["decision"] == "required"})
+    return [t for t in tasks if t["id"] in wanted]
+
+
+def prior_of(r):
+    keys = sorted(k for k in r["cross_check"] if k.startswith("prior_batch_"))
+    return r["cross_check"][keys[-1]] if keys else {}
+
+
+def build(root, which="conditional"):
     for p, h in base.PINNED.items():
         if base.sha256(root / p) != h:
             raise SystemExit(f"{p}: hash differs from the pinned pair")
-    tasks = [t for t in json.loads((root / base.SHARD).read_text(encoding="utf-8"))["tasks"]
-             if t["id"] != "T026" and t["state"] == "pending" and t["scope"].get("disposition") == DISPOSITION]
+    tasks = select(root, which)
     index = base.Index(root)
     binary = base.Binary(root / base.SO)
+    eh_ctx = (eh.EhReader(binary), eh.plt_names(binary)) if SETS[which]["exceptions"] else None
     offsets = mp.field_offsets(root, [f"{t['scope']['owner']}+{t['scope']['machine']}" for t in tasks])
-    results = [review(root, t, index, binary, offsets) for t in sorted(tasks, key=lambda t: t["id"])]
+    results = [review(root, t, index, binary, offsets, eh_ctx) for t in sorted(tasks, key=lambda t: t["id"])]
     summary = {"issue": 187, "children": len(results), "queue_modified": False,
                "rows": [{"task": r["task"], "type": r["type"], "kind": r["machine_kind"],
                          "methods": list(r["methods"]), "movenext_states": r["movenext_states"],
@@ -398,8 +474,11 @@ def build(root):
                          "census_window_and_bytes_equal": r["cross_check"].get("census", {}).get("window_equal") is True
                          and r["cross_check"].get("census", {}).get("bytes_sha256_equal") is True,
                          "diffable_fields_equal": r["cross_check"].get("diffable_cs", {}).get("fields_equal"),
-                         "prior_blocking": r["cross_check"].get("prior_batch_04", {}).get("blocking_unknown"),
-                         "prior_blocking_topic": r["cross_check"].get("prior_batch_04", {}).get("blocking_topic")}
+                         "prior_blocking": prior_of(r).get("blocking_unknown"),
+                         "prior_blocking_topic": prior_of(r).get("blocking_topic"),
+                         **({"landing_pads": len(r["exceptions"]["landing_pads"]),
+                             "landing_pads_reached": len(r["exceptions"]["landing_pads_reached"])}
+                            if r.get("exceptions") else {})}
                         for r in results]}
     return results, summary
 
@@ -408,14 +487,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--set", choices=sorted(SETS), default="conditional")
     args = parser.parse_args(argv)
-    results, summary = build(args.root)
+    results, summary = build(args.root, args.set)
     files = {}
     for r in results:
         folder = args.root / "out/recon/tasks" / r["task"]
         files[folder / OUT_JSON] = json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
         files[folder / OUT_MD] = md(r)
-    files[args.root / SUMMARY] = json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    files[args.root / SETS[args.set]["summary"]] = json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if args.check:
         stale = [str(p) for p, t in files.items() if not p.is_file() or p.read_text(encoding="utf-8") != t]
         print("\n".join(stale), file=sys.stderr)
