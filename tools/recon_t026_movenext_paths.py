@@ -66,13 +66,18 @@ def field_offsets(root, types):
 
 class Machine:
     def __init__(self, binary, index, start, stop, state_off, current_off, eh_sites=None, max_paths=None,
-                 plt=None):
+                 plt=None, eh_once="path", merge_loops=False):
         """eh_sites: optional call-site table (recon_eh_tables): a call inside a
         protected range also forks to its landing pad, as the unwinder would
         for a managed exception, with x1 = the selector of that range."""
         self.binary, self.index = binary, index
         self.eh_sites = [s for s in (eh_sites or []) if s["landing_pad"]]
         self.max_paths = max_paths or MAX_PATHS
+        # "path": an exception edge to a landing pad is taken once per path;
+        # "run": once per landing pad in each run (one starting state), which
+        # keeps loops with protected calls from multiplying the paths.
+        self.eh_once = eh_once
+        self.eh_taken_run = set()
         self.plt = plt or {}  # PLT stub -> imported symbol, to name `import:` calls
         self.start, self.stop = start, stop
         self.state_off, self.current_off = state_off, current_off
@@ -80,6 +85,28 @@ class Machine:
         md.detail = True
         self.insns = {i.address: i for i in md.disasm(binary.read(start, stop - start), start)}
         self.seen = set()  # every address any walked path executed
+        # merge_loops: at a branch target (a join point or a loop head), a path
+        # in exactly the configuration of a path already walked from there
+        # (visit count, state, last state and current writes, landing pads
+        # taken, registers, stack slots and flags) would only repeat that
+        # path's continuation; it stops there and is counted as merged instead
+        # of reported. Outcomes keep their classes; path counts and the calls
+        # made before the join only count the first path.
+        self.merge_loops = merge_loops
+        self.merge_seen = set()
+        self.merged = 0
+        self.join_points = self.branch_targets() if merge_loops else set()
+
+    def branch_targets(self):
+        """Addresses inside the window that a direct branch can reach."""
+        out = set()
+        for i in self.insns.values():
+            if i.mnemonic in ("b", "cbz", "cbnz", "tbz", "tbnz") or i.mnemonic.startswith("b."):
+                for op in i.operands:
+                    if op.type == A.ARM64_OP_IMM and self.start <= op.imm < self.stop and op.imm % 4 == 0 \
+                            and op.imm in self.insns:
+                        out.add(op.imm)
+        return out
 
     # ------------------------------------------------------------ registers
     @staticmethod
@@ -146,12 +173,18 @@ class Machine:
     # ------------------------------------------------------------ walk
     def run(self, initial_state):
         paths = []
+        self.eh_taken_run = set()
+        self.merge_seen = set()
+        self.merged = 0
         stack = [{"pc": self.start, "regs": {0: THIS, "sp": ("sp", 0)}, "state": initial_state, "writes": [],
                   "current": [], "calls": [], "conds": 0, "flags": None, "visits": collections.Counter(),
                   "steps": 0, "frame": {}, "eh_taken": [], "exceptions": []}]
         while stack and len(paths) < self.max_paths:
             p = stack.pop()
             end = self.step_path(p, stack)
+            if end["end"] == "merged":
+                self.merged += 1
+                continue
             paths.append(end)
         truncated = bool(stack)
         return paths, truncated
@@ -182,9 +215,10 @@ class Machine:
         else:
             return
         lp = site["landing_pad"]
-        if lp in p["eh_taken"]:
+        if lp in p["eh_taken"] or (self.eh_once == "run" and lp in self.eh_taken_run):
             return
         p["eh_taken"].append(lp)
+        self.eh_taken_run.add(lp)
         other = {**p, "regs": {k: v for k, v in p["regs"].items() if k == "sp" or not isinstance(k, int) or k >= 19},
                  "frame": dict(p["frame"]), "writes": list(p["writes"]), "current": list(p["current"]),
                  "calls": list(p["calls"]), "visits": collections.Counter(p["visits"]), "conds": p["conds"] + 1,
@@ -224,6 +258,13 @@ class Machine:
             self.seen.add(pc)
             if p["visits"][pc] > MAX_VISITS or p["steps"] > MAX_STEPS:
                 return self.finish(p, "loop_bound")
+            if self.merge_loops and pc in self.join_points:
+                key = (pc, p["visits"][pc], repr(p["state"]), repr(p["writes"][-1:]), repr(p["current"][-1:]),
+                       tuple(p["eh_taken"]), repr(sorted(p["regs"].items(), key=lambda kv: str(kv[0]))),
+                       repr(sorted(p["frame"].items())), repr(p["flags"]))
+                if key in self.merge_seen:
+                    return self.finish(p, "merged")
+                self.merge_seen.add(key)
             i = self.insns[pc]
             m, ops, regs = i.mnemonic, i.operands, p["regs"]
             nxt = pc + 4
@@ -310,6 +351,12 @@ class Machine:
             if m == "movn" and is_const(v):
                 v = ~v
             self.put(regs, ops[0].reg, v & MASK64 if is_const(v) else v)
+            return
+        if m in ("cset", "csetm") and len(ops) in (1, 2):
+            # cset wd, cc: 1 (csetm: all ones) when the condition holds, else 0
+            taken = self.cond_value(i.cc, p["flags"])
+            value = unknown(m) if taken is None else ((1 if m == "cset" else MASK64) if taken else 0)
+            self.put(regs, ops[0].reg, value)
             return
         if m in ("adrp", "adr"):
             self.put(regs, ops[0].reg, ops[1].imm)
@@ -477,20 +524,23 @@ def summarize(paths, classify=None):
 
 
 def analyze(binary, index, start, stop, state_off, current_off, classify=None, seeds=(-2, -1, 0),
-            eh_sites=None, max_paths=None, plt=None):
+            eh_sites=None, max_paths=None, plt=None, eh_once="path", merge_loops=False):
     """Run every starting state reachable from `seeds` ({-2, -1, 0}), to a fixpoint over
     the states the walked paths store back; then one value above the largest,
     as 'other'. Returns (states, lexical-only immediates, executed addresses).
     Immediates that the lexical scan finds stored at the state
     offset but no walked path stores are listed apart, not run (the scan does
     not know the base register, so it can pick up stores to other objects)."""
-    machine = Machine(binary, index, start, stop, state_off, current_off, eh_sites, max_paths, plt)
+    machine = Machine(binary, index, start, stop, state_off, current_off, eh_sites, max_paths, plt, eh_once,
+                      merge_loops)
     result, todo = {}, set(seeds)
     while todo:
         s = min(todo)
         todo.discard(s)
         paths, truncated = machine.run(s)
         result[s] = {"outcomes": summarize(paths, classify), "paths": len(paths), "truncated": truncated}
+        if merge_loops:
+            result[s]["merged_paths"] = machine.merged
         for path in paths:
             after = path["state_after"]
             if isinstance(after, int) and after not in result:
@@ -499,6 +549,8 @@ def analyze(binary, index, start, stop, state_off, current_off, classify=None, s
     paths, truncated = machine.run(other)
     result[other] = {"outcomes": summarize(paths, classify), "paths": len(paths), "truncated": truncated,
                      "probe": "other"}
+    if merge_loops:
+        result[other]["merged_paths"] = machine.merged
     lexical = sorted(set(state_candidates(machine)[:-1]) - set(result))
     out = {str(k): result[k] for k in sorted(result)}
     return out, lexical, machine.seen
