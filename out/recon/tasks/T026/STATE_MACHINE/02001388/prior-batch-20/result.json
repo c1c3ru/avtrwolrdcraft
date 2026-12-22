@@ -1,0 +1,1479 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/02001388",
+ "title": "Reconcile lifecycle PWC.QA.Level.LevelQAManager::<Init>d__7",
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<Init>d__7",
+  "owner": "PWC.QA.Level.LevelQAManager",
+  "type_definition_index": 4998,
+  "type_token": "0x02001388"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "queue_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "pr_204_lote_3": "open, not merged at base verification (2026-12-12 ~17:22)"
+ },
+ "scope": "EXCLUSION-REVIEW RECORD ONLY. This file reviews the recorded scope exclusion for T026/STATE_MACHINE/02001388 against the measured MoveNext bytes and the owner .cs, and records whether any required dependency is hidden behind the exclusion. It is NOT a lifecycle contract: no states, transitions, yields, completion/error/cancel behavior or temporal boundaries are certified, because the parent acceptance for lifecycle certification is not met by an exclusion review.",
+ "disposition": "excluded_reimplementation_scope_only",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "The exclusion review does NOT close. The census reachable set covers only the prologue (64 lazy class-init calls) and the state dispatch; the actual MoveNext body - 1307 instructions with 176 BL + 7 BLR call sites - lies outside the census reachable set because the census did not follow the indirect branch 'br x10' at 0x21ed530, and the census names ZERO call targets (0 metadata_targets in 64 calls). The owner .cs proves the machine shares game-system types and drives game behavior: its fields are List<PDPrefab>, List<Int32>, Bounds, Dictionary<LevelCharacter, Vector2>, Enumerator<LevelCharacter> and LevelCharacter, and its closures play animations, run actions on characters and spawn during gameplay (CallSpawnDuringGameplayIfPossible), while the owner offers SwitchHands/TryPutInHand(LevelCharacter, LevelItem, AvatarHandType). Check (c) of the central review FAILS on the .cs alone, and check (a) cannot be answered for the 259 unmeasured call sites. The child stays pending, documented, until the switch-case bodies are censused/named or the exclusion is re-scoped with evidence."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees; spec disposition agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "Central checks: (a) Callees reach game code? UNANSWERABLE from the census. The census lists 64 call sites, ALL to the il2cpp lazy class-init helper 0x1b886e8, with ZERO named metadata_targets. The real body was not censused: the state dispatch (cmp state, #9; b.hi #0x21eed90; jump table adrp x9, #0xb56000 / add #0x5d6 / adr x10, #0x21ed534 / ldrh w11, [x9, x8, lsl #1] / add x10, x10, x11, lsl #2 / br x10 at 0x21ed51c-0x21ed530) targets a 1307-instruction case region (0x21ed534-0x21ee99c) that the census excludes from the reachable set, plus two landing-pad blocks (242 + 24 instructions). Independent capstone disassembly of the full window finds 259 call sites in those excluded regions (252 BL to 72 distinct targets + 7 BLR delegate calls via x8/x9), none of them named. Probed samples are real managed methods (0x21ed02c, 0x21eedf8, 0x21ec690, 0x21ecc3c - same-assembly methods near MoveNext; 0x3cd11cc, 0x3ccab90, 0x3f313b0, 0x2ca4ea4 - managed methods in other regions). No probed target is identified as game code, but none is identified as NOT game code either. (b) Trigger: the start function Init() is a private IEnumerator with [IteratorStateMachine]; no StartCoroutine call is visible in the owner file (bodies empty), and the machine is presumably driven by the Unity lifecycle (Awake/Start) - but it operates on the LIVE level (characters, items, spawning), so 'QA harness only' does not separate it from the game. (c) Shared types/fields with game systems? YES - PROVEN by the .cs: fields List<PDPrefab>, Dictionary<LevelCharacter, Vector2>, Enumerator<LevelCharacter>, LevelCharacter, Bounds; closures Action<LevelCharacter>/Action<LevelItem>/Func<Int32,Boolean>, PlayAnimations, RunOnCharacters, CallSpawnDuringGameplayIfPossible; owner methods SwitchHands(LevelCharacter) and TryPutInHand(LevelCharacter, LevelItem, AvatarHandType). The machine's state IS game-system state. (d) Does the recorded reason match bytes + .cs? Only nominally: the owner namespace is PWC.QA.Level, so the 'QA' label fits the directory - but the machine's work (driving level characters/items/spawning/hands) is game behavior, and the bytes do not show a QA-only boundary. The exclusion is documented, NOT verified."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/02001388.json",
+  "sha256": "4c25e7b089b5c0539c16bb50e4462d83740204892f727e0fd3f5b3e62099c569",
+  "file_bytes": 51448,
+  "status": "bounded_flow_only",
+  "bytes": 7232,
+  "reachable_instructions": 235,
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<Init>d__7",
+   "declaring_type_index": 4998,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28407,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28408,
+   "slot": 6,
+   "token": "0x06006ef8",
+   "vaddr": "0x21ed1b8"
+  },
+  "inspection": {
+   "start": "0x21ed1b8",
+   "exclusive_stop": "0x21eedf8",
+   "bytes": 7232,
+   "sha256": "fbe44ec4ce4e63b46c548301c1331010cf547bda77daf0354ff7e6f912404e1b",
+   "raw_path": "out/recon/t026-flow-census/02001388.bin",
+   "next_metadata_start": "0x21eedf8",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 235,
+   "instruction_edges": 237,
+   "calls": 64,
+   "unknown_control": 0,
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7, AArch64 LE, independent re-disassembly of census.bin",
+  "bin_file": "out/recon/t026-flow-census/02001388.bin",
+  "bin_sha256": "fbe44ec4ce4e63b46c548301c1331010cf547bda77daf0354ff7e6f912404e1b",
+  "bin_bytes": 7232,
+  "window": {
+   "start": "0x21ed1b8",
+   "exclusive_stop": "0x21eedf8"
+  },
+  "disassembled_instructions": 1808,
+  "reachable_instructions": 235,
+  "not_in_census_reachable_set": 1573,
+  "not_reachable_blocks": [
+   [
+    "0x21ed534",
+    "0x21ee99c",
+    1307
+   ],
+   [
+    "0x21ee9c8",
+    "0x21eed8c",
+    242
+   ],
+   [
+    "0x21eed98",
+    "0x21eedf4",
+    24
+   ]
+  ],
+  "not_reachable_block_notes": "Block 0x21ed534-0x21ee99c (1307 instr): the switch jump-table case bodies - the REAL MoveNext body (176 BL + 7 BLR), NOT in the census reachable set. Block 0x21ee9c8-0x21eed8c (242 instr): landing-pad/finally code (69 BL). Block 0x21eed98-0x21eedf4 (24 instr): landing-pad tail (7 BL). The census reachable set (235 instr) covers only the prologue, the 64 lazy-init calls and the dispatch.",
+  "control_counts_reachable": {
+   "tbnz": 1,
+   "b.hi": 1,
+   "b": 1
+  },
+  "reachable_branch_total": 3,
+  "ret_sites": [
+   "0x21ee9c4"
+  ],
+  "ret_note": "RET is named separately and NEVER counted as taken. Exactly 1 RET, at 0x21ee9c4.",
+  "br_indirect": [
+   [
+    "0x21ed530",
+    "x10"
+   ]
+  ],
+  "calls_confirmed": "All 64 census call sites re-verified by capstone: 64 BL, all to 0x1b886e8, sites identical to the census; every capstone BL in the reachable set is in the census calls list. The census names ZERO targets (0 metadata_targets).",
+  "state_dispatch_observed": "tbnz at 0x21ed1ec targets 0x21ed4f8 (first branch in the window, class-init flag check). Then: ldr w8, [x19, #0x10] (state); cmp w8, #9; b.hi #0x21eed90 (out-of-range handler, reachable); switch jump table: adrp x9, #0xb56000 / add x9, x9, #0x5d6 / adr x10, #0x21ed534 / ldrh w11, [x9, x8, lsl #1] / add x10, x10, x11, lsl #2 / br x10 at 0x21ed51c-0x21ed530 (16-bit offsets in .rodata, indexed by state in x8; 10 states, 0-9). The case bodies are NOT in the census reachable set. No state values or transitions are certified by this record.",
+  "landing_pad_region": "0x21ee9c8-0x21eedf8: finally/exception tail (242 + 24 instructions, 76 BL). The reachable RET at 0x21ee9c4 sits just before it; the out-of-range handler at 0x21eed90 (mov w0, wzr; b #0x21ee9a0) is reachable.",
+  "named_metadata_targets": [],
+  "named_metadata_targets_note": "ZERO named targets: the census metadata_targets lists are empty for all 64 calls. No file_offset delta can be re-derived from this child's OWN census (0 targets); the batch delta 0x4000 is used instead and flagged explicitly (see methods.move).",
+  "unnamed_targets_characterized": {
+   "il2cpp_runtime_helpers_reachable": [
+    "0x1b886e8 x64 (lazy class init - the ONLY call target in the census)"
+   ],
+   "unreachable_call_inventory": "252 BL sites to 72 distinct targets + 7 BLR delegate-call sites, all outside the census reachable set (see unreachable_calls_inventory). Dominant: il2cpp helpers 0x1b88980 x63, 0x1b88970 x27, 0x1b88694 x25, 0x1b8885c x21; then managed methods 0x3cd11cc x9, 0x28802a0 x4, 0x2ca4ea4 x4, 0x1b88978 x4, 0x24f17fc x3, 0x21ec690 x3, 0x24f0b84 x3, 0x3ccab90 x3, 0x3cc79fc x3, 0x3f313b0 x3, 0x3f30380 x3, and 60 further distinct targets (1-2 sites each), including same-assembly methods 0x21ecc3c, 0x21ed02c, 0x21eedf8 (next_metadata_start), PLT stubs 0x3f939e0/0x3f939f0, shared helpers 0x1c4d150/0x1914dc0/0x1916ddc, and known generic wrappers 0x2cf071c/0x2cf044c/0x2cefee8.",
+   "unreachable_targets_probed": [
+    "0x3cd11cc (real managed method: float/vector prologue, calls 0x339a46c)",
+    "0x21ec690 (same-assembly method: ldr [x0]; cbz; bl 0x3cc84e4; b 0x232a570)",
+    "0x21ed02c (same-assembly method: state-machine-like prologue with class-init flag at 0x44fd000+0x513; tbnz)",
+    "0x21eedf8 (next method at the window stop: stp frame, class-init flag at 0x44fd000+0x515)",
+    "0x3ccab90 (real managed method: adrp 0x4507000/0x41ac000, class-init flag)",
+    "0x2ca4ea4 (bounds-check accessor: ldr [x0,#0x18], cmp, b.hi)",
+    "0x21ecc3c (same-assembly method: 0xa0 stack frame)",
+    "0x3f313b0 (real managed method: adrp 0x450a000/0x41b1000, class-init flag)"
+   ],
+   "unreachable_targets_note": "All 8 probed targets decode as real code (32/32 instructions each) but NONE is named: their namespaces (mscorlib, Unity SDK, Assembly-CSharp game code, or QA tooling) are unrecoverable without metadata_methods.jsonl. The same-assembly targets (0x21exxx) are methods of the same binary region as MoveNext itself."
+  },
+  "unreachable_calls_inventory": {
+   "unreachable_bl_targets": [
+    {
+     "target": "0x1b88980",
+     "sites": 63,
+     "file_offset": "0x1b84980",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1b88970",
+     "sites": 27,
+     "file_offset": "0x1b84970",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1b88694",
+     "sites": 25,
+     "file_offset": "0x1b84694",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1b8885c",
+     "sites": 21,
+     "file_offset": "0x1b8485c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3cd11cc",
+     "sites": 9,
+     "file_offset": "0x3ccd1cc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x28802a0",
+     "sites": 4,
+     "file_offset": "0x287c2a0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2ca4ea4",
+     "sites": 4,
+     "file_offset": "0x2ca0ea4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1b886e8",
+     "sites": 4,
+     "file_offset": "0x1b846e8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1b88978",
+     "sites": 4,
+     "file_offset": "0x1b84978",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x24f17fc",
+     "sites": 3,
+     "file_offset": "0x24ed7fc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21ec690",
+     "sites": 3,
+     "file_offset": "0x21e8690",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x24f0b84",
+     "sites": 3,
+     "file_offset": "0x24ecb84",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3ccab90",
+     "sites": 3,
+     "file_offset": "0x3cc6b90",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3cc79fc",
+     "sites": 3,
+     "file_offset": "0x3cc39fc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3f313b0",
+     "sites": 3,
+     "file_offset": "0x3f2d3b0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3f30380",
+     "sites": 3,
+     "file_offset": "0x3f2c380",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3cd1c04",
+     "sites": 2,
+     "file_offset": "0x3ccdc04",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cf0010",
+     "sites": 2,
+     "file_offset": "0x2cec010",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cf11fc",
+     "sites": 2,
+     "file_offset": "0x2ced1fc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21ecc3c",
+     "sites": 2,
+     "file_offset": "0x21e8c3c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x216dbf8",
+     "sites": 2,
+     "file_offset": "0x2169bf8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2331c28",
+     "sites": 2,
+     "file_offset": "0x232dc28",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2ca3394",
+     "sites": 2,
+     "file_offset": "0x2c9f394",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21ed02c",
+     "sites": 2,
+     "file_offset": "0x21e902c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x29bb8d0",
+     "sites": 2,
+     "file_offset": "0x29b78d0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3cc84a8",
+     "sites": 2,
+     "file_offset": "0x3cc44a8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3cd4624",
+     "sites": 2,
+     "file_offset": "0x3cd0624",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21eedf8",
+     "sites": 2,
+     "file_offset": "0x21eadf8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3f939e0",
+     "sites": 2,
+     "file_offset": "0x3f8f9e0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3f939f0",
+     "sites": 2,
+     "file_offset": "0x3f8f9f0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x339a46c",
+     "sites": 1,
+     "file_offset": "0x339646c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x229742c",
+     "sites": 1,
+     "file_offset": "0x229342c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cf12b4",
+     "sites": 1,
+     "file_offset": "0x2ced2b4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2ca2e30",
+     "sites": 1,
+     "file_offset": "0x2c9ee30",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2ca41f8",
+     "sites": 1,
+     "file_offset": "0x2ca01f8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x29bb8d4",
+     "sites": 1,
+     "file_offset": "0x29b78d4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2ca3684",
+     "sites": 1,
+     "file_offset": "0x2c9f684",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2331cbc",
+     "sites": 1,
+     "file_offset": "0x232dcbc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2b5a3bc",
+     "sites": 1,
+     "file_offset": "0x2b563bc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21dfa34",
+     "sites": 1,
+     "file_offset": "0x21dba34",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2b311e0",
+     "sites": 1,
+     "file_offset": "0x2b2d1e0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2521fdc",
+     "sites": 1,
+     "file_offset": "0x251dfdc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2520358",
+     "sites": 1,
+     "file_offset": "0x251c358",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3ccb8d8",
+     "sites": 1,
+     "file_offset": "0x3cc78d8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cf044c",
+     "sites": 1,
+     "file_offset": "0x2cec44c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21dbc88",
+     "sites": 1,
+     "file_offset": "0x21d7c88",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x229b3e8",
+     "sites": 1,
+     "file_offset": "0x22973e8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x28f2950",
+     "sites": 1,
+     "file_offset": "0x28ee950",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x206d088",
+     "sites": 1,
+     "file_offset": "0x2069088",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x206d4bc",
+     "sites": 1,
+     "file_offset": "0x20694bc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2187a88",
+     "sites": 1,
+     "file_offset": "0x2183a88",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21732d4",
+     "sites": 1,
+     "file_offset": "0x216f2d4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2b2fc74",
+     "sites": 1,
+     "file_offset": "0x2b2bc74",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2521a34",
+     "sites": 1,
+     "file_offset": "0x251da34",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x250ac44",
+     "sites": 1,
+     "file_offset": "0x2506c44",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x3544568",
+     "sites": 1,
+     "file_offset": "0x3540568",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x216ee68",
+     "sites": 1,
+     "file_offset": "0x216ae68",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x260da4c",
+     "sites": 1,
+     "file_offset": "0x2609a4c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cefee8",
+     "sites": 1,
+     "file_offset": "0x2cebee8",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x290c8b4",
+     "sites": 1,
+     "file_offset": "0x29088b4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x227c294",
+     "sites": 1,
+     "file_offset": "0x2278294",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x22a4840",
+     "sites": 1,
+     "file_offset": "0x22a0840",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x2cf071c",
+     "sites": 1,
+     "file_offset": "0x2cec71c",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x290d680",
+     "sites": 1,
+     "file_offset": "0x2909680",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x206cf14",
+     "sites": 1,
+     "file_offset": "0x2068f14",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x229a0a4",
+     "sites": 1,
+     "file_offset": "0x22960a4",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x21ec554",
+     "sites": 1,
+     "file_offset": "0x21e8554",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x290d5fc",
+     "sites": 1,
+     "file_offset": "0x29095fc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x29c0b20",
+     "sites": 1,
+     "file_offset": "0x29bcb20",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1916ddc",
+     "sites": 1,
+     "file_offset": "0x1912ddc",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1c4d150",
+     "sites": 1,
+     "file_offset": "0x1c49150",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    },
+    {
+     "target": "0x1914dc0",
+     "sites": 1,
+     "file_offset": "0x1910dc0",
+     "file_offset_source": "derived_delta_0x4000_batch_not_metadata_pinned"
+    }
+   ],
+   "unreachable_blr_sites": [
+    {
+     "site": "0x21ede1c",
+     "register": "x8"
+    },
+    {
+     "site": "0x21ede60",
+     "register": "x8"
+    },
+    {
+     "site": "0x21ee3a0",
+     "register": "x9"
+    },
+    {
+     "site": "0x21ee418",
+     "register": "x9"
+    },
+    {
+     "site": "0x21ee480",
+     "register": "x9"
+    },
+    {
+     "site": "0x21ee540",
+     "register": "x9"
+    },
+    {
+     "site": "0x21ee814",
+     "register": "x9"
+    }
+   ]
+  },
+  "unreachable_calls_inventory_note": "This inventory is NOT the census calls list (methods.calls below carries exactly the 64 census calls). It is the independent capstone inventory of call sites in the window regions the census excluded from its reachable set, with file_offsets derived from the BATCH delta 0x4000 (flagged per entry). It exists so the reviewer can see what the exclusion would hide."
+ },
+ "methods": {
+  "move": {
+   "method": "MoveNext",
+   "vaddr": "0x21ed1b8",
+   "file_offset": "0x21e91b8",
+   "file_offset_derivation": "vaddr minus 0x4000. NO metadata_targets exist in this child's census (0 targets), so the delta CANNOT be re-derived from this child; the BATCH delta 0x4000 is used instead, verified on the four sibling children of this batch (020000dc 10/10, 020000dd 26/26, 020000de 8/8, 020000df 9/9 named targets) and cross-checked against the ELF program headers of il2cpp_in/libil2cpp.so (RX LOAD delta 0x4000, verified in child 020000dc). Flagged explicitly per the task rule for 0-target children.",
+   "bytes": 7232,
+   "window_start": "0x21ed1b8",
+   "window_exclusive_stop": "0x21eedf8",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "calls": [
+   {
+    "site": "0x21ed1f8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed204",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed210",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed21c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed228",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed234",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed240",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed24c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed258",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed264",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed270",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed27c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed288",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed294",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2a0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2ac",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2b8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2c4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2d0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2dc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2e8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed2f4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed300",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed30c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed318",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed324",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed330",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed33c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed348",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed354",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed360",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed36c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed378",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed384",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed390",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed39c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3a8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3b4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3c0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3cc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3d8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3e4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3f0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed3fc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed408",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed414",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed420",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed42c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed438",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed444",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed450",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed45c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed468",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed474",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed480",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed48c",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed498",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4a4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4b0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4bc",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4c8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4d4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4e0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   },
+   {
+    "site": "0x21ed4ec",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "file_offset_source": "derived_delta_0x4000_not_metadata_pinned",
+    "metadata_target": null
+   }
+  ]
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Level/LevelQAManager.cs",
+  "sha256": "2d78fe0c836baa3ba9a47e0ec56257118fd7dd3ca0b4d4329cb7bb13c52d803b",
+  "bytes": 5115,
+  "lines": 181,
+  "class_declaration": "public class LevelQAManager : MonoBehaviour",
+  "class_line": 3,
+  "namespace": "PWC.QA.Level",
+  "machine_declaration": "private sealed class <Init>d__7 : IEnumerator<Object>, IEnumerator, IDisposable",
+  "machine_lines": "56-97",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x10"
+   },
+   {
+    "name": "<>2__current",
+    "type": "object",
+    "offset": "0x18"
+   },
+   {
+    "name": "<>4__this",
+    "type": "LevelQAManager",
+    "offset": "0x20"
+   },
+   {
+    "name": "<>8__1",
+    "type": "<>c__DisplayClass7_0 (closure)",
+    "offset": "0x28"
+   },
+   {
+    "name": "<itemsPrefabs>5__2",
+    "type": "List<PDPrefab>",
+    "offset": "0x30"
+   },
+   {
+    "name": "<babiesIds>5__3",
+    "type": "List<Int32>",
+    "offset": "0x38"
+   },
+   {
+    "name": "<ids>5__4",
+    "type": "List<Int32>",
+    "offset": "0x40"
+   },
+   {
+    "name": "<bounds>5__5",
+    "type": "Bounds",
+    "offset": "0x48"
+   },
+   {
+    "name": "<charactersCount>5__6",
+    "type": "int",
+    "offset": "0x60"
+   },
+   {
+    "name": "<charactersPositions>5__7",
+    "type": "Dictionary<LevelCharacter, Vector2>",
+    "offset": "0x68"
+   },
+   {
+    "name": "<nextItemIndex>5__8",
+    "type": "int",
+    "offset": "0x70"
+   },
+   {
+    "name": "<i>5__9",
+    "type": "int",
+    "offset": "0x74"
+   },
+   {
+    "name": "<>7__wrap9",
+    "type": "Enumerator<LevelCharacter>",
+    "offset": "0x78"
+   },
+   {
+    "name": "<character>5__11",
+    "type": "LevelCharacter",
+    "offset": "0x90"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 90,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 88,
+    "name": "<>m__Finally1()"
+   },
+   {
+    "line": 86,
+    "name": ".ctor(int <>1__state) [DebuggerHidden]"
+   },
+   {
+    "line": 128,
+    "name": "MoveNext() of <Start>d__6 (sibling machine, not this child)"
+   }
+  ],
+  "closure_members": [
+   {
+    "line": "18-24",
+    "name": "<>c lambdas: <Init>b__7_0(LevelCharacter), <Init>b__7_1(LevelItem), <Init>b__7_5(LevelCharacter), <Init>b__7_7(int)->bool"
+   },
+   {
+    "line": "30-45",
+    "name": "<>c__DisplayClass7_0: passedTypes HashSet<Type>, characters List<LevelCharacter>, indexes Dictionary<LevelCharacter,Int32>, <>4__this; methods <Init>b__2(PDPrefab)->bool, <Init>b__6(LevelCharacter), <Init>g__PlayAnimations|3(), <Init>g__RunOnCharacters|4(Action<LevelCharacter>)"
+   },
+   {
+    "line": 158,
+    "name": "<Init>g__CallSpawnDuringGameplayIfPossible|7_8(ref <>c__DisplayClass7_1)"
+   }
+  ],
+  "owner_methods": [
+   {
+    "line": 160,
+    "name": "Awake()"
+   },
+   {
+    "line": 163,
+    "name": "get_Instance()"
+   },
+   {
+    "line": 166,
+    "name": "Init() - private IEnumerator, [IteratorStateMachine(typeof(<Init>d__7))]"
+   },
+   {
+    "line": 168,
+    "name": "OnDestroy()"
+   },
+   {
+    "line": 174,
+    "name": "Start() - private IEnumerator, [IteratorStateMachine(typeof(<Start>d__6))]"
+   },
+   {
+    "line": 176,
+    "name": "SwitchHands(LevelCharacter character)"
+   },
+   {
+    "line": 178,
+    "name": "TryPutInHand(LevelCharacter character, LevelItem levelItem, AvatarHandType handType) -> bool"
+   }
+  ],
+  "start_function_note": "The start function alone does NOT certify the coroutine. Init() is a private IEnumerator with [IteratorStateMachine(typeof(<Init>d__7))] (line 166); its body is empty in Cpp2IL output and no StartCoroutine call is visible anywhere in the file. The machine is presumably driven by the Unity lifecycle (Awake/Start), but that is not measured here - and it would not separate the machine from the game anyway, since it operates on the live level.",
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "Field offsets in this file ARE recovered (0x10-0x90 for this machine)."
+  ],
+  "what_it_does_not_show": "No MoveNext behavior, no state values, no yield order, no completion/error/cancel behavior - and, unlike the lobby children, the measured bytes do not even show the machine's real call graph: the case bodies are outside the census reachable set."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET for lifecycle certification - and not claimed. This record is an exclusion review only, and the review FAILS: the recorded exclusion is documented but the hidden-dependency proof is NOT PROVEN (checks (a) unanswerable and (c) failed - see scope_exclusion_reviewed). No lifecycle contract is fabricated. Documented acceptance for this child is EXCLUSION REVIEW ONLY, with a partial verdict: the child stays pending.",
+  "documented_acceptance": "exclusion review only (recorded exclusion + NOT PROVEN hidden-dependency proof + unknowns); verdict partial, stays pending"
+ },
+ "divergences": [
+  {
+   "id": "D1",
+   "spec_claim": "external_inputs_missing: out/recon/il2cpp/libil2cpp.so status '404 on main (not versioned; user PC/Drive only)'.",
+   "finding": "OUTDATED (same as children 020000dc/020000dd/020000de/020000df). libil2cpp.so IS on main at il2cpp_in/libil2cpp.so (commit d59ef7f3, SHA b63661fa..., verified in child 020000dc). The old path still returns 404.",
+   "impact": "Read-only use of the in-repo .so was possible and WAS used in this run (target prologues)."
+  },
+  {
+   "id": "D2",
+   "spec_claim": "Census file bytes 7232 (spec evidence.flow_census.bytes).",
+   "finding": "The spec 'bytes' value is the INSPECTION byte count (inspection.bytes 7232), not the census JSON file size: the downloaded census JSON is 51,448 bytes (SHA matches the spec exactly). No contradiction; recorded so the reviewer does not misread the spec field."
+  },
+  {
+   "id": "D3",
+   "spec_claim": "Census reachable set 235 instructions, unknown_control 0, calls 64.",
+   "finding": "Independent capstone disassembly finds 1808 instructions in the window: only 235 match the census reachable set. The census reachability analysis did not follow the indirect branch 'br x10' at 0x21ed530, so the entire 10-state switch body (1307 instructions, 176 BL + 7 BLR) plus the landing-pad blocks (266 instructions, 76 BL) are missing from the reachable set and from the calls list - 259 call sites, 72 distinct BL targets, all unnamed. This is the largest census-coverage gap in this batch (dd's was 438/3444; this is 1573/1808). The verdict turns on this gap: the exclusion cannot be verified from the 235 measured instructions alone."
+  }
+ ],
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census calls: 64 sites, ALL to 0x1b886e8, ZERO metadata_targets. Independent capstone disassembly of the full window finds 259 further call sites outside the census reachable set (252 BL to 72 distinct targets + 7 BLR via x8/x9), none named. 8 probed targets (0x3cd11cc, 0x21ec690, 0x21ed02c, 0x21eedf8, 0x3ccab90, 0x2ca4ea4, 0x21ecc3c, 0x3f313b0) all decode as real managed methods (32/32 instructions each) but carry no names.",
+   "unknown": "Identities and namespaces of the 72 distinct call targets in the switch-case bodies (and the 7 delegate targets behind the BLR sites) - whether any is PWC game code (level/character/item systems) that the reimplementation needs.",
+   "what_would_resolve_it": "A re-census that follows the indirect branch (br x10 at 0x21ed530) so the case bodies enter the reachable set with metadata_targets, or metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...), both 404 on main, user PC/Drive only."
+  },
+  {
+   "id": "U2",
+   "evidence": "Owner .cs (LevelQAManager.cs): machine fields List<PDPrefab>, Dictionary<LevelCharacter, Vector2>, Enumerator<LevelCharacter>, LevelCharacter, Bounds (lines 62-71); closures PlayAnimations, RunOnCharacters, CallSpawnDuringGameplayIfPossible (lines 42-44, 158); owner methods SwitchHands(LevelCharacter) and TryPutInHand(LevelCharacter, LevelItem, AvatarHandType) (lines 176-178).",
+   "unknown": "How deep the machine's dependence on game systems runs: which level/character/item/spawn/animation systems the 10 switch states drive, and whether any of them is required by the reimplementation (i.e. whether the exclusion hides a required dependency even if no single call target is game code).",
+   "what_would_resolve_it": "The named call graph of the switch-case bodies (see U1) plus the T024/T025 dependency reconciliation; then a re-check of the exclusion against what they establish."
+  },
+  {
+   "id": "U3",
+   "evidence": "Census calls include no PLT-stub or landing-pad-helper sites (they are all in the excluded regions), but the unreachable inventory lists 0x3f939e0 x2, 0x3f939f0 x2, 0x1c4d150 x1, 0x1914dc0 x1 and 0x1916ddc x1. All characterized in child 020000dc (PLT stubs: GOT page not covered by any PT_LOAD; 0x1c4d150: real managed function; 0x1914dc0: does not decode as code in the pinned .so).",
+   "unknown": "Ultimate import targets of the PLT stubs in this window, the identity of 0x1c4d150, and what the BLs to 0x1914dc0 / 0x1916ddc target.",
+   "what_would_resolve_it": "A loaded image with resolved GOT / the import table (PLT stubs); metadata_methods.jsonl + global-metadata.dat (both 404 on main) for the rest."
+  },
+  {
+   "id": "U4",
+   "evidence": "Capstone disassembly vs census reachable set: 1573 instructions in the window are NOT in the census reachable set (census unknown_control: 0) - the 1307-instruction switch body plus 266 instructions of landing-pad code. The dispatch itself (br x10 at 0x21ed530) IS reachable and verified.",
+   "unknown": "Why the census reachability analysis omits the switch case bodies and the landing-pad blocks, and what the 10 switch states (state range 0-9, cmp w8, #9 at 0x21ed514) each do.",
+   "what_would_resolve_it": "The census producer's reachability rule for indirect branches (br x10) and for the landing-pad blocks; a re-census with the switch followed."
+  },
+  {
+   "id": "U5",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; all four are state pending in the queue (verified in child 020000dc). No T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is bounded to this child's bytes and owner .cs; whatever T022-T025 certify (helpers, generics, scheduler contracts) is outside this recut.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U6",
+   "evidence": "No MoveNext lifecycle behavior is certified by this record: the census is bounded_flow_only with complete_body_proven false, exception edges not recovered, the switch body unmeasured, and the parent acceptance (states/yields/completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects, temporal boundaries) is not addressed. The .cs shows only empty method stubs. The machine has a <>m__Finally1() method (line 88) whose behavior is entirely unmeasured.",
+   "unknown": "All lifecycle behavior: entry state, the 10 switch states and their yields, completion, error, cancel, Dispose, Current, Reset, the <>m__Finally1() behavior, and any memory/callback/dependency effects of this machine.",
+   "what_would_resolve_it": "A full lifecycle contract (out of scope for an exclusion verdict); would require the complete MoveNext body (including the switch cases in U4) plus sibling windows and T024/T025."
+  },
+  {
+   "id": "U7",
+   "evidence": "Init() carries [IteratorStateMachine(typeof(<Init>d__7))] in Cpp2IL (line 166), but its body is empty, no factory/ctor/wrapper bytes exist locally, and no StartCoroutine call exists anywhere in LevelQAManager.cs. The sibling machine <Start>d__6 (lines 105-142) is a separate child (02001389, not in this worker's assignment).",
+   "unknown": "Entry/factory/ctor - how the Init coroutine is created and started (Awake? Start? another caller?), what initial state it starts in, and whether the QA manager runs on scene load in the shipped game. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Factory/ctor windows plus call-site resolution for Init() and the Unity scheduler contract; out of scope for this static exclusion review."
+  },
+  {
+   "id": "U8",
+   "evidence": "The owner class LevelQAManager is in namespace PWC.QA.Level (QA tooling) with a static Instance singleton (lines 145-155), Awake/OnDestroy lifecycle methods, and methods that manipulate live level objects (SwitchHands, TryPutInHand). The Init coroutine's closures operate on LevelCharacter/LevelItem/PDPrefab collections of the live scene.",
+   "unknown": "QA/game boundary - whether this QA manager runs in the shipped game (e.g. left enabled) or only in QA builds, and what happens to the live level if it is excluded from the reimplementation. No claim is made either way.",
+   "what_would_resolve_it": "Build/usage evidence for LevelQAManager (scene references, QA-only flags, runtime observation); out of scope for this static child."
+  },
+  {
+   "id": "U9",
+   "evidence": "Parent T026 scope: 449 children, 458 events, 1147 closure candidates (inventory context).",
+   "unknown": "Global async/event/coroutine coverage - this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts/contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/02001388.json (local copy batch-20/02001388/census.json)",
+   "sha256": "4c25e7b089b5c0539c16bb50e4462d83740204892f727e0fd3f5b3e62099c569",
+   "bytes": 51448,
+   "note": "Census record: status bounded_flow_only, 235 reachable instructions, 64 calls (ALL to 0x1b886e8, ZERO metadata_targets), inspection window 0x21ed1b8-0x21eedf8, 7232 bytes. SHA matches the spec exactly; spec 'bytes' 7232 is the inspection byte count (see D2)."
+  },
+  {
+   "file": "out/recon/t026-flow-census/02001388.bin (local copy batch-20/02001388/census.bin)",
+   "sha256": "fbe44ec4ce4e63b46c548301c1331010cf547bda77daf0354ff7e6f912404e1b",
+   "bytes": 7232,
+   "note": "Matches inspection.sha256. Independently re-disassembled with capstone 5.0.7: 1808 instructions; all 64 census call sites confirmed; 259 further call sites measured in the regions the census excluded (see unreachable_calls_inventory)."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Level/LevelQAManager.cs (local copy batch-20/02001388/owner.cs)",
+   "sha256": "2d78fe0c836baa3ba9a47e0ec56257118fd7dd3ca0b4d4329cb7bb13c52d803b",
+   "bytes": 5115,
+   "note": "181 lines. Machine <Init>d__7 lines 56-97; closures lines 7-54; owner methods lines 145-179. All method bodies empty in Cpp2IL output."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Queue rev 2210, main HEAD 5b583264. Child record: state pending, dependencies T022/T023/T024/T025, attempts [], lease null, review null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run (verified in child 020000dc)."
+  },
+  {
+   "file": "batch-20-24/specs_batch-20.json (child 5 of 5 in this worker's assignment)",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing (3 il2cpp files), batch 20. Spec libil2cpp.so '404 on main' claim is OUTDATED (see D1)."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so (in-repo .so, read-only range probes)",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "note": "74,680,624 bytes, commit d59ef7f3. Used read-only: prologues of 8 unreachable targets (probe_*.bin, 128 bytes each, all decode as real code). Segment deltas and PLT/GOT findings established in child 020000dc."
+  },
+  {
+   "file": "inputs/t026_flow_census.json (global census, local workspace copy)",
+   "note": "Record for 0x02001388 agrees with the per-slot census file (same SHA, 7232 bytes, 235 instructions, bounded_flow_only, capped false) - verified in this run."
+  },
+  {
+   "file": "pilot-results/020013cf/result.json + notes.md + claim.json",
+   "note": "FORMAT MODEL ONLY: unknowns / provenance / review_gate / external_inputs_absent structure. No content copied; this child has real MoveNext bytes, unlike the pilot null slot."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main - confirmed in child 020000dc; user PC/Drive only; NOT present locally; needed to name U1/U3."
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at THIS path - confirmed in child 020000dc; SUPERSEDED: the same file (same SHA) is versioned at il2cpp_in/libil2cpp.so and WAS used read-only in this run (see D1)."
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded and NOT depended on in this run."
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; local copy exists in workspace inputs/ but was NOT depended on (grep in child 020000dc finds no mention of LobbyHelloWorld or this child; no check for LevelQAManager was run)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a worker verdict awaiting independent review; it does not close the child by itself.",
+  "note": "The queue record for this child has attempts=[], review=null. The reviewer should weigh in particular: the census-coverage gap (D3/U4) - the verdict turns on it - and the .cs evidence for check (c) (game-system fields and methods). Recommended follow-up: re-census with the switch followed, or a targeted naming of the 72 unreachable targets from metadata_methods.jsonl."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review record; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-20-child-5-of-5"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "transitions": null
+}
