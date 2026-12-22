@@ -43,7 +43,11 @@ EH_MAX_PATHS = 131072
 SETS = {
     "conditional": {"summary": SUMMARY, "exceptions": False},
     "scope_required": {"summary": "reports/recon/t026_scope_required_paths_187.json", "exceptions": True},
+    "required_remaining": {"summary": "reports/recon/t026_required_remaining_paths_187.json", "exceptions": True,
+                           "switches": True},
 }
+# The two required dispositions whose last pending children no set above covers.
+REQUIRED_REMAINING = ("required_additional_game_candidate", "required_historical_169")
 
 
 def machine_methods(index, type_name):
@@ -133,7 +137,7 @@ def diffable_fields(root, owner, machine):
     return str(path.relative_to(root)), fields
 
 
-def cross_check(root, task, binary, move, seen, outcomes, with_eh=False):
+def cross_check(root, task, binary, move, seen, outcomes, with_eh=False, with_switches=False):
     tok = task["id"].rsplit("/", 1)[1]
     scope = task["scope"]
     out = {}
@@ -160,7 +164,9 @@ def cross_check(root, task, binary, move, seen, outcomes, with_eh=False):
         answer = None
         if topic == "jump_table":
             answer = ("the state dispatch is read from the jump table in libil2cpp.so"
-                      + ("; a BR indexed by data other than the state stays unresolved (U7)" if unresolved else ""))
+                      + ("; a BR indexed by data other than the state stays unresolved (U7)" if unresolved else "")
+                      + ("; every bounded switch on other data is read entry by entry from its table "
+                         "(switch_tables)" if with_switches and not unresolved else ""))
         elif topic == "exception_regions":
             answer = ("exception edges read from the binary's exception table" if with_eh
                       else "not answered: exception edges are not modeled here (U1)")
@@ -192,9 +198,160 @@ def classify_with_exceptions(base_classify):
     return classify
 
 
-def review(root, task, index, binary, offsets, eh_ctx=None):
+def switch_tables(binary, index, move, owner_fields):
+    """The bounded switches of the MoveNext window, entry by entry: target and,
+    when the target is a field case (`cbz xR` then `ldr x0, [xR, #off]`), the
+    field offset, named from the owner's T023 fields when it is one."""
+    lo, hi = (int(x, 16) for x in move["window"])
+    m = mp.Machine(binary, index, lo, hi, None, None, switches=True)
+    by_off = {off: name for name, (off, _) in owner_fields.items()}
+    out = []
+    for pc in sorted(m.insns):
+        if m.insns[pc].mnemonic != "br":
+            continue
+        t = m.switch_table(pc)
+        if t is None:
+            continue
+        reg, entries, addr = t
+        rows = []
+        for k, target in entries:
+            load = None
+            first, second = m.insns.get(target), m.insns.get(target + 4)
+            # the case body of a field: null check of the base, then the field load from it
+            if first is not None and second is not None and first.mnemonic == "cbz" and second.mnemonic == "ldr" \
+                    and second.operands[1].type == mp.A.ARM64_OP_MEM \
+                    and mp.Machine.reg_index(second.operands[1].mem.base) == mp.Machine.reg_index(first.operands[0].reg):
+                load = second.operands[1].mem.disp
+            rows.append({"entry": k, "target": hex(target),
+                         **({"loads_offset": hex(load), "owner_field": by_off.get(load)} if load is not None else {})})
+        out.append({"br": hex(pc), "table": hex(addr), "index_register": m.insns[pc - 8].reg_name(reg),
+                    "entries": rows})
+    return out
+
+
+VTABLE_CENSUS = "out/recon/tasks/T024/VTABLE/census/vtable_census.jsonl"
+VTABLE_SLOTS = "out/recon/tasks/T024/VTABLE/census/vtable_slots.jsonl"
+VTABLE_FIRST_SLOT = 0x138  # Il2CppClass.vtable on this build; each slot is {methodPtr, MethodInfo*}
+
+
+def owner_field_types(root, owner):
+    """field -> (offset, declared type) of `owner`, from the T023 dictionary."""
+    out = {}
+    with open(root / mp.DICTIONARY, encoding="utf-8") as f:
+        for line in f:
+            if owner not in line:
+                continue
+            r = json.loads(line)
+            if r["type"] == owner and r["offset_kind"] != "static-block" \
+                    and not {"const", "static"} & set(r.get("modifiers", [])):
+                out[r["field"]] = (int(r["offset_hex"], 16), r["field_type"])
+    return out
+
+
+def vtable_of(root, names):
+    """declared type name -> {slot: (declaring type, method)} from the T024
+    vtable census, for the full names in `names`."""
+    index = {}
+    with open(root / VTABLE_CENSUS, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["type"] in names:
+                index[r["type_index"]] = r["type"]
+    out = {n: {} for n in names}
+    with open(root / VTABLE_SLOTS, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["type_index"] in index and "method" in r:
+                out[index[r["type_index"]]][r["slot"]] = (r.get("method_declaring_type"), r["method"])
+    return out
+
+
+def full_type_name(root, short, namespace):
+    """The census full name of a field's declared type, preferring the owner's
+    namespace; None when it is not one census type."""
+    hits = []
+    with open(root / VTABLE_CENSUS, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r["type"] == short or r["type"].endswith("." + short):
+                hits.append(r["type"])
+    same = [h for h in hits if h.rsplit(".", 1)[0] == namespace]
+    pick = same or hits
+    return pick[0] if len(pick) == 1 else None
+
+
+def virtual_calls(root, binary, index, move, owner, this_off):
+    """Each BLR of the MoveNext that is a vtable call on `<>4__this` or on a
+    field of it: `ldr x8, [obj]`, `ldr/ldp x9, .., [x8, #off]`, `blr x9`.
+    The slot is (off - 0x138) / 16; the method is that slot of the declared
+    type in the T024 vtable census (the class at run time may override it)."""
+    lo, hi = (int(x, 16) for x in move["window"])
+    m = mp.Machine(binary, index, lo, hi, None, None)
+    regs = mp.Machine.reg_index
+    this_reg = None
+    for pc in sorted(m.insns):
+        i = m.insns[pc]
+        if i.mnemonic == "ldr" and i.operands[1].type == mp.A.ARM64_OP_MEM and i.operands[1].mem.disp == this_off \
+                and i.operands[1].mem.base == mp.A.ARM64_REG_X19:
+            this_reg = regs(i.operands[0].reg)
+            break
+    fields = owner_field_types(root, owner)
+    by_off = {off: (name, typ) for name, (off, typ) in fields.items()}
+    namespace = owner.rsplit(".", 1)[0]
+    rows = []
+    for pc in sorted(m.insns):
+        i = m.insns[pc]
+        if i.mnemonic != "blr":
+            continue
+        target = regs(i.operands[0].reg)
+        slot_off = klass = obj = None
+        receiver = declared = None
+        a = pc - 4
+        while a >= max(lo, pc - 4 * 10) and receiver is None:
+            j = m.insns.get(a)
+            a -= 4
+            if j is None:
+                continue
+            ops = j.operands
+            if slot_off is None and j.mnemonic in ("ldr", "ldp") and regs(ops[0].reg) == target \
+                    and ops[-1].type == mp.A.ARM64_OP_MEM:
+                slot_off, klass = ops[-1].mem.disp, regs(ops[-1].mem.base)
+            elif slot_off is not None and obj is None and j.mnemonic == "ldr" and regs(ops[0].reg) == klass \
+                    and ops[1].type == mp.A.ARM64_OP_MEM and ops[1].mem.disp == 0:
+                obj = regs(ops[1].mem.base)
+                if obj == this_reg:
+                    receiver, declared = "<>4__this", owner
+            elif obj is not None and j.mnemonic in ("mov", "ldr", "ldp", "add", "bl", "blr") \
+                    and (j.mnemonic in ("bl", "blr") or regs(ops[0].reg) == obj):
+                if j.mnemonic == "mov" and len(ops) == 2 and ops[1].type == mp.A.ARM64_OP_REG \
+                        and regs(ops[1].reg) == this_reg:
+                    receiver, declared = "<>4__this", owner
+                elif j.mnemonic == "ldr" and ops[1].type == mp.A.ARM64_OP_MEM and regs(ops[1].mem.base) == this_reg \
+                        and ops[1].mem.disp in by_off:
+                    receiver, short = by_off[ops[1].mem.disp]
+                    declared = full_type_name(root, short, namespace)
+                else:
+                    break
+        row = {"blr": hex(pc)}
+        if receiver is not None and slot_off is not None and slot_off >= VTABLE_FIRST_SLOT \
+                and (slot_off - VTABLE_FIRST_SLOT) % 16 == 0:
+            row.update({"receiver": receiver, "declared_type": declared,
+                        "slot": (slot_off - VTABLE_FIRST_SLOT) // 16})
+        rows.append(row)
+    wanted = sorted({r["declared_type"] for r in rows if r.get("declared_type")})
+    table = vtable_of(root, set(wanted)) if wanted else {}
+    for r in rows:
+        if r.get("declared_type") in table:
+            hit = table[r["declared_type"]].get(r["slot"])
+            if hit:
+                r["method_declaring_type"], r["method"] = hit
+    return rows
+
+
+def review(root, task, index, binary, offsets, eh_ctx=None, switches=False):
     """eh_ctx: optional (EhReader, plt names): the MoveNext then also follows
-    the exception edges of its call-site table."""
+    the exception edges of its call-site table. switches: a BR on a bounded
+    switch forks to every entry (Machine.switch_table)."""
     scope = task["scope"]
     type_name = f"{scope['owner']}+{scope['machine']}"
     fields = offsets.get(type_name, {})
@@ -222,6 +379,8 @@ def review(root, task, index, binary, offsets, eh_ctx=None):
                 site["selector"] = eh.managed_selector(site["actions"])
             extra = {"eh_sites": sites, "max_paths": EH_MAX_PATHS, "plt": plt, "eh_once": "run", "merge_loops": True}
             eh_info = {"fde_range": [hex(fn[0]), hex(fn[1])] if fn else None, "sites": sites}
+        if is_move and switches:
+            extra["switches"] = True
         states, lexical, seen = mp.analyze(binary, index, m["vaddr"], stop, state_off, current_off,
                                            classify if is_move else None,
                                            seeds=(-2, -1, 0) if is_move else move_states, **extra)
@@ -240,7 +399,7 @@ def review(root, task, index, binary, offsets, eh_ctx=None):
     move = analyses.get("MoveNext", {}).get("states", {})
     outcomes = list(flatten(move))
     crosscheck = cross_check(root, task, binary, analyses.get("MoveNext", {}), move_seen, outcomes,
-                             with_eh=eh_ctx is not None)
+                             with_eh=eh_ctx is not None, with_switches=switches)
     field_hex = {k: hex(v[0]) for k, v in sorted(fields.items(), key=lambda kv: kv[1][0])}
     if "diffable_cs" in crosscheck:
         dc = crosscheck["diffable_cs"]["fields"]
@@ -299,8 +458,16 @@ def review(root, task, index, binary, offsets, eh_ctx=None):
         unknowns.append({"id": "U10", "unknown": "imediatos gravados no deslocamento do estado que nenhum caminho "
                                                 "percorrido grava (podem ser gravações em outro objeto)",
                          "values": lexical})
+    vcalls = (virtual_calls(root, binary, index, analyses["MoveNext"], scope["owner"],
+                            fields.get("<>4__this", (None,))[0])
+              if switches and "MoveNext" in analyses else None)
     if any("BLR (indirect)" in o["calls"] for _, o in outcomes):
-        unknowns.append({"id": "U8", "unknown": "chamada indireta BLR no MoveNext (delegate ou despacho virtual)"})
+        if vcalls and all(v.get("method") for v in vcalls):
+            unknowns.append({"id": "U8", "unknown": "chamadas virtuais BLR nomeadas pelo slot do tipo declarado "
+                                                   "(censo de vtable T024); a classe real em tempo de execução "
+                                                   "pode sobrescrever o método", "count": len(vcalls)})
+        else:
+            unknowns.append({"id": "U8", "unknown": "chamada indireta BLR no MoveNext (delegate ou despacho virtual)"})
     return {
         "schema_version": 1,
         "task": task["id"],
@@ -318,6 +485,9 @@ def review(root, task, index, binary, offsets, eh_ctx=None):
         "unknowns": unknowns,
         "cross_check": crosscheck,
         **({"exceptions": exceptions} if exceptions is not None else {}),
+        **({"switch_tables": switch_tables(binary, index, analyses["MoveNext"], offsets.get(scope["owner"], {})),
+            "virtual_calls": vcalls}
+           if switches and "MoveNext" in analyses else {}),
         "verdict_proposed": "evidence_for_review",
         "meaning": "corte medido dos bytes para revisão independente; não certifica ciclo de vida nem o aceite "
                    "do pai T026",
@@ -427,6 +597,22 @@ def md(r):
                      f"({'igual' if e['fde_equals_window'] else 'diferente'} à janela), "
                      f"{e['protected_ranges']} trechos protegidos, {len(e['landing_pads_reached'])} de "
                      f"{len(e['landing_pads'])} landing pads alcançados.")
+    for t in r.get("switch_tables", []):
+        lines += ["", f"## Switch em {t['br']} (tabela {t['table']}, índice `{t['index_register']}`)", "",
+                  "| Entrada | Alvo | Campo carregado |", "|---:|---|---|"]
+        for e in t["entries"]:
+            field = (f"`{e['owner_field']}` ({e['loads_offset']})" if e.get("owner_field")
+                     else e.get("loads_offset", "—"))
+            lines.append(f"| {e['entry']} | {e['target']} | {field} |")
+    if r.get("virtual_calls"):
+        lines += ["", "## Chamadas virtuais (BLR)", "",
+                  "Slot do tipo declarado, lido do censo de vtable T024; a classe real em tempo de execução pode "
+                  "sobrescrever o método.", "",
+                  "| BLR | Receptor | Tipo declarado | Slot | Método |", "|---|---|---|---:|---|"]
+        for v in r["virtual_calls"]:
+            method = f"{v['method_declaring_type']}.{v['method']}" if v.get("method") else "não nomeado"
+            lines.append(f"| {v['blr']} | {v.get('receiver', '—')} | {v.get('declared_type') or '—'} | "
+                         f"{v.get('slot', '—')} | {method} |")
     lines += ["", "## Desconhecidos", ""]
     for u in r["unknowns"]:
         extra = {k: v for k, v in u.items() if k not in ("id", "unknown")}
@@ -439,11 +625,15 @@ def select(root, which):
     """The pending children of one set: `conditional` = the disposition
     conditional_dependency_pending; `scope_required` = the scope review's
     required_candidate (PR #288) plus the machines the 2026-12-22 scope
-    decisions put in scope (PR #291)."""
+    decisions put in scope (PR #291); `required_remaining` = the pending
+    children still marked required_additional_game_candidate or
+    required_historical_169."""
     tasks = [t for t in json.loads((root / base.SHARD).read_text(encoding="utf-8"))["tasks"]
              if t["id"] != "T026" and t["state"] == "pending"]
     if which == "conditional":
         return [t for t in tasks if t["scope"].get("disposition") == DISPOSITION]
+    if which == "required_remaining":
+        return [t for t in tasks if t["scope"].get("disposition") in REQUIRED_REMAINING]
     scope = json.loads((root / "reports/recon/t026_scope_review_187.json").read_text(encoding="utf-8"))["rows"]
     decided = json.loads((root / "reports/recon/t026_scope_decisions_187.json").read_text(encoding="utf-8"))["rows"]
     wanted = ({r["task"] for r in scope if r["proposal"] == "required_candidate"}
@@ -465,7 +655,10 @@ def build(root, which="conditional"):
     binary = base.Binary(root / base.SO)
     eh_ctx = (eh.EhReader(binary), eh.plt_names(binary)) if SETS[which]["exceptions"] else None
     offsets = mp.field_offsets(root, [f"{t['scope']['owner']}+{t['scope']['machine']}" for t in tasks])
-    results = [review(root, t, index, binary, offsets, eh_ctx) for t in sorted(tasks, key=lambda t: t["id"])]
+    switches = SETS[which].get("switches", False)
+    if switches:
+        offsets.update(mp.field_offsets(root, sorted({t["scope"]["owner"] for t in tasks})))
+    results = [review(root, t, index, binary, offsets, eh_ctx, switches) for t in sorted(tasks, key=lambda t: t["id"])]
     summary = {"issue": 187, "children": len(results), "queue_modified": False,
                "rows": [{"task": r["task"], "type": r["type"], "kind": r["machine_kind"],
                          "methods": list(r["methods"]), "movenext_states": r["movenext_states"],

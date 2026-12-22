@@ -66,8 +66,15 @@ def field_offsets(root, types):
 
 class Machine:
     def __init__(self, binary, index, start, stop, state_off, current_off, eh_sites=None, max_paths=None,
-                 plt=None, eh_once="path", merge_loops=False):
-        """eh_sites: optional call-site table (recon_eh_tables): a call inside a
+                 plt=None, eh_once="path", merge_loops=False, switches=False):
+        """switches: a BR whose index is not a constant but that matches the
+        compiler's bounded switch (`cmp wI, #N; b.hi`, table in .rodata read by
+        `ldrb/ldrh`, `adr` base, `add base, base, wN, lsl #k`) forks to every
+        distinct target of entries 0..N, one open condition; and on the side
+        of a CBZ/CBNZ where the tested register is zero, the walk keeps that
+        register as 0.
+
+        eh_sites: optional call-site table (recon_eh_tables): a call inside a
         protected range also forks to its landing pad, as the unwinder would
         for a managed exception, with x1 = the selector of that range."""
         self.binary, self.index = binary, index
@@ -93,6 +100,7 @@ class Machine:
         # of reported. Outcomes keep their classes; path counts and the calls
         # made before the join only count the first path.
         self.merge_loops = merge_loops
+        self.switches = switches
         self.merge_seen = set()
         self.merged = 0
         self.join_points = self.branch_targets() if merge_loops else set()
@@ -107,6 +115,49 @@ class Machine:
                             and op.imm in self.insns:
                         out.add(op.imm)
         return out
+
+    def switch_table(self, br_pc):
+        """(index register, [(entry, target)]) of the bounded switch ending at
+        the BR at `br_pc`, or None when the bytes do not show that pattern."""
+        add, load = self.insns.get(br_pc - 4), self.insns.get(br_pc - 8)
+        br = self.insns.get(br_pc)
+        if add is None or load is None or br is None or add.mnemonic != "add" or load.mnemonic not in ("ldrb", "ldrh"):
+            return None
+        target_reg = br.operands[0].reg
+        aops, lops = add.operands, load.operands
+        if len(aops) != 3 or aops[0].reg != target_reg or aops[1].reg != target_reg or aops[2].type != A.ARM64_OP_REG:
+            return None
+        shift = aops[2].shift.value if aops[2].shift.type else 0
+        if self.reg_index(lops[0].reg) != self.reg_index(aops[2].reg) or lops[1].type != A.ARM64_OP_MEM or not lops[1].mem.index:
+            return None
+        table_reg, index_reg = lops[1].mem.base, lops[1].mem.index
+        width = 1 if load.mnemonic == "ldrb" else 2
+        base = table = page = bound = None
+        pc = br_pc - 12
+        while pc >= max(self.start, br_pc - 4 * 16) and None in (base, table, bound):
+            i = self.insns.get(pc)
+            pc -= 4
+            if i is None:
+                continue
+            ops = i.operands
+            if i.mnemonic == "adr" and ops[0].reg == target_reg and base is None:
+                base = ops[1].imm
+            elif i.mnemonic == "add" and len(ops) == 3 and ops[0].reg == table_reg and ops[1].reg == table_reg \
+                    and ops[2].type == A.ARM64_OP_IMM and table is None:
+                table = ops[2].imm
+            elif i.mnemonic == "adrp" and ops[0].reg == table_reg and table is not None and page is None:
+                page = ops[1].imm
+            elif i.mnemonic == "cmp" and ops[1].type == A.ARM64_OP_IMM and bound is None \
+                    and self.reg_index(ops[0].reg) == self.reg_index(index_reg):
+                nxt = self.insns.get(i.address + 4)
+                if nxt is not None and nxt.mnemonic == "b.hi":
+                    bound = ops[1].imm
+        if None in (base, table, page, bound):
+            return None
+        addr = page + table
+        raw = self.binary.read(addr, width * (bound + 1))
+        values = struct.unpack(f"<{bound + 1}{'B' if width == 1 else 'H'}", raw)
+        return index_reg, [(k, base + (v << shift)) for k, v in enumerate(values)], addr
 
     # ------------------------------------------------------------ registers
     @staticmethod
@@ -318,6 +369,9 @@ class Machine:
                     p["pc"] = nxt if m == "cbz" else target  # `this` is never null inside MoveNext
                 else:
                     self.fork(p, stack, target, nxt)
+                    if self.switches:  # the side where the register tested zero knows it is zero
+                        zero_side = stack[-1] if m == "cbz" else p
+                        self.put(zero_side["regs"], ops[0].reg, 0)
                 continue
             if m in ("tbz", "tbnz"):
                 v = self.get(regs, ops[0].reg)
@@ -332,6 +386,19 @@ class Machine:
                 v = self.get(regs, ops[0].reg)
                 if is_const(v) and self.start <= v < self.stop:
                     p["pc"] = v
+                    continue
+                table = self.switch_table(pc) if self.switches else None
+                if table is not None:
+                    targets = sorted({t for _, t in table[1]})
+                    p["switches"] = p.get("switches", 0) + 1
+                    for t in targets[1:]:
+                        other = {**p, "regs": dict(p["regs"]), "frame": dict(p["frame"]), "writes": list(p["writes"]),
+                                 "eh_taken": list(p["eh_taken"]), "exceptions": list(p["exceptions"]),
+                                 "current": list(p["current"]), "calls": list(p["calls"]),
+                                 "visits": collections.Counter(p["visits"]), "conds": p["conds"] + 1, "pc": t}
+                        stack.append(other)
+                    p["conds"] += 1
+                    p["pc"] = targets[0]
                     continue
                 return self.finish(p, "unresolved_br")
             self.exec_data(i, p)
@@ -524,7 +591,7 @@ def summarize(paths, classify=None):
 
 
 def analyze(binary, index, start, stop, state_off, current_off, classify=None, seeds=(-2, -1, 0),
-            eh_sites=None, max_paths=None, plt=None, eh_once="path", merge_loops=False):
+            eh_sites=None, max_paths=None, plt=None, eh_once="path", merge_loops=False, switches=False):
     """Run every starting state reachable from `seeds` ({-2, -1, 0}), to a fixpoint over
     the states the walked paths store back; then one value above the largest,
     as 'other'. Returns (states, lexical-only immediates, executed addresses).
@@ -532,7 +599,7 @@ def analyze(binary, index, start, stop, state_off, current_off, classify=None, s
     offset but no walked path stores are listed apart, not run (the scan does
     not know the base register, so it can pick up stores to other objects)."""
     machine = Machine(binary, index, start, stop, state_off, current_off, eh_sites, max_paths, plt, eh_once,
-                      merge_loops)
+                      merge_loops, switches)
     result, todo = {}, set(seeds)
     while todo:
         s = min(todo)
