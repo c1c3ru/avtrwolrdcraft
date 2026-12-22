@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -76,6 +77,25 @@ class VisualComparisonCliTests(unittest.TestCase):
         self.assertEqual(report["client"]["apk_sha256"], self.manifest["client"]["apk_sha256"])
         self.assertEqual(report["client"]["source_commit"], "b" * 40)
         self.assertEqual(report["originals"][1]["session_id"], "session-1")
+
+    def test_rejects_hardlink_between_original_captures(self):
+        self.manifest.pop("regions")
+        (self.root / "repeat.png").unlink()
+        os.link(self.root / "original.png", self.root / "repeat.png")
+        result = self.run_cli()
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("separately recorded original captures", result.stderr)
+        self.assertFalse((self.root / "report.json").exists())
+
+    def test_rejects_client_hardlink_even_with_distinct_declared_sessions(self):
+        self.manifest.pop("regions")
+        (self.root / "client.png").unlink()
+        os.link(self.root / "original.png", self.root / "client.png")
+        self.enable_provenance()
+        result = self.run_cli("--require-provenance")
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("client and original captures", result.stderr)
+        self.assertFalse((self.root / "report.json").exists())
 
     def test_strict_mode_rejects_legacy_and_unsupported_manifest_versions(self):
         for version in (1, 3, True):
