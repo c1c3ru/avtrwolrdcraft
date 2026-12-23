@@ -1,0 +1,2363 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013e3",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<ShowPanel>d__19",
+  "owner": "PWC.QA.RTA.RTAPanelUIHandler",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTAPanelUIHandler::<ShowPanel>d__19",
+  "type_definition_index": 5089,
+  "type_token": "0x020013e3"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "classification": "PARTIAL_exclusion_reviewed_exclusion_not_held_game_code_reached_transitively",
+ "disposition": "excluded_reimplementation_scope_only",
+ "scope": "EXCLUSION-REVIEW VERDICT ONLY (partial). This file reviews the recorded scope exclusion for T026/STATE_MACHINE/020013e3 against the census, an independent capstone disassembly of the MoveNext .bin, and the owner .cs. It is NOT a lifecycle contract: no states, transitions, effects or behaviours of MoveNext are certified, because 24 of 33 call targets are unidentified (metadata_methods.jsonl absent from main) and the object given scene persistence is produced by two unidentified calls. It does NOT mark the child done. Like sibling 020013e2, this child reaches game code — here transitively, through the awaited ResetWorldAsync_Internal (proven by sibling record 020013e2 to call PazuCore.WindowManager).",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "Do NOT accept the exclusion record for this child. The recorded QA/automation exclusion does not hold as stated: the machine awaits ResetWorldAsync_Internal, which sibling record 020013e2 (same batch, verified census + disassembly) proves calls PazuCore.WindowManager.ShowClickBlocker/HideClickBlocker (game code); and the machine itself stores an object produced by two unidentified calls (0x25d6298, 0x25bb278) into a field and marks it UnityEngine.Object.DontDestroyOnLoad — scene-persistence behaviour whose object and producer methods are unknown. 24 of 33 BL targets are unidentified (metadata_methods.jsonl 404 on main). The child stays pending and needs a scope re-decision."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "Central check (a) ANSWERED AGAINST THE EXCLUSION, transitively and directly. Transitive: this machine awaits PWC.QA.RTA.RTAPanelUIHandler.ResetWorldAsync_Internal (census metadata, site 0x2200768), and sibling record T026/STATE_MACHINE/020013e2 in this same batch proves from that method's own verified census + disassembly that it calls PazuCore.WindowManager.ShowClickBlocker and HideClickBlocker (game code, outside QA/lobby/automation). Direct: 9/33 BL targets resolve via this child's own census metadata_targets — UnityEngine.Object.op_Equality, UnityEngine.Object.DontDestroyOnLoad, RTAPanelUIHandler.ResetWorldAsync_Internal, RTAPanelUIHandler.ShowPanel_Internal, Task.GetAwaiter, TaskAwaiter get_IsCompleted/GetResult, AsyncVoidMethodBuilder SetResult/SetException (Unity/QA/mscorlib) — but the remaining 24 BL targets (0x1b886e8 x6, 0x1b8885c x2, 0x1b88694 x2, 0x24e2280, 0x25d6298, 0x25bb278, 0x1b88980 x2, 0x3f939e0, 0x1b886fc, 0x1b88dac, 0x3f939f0 x2, 0x3f93aa0, 0x3f93ab0, 0x1c4d150, 0x1914dc0) have no metadata target and cannot be named without metadata_methods.jsonl; two of them (0x25d6298 at 0x22007fc, 0x25bb278 at 0x2200824, a different address range from the il2cpp-helper clusters) produce the object that is stored into a field and given DontDestroyOnLoad. Check (b) PARTIAL: ShowPanel() is a public static void on the QA panel handler (owner .cs line 102); no caller is visible in the owner file and there are 0 StartCoroutine mentions; the trigger is not established. Check (c) ANSWERED IN PART: the machine writes shared scene state — it stores an object into a field (offset 8 of the object at [[static],#0xb8]) and calls DontDestroyOnLoad on it — but the object's type/identity and its producers (0x25d6298, 0x25bb278) are unknown, so the full shared-type set cannot be listed. Check (d) FAILS: the recorded QA/automation exclusion does NOT match the bytes — the machine's await reaches game code (transitively proven) and its own post-await work gives an unidentified object scene persistence. The exclusion is reviewed and found not to hold as recorded; it is not verified.",
+  "note": "This is a review of the recorded exclusion only. It does not certify that the exclusion is correct — here it finds evidence against it — and it does not fabricate a semantic lifecycle contract. The transitive PazuCore link is a cross-record inference combining this child's own census (awaited method identified) with sibling record 020013e2 (that method's calls measured); it is labelled as such."
+ },
+ "cross_references": [
+  {
+   "sibling": "T026/STATE_MACHINE/020013e2",
+   "relation": "This machine awaits ResetWorldAsync_Internal; sibling record 020013e2 proves from that method's own verified census + disassembly that it calls PazuCore.WindowManager.ShowClickBlocker/HideClickBlocker. That is the transitive game-code link used in check (a) here."
+  },
+  {
+   "sibling": "T026/STATE_MACHINE/020013e1",
+   "relation": "Sibling 020013e1 (ResetWorld) also awaits ResetWorldAsync_Internal; its record lists that method's internals as unknown U2, answered in substance by record 020013e2. No sibling verdict file was modified."
+  }
+ ],
+ "flow_census": {
+  "type_definition_index": 5089,
+  "type_token": "0x020013e3",
+  "owner": "PWC.QA.RTA.RTAPanelUIHandler",
+  "name": "<ShowPanel>d__19",
+  "kind": "async_metadata_interface",
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<ShowPanel>d__19",
+   "declaring_type_index": 5089,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28933,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28934,
+   "slot": 4,
+   "token": "0x06007106",
+   "vaddr": "0x22006b0"
+  },
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "status": "bounded_flow_only",
+  "inspection": {
+   "start": "0x22006b0",
+   "exclusive_stop": "0x2200948",
+   "bytes": 664,
+   "sha256": "708836c388bf8f5baa62b47e7ca4a046535bbd5adad103964b47d436989d82d8",
+   "raw_path": "out/recon/t026-flow-census/020013e3.bin",
+   "next_metadata_start": "0x2200948",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 156,
+   "reachable_addresses": [
+    "0x22006b0",
+    "0x22006b4",
+    "0x22006b8",
+    "0x22006bc",
+    "0x22006c0",
+    "0x22006c4",
+    "0x22006c8",
+    "0x22006cc",
+    "0x22006d0",
+    "0x22006d4",
+    "0x22006d8",
+    "0x22006dc",
+    "0x22006e0",
+    "0x22006e4",
+    "0x22006e8",
+    "0x22006ec",
+    "0x22006f0",
+    "0x22006f4",
+    "0x22006f8",
+    "0x22006fc",
+    "0x2200700",
+    "0x2200704",
+    "0x2200708",
+    "0x220070c",
+    "0x2200710",
+    "0x2200714",
+    "0x2200718",
+    "0x220071c",
+    "0x2200720",
+    "0x2200724",
+    "0x2200728",
+    "0x220072c",
+    "0x2200730",
+    "0x2200734",
+    "0x2200738",
+    "0x220073c",
+    "0x2200740",
+    "0x2200744",
+    "0x2200748",
+    "0x220074c",
+    "0x2200750",
+    "0x2200754",
+    "0x2200758",
+    "0x220075c",
+    "0x2200760",
+    "0x2200764",
+    "0x2200768",
+    "0x220076c",
+    "0x2200770",
+    "0x2200774",
+    "0x2200778",
+    "0x220077c",
+    "0x2200780",
+    "0x2200784",
+    "0x2200788",
+    "0x220078c",
+    "0x2200790",
+    "0x2200794",
+    "0x2200798",
+    "0x220079c",
+    "0x22007a0",
+    "0x22007a4",
+    "0x22007a8",
+    "0x22007ac",
+    "0x22007b0",
+    "0x22007b4",
+    "0x22007b8",
+    "0x22007bc",
+    "0x22007c0",
+    "0x22007c4",
+    "0x22007c8",
+    "0x22007cc",
+    "0x22007d0",
+    "0x22007d4",
+    "0x22007d8",
+    "0x22007dc",
+    "0x22007e0",
+    "0x22007e4",
+    "0x22007e8",
+    "0x22007ec",
+    "0x22007f0",
+    "0x22007f4",
+    "0x22007f8",
+    "0x22007fc",
+    "0x2200800",
+    "0x2200804",
+    "0x2200808",
+    "0x220080c",
+    "0x2200810",
+    "0x2200814",
+    "0x2200818",
+    "0x220081c",
+    "0x2200820",
+    "0x2200824",
+    "0x2200828",
+    "0x220082c",
+    "0x2200830",
+    "0x2200834",
+    "0x2200838",
+    "0x220083c",
+    "0x2200840",
+    "0x2200844",
+    "0x2200848",
+    "0x220084c",
+    "0x2200850",
+    "0x2200854",
+    "0x2200858",
+    "0x220085c",
+    "0x2200860",
+    "0x2200864",
+    "0x2200868",
+    "0x220086c",
+    "0x2200870",
+    "0x2200874",
+    "0x2200878",
+    "0x220087c",
+    "0x2200880",
+    "0x2200884",
+    "0x2200888",
+    "0x220088c",
+    "0x2200890",
+    "0x22008bc",
+    "0x22008c0",
+    "0x22008c4",
+    "0x22008c8",
+    "0x22008cc",
+    "0x22008d0",
+    "0x22008d4",
+    "0x22008d8",
+    "0x22008dc",
+    "0x22008e0",
+    "0x22008e4",
+    "0x22008e8",
+    "0x22008ec",
+    "0x22008f0",
+    "0x22008f4",
+    "0x22008f8",
+    "0x22008fc",
+    "0x2200900",
+    "0x2200904",
+    "0x2200908",
+    "0x220090c",
+    "0x2200910",
+    "0x2200914",
+    "0x2200918",
+    "0x220091c",
+    "0x2200920",
+    "0x2200924",
+    "0x2200928",
+    "0x220092c",
+    "0x2200930",
+    "0x2200934",
+    "0x2200938",
+    "0x220093c",
+    "0x2200940",
+    "0x2200944"
+   ],
+   "instruction_edges": [
+    {
+     "site": "0x22006b0",
+     "target": "0x22006b4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006b4",
+     "target": "0x22006b8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006b8",
+     "target": "0x22006bc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006bc",
+     "target": "0x22006c0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006c0",
+     "target": "0x22006c4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006c4",
+     "target": "0x22006c8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006c8",
+     "target": "0x220071c",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x22006c8",
+     "target": "0x22006cc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006cc",
+     "target": "0x22006d0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006d0",
+     "target": "0x22006d4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006d4",
+     "target": "0x22006d8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006d8",
+     "target": "0x22006dc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006dc",
+     "target": "0x22006e0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006e0",
+     "target": "0x22006e4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006e4",
+     "target": "0x22006e8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006e8",
+     "target": "0x22006ec",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006ec",
+     "target": "0x22006f0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006f0",
+     "target": "0x22006f4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006f4",
+     "target": "0x22006f8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006f8",
+     "target": "0x22006fc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22006fc",
+     "target": "0x2200700",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200700",
+     "target": "0x2200704",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200704",
+     "target": "0x2200708",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200708",
+     "target": "0x220070c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220070c",
+     "target": "0x2200710",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200710",
+     "target": "0x2200714",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200714",
+     "target": "0x2200718",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200718",
+     "target": "0x220071c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220071c",
+     "target": "0x2200720",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200720",
+     "target": "0x2200724",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200724",
+     "target": "0x2200728",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200728",
+     "target": "0x220072c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220072c",
+     "target": "0x2200730",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200730",
+     "target": "0x2200734",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200734",
+     "target": "0x22007c4",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x2200734",
+     "target": "0x2200738",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200738",
+     "target": "0x220073c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220073c",
+     "target": "0x2200740",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200740",
+     "target": "0x2200744",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200744",
+     "target": "0x2200748",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200748",
+     "target": "0x220074c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220074c",
+     "target": "0x2200754",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x220074c",
+     "target": "0x2200750",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200750",
+     "target": "0x2200754",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200754",
+     "target": "0x2200758",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200758",
+     "target": "0x220075c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220075c",
+     "target": "0x2200760",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200760",
+     "target": "0x2200764",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200764",
+     "target": "0x2200850",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x2200764",
+     "target": "0x2200768",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200768",
+     "target": "0x220076c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220076c",
+     "target": "0x220088c",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x220076c",
+     "target": "0x2200770",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200770",
+     "target": "0x2200774",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200774",
+     "target": "0x2200778",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200778",
+     "target": "0x220077c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220077c",
+     "target": "0x2200780",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200780",
+     "target": "0x2200784",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200784",
+     "target": "0x2200788",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200788",
+     "target": "0x22007d8",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x2200788",
+     "target": "0x220078c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220078c",
+     "target": "0x2200790",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200790",
+     "target": "0x2200794",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200794",
+     "target": "0x2200798",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200798",
+     "target": "0x220079c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220079c",
+     "target": "0x22007a0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007a0",
+     "target": "0x22007a4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007a4",
+     "target": "0x22007a8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007a8",
+     "target": "0x22007ac",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007ac",
+     "target": "0x22007b0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007b0",
+     "target": "0x22007b4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007b4",
+     "target": "0x22007b8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007b8",
+     "target": "0x22007bc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007bc",
+     "target": "0x22007c0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007c0",
+     "target": "0x2200878",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x2200878",
+     "target": "0x220087c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220087c",
+     "target": "0x2200880",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200880",
+     "target": "0x2200884",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200884",
+     "kind": "RET",
+     "target": null,
+     "inside": false
+    },
+    {
+     "site": "0x22007d8",
+     "target": "0x22007dc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007dc",
+     "target": "0x22007e0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007e0",
+     "target": "0x22007e4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007e4",
+     "target": "0x22007e8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007e8",
+     "target": "0x22007ec",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007ec",
+     "target": "0x22007f0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007f0",
+     "target": "0x22007f4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007f4",
+     "target": "0x22007f8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007f8",
+     "target": "0x22007fc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007fc",
+     "target": "0x2200800",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200800",
+     "target": "0x2200804",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200804",
+     "target": "0x2200808",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200808",
+     "target": "0x220080c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220080c",
+     "target": "0x2200814",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x220080c",
+     "target": "0x2200810",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200810",
+     "target": "0x2200814",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200814",
+     "target": "0x2200818",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200818",
+     "target": "0x220081c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220081c",
+     "target": "0x2200820",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200820",
+     "target": "0x2200824",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200824",
+     "target": "0x2200828",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200828",
+     "target": "0x220082c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220082c",
+     "target": "0x2200830",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200830",
+     "target": "0x2200834",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200834",
+     "target": "0x2200838",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200838",
+     "target": "0x220083c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220083c",
+     "target": "0x2200840",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200840",
+     "target": "0x2200844",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200844",
+     "target": "0x2200848",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200848",
+     "target": "0x220084c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220084c",
+     "target": "0x2200850",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200850",
+     "target": "0x2200854",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200854",
+     "target": "0x2200858",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200858",
+     "target": "0x220085c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220085c",
+     "target": "0x2200888",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x220085c",
+     "target": "0x2200860",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200860",
+     "target": "0x2200864",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200864",
+     "target": "0x2200868",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200868",
+     "target": "0x220086c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220086c",
+     "target": "0x2200870",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200870",
+     "target": "0x2200874",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200874",
+     "target": "0x2200878",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200888",
+     "target": "0x220088c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220088c",
+     "target": "0x2200890",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200890",
+     "target": "0x22008bc",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x22008bc",
+     "target": "0x22008c0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008c0",
+     "target": "0x22008c4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008c4",
+     "target": "0x220093c",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x22008c4",
+     "target": "0x22008c8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008c8",
+     "target": "0x22008cc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008cc",
+     "target": "0x22008d0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008d0",
+     "target": "0x22008d4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008d4",
+     "target": "0x22008d8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008d8",
+     "target": "0x22008dc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008dc",
+     "target": "0x22008e0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008e0",
+     "target": "0x22008e4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008e4",
+     "target": "0x22008e8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008e8",
+     "target": "0x22008ec",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008ec",
+     "target": "0x2200914",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x22008ec",
+     "target": "0x22008f0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008f0",
+     "target": "0x22008f4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008f4",
+     "target": "0x22008f8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008f8",
+     "target": "0x22008fc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22008fc",
+     "target": "0x2200900",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200900",
+     "target": "0x2200904",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200904",
+     "target": "0x2200908",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200908",
+     "target": "0x220090c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220090c",
+     "target": "0x2200910",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200910",
+     "target": "0x2200878",
+     "kind": "taken",
+     "inside": true
+    },
+    {
+     "site": "0x2200914",
+     "target": "0x2200918",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200918",
+     "target": "0x220091c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220091c",
+     "target": "0x2200920",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200920",
+     "target": "0x2200924",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200924",
+     "target": "0x2200928",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200928",
+     "target": "0x220092c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220092c",
+     "target": "0x2200930",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200930",
+     "target": "0x2200934",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200934",
+     "target": "0x2200938",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200938",
+     "target": "0x220093c",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x220093c",
+     "target": "0x2200940",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200940",
+     "target": "0x2200944",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x2200944",
+     "target": "0x2200948",
+     "kind": "fallthrough",
+     "inside": false
+    },
+    {
+     "site": "0x22007c4",
+     "target": "0x22007c8",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007c8",
+     "target": "0x22007cc",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007cc",
+     "target": "0x22007d0",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007d0",
+     "target": "0x22007d4",
+     "kind": "fallthrough",
+     "inside": true
+    },
+    {
+     "site": "0x22007d4",
+     "target": "0x22007d8",
+     "kind": "fallthrough",
+     "inside": true
+    }
+   ],
+   "calls": [
+    {
+     "site": "0x22006d4",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22006e0",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22006ec",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22006f8",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200704",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200710",
+     "kind": "BL",
+     "target": "0x1b886e8",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200750",
+     "kind": "BL",
+     "target": "0x1b8885c",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200760",
+     "kind": "BL",
+     "target": "0x3ccb8d8",
+     "metadata_targets": [
+      {
+       "image": "UnityEngine.CoreModule.dll",
+       "declaring_type": "UnityEngine.Object",
+       "name": "op_Equality",
+       "token": "0x060007c6",
+       "method_definition_index": 87070,
+       "parameter_count": 2,
+       "vaddr": "0x3ccb8d8",
+       "file_offset": "0x3cc78d8"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200768",
+     "kind": "BL",
+     "target": "0x21ffe9c",
+     "metadata_targets": [
+      {
+       "image": "Assembly-CSharp.dll",
+       "declaring_type": "PWC.QA.RTA.RTAPanelUIHandler",
+       "name": "ResetWorldAsync_Internal",
+       "token": "0x060070f4",
+       "method_definition_index": 28915,
+       "parameter_count": 0,
+       "vaddr": "0x21ffe9c",
+       "file_offset": "0x21fbe9c"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200774",
+     "kind": "BL",
+     "target": "0x33cbf2c",
+     "metadata_targets": [
+      {
+       "image": "mscorlib.dll",
+       "declaring_type": "System.Threading.Tasks.Task",
+       "name": "GetAwaiter",
+       "token": "0x06001422",
+       "method_definition_index": 41574,
+       "parameter_count": 0,
+       "vaddr": "0x33cbf2c",
+       "file_offset": "0x33c7f2c"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200784",
+     "kind": "BL",
+     "target": "0x3283b04",
+     "metadata_targets": [
+      {
+       "image": "mscorlib.dll",
+       "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+       "name": "get_IsCompleted",
+       "token": "0x060020df",
+       "method_definition_index": 44835,
+       "parameter_count": 0,
+       "vaddr": "0x3283b04",
+       "file_offset": "0x327fb04"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22007a0",
+     "kind": "BL",
+     "target": "0x1b88694",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22007bc",
+     "kind": "BL",
+     "target": "0x24e2280",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22007e0",
+     "kind": "BL",
+     "target": "0x3283bd0",
+     "metadata_targets": [
+      {
+       "image": "mscorlib.dll",
+       "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+       "name": "GetResult",
+       "token": "0x060020e1",
+       "method_definition_index": 44837,
+       "parameter_count": 0,
+       "vaddr": "0x3283bd0",
+       "file_offset": "0x327fbd0"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22007fc",
+     "kind": "BL",
+     "target": "0x25d6298",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200810",
+     "kind": "BL",
+     "target": "0x1b8885c",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200824",
+     "kind": "BL",
+     "target": "0x25bb278",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200838",
+     "kind": "BL",
+     "target": "0x1b88694",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x220084c",
+     "kind": "BL",
+     "target": "0x3ccf280",
+     "metadata_targets": [
+      {
+       "image": "UnityEngine.CoreModule.dll",
+       "declaring_type": "UnityEngine.Object",
+       "name": "DontDestroyOnLoad",
+       "token": "0x060007bb",
+       "method_definition_index": 87059,
+       "parameter_count": 1,
+       "vaddr": "0x3ccf280",
+       "file_offset": "0x3ccb280"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200860",
+     "kind": "BL",
+     "target": "0x21ffd1c",
+     "metadata_targets": [
+      {
+       "image": "Assembly-CSharp.dll",
+       "declaring_type": "PWC.QA.RTA.RTAPanelUIHandler",
+       "name": "ShowPanel_Internal",
+       "token": "0x060070f3",
+       "method_definition_index": 28914,
+       "parameter_count": 0,
+       "vaddr": "0x21ffd1c",
+       "file_offset": "0x21fbd1c"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200874",
+     "kind": "BL",
+     "target": "0x3284328",
+     "metadata_targets": [
+      {
+       "image": "mscorlib.dll",
+       "declaring_type": "System.Runtime.CompilerServices.AsyncVoidMethodBuilder",
+       "name": "SetResult",
+       "token": "0x060020ff",
+       "method_definition_index": 44867,
+       "parameter_count": 0,
+       "vaddr": "0x3284328",
+       "file_offset": "0x3280328"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200888",
+     "kind": "BL",
+     "target": "0x1b88980",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x220088c",
+     "kind": "BL",
+     "target": "0x1b88980",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22008cc",
+     "kind": "BL",
+     "target": "0x3f939e0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22008dc",
+     "kind": "BL",
+     "target": "0x1b886fc",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22008e8",
+     "kind": "BL",
+     "target": "0x1b88dac",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x22008f4",
+     "kind": "BL",
+     "target": "0x3f939f0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x220090c",
+     "kind": "BL",
+     "target": "0x3284498",
+     "metadata_targets": [
+      {
+       "image": "mscorlib.dll",
+       "declaring_type": "System.Runtime.CompilerServices.AsyncVoidMethodBuilder",
+       "name": "SetException",
+       "token": "0x06002100",
+       "method_definition_index": 44868,
+       "parameter_count": 1,
+       "vaddr": "0x3284498",
+       "file_offset": "0x3280498"
+      }
+     ],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200918",
+     "kind": "BL",
+     "target": "0x3f93aa0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200930",
+     "kind": "BL",
+     "target": "0x3f93ab0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200938",
+     "kind": "BL",
+     "target": "0x3f939f0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200940",
+     "kind": "BL",
+     "target": "0x1c4d150",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    },
+    {
+     "site": "0x2200944",
+     "kind": "BL",
+     "target": "0x1914dc0",
+     "metadata_targets": [],
+     "exceptions": "not modeled",
+     "returns": "assumed for local fallthrough only"
+    }
+   ],
+   "unknown_control": [],
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7, ARM64 little-endian, independent re-disassembly of the verified .bin",
+  "base_vaddr": "0x22006b0",
+  "bytes": 664,
+  "bin_sha256": "708836c388bf8f5baa62b47e7ca4a046535bbd5adad103964b47d436989d82d8",
+  "total_instructions_linear": 166,
+  "reachable_instructions_census": 156,
+  "extra_linear_instructions_not_reachable": [
+   "0x2200894",
+   "0x2200898",
+   "0x220089c",
+   "0x22008a0",
+   "0x22008a4",
+   "0x22008a8",
+   "0x22008ac",
+   "0x22008b0",
+   "0x22008b4",
+   "0x22008b8"
+  ],
+  "extra_linear_note": "The 10 extra addresses decode as 'b #0x22008bc' each; no census edge targets them and none is in reachable_addresses. Recorded as unreachable filler; see U6.",
+  "strict_taken_count": 13,
+  "ret_count": 1,
+  "ret_site": "0x2200884",
+  "bl_count": 33,
+  "blr_count": 0,
+  "taken_edges_verified": [
+   {
+    "site": "0x22006c8",
+    "target": "0x220071c"
+   },
+   {
+    "site": "0x2200734",
+    "target": "0x22007c4"
+   },
+   {
+    "site": "0x220074c",
+    "target": "0x2200754"
+   },
+   {
+    "site": "0x2200764",
+    "target": "0x2200850"
+   },
+   {
+    "site": "0x220076c",
+    "target": "0x220088c"
+   },
+   {
+    "site": "0x2200788",
+    "target": "0x22007d8"
+   },
+   {
+    "site": "0x22007c0",
+    "target": "0x2200878"
+   },
+   {
+    "site": "0x220080c",
+    "target": "0x2200814"
+   },
+   {
+    "site": "0x220085c",
+    "target": "0x2200888"
+   },
+   {
+    "site": "0x2200890",
+    "target": "0x22008bc"
+   },
+   {
+    "site": "0x22008c4",
+    "target": "0x220093c"
+   },
+   {
+    "site": "0x22008ec",
+    "target": "0x2200914"
+   },
+   {
+    "site": "0x2200910",
+    "target": "0x2200878"
+   }
+  ],
+  "calls": [
+   {
+    "site": "0x22006d4",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22006e0",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22006ec",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22006f8",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200704",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200710",
+    "kind": "BL",
+    "target": "0x1b886e8",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846e8",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200750",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b8485c",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200760",
+    "kind": "BL",
+    "target": "0x3ccb8d8",
+    "metadata_targets": [
+     {
+      "image": "UnityEngine.CoreModule.dll",
+      "declaring_type": "UnityEngine.Object",
+      "name": "op_Equality",
+      "token": "0x060007c6",
+      "method_definition_index": 87070,
+      "parameter_count": 2,
+      "vaddr": "0x3ccb8d8",
+      "file_offset": "0x3cc78d8"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3cc78d8",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200768",
+    "kind": "BL",
+    "target": "0x21ffe9c",
+    "metadata_targets": [
+     {
+      "image": "Assembly-CSharp.dll",
+      "declaring_type": "PWC.QA.RTA.RTAPanelUIHandler",
+      "name": "ResetWorldAsync_Internal",
+      "token": "0x060070f4",
+      "method_definition_index": 28915,
+      "parameter_count": 0,
+      "vaddr": "0x21ffe9c",
+      "file_offset": "0x21fbe9c"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x21fbe9c",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200774",
+    "kind": "BL",
+    "target": "0x33cbf2c",
+    "metadata_targets": [
+     {
+      "image": "mscorlib.dll",
+      "declaring_type": "System.Threading.Tasks.Task",
+      "name": "GetAwaiter",
+      "token": "0x06001422",
+      "method_definition_index": 41574,
+      "parameter_count": 0,
+      "vaddr": "0x33cbf2c",
+      "file_offset": "0x33c7f2c"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x33c7f2c",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200784",
+    "kind": "BL",
+    "target": "0x3283b04",
+    "metadata_targets": [
+     {
+      "image": "mscorlib.dll",
+      "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+      "name": "get_IsCompleted",
+      "token": "0x060020df",
+      "method_definition_index": 44835,
+      "parameter_count": 0,
+      "vaddr": "0x3283b04",
+      "file_offset": "0x327fb04"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x327fb04",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x22007a0",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b84694",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22007bc",
+    "kind": "BL",
+    "target": "0x24e2280",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x24de280",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22007e0",
+    "kind": "BL",
+    "target": "0x3283bd0",
+    "metadata_targets": [
+     {
+      "image": "mscorlib.dll",
+      "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+      "name": "GetResult",
+      "token": "0x060020e1",
+      "method_definition_index": 44837,
+      "parameter_count": 0,
+      "vaddr": "0x3283bd0",
+      "file_offset": "0x327fbd0"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x327fbd0",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x22007fc",
+    "kind": "BL",
+    "target": "0x25d6298",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x25d2298",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200810",
+    "kind": "BL",
+    "target": "0x1b8885c",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b8485c",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200824",
+    "kind": "BL",
+    "target": "0x25bb278",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x25b7278",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200838",
+    "kind": "BL",
+    "target": "0x1b88694",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b84694",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x220084c",
+    "kind": "BL",
+    "target": "0x3ccf280",
+    "metadata_targets": [
+     {
+      "image": "UnityEngine.CoreModule.dll",
+      "declaring_type": "UnityEngine.Object",
+      "name": "DontDestroyOnLoad",
+      "token": "0x060007bb",
+      "method_definition_index": 87059,
+      "parameter_count": 1,
+      "vaddr": "0x3ccf280",
+      "file_offset": "0x3ccb280"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3ccb280",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200860",
+    "kind": "BL",
+    "target": "0x21ffd1c",
+    "metadata_targets": [
+     {
+      "image": "Assembly-CSharp.dll",
+      "declaring_type": "PWC.QA.RTA.RTAPanelUIHandler",
+      "name": "ShowPanel_Internal",
+      "token": "0x060070f3",
+      "method_definition_index": 28914,
+      "parameter_count": 0,
+      "vaddr": "0x21ffd1c",
+      "file_offset": "0x21fbd1c"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x21fbd1c",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200874",
+    "kind": "BL",
+    "target": "0x3284328",
+    "metadata_targets": [
+     {
+      "image": "mscorlib.dll",
+      "declaring_type": "System.Runtime.CompilerServices.AsyncVoidMethodBuilder",
+      "name": "SetResult",
+      "token": "0x060020ff",
+      "method_definition_index": 44867,
+      "parameter_count": 0,
+      "vaddr": "0x3284328",
+      "file_offset": "0x3280328"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3280328",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200888",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b84980",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x220088c",
+    "kind": "BL",
+    "target": "0x1b88980",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b84980",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22008cc",
+    "kind": "BL",
+    "target": "0x3f939e0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3f8f9e0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22008dc",
+    "kind": "BL",
+    "target": "0x1b886fc",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b846fc",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22008e8",
+    "kind": "BL",
+    "target": "0x1b88dac",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1b84dac",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x22008f4",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x220090c",
+    "kind": "BL",
+    "target": "0x3284498",
+    "metadata_targets": [
+     {
+      "image": "mscorlib.dll",
+      "declaring_type": "System.Runtime.CompilerServices.AsyncVoidMethodBuilder",
+      "name": "SetException",
+      "token": "0x06002100",
+      "method_definition_index": 44868,
+      "parameter_count": 1,
+      "vaddr": "0x3284498",
+      "file_offset": "0x3280498"
+     }
+    ],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3280498",
+    "file_offset_basis": "verbatim from census metadata_targets"
+   },
+   {
+    "site": "0x2200918",
+    "kind": "BL",
+    "target": "0x3f93aa0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3f8faa0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200930",
+    "kind": "BL",
+    "target": "0x3f93ab0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3f8fab0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200938",
+    "kind": "BL",
+    "target": "0x3f939f0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x3f8f9f0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200940",
+    "kind": "BL",
+    "target": "0x1c4d150",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1c49150",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   },
+   {
+    "site": "0x2200944",
+    "kind": "BL",
+    "target": "0x1914dc0",
+    "metadata_targets": [],
+    "exceptions": "not modeled",
+    "returns": "assumed for local fallthrough only",
+    "file_offset": "0x1910dc0",
+    "file_offset_basis": "derived from this child census 0x4000 delta (9/9 metadata_targets); NOT metadata-pinned"
+   }
+  ],
+  "resolved_metadata_calls": 9,
+  "unresolved_calls": 24,
+  "flow_observed": {
+   "prologue": "0x22006b0-0x2200718: stack frame + six one-time static-init guards (ldrb + tbnz to 0x220071c; BL 0x1b886e8 x6, unresolved).",
+   "state_dispatch": "0x220071c-0x2200734: ldr w8,[x19] (state field, offset 0x0 per .cs); cbz w8 -> 0x22007c4 (state==0 resume path); nonzero falls through to the entry path.",
+   "entry_path_null_check": "0x2200738-0x2200764: panel-related instance loaded from a static field (adrp 0x41d3000 + 0xa70) via [x8,#0xb8] -> x20; guard on a second static's [x0,#0xe0]; BL UnityEngine.Object.op_Equality (0x3ccb8d8) with (x20, null, null); tbz w0 -> 0x2200850 (not null -> skip the reset await, go to ShowPanel_Internal path); null falls through to the reset await.",
+   "await_setup": "0x2200768-0x22007c0: BL PWC.QA.RTA.RTAPanelUIHandler.ResetWorldAsync_Internal (0x21ffe9c); cbz x0 -> 0x220088c (BL 0x1b88980 throw path); BL Task.GetAwaiter (0x33cbf2c); BL TaskAwaiter.get_IsCompleted (0x3283b04); tbnz w0 -> 0x22007d8 (already completed); else state:=0 (0x220078c), awaiter stored at [x19,#0x28] (matches .cs <>u__1 offset 0x28), BL 0x1b88694 (unresolved), BL 0x24e2280 (unresolved, await-suspension wiring), b 0x2200878 (epilogue).",
+   "resume_path": "0x22007c4-0x22007d8: awaiter reloaded from [x19,#0x28], state:=-1 (0x22007c8-0x22007d4), then BL TaskAwaiter.GetResult (0x3283bd0).",
+   "post_await_object_production": "0x22007e4-0x2200824: two statics loaded (0x41d3000+0xb10 -> x8, +0xb08 -> x9); x0=[x8], x1=[x9]; BL 0x25d6298 (unresolved) -> x0 (kept in x20); guard on a static; x1=[static 0x41d3000+0xb00]; x0=x20; BL 0x25bb278 (unresolved) -> x0 (kept in x1). Both producers unidentified.",
+   "field_store_and_persistence": "0x2200828-0x220084c: the 0x25bb278 result (x1) is stored into field offset 8 of the object at [[static 0x41d3000+0xa70],#0xb8] (str x1,[x0,#8]!); BL 0x1b88694 (unresolved); that object's field at offset 8 is reloaded -> x0; mov x1, xzr; BL UnityEngine.Object.DontDestroyOnLoad (0x3ccf280).",
+   "show_panel_internal": "0x2200850-0x2200874: the object at [[static],#0xb8] is reloaded -> x0; cbz x0 -> 0x2200888 (BL 0x1b88980 throw path); BL PWC.QA.RTA.RTAPanelUIHandler.ShowPanel_Internal (0x21ffd1c); state:=-2 (0x2200864); BL AsyncVoidMethodBuilder.SetResult (0x3284328); fall through to epilogue.",
+   "epilogue": "0x2200878-0x2200884: ldp restore, ldr x30, ret (single RET, 0x2200884).",
+   "exception_path": "0x22008bc-0x2200944: mov x20,x0; cmp w1,#1; b.ne 0x220093c; BL 0x3f939e0, BL 0x1b886fc, BL 0x1b88dac (all unresolved); tbz w0 -> 0x2200914; else BL 0x3f939f0, state:=-2, BL AsyncVoidMethodBuilder.SetException (0x3284498), b 0x2200878; 0x2200914 branch: mov w0,#8, BL 0x3f93aa0, BL 0x3f93ab0, BL 0x3f939f0; 0x220093c tail: mov x0,x20, BL 0x1c4d150, BL 0x1914dc0 (unresolved), fallthrough to 0x2200948 (exclusive_stop / next_metadata_start, outside the window).",
+   "state_values_written": "0 (suspend, 0x220078c), -1 (resume, 0x22007c8), -2 (complete, 0x2200864 and 0x22008f8). Observed writes only; no semantic state table is claimed.",
+   "field_offset_crosscheck": "Disassembly addressing agrees with .cs field offsets: state at [x19] (offset 0x0), builder base at x19+8 (0x22007ac; offset 0x8), awaiter at [x19,#0x28] (offset 0x28, <>u__1). No <>4__this field exists in this struct (static method) — and none is loaded: the panel-related instance comes from a static field."
+  }
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "method_definition_index": 28933,
+   "token": "0x06007106",
+   "rid": 28934,
+   "slot": 4,
+   "vaddr": "0x22006b0",
+   "file_offset": "0x21fc6b0",
+   "file_offset_basis": "vaddr minus 0x4000; delta proven by 9/9 metadata_targets in this child's own census (all 0x4000).",
+   "flags": 481
+  }
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAPanelUIHandler.cs",
+  "sha256": "32bc7a757380dc9089dc718bbaf439f3d75e0f883c86d54d2049d037e97afb0a",
+  "bytes": 3552,
+  "lines": 117,
+  "class_declaration": "public class RTAPanelUIHandler : RTAMonoBehaviour",
+  "class_lines": "3-116",
+  "namespace": "PWC.QA.RTA (line 1)",
+  "machine_declaration": "[CompilerGenerated] private struct <ShowPanel>d__19 : IAsyncStateMachine",
+  "machine_lines": "35-46",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x0",
+    "line": 37
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncVoidMethodBuilder",
+    "offset": "0x8",
+    "line": 38
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter",
+    "offset": "0x28",
+    "line": 39
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 41,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 44,
+    "name": "SetStateMachine(IAsyncStateMachine stateMachine) [DebuggerHidden]"
+   }
+  ],
+  "sibling_machines_in_same_file": [
+   {
+    "machine": "<ResetWorld>d__32",
+    "lines": "6-18",
+    "builder": "AsyncVoidMethodBuilder (offset 0x8)",
+    "awaiter_offset": "0x30",
+    "start_function": "public void ResetWorld() (lines 85-86)"
+   },
+   {
+    "machine": "<ResetWorldAsync_Internal>d__21",
+    "lines": "21-32",
+    "builder": "AsyncTaskMethodBuilder (offset 0x8)",
+    "awaiter_offset": "0x20",
+    "start_function": "private static Task ResetWorldAsync_Internal() (lines 88-89)",
+    "relation": "This machine awaits this method; see sibling record 020013e2."
+   }
+  ],
+  "start_function": {
+   "attribute": "[AsyncStateMachine(typeof(<ShowPanel>d__19))]",
+   "line": 101,
+   "name": "public static void ShowPanel() { } (line 102)"
+  },
+  "start_function_note": "The start function alone does NOT certify the coroutine/async behaviour. ShowPanel() is a public static async void whose body is empty in Cpp2IL; its behaviour is measured only from the MoveNext .bin, not from the .cs.",
+  "start_coroutine_mentions_in_file": 0,
+  "caller_of_start_tests_visible_in_file": false,
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behaviour, no state values and no yield order.",
+   "Field offsets in the machine struct (0x0/0x8/0x28) agree with the addressing in the disassembled MoveNext bytes; that agreement is recorded as a cross-check, not as proof of behaviour.",
+   "This same .cs file also declares the sibling machines <ResetWorld>d__32 and <ResetWorldAsync_Internal>d__21 (children 020013e1 and 020013e2 of this batch); each child's record cites only its own machine struct and start function."
+  ],
+  "what_it_does_not_show": "No MoveNext behaviour (bodies empty), no caller of ShowPanel, no identity for the 0x25d6298/0x25bb278 producers or the DontDestroyOnLoad object, no internals of ResetWorldAsync_Internal or ShowPanel_Internal, no field values, no completion/error/cancel behaviour beyond the interface shape."
+ },
+ "acceptance_gate_assessment": {
+  "assessment": "NOT MET — and not claimable from the evidence in this run. The parent acceptance requires entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. This child is async (not enumerator): it has one await (of ResetWorldAsync_Internal), observed state writes 0/-1/-2 and a single RET, but 24 call targets are unidentified and the DontDestroyOnLoad object's producers are unknown, so no lifecycle contract can be built. For an excluded candidate the parent acceptance asks to review only the existing scope exclusion and prove no required dependency is hidden; this record reviews the exclusion exactly as recorded and finds it DOES NOT HOLD as stated — the awaited method reaches game code (PazuCore.WindowManager, proven by sibling record 020013e2) and the machine itself gives an unidentified object scene persistence — so hidden_dependency_proof is NOT PROVEN and the exclusion must not be accepted on this evidence. The documented acceptance for this child is EXCLUSION REVIEW ONLY (partial): census verbatim + independent disassembly + owner .cs shape + explicit unknowns. This record is NOT a lifecycle contract and does NOT certify the machine.",
+  "documented_acceptance": "exclusion review only, partial (census + disassembly + .cs shape + unknowns); exclusion found not to hold as recorded",
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "start_function_note": "The start function alone does NOT certify the coroutine/async behaviour. ShowPanel() (lines 101-102) carries [AsyncStateMachine] in Cpp2IL, but its body is empty, and no StartCoroutine call exists in the owner file (async void, not a coroutine). No entry claim beyond the measured MoveNext bytes is made."
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census calls list (33 BL) vs metadata_targets: only 9 have metadata_targets. Unresolved: 0x1b886e8 (6 sites), 0x1b8885c (0x2200750, 0x2200810), 0x1b88694 (0x22007a0, 0x2200838), 0x24e2280 (0x22007bc, await-suspension wiring), 0x25d6298 (0x22007fc), 0x25bb278 (0x2200824), 0x1b88980 (0x2200888, 0x220088c), 0x3f939e0 (0x22008cc), 0x1b886fc (0x22008dc), 0x1b88dac (0x22008e8), 0x3f939f0 (0x22008f4, 0x2200938), 0x3f93aa0 (0x2200918), 0x3f93ab0 (0x2200930), 0x1c4d150 (0x2200940), 0x1914dc0 (0x2200944).",
+   "unknown": "Identity of 24 of 33 call targets — whether any further game-code dependency hides among them, beyond the transitive PazuCore link already established. The two 0x25xxxxxx targets are the most decision-relevant: they produce the object that gets scene persistence.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce..., 404 on main) mapping each BL target vaddr to a method, plus global-metadata.dat (SHA 1ea14cf5..., 404 on main) for declaring types."
+  },
+  {
+   "id": "U2",
+   "evidence": "BL 0x25d6298 at 0x22007fc (args from two static fields) and BL 0x25bb278 at 0x2200824 (args: the first result + a static field) produce the value stored into field offset 8 and then given DontDestroyOnLoad at 0x220084c. Neither has a metadata target; both sit in the 0x25xxxxxx range, unlike the 0x1b88xxx/0x3f93xxx il2cpp-helper clusters.",
+   "unknown": "What 0x25d6298 and 0x25bb278 compute — which object is produced (a panel GameObject? a component? a prefab instance?), what the two static-field arguments are, and what the field at offset 8 holds. This is the machine's observable effect on the scene, and it is entirely unidentified.",
+   "what_would_resolve_it": "metadata_methods.jsonl for both targets; global-metadata.dat for the static fields and the field at offset 8; the Unity object-creation/load records for whatever they resolve to."
+  },
+  {
+   "id": "U3",
+   "evidence": "Owner .cs has no caller of ShowPanel and 0 StartCoroutine mentions; ShowPanel() is public static void (line 102). The sibling ResetWorld (020013e1) calls ShowPanel after its own await, but that is a different machine's flow, not a caller of this one.",
+   "unknown": "Trigger proof — what calls ShowPanel() (panel lifecycle, test code, or something else) and when. The owner is QA panel UI, but that is a naming/scope observation, not a byte-proven call graph.",
+   "what_would_resolve_it": "Call-site resolution for ShowPanel() plus the Unity/panel lifecycle wiring; runtime observation if static resolution stays ambiguous."
+  },
+  {
+   "id": "U4",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; no T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is likewise incomplete: it documents the recorded exclusion and the evidence against it, it does not prove what the full dependency set is.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish (especially the call-target mapping U1 and the object producers U2)."
+  },
+  {
+   "id": "U5",
+   "evidence": "Disassembly shows one await (of ResetWorldAsync_Internal), state writes 0/-1/-2, SetResult/SetException calls, and a single RET at 0x2200884; SetStateMachine is [DebuggerHidden] and empty in Cpp2IL; the exception path's callees are unresolved (U1).",
+   "unknown": "Full lifecycle behaviour: the null-check branch's meaning, completion/error/cancel paths beyond the observed branches, Dispose/Current/Reset (async machine: SetStateMachine behaviour), and any memory/callback/dependency effects. Nothing about what happens to the panel or the persisted object on scene change/destruction is measured.",
+   "what_would_resolve_it": "Resolution of U1/U2, then a full contract built from the recovered MoveNext body plus the sibling windows (ctor, SetStateMachine) and the awaited/producer methods."
+  },
+  {
+   "id": "U6",
+   "evidence": "Linear capstone disassembly decodes 0x2200894-0x22008b8 as ten identical 'b #0x22008bc' instructions; the census reachable_addresses list excludes all ten and no census edge targets them.",
+   "unknown": "Why ten identical branch instructions sit between the throw-path entries (0x2200888-0x2200890) and the exception path entry (0x22008bc) — padding, dead jump-table slots, or another artifact. They are unreachable per the census and were not counted as taken.",
+   "what_would_resolve_it": "The inventory's flow extraction notes for this window, or a wider disassembly showing what precedes/follows the window; does not block the verdict (unreachable either way)."
+  },
+  {
+   "id": "U7",
+   "evidence": "This record covers exactly one machine; the parent acceptance and the batch scope cover 449 T026 children, 458 events and 1147 closure candidates (per pilot record).",
+   "unknown": "Global async/event/coroutine coverage — no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child records for the remaining machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/020013e3.json",
+   "bytes": 36989,
+   "sha256": "035a9e814bbd2f13111eef2982475d5b343c61dcf1479642caa9f3a424683cf1",
+   "note": "Flow census record, SHA-verified before use (matches spec). Status bounded_flow_only, 664 bytes, 156 reachable instructions, MoveNext vaddr 0x22006b0, inspection window 0x22006b0-0x2200948, capped false, complete_body_proven false. Copied verbatim into flow_census above."
+  },
+  {
+   "file": "out/recon/t026-flow-census/020013e3.bin",
+   "bytes": 664,
+   "sha256": "708836c388bf8f5baa62b47e7ca4a046535bbd5adad103964b47d436989d82d8",
+   "note": "MoveNext window bytes; SHA-verified against inspection.sha256 before disassembly. Independently disassembled with capstone 5.0.7 (166 linear instructions; 156 reachable per census)."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAPanelUIHandler.cs",
+   "bytes": 3552,
+   "lines": 117,
+   "sha256": "32bc7a757380dc9089dc718bbaf439f3d75e0f883c86d54d2049d037e97afb0a",
+   "note": "Owner .cs, downloaded from main (200); same file already read for children 020013e1 and 020013e2 in this batch (same SHA, re-checked against the local copy in this run). Machine struct lines 35-46; ShowPanel() with [AsyncStateMachine] lines 101-102; sibling machines <ResetWorld>d__32 (lines 6-18) and <ResetWorldAsync_Internal>d__21 (lines 21-32) in the same file; 0 StartCoroutine mentions."
+  },
+  {
+   "file": "batch-20-24/batch-22/020013e2/result.json (sibling record, this batch)",
+   "note": "Sibling record proving ResetWorldAsync_Internal calls PazuCore.WindowManager.ShowClickBlocker/HideClickBlocker (verified census + disassembly there). Cited only for the transitive game-code link in check (a); this child's own census identifies the awaited method."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json (queue rev 2210)",
+   "bytes": 4567858,
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run. SHA matches the base verified by the coordinator."
+  },
+  {
+   "file": "batch-20-24/specs_batch-22.json (this child entry)",
+   "note": "Child spec: id, title, acceptance, allowed_paths (out/recon/tasks/T026/STATE_MACHINE/020013e3/**), outputs (result.json), evidence flow-census SHA + owner .cs path, external_inputs_missing (3 il2cpp files), batch=22. Census SHA/bytes/reachable counts in the spec match the downloaded files exactly; the libil2cpp.so '404 on main' line is OUTDATED (see divergences)."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main — confirmed by read attempt in this run. DIVERGENCE: the .so IS present in the repo at il2cpp_in/libil2cpp.so (200, commit d59ef7f3 per BASE_NOTE); the spec's path is outdated. The .so was NOT downloaded in this run (not needed: no jump table in this child) and NOT depended on."
+  },
+  {
+   "path": "il2cpp_in/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "200 on main (read attempt in this run); present in repo, NOT downloaded, NOT depended on in this run."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — confirmed by read attempt in this run; NOT present; NOT depended on. Absence blocks U1/U2."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — confirmed by read attempt in this run; NOT present; NOT depended on. Absence blocks U1 (call-target identities)."
+  }
+ ],
+ "divergences": [
+  {
+   "what": "Spec external_inputs_missing says libil2cpp.so is '404 on main (not versioned; user PC/Drive only)' at out/recon/il2cpp/libil2cpp.so.",
+   "finding": "The old path is indeed 404, but the .so IS versioned in the repo at il2cpp_in/libil2cpp.so (200 on main, commit d59ef7f3, SHA b63661fa... per BASE_NOTE). The spec line is outdated; the correct statement is 'present at il2cpp_in/libil2cpp.so, absent at out/recon/il2cpp/libil2cpp.so'. Recorded in every verdict of this batch. It does not change this child's verdict: the .so alone cannot name BL targets or the object producers (that needs metadata_methods.jsonl + global-metadata.dat, both still 404)."
+  },
+  {
+   "what": "Census method.body_status is UNKNOWN_not_recovered_by_inventory although method.vaddr is present (0x22006b0) and the window disassembles.",
+   "finding": "Recorded as a census quirk, not a contradiction: body_status describes the inventory's recovery state, not the existence of bytes. The window bytes exist, are SHA-pinned, and were independently disassembled here."
+  },
+  {
+   "what": "The recorded exclusion (QA/automation/lobby, QA-only scope) vs. the measured bytes.",
+   "finding": "SUBSTANTIVE DIVERGENCE: the machine awaits ResetWorldAsync_Internal, which sibling record 020013e2 proves calls PazuCore.WindowManager (game code); and the machine itself gives an object produced by two unidentified calls scene persistence via DontDestroyOnLoad. The exclusion as recorded does not hold for this child. This is the reason the verdict is partial with a scope re-decision required, rather than an accepted exclusion record."
+  }
+ ],
+ "review_gate": {
+  "note": "No independent review exists for this record. The queue record for this child has attempts=[], review=null. This record is the worker output awaiting independent review; it does not close the child.",
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a partial exclusion review awaiting independent review."
+ },
+ "transitions": null,
+ "semantic_completion": false,
+ "can_accept_machine": false,
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only partial exclusion review; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-22-child-5-of-5"
+ },
+ "queue_modified": false
+}
