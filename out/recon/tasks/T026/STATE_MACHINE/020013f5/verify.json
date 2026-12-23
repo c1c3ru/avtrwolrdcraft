@@ -1,0 +1,101 @@
+{
+ "batch": "t026-batch-29",
+ "child": "T026/STATE_MACHINE/020013f5",
+ "generator": "work/group-a/measure_group_a.py + work/group-a/build_group_a.py",
+ "checks": {
+  "so_sha256_match": true,
+  "t026_sha256_match": true,
+  "metadata_methods_sha256_match": true,
+  "global_metadata_sha256_match": true,
+  "cs_sha256_match_prior": true,
+  "window_sha256_matches_census": true,
+  "window_bytes_match_prior_bin": true,
+  "bin_matches_inspection_sha": true,
+  "reachable_not_disassembled_empty": true,
+  "cfg_equals_census_reachable": true,
+  "taken_sites_match_census": true,
+  "call_mismatch_empty": true,
+  "game_callees_match_prior": true,
+  "named_calls_match_prior": true,
+  "completion_sites_decode": true,
+  "dispatch_resume_match": true,
+  "census_vs_local_table_disagreements": [],
+  "delta_single_value": true,
+  "delta_zero_targets": false
+ },
+ "counts": {
+  "total_calls": 185,
+  "linear_total_calls": 194,
+  "census_total_calls": 185,
+  "distinct_targets": 48,
+  "resolved_calls": 41,
+  "resolved_distinct_targets": 24,
+  "unresolved_calls": 144,
+  "unresolved_distinct_targets": 24,
+  "local_table_resolved_calls": 41,
+  "local_table_resolved_distinct": 24,
+  "local_table_unresolved_calls": 144,
+  "local_table_unresolved_distinct": 24,
+  "by_classification": {
+   "undecodable_in_inrepo_so": 1,
+   "il2cpp_helper_thunk_cluster": 9,
+   "real_method_prologue_unresolved": 33,
+   "ret_first_stub": 1,
+   "plt_stub": 4
+  },
+  "by_classification_calls": {
+   "undecodable_in_inrepo_so": 1,
+   "ret_first_stub": 7,
+   "plt_stub": 6,
+   "real_method_prologue_unresolved": 63,
+   "il2cpp_helper_thunk_cluster": 108
+  }
+ },
+ "divergences_vs_prior": [
+  {
+   "id": "D-cs-fields",
+   "title": "Owner .cs field types: prior omits generic arity markers",
+   "detail": "The .cs is SHA-identical to the prior owner.cs; the only difference is rendering: the prior field-type strings omit generic arity markers (List`1 -> List, ValueTuple`2 -> ValueTuple, Dictionary`2 -> Dictionary), while the measured strings keep them verbatim from the file. No content difference; diffablecs.fields in this run carries the verbatim file text."
+  },
+  {
+   "id": "D-calls-class-0x29c0b1c",
+   "title": "Call-target classification differs from prior",
+   "detail": "target 0x29c0b1c: prior real_method_prologue_unresolved vs measured ret_first_stub (first instruction at target is `ret`; a real prologue follows at target+4: `stp x30, x19, [sp, #-0x10]!`, belonging to the following method)"
+  },
+  {
+   "id": "D-b-table-0x2223838",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "No b-table recorded by the prior (disassembly.jump_table is null; the only table mention is the generic linear-only note). Measured run: 15 consecutive `b` instructions at 0x2223838-0x2223874, all targeting 0x2223908; 0/15 entries are in the CFG-reachable set — no CFG edge reaches any entry of this run (entry 0 has no reachable incoming edge; the run sits in dead code). How an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-b-table-0x2223894",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "No b-table recorded by the prior (disassembly.jump_table is null; the only table mention is the generic linear-only note). Measured run: 19 consecutive `b` instructions at 0x2223894-0x22238e0, all targeting 0x2223908; 0/19 entries are in the CFG-reachable set — no CFG edge reaches any entry of this run (entry 0 has no reachable incoming edge; the run sits in dead code). How an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-b-table-0x22238f4",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "No b-table recorded by the prior (disassembly.jump_table is null; the only table mention is the generic linear-only note). Measured run: 5 consecutive `b` instructions at 0x22238f4-0x2223908, all targeting 0x2223908; 0/5 entries are in the CFG-reachable set — no CFG edge reaches any entry of this run (entry 0 has no reachable incoming edge; the run sits in dead code). How an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-b-table-0x222391c",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "No b-table recorded by the prior (disassembly.jump_table is null; the only table mention is the generic linear-only note). Measured run: 6 consecutive `b` instructions at 0x222391c-0x2223934, all targeting 0x222395c; 0/6 entries are in the CFG-reachable set — no CFG edge reaches any entry of this run (entry 0 has no reachable incoming edge; the run sits in dead code). How an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-b-table-0x2223934",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "No b-table recorded by the prior (disassembly.jump_table is null; the only table mention is the generic linear-only note). Measured run: 6 consecutive `b` instructions at 0x2223934-0x222394c, all targeting 0x22239c0; 0/6 entries are in the CFG-reachable set — no CFG edge reaches any entry of this run (entry 0 has no reachable incoming edge; the run sits in dead code). How an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-linear-only-calls",
+   "title": "Linear-only BL sites are real instructions outside the CFG-reachable set (not counted in calls[])",
+   "detail": "9 linear-only BL sites (0x2223354 -> 0x3f939e0, 0x222335c -> 0x3f939f0, 0x2223610 -> 0x3f939e0, 0x2223618 -> 0x3f939f0, 0x222377c -> 0x29c0b1c, 0x222378c -> 0x1b88978, 0x22239d0 -> 0x3f939e0, 0x22239d8 -> 0x3f939f0, 0x2223ae8 -> 0x3f939f0) sit in code blocks the census graph also excludes (post-RET dead code and unreached blocks); the prior census call list (verified: census_calls_equal_capstone_reachable_calls True) does not contain them either. calls[] is built from the CFG-reachable set in this run, so the counts agree with the census exactly."
+  },
+  {
+   "id": "D-f5-dispatch-base",
+   "title": "Dispatch this-base is x28, not x19 (measured; prior did not record the base)",
+   "detail": "The prologue moves `this` (x0) to x28 at 0x22229dc (x19 holds the static-init guard base from `adrp x19, #0x44fd000`); the state load is `ldr w26, [x28]` at 0x2222bd0 and both resume paths load the awaiter at [x28, #0x60] (the single <>u__1 field). The prior flow record does not name the base register; the direction (cbz state==0 -> RESUME) is re-measured here."
+  }
+ ]
+}

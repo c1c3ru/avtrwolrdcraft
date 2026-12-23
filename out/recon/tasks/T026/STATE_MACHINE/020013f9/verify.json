@@ -1,0 +1,74 @@
+{
+ "batch": "t026-batch-29",
+ "child": "T026/STATE_MACHINE/020013f9",
+ "generator": "work/group-a/measure_group_a.py + work/group-a/build_group_a.py",
+ "checks": {
+  "so_sha256_match": true,
+  "t026_sha256_match": true,
+  "metadata_methods_sha256_match": true,
+  "global_metadata_sha256_match": true,
+  "cs_sha256_match_prior": true,
+  "window_sha256_matches_census": true,
+  "window_bytes_match_prior_bin": true,
+  "bin_matches_inspection_sha": true,
+  "reachable_not_disassembled_empty": true,
+  "cfg_equals_census_reachable": true,
+  "taken_sites_match_census": true,
+  "call_mismatch_empty": true,
+  "game_callees_match_prior": true,
+  "named_calls_match_prior": true,
+  "completion_sites_decode": true,
+  "dispatch_resume_match": true,
+  "census_vs_local_table_disagreements": [],
+  "delta_single_value": true,
+  "delta_zero_targets": false
+ },
+ "counts": {
+  "total_calls": 68,
+  "linear_total_calls": 68,
+  "census_total_calls": 68,
+  "distinct_targets": 28,
+  "resolved_calls": 6,
+  "resolved_distinct_targets": 4,
+  "unresolved_calls": 62,
+  "unresolved_distinct_targets": 24,
+  "local_table_resolved_calls": 6,
+  "local_table_resolved_distinct": 4,
+  "local_table_unresolved_calls": 62,
+  "local_table_unresolved_distinct": 24,
+  "by_classification": {
+   "undecodable_in_inrepo_so": 1,
+   "il2cpp_helper_thunk_cluster": 7,
+   "real_method_prologue_unresolved": 16,
+   "plt_stub": 4
+  },
+  "by_classification_calls": {
+   "plt_stub": 5,
+   "real_method_prologue_unresolved": 22,
+   "undecodable_in_inrepo_so": 1,
+   "il2cpp_helper_thunk_cluster": 40
+  }
+ },
+ "divergences_vs_prior": [
+  {
+   "id": "D-b-table-0x222559c",
+   "title": "Fallthrough b-table measured (entry-0 reachability re-measured against the CFG set)",
+   "detail": "Prior jump_table record: address_range 0x22255a0-0x2225600, 25 entries, all decoding as `b` to 0x2225604; census treatment: '0x22255a0-0x2225600 excluded from reachable addresses'. Measured 26 consecutive `b` instructions at 0x222559c-0x2225604, all targeting 0x2225604 — one more entry than the prior count. 1/26 entries are in the CFG-reachable set: entry 0 (0x222559c), reached by fallthrough from 0x2225598 (`bl #0x1b88980`). The remaining 25 entries decode as `b` but are reached by no CFG edge. Correction to the prior dispatch_mechanism: it says the table is entered 'after the BL at 0x222559c', but 0x222559c decodes as `b #0x2225604`, not a BL — the last BL before the table is at 0x2225598 (`bl #0x1b88980`). The table is entered by fallthrough, not by an indirect branch; how an index selects an entry is not recovered."
+  },
+  {
+   "id": "D-f9-dispatch-prior",
+   "title": "Prior flow_shape mislabels the static-init guard tbnz as the state dispatch",
+   "detail": "Prior flow_shape: 'state field read at [x19] (offset 0x0) with tbnz dispatch to 0x2225204'. Measured: the tbnz at 0x2225138 (`tbnz w8, #0, #0x2225204`) tests the static-init byte loaded at 0x2225130 (`ldrb w8, [x20, #0x6c9]`) and skips the guard BLs — it is not the state dispatch. The state dispatch is `ldr w8, [x19]` at 0x222520c, `cbz w8, #0x2225238` at 0x2225214 (state==0 → RESUME at 0x2225238), `cmp w8, #1; `b.ne #0x222536c` at 0x222521c."
+  },
+  {
+   "id": "D-completion-sites",
+   "title": "Async completion sites measured (prior listed 0)",
+   "detail": "Prior reachable_sites [] vs measured ['0x222545c', '0x2225640'] (each decodes `mov w8, #-2` with a `str w8, [xBase...]` store of the state field within 6 instructions); shape observation only, no state/yield semantics claimed."
+  },
+  {
+   "id": "D-f9-review-reject-fixed-in-batch-23",
+   "title": "Independent review REJECTED the original record for a material file_offset defect; the narrow fix-up was applied in batch-23 itself",
+   "detail": "Review (review_batch-23.json, 2026-12-12): the original methods.move.file_offset was '0x22211c' in file_offset_derivation.methods_move_file_offset and in disassembly.methods.move.file_offset (and in notes.md:66 and in the generator build_result.py:111,125), but the correct value is 0x222111c (vaddr 0x222511c minus delta 0x4000, re-derived from the 6 metadata_targets of the child itself); the .bin head did NOT match the .so at 0x22211c and DID match at 0x222111c. The fix-up was applied in batch-23 (build_result.py 21:14, result.json now 0x222111c); the defective original is preserved verbatim in prior-batch-23-fixup-orig/. This run re-derives 0x222111c independently from the child's own census metadata_targets (6 pinned, all delta 0x4000), confirming the fix. After the narrow fix-up the verdict passes to partial (residual of 2 targets: 0x23e2788, 0x24f0964)."
+  }
+ ]
+}

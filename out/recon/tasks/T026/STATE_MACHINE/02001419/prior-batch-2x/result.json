@@ -1,0 +1,995 @@
+{
+ "schema_version": 3,
+ "task": "T026/STATE_MACHINE/02001419",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<<WaitUntilAsync>g__CheckPredicates|0>d",
+  "owner": "PWC.QA.RTA.RTATasksUtils",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTATasksUtils::<<WaitUntilAsync>g__CheckPredicates|0>d",
+  "type_definition_index": 5142,
+  "type_token": "0x02001419"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "pr_204_batch3": "open, not merged at base verification"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "VERDICT_EXCLUSION_REVIEW_partial_hidden_dependency_not_proven",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "The recorded QA/automation exclusion is consistent with the owner namespace (PWC.QA.RTA) and the QA parent machine (WaitUntilAsync), but the hidden-dependency proof cannot close at all for this child: ZERO of 31 call sites is named (0 metadata_targets), and 2 of the sites are BLR delegate invocations (0x22354bc, 0x22354e0) whose targets are caller-supplied predicates (Func<Boolean> / Func<Task`1<Boolean>>) - runtime data that could check any game state. The callee set cannot be proven game-free, and no caller evidence for the predicates exists in the owner file. The child stays pending, documented."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason, tasks_main.json rev 2210; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "No named callee at all: all 31 call sites are unnamed (0 metadata_targets), so check (a) cannot even start from names. Direct BL targets (29 sites, 18 distinct): 19 sites are thunks, GOT stubs or tiny runtime wrappers by shape, 9 sites are real function prologues with unpinned identity (8 targets), 1 site (0x1914dc0) points at non-code bytes. Indirect calls (2 sites, BLR with null census target at 0x22354bc and 0x22354e0) invoke caller-supplied predicates through delegates (Func<Boolean> and Func<Task`1<Boolean>> held in the display class): their targets are runtime data and cannot be proven not to be game code - what the predicates check is entirely outside this machine. No caller of the internal local function is visible outside its parent WaitUntilAsync machine in the owner file, and WaitUntilAsync itself takes caller-supplied predicates, so the trigger check is open too. The exclusion is therefore documented as consistent (QA namespace, QA parent machine), not verified as hiding nothing."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/02001419.json",
+  "sha256": "ce261b9135b050f65e57c25f995d067ccd0323fed9127abdf31280d798e95e4b",
+  "bytes": 33460,
+  "status": "bounded_flow_only",
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<<WaitUntilAsync>g__CheckPredicates|0>d",
+   "declaring_type_index": 5142,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 29107,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 29108,
+   "slot": 4,
+   "token": "0x060071b4",
+   "vaddr": "0x2235420"
+  },
+  "inspection": {
+   "start": "0x2235420",
+   "exclusive_stop": "0x22356a4",
+   "bytes": 644,
+   "sha256": "76925da8843caad4406b373d1c8cfe350facec420ee32a403345b4126e157441",
+   "raw_path": "out/recon/t026-flow-census/02001419.bin",
+   "next_metadata_start": "0x22356a4",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 155,
+   "reachable_addresses_count": 155,
+   "instruction_edges": 168,
+   "edge_kinds": {
+    "fallthrough": 149,
+    "taken": 18,
+    "RET": 1
+   },
+   "calls": 31,
+   "unknown_control": [],
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  },
+  "note": "Census copied verbatim from the downloaded file (SHA verified against the spec before use). Inspection bytes 644 is the window size, not the JSON file size (33460 bytes)."
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "vaddr": "0x2235420",
+   "file_offset": "0x2231420",
+   "file_offset_delta": "0x4000",
+   "file_offset_basis": "FLAGGED: this child has 0 census metadata_targets, so the 0x4000 delta is NOT derived from its own census - it is inherited from the batch proof: executable LOAD segment of il2cpp_in/libil2cpp.so (file offset 0x1910d6c, vaddr 0x1914d6c, delta 0x4000, confirmed by ELF program headers read from the repo copy) and byte-equality at child 02001410 (repo .so at file offset 0x222ea00 equals that child's census .bin, 1712 bytes). The MoveNext file_offset below (vaddr - 0x4000) rests on that inherited proof, stated explicitly here.",
+   "window": {
+    "start": "0x2235420",
+    "exclusive_stop": "0x22356a4",
+    "bytes": 644,
+    "capped": false,
+    "complete_body_proven": false,
+    "next_metadata_start": "0x22356a4"
+   }
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7 (independent linear disassembly of the verified .bin)",
+  "bin_file": "out/recon/t026-flow-census/02001419.bin",
+  "bin_sha256": "76925da8843caad4406b373d1c8cfe350facec420ee32a403345b4126e157441",
+  "bin_bytes": 644,
+  "instructions_linear": 161,
+  "reachable_per_census": 155,
+  "reachable_not_disassembled": 0,
+  "disassembled_not_reachable": 6,
+  "unreachable_blocks": [
+   {
+    "start": "0x22355dc",
+    "end": "0x22355f0",
+    "count": 6,
+    "first_instructions": [
+     [
+      "b",
+      "#0x22355f4"
+     ],
+     [
+      "b",
+      "#0x22355f4"
+     ],
+     [
+      "b",
+      "#0x22355f4"
+     ]
+    ]
+   }
+  ],
+  "branch_landings_inside_blocks": [],
+  "has_indirect_branch_br": false,
+  "calls_bl": 29,
+  "calls_blr": 2,
+  "calls_match_census": true,
+  "ret_count": 1,
+  "ret_sites": [
+   "0x22355cc"
+  ],
+  "ret_note": "RET is named separately and never counted as taken (census edge kinds: {\"fallthrough\": 149, \"taken\": 18, \"RET\": 1}).",
+  "prologue": "sub sp, sp, #0x30; stp x30/x21, x20/x19; adrp x20 + ldrb w8 (static-init guard, offset 0x715) + tbnz w8, #0, #0x223548c; then adrp+ldr+bl #0x1b886e8 initialisation calls.",
+  "state_field_access": "x19 holds 'this' (mov x19, x0 at 0x2235434). <>1__state is [x19] (offset 0x0): ldr w8, [x19] at 0x2235494. Field accesses match the Cpp2IL offsets: [x19, #0x20] <>4__this (display class, ldr x20), [x19, #0x28] awaiter <>u__1 (TaskAwaiter<Boolean>). The delegate loads read [x20, #0x10] (predicate) and [x20, #0x18] (predicateAsync), matching the display-class field offsets 0x10/0x18.",
+  "epilogue_tail": "0x223568c bl #0x3f93ab0; 0x2235690 mov x20, x0; 0x2235694 bl #0x3f939f0; 0x2235698 mov x0, x20; 0x223569c bl #0x1c4d150; 0x22356a0 bl #0x1914dc0 (last instruction in window; window ends at exclusive_stop 0x22356a4, so no RET is in-window on this path).",
+  "extra": "No indirect branch (br) in the window; no state-dispatch sequence was isolated (the census assumption 'State dispatch/yield/field semantics have not been recovered' stands). Capstone linear 161 vs census reachable 155: difference 6 = one contiguous dead block 0x22355dc-0x22355f0 of 6 'b #0x22355f4' instructions, no branch landing inside it (landings: none), not in the census reachable set. Two BLR indirect calls with null census target: 0x22354bc blr x9 (sync predicate invoke) and 0x22354e0 blr x9 (async predicate invoke). Both follow the IL2CPP delegate-invoke pattern: the delegate object is loaded from the display class ([x19, #0x20] = <>4__this, then [x20, #0x10] for predicate / [x20, #0x18] for predicateAsync), null-checked (cbz), then x0 = [x8, #0x40], x1 = [x8, #0x28], x9 = [x8, #0x18], blr x9. The invoked method is runtime data (the caller-supplied Func<Boolean>/Func<Task`1<Boolean>>); it has no static target and cannot be named from this machine (U2).",
+  "no_indirect_branch": true
+ },
+ "calls": [
+  {
+   "site": "0x2235444",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235450",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223545c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235468",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235474",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235480",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22354bc",
+   "kind": "BLR",
+   "target": null,
+   "target_file_offset": null,
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22355ac",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22355bc",
+   "kind": "BL",
+   "target": "0x3077750",
+   "target_file_offset": "0x3073750",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22354e0",
+   "kind": "BLR",
+   "target": null,
+   "target_file_offset": null,
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22354f4",
+   "kind": "BL",
+   "target": "0x2fda800",
+   "target_file_offset": "0x2fd6800",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223550c",
+   "kind": "BL",
+   "target": "0x2fc0e34",
+   "target_file_offset": "0x2fbce34",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235528",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "target_file_offset": "0x1b84694",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235538",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235554",
+   "kind": "BL",
+   "target": "0x23e2bb0",
+   "target_file_offset": "0x23debb0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235580",
+   "kind": "BL",
+   "target": "0x2fc0e64",
+   "target_file_offset": "0x2fbce64",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22355d4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "target_file_offset": "0x1b84980",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235604",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "target_file_offset": "0x3f8f9e0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235614",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "target_file_offset": "0x1b846fc",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235620",
+   "kind": "BL",
+   "target": "0x1b88dac",
+   "target_file_offset": "0x1b84dac",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223562c",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "target_file_offset": "0x3f8f9f0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235640",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "target_file_offset": "0x1b846fc",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223564c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235658",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "target_file_offset": "0x1b846fc",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235668",
+   "kind": "BL",
+   "target": "0x3077980",
+   "target_file_offset": "0x3073980",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235674",
+   "kind": "BL",
+   "target": "0x3f93aa0",
+   "target_file_offset": "0x3f8faa0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223568c",
+   "kind": "BL",
+   "target": "0x3f93ab0",
+   "target_file_offset": "0x3f8fab0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235694",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "target_file_offset": "0x3f8f9f0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223569c",
+   "kind": "BL",
+   "target": "0x1c4d150",
+   "target_file_offset": "0x1c49150",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22356a0",
+   "kind": "BL",
+   "target": "0x1914dc0",
+   "target_file_offset": "0x1910dc0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22355d0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "target_file_offset": "0x1b84980",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  }
+ ],
+ "calls_summary": {
+  "total_sites": 31,
+  "distinct_targets": 19,
+  "named_sites": 0,
+  "named_distinct": 0,
+  "named": [],
+  "unnamed_sites": 31,
+  "unnamed_distinct": 18,
+  "unnamed_shape_breakdown": {
+   "thunks_got_stubs_wrappers_sites": 19,
+   "real_prologue_unpinned_sites": 9,
+   "non_code_target_sites": 1,
+   "indirect_call_null_target_sites": 2,
+   "shape_counts_by_site": {
+    "non_code_bytes": 1,
+    "bare_branch_thunk": 5,
+    "tiny_wrapper": 6,
+    "branch_thunk_table": 3,
+    "real_function_prologue_unpinned": 9,
+    "plt_got_stub": 5
+   }
+  },
+  "real_prologue_unpinned_targets": [
+   "0x1b88980",
+   "0x1c4d150",
+   "0x23e2bb0",
+   "0x2fc0e34",
+   "0x2fc0e64",
+   "0x2fda800",
+   "0x3077750",
+   "0x3077980"
+  ]
+ },
+ "unnamed_target_probes": [
+  {
+   "target": "0x1914dc0",
+   "file_offset": "0x1910dc0",
+   "sites": 1,
+   "shape": "non_code_bytes",
+   "first_instructions": [],
+   "first_bytes_hex": "b32213e27aa841577323def377f273f8",
+   "note": "64 bytes at this file offset do not disassemble as ARM64 (0 valid instructions); same first bytes (b32213e2...) as in children 02001410/02001411/02001416. .text+0x54; purpose unknown (U3)."
+  },
+  {
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "sites": 1,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1b7edbc",
+    "mov x0, x1",
+    "b #0x1b7edbc",
+    "b #0x1b5800c",
+    "b #0x1bc02d8",
+    "b #0x1bc039c"
+   ],
+   "first_bytes_hex": null,
+   "note": "First instruction is an unconditional branch; thunk shape, not a method body."
+  },
+  {
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "sites": 6,
+   "shape": "tiny_wrapper",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1bc8270",
+    "dmb ish",
+    "ldr x30, [sp], #0x10",
+    "ret ",
+    "b #0x1bc8270"
+   ],
+   "first_bytes_hex": null,
+   "note": "5-instruction wrapper around 0x1bc8270 with a memory barrier (str x30; bl #0x1bc8270; dmb ish; ldr x30; ret); runtime-helper shape. Name not pinned."
+  },
+  {
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "sites": 3,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1bc8270",
+    "ldr w0, [x0, #0x114]",
+    "b #0x1b57fd4",
+    "b #0x1bbd8e4",
+    "stp x30, x21, [sp, #-0x20]!",
+    "stp x20, x19, [sp, #0x10]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Tail branch to the same 0x1bc8270 as 0x1b886e8 wraps."
+  },
+  {
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "sites": 3,
+   "shape": "branch_thunk_table",
+   "first_instructions": [
+    "b #0x1bbd2d8",
+    "b #0x1bd88ec",
+    "b #0x1bd8618",
+    "b #0x1bd8b3c",
+    "b #0x1bd8b44",
+    "stp x30, x21, [sp, #-0x20]!"
+   ],
+   "first_bytes_hex": null,
+   "note": "Five consecutive unconditional branches: a thunk table, not a method body. Real code resumes at 0x1b88870 after the table."
+  },
+  {
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "sites": 2,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1b48f78",
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1b48fc4",
+    "adrp x0, #0xb4f000",
+    "add x0, x0, #0x5a8"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real small function in the 0x1b48xxx/0x1b4axxx runtime region (prologue + bl #0x1b48f78...); identity not pinned."
+  },
+  {
+   "target": "0x1b88dac",
+   "file_offset": "0x1b84dac",
+   "sites": 1,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1bc3df0",
+    "mov w1, #1",
+    "b #0x1bc2efc",
+    "b #0x1bd8fc4",
+    "b #0x1baa1e0",
+    "b #0x1baa1ec"
+   ],
+   "first_bytes_hex": null,
+   "note": "Tail branch; thunk shape."
+  },
+  {
+   "target": "0x1c4d150",
+   "file_offset": "0x1c49150",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "paciasp ",
+    "stp x29, x30, [sp, #-0x20]!",
+    "stp x28, x19, [sp, #0x10]",
+    "mov x29, sp",
+    "sub sp, sp, #0x480",
+    "mov x19, x0"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue (paciasp, stp...); identity not pinned."
+  },
+  {
+   "target": "0x23e2bb0",
+   "file_offset": "0x23debb0",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "sub sp, sp, #0x70",
+    "str x30, [sp, #0x30]",
+    "stp x24, x23, [sp, #0x40]",
+    "stp x22, x21, [sp, #0x50]",
+    "stp x20, x19, [sp, #0x60]",
+    "ldr x8, [x3, #0x38]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue (sub sp, sp, #0x70...); identity not pinned."
+  },
+  {
+   "target": "0x2fc0e34",
+   "file_offset": "0x2fbce34",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "ldr x0, [x0]",
+    "cbz x0, #0x2fc0e4c",
+    "mov x1, xzr",
+    "ldr x30, [sp], #0x10",
+    "b #0x33cbc60"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue; identity not pinned."
+  },
+  {
+   "target": "0x2fc0e64",
+   "file_offset": "0x2fbce64",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x20]!",
+    "stp x20, x19, [sp, #0x10]",
+    "mov x20, x0",
+    "ldr x0, [x0]",
+    "mov x19, x1",
+    "mov x1, xzr"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue; identity not pinned."
+  },
+  {
+   "target": "0x2fda800",
+   "file_offset": "0x2fd6800",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "mov x1, x0",
+    "str x0, [sp, #8]",
+    "add x0, sp, #8",
+    "bl #0x1b88694",
+    "ldr x0, [sp, #8]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue; identity not pinned."
+  },
+  {
+   "target": "0x3077750",
+   "file_offset": "0x3073750",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x30]!",
+    "stp x22, x21, [sp, #0x10]",
+    "stp x20, x19, [sp, #0x20]",
+    "adrp x21, #0x44ff000",
+    "ldrb w8, [x21, #0xf94]",
+    "mov x19, x2"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue; identity not pinned. Same prologue shape as 0x3077980."
+  },
+  {
+   "target": "0x3077980",
+   "file_offset": "0x3073980",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x30]!",
+    "stp x22, x21, [sp, #0x10]",
+    "stp x20, x19, [sp, #0x20]",
+    "adrp x22, #0x44ff000",
+    "ldrb w8, [x22, #0xf95]",
+    "mov x19, x2"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue; identity not pinned. Same prologue shape as 0x3077750."
+  },
+  {
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa08]",
+    "add x16, x16, #0xa08",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa10]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section (addr 0x3f939a0 size 0x23e0); GOT-indirect import stub, not a method body."
+  },
+  {
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "sites": 2,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa10]",
+    "add x16, x16, #0xa10",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa18]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  },
+  {
+   "target": "0x3f93aa0",
+   "file_offset": "0x3f8faa0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa68]",
+    "add x16, x16, #0xa68",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa70]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  },
+  {
+   "target": "0x3f93ab0",
+   "file_offset": "0x3f8fab0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa70]",
+    "add x16, x16, #0xa70",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa78]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  }
+ ],
+ "unnamed_target_probe_method": "HTTP Range reads (206) of 64 bytes at file_offset = vaddr - 0x4000 from il2cpp_in/libil2cpp.so on main, disassembled with capstone 5.0.7 (first 6 instructions used for shape classification). Probe files kept as probe_<target>.bin in this directory. The 0x4000 delta is proven by the executable LOAD segment (file offset 0x1910d6c, vaddr 0x1914d6c) and by the .so/.bin byte-equality check at child 02001410's MoveNext offset. Shape characterisation is not identification: no name is claimed for any unnamed target.",
+ "owner_cs": {
+  "callers_of_checkpredicates_visible_in_file": "none directly - the start function is an internal local function of the display class; its invoker is the WaitUntilAsync machine (<WaitUntilAsync>d__1, lines 51-70) in the same file, which is itself public static (lines 76-77) with caller-supplied predicates",
+  "class_declaration": "public static class RTATasksUtils",
+  "class_line": 3,
+  "fields": [
+   {
+    "line": 10,
+    "name": "<>1__state",
+    "offset": "0x0",
+    "type": "int"
+   },
+   {
+    "line": 11,
+    "name": "<>t__builder",
+    "offset": "0x8",
+    "type": "AsyncTaskMethodBuilder<Boolean>"
+   },
+   {
+    "line": 12,
+    "name": "<>4__this",
+    "offset": "0x20",
+    "type": "<>c__DisplayClass1_0"
+   },
+   {
+    "line": 13,
+    "name": "<>u__1",
+    "offset": "0x28",
+    "type": "TaskAwaiter<Boolean>"
+   }
+  ],
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTATasksUtils.cs",
+  "lines": 80,
+  "machine_lines": "8-20 (nested inside <>c__DisplayClass1_0, lines 6-30)",
+  "machine_struct": "private struct <<WaitUntilAsync>g__CheckPredicates|0>d : IAsyncStateMachine",
+  "methods_shown_empty": [
+   {
+    "line": 15,
+    "name": "MoveNext()"
+   },
+   {
+    "attribute": "[DebuggerHidden]",
+    "line": 18,
+    "name": "SetStateMachine(IAsyncStateMachine stateMachine)"
+   }
+  ],
+  "namespace": "PWC.QA.RTA",
+  "other_members_in_file": [
+   {
+    "line": 21,
+    "name": "predicate (Func<Boolean>, display-class field, offset 0x10)"
+   },
+   {
+    "line": 22,
+    "name": "predicateAsync (Func<Task`1<Boolean>>, display-class field, offset 0x18)"
+   },
+   {
+    "line": 33,
+    "machine": "<SafeDelayAsync>d__0",
+    "machine_lines": "33-50",
+    "name": "<SafeDelayAsync>d__0 struct"
+   },
+   {
+    "line": 51,
+    "machine": "<WaitUntilAsync>d__1",
+    "machine_lines": "51-70",
+    "name": "<WaitUntilAsync>d__1 struct (holds predicate/predicateAsync fields at 0x20/0x28 and the <>8__1 display-class link at 0x38)"
+   },
+   {
+    "line": 74,
+    "name": "SafeDelayAsync(float miliseconds)"
+   },
+   {
+    "line": 77,
+    "name": "WaitUntilAsync(float timeout, Func<Boolean> predicate = null, Func<Task`1<Boolean>> predicateAsync = null, int checkIntervalMilliseconds = 10)"
+   }
+  ],
+  "sha256": "9521e9ade2d62f308ad70ad10667faabac1ce7829914d8fe3e74eda6ffd931cf",
+  "start_function": {
+   "attribute": "[AsyncStateMachine(typeof(<<WaitUntilAsync>g__CheckPredicates|0>d))]",
+   "attribute_line": 27,
+   "body": "empty in Cpp2IL output",
+   "note": "The start function alone does NOT certify the coroutine. This machine is the compiler-generated local function <WaitUntilAsync>g__CheckPredicates|0, internal to the display class of WaitUntilAsync; it is Task-based async (AsyncTaskMethodBuilder<Boolean>), not an IEnumerator coroutine; no StartCoroutine call exists anywhere in the file (grep: 0 matches).",
+   "signature": "internal Task<Boolean> <WaitUntilAsync>g__CheckPredicates|0()",
+   "signature_line": 28
+  },
+  "startcoroutine_mentions": 0,
+  "static_fields": [],
+  "types_note": "Owner-file types are System (Func<Boolean>, Func<Task`1<Boolean>>, Task, TaskAwaiter) and QA-internal (the display class, the builder). No game-namespace type appears in this file - but the predicates this machine invokes are caller-supplied delegates whose targets are runtime data (U2), so no namespace claim can be made about what is actually checked.",
+  "types_referenced": [
+   "Func<Boolean>",
+   "Func<Task`1<Boolean>>",
+   "Task<Boolean>",
+   "TaskAwaiter<Boolean>"
+  ],
+  "what_it_does_not_show": "No MoveNext behaviour (Cpp2IL bodies are empty), no state values, no yield order, no completion/error/cancel behaviour, no caller of the local function outside its parent machine, and no identity for the predicates invoked."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET - and not claimable from the evidence in this run. The parent lifecycle acceptance is not met (complete_body_proven false, exception edges not recovered, state/yield/field semantics not recovered per the census assumptions; no lifecycle contract is fabricated). The exclusion review is also not closed: the recorded exclusion is consistent with the owner namespace and the named callees, but hidden_dependency_proof is NOT PROVEN because 31 of 31 call sites are unnamed and no caller evidence exists. Documented acceptance for this child: exclusion review record + measured flow + explicit unknowns only.",
+  "documented_acceptance": "exclusion review record + measured flow + unknowns (partial verdict; stays pending)"
+ },
+ "evidence_provenance": [
+  {
+   "bytes": 33460,
+   "file": "out/recon/t026-flow-census/02001419.json",
+   "note": "Flow census downloaded from main (raw.githubusercontent.com); SHA verified against the spec (ce261b91...) before use. Method, inspection window, flow counts, calls and assumptions copied verbatim.",
+   "sha256": "ce261b9135b050f65e57c25f995d067ccd0323fed9127abdf31280d798e95e4b"
+  },
+  {
+   "bytes": 644,
+   "file": "out/recon/t026-flow-census/02001419.bin",
+   "note": "Inspection window bytes downloaded from main; SHA verified against inspection.sha256 (76925da8...) before disassembly. Independently disassembled with capstone 5.0.7.",
+   "sha256": "76925da8843caad4406b373d1c8cfe350facec420ee32a403345b4126e157441"
+  },
+  {
+   "bytes": 2681,
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTATasksUtils.cs",
+   "note": "Owner .cs downloaded from main; class, display class, struct, fields, methods and start function read with line numbers. Same file is the owner for sibling child 0200141a.",
+   "sha256": "9521e9ade2d62f308ad70ad10667faabac1ce7829914d8fe3e74eda6ffd931cf"
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "note": "Queue base copy (rev 2210): child state pending, dependencies T022/T023/T024/T025, attempts [], review null, scope.reason as recorded. Read-only; not modified.",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  {
+   "file": "batch-20-24/specs_batch-24.json",
+   "note": "Child spec: id, title, acceptance, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing. The spec's flow-census SHA matched the downloaded file.",
+   "sha256": "7a2cc57d5e59db1e957a665e0345799a8904bd7d38ae33076c94ea69b50479db"
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so (range reads only)",
+   "note": "Range reads (HTTP 206) at file_offset = vaddr - 0x4000 for the 18 unnamed direct BL targets (probe_<target>.bin, 64 bytes each). The 2 BLR sites have null census targets and no static address to probe. ELF header + program/section headers reused from the 02001410 run (so_header.bin, so_shdrs.bin, so_shstr.bin, copied). Byte-equality of the repo .so with the census .bin was verified at child 02001410's MoveNext offset.",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 (pinned in spec/BASE_NOTE; full-file SHA NOT re-verified in this run)"
+  },
+  {
+   "file": "batch-20-24/batch-24/02001422/census_02001422.json, batch-20/020000dc/census.json, batch-23/020013f6/census_020013f6.json",
+   "note": "Sibling workers' downloaded census files (other children). Checked in the 02001410 run only for whether any names the shared unnamed targets 0x1b886e8/0x1b8885c/0x1b88980/0x3f939e0: none does. No content copied from them."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (HEAD probe in the 02001410 run); not present; not depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (HEAD probe in the 02001410 run); not present; not depended on - its absence is the direct cause of U1/U2"
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path (HEAD probe in the 02001410 run); the file exists at il2cpp_in/libil2cpp.so instead (see divergences)"
+  }
+ ],
+ "divergences": [
+  {
+   "effect": "Range reads from il2cpp_in/libil2cpp.so were used read-only to characterise unnamed call targets and to prove the 0x4000 file_offset delta (program headers + byte-equality at child 02001410's MoveNext offset). No file was modified and no claim depends on the old path.",
+   "what": "Spec (and queue input_refs) list out/recon/il2cpp/libil2cpp.so as 404 on main, 'user PC/Drive only'. That path is indeed 404, but libil2cpp.so IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD probe 200 in the 02001410 run; SHA pinned b63661fa... in spec/BASE_NOTE, not re-verified by full download). The spec's '404 on main' is outdated for the file, correct only for the old path."
+  },
+  {
+   "effect": "None on the verdict; recorded so a reviewer is not surprised by the 161 vs 155 counts.",
+   "what": "Independent capstone disassembly yields 161 instructions vs the census reachable count 155. Difference is exactly the 6-instruction dead block 0x22355dc-0x22355f0 (all 'b #0x22355f4', no entry). Not a census error; the census reachable set correctly excludes it."
+  },
+  {
+   "effect": "The file_offset for this child is explicitly flagged as inherited (see methods.move.file_offset_basis), not derived from its own census.",
+   "what": "This child has 0 census metadata_targets (all 31 calls unnamed), so the 0x4000 file_offset delta cannot be re-derived from its own census. The task instruction for this case (judge by the batch delta and flag it explicitly) was followed: the delta rests on the ELF program headers plus the byte-equality proof at child 02001410."
+  }
+ ],
+ "unknowns": [
+  {
+   "evidence": "Census flow.calls: 31 sites, 0 with metadata_targets (metadata_targets_total 0), 31 without; 18 distinct direct targets + 2 BLR null-target sites. metadata_methods.jsonl is 404 on main (HEAD probe in the 02001410 run).",
+   "id": "U1",
+   "unknown": "Identity (declaring type, name, token) of every call site of this machine. No callee at all is named, so the callee set cannot be proven free of game code even in part.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...) naming every BL target, or an equivalent metadata/codegen index."
+  },
+  {
+   "evidence": "Range-read probes: 8 unnamed direct targets are real function prologues (0x1b88980, 0x1c4d150, 0x23e2bb0, 0x2fc0e34, 0x2fc0e64, 0x2fda800, 0x3077750, 0x3077980), 9 sites total. Separately, the 2 BLR sites (0x22354bc, 0x22354e0) invoke delegates loaded from the display class ([x20, #0x10] predicate, [x20, #0x18] predicateAsync) with x9 = [x8, #0x18] as the method pointer; the .cs confirms the fields are Func<Boolean> (line 22) and Func<Task`1<Boolean>> (line 23) supplied by WaitUntilAsync's caller (line 77).",
+   "id": "U2",
+   "unknown": "Whether any of the 8 real functions is Assembly-CSharp game code, and - more importantly - what the two invoked predicates actually check. The predicates are caller-supplied: they could read any game state (UI, objects, timers). Their targets are runtime data, unknowable from static bytes of this machine.",
+   "what_would_resolve_it": "Resolution of U1 for the direct targets; for the predicates, call-site resolution of WaitUntilAsync across the repo (which callers pass which predicates) plus runtime observation; out of scope for this static child."
+  },
+  {
+   "evidence": "Final BL in the window (0x22356a0) targets 0x1914dc0. Range read at file offset 0x1910dc0: 64 bytes (b32213e2..., identical first bytes to children 02001410/02001411/02001416) disassemble to 0 valid ARM64 instructions; .text+0x54. The repo .so is otherwise proven to be the census binary (MoveNext bytes byte-identical in the 02001410 run).",
+   "id": "U3",
+   "unknown": "What the epilogue's final call (0x1914dc0) does, and why its bytes are not ARM64 code in the verified .so. It may be a data address, a veneer, or a region whose purpose is not recoverable from the repo copy.",
+   "what_would_resolve_it": "A symbolled/metadata-backed identification of 0x1914dc0, or the original binary's section map for .text start; out of scope for this static verdict."
+  },
+  {
+   "evidence": "RTATasksUtils.cs (80 lines, SHA 9521e9ad...): the start function is internal (line 28) inside the display class <>c__DisplayClass1_0; its parent is the WaitUntilAsync machine (struct lines 51-70, public static entry lines 76-77) which takes caller-supplied predicate/predicateAsync parameters. No StartCoroutine/StopCoroutine mention (grep 0). The machine is Task-based async, not an IEnumerator coroutine.",
+   "id": "U4",
+   "unknown": "What triggers this machine and what its predicates check: the machine is driven by its QA parent WaitUntilAsync, but WaitUntilAsync itself is public static and its predicates come from its own caller, so the ultimate trigger and the checked conditions are open. A public static entry point is callable from anywhere in principle.",
+   "what_would_resolve_it": "Call-site resolution for WaitUntilAsync across the repo (needs a whole-repo index; not available from the per-child evidence) plus runtime observation; out of scope for this static child."
+  },
+  {
+   "evidence": "Queue record (tasks_main.json rev 2210): dependencies T022, T023, T024, T025; attempts [], review null. Parent acceptance lists T024 and T025 as blockers.",
+   "id": "U5",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. In particular T024 (pending, not reconciled) and T025 (partial) may establish helper/scheduler semantics this review cannot assume.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "evidence": "Census: status bounded_flow_only, complete_body_proven false, exception_edges_recovered false; assumptions: 'All calls may return for this local graph; nonreturning/throwing callees are not classified', 'A next-metadata-start/capped range is an inspection bound, not body extent proof', 'State dispatch/yield/field semantics have not been recovered by this graph extraction.' Window ends at 0x22356a4 (next_metadata_start) with no RET on the final path in-window.",
+   "id": "U6",
+   "unknown": "All lifecycle semantics: entry states, yield points, completion/error/cancel paths, exception edges, and the body beyond the inspection window. No lifecycle contract is fabricated from this record.",
+   "what_would_resolve_it": "A complete-body proof (full MoveNext extent + sibling windows: ctor, SetStateMachine, builder completion) plus exception-edge recovery; depends on U1/U5."
+  },
+  {
+   "evidence": "Capstone: 6-instruction block 0x22355dc-0x22355f0, every instruction 'b #0x22355f4'; no branch target lands inside it; no indirect branch (br) in the window; census reachable set excludes it; unknown_control is empty.",
+   "id": "U7",
+   "unknown": "Why the compiler emitted this dead branch block (6 identical-target branches) and whether it is a remnant of state dispatch, a switch table, or padding. It has no in-window entry, so it affects no measured flow, but its purpose is unproven.",
+   "what_would_resolve_it": "A full-body disassembly with the surrounding methods' layout, or compiler-output knowledge for this IL2CPP build; not needed for the verdict."
+  },
+  {
+   "evidence": "This record covers exactly one of 449 T026 children; the census/queue context mentions 458 events and 1147 closure candidates as a separate discovery round.",
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage - nothing in this record claims anything about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts for the remaining children plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a partial exclusion-review verdict awaiting independent review; it does not close the child.",
+  "note": "Mechanical gate applied in this run: every cited address is a real instruction in the capstone disassembly or a census reachable address; every cited .cs line is a declaration (no [DebuggerHidden]/blank line cited as evidence except where explicitly noted as the SetStateMachine stub); RET counted separately from taken; census metadata copied verbatim from the downloaded JSON, never re-typed; no hex written by hand in the prose (addresses in notes.md are copied from tool output)."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict (partial); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-24-verdict-child-4-of-5"
+ },
+ "semantic_completion": false,
+ "transitions": null,
+ "scope": "EXCLUSION-REVIEW VERDICT ONLY (partial). This file reviews the recorded QA/automation exclusion for T026/STATE_MACHINE/02001419 against measured bytes (census + independent disassembly + owner .cs + read-only .so range probes). It does NOT certify the machine's lifecycle, states, transitions or effects, and it does NOT prove the exclusion hides no required dependency."
+}

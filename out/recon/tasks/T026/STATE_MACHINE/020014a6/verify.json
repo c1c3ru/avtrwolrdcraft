@@ -1,0 +1,68 @@
+{
+ "batch": "t026-batch-29",
+ "child": "T026/STATE_MACHINE/020014a6",
+ "generator": "work/group-d/measure_group_d29.py + work/group-d/build_outputs29.py",
+ "checks": {
+  "so_sha256_match": true,
+  "t026_sha256_match": true,
+  "metadata_methods_sha256_match": true,
+  "global_metadata_sha256_match": true,
+  "cs_sha256_match_prior": null,
+  "cs_sha256_match_local_t023_copy": true,
+  "window_sha256_matches_census": null,
+  "window_bytes_match_prior_bin": null,
+  "bin_matches_inspection_sha": null,
+  "reachable_not_disassembled_empty": true,
+  "cfg_equals_census_reachable": null,
+  "taken_cfg_matches_census": null,
+  "call_mismatch_empty": true,
+  "resolved_callees_match_prior": null,
+  "completion_sites_decode": true,
+  "dispatch_targets_in_cfg": true,
+  "census_vs_local_table_disagreements": [],
+  "delta_single_value": true,
+  "delta_zero_targets": false,
+  "a6_first_16_bytes_match": true,
+  "a6_callee_count_match": true
+ },
+ "counts": {
+  "total_calls": 78,
+  "census_total_calls": null,
+  "distinct_targets": 38,
+  "resolved_calls": 48,
+  "resolved_distinct_targets": 26,
+  "unresolved_calls": 30,
+  "unresolved_distinct_targets": 12,
+  "local_table_resolved_calls": 48,
+  "local_table_resolved_distinct": 26,
+  "local_table_unresolved_calls": 30,
+  "local_table_unresolved_distinct": 12,
+  "by_classification": {
+   "il2cpp_helper_thunk_cluster": 6,
+   "real_method_prologue_unresolved": 25,
+   "blr_indirect_no_target": 7
+  },
+  "by_classification_calls": {
+   "blr_indirect_no_target": 7,
+   "il2cpp_helper_thunk_cluster": 25,
+   "real_method_prologue_unresolved": 46
+  }
+ },
+ "divergences_vs_prior": [
+  {
+   "id": "D-a6-noprior",
+   "title": "No executed prior work exists for this child",
+   "detail": "The only prior records located are queue-snapshot mentions in batch-20-24/review/_fresh21/tasks.json, _fresh22/tasks.json and _fresh23/tasks.json (state pending, attempts=[], review=null; no disassembly, claim or verdict package). No work was found in batch-20-24, batch-27 or batch-28 beyond those snapshots. The child was executed from zero in this lote: MoveNext located via the local metadata table (SHA-pinned) and cross-checked in assembly_csharp_methods.jsonl (T021 tables-verify) and coroutines.jsonl (T032, SHA == queue input_ref)."
+  },
+  {
+   "id": "D-a6-callee-count",
+   "title": "coroutines.jsonl callee_count crosscheck closes",
+   "detail": "coroutines.jsonl (T032) records callee_count 14 for <Slide>d__69; the regenerated calls[] resolve exactly 14 distinct Assembly-CSharp (game) callees. The remaining resolved targets are UnityEngine (12 distinct) and the unresolved tail is 5 il2cpp helper targets + 7 BLR sites."
+  },
+  {
+   "id": "D-dispatch-fix",
+   "title": "Dispatch detector pattern fixed in this lote's generator",
+   "detail": "The batch-28 detector matched only offset-less loads (`[x19]`); the state load here is `ldr w8, [x19, #0x10]` (offset 0x10), so the pattern missed it. Fixed in measure_group_d29.py with regex `\\[x19(,|\\])`. Dispatch is now measured (direct_branches for 02001422, jump_table for 020014a6). No prior datum was changed: neither child had a measured dispatch before."
+  }
+ ]
+}
