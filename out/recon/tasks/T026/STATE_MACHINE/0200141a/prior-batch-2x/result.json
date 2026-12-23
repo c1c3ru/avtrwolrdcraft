@@ -1,0 +1,1355 @@
+{
+ "schema_version": 3,
+ "task": "T026/STATE_MACHINE/0200141a",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<SafeDelayAsync>d__0",
+  "owner": "PWC.QA.RTA.RTATasksUtils",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTATasksUtils::<SafeDelayAsync>d__0",
+  "type_definition_index": 5144,
+  "type_token": "0x0200141a"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "tasks_json_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "pr_204_batch3": "open, not merged at base verification"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "VERDICT_EXCLUSION_REVIEW_partial_hidden_dependency_not_proven",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "The recorded QA/automation exclusion is consistent with the owner namespace (PWC.QA.RTA) and with every named callee (System/UnityEngine timing primitives only), and this machine is a shared helper called by its QA siblings in the same batch. But 32 of 48 call sites (14 distinct targets) have no metadata identity because metadata_methods.jsonl is absent from the repo, and 4 of those targets are real function prologues whose declaring type cannot be pinned, so the callee set cannot be proven game-free. No ultimate caller evidence exists in the owner file either, so the trigger check does not close. The child stays pending, documented."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason, tasks_main.json rev 2210; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "Named callees (16 sites, 12 distinct) are all System/UnityEngine timing primitives: YieldAwaiter GetResult/get_IsCompleted, YieldAwaitable.GetAwaiter, Task.Yield, Task.Delay, Task.GetAwaiter, TaskAwaiter GetResult/get_IsCompleted, AsyncTaskMethodBuilder SetResult/SetException, UnityEngine.Time get_deltaTime/get_timeScale - none outside System/UnityEngine, and no QA or game namespace among the named. Unnamed callees (32 sites, 14 distinct targets): 26 sites are thunks, GOT stubs or tiny runtime wrappers by shape (see unnamed_target_probes), 5 sites are real function prologues with unpinned identity (4 targets), 1 site (0x1914dc0) points at non-code bytes. Shape is not a name: without metadata_methods.jsonl the 5 prologue sites cannot be proven not to be game code. The machine is called by its QA siblings (TryClickAsync, TrySwipeAsync, SaveScreenCaptureAsync in this same batch call SafeDelayAsync), but the ultimate callers of those entries are not visible in the owner file, so the trigger check is open too. The exclusion is therefore documented as consistent, not verified as hiding nothing."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/0200141a.json",
+  "sha256": "49c9c91982ea7ca72be287e29a665ba75ecdbe9a8d667a338225b6aefcebc283",
+  "bytes": 60216,
+  "status": "bounded_flow_only",
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<SafeDelayAsync>d__0",
+   "declaring_type_index": 5144,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 29109,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 29110,
+   "slot": 4,
+   "token": "0x060071b6",
+   "vaddr": "0x2235720"
+  },
+  "inspection": {
+   "start": "0x2235720",
+   "exclusive_stop": "0x2235b74",
+   "bytes": 1108,
+   "sha256": "6eab8a619b1a6915fb769527a8a706e7a98224f6b74537f3b69112e4cbaafbb9",
+   "raw_path": "out/recon/t026-flow-census/0200141a.bin",
+   "next_metadata_start": "0x2235b74",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 261,
+   "reachable_addresses_count": 261,
+   "instruction_edges": 285,
+   "edge_kinds": {
+    "fallthrough": 251,
+    "taken": 33,
+    "RET": 1
+   },
+   "calls": 48,
+   "unknown_control": [],
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  },
+  "note": "Census copied verbatim from the downloaded file (SHA verified against the spec before use). Inspection bytes 1108 is the window size, not the JSON file size (60216 bytes)."
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "vaddr": "0x2235720",
+   "file_offset": "0x2231720",
+   "file_offset_delta": "0x4000",
+   "file_offset_basis": "Executable LOAD segment of il2cpp_in/libil2cpp.so: file offset 0x1910d6c, vaddr 0x1914d6c (delta 0x4000), confirmed by ELF program headers read from the repo copy; and by byte-equality at child 02001410: the repo .so at file offset 0x222ea00 equals that child's census .bin (1712 bytes). All 16 census metadata_targets of this child also show vaddr - file_offset = 0x4000 (checked programmatically, 0 mismatches).",
+   "window": {
+    "start": "0x2235720",
+    "exclusive_stop": "0x2235b74",
+    "bytes": 1108,
+    "capped": false,
+    "complete_body_proven": false,
+    "next_metadata_start": "0x2235b74"
+   }
+  }
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7 (independent linear disassembly of the verified .bin)",
+  "bin_file": "out/recon/t026-flow-census/0200141a.bin",
+  "bin_sha256": "6eab8a619b1a6915fb769527a8a706e7a98224f6b74537f3b69112e4cbaafbb9",
+  "bin_bytes": 1108,
+  "instructions_linear": 277,
+  "reachable_per_census": 261,
+  "reachable_not_disassembled": 0,
+  "disassembled_not_reachable": 16,
+  "unreachable_blocks": [
+   {
+    "start": "0x2235a90",
+    "end": "0x2235acc",
+    "count": 16,
+    "first_instructions": [
+     [
+      "b",
+      "#0x2235ad0"
+     ],
+     [
+      "b",
+      "#0x2235ad0"
+     ],
+     [
+      "b",
+      "#0x2235ad0"
+     ]
+    ]
+   }
+  ],
+  "branch_landings_inside_blocks": [],
+  "has_indirect_branch_br": false,
+  "calls_bl": 48,
+  "calls_blr": 0,
+  "calls_match_census": true,
+  "ret_count": 1,
+  "ret_sites": [
+   "0x2235a84"
+  ],
+  "ret_note": "RET is named separately and never counted as taken (census edge kinds: {\"fallthrough\": 251, \"taken\": 33, \"RET\": 1}).",
+  "prologue": "sub sp, sp, #0x40; str d8; stp x30/x21, x20/x19; adrp x20 + ldrb w8 (static-init guard, offset 0x717) + tbnz w8, #0, #0x2235784; then adrp+ldr+bl #0x1b886e8 initialisation calls.",
+  "state_field_access": "x19 holds 'this' (mov x19, x0 at 0x2235738). <>1__state is [x19] (offset 0x0): ldr w8, [x19] at 0x2235798. Field accesses match the Cpp2IL offsets: [x19, #0x20] miliseconds (float, ldr s0), [x19, #0x24] seconds, [x19, #0x28] elapsed, [x19, #0x2c] YieldAwaiter <>u__1 (byte-sized accesses, ldrb/strb), [x19, #0x30] TaskAwaiter <>u__2.",
+  "epilogue_tail": "0x2235b5c bl #0x3f93ab0; 0x2235b60 mov x20, x0; 0x2235b64 bl #0x3f939f0; 0x2235b68 mov x0, x20; 0x2235b6c bl #0x1c4d150; 0x2235b70 bl #0x1914dc0 (last instruction in window; window ends at exclusive_stop 0x2235b74, so no RET is in-window on this path).",
+  "extra": "No indirect branch (br) in the window; no state-dispatch sequence was isolated (the census assumption 'State dispatch/yield/field semantics have not been recovered' stands). Capstone linear 277 vs census reachable 261: difference 16 = one contiguous dead block 0x2235a90-0x2235acc of 16 'b #0x2235ad0' instructions, no branch landing inside it (landings: none), not in the census reachable set. This machine is the shared delay helper: the factory SafeDelayAsync (vaddr 0x2234fbc) is the named callee of children 02001410, 02001411 and 02001416 in this same batch (their windows/calls reference target 0x2234fbc). The named callees here are timing primitives: UnityEngine.Time get_deltaTime / get_timeScale (the delay loop reads scaled frame delta time), Task.Delay, Task.Yield, YieldAwaitable.GetAwaiter, YieldAwaiter GetResult/get_IsCompleted, Task.GetAwaiter, TaskAwaiter GetResult/get_IsCompleted, AsyncTaskMethodBuilder SetResult/SetException - all System/UnityEngine, no QA and no game namespace among the named.",
+  "no_indirect_branch": true
+ },
+ "calls": [
+  {
+   "site": "0x2235748",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235754",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235760",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223576c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235778",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "target_file_offset": "0x1b846e8",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235958",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235964",
+   "kind": "BL",
+   "target": "0x3285b9c",
+   "target_file_offset": "0x3281b9c",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "YieldAwaiter",
+     "name": "GetResult",
+     "token": "0x0600212f",
+     "method_definition_index": 44915,
+     "parameter_count": 0,
+     "vaddr": "0x3285b9c",
+     "file_offset": "0x3281b9c"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235984",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235990",
+   "kind": "BL",
+   "target": "0x32849c0",
+   "target_file_offset": "0x32809c0",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+     "name": "SetResult",
+     "token": "0x06002108",
+     "method_definition_index": 44876,
+     "parameter_count": 0,
+     "vaddr": "0x32849c0",
+     "file_offset": "0x32809c0"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235908",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235910",
+   "kind": "BL",
+   "target": "0x33d1e68",
+   "target_file_offset": "0x33cde68",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "Yield",
+     "token": "0x06001425",
+     "method_definition_index": 41577,
+     "parameter_count": 0,
+     "vaddr": "0x33d1e68",
+     "file_offset": "0x33cde68"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235920",
+   "kind": "BL",
+   "target": "0x3285838",
+   "target_file_offset": "0x3281838",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.YieldAwaitable",
+     "name": "GetAwaiter",
+     "token": "0x0600212a",
+     "method_definition_index": 44910,
+     "parameter_count": 0,
+     "vaddr": "0x3285838",
+     "file_offset": "0x3281838"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235938",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235944",
+   "kind": "BL",
+   "target": "0x3285840",
+   "target_file_offset": "0x3281840",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "YieldAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x0600212b",
+     "method_definition_index": 44911,
+     "parameter_count": 0,
+     "vaddr": "0x3285840",
+     "file_offset": "0x3281840"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a00",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a1c",
+   "kind": "BL",
+   "target": "0x24d3cec",
+   "target_file_offset": "0x24cfcec",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235820",
+   "kind": "BL",
+   "target": "0x3cd1b3c",
+   "target_file_offset": "0x3ccdb3c",
+   "metadata_targets": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Time",
+     "name": "get_deltaTime",
+     "token": "0x06000819",
+     "method_definition_index": 87153,
+     "parameter_count": 0,
+     "vaddr": "0x3cd1b3c",
+     "file_offset": "0x3ccdb3c"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235838",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235840",
+   "kind": "BL",
+   "target": "0x33d1e68",
+   "target_file_offset": "0x33cde68",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "Yield",
+     "token": "0x06001425",
+     "method_definition_index": 41577,
+     "parameter_count": 0,
+     "vaddr": "0x33d1e68",
+     "file_offset": "0x33cde68"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235850",
+   "kind": "BL",
+   "target": "0x3285838",
+   "target_file_offset": "0x3281838",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.YieldAwaitable",
+     "name": "GetAwaiter",
+     "token": "0x0600212a",
+     "method_definition_index": 44910,
+     "parameter_count": 0,
+     "vaddr": "0x3285838",
+     "file_offset": "0x3281838"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235868",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235874",
+   "kind": "BL",
+   "target": "0x3285840",
+   "target_file_offset": "0x3281840",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "YieldAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x0600212b",
+     "method_definition_index": 44911,
+     "parameter_count": 0,
+     "vaddr": "0x3285840",
+     "file_offset": "0x3281840"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235888",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235894",
+   "kind": "BL",
+   "target": "0x3285b9c",
+   "target_file_offset": "0x3281b9c",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "YieldAwaiter",
+     "name": "GetResult",
+     "token": "0x0600212f",
+     "method_definition_index": 44915,
+     "parameter_count": 0,
+     "vaddr": "0x3285b9c",
+     "file_offset": "0x3281b9c"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x223589c",
+   "kind": "BL",
+   "target": "0x3cd1bdc",
+   "target_file_offset": "0x3ccdbdc",
+   "metadata_targets": [
+    {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Time",
+     "name": "get_timeScale",
+     "token": "0x0600081d",
+     "method_definition_index": 87157,
+     "parameter_count": 0,
+     "vaddr": "0x3cd1bdc",
+     "file_offset": "0x3ccdbdc"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22358b4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22358c0",
+   "kind": "BL",
+   "target": "0x33d5628",
+   "target_file_offset": "0x33d1628",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "Delay",
+     "token": "0x06001453",
+     "method_definition_index": 41623,
+     "parameter_count": 1,
+     "vaddr": "0x33d5628",
+     "file_offset": "0x33d1628"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22358cc",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "target_file_offset": "0x33c7f2c",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Threading.Tasks.Task",
+     "name": "GetAwaiter",
+     "token": "0x06001422",
+     "method_definition_index": 41574,
+     "parameter_count": 0,
+     "vaddr": "0x33cbf2c",
+     "file_offset": "0x33c7f2c"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22358dc",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "target_file_offset": "0x327fb04",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "get_IsCompleted",
+     "token": "0x060020df",
+     "method_definition_index": 44835,
+     "parameter_count": 0,
+     "vaddr": "0x3283b04",
+     "file_offset": "0x327fb04"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22358ec",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "target_file_offset": "0x327fbd0",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+     "name": "GetResult",
+     "token": "0x060020e1",
+     "method_definition_index": 44837,
+     "parameter_count": 0,
+     "vaddr": "0x3283bd0",
+     "file_offset": "0x327fbd0"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a3c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "target_file_offset": "0x1b84694",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a54",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a70",
+   "kind": "BL",
+   "target": "0x24d15ac",
+   "target_file_offset": "0x24cd5ac",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235a88",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "target_file_offset": "0x1b84980",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235ae0",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "target_file_offset": "0x3f8f9e0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235af0",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "target_file_offset": "0x1b846fc",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235afc",
+   "kind": "BL",
+   "target": "0x1b88dac",
+   "target_file_offset": "0x1b84dac",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b08",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "target_file_offset": "0x3f8f9f0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b1c",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "target_file_offset": "0x1b846fc",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b28",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b38",
+   "kind": "BL",
+   "target": "0x3284a64",
+   "target_file_offset": "0x3280a64",
+   "metadata_targets": [
+    {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+     "name": "SetException",
+     "token": "0x06002109",
+     "method_definition_index": 44877,
+     "parameter_count": 1,
+     "vaddr": "0x3284a64",
+     "file_offset": "0x3280a64"
+    }
+   ],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b44",
+   "kind": "BL",
+   "target": "0x3f93aa0",
+   "target_file_offset": "0x3f8faa0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b5c",
+   "kind": "BL",
+   "target": "0x3f93ab0",
+   "target_file_offset": "0x3f8fab0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b64",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "target_file_offset": "0x3f8f9f0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b6c",
+   "kind": "BL",
+   "target": "0x1c4d150",
+   "target_file_offset": "0x1c49150",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2235b70",
+   "kind": "BL",
+   "target": "0x1914dc0",
+   "target_file_offset": "0x1910dc0",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22359b8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "target_file_offset": "0x1b8485c",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22359d4",
+   "kind": "BL",
+   "target": "0x24d3cec",
+   "target_file_offset": "0x24cfcec",
+   "metadata_targets": [],
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  }
+ ],
+ "calls_summary": {
+  "total_sites": 48,
+  "distinct_targets": 26,
+  "named_sites": 16,
+  "named_distinct": 12,
+  "named": [
+   {
+    "declaring_type": "YieldAwaiter",
+    "name": "GetResult",
+    "target": "0x3285b9c",
+    "token": "0x0600212f",
+    "method_definition_index": 44915,
+    "sites": 2
+   },
+   {
+    "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+    "name": "SetResult",
+    "target": "0x32849c0",
+    "token": "0x06002108",
+    "method_definition_index": 44876,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "Yield",
+    "target": "0x33d1e68",
+    "token": "0x06001425",
+    "method_definition_index": 41577,
+    "sites": 2
+   },
+   {
+    "declaring_type": "System.Runtime.CompilerServices.YieldAwaitable",
+    "name": "GetAwaiter",
+    "target": "0x3285838",
+    "token": "0x0600212a",
+    "method_definition_index": 44910,
+    "sites": 2
+   },
+   {
+    "declaring_type": "YieldAwaiter",
+    "name": "get_IsCompleted",
+    "target": "0x3285840",
+    "token": "0x0600212b",
+    "method_definition_index": 44911,
+    "sites": 2
+   },
+   {
+    "declaring_type": "UnityEngine.Time",
+    "name": "get_deltaTime",
+    "target": "0x3cd1b3c",
+    "token": "0x06000819",
+    "method_definition_index": 87153,
+    "sites": 1
+   },
+   {
+    "declaring_type": "UnityEngine.Time",
+    "name": "get_timeScale",
+    "target": "0x3cd1bdc",
+    "token": "0x0600081d",
+    "method_definition_index": 87157,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "Delay",
+    "target": "0x33d5628",
+    "token": "0x06001453",
+    "method_definition_index": 41623,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "GetAwaiter",
+    "target": "0x33cbf2c",
+    "token": "0x06001422",
+    "method_definition_index": 41574,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "get_IsCompleted",
+    "target": "0x3283b04",
+    "token": "0x060020df",
+    "method_definition_index": 44835,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "GetResult",
+    "target": "0x3283bd0",
+    "token": "0x060020e1",
+    "method_definition_index": 44837,
+    "sites": 1
+   },
+   {
+    "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+    "name": "SetException",
+    "target": "0x3284a64",
+    "token": "0x06002109",
+    "method_definition_index": 44877,
+    "sites": 1
+   }
+  ],
+  "unnamed_sites": 32,
+  "unnamed_distinct": 14,
+  "unnamed_shape_breakdown": {
+   "thunks_got_stubs_wrappers_sites": 26,
+   "real_prologue_unpinned_sites": 5,
+   "non_code_target_sites": 1,
+   "indirect_call_null_target_sites": 0,
+   "shape_counts_by_site": {
+    "non_code_bytes": 1,
+    "bare_branch_thunk": 4,
+    "tiny_wrapper": 5,
+    "branch_thunk_table": 12,
+    "real_function_prologue_unpinned": 5,
+    "plt_got_stub": 5
+   }
+  },
+  "real_prologue_unpinned_targets": [
+   "0x1b88980",
+   "0x1c4d150",
+   "0x24d15ac",
+   "0x24d3cec"
+  ]
+ },
+ "unnamed_target_probes": [
+  {
+   "target": "0x1914dc0",
+   "file_offset": "0x1910dc0",
+   "sites": 1,
+   "shape": "non_code_bytes",
+   "first_instructions": [],
+   "first_bytes_hex": "b32213e27aa841577323def377f273f8",
+   "note": "64 bytes at this file offset do not disassemble as ARM64 (0 valid instructions); same first bytes (b32213e2...) as in children 02001410/02001411/02001416/02001419. .text+0x54; purpose unknown (U3)."
+  },
+  {
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "sites": 1,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1b7edbc",
+    "mov x0, x1",
+    "b #0x1b7edbc",
+    "b #0x1b5800c",
+    "b #0x1bc02d8",
+    "b #0x1bc039c"
+   ],
+   "first_bytes_hex": null,
+   "note": "First instruction is an unconditional branch; thunk shape, not a method body."
+  },
+  {
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "sites": 5,
+   "shape": "tiny_wrapper",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1bc8270",
+    "dmb ish",
+    "ldr x30, [sp], #0x10",
+    "ret ",
+    "b #0x1bc8270"
+   ],
+   "first_bytes_hex": null,
+   "note": "5-instruction wrapper around 0x1bc8270 with a memory barrier (str x30; bl #0x1bc8270; dmb ish; ldr x30; ret); runtime-helper shape. Name not pinned."
+  },
+  {
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "sites": 2,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1bc8270",
+    "ldr w0, [x0, #0x114]",
+    "b #0x1b57fd4",
+    "b #0x1bbd8e4",
+    "stp x30, x21, [sp, #-0x20]!",
+    "stp x20, x19, [sp, #0x10]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Tail branch to the same 0x1bc8270 as 0x1b886e8 wraps."
+  },
+  {
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "sites": 12,
+   "shape": "branch_thunk_table",
+   "first_instructions": [
+    "b #0x1bbd2d8",
+    "b #0x1bd88ec",
+    "b #0x1bd8618",
+    "b #0x1bd8b3c",
+    "b #0x1bd8b44",
+    "stp x30, x21, [sp, #-0x20]!"
+   ],
+   "first_bytes_hex": null,
+   "note": "Five consecutive unconditional branches: a thunk table, not a method body. Real code resumes at 0x1b88870 after the table."
+  },
+  {
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1b48f78",
+    "str x30, [sp, #-0x10]!",
+    "bl #0x1b48fc4",
+    "adrp x0, #0xb4f000",
+    "add x0, x0, #0x5a8"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real small function in the 0x1b48xxx/0x1b4axxx runtime region (prologue + bl #0x1b48f78...); identity not pinned."
+  },
+  {
+   "target": "0x1b88dac",
+   "file_offset": "0x1b84dac",
+   "sites": 1,
+   "shape": "bare_branch_thunk",
+   "first_instructions": [
+    "b #0x1bc3df0",
+    "mov w1, #1",
+    "b #0x1bc2efc",
+    "b #0x1bd8fc4",
+    "b #0x1baa1e0",
+    "b #0x1baa1ec"
+   ],
+   "first_bytes_hex": null,
+   "note": "Tail branch; thunk shape."
+  },
+  {
+   "target": "0x1c4d150",
+   "file_offset": "0x1c49150",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "paciasp ",
+    "stp x29, x30, [sp, #-0x20]!",
+    "stp x28, x19, [sp, #0x10]",
+    "mov x29, sp",
+    "sub sp, sp, #0x480",
+    "mov x19, x0"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue (paciasp, stp...); identity not pinned."
+  },
+  {
+   "target": "0x24d15ac",
+   "file_offset": "0x24cd5ac",
+   "sites": 1,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x30]!",
+    "stp x22, x21, [sp, #0x10]",
+    "stp x20, x19, [sp, #0x20]",
+    "ldr x8, [x3, #0x38]",
+    "mov x21, x3",
+    "mov x19, x2"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue (str x30; stp...; ldr x8, [x3, #0x38]...); identity not pinned. Same prologue shape as 0x24d1438 (child 02001416) and 0x24d3cec."
+  },
+  {
+   "target": "0x24d3cec",
+   "file_offset": "0x24cfcec",
+   "sites": 2,
+   "shape": "real_function_prologue_unpinned",
+   "first_instructions": [
+    "str x30, [sp, #-0x30]!",
+    "stp x22, x21, [sp, #0x10]",
+    "stp x20, x19, [sp, #0x20]",
+    "ldr x8, [x3, #0x38]",
+    "mov x21, x3",
+    "mov x19, x2"
+   ],
+   "first_bytes_hex": null,
+   "note": "Real function prologue (str x30; stp...; ldr x8, [x3, #0x38]...); identity not pinned. Same prologue shape as 0x24d15ac."
+  },
+  {
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa08]",
+    "add x16, x16, #0xa08",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa10]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section (addr 0x3f939a0 size 0x23e0); GOT-indirect import stub, not a method body."
+  },
+  {
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "sites": 2,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa10]",
+    "add x16, x16, #0xa10",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa18]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  },
+  {
+   "target": "0x3f93aa0",
+   "file_offset": "0x3f8faa0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa68]",
+    "add x16, x16, #0xa68",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa70]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  },
+  {
+   "target": "0x3f93ab0",
+   "file_offset": "0x3f8fab0",
+   "sites": 1,
+   "shape": "plt_got_stub",
+   "first_instructions": [
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa70]",
+    "add x16, x16, #0xa70",
+    "br x17",
+    "adrp x16, #0x422f000",
+    "ldr x17, [x16, #0xa78]"
+   ],
+   "first_bytes_hex": null,
+   "note": "Inside .plt section; GOT-indirect import stub."
+  }
+ ],
+ "unnamed_target_probe_method": "HTTP Range reads (206) of 64 bytes at file_offset = vaddr - 0x4000 from il2cpp_in/libil2cpp.so on main, disassembled with capstone 5.0.7 (first 6 instructions used for shape classification). Probe files kept as probe_<target>.bin in this directory. The 0x4000 delta is proven by the executable LOAD segment (file offset 0x1910d6c, vaddr 0x1914d6c) and by the .so/.bin byte-equality check at child 02001410's MoveNext offset. Shape characterisation is not identification: no name is claimed for any unnamed target.",
+ "owner_cs": {
+  "callers_of_safedelayasync_visible_in_file": "none in this file - but the census of sibling children in this same batch names SafeDelayAsync as a callee of 02001410 (2 sites), 02001411 (2 sites) and 02001416 (2 sites); the machine is a shared QA delay helper",
+  "class_declaration": "public static class RTATasksUtils",
+  "class_line": 3,
+  "fields": [
+   {
+    "line": 35,
+    "name": "<>1__state",
+    "offset": "0x0",
+    "type": "int"
+   },
+   {
+    "line": 36,
+    "name": "<>t__builder",
+    "offset": "0x8",
+    "type": "AsyncTaskMethodBuilder"
+   },
+   {
+    "line": 37,
+    "name": "miliseconds",
+    "offset": "0x20",
+    "type": "float"
+   },
+   {
+    "line": 38,
+    "name": "<seconds>5__2",
+    "offset": "0x24",
+    "type": "float"
+   },
+   {
+    "line": 39,
+    "name": "<elapsed>5__3",
+    "offset": "0x28",
+    "type": "float"
+   },
+   {
+    "line": 40,
+    "name": "<>u__1",
+    "offset": "0x2C",
+    "type": "YieldAwaiter"
+   },
+   {
+    "line": 41,
+    "name": "<>u__2",
+    "offset": "0x30",
+    "type": "TaskAwaiter"
+   }
+  ],
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTATasksUtils.cs",
+  "lines": 80,
+  "machine_lines": "33-50",
+  "machine_struct": "private struct <SafeDelayAsync>d__0 : IAsyncStateMachine",
+  "methods_shown_empty": [
+   {
+    "line": 43,
+    "name": "MoveNext()"
+   },
+   {
+    "attribute": "[DebuggerHidden]",
+    "line": 46,
+    "name": "SetStateMachine(IAsyncStateMachine stateMachine)"
+   }
+  ],
+  "namespace": "PWC.QA.RTA",
+  "other_members_in_file": [
+   {
+    "line": 8,
+    "machine": "<<WaitUntilAsync>g__CheckPredicates|0>d",
+    "machine_lines": "8-20 (nested inside <>c__DisplayClass1_0, lines 6-30)",
+    "name": "<<WaitUntilAsync>g__CheckPredicates|0>d struct (sibling child 02001419)"
+   },
+   {
+    "line": 51,
+    "machine": "<WaitUntilAsync>d__1",
+    "machine_lines": "51-70",
+    "name": "<WaitUntilAsync>d__1 struct"
+   },
+   {
+    "line": 77,
+    "name": "WaitUntilAsync(float timeout, Func<Boolean> predicate = null, Func<Task`1<Boolean>> predicateAsync = null, int checkIntervalMilliseconds = 10)"
+   }
+  ],
+  "sha256": "9521e9ade2d62f308ad70ad10667faabac1ce7829914d8fe3e74eda6ffd931cf",
+  "start_function": {
+   "attribute": "[AsyncStateMachine(typeof(<SafeDelayAsync>d__0))]",
+   "attribute_line": 73,
+   "body": "empty in Cpp2IL output",
+   "note": "The start function alone does NOT certify the coroutine. This machine is Task-based async (AsyncTaskMethodBuilder), not an IEnumerator coroutine; no StartCoroutine call exists anywhere in the file (grep: 0 matches).",
+   "signature": "public static Task SafeDelayAsync(float miliseconds)",
+   "signature_line": 74
+  },
+  "startcoroutine_mentions": 0,
+  "static_fields": [],
+  "types_note": "Owner-file types are System (float, Task, TaskAwaiter, YieldAwaiter, Func<>) and UnityEngine (via the named Time calls, not via fields) plus QA-internal types. No game-namespace type appears in this file.",
+  "types_referenced": [
+   "float",
+   "Task",
+   "TaskAwaiter",
+   "YieldAwaiter"
+  ],
+  "what_it_does_not_show": "No MoveNext behaviour (Cpp2IL bodies are empty), no state values, no yield order, no completion/error/cancel behaviour, no caller of SafeDelayAsync inside this file (its QA callers are visible only in the sibling children's censuses), no evidence of what drives the Task or when it completes."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET - and not claimable from the evidence in this run. The parent lifecycle acceptance is not met (complete_body_proven false, exception edges not recovered, state/yield/field semantics not recovered per the census assumptions; no lifecycle contract is fabricated). The exclusion review is also not closed: the recorded exclusion is consistent with the owner namespace and the named callees, but hidden_dependency_proof is NOT PROVEN because 32 of 48 call sites are unnamed and no caller evidence exists. Documented acceptance for this child: exclusion review record + measured flow + explicit unknowns only.",
+  "documented_acceptance": "exclusion review record + measured flow + unknowns (partial verdict; stays pending)"
+ },
+ "evidence_provenance": [
+  {
+   "bytes": 60216,
+   "file": "out/recon/t026-flow-census/0200141a.json",
+   "note": "Flow census downloaded from main (raw.githubusercontent.com); SHA verified against the spec (49c9c919...) before use. Method, inspection window, flow counts, calls and assumptions copied verbatim.",
+   "sha256": "49c9c91982ea7ca72be287e29a665ba75ecdbe9a8d667a338225b6aefcebc283"
+  },
+  {
+   "bytes": 1108,
+   "file": "out/recon/t026-flow-census/0200141a.bin",
+   "note": "Inspection window bytes downloaded from main; SHA verified against inspection.sha256 (6eab8a61...) before disassembly. Independently disassembled with capstone 5.0.7.",
+   "sha256": "6eab8a619b1a6915fb769527a8a706e7a98224f6b74537f3b69112e4cbaafbb9"
+  },
+  {
+   "bytes": 2681,
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTATasksUtils.cs",
+   "note": "Owner .cs (same file as child 02001419, copied locally, SHA re-verified); class, struct, fields, methods and start function read with line numbers.",
+   "sha256": "9521e9ade2d62f308ad70ad10667faabac1ce7829914d8fe3e74eda6ffd931cf"
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "note": "Queue base copy (rev 2210): child state pending, dependencies T022/T023/T024/T025, attempts [], review null, scope.reason as recorded. Read-only; not modified.",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd"
+  },
+  {
+   "file": "batch-20-24/specs_batch-24.json",
+   "note": "Child spec: id, title, acceptance, evidence pointers (flow census SHA + owner .cs path), external_inputs_missing. The spec's flow-census SHA matched the downloaded file.",
+   "sha256": "7a2cc57d5e59db1e957a665e0345799a8904bd7d38ae33076c94ea69b50479db"
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so (range reads only)",
+   "note": "Range reads (HTTP 206) at file_offset = vaddr - 0x4000 for the 14 unnamed call targets (probe_<target>.bin, 64 bytes each). ELF header + program/section headers reused from the 02001410 run (so_header.bin, so_shdrs.bin, so_shstr.bin, copied). Byte-equality of the repo .so with the census .bin was verified at child 02001410's MoveNext offset.",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 (pinned in spec/BASE_NOTE; full-file SHA NOT re-verified in this run)"
+  },
+  {
+   "file": "batch-20-24/batch-24/02001422/census_02001422.json, batch-20/020000dc/census.json, batch-23/020013f6/census_020013f6.json",
+   "note": "Sibling workers' downloaded census files (other children). Checked in the 02001410 run only for whether any names the shared unnamed targets 0x1b886e8/0x1b8885c/0x1b88980/0x3f939e0: none does. No content copied from them."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (HEAD probe in the 02001410 run); not present; not depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (HEAD probe in the 02001410 run); not present; not depended on - its absence is the direct cause of U1/U2"
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path (HEAD probe in the 02001410 run); the file exists at il2cpp_in/libil2cpp.so instead (see divergences)"
+  }
+ ],
+ "divergences": [
+  {
+   "effect": "Range reads from il2cpp_in/libil2cpp.so were used read-only to characterise unnamed call targets and to prove the 0x4000 file_offset delta (program headers + byte-equality at child 02001410's MoveNext offset). No file was modified and no claim depends on the old path.",
+   "what": "Spec (and queue input_refs) list out/recon/il2cpp/libil2cpp.so as 404 on main, 'user PC/Drive only'. That path is indeed 404, but libil2cpp.so IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD probe 200 in the 02001410 run; SHA pinned b63661fa... in spec/BASE_NOTE, not re-verified by full download). The spec's '404 on main' is outdated for the file, correct only for the old path."
+  },
+  {
+   "effect": "None on the verdict; recorded so a reviewer is not surprised by the 277 vs 261 counts.",
+   "what": "Independent capstone disassembly yields 277 instructions vs the census reachable count 261. Difference is exactly the 16-instruction dead block 0x2235a90-0x2235acc (all 'b #0x2235ad0', no entry). Not a census error; the census reachable set correctly excludes it."
+  }
+ ],
+ "unknowns": [
+  {
+   "evidence": "Census flow.calls: 48 sites, 16 with metadata_targets, 32 without (14 distinct targets). metadata_methods.jsonl is 404 on main (HEAD probe in the 02001410 run).",
+   "id": "U1",
+   "unknown": "Identity (declaring type, name, token) of 32 call sites / 14 distinct targets. The callee set therefore cannot be proven free of game code.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce...) + global-metadata.dat (SHA 1ea14cf5...) naming every BL target, or an equivalent metadata/codegen index."
+  },
+  {
+   "evidence": "Range-read probes: 4 unnamed targets are real function prologues (0x1b88980, 0x1c4d150, 0x24d15ac, 0x24d3cec), 5 sites total. First instructions recorded in unnamed_target_probes; no name is pinned for any of them.",
+   "id": "U2",
+   "unknown": "Whether any of those 4 real functions is Assembly-CSharp game code (vs UnityEngine/mscorlib/runtime). Shape alone cannot rule game code out.",
+   "what_would_resolve_it": "Resolution of U1; with names, a namespace check per target."
+  },
+  {
+   "evidence": "Final BL in the window (0x2235b70) targets 0x1914dc0. Range read at file offset 0x1910dc0: 64 bytes (b32213e2..., identical first bytes to children 02001410/02001411/02001416/02001419) disassemble to 0 valid ARM64 instructions; .text+0x54. The repo .so is otherwise proven to be the census binary (MoveNext bytes byte-identical in the 02001410 run).",
+   "id": "U3",
+   "unknown": "What the epilogue's final call (0x1914dc0) does, and why its bytes are not ARM64 code in the verified .so. It may be a data address, a veneer, or a region whose purpose is not recoverable from the repo copy.",
+   "what_would_resolve_it": "A symbolled/metadata-backed identification of 0x1914dc0, or the original binary's section map for .text start; out of scope for this static verdict."
+  },
+  {
+   "evidence": "RTATasksUtils.cs (80 lines, SHA 9521e9ad...): SafeDelayAsync is public static Task (lines 73-74); no caller of SafeDelayAsync appears in this file, but the sibling children's censuses in this same batch name SafeDelayAsync as a callee of TryClickAsync (2 sites), TrySwipeAsync (2 sites) and SaveScreenCaptureAsync (2 sites). No StartCoroutine/StopCoroutine mention (grep 0). The machine is Task-based async, not an IEnumerator coroutine.",
+   "id": "U4",
+   "unknown": "What triggers this machine at the top: its direct QA callers are known (the three sibling machines), but the ultimate callers of those entries are not visible in the owner file. A public static entry point is callable from anywhere in principle.",
+   "what_would_resolve_it": "Call-site resolution for TryClickAsync/TrySwipeAsync/SaveScreenCaptureAsync across the repo (needs a whole-repo index; not available from the per-child evidence) plus runtime observation; out of scope for this static child."
+  },
+  {
+   "evidence": "Queue record (tasks_main.json rev 2210): dependencies T022, T023, T024, T025; attempts [], review null. Parent acceptance lists T024 and T025 as blockers.",
+   "id": "U5",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 - the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. In particular T024 (pending, not reconciled) and T025 (partial) may establish helper/scheduler semantics this review cannot assume. Note the dependency direction is reversed here: this machine is a dependency OF its siblings, so its own acceptance gates theirs.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "evidence": "Census: status bounded_flow_only, complete_body_proven false, exception_edges_recovered false; assumptions: 'All calls may return for this local graph; nonreturning/throwing callees are not classified', 'A next-metadata-start/capped range is an inspection bound, not body extent proof', 'State dispatch/yield/field semantics have not been recovered by this graph extraction.' Window ends at 0x2235b74 (next_metadata_start) with no RET on the final path in-window.",
+   "id": "U6",
+   "unknown": "All lifecycle semantics: entry states, yield points, completion/error/cancel paths, exception edges, and the body beyond the inspection window. The timing behaviour (deltaTime/timeScale reads) is observed as named calls, not as a certified sequence. No lifecycle contract is fabricated from this record.",
+   "what_would_resolve_it": "A complete-body proof (full MoveNext extent + sibling windows: ctor, SetStateMachine, builder completion) plus exception-edge recovery; depends on U1/U5."
+  },
+  {
+   "evidence": "Capstone: 16-instruction block 0x2235a90-0x2235acc, every instruction 'b #0x2235ad0'; no branch target lands inside it; no indirect branch (br) in the window; census reachable set excludes it; unknown_control is empty.",
+   "id": "U7",
+   "unknown": "Why the compiler emitted this dead branch block (16 identical-target branches) and whether it is a remnant of state dispatch, a switch table, or padding. It has no in-window entry, so it affects no measured flow, but its purpose is unproven.",
+   "what_would_resolve_it": "A full-body disassembly with the surrounding methods' layout, or compiler-output knowledge for this IL2CPP build; not needed for the verdict."
+  },
+  {
+   "evidence": "This record covers exactly one of 449 T026 children; the census/queue context mentions 458 events and 1147 closure candidates as a separate discovery round.",
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage - nothing in this record claims anything about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child verdicts for the remaining children plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run - this record is a partial exclusion-review verdict awaiting independent review; it does not close the child.",
+  "note": "Mechanical gate applied in this run: every cited address is a real instruction in the capstone disassembly or a census reachable address; every cited .cs line is a declaration (no [DebuggerHidden]/blank line cited as evidence except where explicitly noted as the SetStateMachine stub); RET counted separately from taken; census metadata copied verbatim from the downloaded JSON, never re-typed; no hex written by hand in the prose (addresses in notes.md are copied from tool output)."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict (partial); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-24-verdict-child-5-of-5"
+ },
+ "semantic_completion": false,
+ "transitions": null,
+ "scope": "EXCLUSION-REVIEW VERDICT ONLY (partial). This file reviews the recorded QA/automation exclusion for T026/STATE_MACHINE/0200141a against measured bytes (census + independent disassembly + owner .cs + read-only .so range probes). It does NOT certify the machine's lifecycle, states, transitions or effects, and it does NOT prove the exclusion hides no required dependency."
+}
