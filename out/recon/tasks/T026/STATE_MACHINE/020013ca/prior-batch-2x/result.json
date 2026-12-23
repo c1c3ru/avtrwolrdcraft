@@ -1,0 +1,1355 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013ca",
+ "title": "Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayUtils::<DragGameObjectTo>d__12",
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<DragGameObjectTo>d__12",
+  "owner": "PWC.QA.Autoplay.QAAutoPlayUtils",
+  "type_definition_index": 5064,
+  "type_token": "0x020013ca"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "EXCLUSION_REVIEW_partial_hidden_dependency_not_proven",
+ "scope": "EXCLUSION REVIEW ONLY. This file reviews the existing scope exclusion recorded for this child against measured bytes (flow census + independent disassembly) and the owner .cs, and records the explicit unknowns. It is NOT a lifecycle contract: no states, transitions, effects or behaviors beyond the measured MoveNext window are certified, and the child is NOT accepted as done.",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "Exclusion reviewed as recorded, but hidden_dependency_proof is NOT PROVEN — and for this child the gap is concrete, not only procedural: the measured MoveNext directly calls PWC game code (DragDropItemBase add/remove_TryOverrideGetPointerPositionForDragAction, LeanTween.value/setOnUpdate/setOnComplete) and 7 further call sites are unidentified, so the recorded QA/automation exclusion cannot be certified to hide no required dependency. The trigger question is additionally unclosed (no caller enumerable without metadata_methods.jsonl, 404 on main). The child therefore stays pending, documented, with explicit unknowns."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "checks": {
+   "a": "FAILS TO CLOSE — and in the strong direction: the machine DIRECTLY calls game code. Named callees include PWC.DragDropItemBase.remove/add_TryOverrideGetPointerPositionForDragAction (2 sites each, Assembly-CSharp, PWC namespace — the gameplay drag-drop component) and LeanTween.value / LTDescr.setOnUpdate / LTDescr.setOnComplete (Assembly-CSharp, the tweening library the game uses). In addition, 7 call sites have no metadata target at all and are unidentified (BL 0x25cc588, 0x25751c8, 0x25256dc x2, 0x25cbf8c, 0x28837a8, 0x2b2b114). The machine hooks/unhooks a drag-override delegate on a game component and drives a LeanTween animation on it: a reimplementation of this machine would need DragDropItemBase and LeanTween.",
+   "b": "NOT CLOSED — no caller of the start function DragGameObjectTo is visible anywhere in the owner file (the name occurs once, at its own definition, line 395); no StartCoroutine/StopCoroutine mention exists in the owner file (0 occurrences); coroutines.jsonl records no caller or scheduler for this machine (it does corroborate wait_calls [LeanTween.value] and callee_count 9, the nine Assembly-CSharp named callees). The start function is public static, so callers anywhere in the assembly are possible and cannot be enumerated without metadata_methods.jsonl (404 on main).",
+   "c": "SHARED WITH GAME SYSTEMS — the machine's fields are GameObject (+0x20), Vector2 destination (+0x28), float durationInTarget (+0x30) and a <>c__DisplayClass12_0 closure (+0x38) whose .cs shape (lines 37-63) holds a DragDropItemBase dragItem field (line 45), a Camera, a PointerEventData and an eventData. The machine operates on a game drag-drop item through the PWC drag-drop system, not merely through UnityEngine APIs.",
+   "d": "PARTIAL MATCH ONLY — owner namespace PWC.QA.Autoplay and the queue scope.reason text agree with the recorded exclusion, and the machine IS QA automation. But the recorded reason says nothing about the direct coupling to PWC game systems (DragDropItemBase, LeanTween) that the bytes show. The exclusion documents the QA provenance; it does not establish that no required dependency is hidden behind it — on these bytes, a game-system dependency is directly visible."
+  },
+  "evidence": "Measured MoveNext window (census + independent capstone disassembly, addresses/calls/taken edges all match census), owner .cs class/start-function shape, coroutines.jsonl line for this machine, and the queue record. What is NOT measured: transitive callee bodies, callers of the start function, and (for 020013ca/020013cb/020013cc) the downstream behavior of the directly-called PWC game systems.",
+  "note": "This is a review of the recorded exclusion only. It documents what the exclusion covers and where the proof stops; it does not certify that the exclusion is correct, and it does not fabricate a semantic lifecycle contract."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020013ca.json",
+  "sha256": "f24e774fe8ccd910ee3d8c60fef12a3024258ab428f240217091ca8d9fee8b2a",
+  "bytes": 2148,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<DragGameObjectTo>d__12",
+   "declaring_type_index": 5064,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28812,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28813,
+   "slot": 6,
+   "token": "0x0600708d",
+   "vaddr": "0x21fbc78"
+  },
+  "inspection": {
+   "start": "0x21fbc78",
+   "exclusive_stop": "0x21fc4dc",
+   "bytes": 2148,
+   "sha256": "ab1fe151b46fc44e71aedc9ea9e295dd82b6cfc1c5f9f284f3ca6a2aa081ad47",
+   "raw_path": "out/recon/t026-flow-census/020013ca.bin",
+   "next_metadata_start": "0x21fc4dc",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 537,
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "flow_census_crosscheck": {
+  "disassembly_in_this_run": {
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x21fbc78..0x21fc4dc (2148 bytes)",
+   "addresses_match_census": "537/537",
+   "calls_match_census": "85/85",
+   "taken_edges_match_census": "77/77",
+   "ret_count_separate": "1 RET (named separately, never counted as taken)",
+   "ret_site": "0x21fc07c"
+  },
+  "flow_narrative": [
+   "Entry class-init guards: 17x BL 0x1b886e8 at 0x21fbca8-0x21fbd68 (each guarded by the flag byte at [x20,#0x59e], tbnz at 0x21fbc9c).",
+   "State dispatch at 0x21fbd74: ldr w8,[x19,#0x10]; 0x21fbd78 cmp w8,#2; 0x21fbd7c b.eq 0x21fc010 (state==2); 0x21fbd80 cmp w8,#1; 0x21fbd84 b.eq 0x21fc020 (state==1); 0x21fbd88 cbnz w8,0x21fc060 (any other state incl. -1 -> return false).",
+   "State 0 (from 0x21fbd8c): closure <>c__DisplayClass12_0 allocation (BL 0x1b88970 + System.Object..ctor at 0x21fbda0/0x21fbdac); GameObject null/active checks via op_Equality (BL 0x3ccb8d8 at 0x21fbe20) and get_activeInHierarchy (BL 0x3ccae18 at 0x21fbe3c); get_transform/get_position (BL 0x3ccacdc/0x3cd4584 at 0x21fbe78/0x21fbe84); BL QAAutoPlayUtils.GetEventData 0x21fb0c4 at 0x21fbe94; DragDropItemBase delegate remove/add pair (BL 0x206b498 at 0x21fbf28, BL 0x206b3fc at 0x21fbf64, each with a TryOverrideGetPointerPositionDelegate..ctor at 0x21fbf14/0x21fbf50); BL SetPointerIndicatorPosition 0x21faa3c at 0x21fbff0 (s2=-1.0f, fmov at 0x21fbfe4); Current=null (str xzr,[x19,#0x18]! at 0x21fbff4) with write barrier; state=1 (stur w0,[x19,#-8] at 0x21fc008, w0=1 at 0x21fc004); return true (b 0x21fc064).",
+   "State 1 (0x21fc020): state=-1 (str w9,[x19,#0x10] at 0x21fc028, w9=-1); null check on the closure; op_Equality on the GameObject (BL 0x3ccb8d8 at 0x21fc058; tbz -> 0x21fc080 continuation); long body from 0x21fc080: GetEventData, Camera.get_main (BL 0x3ca4a80 at 0x21fc0d0), WorldToScreenPoint x2 (BL 0x3ca4854 at 0x21fc108/0x21fc134), drag-item position math with float compares and a .rodata float (adrp 0xb30000, ldr s0,[x9,#0x30] at 0x21fc370-0x21fc374), second DragDropItemBase delegate remove/add pair (BL 0x206b498 at 0x21fc290, BL 0x206b3fc at 0x21fc2cc), LeanTween.value (BL 0x1c79634 at 0x21fc3bc, s4 from .rodata 0xb30000+0x110 at 0x21fc39c-0x21fc3a0), LTDescr.setOnUpdate (BL 0x1d941cc at 0x21fc40c) and LTDescr.setOnComplete (BL 0x1d93e90 at 0x21fc458) with delegate builds via BL 0x28837a8 (0x21fc3f4) and System.Action..ctor (BL 0x32cd13c at 0x21fc444), Environment.get_StackTrace (BL 0x339e360 at 0x21fc460), BL 0x2b2b114 at 0x21fc498, BL QAAutoPlayUtils.WaitFor 0x21f9880 at 0x21fc4b0; result stored to Current (+0x18) with write barrier; state=2 (stur w8,[x19,#-8] at 0x21fc4c8, w8=2); return true (b 0x21fc064).",
+   "State 2 (0x21fc010): w0=0, state=-1, return false (b 0x21fc064).",
+   "Common epilogue 0x21fc064-0x21fc07c (register restore + single RET at 0x21fc07c). Null-failure helpers BL 0x1b88980 at 0x21fc4d4 and BL 0x1b88988 at 0x21fc4d8, the last two instructions of the window, reached via the many cbz sites; execution past 0x21fc4d8 is outside the window and unmeasured. No delegate invoke (no BLR) in this window; the delegates are built and handed to LeanTween/DragDropItemBase instead."
+  ],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "unknown_control": []
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "declaring_type": "<DragGameObjectTo>d__12",
+   "method_definition_index": 28812,
+   "token": "0x0600708d",
+   "rid": 28813,
+   "slot": 6,
+   "flags": 481,
+   "parameter_count": 0,
+   "vaddr": "0x21fbc78",
+   "file_offset": "0x21f7c78",
+   "file_offset_delta": "0x4000",
+   "file_offset_source": "Re-derived from this child's own census metadata_targets: every metadata target in this census agrees on delta 0x4000 (vaddr - file_offset); MoveNext file_offset = vaddr - 0x4000.",
+   "image": "Assembly-CSharp.dll"
+  },
+  "start": {
+   "name": "DragGameObjectTo(GameObject gameObject, Vector2 destination, float durationInTarget = 0)",
+   "attribute": "[IteratorStateMachine(typeof(<DragGameObjectTo>d__12))]",
+   "visibility": "public static, returns IEnumerator",
+   "cs_lines": "394-395",
+   "vaddr": null,
+   "note": "Start function identity from the owner .cs only; its body is empty in Cpp2IL and no factory/ctor/wrapper bytes were measured in this run. The start function alone does NOT certify the coroutine."
+  },
+  "unmeasured_in_this_run": [
+   "ctor",
+   "dispose",
+   "generic_current",
+   "current",
+   "reset"
+  ],
+  "unmeasured_note": "No inspection windows exist in this run for ctor/Dispose/Current/Reset; the .cs shows them with empty bodies only. No vaddr or file_offset is claimed for them."
+ },
+ "calls": [
+  {
+   "site": "0x21fbca8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbcb4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbcc0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbccc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbcd8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbce4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbcf0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbcfc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd08",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd14",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd20",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd2c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd38",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd44",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd50",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd5c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbd68",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbda0",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbdac",
+   "kind": "BL",
+   "target": "0x339a46c",
+   "file_offset": "0x339646c",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Object",
+    "name": ".ctor",
+    "token": "0x06000fb2",
+    "method_definition_index": 40438,
+    "parameter_count": 0,
+    "vaddr": "0x339a46c",
+    "file_offset": "0x339646c"
+   },
+   "note": "mscorlib; closure <>c__DisplayClass12_0 construction."
+  },
+  {
+   "site": "0x21fbdc0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbdd4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbe10",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbe20",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "note": "UnityEngine framework null check on the GameObject field."
+  },
+  {
+   "site": "0x21fbe3c",
+   "kind": "BL",
+   "target": "0x3ccae18",
+   "file_offset": "0x3cc6e18",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_activeInHierarchy",
+    "token": "0x0600073a",
+    "method_definition_index": 86930,
+    "parameter_count": 0,
+    "vaddr": "0x3ccae18",
+    "file_offset": "0x3cc6e18"
+   },
+   "note": "UnityEngine framework query on the GameObject field."
+  },
+  {
+   "site": "0x21fbe5c",
+   "kind": "BL",
+   "target": "0x25cc588",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbe78",
+   "kind": "BL",
+   "target": "0x3ccacdc",
+   "file_offset": "0x3cc6cdc",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_transform",
+    "token": "0x06000735",
+    "method_definition_index": 86925,
+    "parameter_count": 0,
+    "vaddr": "0x3ccacdc",
+    "file_offset": "0x3cc6cdc"
+   },
+   "note": "UnityEngine framework accessor on the GameObject field."
+  },
+  {
+   "site": "0x21fbe84",
+   "kind": "BL",
+   "target": "0x3cd4584",
+   "file_offset": "0x3cd0584",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Transform",
+    "name": "get_position",
+    "token": "0x06000875",
+    "method_definition_index": 87245,
+    "parameter_count": 0,
+    "vaddr": "0x3cd4584",
+    "file_offset": "0x3cd0584"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fbe94",
+   "kind": "BL",
+   "target": "0x21fb0c4",
+   "file_offset": "0x21f70c4",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "GetEventData",
+    "token": "0x06007064",
+    "method_definition_index": 28771,
+    "parameter_count": 1,
+    "vaddr": "0x21fb0c4",
+    "file_offset": "0x21f70c4"
+   },
+   "note": "QA autoplay helper. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbea8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbed8",
+   "kind": "BL",
+   "target": "0x25751c8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbef8",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbf14",
+   "kind": "BL",
+   "target": "0x206c5ec",
+   "file_offset": "0x20685ec",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "TryOverrideGetPointerPositionDelegate",
+    "name": ".ctor",
+    "token": "0x06005661",
+    "method_definition_index": 22112,
+    "parameter_count": 2,
+    "vaddr": "0x206c5ec",
+    "file_offset": "0x20685ec"
+   },
+   "note": "Delegate construction for the DragDropItemBase override (declaring type shown without namespace in the census; the delegate belongs to the PWC drag-drop system)."
+  },
+  {
+   "site": "0x21fbf28",
+   "kind": "BL",
+   "target": "0x206b498",
+   "file_offset": "0x2067498",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.DragDropItemBase",
+    "name": "remove_TryOverrideGetPointerPositionForDragAction",
+    "token": "0x06005636",
+    "method_definition_index": 22069,
+    "parameter_count": 1,
+    "vaddr": "0x206b498",
+    "file_offset": "0x2067498"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): unhooks the pointer-position override delegate from a DragDropItemBase — a gameplay drag-drop component. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbf3c",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbf50",
+   "kind": "BL",
+   "target": "0x206c5ec",
+   "file_offset": "0x20685ec",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "TryOverrideGetPointerPositionDelegate",
+    "name": ".ctor",
+    "token": "0x06005661",
+    "method_definition_index": 22112,
+    "parameter_count": 2,
+    "vaddr": "0x206c5ec",
+    "file_offset": "0x20685ec"
+   },
+   "note": "Delegate construction for the DragDropItemBase override (declaring type shown without namespace in the census; the delegate belongs to the PWC drag-drop system)."
+  },
+  {
+   "site": "0x21fbf64",
+   "kind": "BL",
+   "target": "0x206b3fc",
+   "file_offset": "0x20673fc",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.DragDropItemBase",
+    "name": "add_TryOverrideGetPointerPositionForDragAction",
+    "token": "0x06005635",
+    "method_definition_index": 22068,
+    "parameter_count": 1,
+    "vaddr": "0x206b3fc",
+    "file_offset": "0x20673fc"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): hooks the pointer-position override delegate onto a DragDropItemBase. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fbf8c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbfa4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fbfbc",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbfe0",
+   "kind": "BL",
+   "target": "0x25256dc",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fbff0",
+   "kind": "BL",
+   "target": "0x21faa3c",
+   "file_offset": "0x21f6a3c",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "SetPointerIndicatorPosition",
+    "token": "0x06007061",
+    "method_definition_index": 28768,
+    "parameter_count": 2,
+    "vaddr": "0x21faa3c",
+    "file_offset": "0x21f6a3c"
+   },
+   "note": "QA autoplay helper (public static void, .cs line 417). Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc000",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc4d4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Null-check failure helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc4d8",
+   "kind": "BL",
+   "target": "0x1b88988",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Failure helper reached after 0x1b88980 (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc048",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc058",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "note": "UnityEngine framework null check on the GameObject field."
+  },
+  {
+   "site": "0x21fc094",
+   "kind": "BL",
+   "target": "0x3ccacdc",
+   "file_offset": "0x3cc6cdc",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.GameObject",
+    "name": "get_transform",
+    "token": "0x06000735",
+    "method_definition_index": 86925,
+    "parameter_count": 0,
+    "vaddr": "0x3ccacdc",
+    "file_offset": "0x3cc6cdc"
+   },
+   "note": "UnityEngine framework accessor on the GameObject field."
+  },
+  {
+   "site": "0x21fc0a0",
+   "kind": "BL",
+   "target": "0x3cd4584",
+   "file_offset": "0x3cd0584",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Transform",
+    "name": "get_position",
+    "token": "0x06000875",
+    "method_definition_index": 87245,
+    "parameter_count": 0,
+    "vaddr": "0x3cd4584",
+    "file_offset": "0x3cd0584"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc0b0",
+   "kind": "BL",
+   "target": "0x21fb0c4",
+   "file_offset": "0x21f70c4",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "GetEventData",
+    "token": "0x06007064",
+    "method_definition_index": 28771,
+    "parameter_count": 1,
+    "vaddr": "0x21fb0c4",
+    "file_offset": "0x21f70c4"
+   },
+   "note": "QA autoplay helper. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc0c4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc0d0",
+   "kind": "BL",
+   "target": "0x3ca4a80",
+   "file_offset": "0x3ca0a80",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Camera",
+    "name": "get_main",
+    "token": "0x060001a7",
+    "method_definition_index": 85503,
+    "parameter_count": 0,
+    "vaddr": "0x3ca4a80",
+    "file_offset": "0x3ca0a80"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc0e4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc108",
+   "kind": "BL",
+   "target": "0x3ca4854",
+   "file_offset": "0x3ca0854",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Camera",
+    "name": "WorldToScreenPoint",
+    "token": "0x0600019f",
+    "method_definition_index": 85495,
+    "parameter_count": 1,
+    "vaddr": "0x3ca4854",
+    "file_offset": "0x3ca0854"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc134",
+   "kind": "BL",
+   "target": "0x3ca4854",
+   "file_offset": "0x3ca0854",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Camera",
+    "name": "WorldToScreenPoint",
+    "token": "0x0600019f",
+    "method_definition_index": 85495,
+    "parameter_count": 1,
+    "vaddr": "0x3ca4854",
+    "file_offset": "0x3ca0854"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc170",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc188",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc1a0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc1c4",
+   "kind": "BL",
+   "target": "0x25256dc",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc1e0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc1f0",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "note": "UnityEngine framework null check on the GameObject field."
+  },
+  {
+   "site": "0x21fc204",
+   "kind": "BL",
+   "target": "0x25cbf8c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc244",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc260",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc27c",
+   "kind": "BL",
+   "target": "0x206c5ec",
+   "file_offset": "0x20685ec",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "TryOverrideGetPointerPositionDelegate",
+    "name": ".ctor",
+    "token": "0x06005661",
+    "method_definition_index": 22112,
+    "parameter_count": 2,
+    "vaddr": "0x206c5ec",
+    "file_offset": "0x20685ec"
+   },
+   "note": "Delegate construction for the DragDropItemBase override (declaring type shown without namespace in the census; the delegate belongs to the PWC drag-drop system)."
+  },
+  {
+   "site": "0x21fc290",
+   "kind": "BL",
+   "target": "0x206b498",
+   "file_offset": "0x2067498",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.DragDropItemBase",
+    "name": "remove_TryOverrideGetPointerPositionForDragAction",
+    "token": "0x06005636",
+    "method_definition_index": 22069,
+    "parameter_count": 1,
+    "vaddr": "0x206b498",
+    "file_offset": "0x2067498"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): unhooks the pointer-position override delegate from a DragDropItemBase — a gameplay drag-drop component. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc2a4",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc2b8",
+   "kind": "BL",
+   "target": "0x206c5ec",
+   "file_offset": "0x20685ec",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "TryOverrideGetPointerPositionDelegate",
+    "name": ".ctor",
+    "token": "0x06005661",
+    "method_definition_index": 22112,
+    "parameter_count": 2,
+    "vaddr": "0x206c5ec",
+    "file_offset": "0x20685ec"
+   },
+   "note": "Delegate construction for the DragDropItemBase override (declaring type shown without namespace in the census; the delegate belongs to the PWC drag-drop system)."
+  },
+  {
+   "site": "0x21fc2cc",
+   "kind": "BL",
+   "target": "0x206b3fc",
+   "file_offset": "0x20673fc",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.DragDropItemBase",
+    "name": "add_TryOverrideGetPointerPositionForDragAction",
+    "token": "0x06005635",
+    "method_definition_index": 22068,
+    "parameter_count": 1,
+    "vaddr": "0x206b3fc",
+    "file_offset": "0x20673fc"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): hooks the pointer-position override delegate onto a DragDropItemBase. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc2e4",
+   "kind": "BL",
+   "target": "0x3cc84e4",
+   "file_offset": "0x3cc44e4",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Component",
+    "name": "get_gameObject",
+    "token": "0x060006e7",
+    "method_definition_index": 86847,
+    "parameter_count": 0,
+    "vaddr": "0x3cc84e4",
+    "file_offset": "0x3cc44e4"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc2f4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc310",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc320",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Inequality",
+    "token": "0x060007c7",
+    "method_definition_index": 87071,
+    "parameter_count": 2,
+    "vaddr": "0x3ccab90",
+    "file_offset": "0x3cc6b90"
+   },
+   "note": "UnityEngine framework inequality check."
+  },
+  {
+   "site": "0x21fc398",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc3bc",
+   "kind": "BL",
+   "target": "0x1c79634",
+   "file_offset": "0x1c75634",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "LeanTween",
+    "name": "value",
+    "token": "0x06000266",
+    "method_definition_index": 613,
+    "parameter_count": 4,
+    "vaddr": "0x1c79634",
+    "file_offset": "0x1c75634"
+   },
+   "note": "GAME-LIBRARY CODE (Assembly-CSharp, LeanTween): starts a tweened value animation. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc3d8",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc3f4",
+   "kind": "BL",
+   "target": "0x28837a8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc40c",
+   "kind": "BL",
+   "target": "0x1d941cc",
+   "file_offset": "0x1d901cc",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "LTDescr",
+    "name": "setOnUpdate",
+    "token": "0x06000463",
+    "method_definition_index": 1122,
+    "parameter_count": 2,
+    "vaddr": "0x1d941cc",
+    "file_offset": "0x1d901cc"
+   },
+   "note": "GAME-LIBRARY CODE (Assembly-CSharp, LeanTween): registers the per-frame update callback of the tween. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc428",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc444",
+   "kind": "BL",
+   "target": "0x32cd13c",
+   "file_offset": "0x32c913c",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Action",
+    "name": ".ctor",
+    "token": "0x06000379",
+    "method_definition_index": 37309,
+    "parameter_count": 2,
+    "vaddr": "0x32cd13c",
+    "file_offset": "0x32c913c"
+   },
+   "note": "mscorlib; delegate construction for the tween callbacks."
+  },
+  {
+   "site": "0x21fc458",
+   "kind": "BL",
+   "target": "0x1d93e90",
+   "file_offset": "0x1d8fe90",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "LTDescr",
+    "name": "setOnComplete",
+    "token": "0x06000454",
+    "method_definition_index": 1107,
+    "parameter_count": 1,
+    "vaddr": "0x1d93e90",
+    "file_offset": "0x1d8fe90"
+   },
+   "note": "GAME-LIBRARY CODE (Assembly-CSharp, LeanTween): registers the tween completion callback. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc460",
+   "kind": "BL",
+   "target": "0x339e360",
+   "file_offset": "0x339a360",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Environment",
+    "name": "get_StackTrace",
+    "token": "0x06000efc",
+    "method_definition_index": 40256,
+    "parameter_count": 0,
+    "vaddr": "0x339e360",
+    "file_offset": "0x339a360"
+   },
+   "note": "mscorlib; builds the stackTrace argument for the QAAutoPlayUtils.WaitFor call."
+  },
+  {
+   "site": "0x21fc47c",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc498",
+   "kind": "BL",
+   "target": "0x2b2b114",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc4b0",
+   "kind": "BL",
+   "target": "0x21f9880",
+   "file_offset": "0x21f5880",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "WaitFor",
+    "token": "0x0600705e",
+    "method_definition_index": 28765,
+    "parameter_count": 3,
+    "vaddr": "0x21f9880",
+    "file_offset": "0x21f5880"
+   },
+   "note": "QA autoplay factory: QAAutoPlayUtils.WaitFor(Func<Boolean>, string, float) per .cs line 426. Its own machine is <WaitFor>d__5 (020013cd, sibling in this batch's spec set, not measured in this run). Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc4c0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  }
+ ],
+ "inspection_windows": {
+  "move": {
+   "start": "0x21fbc78",
+   "exclusive_stop": "0x21fc4dc",
+   "bytes": 2148,
+   "sha256": "ab1fe151b46fc44e71aedc9ea9e295dd82b6cfc1c5f9f284f3ca6a2aa081ad47",
+   "raw_path": "out/recon/t026-flow-census/020013ca.bin",
+   "next_metadata_start": "0x21fc4dc",
+   "capped": false,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true
+  }
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayUtils.cs",
+  "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+  "bytes": 12318,
+  "class_declaration": "private sealed class <DragGameObjectTo>d__12 : IEnumerator<Object>, IEnumerator, IDisposable",
+  "class_lines": "150-188",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x10"
+   },
+   {
+    "name": "<>2__current",
+    "type": "object",
+    "offset": "0x18"
+   },
+   {
+    "name": "gameObject",
+    "type": "GameObject",
+    "offset": "0x20"
+   },
+   {
+    "name": "destination",
+    "type": "Vector2",
+    "offset": "0x28"
+   },
+   {
+    "name": "durationInTarget",
+    "type": "float",
+    "offset": "0x30"
+   },
+   {
+    "name": "<>8__1",
+    "type": "<>c__DisplayClass12_0",
+    "offset": "0x38"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 159,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.Current (get)"
+   },
+   {
+    "line": 165,
+    "name": "System.Collections.IEnumerator.Current (get)"
+   },
+   {
+    "line": 172,
+    "name": ".ctor(int <>1__state)"
+   },
+   {
+    "line": 174,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 177,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current()"
+   },
+   {
+    "line": 180,
+    "name": "System.Collections.IEnumerator.get_Current()"
+   },
+   {
+    "line": 183,
+    "name": "System.Collections.IEnumerator.Reset()"
+   },
+   {
+    "line": 186,
+    "name": "System.IDisposable.Dispose()"
+   }
+  ],
+  "start_function": {
+   "lines": "394-395",
+   "name": "DragGameObjectTo(GameObject gameObject, Vector2 destination, float durationInTarget = 0)",
+   "attribute": "[IteratorStateMachine(typeof(<DragGameObjectTo>d__12))]",
+   "visibility": "public static, returns IEnumerator"
+  },
+  "start_function_name_occurrences_in_owner_file": 1,
+  "start_coroutine_mentions_in_owner_file": 0,
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "The [DebuggerHidden] attribute on the ctor/getters/Dispose/Reset marks compiler-generated boilerplate; those lines are cited as declarations only, never as behavior."
+  ],
+  "what_it_does_not_show": "No MoveNext bytes, no state values, no yield order, no completion/error/cancel behavior, no Dispose/Current/Reset behavior, no factory/ctor bytes, no evidence that any code in the game ever runs this machine (no StartCoroutine call, no caller of the start function visible in this file)."
+ },
+ "divergences": [
+  {
+   "kind": "spec_stale_external_input",
+   "detail": "The spec records out/recon/il2cpp/libil2cpp.so as '404 on main (not versioned; user PC/Drive only)'. That path is indeed still 404 (verified by HEAD request in this run), BUT the file now exists in the repo at il2cpp_in/libil2cpp.so (200 on main; commit d59ef7f3, SHA b63661fa…, per BASE_NOTE.md). The spec's claim about the file's existence is therefore stale; only the old path is gone. libil2cpp.so was NOT downloaded and NOT used in this run (no jump table needed to be resolved for this child).",
+   "paths": {
+    "old_path": "out/recon/il2cpp/libil2cpp.so",
+    "current_path": "il2cpp_in/libil2cpp.so"
+   }
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "batch-22/020013ca/census.json",
+   "sha256": "f24e774fe8ccd910ee3d8c60fef12a3024258ab428f240217091ca8d9fee8b2a",
+   "bytes": 121604,
+   "note": "Flow census record downloaded from raw.githubusercontent.com main; SHA re-verified against the spec in this run."
+  },
+  {
+   "file": "batch-22/020013ca/census.bin",
+   "sha256": "ab1fe151b46fc44e71aedc9ea9e295dd82b6cfc1c5f9f284f3ca6a2aa081ad47",
+   "bytes": 2148,
+   "note": "MoveNext inspection bytes downloaded from raw.githubusercontent.com main; SHA re-verified against census inspection.sha256 in this run; independently disassembled with capstone 5.0.7."
+  },
+  {
+   "file": "batch-22/020013ca/QAAutoPlayUtils.cs",
+   "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+   "bytes": 12318,
+   "note": "Owner .cs downloaded from raw.githubusercontent.com main; class/start-function lines cited from this file."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "bytes": 4567858,
+   "note": "Queue copy at rev 2210 (main HEAD 5b583264): child record state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null, scope.reason as cited. Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-22.json",
+   "sha256": "363eb118c50c75203e3cf7a19903783d6d66bc4bc88db628a538215a202f75b9",
+   "note": "Child spec entry (id, title, acceptance, allowed_paths, evidence pointers incl. flow-census SHA, external_inputs_missing). Census SHA re-verified against the downloaded file in this run."
+  },
+  {
+   "file": "batch-22/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "bytes": 87603,
+   "note": "T032 coroutines list (437 lines), downloaded from raw.githubusercontent.com main; SHA matches the queue input_ref. The line for this machine is quoted in the notes; it records no caller or scheduler."
+  },
+  {
+   "file": "batch-20-24/BASE_NOTE.md",
+   "sha256": "b40c8fefa5bbda0da74166efb8ea8187f7f17ee4589d5e8d7eb6a63425b43e44",
+   "note": "Batch base note: main HEAD 5b583264, rev 2210, PR #204 still open/unmerged, libil2cpp.so now in-repo at il2cpp_in/libil2cpp.so."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path (verified by HEAD request in this run) — BUT the file exists in-repo at il2cpp_in/libil2cpp.so (200 on main, commit d59ef7f3). NOT downloaded, NOT used in this run; see divergences."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on — its absence is what blocks caller resolution (U3) and unidentified-call resolution (U4)"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET — and not claimable from the evidence in this run. The parent acceptance requires a full lifecycle contract; this record is an exclusion review of the measured MoveNext window only. The exclusion review itself is also incomplete: hidden_dependency_proof is NOT PROVEN (see scope_exclusion_reviewed). The documented acceptance for this child is EXCLUSION REVIEW ONLY: the census verbatim, the independent disassembly, the owner .cs shape, the four central checks with what closed and what did not, and the explicit unknowns. This record is NOT a lifecycle contract and does NOT certify the machine, its coroutine status, or the correctness of its exclusion.",
+  "documented_acceptance": "exclusion review only (measured window + owner shape + central checks + unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. Its body is empty in Cpp2IL, no factory/ctor/wrapper bytes were measured in this run, and no StartCoroutine call is present anywhere in the owner file, so no entry claim is made at all."
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census inspection window 0x21fbc78..0x21fc4dc (2148 bytes, next_metadata_start 0x21fc4dc, capped=false, complete_body_proven=false); census status bounded_flow_only, semantic_completion=false, can_accept_machine=false.",
+   "unknown": "Whether the inspection window is the complete MoveNext body. The window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+   "what_would_resolve_it": "A body-extent proof for MoveNext (MethodDef 28812, token 0x0600708d) — e.g. the next-method boundary confirmed against metadata_methods.jsonl + libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U2",
+   "evidence": "Named game-code callees in the window: PWC.DragDropItemBase.remove/add_TryOverrideGetPointerPositionForDragAction (BL 0x206b498/0x206b3fc, 2 sites each), LeanTween.value (BL 0x1c79634), LTDescr.setOnUpdate (BL 0x1d941cc), LTDescr.setOnComplete (BL 0x1d93e90); plus QA helpers GetEventData, SetPointerIndicatorPosition, WaitFor. None of their bodies was downloaded or disassembled in this run.",
+   "unknown": "Transitive reach of the game-code callees: what DragDropItemBase's add/remove and the LeanTween calls do downstream, whether they touch further game systems (input, UI, level state), and whether any of that is required by the reimplementation scope. The direct calls already prove game-system coupling; the transitive extent is unmeasured.",
+   "what_would_resolve_it": "Disassembly of the DragDropItemBase add/remove windows (0x206b3fc/0x206b498), LeanTween.value (0x1c79634), LTDescr.setOnUpdate/setOnComplete (0x1d941cc/0x1d93e90) and the QA helpers, until each chain terminates or reaches further game systems; then a scope decision on whether QA-driven drag/tween coupling is inside or outside the required reimplementation."
+  },
+  {
+   "id": "U3",
+   "evidence": "Start function DragGameObjectTo (lines 394-395, [IteratorStateMachine], public static) has an empty body in Cpp2IL; the name occurs once in the owner file (its own definition); no StartCoroutine/StopCoroutine mention in the owner file (0 occurrences); coroutines.jsonl records no caller/scheduler for this machine.",
+   "unknown": "Entry/factory/trigger: who calls DragGameObjectTo, whether the returned enumerator is ever driven as a Unity coroutine, on what timing, and what happens on stop/host destruction. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Call-site resolution for QAAutoPlayUtils.DragGameObjectTo (metadata_methods.jsonl, 404 on main) or a full call-graph search in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so), plus runtime observation of the QA autoplay driver."
+  },
+  {
+   "id": "U4",
+   "evidence": "Helper calls with no metadata target: BL 0x1b886e8 x19 (class-init guards), BL 0x1b88970 x8 (allocation), BL 0x1b88694 x9 (write barriers), BL 0x1b8885c x9 (after [x0,#0xe0] flag checks), BL 0x1b88980 at 0x21fc4d4 and BL 0x1b88988 at 0x21fc4d8 (null-failure helpers); plus direct BLs with no metadata target and no runtime-helper pattern: 0x25cc588 (0x21fbe5c), 0x25751c8 (0x21fbed8), 0x25256dc (0x21fbfe0, 0x21fc1c4), 0x25cbf8c (0x21fc204), 0x28837a8 (0x21fc3f4), 0x2b2b114 (0x21fc498).",
+   "unknown": "Exact internals of all of these: the runtime helpers' roles are assumed from pattern and prior batches, not proven here; the six non-helper addresses (0x25cc588, 0x25751c8, 0x25256dc, 0x25cbf8c, 0x28837a8, 0x2b2b114) are entirely unidentified — any of them could be further game code, since the census gives them no metadata target.",
+   "what_would_resolve_it": "Method resolution for the six unidentified addresses via metadata_methods.jsonl (404 on main) or a full symbol/table search in libil2cpp.so; disassembly of the runtime helpers in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U5",
+   "evidence": "Machine fields from .cs lines 152-157 (all offsets recovered: 0x10/0x18/0x20/0x28/0x30/0x38) and from the disassembly (state +0x10, Current +0x18, gameObject +0x20, destination +0x28, durationInTarget +0x30, closure +0x38). The closure <>c__DisplayClass12_0 (.cs lines 37-63) holds pointerPosition, camera, gameObject, destination, durationInTarget, eventData, dragItem (DragDropItemBase, line 45), didComplete and an Action. .rodata floats are loaded at 0xb30000+0x30 (0x21fc370-0x21fc374) and 0xb30000+0x110 (0x21fc39c-0x21fc3a0); their values were not read.",
+   "unknown": "The two .rodata float values (tween/distance parameters), the runtime contents of the closure (which DragDropItemBase, which camera), and the concrete targets of the delegates built for LeanTween (via BL 0x28837a8) and for the drag override.",
+   "what_would_resolve_it": "A read of .rodata at file offsets (0xb30000 + 0x30 / + 0x110, delta 0x4000) in libil2cpp.so; resolution of BL 0x28837a8 and 0x2b2b114; runtime observation for the closure contents."
+  },
+  {
+   "id": "U6",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; no T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is likewise incomplete: it documents the recorded exclusion, it does not prove it hides no required dependency.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish, plus a dependency check of the exclusion itself once caller (U3) and transitive-callee (U2) evidence exists."
+  },
+  {
+   "id": "U7",
+   "evidence": "This machine is a compiler-generated IEnumerator<Object> state machine (Cpp2IL); QAAutoPlayUtils.cs contains no StartCoroutine/StopCoroutine mention, and no caller of DragGameObjectTo is visible in the local inputs. The owner class sits in namespace PWC.QA.Autoplay (QA autoplay tooling), but that is a naming observation, not runtime evidence — and the measured body drives game drag-drop and tweening systems directly.",
+   "unknown": "QA/autoplay boundary — whether anything in the game runs this machine at all, on what timing, what happens on stop/host destruction, and whether the drag/tween side effects it performs are part of the required game behavior or purely test scaffolding.",
+   "what_would_resolve_it": "Call-site resolution for DragGameObjectTo plus runtime observation; and a scope decision on QA-driven game-system coupling (see U2)."
+  },
+  {
+   "id": "U8",
+   "evidence": "Parent acceptance (queue): 449 T026 children; this record covers exactly one machine.",
+   "unknown": "Global async/event/coroutine coverage — no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a verdict awaiting independent review; it does not close the child.",
+  "note": "The queue record for this child has attempts=[], review=null. This record is the worker output awaiting independent review."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-22-verdict-worker"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "can_accept_machine": false
+}

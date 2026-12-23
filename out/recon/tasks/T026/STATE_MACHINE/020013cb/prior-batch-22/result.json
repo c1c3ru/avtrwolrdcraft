@@ -1,0 +1,674 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013cb",
+ "title": "Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayUtils::<MoveCamera>d__3",
+ "identity": {
+  "kind": "enumerator_metadata_interface",
+  "machine": "<MoveCamera>d__3",
+  "owner": "PWC.QA.Autoplay.QAAutoPlayUtils",
+  "type_definition_index": 5065,
+  "type_token": "0x020013cb"
+ },
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ]
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "EXCLUSION_REVIEW_partial_hidden_dependency_not_proven",
+ "scope": "EXCLUSION REVIEW ONLY. This file reviews the existing scope exclusion recorded for this child against measured bytes (flow census + independent disassembly) and the owner .cs, and records the explicit unknowns. It is NOT a lifecycle contract: no states, transitions, effects or behaviors beyond the measured MoveNext window are certified, and the child is NOT accepted as done.",
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "Exclusion reviewed as recorded, but hidden_dependency_proof is NOT PROVEN — and for this child the gap is concrete: the measured MoveNext directly calls PWC game code (PWCUtils.GetCameraBounds, CameraMovementClampper.TweenToXPosition), invokes a delegate whose concrete target is unknown (BLR at 0x21fc71c), and has one unidentified direct call (BL 0x2b2b114), so the recorded QA/automation exclusion cannot be certified to hide no required dependency. The trigger question is additionally unclosed (no caller enumerable without metadata_methods.jsonl, 404 on main). The child therefore stays pending, documented, with explicit unknowns."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "checks": {
+   "a": "FAILS TO CLOSE — the machine DIRECTLY calls game code: PWC.PWCUtils.GetCameraBounds (BL 0x2081dbc) and PWC.CameraMovementClampper.TweenToXPosition (BL 0x206d4bc), both Assembly-CSharp, PWC namespace. It also invokes an unknown-concrete-target delegate (BLR x9 at 0x21fc71c, the onLoopAction field) and one unidentified direct call (BL 0x2b2b114). A reimplementation of this machine would need the game's camera-bounds and camera-clamp systems.",
+   "b": "NOT CLOSED — no caller of the start function MoveCamera is visible anywhere in the owner file (the name occurs once as the start-function definition at line 412; the <MoveCamera>b__0/b__1 names at lines 92-94 belong to the <>c__DisplayClass3_0 closure, not to callers); no StartCoroutine/StopCoroutine mention exists in the owner file (0 occurrences); coroutines.jsonl records no caller or scheduler for this machine (it does corroborate wait_calls [CameraMovementClampper.TweenToXPosition] and callee_count 3, the three Assembly-CSharp named callees). The start function is public static, so callers anywhere in the assembly are possible and cannot be enumerated without metadata_methods.jsonl (404 on main).",
+   "c": "SHARED WITH GAME SYSTEMS — the machine's fields are a float amount (+0x20) and an Action onLoopAction (+0x28), and its measured code reads camera bounds from PWC.PWCUtils and drives PWC.CameraMovementClampper. The machine is the QA-side driver of the game's camera system, not a self-contained QA-only routine.",
+   "d": "PARTIAL MATCH ONLY — owner namespace PWC.QA.Autoplay and the queue scope.reason text agree with the recorded exclusion, and the machine IS QA automation. But the recorded reason says nothing about the direct coupling to PWC game systems (PWCUtils.GetCameraBounds, CameraMovementClampper.TweenToXPosition) that the bytes show. The exclusion documents the QA provenance; it does not establish that no required dependency is hidden behind it."
+  },
+  "evidence": "Measured MoveNext window (census + independent capstone disassembly, addresses/calls/taken edges all match census), owner .cs class/start-function shape, coroutines.jsonl line for this machine, and the queue record. What is NOT measured: transitive callee bodies, callers of the start function, and (for 020013ca/020013cb/020013cc) the downstream behavior of the directly-called PWC game systems.",
+  "note": "This is a review of the recorded exclusion only. It documents what the exclusion covers and where the proof stops; it does not certify that the exclusion is correct, and it does not fabricate a semantic lifecycle contract."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020013cb.json",
+  "sha256": "3dd359d2a6cee63a5f61abfebb82927fe9c6651381b7aed9e5168bcf5e7872d4",
+  "bytes": 752,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<MoveCamera>d__3",
+   "declaring_type_index": 5065,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28818,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28819,
+   "slot": 6,
+   "token": "0x06007093",
+   "vaddr": "0x21fc528"
+  },
+  "inspection": {
+   "start": "0x21fc528",
+   "exclusive_stop": "0x21fc818",
+   "bytes": 752,
+   "sha256": "2978bffac34fba61663b515cf3e558f2bfc6bf5ead4bc96309d94f38b76326bc",
+   "raw_path": "out/recon/t026-flow-census/020013cb.bin",
+   "next_metadata_start": "0x21fc818",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 188,
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "flow_census_crosscheck": {
+  "disassembly_in_this_run": {
+   "tool": "capstone 5.0.7 (python, pip-installed system tool — not repo code)",
+   "window": "0x21fc528..0x21fc818 (752 bytes)",
+   "addresses_match_census": "188/188",
+   "calls_match_census": "26/26",
+   "taken_edges_match_census": "21/21",
+   "ret_count_separate": "1 RET (named separately, never counted as taken)",
+   "ret_site": "0x21fc810"
+  },
+  "flow_narrative": [
+   "Entry: sub sp,sp,#0x70 with register saves, then class-init guards (BL 0x1b886e8 at 0x21fc558-0x21fc594, guarded by the flag byte at [x20,#0x59f]).",
+   "State dispatch: 0x21fc5a0 ldr w8,[x19,#0x10]; 0x21fc5a4 cmp w8,#1; 0x21fc5a8 b.eq 0x21fc6e4 (state==1); 0x21fc5ac cbnz w8,0x21fc6dc (any other state incl. -1 -> return false).",
+   "State 0 (0x21fc5b0): state=-1; allocate a closure (BL 0x1b88970 + System.Object..ctor at 0x21fc5c4/0x21fc5d0); amount field +0x20 checked against 0.0f (ldr s0,[x19,#0x20]; fcmp s0,#0.0; b.eq 0x21fc6dc at 0x21fc5d4-0x21fc5dc — amount==0 returns false); load the camera-bounds target through the [x23] vtable path; BL Component.get_transform 0x3cc84a8 at 0x21fc61c + BL Transform.get_position 0x3cd4584 at 0x21fc628; Camera.get_main (BL 0x3ca4a80 at 0x21fc674); BL PWC.PWCUtils.GetCameraBounds 0x2081dbc at 0x21fc6a8 (bounds result on the stack at sp+8); float compares against the bounds (b.le 0x21fc6f4, b.le 0x21fc720); onLoopAction delegate invoke BLR x9 at 0x21fc71c (x9=[x8,#0x18] method pointer, x0=[x8,#0x40] target, x1=[x8,#0x28], loaded from the field at +0x28 at 0x21fc710-0x21fc718) on the in-range paths; build a System.Action delegate (BL 0x1b88970 at 0x21fc754 + System.Action..ctor at 0x21fc770) for the tween callback; BL PWC.CameraMovementClampper.TweenToXPosition 0x206d4bc at 0x21fc790 with s0 = computed X and s1 = float from .rodata (adrp 0xb30000, ldr s1,[x8,#0x110] at 0x21fc778-0x21fc77c); Environment.get_StackTrace (BL 0x339e360 at 0x21fc798); build the WaitFor arguments (BL 0x2b2b114 at 0x21fc7cc); BL QAAutoPlayUtils.WaitFor 0x21f9880 at 0x21fc7dc; result stored to Current (+0x18) with write barrier; state=1 (stur w0,[x19,#-8] at 0x21fc7f4); return true.",
+   "State 1 (0x21fc6e4): w0=0, state=-1, return false (b 0x21fc7f8).",
+   "Epilogue 0x21fc7f8-0x21fc810 RET. Null-failure helper BL 0x1b88980 at 0x21fc814, reached via the cbz sites at 0x21fc614, 0x21fc620, 0x21fc62c, 0x21fc664 and 0x21fc774."
+  ],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "unknown_control": []
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "declaring_type": "<MoveCamera>d__3",
+   "method_definition_index": 28818,
+   "token": "0x06007093",
+   "rid": 28819,
+   "slot": 6,
+   "flags": 481,
+   "parameter_count": 0,
+   "vaddr": "0x21fc528",
+   "file_offset": "0x21f8528",
+   "file_offset_delta": "0x4000",
+   "file_offset_source": "Re-derived from this child's own census metadata_targets: every metadata target in this census agrees on delta 0x4000 (vaddr - file_offset); MoveNext file_offset = vaddr - 0x4000.",
+   "image": "Assembly-CSharp.dll"
+  },
+  "start": {
+   "name": "MoveCamera(float amount, Action onLoopAction = null)",
+   "attribute": "[IteratorStateMachine(typeof(<MoveCamera>d__3))]",
+   "visibility": "public static, returns IEnumerator",
+   "cs_lines": "411-412",
+   "vaddr": null,
+   "note": "Start function identity from the owner .cs only; its body is empty in Cpp2IL and no factory/ctor/wrapper bytes were measured in this run. The start function alone does NOT certify the coroutine."
+  },
+  "unmeasured_in_this_run": [
+   "ctor",
+   "dispose",
+   "generic_current",
+   "current",
+   "reset"
+  ],
+  "unmeasured_note": "No inspection windows exist in this run for ctor/Dispose/Current/Reset; the .cs shows them with empty bodies only. No vaddr or file_offset is claimed for them."
+ },
+ "calls": [
+  {
+   "site": "0x21fc558",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc564",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc570",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc57c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc588",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc594",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc5c4",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc5d0",
+   "kind": "BL",
+   "target": "0x339a46c",
+   "file_offset": "0x339646c",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Object",
+    "name": ".ctor",
+    "token": "0x06000fb2",
+    "method_definition_index": 40438,
+    "parameter_count": 0,
+    "vaddr": "0x339a46c",
+    "file_offset": "0x339646c"
+   },
+   "note": "mscorlib; closure construction."
+  },
+  {
+   "site": "0x21fc5f4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc61c",
+   "kind": "BL",
+   "target": "0x3cc84a8",
+   "file_offset": "0x3cc44a8",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Component",
+    "name": "get_transform",
+    "token": "0x060006e6",
+    "method_definition_index": 86846,
+    "parameter_count": 0,
+    "vaddr": "0x3cc84a8",
+    "file_offset": "0x3cc44a8"
+   },
+   "note": "UnityEngine framework accessor (on the object reached through the [x23] vtable path)."
+  },
+  {
+   "site": "0x21fc628",
+   "kind": "BL",
+   "target": "0x3cd4584",
+   "file_offset": "0x3cd0584",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Transform",
+    "name": "get_position",
+    "token": "0x06000875",
+    "method_definition_index": 87245,
+    "parameter_count": 0,
+    "vaddr": "0x3cd4584",
+    "file_offset": "0x3cd0584"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc64c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc674",
+   "kind": "BL",
+   "target": "0x3ca4a80",
+   "file_offset": "0x3ca0a80",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Camera",
+    "name": "get_main",
+    "token": "0x060001a7",
+    "method_definition_index": 85503,
+    "parameter_count": 0,
+    "vaddr": "0x3ca4a80",
+    "file_offset": "0x3ca0a80"
+   },
+   "note": "UnityEngine framework accessor."
+  },
+  {
+   "site": "0x21fc694",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Unidentified runtime helper called after a [x0,#0xe0] flag check on a loaded object; no metadata target in census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc6a8",
+   "kind": "BL",
+   "target": "0x2081dbc",
+   "file_offset": "0x207ddbc",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.PWCUtils",
+    "name": "GetCameraBounds",
+    "token": "0x0600582e",
+    "method_definition_index": 22573,
+    "parameter_count": 1,
+    "vaddr": "0x2081dbc",
+    "file_offset": "0x207ddbc"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): computes the camera bounds the machine clamps against. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc730",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Lazy class-init guard helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc754",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc770",
+   "kind": "BL",
+   "target": "0x32cd13c",
+   "file_offset": "0x32c913c",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Action",
+    "name": ".ctor",
+    "token": "0x06000379",
+    "method_definition_index": 37309,
+    "parameter_count": 2,
+    "vaddr": "0x32cd13c",
+    "file_offset": "0x32c913c"
+   },
+   "note": "mscorlib; delegate construction for the tween callback."
+  },
+  {
+   "site": "0x21fc790",
+   "kind": "BL",
+   "target": "0x206d4bc",
+   "file_offset": "0x20694bc",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.CameraMovementClampper",
+    "name": "TweenToXPosition",
+    "token": "0x0600567e",
+    "method_definition_index": 22141,
+    "parameter_count": 3,
+    "vaddr": "0x206d4bc",
+    "file_offset": "0x20694bc"
+   },
+   "note": "GAME CODE (Assembly-CSharp, PWC namespace): tweens the camera to an X position — the game's camera-movement system. Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc798",
+   "kind": "BL",
+   "target": "0x339e360",
+   "file_offset": "0x339a360",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Environment",
+    "name": "get_StackTrace",
+    "token": "0x06000efc",
+    "method_definition_index": 40256,
+    "parameter_count": 0,
+    "vaddr": "0x339e360",
+    "file_offset": "0x339a360"
+   },
+   "note": "mscorlib; builds the stackTrace argument for the QAAutoPlayUtils.WaitFor call."
+  },
+  {
+   "site": "0x21fc7b0",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Allocation helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc7cc",
+   "kind": "BL",
+   "target": "0x2b2b114",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  },
+  {
+   "site": "0x21fc7dc",
+   "kind": "BL",
+   "target": "0x21f9880",
+   "file_offset": "0x21f5880",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.Autoplay.QAAutoPlayUtils",
+    "name": "WaitFor",
+    "token": "0x0600705e",
+    "method_definition_index": 28765,
+    "parameter_count": 3,
+    "vaddr": "0x21f9880",
+    "file_offset": "0x21f5880"
+   },
+   "note": "QA autoplay factory: QAAutoPlayUtils.WaitFor(Func<Boolean>, string, float) per .cs line 426. Its own machine is <WaitFor>d__5 (020013cd, sibling in this batch's spec set, not measured in this run). Body NOT disassembled here (U2)."
+  },
+  {
+   "site": "0x21fc7ec",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Write barrier after a reference store (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc814",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Null-check failure helper (runtime); no metadata target in census; exact internals unknown (U4)."
+  },
+  {
+   "site": "0x21fc71c",
+   "kind": "BLR",
+   "target": null,
+   "file_offset": null,
+   "metadata_target": null,
+   "note": "Direct call to an address with no metadata target in the census; identity unknown (U4)."
+  }
+ ],
+ "inspection_windows": {
+  "move": {
+   "start": "0x21fc528",
+   "exclusive_stop": "0x21fc818",
+   "bytes": 752,
+   "sha256": "2978bffac34fba61663b515cf3e558f2bfc6bf5ead4bc96309d94f38b76326bc",
+   "raw_path": "out/recon/t026-flow-census/020013cb.bin",
+   "next_metadata_start": "0x21fc818",
+   "capped": false,
+   "complete_body_proven": false,
+   "disassembled_in_this_run": true
+  }
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayUtils.cs",
+  "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+  "bytes": 12318,
+  "class_declaration": "private sealed class <MoveCamera>d__3 : IEnumerator<Object>, IEnumerator, IDisposable",
+  "class_lines": "191-227",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x10"
+   },
+   {
+    "name": "<>2__current",
+    "type": "object",
+    "offset": "0x18"
+   },
+   {
+    "name": "amount",
+    "type": "float",
+    "offset": "0x20"
+   },
+   {
+    "name": "onLoopAction",
+    "type": "Action",
+    "offset": "0x28"
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 198,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.Current (get)"
+   },
+   {
+    "line": 204,
+    "name": "System.Collections.IEnumerator.Current (get)"
+   },
+   {
+    "line": 211,
+    "name": ".ctor(int <>1__state)"
+   },
+   {
+    "line": 213,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 216,
+    "name": "System.Collections.Generic.IEnumerator<System.Object>.get_Current()"
+   },
+   {
+    "line": 219,
+    "name": "System.Collections.IEnumerator.get_Current()"
+   },
+   {
+    "line": 222,
+    "name": "System.Collections.IEnumerator.Reset()"
+   },
+   {
+    "line": 225,
+    "name": "System.IDisposable.Dispose()"
+   }
+  ],
+  "start_function": {
+   "lines": "411-412",
+   "name": "MoveCamera(float amount, Action onLoopAction = null)",
+   "attribute": "[IteratorStateMachine(typeof(<MoveCamera>d__3))]",
+   "visibility": "public static, returns IEnumerator"
+  },
+  "start_function_name_occurrences_in_owner_file": 1,
+  "start_coroutine_mentions_in_owner_file": 0,
+  "cpp2il_display_caveats": [
+   "Every method body in this file is empty ('{ }'). Cpp2IL gives interface shape only; it proves no behavior, no state values and no yield order.",
+   "The [DebuggerHidden] attribute on the ctor/getters/Dispose/Reset marks compiler-generated boilerplate; those lines are cited as declarations only, never as behavior."
+  ],
+  "what_it_does_not_show": "No MoveNext bytes, no state values, no yield order, no completion/error/cancel behavior, no Dispose/Current/Reset behavior, no factory/ctor bytes, no evidence that any code in the game ever runs this machine (no StartCoroutine call, no caller of the start function visible in this file)."
+ },
+ "divergences": [
+  {
+   "kind": "spec_stale_external_input",
+   "detail": "The spec records out/recon/il2cpp/libil2cpp.so as '404 on main (not versioned; user PC/Drive only)'. That path is indeed still 404 (verified by HEAD request in this run), BUT the file now exists in the repo at il2cpp_in/libil2cpp.so (200 on main; commit d59ef7f3, SHA b63661fa…, per BASE_NOTE.md). The spec's claim about the file's existence is therefore stale; only the old path is gone. libil2cpp.so was NOT downloaded and NOT used in this run (no jump table needed to be resolved for this child).",
+   "paths": {
+    "old_path": "out/recon/il2cpp/libil2cpp.so",
+    "current_path": "il2cpp_in/libil2cpp.so"
+   }
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "batch-22/020013cb/census.json",
+   "sha256": "3dd359d2a6cee63a5f61abfebb82927fe9c6651381b7aed9e5168bcf5e7872d4",
+   "bytes": 41074,
+   "note": "Flow census record downloaded from raw.githubusercontent.com main; SHA re-verified against the spec in this run."
+  },
+  {
+   "file": "batch-22/020013cb/census.bin",
+   "sha256": "2978bffac34fba61663b515cf3e558f2bfc6bf5ead4bc96309d94f38b76326bc",
+   "bytes": 752,
+   "note": "MoveNext inspection bytes downloaded from raw.githubusercontent.com main; SHA re-verified against census inspection.sha256 in this run; independently disassembled with capstone 5.0.7."
+  },
+  {
+   "file": "batch-22/020013cb/QAAutoPlayUtils.cs",
+   "sha256": "4736b274fb8fde52be6a133584f3e086fbcc370cc884236cd4fad9d967410e71",
+   "bytes": 12318,
+   "note": "Owner .cs downloaded from raw.githubusercontent.com main; class/start-function lines cited from this file."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "bytes": 4567858,
+   "note": "Queue copy at rev 2210 (main HEAD 5b583264): child record state pending, dependencies T022/T023/T024/T025, 0 attempts, lease=null, review=null, scope.reason as cited. Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-22.json",
+   "sha256": "363eb118c50c75203e3cf7a19903783d6d66bc4bc88db628a538215a202f75b9",
+   "note": "Child spec entry (id, title, acceptance, allowed_paths, evidence pointers incl. flow-census SHA, external_inputs_missing). Census SHA re-verified against the downloaded file in this run."
+  },
+  {
+   "file": "batch-22/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "bytes": 87603,
+   "note": "T032 coroutines list (437 lines), downloaded from raw.githubusercontent.com main; SHA matches the queue input_ref. The line for this machine is quoted in the notes; it records no caller or scheduler."
+  },
+  {
+   "file": "batch-20-24/BASE_NOTE.md",
+   "sha256": "b40c8fefa5bbda0da74166efb8ea8187f7f17ee4589d5e8d7eb6a63425b43e44",
+   "note": "Batch base note: main HEAD 5b583264, rev 2210, PR #204 still open/unmerged, libil2cpp.so now in-repo at il2cpp_in/libil2cpp.so."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path (verified by HEAD request in this run) — BUT the file exists in-repo at il2cpp_in/libil2cpp.so (200 on main, commit d59ef7f3). NOT downloaded, NOT used in this run; see divergences."
+  },
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (verified by HEAD request in this run); user PC/Drive only; NOT present locally; NOT depended on — its absence is what blocks caller resolution (U3) and unidentified-call resolution (U4)"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded; NOT depended on"
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET — and not claimable from the evidence in this run. The parent acceptance requires a full lifecycle contract; this record is an exclusion review of the measured MoveNext window only. The exclusion review itself is also incomplete: hidden_dependency_proof is NOT PROVEN (see scope_exclusion_reviewed). The documented acceptance for this child is EXCLUSION REVIEW ONLY: the census verbatim, the independent disassembly, the owner .cs shape, the four central checks with what closed and what did not, and the explicit unknowns. This record is NOT a lifecycle contract and does NOT certify the machine, its coroutine status, or the correctness of its exclusion.",
+  "documented_acceptance": "exclusion review only (measured window + owner shape + central checks + unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. Its body is empty in Cpp2IL, no factory/ctor/wrapper bytes were measured in this run, and no StartCoroutine call is present anywhere in the owner file, so no entry claim is made at all."
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census inspection window 0x21fc528..0x21fc818 (752 bytes, next_metadata_start 0x21fc818, capped=false, complete_body_proven=false); census status bounded_flow_only, semantic_completion=false, can_accept_machine=false.",
+   "unknown": "Whether the inspection window is the complete MoveNext body. The window ends at the next metadata start, which is an inspection bound, not body-extent proof.",
+   "what_would_resolve_it": "A body-extent proof for MoveNext (MethodDef 28818, token 0x06007093) — e.g. the next-method boundary confirmed against metadata_methods.jsonl + libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U2",
+   "evidence": "Named game-code callees in the window: PWC.PWCUtils.GetCameraBounds (BL 0x2081dbc) and PWC.CameraMovementClampper.TweenToXPosition (BL 0x206d4bc); plus QA helper QAAutoPlayUtils.WaitFor. None of their bodies was downloaded or disassembled in this run.",
+   "unknown": "Transitive reach of the game-code callees: what GetCameraBounds reads (level/camera state?) and what TweenToXPosition drives downstream, and whether any of that is required by the reimplementation scope. The direct calls already prove game-system coupling; the transitive extent is unmeasured.",
+   "what_would_resolve_it": "Disassembly of GetCameraBounds (0x2081dbc) and TweenToXPosition (0x206d4bc) and the QA WaitFor chain, until each terminates or reaches further game systems; then a scope decision on whether QA-driven camera coupling is inside or outside the required reimplementation."
+  },
+  {
+   "id": "U3",
+   "evidence": "Start function MoveCamera (lines 411-412, [IteratorStateMachine], public static) has an empty body in Cpp2IL; the name occurs once as a start-function definition in the owner file; no StartCoroutine/StopCoroutine mention in the owner file (0 occurrences); coroutines.jsonl records no caller/scheduler for this machine.",
+   "unknown": "Entry/factory/trigger: who calls MoveCamera, whether the returned enumerator is ever driven as a Unity coroutine, on what timing, and what happens on stop/host destruction. The start function alone does not certify the coroutine.",
+   "what_would_resolve_it": "Call-site resolution for QAAutoPlayUtils.MoveCamera (metadata_methods.jsonl, 404 on main) or a full call-graph search in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so), plus runtime observation of the QA autoplay driver."
+  },
+  {
+   "id": "U4",
+   "evidence": "Helper calls with no metadata target: BL 0x1b886e8 x9 (class-init guards), BL 0x1b88970 x3 (allocation), BL 0x1b8885c at 0x21fc694 (after a [x8,#0xe0] flag check), BL 0x1b88694 at 0x21fc7ec (write barrier), BL 0x1b88980 at 0x21fc814 (null-failure helper); plus one direct BL with no metadata target and no runtime-helper pattern: 0x2b2b114 at 0x21fc7cc (builds the WaitFor arguments).",
+   "unknown": "Exact internals of the runtime helpers (roles assumed from pattern and prior batches, not proven here) and the identity of BL 0x2b2b114 — it could be further game or framework code, since the census gives it no metadata target.",
+   "what_would_resolve_it": "Method resolution for 0x2b2b114 via metadata_methods.jsonl (404 on main) or a full symbol/table search in libil2cpp.so; disassembly of the runtime helpers in libil2cpp.so (now in-repo at il2cpp_in/libil2cpp.so)."
+  },
+  {
+   "id": "U5",
+   "evidence": "Machine fields from .cs lines 193-196 (all offsets recovered: 0x10/0x18/0x20/0x28) and from the disassembly (state +0x10, Current +0x18, amount +0x20, onLoopAction +0x28). The BLR delegate invoke at 0x21fc71c loads its method pointer/target/argument from the onLoopAction delegate object ([x8,#0x18]/[x8,#0x40]/[x8,#0x28]); the concrete target is not identifiable from this window. The float passed as the second TweenToXPosition argument is loaded from .rodata (adrp 0xb30000, ldr s1,[x8,#0x110] at 0x21fc778-0x21fc77c); its value was not read. The <>c__DisplayClass3_0 closure (.cs lines 86-96) holds didComplete and the <MoveCamera>b__0/b__1 lambdas.",
+   "unknown": "The concrete target of the onLoopAction delegate invoked at 0x21fc71c; the .rodata float value at 0xb30000+0x110; which lambda the System.Action built at 0x21fc754-0x21fc770 wraps (the <>c__DisplayClass3_0 b__0/b__1 pair is a candidate from the .cs shape, not proven by bytes here).",
+   "what_would_resolve_it": "Resolution of BL 0x2b2b114 and of the delegate construction at 0x21fc754-0x21fc770; a read of .rodata at file offset (0xb30000 + 0x110, delta 0x4000) in libil2cpp.so; runtime observation for the onLoopAction target."
+  },
+  {
+   "id": "U6",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; no T022-T025 record was examined in this run. Parent acceptance lists T024 and T025 as blockers.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion. The exclusion review is likewise incomplete: it documents the recorded exclusion, it does not prove it hides no required dependency.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish, plus a dependency check of the exclusion itself once caller (U3) and transitive-callee (U2) evidence exists."
+  },
+  {
+   "id": "U7",
+   "evidence": "This machine is a compiler-generated IEnumerator<Object> state machine (Cpp2IL); QAAutoPlayUtils.cs contains no StartCoroutine/StopCoroutine mention, and no caller of MoveCamera is visible in the local inputs. The owner class sits in namespace PWC.QA.Autoplay (QA autoplay tooling), but that is a naming observation, not runtime evidence — and the measured body drives the game's camera system directly.",
+   "unknown": "QA/autoplay boundary — whether anything in the game runs this machine at all, on what timing, what happens on stop/host destruction, and whether the camera movement it performs is part of the required game behavior or purely test scaffolding.",
+   "what_would_resolve_it": "Call-site resolution for MoveCamera plus runtime observation; and a scope decision on QA-driven game-system coupling (see U2)."
+  },
+  {
+   "id": "U8",
+   "evidence": "Parent acceptance (queue): 449 T026 children; this record covers exactly one machine.",
+   "unknown": "Global async/event/coroutine coverage — no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child contracts for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a verdict awaiting independent review; it does not close the child.",
+  "note": "The queue record for this child has attempts=[], review=null. This record is the worker output awaiting independent review."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-22-verdict-worker"
+ },
+ "queue_modified": false,
+ "semantic_completion": false,
+ "can_accept_machine": false
+}
