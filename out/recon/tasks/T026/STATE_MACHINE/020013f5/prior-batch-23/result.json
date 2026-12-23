@@ -1,0 +1,1042 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013f5",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<PerformTests_Internal>d__13",
+  "owner": "PWC.QA.RTA.RTAManager",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTAManager::<PerformTests_Internal>d__13",
+  "type_definition_index": 5107,
+  "type_token": "0x020013f5"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "classification": "PARTIAL_exclusion_reviewed_not_proven",
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "pr_204_batch3": "open, not merged"
+ },
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "Exclusion reviewed against bytes + owner .cs + coroutines inventory, but the hidden-dependency proof does not close: the full callee set cannot be enumerated (24 of 48 distinct BL targets, 144 of 185 calls, have no metadata_targets in the census and metadata_methods.jsonl is 404 on main), and resolved callees already reach game code (no game-code callee resolved, but 24 distinct targets unresolved). The child stays pending, documented; no lifecycle contract was fabricated."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason, tasks_main.json rev 2210; inventory scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "Owner is PWC.QA.RTA (QA test automation); the machine is an async Task state machine driven from QA-only code; the recorded exclusion matches what bytes + .cs show. That documents the exclusion, it does not prove it hides nothing: the callee inventory is incomplete (see U1), game-code reach is confirmed in the resolved subset (see central check (a)), and the machine holds references to game types (see (c))."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020013f5.json",
+  "sha256": "37c6ee769afca35c1f94bfb470b718c836ece1bc16332719a405856750194988",
+  "bytes": 215265,
+  "status": "bounded_flow_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<PerformTests_Internal>d__13",
+   "declaring_type_index": 5107,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28993,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28994,
+   "slot": 4,
+   "token": "0x06007142",
+   "vaddr": "0x22229b8"
+  },
+  "inspection": {
+   "start": "0x22229b8",
+   "exclusive_stop": "0x2223af8",
+   "bytes": 4416,
+   "sha256": "36b0c2712abfe94e33d68c7a86a79c906c8c12004834b8a2636d290a6e8467b8",
+   "raw_path": "out/recon/t026-flow-census/020013f5.bin",
+   "next_metadata_start": "0x2223af8",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "reachable_instructions": 973,
+  "instruction_edges": 1069,
+  "unknown_control": [],
+  "complete_body_proven": false,
+  "exception_edges_recovered": false,
+  "assumptions": [
+   "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+   "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+   "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+  ]
+ },
+ "disassembly": {
+  "tool": "capstone 5.0.7 (independent), ARM64 little-endian, linear sweep of the verified .bin",
+  "bin_file": "out/recon/t026-flow-census/020013f5.bin",
+  "bin_sha256": "36b0c2712abfe94e33d68c7a86a79c906c8c12004834b8a2636d290a6e8467b8",
+  "bin_bytes": 4416,
+  "bin_matches_libil2cpp_so_at_vaddr_minus_0x4000": true,
+  "linear_instructions": 1104,
+  "reachable_instructions": 973,
+  "reachable_not_in_linear_disassembly": 0,
+  "linear_only_decodes": 131,
+  "linear_only_decodes_note": "Linear-only decodes are embedded data words (jump-table / constant regions), NOT instructions: they are absent from the census reachable set and from census instruction_edges. No address from those regions is cited as an instruction anywhere in this record.",
+  "entry_instructions": [
+   "sub sp, sp, #0x110",
+   "stp x29, x30, [sp, #0xb0]",
+   "stp x28, x27, [sp, #0xc0]",
+   "stp x26, x25, [sp, #0xd0]",
+   "stp x24, x23, [sp, #0xe0]"
+  ],
+  "bl_reachable": 185,
+  "blr_reachable": 0,
+  "ret_reachable": 1,
+  "ret_address": "0x222375c",
+  "taken_branch_edges_reachable_only": {
+   "counts": {
+    "b.cond": 11,
+    "b": 20,
+    "tbz": 16,
+    "tbnz": 4,
+    "cbz": 31,
+    "cbnz": 34
+   },
+   "total": 116,
+   "note": "Strict taken count: conditional/unconditional branch target edges at reachable addresses only. RET is counted separately, never as taken."
+  },
+  "census_calls_equal_capstone_reachable_calls": true,
+  "census_calls_note": "Every census call site is a real BL at a reachable address (verified against capstone). For 020013f0/020013f5 the raw linear sweep finds extra BL-like decodes (8 and 9); all sit at unreachable addresses in data regions and are absent from census calls and edges, so the census counts govern.",
+  "async_completion_pattern": {
+   "pattern": "mov w8, #-2 then str w8, [x19] (state-machine <>1__state = -2) with awaiter-field clearing",
+   "reachable_sites": [
+    "0x2223a44"
+   ],
+   "note": "Shape observation only (async completion epilogue); no state/yield semantics are claimed."
+  }
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "vaddr": "0x22229b8",
+   "file_offset": "0x221e9b8",
+   "file_offset_derivation": "vaddr minus 0x4000. Delta validated three ways: (1) every resolved file_offset in this child's own census metadata_targets (see calls[]); (2) ELF section headers of in-repo libil2cpp.so (.text/.il2cpp/.plt all vaddr-offset 0x4000); (3) full byte identity between this .bin and libil2cpp.so at file offset vaddr-0x4000. The census carries no metadata_targets for MoveNext itself, so this is a derived file_offset, flagged as such.",
+   "token": "0x06007142",
+   "method_definition_index": 28993,
+   "rid": 28994,
+   "slot": 4,
+   "flags": 481,
+   "body_status": "UNKNOWN_not_recovered_by_inventory"
+  },
+  "calls": [
+   {
+    "target": "0x1b886e8",
+    "file_offset": "0x1b846e8",
+    "count": 39,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b8885c",
+    "file_offset": "0x1b8485c",
+    "count": 22,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b88980",
+    "file_offset": "0x1b84980",
+    "count": 15,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b88694",
+    "file_offset": "0x1b84694",
+    "count": 11,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b88864",
+    "file_offset": "0x1b84864",
+    "count": 9,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x3ca5b88",
+    "file_offset": "0x3ca1b88",
+    "count": 9,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "LogError",
+     "token": "0x060001cf",
+     "method_definition_index": 85543,
+     "parameter_count": 1,
+     "vaddr": "0x3ca5b88",
+     "file_offset": "0x3ca1b88"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x1b88978",
+    "file_offset": "0x1b84978",
+    "count": 7,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x29c0b1c",
+    "file_offset": "0x29bcb1c",
+    "count": 7,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x2509300",
+    "file_offset": "0x2505300",
+    "count": 4,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x29c0b20",
+    "file_offset": "0x29bcb20",
+    "count": 4,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x2cf12b4",
+    "file_offset": "0x2ced2b4",
+    "count": 4,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x3ca5578",
+    "file_offset": "0x3ca1578",
+    "count": 4,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "UnityEngine.CoreModule.dll",
+     "declaring_type": "UnityEngine.Debug",
+     "name": "Log",
+     "token": "0x060001cb",
+     "method_definition_index": 85539,
+     "parameter_count": 1,
+     "vaddr": "0x3ca5578",
+     "file_offset": "0x3ca1578"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x1b886fc",
+    "file_offset": "0x1b846fc",
+    "count": 2,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b88970",
+    "file_offset": "0x1b84970",
+    "count": 2,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x24d03c0",
+    "file_offset": "0x24cc3c0",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x2fc1134",
+    "file_offset": "0x2fbd134",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x2fc1164",
+    "file_offset": "0x2fbd164",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x2fdf860",
+    "file_offset": "0x2fdb860",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x31d3914",
+    "file_offset": "0x31cf914",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Concat",
+     "token": "0x0600023d",
+     "method_definition_index": 36993,
+     "parameter_count": 2,
+     "vaddr": "0x31d3914",
+     "file_offset": "0x31cf914"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x31d7328",
+    "file_offset": "0x31d3328",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Format",
+     "token": "0x06000241",
+     "method_definition_index": 36997,
+     "parameter_count": 2,
+     "vaddr": "0x31d7328",
+     "file_offset": "0x31d3328"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x31dffdc",
+    "file_offset": "0x31dbfdc",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "IsNullOrEmpty",
+     "token": "0x060002b0",
+     "method_definition_index": 37108,
+     "parameter_count": 1,
+     "vaddr": "0x31dffdc",
+     "file_offset": "0x31dbfdc"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x31e040c",
+    "file_offset": "0x31dc40c",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Format",
+     "token": "0x06000242",
+     "method_definition_index": 36998,
+     "parameter_count": 3,
+     "vaddr": "0x31e040c",
+     "file_offset": "0x31dc40c"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x31e0450",
+    "file_offset": "0x31dc450",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "Format",
+     "token": "0x06000243",
+     "method_definition_index": 36999,
+     "parameter_count": 4,
+     "vaddr": "0x31e0450",
+     "file_offset": "0x31dc450"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x31e6f68",
+    "file_offset": "0x31e2f68",
+    "count": 2,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.String",
+     "name": "CreateString",
+     "token": "0x060002e2",
+     "method_definition_index": 37158,
+     "parameter_count": 2,
+     "vaddr": "0x31e6f68",
+     "file_offset": "0x31e2f68"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x3f939e0",
+    "file_offset": "0x3f8f9e0",
+    "count": 2,
+    "classification": "plt_stub",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x3f939f0",
+    "file_offset": "0x3f8f9f0",
+    "count": 2,
+    "classification": "plt_stub",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1914dc0",
+    "file_offset": "0x1910dc0",
+    "count": 1,
+    "classification": "undecodable_in_inrepo_so",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1b88dac",
+    "file_offset": "0x1b84dac",
+    "count": 1,
+    "classification": "il2cpp_helper_thunk_cluster",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x1c4d150",
+    "file_offset": "0x1c49150",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x21fdad4",
+    "file_offset": "0x21f9ad4",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+     "name": "get_AllCachedLevelTypes",
+     "token": "0x0600710b",
+     "method_definition_index": 28938,
+     "parameter_count": 0,
+     "vaddr": "0x21fdad4",
+     "file_offset": "0x21f9ad4"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x2200da0",
+    "file_offset": "0x21fcda0",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+     "name": "DictionaryToList",
+     "token": "0x06007110",
+     "method_definition_index": 28943,
+     "parameter_count": 1,
+     "vaddr": "0x2200da0",
+     "file_offset": "0x21fcda0"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x22010f4",
+    "file_offset": "0x21fd0f4",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+     "name": "StartTestAsync",
+     "token": "0x06007111",
+     "method_definition_index": 28944,
+     "parameter_count": 2,
+     "vaddr": "0x22010f4",
+     "file_offset": "0x21fd0f4"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x2221f10",
+    "file_offset": "0x221df10",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAManager",
+     "name": "GetDirectoryPath",
+     "token": "0x06007134",
+     "method_definition_index": 28979,
+     "parameter_count": 0,
+     "vaddr": "0x2221f10",
+     "file_offset": "0x221df10"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x2223af8",
+    "file_offset": "0x221faf8",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTAStoreTester",
+     "name": "StartTestAsync",
+     "token": "0x06007149",
+     "method_definition_index": 29000,
+     "parameter_count": 1,
+     "vaddr": "0x2223af8",
+     "file_offset": "0x221faf8"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x22339fc",
+    "file_offset": "0x222f9fc",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": ".ctor",
+     "token": "0x060071a2",
+     "method_definition_index": 29089,
+     "parameter_count": 4,
+     "vaddr": "0x22339fc",
+     "file_offset": "0x222f9fc"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x2233cc4",
+    "file_offset": "0x222fcc4",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "Assembly-CSharp.dll",
+     "declaring_type": "PWC.QA.RTA.RTALogger",
+     "name": "Stop",
+     "token": "0x060071a3",
+     "method_definition_index": 29090,
+     "parameter_count": 0,
+     "vaddr": "0x2233cc4",
+     "file_offset": "0x222fcc4"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x28b18e0",
+    "file_offset": "0x28ad8e0",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x32849c0",
+    "file_offset": "0x32809c0",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+     "name": "SetResult",
+     "token": "0x06002108",
+     "method_definition_index": 44876,
+     "parameter_count": 0,
+     "vaddr": "0x32849c0",
+     "file_offset": "0x32809c0"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x3284a64",
+    "file_offset": "0x3280a64",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.Runtime.CompilerServices.AsyncTaskMethodBuilder",
+     "name": "SetException",
+     "token": "0x06002109",
+     "method_definition_index": 44877,
+     "parameter_count": 1,
+     "vaddr": "0x3284a64",
+     "file_offset": "0x3280a64"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x336e13c",
+    "file_offset": "0x336a13c",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.TimeSpan",
+     "name": "get_Hours",
+     "token": "0x06000a1a",
+     "method_definition_index": 39006,
+     "parameter_count": 0,
+     "vaddr": "0x336e13c",
+     "file_offset": "0x336a13c"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x336e180",
+    "file_offset": "0x336a180",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.TimeSpan",
+     "name": "get_Minutes",
+     "token": "0x06000a1b",
+     "method_definition_index": 39007,
+     "parameter_count": 0,
+     "vaddr": "0x336e180",
+     "file_offset": "0x336a180"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x336e1c8",
+    "file_offset": "0x336a1c8",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "mscorlib.dll",
+     "declaring_type": "System.TimeSpan",
+     "name": "get_Seconds",
+     "token": "0x06000a1c",
+     "method_definition_index": 39008,
+     "parameter_count": 0,
+     "vaddr": "0x336e1c8",
+     "file_offset": "0x336a1c8"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x38e9bc0",
+    "file_offset": "0x38e5bc0",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "System.dll",
+     "declaring_type": "System.Diagnostics.Stopwatch",
+     "name": ".ctor",
+     "token": "0x060004f7",
+     "method_definition_index": 64441,
+     "parameter_count": 0,
+     "vaddr": "0x38e9bc0",
+     "file_offset": "0x38e5bc0"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x38e9bc8",
+    "file_offset": "0x38e5bc8",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "System.dll",
+     "declaring_type": "System.Diagnostics.Stopwatch",
+     "name": "get_Elapsed",
+     "token": "0x060004f8",
+     "method_definition_index": 64442,
+     "parameter_count": 0,
+     "vaddr": "0x38e9bc8",
+     "file_offset": "0x38e5bc8"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x38e9e7c",
+    "file_offset": "0x38e5e7c",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "System.dll",
+     "declaring_type": "System.Diagnostics.Stopwatch",
+     "name": "Start",
+     "token": "0x060004fc",
+     "method_definition_index": 64446,
+     "parameter_count": 0,
+     "vaddr": "0x38e9e7c",
+     "file_offset": "0x38e5e7c"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x38e9ee4",
+    "file_offset": "0x38e5ee4",
+    "count": 1,
+    "classification": "real_method_prologue_unresolved",
+    "resolved": {
+     "image": "System.dll",
+     "declaring_type": "System.Diagnostics.Stopwatch",
+     "name": "Stop",
+     "token": "0x060004fd",
+     "method_definition_index": 64447,
+     "parameter_count": 0,
+     "vaddr": "0x38e9ee4",
+     "file_offset": "0x38e5ee4"
+    },
+    "resolution_source": "census metadata_targets (verbatim)"
+   },
+   {
+    "target": "0x3f93aa0",
+    "file_offset": "0x3f8faa0",
+    "count": 1,
+    "classification": "plt_stub",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   },
+   {
+    "target": "0x3f93ab0",
+    "file_offset": "0x3f8fab0",
+    "count": 1,
+    "classification": "plt_stub",
+    "resolved": null,
+    "resolution_source": "unresolved: no metadata_targets in census; file_offset derived by 0x4000 delta only"
+   }
+  ],
+  "calls_summary": {
+   "total_calls": 185,
+   "distinct_targets": 48,
+   "resolved_calls": 41,
+   "resolved_distinct_targets": 24,
+   "unresolved_calls": 144,
+   "unresolved_distinct_targets": 24,
+   "il2cpp_helper_thunk_cluster_calls": 108,
+   "plt_stub_calls": 6,
+   "undecodable_target_0x1914dc0_calls": 1,
+   "file_offset_rule": "calls[].file_offset = target minus 0x4000 for every entry (same delta as methods.move); for resolved entries it equals the census metadata_targets file_offset verbatim; for unresolved entries it is derived by the delta only."
+  }
+ },
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAManager.cs",
+  "sha256": "5f2db9b8b47c12ca30f8e37e68fd1cf13668c7947e0c6383d4953d76fb119fcc",
+  "bytes": 3509,
+  "lines": 104,
+  "namespace": "PWC.QA.RTA",
+  "owner_class": "public static class RTAManager",
+  "class_declaration": "private struct <PerformTests_Internal>d__13 : IAsyncStateMachine",
+  "class_lines": "21-41",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "line": 23,
+    "offset": "0x0"
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder",
+    "line": 24,
+    "offset": "0x8"
+   },
+   {
+    "name": "testStore",
+    "type": "bool",
+    "line": 25,
+    "offset": "0x20"
+   },
+   {
+    "name": "items",
+    "type": "List<ValueTuple<Int32, Item>>",
+    "line": 27,
+    "offset": "0x28"
+   },
+   {
+    "name": "testLevels",
+    "type": "bool",
+    "line": 28,
+    "offset": "0x30"
+   },
+   {
+    "name": "levelsToTest",
+    "type": "Dictionary<LevelWorldType, List<LevelType>>",
+    "line": 29,
+    "offset": "0x38"
+   },
+   {
+    "name": "runWithSwitchers",
+    "type": "bool",
+    "line": 30,
+    "offset": "0x40"
+   },
+   {
+    "name": "<currentLogger>5__2",
+    "type": "RTALogger",
+    "line": 31,
+    "offset": "0x48"
+   },
+   {
+    "name": "<stopWatch>5__3",
+    "type": "Stopwatch",
+    "line": 32,
+    "offset": "0x50"
+   },
+   {
+    "name": "<storeErrorsList>5__4",
+    "type": "List<RTAErrorData>",
+    "line": 33,
+    "offset": "0x58"
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter<List<RTAErrorData>>",
+    "line": 34,
+    "offset": "0x60"
+   }
+  ],
+  "field_offsets_recovered": true,
+  "methods_shown_empty": [
+   "MoveNext()",
+   "SetStateMachine(IAsyncStateMachine)"
+  ],
+  "move_next_line": 36,
+  "set_state_machine_lines": "38-39",
+  "start_function": {
+   "lines": "89-90",
+   "visibility": "private static",
+   "signature": "private static Task PerformTests_Internal(bool testStore, bool testLevels, List<ValueTuple<Int32, Item>> items, Dictionary<LevelWorldType, List<LevelType>> levelsToTest, bool runWithSwitchers)",
+   "attribute": "[AsyncStateMachine(typeof(<PerformTests_Internal>d__13))]"
+  },
+  "start_function_note": "The start function alone does NOT certify the coroutine. Its body is empty in Cpp2IL, no factory/ctor/wrapper bytes were measured for it, and no StartCoroutine call exists in the owner file; no entry claim is made beyond the attribute + signature as displayed.",
+  "startCoroutine_mentions_in_file": 0,
+  "what_it_does_not_show": "No MoveNext behavior beyond the disassembled bytes; no state values, no yield order, no completion/error/cancel behavior beyond the completion epilogue shape; no caller of the start function is visible (all method bodies are empty in Cpp2IL)."
+ },
+ "central_check": {
+  "(a)_callees_reach_game_code": {
+   "result": "DOES NOT CLOSE (unresolved tail)",
+   "resolved_game_code_callees": [],
+   "unresolved_tail": "24 distinct targets / 144 calls with no metadata_targets",
+   "evidence": "Resolved subset: QA-internal (PWC.QA.RTA.*), mscorlib/System, UnityEngine, and the game-code callees listed above. Unresolved tail: il2cpp helper-thunk cluster, .plt stubs, one undecodable target (0x1914dc0), and real-method prologues whose declaring types are unknown without metadata_methods.jsonl. The full callee set cannot be enumerated, so 'no required game code reached' cannot be established."
+  },
+  "(b)_driven_by_game_code_or_qa_harness_only": {
+   "result": "SUPPORTS QA-ONLY, DOES NOT FULLY CLOSE",
+   "evidence": "Start function is private static in a public static QA tester class (PWC.QA.RTA.RTAManager); C# accessibility confines direct callers to that class, whose methods are all QA test entry points. No StartCoroutine/StopCoroutine in the owner file (grep: 0); the machine is an async Task state machine (AsyncTaskMethodBuilder), not a Unity coroutine. coroutines.jsonl records this machine as an RTA test flow. The exact call chain is untraced (all .cs bodies empty). No game-code driver was observed anywhere in the evidence."
+  },
+  "(c)_types_fields_shared_with_game_systems": {
+   "result": "YES, SHARED (consumption, not provision)",
+   "shared": [
+    "Item (items, line 27)",
+    "Dictionary<LevelWorldType, List<LevelType>> (levelsToTest, line 29)",
+    "LevelType (via levelsToTest)"
+   ],
+   "evidence": "The machine holds references to game types while it runs a test; it defines none of them. Sharing is consumption of game systems under test, recorded here, not a proof that the machine provides anything to required code."
+  },
+  "(d)_recorded_exclusion_matches_bytes_and_cs": {
+   "result": "CLOSES",
+   "evidence": "Owner namespace PWC.QA.RTA, QA test async state machine, QA/automation harness behavior (scene loading, world switching, click-blocker toggling, error logging). The recorded reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' matches what bytes + .cs show."
+  }
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "unknown": "Unresolved callee identities",
+   "evidence": "24 of 48 distinct BL targets (144 of 185 calls) have no metadata_targets in the census.",
+   "what_would_resolve_it": "metadata_methods.jsonl + global-metadata.dat (both 404 on main) mapping native targets to MethodDefs, or a fresh per-target resolution against the in-repo libil2cpp.so once a method index exists."
+  },
+  {
+   "id": "U2",
+   "unknown": "BL target 0x1914dc0 (1 reachable call, the last call of the MoveNext window)",
+   "evidence": "Bytes at file offset 0x1910dc0 in in-repo libil2cpp.so (SHA b63661fa…) do not decode as ARM64 code; the ELF entry point region of that file holds non-code bytes. The target cannot be identified or disassembled from the in-repo .so.",
+   "what_would_resolve_it": "The .so build the census was produced from, or a method index naming 0x1914dc0."
+  },
+  {
+   "id": "U3",
+   "unknown": "Exact QA call chain / direct caller of the start function",
+   "evidence": "All method bodies are empty in Cpp2IL, so no caller of the start function is visible in the owner file; the async wrapper address is unknown without metadata.",
+   "what_would_resolve_it": "Caller-side disassembly (the MoveNext windows of the sibling QA machines that await this one) once wrapper addresses are known, or a whole-program call graph from metadata."
+  },
+  {
+   "id": "U4",
+   "unknown": "Lifecycle semantics: states, yields, completion/error/cancel, Dispose/Current/Reset behavior",
+   "evidence": "Census assumption: 'State dispatch/yield/field semantics have not been recovered by this graph extraction.' Only the entry prologue, the call inventory, the taken/RET counts and the completion-epilogue shape were measured.",
+   "what_would_resolve_it": "A semantic read of the MoveNext body against resolved callee names (U1) plus the sibling windows (ctor, Dispose, Current, Reset)."
+  },
+  {
+   "id": "U5",
+   "unknown": "Dependencies T022, T023, T024, T025",
+   "evidence": "Queue record lists T022/T023/T024/T025 as dependencies; none was examined in this run. Parent context: T024 pending (not reconciled), T025 partial (9 ready handlers, awaiting third-party review).",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U6",
+   "unknown": "Field semantics at runtime (values/effects of the game-type fields and awaiters)",
+   "evidence": "Field offsets are recovered in the .cs, but no runtime values were measured; the fields name game objects (see central check (c)) without showing what the machine does with them.",
+   "what_would_resolve_it": "Resolution of U1/U4 (named callees + state semantics) and the metadata field table (global-metadata.dat)."
+  },
+  {
+   "id": "U7",
+   "unknown": "QA/automation boundary at runtime",
+   "evidence": "Owner is PWC.QA.RTA and the machine is async Task-based with no StartCoroutine in the file, but that is a static-shape observation, not runtime evidence of when/how the harness drives it.",
+   "what_would_resolve_it": "Call-site resolution for the start function (U3) plus runtime observation; out of scope for this static child."
+  },
+  {
+   "id": "U8",
+   "unknown": "Global async/event/coroutine coverage",
+   "evidence": "This record covers exactly one of 449 T026 machines; the 458 events and 1147 closure candidates are a separate discovery round.",
+   "what_would_resolve_it": "Per-child verdicts for the remaining machines plus the discovery round (parent T026 scope, not this child)."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/020013f5.json",
+   "sha256": "37c6ee769afca35c1f94bfb470b718c836ece1bc16332719a405856750194988",
+   "bytes": 215265,
+   "note": "Census record re-downloaded from main and SHA-verified against the spec. Method, inspection window, reachable set, edges and calls copied verbatim into this record (never re-typed)."
+  },
+  {
+   "file": "out/recon/t026-flow-census/020013f5.bin",
+   "sha256": "36b0c2712abfe94e33d68c7a86a79c906c8c12004834b8a2636d290a6e8467b8",
+   "bytes": 4416,
+   "note": "MoveNext bytes re-downloaded from main; SHA matches inspection.sha256; byte-identical to in-repo libil2cpp.so at file offset vaddr-0x4000. Disassembled independently with capstone 5.0.7."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTAManager.cs",
+   "sha256": "5f2db9b8b47c12ca30f8e37e68fd1cf13668c7947e0c6383d4953d76fb119fcc",
+   "bytes": 3509,
+   "note": "Owner .cs re-downloaded from main. Class, fields (offsets recovered), empty methods, start function with [AsyncStateMachine]; 0 StartCoroutine/StopCoroutine mentions (grep)."
+  },
+  {
+   "file": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "bytes": 87603,
+   "note": "Entry for this machine agrees with the census (vaddr 0x22229b8, bytes 4416); wait_calls: (none); SHA matches the queue input_ref."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "bytes": 74680624,
+   "note": "Downloaded from main (200). ELF magic confirmed. Read-only use: byte-identity check of the .bin and prologue classification of BL targets. See divergence D1 (program headers) and D2 (0x1914dc0)."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "bytes": 4567858,
+   "note": "Queue copy at rev 2210 (main HEAD 5b583264). Child record: state pending, dependencies T022/T023/T024/T025, attempts [], lease null, review null, scope.reason as in scope_exclusion_reviewed. Read-only."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main (HEAD check this run); NOT present locally; NOT depended on — its absence is the reason U1 cannot be resolved."
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main (HEAD check this run); NOT present locally; NOT depended on — its absence is the reason U1 cannot be resolved."
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main (HEAD check this run) at this path — but see divergence D3: the same file IS in the repo at il2cpp_in/libil2cpp.so and was used read-only in this run."
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT downloaded, NOT consulted, NOT depended on."
+  }
+ ],
+ "divergences": [
+  {
+   "id": "D1",
+   "title": "In-repo libil2cpp.so program headers do not cover the census vaddr space",
+   "detail": "readelf on il2cpp_in/libil2cpp.so (SHA b63661fa…): the single R-X LOAD spans vaddr 0x1914d6c-0x1b795d80, yet census MoveNext vaddrs (0x221d1c0 and siblings) lie above it and their bytes are present in the file at file offset vaddr-0x4000 (verified by full byte identity for all 5 children of this batch). Section headers (.text/.il2cpp/.plt) all show vaddr-offset delta 0x4000, and all 99 resolved file_offsets across the 5 censuses show delta exactly 0x4000. The 0x4000 delta used here rests on byte identity + section headers + census metadata_targets, NOT on program headers."
+  },
+  {
+   "id": "D2",
+   "title": "BL target 0x1914dc0 undecodable in the in-repo .so",
+   "detail": "One reachable BL per child targets 0x1914dc0 (this child's site is the last call of the window). Bytes at file offset 0x1910dc0 in the in-repo .so do not decode as ARM64; the ELF entry-point region holds non-code bytes. The census .so evidently had code there. Recorded as U2; 1 call per child affected."
+  },
+  {
+   "id": "D3",
+   "title": "Spec external_inputs_missing stale for libil2cpp.so",
+   "detail": "The spec says out/recon/il2cpp/libil2cpp.so is '404 on main (not versioned; user PC/Drive only)'. That path does 404, but the file IS versioned on main at il2cpp_in/libil2cpp.so (commit d59ef7f3, SHA b63661fa…, 74,680,624 bytes, 200 on main, ELF confirmed) and was used read-only in this run. global-metadata.dat and metadata_methods.jsonl remain 404 (re-checked by HEAD this run)."
+  },
+  {
+   "id": "D4",
+   "title": "Spec 'bytes' is the inspection-window byte count, not the census JSON size",
+   "detail": "The spec's evidence.flow_census.bytes (4416) equals inspection.bytes (the .bin size), not the size of the census JSON file (215265 bytes). Both numbers are recorded verbatim here; no divergence in content — the census SHA matches the spec exactly."
+  }
+ ],
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET — and not claimable from the evidence in this run. The lifecycle half is not attempted: no semantic contract was fabricated (see U4). The exclusion half is reviewed and documented (central check), but hidden_dependency_proof is NOT PROVEN: the callee inventory is incomplete (U1) and game-code reach is confirmed in the resolved subset. The documented acceptance for this child is EXCLUSION REVIEW ONLY: the recorded exclusion, the measured bytes, the resolved/unresolved callee inventory, and the explicit unknowns.",
+  "documented_acceptance": "exclusion review only (recorded exclusion + measured bytes + callee inventory + unknowns)",
+  "start_function_note": "The start function alone does NOT certify the coroutine. See owner_cs.start_function_note."
+ },
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a worker verdict awaiting independent review; it does not close the child."
+ },
+ "scope": "PARTIAL EXCLUSION-REVIEW RECORD ONLY. This file records the review of the existing scope exclusion for T026/STATE_MACHINE/020013f5: the census verbatim, the independent disassembly, the owner .cs shape, the resolved and unresolved callee inventory with file_offsets, the four central checks, and the explicit unknowns. It is NOT a lifecycle contract: no states, transitions, effects or behaviors of MoveNext beyond the measured bytes are stated.",
+ "semantic_completion": false,
+ "can_accept_machine": false,
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict; no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-23-verdict"
+ },
+ "github_modified": false,
+ "queue_modified": false
+}
