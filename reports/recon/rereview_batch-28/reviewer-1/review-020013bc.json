@@ -1,0 +1,495 @@
+{
+ "batch": "t026-batch-28",
+ "reviewer": "re-reviewer of reviewer-1 fix-ups",
+ "date": "2026-12-23",
+ "base": {
+  "index_rev": 2425,
+  "t026_rev": "2289-2425",
+  "t026_sha": "54c246614c2f",
+  "so_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "so_bytes": 74680624
+ },
+ "method": "independent re-derivation from SHA-verified .so (capstone 5.0.7, mechanical jump-table decode from dispatch instructions, CFG walk from window entry); nothing accepted from executor report or review-1 without re-measuring",
+ "no_github_writes": true,
+ "no_child_done": true,
+ "child": "T026/STATE_MACHINE/020013bc",
+ "defects_fixed": [
+  "DEF-BC-1",
+  "DEF-BC-2"
+ ],
+ "verdict_r1": "accept-partial",
+ "verdict_final": "accept",
+ "elevated": true,
+ "measured": {
+  "instructions": 440,
+  "reachable": 440,
+  "taken": 59,
+  "edge_counts": {
+   "fallthrough": 416,
+   "taken": 59,
+   "BR": 1,
+   "RET": 1
+  },
+  "calls": 73,
+  "distinct_targets": 27,
+  "tail_bls": [
+   "0x21f9780 -> 0x21ef108 RunGeneralCoroutine token 0x06006f05",
+   "0x21f9794 -> 0x3ccbf8c MonoBehaviour.StartCoroutine token 0x0600075c",
+   "0x21f97ac -> 0x1b88980"
+  ],
+  "ret": "0x21f9774"
+ },
+ "remaining_defects": [],
+ "remaining_limits": [
+  "U1-U8 blocking unknowns (prior contract)",
+  "U3 stays open (what is started is not established)"
+ ],
+ "checks_total": 86,
+ "checks_pass": 86,
+ "checks_fail": 0,
+ "checks": [
+  {
+   "check": "W1-window-sha",
+   "status": "PASS",
+   "detail": "sha=3e154a8c6478"
+  },
+  {
+   "check": "W2-instr-count",
+   "status": "PASS",
+   "detail": "n=440"
+  },
+  {
+   "check": "W3-contiguous",
+   "status": "PASS",
+   "detail": "linear decode contiguous"
+  },
+  {
+   "check": "W4-dispatch-decode",
+   "status": "PASS",
+   "detail": "br=0x21f9190 table=0xb5660a entries=[5, 31, 45, 75, 87, 0, 91, 0, 103, 115, 131, 148, 166, 181, 244, 270, 287, 320, 337] base=0x21f9194 scale=4 n=19"
+  },
+  {
+   "check": "W5-jt-table-match",
+   "status": "PASS",
+   "detail": "rec table=0xb5660a n=19 vs decoded 0xb5660a n=19"
+  },
+  {
+   "check": "W6-jt-targets-match",
+   "status": "PASS",
+   "detail": "rec=['0x21f9194', '0x21f9194', '0x21f91a8', '0x21f9210', '0x21f9248', '0x21f92c0', '0x21f92f0', '0x21f9300', '0x21f9330', '0x21f9360', '0x21f93a0', '0x21f93e4', '0x21f942c', '0x21f9468', '0x21f9564', '0x21f95cc', '0x21f9610', '0x21f9694', '0x21f96d8'] decoded=['0x21f9194', '0x21f9194', '0x21f91a8', '0x21f9210', '0x21f9248', '0x21f92c0', '0x21f92f0', '0x21f9300', '0x21f9330', '0x21f9360', '0x21f93a0', '0x21f93e4', '0x21f942c', '0x21f9468', '0x21f9564', '0x21f95cc', '0x21f9610', '0x21f9694', '0x21f96d8']"
+  },
+  {
+   "check": "W7-jt-targets-real-insn",
+   "status": "PASS",
+   "detail": "all decoded targets are real instruction starts in window"
+  },
+  {
+   "check": "M1-reachable-count",
+   "status": "PASS",
+   "detail": "reachable=440/440 unreachable=[]"
+  },
+  {
+   "check": "M2-taken-set",
+   "status": "PASS",
+   "detail": "fresh=59 prescribed=59 diff=[]"
+  },
+  {
+   "check": "M3-taken-recorded",
+   "status": "PASS",
+   "detail": "recorded=59 fresh=59 rec-minus-fresh=[] fresh-minus-rec=[]"
+  },
+  {
+   "check": "M4-edges-prescribed",
+   "status": "PASS",
+   "detail": "fresh={'fallthrough': 416, 'taken': 59, 'BR': 1, 'RET': 1} prescribed={'fallthrough': 416, 'taken': 59, 'BR': 1, 'RET': 1}"
+  },
+  {
+   "check": "M5-edges-recorded",
+   "status": "PASS",
+   "detail": "recorded={'fallthrough': 416, 'taken': 59, 'BR': 1, 'RET': 1} fresh={'fallthrough': 416, 'taken': 59, 'BR': 1, 'RET': 1}"
+  },
+  {
+   "check": "M6-calls-count",
+   "status": "PASS",
+   "detail": "recorded=73 fresh=73 prescribed=73"
+  },
+  {
+   "check": "M7-calls-set",
+   "status": "PASS",
+   "detail": "rec-minus-fresh=[] fresh-minus-rec=[]"
+  },
+  {
+   "check": "M8-calls-targets",
+   "status": "PASS",
+   "detail": "mismatches=[]"
+  },
+  {
+   "check": "M9-calls-sorted",
+   "status": "PASS",
+   "detail": "calls[] sorted by site"
+  },
+  {
+   "check": "M10-file-offsets",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "M11-ret",
+   "status": "PASS",
+   "detail": "fresh_ret=['0x21f9774'] recorded=[35624820] ret_count_field=None"
+  },
+  {
+   "check": "M12-ret-not-taken",
+   "status": "PASS",
+   "detail": "RET disjoint from taken"
+  },
+  {
+   "check": "S1-tail-entry",
+   "status": "PASS",
+   "detail": "0x21f9628: b.lt #0x21f9778"
+  },
+  {
+   "check": "S2-tail-return",
+   "status": "PASS",
+   "detail": "0x21f97a8: b #0x21f9768"
+  },
+  {
+   "check": "S3-tail-bls",
+   "status": "PASS",
+   "detail": "tail calls=[('bl', 35582216), ('bl', 63750028), ('bl', 28871040)]"
+  },
+  {
+   "check": "S4-tail-cbz",
+   "status": "PASS",
+   "detail": "0x21f9784: cbz x21, #0x21f97ac"
+  },
+  {
+   "check": "S5-meta-21ef108",
+   "status": "PASS",
+   "detail": "jsonl entry={\"image\": \"Assembly-CSharp.dll\", \"declaring_type\": \"PWC.QA.Autoplay.QAAutoPlayLevel\", \"name\": \"RunGeneralCoroutine\", \"token\": \"0x06006f05\", \"method_definition_index\": 28420, \"parameter_count\": 0, \"vaddr\": \"0x21ef108\", \"file_offset\": \"0x21eb108\"}"
+  },
+  {
+   "check": "S5-meta-3ccbf8c",
+   "status": "PASS",
+   "detail": "jsonl entry={\"image\": \"UnityEngine.CoreModule.dll\", \"declaring_type\": \"UnityEngine.MonoBehaviour\", \"name\": \"StartCoroutine\", \"token\": \"0x0600075c\", \"method_definition_index\": 86964, \"parameter_count\": 1, \"vaddr\": \"0x3ccbf8c\", \"file_offset\": \"0x3cc7f8c\"}"
+  },
+  {
+   "check": "S6-helper-absent-meta",
+   "status": "PASS",
+   "detail": "0x1b88980 absent from jsonl"
+  },
+  {
+   "check": "N1-tail-21f9780",
+   "status": "PASS",
+   "detail": "entry={'site': '0x21f9780', 'kind': 'BL', 'target': '0x21ef108', 'file_offset': '0x21eb108', 'file_offset_source': 'metadata_pinned_verbatim', 'metadata_target': 'Assembly-CSharp.dll!PWC.QA.Autoplay.QAAutoPlayLevel.RunGeneralCoroutine token 0x06006f05', 'in_span': False, 'in_census_reachable': False}"
+  },
+  {
+   "check": "N2-meta-target-21f9780",
+   "status": "PASS",
+   "detail": "metadata_target=\"Assembly-CSharp.dll!PWC.QA.Autoplay.QAAutoPlayLevel.RunGeneralCoroutine token 0x06006f05\""
+  },
+  {
+   "check": "N1-tail-21f9794",
+   "status": "PASS",
+   "detail": "entry={'site': '0x21f9794', 'kind': 'BL', 'target': '0x3ccbf8c', 'file_offset': '0x3cc7f8c', 'file_offset_source': 'metadata_pinned_verbatim', 'metadata_target': 'UnityEngine.CoreModule.dll!UnityEngine.MonoBehaviour.StartCoroutine token 0x0600075c', 'in_span': False, 'in_census_reachable': False}"
+  },
+  {
+   "check": "N2-meta-target-21f9794",
+   "status": "PASS",
+   "detail": "metadata_target=\"UnityEngine.CoreModule.dll!UnityEngine.MonoBehaviour.StartCoroutine token 0x0600075c\""
+  },
+  {
+   "check": "N1-tail-21f97ac",
+   "status": "PASS",
+   "detail": "entry={'site': '0x21f97ac', 'kind': 'BL', 'target': '0x1b88980', 'file_offset': '0x1b84980', 'file_offset_source': 'derived_elf_delta_not_metadata_pinned', 'metadata_target': None, 'in_span': False, 'in_census_reachable': False}"
+  },
+  {
+   "check": "N3-distinct-targets",
+   "status": "PASS",
+   "detail": "distinct=27"
+  },
+  {
+   "check": "C1-calls-summary",
+   "status": "PASS",
+   "detail": "summary={'total': 73, 'bl': 73, 'blr': 0, 'metadata_pinned': 2, 'derived_delta': 71, 'census_reachable': 10, 'jump_table_span': 60, 'metadata_targets_checked': 2, 'metadata_targets_verbatim_vs_jsonl': 2, 'tail_block': 3, 'tail_block_distinct_targets': 3, 'distinct_targets': 27}"
+  },
+  {
+   "check": "C2-claim-calls",
+   "status": "PASS",
+   "detail": "claim=The state machine <RunGeneralCoroutine>d__5 of PWC.QA.Autoplay.QAAutoPlayLevel exists in the DiffableCs source (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs, lines 1584-162"
+  },
+  {
+   "check": "C3-notes-calls",
+   "status": "PASS",
+   "detail": "notes carries new total"
+  },
+  {
+   "check": "C4-evidence",
+   "status": "PASS",
+   "detail": "evidence keys=['batch', 'child', 'base', 'diffablecs_file', 'machine_class_lines', 'attribute_line', 'declaring_method_line', 'movenext_line', 'queue_entry', 'disassembly_evidence', 'prior_work_files']"
+  },
+  {
+   "check": "C5-edge-verif-scope",
+   "status": "PASS",
+   "detail": "edge_verification=Every CFG-reachable instruction_edge was re-checked against the fresh capstone disassembly: the site is a real instruction; a fallthrough target is site+4; a ta"
+  },
+  {
+   "check": "C6-established",
+   "status": "PASS",
+   "detail": "established mentions new total"
+  },
+  {
+   "check": "O1-oldval-result.json-\"total\": 70,",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70,' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-\"total\": 70}",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70}' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-70 calls",
+   "status": "PASS",
+   "detail": "pattern '70 calls' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-70 total",
+   "status": "PASS",
+   "detail": "pattern '70 total' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-fallthrough 52",
+   "status": "PASS",
+   "detail": "pattern 'fallthrough 52' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-taken 3,",
+   "status": "PASS",
+   "detail": "pattern 'taken 3,' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-\"taken\": 3,",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3,' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-\"taken\": 3}",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3}' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"total\": 70,",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70,' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"total\": 70}",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70}' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-70 calls",
+   "status": "PASS",
+   "detail": "pattern '70 calls' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-70 total",
+   "status": "PASS",
+   "detail": "pattern '70 total' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-fallthrough 52",
+   "status": "PASS",
+   "detail": "pattern 'fallthrough 52' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-taken 3,",
+   "status": "PASS",
+   "detail": "pattern 'taken 3,' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"taken\": 3,",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3,' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"taken\": 3}",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3}' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"total\": 70,",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70,' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"total\": 70}",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70}' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-70 calls",
+   "status": "PASS",
+   "detail": "pattern '70 calls' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-70 total",
+   "status": "PASS",
+   "detail": "pattern '70 total' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-fallthrough 52",
+   "status": "PASS",
+   "detail": "pattern 'fallthrough 52' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-taken 3,",
+   "status": "PASS",
+   "detail": "pattern 'taken 3,' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"taken\": 3,",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3,' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"taken\": 3}",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3}' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"total\": 70,",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70,' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"total\": 70}",
+   "status": "PASS",
+   "detail": "pattern '\"total\": 70}' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-70 calls",
+   "status": "PASS",
+   "detail": "pattern '70 calls' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-70 total",
+   "status": "PASS",
+   "detail": "pattern '70 total' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-fallthrough 52",
+   "status": "PASS",
+   "detail": "pattern 'fallthrough 52' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-taken 3,",
+   "status": "PASS",
+   "detail": "pattern 'taken 3,' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"taken\": 3,",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3,' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"taken\": 3}",
+   "status": "PASS",
+   "detail": "pattern '\"taken\": 3}' in _evidence.json: absent"
+  },
+  {
+   "check": "X1-no-2d52630-result.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-claim.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-notes.md",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-_evidence.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "T3-before-exists-result.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-claim.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-notes.md",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-_evidence.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T4-verdict-fields",
+   "status": "PASS",
+   "detail": "cur=('accept', 'pending_candidate (U1, U2, U3, U4, U5, U6, U7, U8)') bef=('accept', 'pending_candidate (U1, U2, U3, U4, U5, U6, U7, U8)')"
+  },
+  {
+   "check": "T5-prior-intact",
+   "status": "PASS",
+   "detail": "covered by T2 tree comparison (no prior-* file in changed set)"
+  },
+  {
+   "check": "L1-linear-only-unchanged",
+   "status": "PASS",
+   "detail": "n=385 identical to before: True"
+  },
+  {
+   "check": "L2-linear-only-now-reachable",
+   "status": "PASS",
+   "detail": "385/385 linear-only addrs are CFG-reachable (e.g. ['0x21f9194', '0x21f9198', '0x21f919c', '0x21f91a8', '0x21f91ac'])"
+  },
+  {
+   "check": "L3-notes-defines-census-scope",
+   "status": "PASS",
+   "detail": "notes.md defines linear_only against census graph"
+  },
+  {
+   "check": "U1-u3-note",
+   "status": "PASS",
+   "detail": "U3 records the StartCoroutine tail call"
+  },
+  {
+   "check": "U2-u3-still-open",
+   "status": "PASS",
+   "detail": "U3 still marked open"
+  },
+  {
+   "check": "D1-diffs",
+   "status": "PASS",
+   "detail": "diffs=['020013bc-_evidence.json.diff', '020013bc-claim.json.diff', '020013bc-notes.md.diff', '020013bc-result.json.diff']"
+  }
+ ],
+ "judgments": {
+  "DEF-D2-1_direct_form": "ACCEPTABLE, no additional fix-up: census_taken_count 3 preserved in same object; scope pinned by taken_sites_match_census=false, claim text (both scopes side by side) and notes.md:12. Advisory: field name carries no scope and changed meaning across package versions; future gates must read the scope label, not the bare field name.",
+  "linear_only_unchanged": "ACCEPTABLE, no additional fix-up: field is defined against the census reachable graph (notes.md:28), coherent pair with reachable_instructions 83/55 (83+243=326, 55+385=440); removing now-CFG-reachable addresses would falsify the census record. Same pattern in d2 linear_not_reachable (411/411 now CFG-reachable). Observation only: bare field name in result.json can mislead a reader who skips notes.md:28; candidate for a future schema rename (e.g. linear_only_vs_census).",
+  "literal_0x2d52630": "Confirmed R1 judgment: documented verbatim-copy exception, no fix-up. Absent from all 12 new files; exactly 1 occurrence in d2 prior-batch-22 verbatim copy, untouched."
+ },
+ "tree": {
+  "files_changed": 12,
+  "expected_changed_only": true,
+  "prior_intact": true,
+  "before_snapshot_authentic": true,
+  "stored_diffs_reproduce_current": true,
+  "verdict_fields_unchanged": true
+ }
+}

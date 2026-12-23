@@ -1,0 +1,4391 @@
+{
+ "schema_version": 2,
+ "task": "T026/STATE_MACHINE/020013ed",
+ "identity": {
+  "kind": "async_metadata_interface",
+  "machine": "<StartTestAsync>d__12",
+  "owner": "PWC.QA.RTA.RTALevelsTester",
+  "title": "Reconcile lifecycle PWC.QA.RTA.RTALevelsTester::<StartTestAsync>d__12",
+  "type_definition_index": 5099,
+  "type_token": "0x020013ed"
+ },
+ "disposition": "excluded_reimplementation_scope_only",
+ "base": {
+  "main_head": "5b583264",
+  "queue_revision": 2210,
+  "state_in_queue": "pending",
+  "dependencies": [
+   "T022",
+   "T023",
+   "T024",
+   "T025"
+  ],
+  "queue_counts": {
+   "done": 667,
+   "ready": 11,
+   "pending": 209,
+   "blocked": 20,
+   "rejected": 1,
+   "total": 908
+  },
+  "queue_sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+  "pr_204_open_unmerged": true
+ },
+ "verdict": {
+  "recommendation": "partial",
+  "reason": "MoveNext calls game code outside QA scope: BL at 0x2204ee8 and 0x2205294 target 0x1cb12f8 (PazuCore.WindowManager.HideClickBlocker, x2) and BL at 0x2204d88 targets 0x209a8f8 (PWC.UGC.UGCManager.ToggleEditMode) — all census metadata_targets, confirmed by independent capstone disassembly of the verified .bin. A required-scope dependency is therefore hidden behind the recorded QA/automation exclusion. It also awaits sibling child 020013ec (GetAllLevelsToTestAsync, itself partial) and calls TestWorldByNameAndGetErrorsAsync_Internal (another T026 machine). hidden_dependency_proof is NOT PROVEN; the exclusion record cannot be accepted as done. The child stays pending, documented."
+ },
+ "scope_exclusion_reviewed": {
+  "exclusion_as_recorded": "Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies. (Queue scope.reason; census scope_disposition excluded_reimplementation_scope_only agrees.)",
+  "hidden_dependency_proof": "NOT PROVEN",
+  "evidence": "Census flow.calls + independent capstone disassembly agree on all 324 reachable BL sites/targets (0 BLR in this window). Game-code callees: sites 0x2204ee8 and 0x2205294 BL to 0x1cb12f8, metadata_target PazuCore.WindowManager.HideClickBlocker (Assembly-CSharp.dll, token 0x060010f5, def idx 4340, file_offset 0x1cad2f8); site 0x2204d88 BL to 0x209a8f8, metadata_target PWC.UGC.UGCManager.ToggleEditMode (token 0x06005b0c, def idx 23307, file_offset 0x20968f8). The machine toggles the game's click-blocker UI overlay and the game's UGC edit mode; its reimplementation would need the PazuCore.WindowManager and PWC.UGC.UGCManager contracts. The exclusion is documented, not verified."
+ },
+ "flow_census": {
+  "file": "out/recon/t026-flow-census/020013ed.json",
+  "sha256": "6d600bc57b1de1d034f45a5d0cc14e70c359ce76021bf977c4b0ebc6fc9e4da0",
+  "bytes": 7208,
+  "status": "bounded_flow_only",
+  "scope_disposition": "excluded_reimplementation_scope_only",
+  "semantic_completion": false,
+  "can_accept_machine": false,
+  "method": {
+   "body_status": "UNKNOWN_not_recovered_by_inventory",
+   "declaring_type": "<StartTestAsync>d__12",
+   "declaring_type_index": 5099,
+   "flags": 481,
+   "generic_container_index": 4294967295,
+   "implementation_flags": 0,
+   "method_definition_index": 28968,
+   "name": "MoveNext",
+   "parameter_count": 0,
+   "rid": 28969,
+   "slot": 4,
+   "token": "0x06007129",
+   "vaddr": "0x220457c"
+  },
+  "inspection": {
+   "start": "0x220457c",
+   "exclusive_stop": "0x22061a4",
+   "bytes": 7208,
+   "sha256": "564483869398e8b5cbf4fbb08687ac182e7383d040044bf40b3ea94f084c7d29",
+   "raw_path": "out/recon/t026-flow-census/020013ed.bin",
+   "next_metadata_start": "0x22061a4",
+   "capped": false,
+   "complete_body_proven": false
+  },
+  "flow": {
+   "reachable_instruction_count": 1587,
+   "instruction_edges_count": 1706,
+   "calls_count": 324,
+   "unknown_control": [],
+   "complete_body_proven": false,
+   "exception_edges_recovered": false,
+   "assumptions": [
+    "All calls may return for this local graph; nonreturning/throwing callees are not classified.",
+    "A next-metadata-start/capped range is an inspection bound, not body extent proof.",
+    "State dispatch/yield/field semantics have not been recovered by this graph extraction."
+   ]
+  }
+ },
+ "disassembly_verification": {
+  "tool": "capstone 5.0.7, AArch64 little-endian, base 0x220457c, .bin SHA 564483869398e8b5cbf4fbb08687ac182e7383d040044bf40b3ea94f084c7d29 (7208 bytes, verified)",
+  "linear_instructions": 1802,
+  "census_reachable_instructions": 1587,
+  "census_addresses_all_real_instructions": true,
+  "linear_only_not_reachable_per_census": 215,
+  "bl_blr_total_linear": 331,
+  "bl_blr_reachable_per_census": 324,
+  "bl_indirect_register_reachable": 0,
+  "calls_match_census_site_and_target_reachable": "324/324",
+  "linear_only_extra_calls": "7 immediate BL (sites 0x2205854, 0x220585c, 0x2205d88, 0x2205d90, 0x2205db8, 0x22060d4, 0x2206180), all in linear regions the census graph does not reach; they are real instructions but outside the reachable flow — recorded, not used as evidence",
+  "distinct_bl_targets_reachable": 81,
+  "edge_kinds": {
+   "fallthrough": 1559,
+   "taken": 145,
+   "BR": 1,
+   "RET": 1
+  },
+  "ret_sites": [
+   "0x2205fd0"
+  ],
+  "ret_counted_as_taken": false,
+  "taken_targets_all_inside_window": true,
+  "window_last_instruction": "0x22061a0 b #0x2205dc0 (backward branch; window ends mid-body; exclusive_stop 0x22061a4 == next_metadata_start)",
+  "prologue": "0x220457c sub sp, sp, #0x110; frame saves (same shape as siblings)",
+  "game_code_calls": [
+   {
+    "site": "0x2204ee8",
+    "mnemonic": "bl",
+    "target": "0x1cb12f8",
+    "metadata_target": "PazuCore.WindowManager.HideClickBlocker"
+   },
+   {
+    "site": "0x2205294",
+    "mnemonic": "bl",
+    "target": "0x1cb12f8",
+    "metadata_target": "PazuCore.WindowManager.HideClickBlocker"
+   },
+   {
+    "site": "0x2204d88",
+    "mnemonic": "bl",
+    "target": "0x209a8f8",
+    "metadata_target": "PWC.UGC.UGCManager.ToggleEditMode"
+   }
+  ],
+  "qa_cross_child_calls": [
+   {
+    "site": "0x2204fa0",
+    "mnemonic": "bl",
+    "target": "0x21fdecc",
+    "metadata_target": "PWC.QA.RTA.RTALevelsTester.GetAllLevelsToTestAsync",
+    "note": "Entry wrapper of sibling batch-22 child 020013ec (its MoveNext is at 0x22039f4). Cross-child call inside the same batch; the sibling is itself partial."
+   },
+   {
+    "site": "0x2205674",
+    "mnemonic": "bl",
+    "target": "0x2201208",
+    "metadata_target": "PWC.QA.RTA.RTALevelsTester.TestWorldByNameAndGetErrorsAsync_Internal",
+    "note": "Another T026 async machine (not in this batch); its own verdict is pending elsewhere."
+   },
+   {
+    "site": "0x22049e4",
+    "mnemonic": "bl",
+    "target": "0x22010f4",
+    "metadata_target": "PWC.QA.RTA.RTALevelsTester.StartTestAsync",
+    "note": "Self-entry call: this machine's MoveNext calls the StartTestAsync entry wrapper. No semantics claimed for why (re-entry/restart path unproven)."
+   }
+  ]
+ },
+ "jump_table_resolved": {
+  "dispatch_site": "0x2204994 br x9 (census BR edge, target null)",
+  "dispatch_shape": "0x2204974 ldr w11, [x19] (state); 0x2204978 cmp w11, #6; 0x220497c b.hi #0x2204ea4; 0x2204980 adrp x8, #0xb56000; 0x2204984 add x8, x8, #0x642; 0x2204988 adr x9, #0x2204998; 0x220498c ldrh w10, [x8, x11, lsl #1]; 0x2204990 add x9, x9, x10, lsl #2; 0x2204994 br x9",
+  "table": {
+   "vaddr": "0xb56642",
+   "file_offset": "0xb56642",
+   "segment": "PT_LOAD 1 (vaddr 0x0, offset 0x0, .rodata)",
+   "source": "il2cpp_in/libil2cpp.so, SHA b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728 (verified after download from main), read-only",
+   "entries_uint16": [
+    "0x0",
+    "0x157",
+    "0x3b",
+    "0xa7",
+    "0x35",
+    "0x163",
+    "0x16b"
+   ],
+   "base": "0x2204998",
+   "scale": "entry * 4"
+  },
+  "state_targets": [
+   {
+    "state": 0,
+    "target": "0x2204998",
+    "first_instruction": "ldr x8, [x19, #0x60]",
+    "awaiter_field": "<>u__1 (TaskAwaiter, offset 0x60)"
+   },
+   {
+    "state": 1,
+    "target": "0x2204ef4",
+    "first_instruction": "ldr x8, [x19, #0x68]",
+    "awaiter_field": "<>u__2 (TaskAwaiter<List`1<RTAErrorData>>, offset 0x68)"
+   },
+   {
+    "state": 2,
+    "target": "0x2204a84",
+    "first_instruction": "ldr x8, [x19, #0x60]",
+    "awaiter_field": "<>u__1 (TaskAwaiter, offset 0x60)"
+   },
+   {
+    "state": 3,
+    "target": "0x2204c34",
+    "first_instruction": "ldr x8, [x19, #0x70]",
+    "awaiter_field": "<>u__3 (TaskAwaiter<String>, offset 0x70)"
+   },
+   {
+    "state": 4,
+    "target": "0x2204a6c",
+    "first_instruction": "ldr x8, [x19, #0x60]",
+    "awaiter_field": "<>u__1 (TaskAwaiter, offset 0x60)"
+   },
+   {
+    "state": 5,
+    "target": "0x2204f24",
+    "first_instruction": "ldr x8, [x19, #0x78]",
+    "awaiter_field": "<>u__4 (TaskAwaiter<Dictionary`2<LevelWorldType, List`1<LevelType>>>, offset 0x78)"
+   },
+   {
+    "state": 6,
+    "target": "0x2204f44",
+    "first_instruction": "ldr x8, [x19, #0x90]",
+    "awaiter_field": "<>u__5 (TaskAwaiter<List`1<String>>, offset 0x90)"
+   }
+  ],
+  "verification": "All 7 targets are real instructions in the verified .bin window (capstone). Each target's first instruction loads the awaiter field whose offset matches the .cs field layout exactly (0x60/0x68/0x70/0x78/0x90). The 7 states are 0..6 (cmp w11, #6; b.hi out-of-range).",
+  "census_gap": "None of the 7 dispatch targets is in the census reachable set: the census graph did not follow the BR edge (target null), so the awaiter-resume entries — and whatever follows them — are missing from the 1587 reachable instructions. The reachable set therefore under-covers the resume paths. Recorded as a measurement gap, not a verdict driver."
+ },
+ "methods": {
+  "move": {
+   "name": "MoveNext",
+   "method_definition_index": 28968,
+   "token": "0x06007129",
+   "rid": 28969,
+   "slot": 4,
+   "vaddr": "0x220457c",
+   "file_offset": "0x220057c",
+   "file_offset_delta": "0x4000",
+   "file_offset_delta_source": "measured from this child's own census metadata_targets, all delta 0x4000; independently confirmed by the ELF program headers of il2cpp_in/libil2cpp.so (text segment vaddr 0x1914d6c, offset 0x1910d6c, delta 0x4000)"
+  }
+ },
+ "calls": [
+  {
+   "site": "0x22045b0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045bc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045c8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045d4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045e0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045ec",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22045f8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204604",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204610",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220461c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204628",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204634",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204640",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220464c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204658",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204664",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204670",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220467c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204688",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204694",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046a0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046ac",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046b8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046c4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046d0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046dc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046e8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22046f4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204700",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220470c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204718",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204724",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204730",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220473c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204748",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204754",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204760",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220476c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204778",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204784",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204790",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220479c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047a8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047b4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047c0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047cc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047d8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047e4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047f0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22047fc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204808",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204814",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204820",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220482c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204838",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204844",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204850",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220485c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204868",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204874",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204880",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220488c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204898",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048a4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048b0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048bc",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048c8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048d4",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048e0",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048ec",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22048f8",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204904",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204910",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220491c",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204928",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204934",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204940",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204eac",
+   "kind": "BL",
+   "target": "0x2220cb4",
+   "file_offset": "0x221ccb4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAManager",
+    "name": "IsActive",
+    "token": "0x06007135",
+    "method_definition_index": 28980,
+    "parameter_count": 0,
+    "vaddr": "0x2220cb4",
+    "file_offset": "0x221ccb4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204eb8",
+   "kind": "BL",
+   "target": "0x2220db4",
+   "file_offset": "0x221cdb4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAManager",
+    "name": "IsTesting",
+    "token": "0x06007136",
+    "method_definition_index": 28981,
+    "parameter_count": 0,
+    "vaddr": "0x2220db4",
+    "file_offset": "0x221cdb4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ec4",
+   "kind": "BL",
+   "target": "0x2220e04",
+   "file_offset": "0x221ce04",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAManager",
+    "name": "IsStopped",
+    "token": "0x06007137",
+    "method_definition_index": 28982,
+    "parameter_count": 0,
+    "vaddr": "0x2220e04",
+    "file_offset": "0x221ce04"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ee8",
+   "kind": "BL",
+   "target": "0x1cb12f8",
+   "file_offset": "0x1cad2f8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PazuCore.WindowManager",
+    "name": "HideClickBlocker",
+    "token": "0x060010f5",
+    "method_definition_index": 4340,
+    "parameter_count": 0,
+    "vaddr": "0x1cb12f8",
+    "file_offset": "0x1cad2f8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f34",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f44",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f54",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f64",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f74",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f84",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205fa0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205fb0",
+   "kind": "BL",
+   "target": "0x307bb90",
+   "file_offset": "0x3077b90",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205404",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205408",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220540c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205410",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205414",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205dcc",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ddc",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205de8",
+   "kind": "BL",
+   "target": "0x1b88dac",
+   "file_offset": "0x1b84dac",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205df4",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e0c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e1c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e2c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e3c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e4c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e5c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e6c",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e78",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e84",
+   "kind": "BL",
+   "target": "0x1b886fc",
+   "file_offset": "0x1b846fc",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205e94",
+   "kind": "BL",
+   "target": "0x307bdc0",
+   "file_offset": "0x3077dc0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220603c",
+   "kind": "BL",
+   "target": "0x3f93aa0",
+   "file_offset": "0x3f8faa0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206054",
+   "kind": "BL",
+   "target": "0x3f93ab0",
+   "file_offset": "0x3f8fab0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220605c",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206060",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206064",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220606c",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ff0",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ffc",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206000",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206008",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220600c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206010",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206014",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206018",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206020",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206024",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206028",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220602c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206030",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206034",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206134",
+   "kind": "BL",
+   "target": "0x3f939e0",
+   "file_offset": "0x3f8f9e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220613c",
+   "kind": "BL",
+   "target": "0x3f939f0",
+   "file_offset": "0x3f8f9f0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ec4",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205eec",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f00",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "Log",
+    "token": "0x060001cb",
+    "method_definition_index": 85539,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5578",
+    "file_offset": "0x3ca1578"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205f10",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALogger",
+    "name": "Stop",
+    "token": "0x060071a3",
+    "method_definition_index": 29090,
+    "parameter_count": 0,
+    "vaddr": "0x2233cc4",
+    "file_offset": "0x222fcc4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206164",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2206170",
+   "kind": "BL",
+   "target": "0x1b88978",
+   "file_offset": "0x1b84978",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22060dc",
+   "kind": "BL",
+   "target": "0x1c4d150",
+   "file_offset": "0x1c49150",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205270",
+   "kind": "BL",
+   "target": "0x2220e54",
+   "file_offset": "0x221ce54",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAManager",
+    "name": "IsPaused",
+    "token": "0x06007138",
+    "method_definition_index": 28983,
+    "parameter_count": 0,
+    "vaddr": "0x2220e54",
+    "file_offset": "0x221ce54"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205294",
+   "kind": "BL",
+   "target": "0x1cb12f8",
+   "file_offset": "0x1cad2f8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PazuCore.WindowManager",
+    "name": "HideClickBlocker",
+    "token": "0x060010f5",
+    "method_definition_index": 4340,
+    "parameter_count": 0,
+    "vaddr": "0x1cb12f8",
+    "file_offset": "0x1cad2f8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220529c",
+   "kind": "BL",
+   "target": "0x2235098",
+   "file_offset": "0x2231098",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTATaskCoroutineBridge",
+    "name": "WaitEndOfFrame",
+    "token": "0x060071bd",
+    "method_definition_index": 29116,
+    "parameter_count": 0,
+    "vaddr": "0x2235098",
+    "file_offset": "0x2231098"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22052a8",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "GetAwaiter",
+    "token": "0x06001422",
+    "method_definition_index": 41574,
+    "parameter_count": 0,
+    "vaddr": "0x33cbf2c",
+    "file_offset": "0x33c7f2c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22052b8",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "get_IsCompleted",
+    "token": "0x060020df",
+    "method_definition_index": 44835,
+    "parameter_count": 0,
+    "vaddr": "0x3283b04",
+    "file_offset": "0x327fb04"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22052d4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22052ec",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205308",
+   "kind": "BL",
+   "target": "0x23fe6b0",
+   "file_offset": "0x23fa6b0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22049b4",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "GetResult",
+    "token": "0x060020e1",
+    "method_definition_index": 44837,
+    "parameter_count": 0,
+    "vaddr": "0x3283bd0",
+    "file_offset": "0x327fbd0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22049d4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22049e4",
+   "kind": "BL",
+   "target": "0x22010f4",
+   "file_offset": "0x21fd0f4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+    "name": "StartTestAsync",
+    "token": "0x06007111",
+    "method_definition_index": 28944,
+    "parameter_count": 2,
+    "vaddr": "0x22010f4",
+    "file_offset": "0x21fd0f4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22049f8",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204a10",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204a30",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204a48",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204a64",
+   "kind": "BL",
+   "target": "0x23f7610",
+   "file_offset": "0x23f3610",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204f18",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053ec",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053f0",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053f4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053f8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053fc",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205400",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220531c",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205328",
+   "kind": "BL",
+   "target": "0x38e9bc0",
+   "file_offset": "0x38e5bc0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "System.dll",
+    "declaring_type": "System.Diagnostics.Stopwatch",
+    "name": ".ctor",
+    "token": "0x060004f7",
+    "method_definition_index": 64441,
+    "parameter_count": 0,
+    "vaddr": "0x38e9bc0",
+    "file_offset": "0x38e5bc0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220533c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220534c",
+   "kind": "BL",
+   "target": "0x38e9e7c",
+   "file_offset": "0x38e5e7c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "System.dll",
+    "declaring_type": "System.Diagnostics.Stopwatch",
+    "name": "Start",
+    "token": "0x060004fc",
+    "method_definition_index": 64446,
+    "parameter_count": 0,
+    "vaddr": "0x38e9e7c",
+    "file_offset": "0x38e5e7c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205364",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220536c",
+   "kind": "BL",
+   "target": "0x2228fb8",
+   "file_offset": "0x2224fb8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+    "name": "ResetWorld",
+    "token": "0x0600717a",
+    "method_definition_index": 29049,
+    "parameter_count": 0,
+    "vaddr": "0x2228fb8",
+    "file_offset": "0x2224fb8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205378",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "GetAwaiter",
+    "token": "0x06001422",
+    "method_definition_index": 41574,
+    "parameter_count": 0,
+    "vaddr": "0x33cbf2c",
+    "file_offset": "0x33c7f2c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205388",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "get_IsCompleted",
+    "token": "0x060020df",
+    "method_definition_index": 44835,
+    "parameter_count": 0,
+    "vaddr": "0x3283b04",
+    "file_offset": "0x327fb04"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053a8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053c0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053dc",
+   "kind": "BL",
+   "target": "0x23fe6b0",
+   "file_offset": "0x23fa6b0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204aa8",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "GetResult",
+    "token": "0x060020e1",
+    "method_definition_index": 44837,
+    "parameter_count": 0,
+    "vaddr": "0x3283bd0",
+    "file_offset": "0x327fbd0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ac4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204acc",
+   "kind": "BL",
+   "target": "0x2221f10",
+   "file_offset": "0x221df10",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAManager",
+    "name": "GetDirectoryPath",
+    "token": "0x06007134",
+    "method_definition_index": 28979,
+    "parameter_count": 0,
+    "vaddr": "0x2221f10",
+    "file_offset": "0x221df10"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ae4",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Concat",
+    "token": "0x0600023e",
+    "method_definition_index": 36994,
+    "parameter_count": 3,
+    "vaddr": "0x31dfa68",
+    "file_offset": "0x31dba68"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204af8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b04",
+   "kind": "BL",
+   "target": "0x32b4054",
+   "file_offset": "0x32b0054",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.IO.Directory",
+    "name": "Exists",
+    "token": "0x060026f4",
+    "method_definition_index": 46392,
+    "parameter_count": 1,
+    "vaddr": "0x32b4054",
+    "file_offset": "0x32b0054"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b18",
+   "kind": "BL",
+   "target": "0x32b49e4",
+   "file_offset": "0x32b09e4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.IO.Directory",
+    "name": "Delete",
+    "token": "0x06002702",
+    "method_definition_index": 46406,
+    "parameter_count": 2,
+    "vaddr": "0x32b49e4",
+    "file_offset": "0x32b09e4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b30",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b4c",
+   "kind": "BL",
+   "target": "0x22339fc",
+   "file_offset": "0x222f9fc",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALogger",
+    "name": ".ctor",
+    "token": "0x060071a2",
+    "method_definition_index": 29089,
+    "parameter_count": 4,
+    "vaddr": "0x22339fc",
+    "file_offset": "0x222f9fc"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b5c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b74",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b7c",
+   "kind": "BL",
+   "target": "0x222196c",
+   "file_offset": "0x221d96c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+    "name": "GetAllWorldTypesSceneNames",
+    "token": "0x06007172",
+    "method_definition_index": 29041,
+    "parameter_count": 0,
+    "vaddr": "0x222196c",
+    "file_offset": "0x221d96c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b88",
+   "kind": "BL",
+   "target": "0x2221cdc",
+   "file_offset": "0x221dcdc",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+    "name": "IsSceneLoaded",
+    "token": "0x06007179",
+    "method_definition_index": 29048,
+    "parameter_count": 2,
+    "vaddr": "0x2221cdc",
+    "file_offset": "0x221dcdc"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204b9c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ba4",
+   "kind": "BL",
+   "target": "0x2221d7c",
+   "file_offset": "0x221dd7c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+    "name": "GetCurrentWorldSceneName",
+    "token": "0x06007173",
+    "method_definition_index": 29042,
+    "parameter_count": 0,
+    "vaddr": "0x2221d7c",
+    "file_offset": "0x221dd7c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204bac",
+   "kind": "BL",
+   "target": "0x221ea78",
+   "file_offset": "0x221aa78",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAGameUtils",
+    "name": "LoadSceneAsync",
+    "token": "0x06007174",
+    "method_definition_index": 29043,
+    "parameter_count": 1,
+    "vaddr": "0x221ea78",
+    "file_offset": "0x221aa78"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204bc0",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204bd8",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204bf8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204c10",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204c2c",
+   "kind": "BL",
+   "target": "0x23f7610",
+   "file_offset": "0x23f3610",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204c60",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204c78",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204c90",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ca8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204cd0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ce0",
+   "kind": "BL",
+   "target": "0x3ccab90",
+   "file_offset": "0x3cc6b90",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Inequality",
+    "token": "0x060007c7",
+    "method_definition_index": 87071,
+    "parameter_count": 2,
+    "vaddr": "0x3ccab90",
+    "file_offset": "0x3cc6b90"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204cf4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d08",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d20",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d44",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d58",
+   "kind": "BL",
+   "target": "0x1b886e8",
+   "file_offset": "0x1b846e8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d70",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d88",
+   "kind": "BL",
+   "target": "0x209a8f8",
+   "file_offset": "0x20968f8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.UGC.UGCManager",
+    "name": "ToggleEditMode",
+    "token": "0x06005b0c",
+    "method_definition_index": 23307,
+    "parameter_count": 0,
+    "vaddr": "0x209a8f8",
+    "file_offset": "0x20968f8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204d98",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204da8",
+   "kind": "BL",
+   "target": "0x25baf74",
+   "file_offset": "0x25b6f74",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204db4",
+   "kind": "BL",
+   "target": "0x3ccb8d8",
+   "file_offset": "0x3cc78d8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Object",
+    "name": "op_Equality",
+    "token": "0x060007c6",
+    "method_definition_index": 87070,
+    "parameter_count": 2,
+    "vaddr": "0x3ccb8d8",
+    "file_offset": "0x3cc78d8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204dd0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204dd8",
+   "kind": "BL",
+   "target": "0x3cdb658",
+   "file_offset": "0x3cd7658",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.SceneManagement.SceneManager",
+    "name": "GetActiveScene",
+    "token": "0x060009ba",
+    "method_definition_index": 87570,
+    "parameter_count": 0,
+    "vaddr": "0x3cdb658",
+    "file_offset": "0x3cd7658"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204de8",
+   "kind": "BL",
+   "target": "0x3cdad18",
+   "file_offset": "0x3cd6d18",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.SceneManagement.Scene",
+    "name": "get_name",
+    "token": "0x060009a1",
+    "method_definition_index": 87545,
+    "parameter_count": 0,
+    "vaddr": "0x3cdad18",
+    "file_offset": "0x3cd6d18"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e0c",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Concat",
+    "token": "0x0600023e",
+    "method_definition_index": 36994,
+    "parameter_count": 3,
+    "vaddr": "0x31dfa68",
+    "file_offset": "0x31dba68"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e28",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e34",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "LogError",
+    "token": "0x060001cf",
+    "method_definition_index": 85543,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5b88",
+    "file_offset": "0x3ca1b88"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e4c",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Concat",
+    "token": "0x0600023d",
+    "method_definition_index": 36993,
+    "parameter_count": 2,
+    "vaddr": "0x31d3914",
+    "file_offset": "0x31cf914"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e5c",
+   "kind": "BL",
+   "target": "0x2234710",
+   "file_offset": "0x2230710",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAScreenCapturer",
+    "name": "SaveScreenCaptureAsync",
+    "token": "0x060071ac",
+    "method_definition_index": 29099,
+    "parameter_count": 3,
+    "vaddr": "0x2234710",
+    "file_offset": "0x2230710"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e68",
+   "kind": "BL",
+   "target": "0x33cbf2c",
+   "file_offset": "0x33c7f2c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Threading.Tasks.Task",
+    "name": "GetAwaiter",
+    "token": "0x06001422",
+    "method_definition_index": 41574,
+    "parameter_count": 0,
+    "vaddr": "0x33cbf2c",
+    "file_offset": "0x33c7f2c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e78",
+   "kind": "BL",
+   "target": "0x3283b04",
+   "file_offset": "0x327fb04",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "get_IsCompleted",
+    "token": "0x060020df",
+    "method_definition_index": 44835,
+    "parameter_count": 0,
+    "vaddr": "0x3283b04",
+    "file_offset": "0x327fb04"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e88",
+   "kind": "BL",
+   "target": "0x3283bd0",
+   "file_offset": "0x327fbd0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Runtime.CompilerServices.TaskAwaiter",
+    "name": "GetResult",
+    "token": "0x060020e1",
+    "method_definition_index": 44837,
+    "parameter_count": 0,
+    "vaddr": "0x3283bd0",
+    "file_offset": "0x327fbd0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204e98",
+   "kind": "BL",
+   "target": "0x2233cc4",
+   "file_offset": "0x222fcc4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALogger",
+    "name": "Stop",
+    "token": "0x060071a3",
+    "method_definition_index": 29090,
+    "parameter_count": 0,
+    "vaddr": "0x2233cc4",
+    "file_offset": "0x222fcc4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053e8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22051dc",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22051f4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205210",
+   "kind": "BL",
+   "target": "0x23fe6b0",
+   "file_offset": "0x23fa6b0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204f78",
+   "kind": "BL",
+   "target": "0x28b18e0",
+   "file_offset": "0x28ad8e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204f94",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204fa0",
+   "kind": "BL",
+   "target": "0x21fdecc",
+   "file_offset": "0x21f9ecc",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+    "name": "GetAllLevelsToTestAsync",
+    "token": "0x0600710f",
+    "method_definition_index": 28942,
+    "parameter_count": 2,
+    "vaddr": "0x21fdecc",
+    "file_offset": "0x21f9ecc"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204fb4",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204fcc",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204fe4",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2204ff4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220500c",
+   "kind": "BL",
+   "target": "0x28b18e0",
+   "file_offset": "0x28ad8e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205028",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205048",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205084",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22050a8",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22050c4",
+   "kind": "BL",
+   "target": "0x2b2db6c",
+   "file_offset": "0x2b29b6c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22050e0",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22050f8",
+   "kind": "BL",
+   "target": "0x2513248",
+   "file_offset": "0x250f248",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205108",
+   "kind": "BL",
+   "target": "0x31e0d58",
+   "file_offset": "0x31dcd58",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Join",
+    "token": "0x0600024f",
+    "method_definition_index": 37011,
+    "parameter_count": 2,
+    "vaddr": "0x31e0d58",
+    "file_offset": "0x31dcd58"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220511c",
+   "kind": "BL",
+   "target": "0x31e040c",
+   "file_offset": "0x31dc40c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000242",
+    "method_definition_index": 36998,
+    "parameter_count": 3,
+    "vaddr": "0x31e040c",
+    "file_offset": "0x31dc40c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205138",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205144",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "Log",
+    "token": "0x060001cb",
+    "method_definition_index": 85539,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5578",
+    "file_offset": "0x3ca1578"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205160",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205168",
+   "kind": "BL",
+   "target": "0x2200da0",
+   "file_offset": "0x21fcda0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+    "name": "DictionaryToList",
+    "token": "0x06007110",
+    "method_definition_index": 28943,
+    "parameter_count": 1,
+    "vaddr": "0x2200da0",
+    "file_offset": "0x21fcda0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205178",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205188",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220519c",
+   "kind": "BL",
+   "target": "0x2cefee8",
+   "file_offset": "0x2cebee8",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22051ac",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a18",
+   "kind": "BL",
+   "target": "0x28b18e0",
+   "file_offset": "0x28ad8e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a30",
+   "kind": "BL",
+   "target": "0x38e9ee4",
+   "file_offset": "0x38e5ee4",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "System.dll",
+    "declaring_type": "System.Diagnostics.Stopwatch",
+    "name": "Stop",
+    "token": "0x060004fd",
+    "method_definition_index": 64447,
+    "parameter_count": 0,
+    "vaddr": "0x38e9ee4",
+    "file_offset": "0x38e5ee4"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a40",
+   "kind": "BL",
+   "target": "0x38e9bc8",
+   "file_offset": "0x38e5bc8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "System.dll",
+    "declaring_type": "System.Diagnostics.Stopwatch",
+    "name": "get_Elapsed",
+    "token": "0x060004f8",
+    "method_definition_index": 64442,
+    "parameter_count": 0,
+    "vaddr": "0x38e9bc8",
+    "file_offset": "0x38e5bc8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a60",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a6c",
+   "kind": "BL",
+   "target": "0x336e13c",
+   "file_offset": "0x336a13c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.TimeSpan",
+    "name": "get_Hours",
+    "token": "0x06000a1a",
+    "method_definition_index": 39006,
+    "parameter_count": 0,
+    "vaddr": "0x336e13c",
+    "file_offset": "0x336a13c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a88",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205a98",
+   "kind": "BL",
+   "target": "0x336e180",
+   "file_offset": "0x336a180",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.TimeSpan",
+    "name": "get_Minutes",
+    "token": "0x06000a1b",
+    "method_definition_index": 39007,
+    "parameter_count": 0,
+    "vaddr": "0x336e180",
+    "file_offset": "0x336a180"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ab4",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ac4",
+   "kind": "BL",
+   "target": "0x336e1c8",
+   "file_offset": "0x336a1c8",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.TimeSpan",
+    "name": "get_Seconds",
+    "token": "0x06000a1c",
+    "method_definition_index": 39008,
+    "parameter_count": 0,
+    "vaddr": "0x336e1c8",
+    "file_offset": "0x336a1c8"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ae0",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b00",
+   "kind": "BL",
+   "target": "0x31e0450",
+   "file_offset": "0x31dc450",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000243",
+    "method_definition_index": 36999,
+    "parameter_count": 4,
+    "vaddr": "0x31e0450",
+    "file_offset": "0x31dc450"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b28",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b50",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b70",
+   "kind": "BL",
+   "target": "0x31e0450",
+   "file_offset": "0x31dc450",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000243",
+    "method_definition_index": 36999,
+    "parameter_count": 4,
+    "vaddr": "0x31e0450",
+    "file_offset": "0x31dc450"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b8c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205b98",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "LogError",
+    "token": "0x060001cf",
+    "method_definition_index": 85543,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5b88",
+    "file_offset": "0x3ca1b88"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205bc4",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205bd8",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "LogError",
+    "token": "0x060001cf",
+    "method_definition_index": 85543,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5b88",
+    "file_offset": "0x3ca1b88"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205bf4",
+   "kind": "BL",
+   "target": "0x2cf12b4",
+   "file_offset": "0x2ced2b4",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205c30",
+   "kind": "BL",
+   "target": "0x29c0b20",
+   "file_offset": "0x29bcb20",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205c4c",
+   "kind": "BL",
+   "target": "0x2509300",
+   "file_offset": "0x2505300",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205c68",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205c7c",
+   "kind": "BL",
+   "target": "0x31e040c",
+   "file_offset": "0x31dc40c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000242",
+    "method_definition_index": 36998,
+    "parameter_count": 3,
+    "vaddr": "0x31e040c",
+    "file_offset": "0x31dc40c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205c98",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205ca4",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "LogError",
+    "token": "0x060001cf",
+    "method_definition_index": 85543,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5b88",
+    "file_offset": "0x3ca1b88"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205cc0",
+   "kind": "BL",
+   "target": "0x2cf12b4",
+   "file_offset": "0x2ced2b4",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205cdc",
+   "kind": "BL",
+   "target": "0x29c0b20",
+   "file_offset": "0x29bcb20",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205cf0",
+   "kind": "BL",
+   "target": "0x31dffdc",
+   "file_offset": "0x31dbfdc",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "IsNullOrEmpty",
+    "token": "0x060002b0",
+    "method_definition_index": 37108,
+    "parameter_count": 1,
+    "vaddr": "0x31dffdc",
+    "file_offset": "0x31dbfdc"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205d04",
+   "kind": "BL",
+   "target": "0x31d3914",
+   "file_offset": "0x31cf914",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Concat",
+    "token": "0x0600023d",
+    "method_definition_index": 36993,
+    "parameter_count": 2,
+    "vaddr": "0x31d3914",
+    "file_offset": "0x31cf914"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205d20",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205d2c",
+   "kind": "BL",
+   "target": "0x3ca5b88",
+   "file_offset": "0x3ca1b88",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "LogError",
+    "token": "0x060001cf",
+    "method_definition_index": 85543,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5b88",
+    "file_offset": "0x3ca1b88"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205d54",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220555c",
+   "kind": "BL",
+   "target": "0x250b264",
+   "file_offset": "0x2507264",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205584",
+   "kind": "BL",
+   "target": "0x338d9a0",
+   "file_offset": "0x33899a0",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.Enum",
+    "name": "ToString",
+    "token": "0x06000dba",
+    "method_definition_index": 39934,
+    "parameter_count": 0,
+    "vaddr": "0x338d9a0",
+    "file_offset": "0x33899a0"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205598",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22055b8",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22055d4",
+   "kind": "BL",
+   "target": "0x28b18e0",
+   "file_offset": "0x28ad8e0",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22055f0",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205610",
+   "kind": "BL",
+   "target": "0x31e0450",
+   "file_offset": "0x31dc450",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000243",
+    "method_definition_index": 36999,
+    "parameter_count": 4,
+    "vaddr": "0x31e0450",
+    "file_offset": "0x31dc450"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220562c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205638",
+   "kind": "BL",
+   "target": "0x3ca5578",
+   "file_offset": "0x3ca1578",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "UnityEngine.CoreModule.dll",
+    "declaring_type": "UnityEngine.Debug",
+    "name": "Log",
+    "token": "0x060001cb",
+    "method_definition_index": 85539,
+    "parameter_count": 1,
+    "vaddr": "0x3ca5578",
+    "file_offset": "0x3ca1578"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220565c",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205674",
+   "kind": "BL",
+   "target": "0x2201208",
+   "file_offset": "0x21fd208",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTALevelsTester",
+    "name": "TestWorldByNameAndGetErrorsAsync_Internal",
+    "token": "0x06007112",
+    "method_definition_index": 28945,
+    "parameter_count": 4,
+    "vaddr": "0x2201208",
+    "file_offset": "0x21fd208"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205688",
+   "kind": "BL",
+   "target": "0x2fdf860",
+   "file_offset": "0x2fdb860",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22056a0",
+   "kind": "BL",
+   "target": "0x2fc1134",
+   "file_offset": "0x2fbd134",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22056b8",
+   "kind": "BL",
+   "target": "0x2fc1164",
+   "file_offset": "0x2fbd164",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22056d8",
+   "kind": "BL",
+   "target": "0x2cf12b4",
+   "file_offset": "0x2ced2b4",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205724",
+   "kind": "BL",
+   "target": "0x29c0b20",
+   "file_offset": "0x29bcb20",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220574c",
+   "kind": "BL",
+   "target": "0x1b88864",
+   "file_offset": "0x1b84864",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205760",
+   "kind": "BL",
+   "target": "0x31e040c",
+   "file_offset": "0x31dc40c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Format",
+    "token": "0x06000242",
+    "method_definition_index": 36998,
+    "parameter_count": 3,
+    "vaddr": "0x31e040c",
+    "file_offset": "0x31dc40c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205778",
+   "kind": "BL",
+   "target": "0x31e1930",
+   "file_offset": "0x31dd930",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Replace",
+    "token": "0x06000258",
+    "method_definition_index": 37020,
+    "parameter_count": 2,
+    "vaddr": "0x31e1930",
+    "file_offset": "0x31dd930"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220578c",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057a8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057c0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057dc",
+   "kind": "BL",
+   "target": "0x23f7610",
+   "file_offset": "0x23f3610",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220587c",
+   "kind": "BL",
+   "target": "0x29c0b1c",
+   "file_offset": "0x29bcb1c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22058a8",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22058d0",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22058ec",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205900",
+   "kind": "BL",
+   "target": "0x2eae6ec",
+   "file_offset": "0x2eaa6ec",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220591c",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220592c",
+   "kind": "BL",
+   "target": "0x2cf1e18",
+   "file_offset": "0x2cede18",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205958",
+   "kind": "BL",
+   "target": "0x31dfa68",
+   "file_offset": "0x31dba68",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "mscorlib.dll",
+    "declaring_type": "System.String",
+    "name": "Concat",
+    "token": "0x0600023e",
+    "method_definition_index": 36994,
+    "parameter_count": 3,
+    "vaddr": "0x31dfa68",
+    "file_offset": "0x31dba68"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220596c",
+   "kind": "BL",
+   "target": "0x1b88970",
+   "file_offset": "0x1b84970",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x220597c",
+   "kind": "BL",
+   "target": "0x21fd67c",
+   "file_offset": "0x21f967c",
+   "file_offset_source": "census verbatim",
+   "metadata_target": {
+    "image": "Assembly-CSharp.dll",
+    "declaring_type": "PWC.QA.RTA.RTAErrorData",
+    "name": ".ctor",
+    "token": "0x060070ba",
+    "method_definition_index": 28857,
+    "parameter_count": 2,
+    "vaddr": "0x21fd67c",
+    "file_offset": "0x21f967c"
+   },
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22059c8",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22059f4",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22059e4",
+   "kind": "BL",
+   "target": "0x2cf071c",
+   "file_offset": "0x2cec71c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057e4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057e8",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22057ec",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x22053e4",
+   "kind": "BL",
+   "target": "0x1b88980",
+   "file_offset": "0x1b84980",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205230",
+   "kind": "BL",
+   "target": "0x1b88694",
+   "file_offset": "0x1b84694",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205248",
+   "kind": "BL",
+   "target": "0x1b8885c",
+   "file_offset": "0x1b8485c",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  },
+  {
+   "site": "0x2205264",
+   "kind": "BL",
+   "target": "0x23f7610",
+   "file_offset": "0x23f3610",
+   "file_offset_source": "derived from this child's own measured delta 0x4000",
+   "metadata_target": null,
+   "exceptions": "not modeled",
+   "returns": "assumed for local fallthrough only"
+  }
+ ],
+ "owner_cs": {
+  "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTALevelsTester.cs",
+  "sha256": "0fc85464a354648e907739dc5062fa8e7d6dcedc0b518e631ea47d796e4574a8",
+  "lines": 281,
+  "owner_class": "public static class RTALevelsTester, namespace PWC.QA.RTA (line 3)",
+  "machine_declaration": "private struct <StartTestAsync>d__12 : IAsyncStateMachine, lines 115-140",
+  "machine_lines": "115-140",
+  "fields": [
+   {
+    "name": "<>1__state",
+    "type": "int",
+    "offset": "0x0",
+    "line": 117
+   },
+   {
+    "name": "<>t__builder",
+    "type": "AsyncTaskMethodBuilder<List`1<RTAErrorData>>",
+    "offset": "0x8",
+    "line": 118
+   },
+   {
+    "name": "levelsToTest",
+    "type": "Dictionary<LevelWorldType, List`1<LevelType>>",
+    "offset": "0x20",
+    "line": 119
+   },
+   {
+    "name": "runWithSwitchers",
+    "type": "bool",
+    "offset": "0x28",
+    "line": 120
+   },
+   {
+    "name": "<stopWatch>5__2",
+    "type": "Stopwatch",
+    "offset": "0x30",
+    "line": 121
+   },
+   {
+    "name": "<name>5__3",
+    "type": "string",
+    "offset": "0x38",
+    "line": 122
+   },
+   {
+    "name": "<directory>5__4",
+    "type": "string",
+    "offset": "0x40",
+    "line": 123
+   },
+   {
+    "name": "<logger>5__5",
+    "type": "RTALogger",
+    "offset": "0x48",
+    "line": 124
+   },
+   {
+    "name": "<levelsToTestList>5__6",
+    "type": "List<LevelType>",
+    "offset": "0x50",
+    "line": 125
+   },
+   {
+    "name": "<failedWorldNameWithErrors>5__7",
+    "type": "List<RTAErrorData>",
+    "offset": "0x58",
+    "line": 126
+   },
+   {
+    "name": "<>u__1",
+    "type": "TaskAwaiter",
+    "offset": "0x60",
+    "line": 127
+   },
+   {
+    "name": "<>u__2",
+    "type": "TaskAwaiter<List`1<RTAErrorData>>",
+    "offset": "0x68",
+    "line": 128
+   },
+   {
+    "name": "<>u__3",
+    "type": "TaskAwaiter<String>",
+    "offset": "0x70",
+    "line": 129
+   },
+   {
+    "name": "<>u__4",
+    "type": "TaskAwaiter<Dictionary`2<LevelWorldType, List`1<LevelType>>>",
+    "offset": "0x78",
+    "line": 130
+   },
+   {
+    "name": "<i>5__8",
+    "type": "int",
+    "offset": "0x80",
+    "line": 131
+   },
+   {
+    "name": "<worldName>5__9",
+    "type": "string",
+    "offset": "0x88",
+    "line": 132
+   },
+   {
+    "name": "<>u__5",
+    "type": "TaskAwaiter<List`1<String>>",
+    "offset": "0x90",
+    "line": 133
+   }
+  ],
+  "methods_shown_empty": [
+   {
+    "line": 135,
+    "name": "MoveNext()"
+   },
+   {
+    "line": 138,
+    "name": "SetStateMachine(IAsyncStateMachine) [DebuggerHidden]"
+   }
+  ],
+  "start_function": {
+   "lines": "265-266",
+   "attribute": "[AsyncStateMachine(typeof(<StartTestAsync>d__12))]",
+   "signature": "public static Task<List`1<RTAErrorData>> StartTestAsync(Dictionary<LevelWorldType, List`1<LevelType>> levelsToTest = null, bool runWithSwitchers = true) { }",
+   "note": "Body empty in Cpp2IL. Public static entry with default parameters; no caller of StartTestAsync is visible in this file. The start function alone does NOT certify async execution."
+  },
+  "startcoroutine_mentions_in_file": 0,
+  "game_call_mentions_in_file": 0,
+  "game_call_mentions_note": "HideClickBlocker and ToggleEditMode: 0 matches in the file — the game calls are visible only in native bytes.",
+  "what_it_does_not_show": "No MoveNext bytes, no state values beyond the resolved dispatch table, no await order, no completion/error/cancel behavior, no evidence of which worlds are tested or what the error list contains, no caller of the public entry, no evidence of what the BL targets without metadata_targets are."
+ },
+ "acceptance_gate_assessment": {
+  "parent_acceptance": "For required lifecycle certification: entry and all states/yields, completion/error/cancel/Dispose/Current/Reset, memory/callback/dependency effects and temporal boundaries explained with pinned bytes and independent review. For an excluded candidate, review only the existing scope exclusion and prove no required dependency is hidden; do not fabricate a semantic lifecycle contract.",
+  "assessment": "NOT MET. The exclusion review itself is NOT PROVEN: MoveNext demonstrably calls game code (PazuCore.WindowManager.HideClickBlocker x2, PWC.UGC.UGCManager.ToggleEditMode), so required dependencies are hidden behind the exclusion. It also awaits sibling child 020013ec (itself partial) and another T026 machine (TestWorldByNameAndGetErrorsAsync_Internal). The jump-table dispatch was resolved read-only from the in-repo libil2cpp.so (7 states, awaiter-matched targets), but that resolves only the dispatch shape, not the exclusion. The inspection window is not a complete body (complete_body_proven false, window ends mid-body at 0x22061a4), exception edges are not recovered, and the census reachable set misses the 7 resume entries. This record documents the measured exclusion failure and the explicit unknowns; it is NOT a lifecycle contract and does NOT certify the machine.",
+  "documented_acceptance": "exclusion review only (measured failure: hidden game-code dependencies + partial sibling dependencies; jump-table dispatch resolved as supporting evidence) + unknowns"
+ },
+ "unknowns": [
+  {
+   "id": "U1",
+   "evidence": "Census flow.calls + capstone disassembly: BL sites 0x2204ee8 and 0x2205294 target 0x1cb12f8 (PazuCore.WindowManager.HideClickBlocker, token 0x060010f5, def idx 4340); BL site 0x2204d88 targets 0x209a8f8 (PWC.UGC.UGCManager.ToggleEditMode, token 0x06005b0c, def idx 23307). Owner .cs never mentions HideClickBlocker or ToggleEditMode.",
+   "unknown": "Hidden required dependencies: this QA machine toggles the game's click-blocker UI overlay and the game's UGC edit mode. Whether the exclusion still holds for a QA machine that drives game UI and UGC mode, and what those contracts are, is unresolved.",
+   "what_would_resolve_it": "A scope ruling on QA machines that call game UI/UGC helpers, plus the WindowManager.HideClickBlocker and UGCManager.ToggleEditMode contracts (game scope), then a re-check of this exclusion record against them."
+  },
+  {
+   "id": "U2",
+   "evidence": "Queue record (tasks_main.json rev 2210): this child lists T022, T023, T024, T025 as dependencies; attempts=[], review=null. No T022-T025 record was examined in this run.",
+   "unknown": "Dependency unknowns T022, T023, T024, T025 — T024 is pending/unreconciled and T025 is partial (parent acceptance blockers); T022/T023 not examined here. Final certification depends on them.",
+   "what_would_resolve_it": "Reconciliation/acceptance of T024 and T025 and examination of T022/T023 under the parent T026 plan; then a re-check of this record against what they establish."
+  },
+  {
+   "id": "U3",
+   "evidence": "Census inspection: start 0x220457c, exclusive_stop 0x22061a4 == next_metadata_start, bytes 7208, capped false, complete_body_proven false. 215 linearly disassembled instructions are not in the census reachable set; the 7 jump-table resume entries are among the missing. Last window instruction is 0x22061a0 b #0x2205dc0 (backward branch).",
+   "unknown": "Complete MoveNext body — what lies past 0x22061a4, the full extent of each state's handler, and whether the 215 non-reachable linear instructions are dead code or missed flow.",
+   "what_would_resolve_it": "Disassembly past next_metadata_start with a proven body extent, plus a reachability re-check that follows the resolved jump-table targets."
+  },
+  {
+   "id": "U4",
+   "evidence": "Jump-table dispatch resolved (see jump_table_resolved): 7 states, each resume entry loads one awaiter field (<>u__1 states 0/2/4, <>u__2 state 1, <>u__3 state 3, <>u__4 state 5, <>u__5 state 6). Census assumptions still say state dispatch/yield/field semantics have not been recovered by the graph extraction; the resume blocks after each ldr were not analyzed.",
+   "unknown": "Per-state behavior after the resume entry: await order, GetResult handling, completion/error/cancel behavior, and which awaiter resumes which state beyond the entry load. No state values or transitions are claimed.",
+   "what_would_resolve_it": "Resolution of U3 plus awaiter/state-field analysis of each state's handler block starting at the 7 resolved targets."
+  },
+  {
+   "id": "U5",
+   "evidence": "Census flow: exception_edges_recovered false; every call carries exceptions 'not modeled' and returns 'assumed for local fallthrough only'.",
+   "unknown": "Exception behavior: which callees throw or never return, and what happens to the async task on failure.",
+   "what_would_resolve_it": "Exception-edge recovery for the full body (requires the exception table / metadata_methods.jsonl, currently 404 on main)."
+  },
+  {
+   "id": "U6",
+   "evidence": "Start function lines 265-266 carries [AsyncStateMachine]; body empty in Cpp2IL; no caller of StartTestAsync is visible in RTALevelsTester.cs (public static entry; callers would be in other files, e.g. the RTA panel UI). The machine's own MoveNext calls the StartTestAsync entry wrapper at 0x22049e4 (self-entry). No StartCoroutine mention in the file (grep 0).",
+   "unknown": "Entry/factory — who calls this public entry, when, and whether any scheduler ever drives this machine; and why its MoveNext re-enters its own entry wrapper. The start function alone does not certify async execution.",
+   "what_would_resolve_it": "Call-site resolution for StartTestAsync across the codebase plus the driver/scheduler contract, and analysis of the self-entry call at 0x22049e4 in the full body."
+  },
+  {
+   "id": "U7",
+   "evidence": "324 reachable calls; 68 call entries carry census metadata_targets. The remaining immediate-BL targets have no metadata_target. metadata_methods.jsonl is 404 on main. No BLR in this window; the one BR (0x2204994) was resolved via the jump table in this run.",
+   "unknown": "Identity of the immediate-BL targets without metadata_targets — runtime thunks, type/method resolution helpers, or further game/QA calls. No claim is made about what they are.",
+   "what_would_resolve_it": "metadata_methods.jsonl (SHA 7d6a73ce..., 404 on main, user PC/Drive only) mapping each target vaddr to a method, plus global-metadata.dat for type arguments."
+  },
+  {
+   "id": "U8",
+   "evidence": "Owner is PWC.QA.RTA.RTALevelsTester (QA RTA tooling); the machine drives game UI (HideClickBlocker), game UGC edit mode (ToggleEditMode), deletes directories (System.IO.Directory.Delete, site 0x2204b18), and awaits sibling QA child 020013ec (partial) and another T026 machine.",
+   "unknown": "QA boundary — the machine is QA-owned and is the top-level test driver, but it mutates game UI/UGC state and the filesystem, and it depends on sibling machines whose own exclusion reviews failed; the boundary is not clean for this machine.",
+   "what_would_resolve_it": "Resolution of U1, U6 and U7, plus the verdicts of sibling children 020013ec and the TestWorldByNameAndGetErrorsAsync_Internal machine: once every callee is identified, the boundary can be drawn from measured calls instead of namespace names."
+  },
+  {
+   "id": "U9",
+   "evidence": "Parent acceptance (t026_acceptance): 449 children; machine inventory and bounded-flow census are discovery, not 449 recovered contracts; 458 events and 1147 closure candidates are a separate discovery round.",
+   "unknown": "Global async/event coverage — this record covers exactly one machine; no claim about the other 448 T026 children, the 458 events or the 1147 closure candidates.",
+   "what_would_resolve_it": "Per-child records for the remaining 448 machines plus the discovery round for events/closures (parent T026 scope, not this child)."
+  }
+ ],
+ "divergences": [
+  {
+   "what": "Spec external_inputs_missing says out/recon/il2cpp/libil2cpp.so is '404 on main (not versioned; user PC/Drive only)'.",
+   "found": "That path is indeed 404, but libil2cpp.so IS in the repo at il2cpp_in/libil2cpp.so (commit d59ef7f3, HEAD 200 on main 2026-12-12). The spec's path is outdated; the SHA b63661fa... matches the in-repo file. Recorded as a divergence in every verdict of this batch. In THIS child the in-repo file was downloaded read-only and USED (jump-table resolution + ELF delta confirmation)."
+  },
+  {
+   "what": "Spec flow_census.bytes 7208.",
+   "found": "7208 is the inspection window byte count (census inspection.bytes). The census JSON file on disk is larger; no contradiction. Recorded to avoid confusion."
+  },
+  {
+   "what": "Linear capstone sweep finds 331 BL vs 324 census calls.",
+   "found": "Not a contradiction: the 7 extra immediate BL are all in linear regions the census graph does not reach (215 instructions). All 324 census calls are real instructions confirmed by capstone. Recorded as a measurement note, not a census error."
+  },
+  {
+   "what": "Census reachable set (1587) vs jump-table dispatch.",
+   "found": "The census graph did not follow the BR edge at 0x2204994 (target null), so none of the 7 resolved resume entries is in the reachable set. The reachable set under-covers the resume paths. The table itself was resolved in this run from il2cpp_in/libil2cpp.so, so this is a documented census gap, not an unresolvable unknown."
+  }
+ ],
+ "evidence_provenance": [
+  {
+   "file": "out/recon/t026-flow-census/020013ed.json",
+   "sha256": "6d600bc57b1de1d034f45a5d0cc14e70c359ce76021bf977c4b0ebc6fc9e4da0",
+   "note": "Census record re-downloaded from main and SHA-verified against the spec before use. Method MoveNext def idx 28968, token 0x06007129, rid 28969, slot 4, vaddr 0x220457c; status bounded_flow_only; 1587 reachable instructions; inspection window 0x220457c-0x22061a4, 7208 bytes, SHA 56448386..., capped false, complete_body_proven false; 1706 edges (1559 fallthrough, 145 taken, 1 BR, 1 RET); 324 calls; unknown_control []."
+  },
+  {
+   "file": "out/recon/t026-flow-census/020013ed.bin",
+   "sha256": "564483869398e8b5cbf4fbb08687ac182e7383d040044bf40b3ea94f084c7d29",
+   "bytes_on_disk": 7208,
+   "note": "Raw window re-downloaded from main; SHA verified against census inspection.sha256 before disassembly. Independent capstone disassembly: 1802 linear instructions, 324/324 census calls confirmed, RET at 0x2205fd0, taken 145, all taken targets inside the window, 0 BLR, 1 BR (0x2204994 br x9) resolved via jump table."
+  },
+  {
+   "file": "il2cpp_in/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "bytes_on_disk": 74680624,
+   "note": "Downloaded read-only from main for this run (local copy kept in this child directory as evidence). SHA verified b63661fa... before use. Used for: (1) jump-table read at vaddr 0xb56642 (file offset 0xb56642, PT_LOAD 1 .rodata) — 7 uint16 entries resolving the BR dispatch; (2) ELF program-header confirmation that the text segment delta is 0x4000 (vaddr 0x1914d6c, offset 0x1910d6c), confirming the file_offset delta used in methods.move/calls[]. No code executed."
+  },
+  {
+   "file": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/RTA/RTALevelsTester.cs",
+   "sha256": "0fc85464a354648e907739dc5062fa8e7d6dcedc0b518e631ea47d796e4574a8",
+   "lines": 281,
+   "note": "Owner .cs re-downloaded from main (same file as children 020013e9/020013eb/020013ec, SHA re-verified). Machine struct lines 115-140; fields lines 117-133 (awaiter offsets 0x60/0x68/0x70/0x78/0x90 match the jump-table resume entries exactly); MoveNext line 135 empty; start function lines 265-266 with [AsyncStateMachine]; grep StartCoroutine 0 matches; HideClickBlocker/ToggleEditMode 0 matches."
+  },
+  {
+   "file": "batch-20-24/tasks_main.json (queue rev 2210)",
+   "sha256": "c1c36dfa866ce0aaa4a4bcc7ae97f07bc152894848877392c062419e9b61ebdd",
+   "note": "Child record: state pending, dependencies T022/T023/T024/T025, attempts=[], lease=null, review=null, scope.reason 'Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.' Read-only in this run."
+  },
+  {
+   "file": "batch-20-24/specs_batch-22.json",
+   "note": "Child spec: id, title, acceptance, allowed_paths, outputs, evidence pointers (flow census SHA 6d600bc5... + owner .cs path), external_inputs_missing (3 il2cpp files), batch=22. Spec SHA for the census JSON verified by re-download before use."
+  },
+  {
+   "file": "pilot-results/020013cf/result.json + notes.md + claim.json",
+   "note": "FORMAT MODEL ONLY: identity/flow_census/owner_cs/scope_exclusion_reviewed/unknowns/provenance/external_inputs_absent structure. Content is this child's own measured evidence; the pilot child was a null slot, this one has 7208 bytes of MoveNext."
+  }
+ ],
+ "external_inputs_absent": [
+  {
+   "path": "out/recon/il2cpp/global-metadata.dat",
+   "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6",
+   "status": "404 on main — confirmed by HEAD request 2026-12-12; user PC/Drive only; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/metadata_methods.jsonl",
+   "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb",
+   "status": "404 on main — confirmed by HEAD request 2026-12-12; user PC/Drive only; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "out/recon/il2cpp/libil2cpp.so",
+   "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+   "status": "404 on main at this path — confirmed by HEAD request 2026-12-12 — BUT present in-repo at il2cpp_in/libil2cpp.so (200 on main, commit d59ef7f3). See divergences. In THIS child the in-repo copy was downloaded read-only and used for the jump-table resolution."
+  },
+  {
+   "path": "out/recon/tasks/T032/coroutines.jsonl",
+   "sha256": "cd2f04fb27ca363c6543cba4867b63eb77d5c19df405cce37f2718d9eb4e2601",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/RECON_COROUTINES.md",
+   "sha256": "763bf4e8a7c53206938917675756795b13e5d321fd659909ab63fbeee5253653",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "reports/recon/loading_fade_contract.json",
+   "sha256": "7101aaff91c018fae1f576e7745b22f3c611c53f2e9d25d90a0beba8b785cf0b",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  },
+  {
+   "path": "docs/AVATAR_WORLD_MASTER_PLAN.md",
+   "sha256": "7c2bd4dbb3a3e29c12e347cfd66e232996a25ae36303de2e33d29d8cfd70611f",
+   "status": "Listed as an input_ref of this child in the queue; NOT present locally; NOT depended on"
+  }
+ ],
+ "review_gate": {
+  "required": "Independent review before done (child acceptance + parent acceptance).",
+  "status": "NOT YET DONE in this run — this record is a worker verdict (partial) awaiting independent review; the child stays pending."
+ },
+ "claim": {
+  "claimed_locally": "2026-12-12",
+  "github_modified": false,
+  "queue_modified": false,
+  "scope": "local-only exclusion-review verdict (partial); no GitHub write, no queue modification, no clone, no repo code executed",
+  "worker": "batch-22-child-4-of-5"
+ },
+ "scope": "EXCLUSION-REVIEW VERDICT ONLY (partial). This file records that T026/STATE_MACHINE/020013ed has 7208 bytes of MoveNext with measured calls to game code (PazuCore.WindowManager.HideClickBlocker x2, PWC.UGC.UGCManager.ToggleEditMode) plus awaits of partial sibling machines, which the recorded QA/automation exclusion does not cover; the hidden-dependency proof is NOT PROVEN, so the exclusion record cannot be accepted as done. The jump-table dispatch was resolved read-only from the in-repo libil2cpp.so (7 states, awaiter-matched), but that resolves only the dispatch shape. It is NOT a lifecycle contract: no states, transitions, effects or full-body claims are made, because the body is incomplete and its semantics were not recovered."
+}

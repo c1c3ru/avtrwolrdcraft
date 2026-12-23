@@ -1,0 +1,82 @@
+{
+ "batch": "t026-batch-28",
+ "child": "T026/STATE_MACHINE/020013f0",
+ "generator": "work/group-d/measure_group_d.py + work/group-d/build_outputs.py",
+ "checks": {
+  "so_sha256_match": true,
+  "t026_sha256_match": true,
+  "metadata_methods_sha256_match": true,
+  "global_metadata_sha256_match": true,
+  "cs_sha256_match_prior": true,
+  "window_sha256_matches_census": true,
+  "window_bytes_match_prior_bin": true,
+  "bin_matches_inspection_sha": true,
+  "reachable_not_disassembled_empty": true,
+  "taken_sites_match_census": true,
+  "call_mismatch_empty": true,
+  "game_callees_match_prior": true,
+  "completion_sites_decode": true,
+  "census_vs_local_table_disagreements": [],
+  "delta_single_value": true,
+  "delta_zero_targets": false
+ },
+ "counts": {
+  "total_calls": 351,
+  "census_total_calls": 343,
+  "distinct_targets": 67,
+  "resolved_calls": 69,
+  "resolved_distinct_targets": 28,
+  "unresolved_calls": 282,
+  "unresolved_distinct_targets": 39,
+  "local_table_resolved_calls": 69,
+  "local_table_resolved_distinct": 28,
+  "local_table_unresolved_calls": 282,
+  "local_table_unresolved_distinct": 39,
+  "by_classification": {
+   "undecodable_in_inrepo_so": 1,
+   "il2cpp_helper_thunk_cluster": 11,
+   "real_method_prologue_unresolved": 49,
+   "ret_first_stub": 2,
+   "plt_stub": 4
+  },
+  "by_classification_calls": {
+   "real_method_prologue_unresolved": 134,
+   "il2cpp_helper_thunk_cluster": 203,
+   "plt_stub": 9,
+   "undecodable_in_inrepo_so": 1,
+   "ret_first_stub": 4
+  }
+ },
+ "divergences_vs_prior": [
+  {
+   "id": "D-cs-fields",
+   "title": "Owner .cs field types: prior omits generic arity markers",
+   "detail": "The .cs is SHA-identical to the prior owner.cs; the only difference is rendering: the prior field-type strings omit generic arity markers (List`1 -> List, ValueTuple`2 -> ValueTuple, Dictionary`2 -> Dictionary), while the measured strings keep them verbatim from the file. No content difference; diffablecs.fields in this run carries the verbatim file text."
+  },
+  {
+   "id": "D-calls-total",
+   "title": "Total call count differs from prior census counts",
+   "detail": "prior census total 343 vs measured linear total 351 (distinct targets 67 in both; 8 extra linear-only BL sites, all real instructions in code blocks absent from the census reachable set)"
+  },
+  {
+   "id": "D-calls-class-0x29bc288",
+   "title": "Call-target classification differs from prior",
+   "detail": "target 0x29bc288: prior real_method_prologue_unresolved vs measured ret_first_stub (first instruction at target is `ret`; a real prologue follows at target+4 and belongs to the following method)"
+  },
+  {
+   "id": "D-calls-class-0x29c0b1c",
+   "title": "Call-target classification differs from prior",
+   "detail": "target 0x29c0b1c: prior real_method_prologue_unresolved vs measured ret_first_stub (first instruction at target is `ret`; a real prologue follows at target+4 and belongs to the following method)"
+  },
+  {
+   "id": "D-jt-gap",
+   "title": "Jump-table census gap NOT recorded by the prior",
+   "detail": "The census graph did not follow the BR edge, so 0/13 jump-table targets are in the census reachable set; 98 resume-stub instructions (awaiter load + state reset) lie outside the reachable set. The table was resolved in this run from the fresh .so; the gap is documented, not an unresolvable unknown. Linear and census call sets still agree except where noted (see D-calls-total)."
+  },
+  {
+   "id": "D-extra-calls",
+   "title": "Linear-only BL sites are real code, not data-region decodes (prior claim refuted)",
+   "detail": "8 linear-only BL sites (0x221fe90, 0x221fe98, 0x221fec0, 0x221fecc, 0x222044c, 0x2220454, 0x22209f8, 0x2220bf0) sit in coherent code blocks (PLT calls, awaiter handling, completion epilogue surroundings, loop back-edges) absent from the census reachable set; the prior note calling them 'BL-like decodes in data regions' does not hold on the bytes. calls[] is rebuilt from the linear disassembly in this run."
+  }
+ ]
+}

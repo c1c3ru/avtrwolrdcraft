@@ -1,0 +1,328 @@
+{
+ "batch": "t026-batch-28",
+ "reviewer": "re-reviewer of reviewer-1 fix-ups",
+ "date": "2026-12-23",
+ "base": {
+  "index_rev": 2425,
+  "t026_rev": "2289-2425",
+  "t026_sha": "54c246614c2f",
+  "so_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "so_bytes": 74680624
+ },
+ "method": "independent re-derivation from SHA-verified .so (capstone 5.0.7, mechanical jump-table decode from dispatch instructions, CFG walk from window entry); nothing accepted from executor report or review-1 without re-measuring",
+ "no_github_writes": true,
+ "no_child_done": true,
+ "child": "T026/STATE_MACHINE/020013d2",
+ "defects_fixed": [
+  "DEF-D2-1"
+ ],
+ "verdict_r1": "accept-partial",
+ "verdict_final": "accept",
+ "elevated": true,
+ "measured": {
+  "instructions": 513,
+  "reachable": 513,
+  "taken_strict": 53,
+  "census_taken": 3,
+  "calls": 89,
+  "ret": "0x21fd628"
+ },
+ "remaining_defects": [],
+ "remaining_limits": [
+  "U1-U8 blocking unknowns (prior contract)",
+  "16 unresolved distinct targets (68 sites) + virtual BLR dispatch"
+ ],
+ "checks_total": 55,
+ "checks_pass": 55,
+ "checks_fail": 0,
+ "checks": [
+  {
+   "check": "W1-window-sha",
+   "status": "PASS",
+   "detail": "sha=536fb8b7db84"
+  },
+  {
+   "check": "W2-instr-count",
+   "status": "PASS",
+   "detail": "n=513"
+  },
+  {
+   "check": "W3-contiguous",
+   "status": "PASS",
+   "detail": "linear decode contiguous"
+  },
+  {
+   "check": "W4-dispatch-decode",
+   "status": "PASS",
+   "detail": "br=0x21fcf9c table=0xb56630 entries=[0, 9, 49, 193, 206, 228, 262, 222, 279] base=0x21fcfa0 scale=4 n=9"
+  },
+  {
+   "check": "W5-jt-table-match",
+   "status": "PASS",
+   "detail": "rec table=0xb56630 n=9 vs decoded 0xb56630 n=9"
+  },
+  {
+   "check": "W6-jt-targets-match",
+   "status": "PASS",
+   "detail": "rec=['0x21fcfa0', '0x21fcfc4', '0x21fd064', '0x21fd2a4', '0x21fd2d8', '0x21fd318', '0x21fd330', '0x21fd3b8', '0x21fd3fc'] decoded=['0x21fcfa0', '0x21fcfc4', '0x21fd064', '0x21fd2a4', '0x21fd2d8', '0x21fd318', '0x21fd330', '0x21fd3b8', '0x21fd3fc']"
+  },
+  {
+   "check": "W7-jt-targets-real-insn",
+   "status": "PASS",
+   "detail": "all decoded targets are real instruction starts in window"
+  },
+  {
+   "check": "M1-reachable-count",
+   "status": "PASS",
+   "detail": "reachable=513/513 unreachable=[]"
+  },
+  {
+   "check": "M2-taken-set",
+   "status": "PASS",
+   "detail": "fresh=53 prescribed=53 diff=[]"
+  },
+  {
+   "check": "M3-taken-recorded",
+   "status": "PASS",
+   "detail": "recorded=53 fresh=53 rec-minus-fresh=[] fresh-minus-rec=[]"
+  },
+  {
+   "check": "M4-edges-prescribed",
+   "status": "PASS",
+   "detail": "fresh={'fallthrough': 499, 'taken': 53, 'BR': 1, 'RET': 1} prescribed={'fallthrough': 499, 'taken': 53, 'BR': 1, 'RET': 1}"
+  },
+  {
+   "check": "M6-calls-count",
+   "status": "PASS",
+   "detail": "recorded=89 fresh=89 prescribed=89"
+  },
+  {
+   "check": "M7-calls-set",
+   "status": "PASS",
+   "detail": "rec-minus-fresh=[] fresh-minus-rec=[]"
+  },
+  {
+   "check": "M8-calls-targets",
+   "status": "PASS",
+   "detail": "mismatches=[]"
+  },
+  {
+   "check": "M9-calls-sorted",
+   "status": "PASS",
+   "detail": "calls[] sorted by site"
+  },
+  {
+   "check": "M10-file-offsets",
+   "status": "PASS",
+   "detail": "bad=[]"
+  },
+  {
+   "check": "M11-ret",
+   "status": "PASS",
+   "detail": "fresh_ret=['0x21fd628'] recorded=[35640872] ret_count_field=1"
+  },
+  {
+   "check": "M12-ret-not-taken",
+   "status": "PASS",
+   "detail": "RET disjoint from taken"
+  },
+  {
+   "check": "S1-jt-bytes",
+   "status": "PASS",
+   "detail": "table=0xb56630 entries=[0, 9, 49, 193, 206, 228, 262, 222, 279]"
+  },
+  {
+   "check": "C1-strict-53",
+   "status": "PASS",
+   "detail": "count=53 sites=53 match_census=False"
+  },
+  {
+   "check": "C2-census-preserved",
+   "status": "PASS",
+   "detail": "census_taken_count=3"
+  },
+  {
+   "check": "C3-calls-intact",
+   "status": "PASS",
+   "detail": "calls=89"
+  },
+  {
+   "check": "C4-claim-both-scopes",
+   "status": "PASS",
+   "detail": "claim=The state machine <RunCoroutine>d__5 of PWC.QA.Autoplay.QAAutoPlayWorld exists in the DiffableCs source (out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayWorld.cs, lines 17-56) with the fields and iterator link recorded in result.json. Its MoveNext window (0x21fce30..0x21fd634, 2052 bytes) was re-disassembled from the fresh libil2cpp.so in this run: the census reachable set (102 ins"
+  },
+  {
+   "check": "C5-notes-53",
+   "status": "PASS",
+   "detail": "notes line 12 carries both scopes"
+  },
+  {
+   "check": "C6-evidence",
+   "status": "PASS",
+   "detail": "evidence remeasurement={'so_sha256': 'b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728', 'so_bytes': 74680624, 'window_sha256': '536fb8b7db8456ed50b96c5922a7ffd8f6d25f5db0002048a593040da7d70997', 'window_sha256_matches_census': True, 'linear_instructions': 513, 'census_reachable': 102, 'taken_strict': 53, 'taken_match_census': False, 'ret_sites': ['0x21fd628'], 'calls': 89, 'movenext_file_offset': '0x21f8e30', 'delta': '0x4000'}"
+  },
+  {
+   "check": "C7-result-claim",
+   "status": "PASS",
+   "detail": "result.json mentions 53 taken"
+  },
+  {
+   "check": "O1-oldval-result.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3,' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3}' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-taken sites match ",
+   "status": "PASS",
+   "detail": "pattern 'taken sites match the census: True' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-result.json-\"taken_match_censu",
+   "status": "PASS",
+   "detail": "pattern '\"taken_match_census\": true' in result.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3,' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3}' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-taken sites match ",
+   "status": "PASS",
+   "detail": "pattern 'taken sites match the census: True' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-claim.json-\"taken_match_censu",
+   "status": "PASS",
+   "detail": "pattern '\"taken_match_census\": true' in claim.json: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3,' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3}' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-taken sites match ",
+   "status": "PASS",
+   "detail": "pattern 'taken sites match the census: True' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-notes.md-\"taken_match_censu",
+   "status": "PASS",
+   "detail": "pattern '\"taken_match_census\": true' in notes.md: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3,' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"taken_strict_coun",
+   "status": "PASS",
+   "detail": "pattern '\"taken_strict_count\": 3}' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-taken sites match ",
+   "status": "PASS",
+   "detail": "pattern 'taken sites match the census: True' in _evidence.json: absent"
+  },
+  {
+   "check": "O1-oldval-_evidence.json-\"taken_match_censu",
+   "status": "PASS",
+   "detail": "pattern '\"taken_match_census\": true' in _evidence.json: absent"
+  },
+  {
+   "check": "X1-no-2d52630-result.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-claim.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-notes.md",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X1-no-2d52630-_evidence.json",
+   "status": "PASS",
+   "detail": "absent"
+  },
+  {
+   "check": "X2-2d52630-only-prior",
+   "status": "PASS",
+   "detail": "files with literal: ['/home/hatch/workspace/avtrwolrdcraft-t026/batch-28/children/020013d2/prior-batch-22/020013d2/result.json']"
+  },
+  {
+   "check": "T3-before-exists-result.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-claim.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-notes.md",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T3-before-exists-_evidence.json",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "T4-verdict-fields",
+   "status": "PASS",
+   "detail": "cur=('accept', 'pending_candidate') bef=('accept', 'pending_candidate')"
+  },
+  {
+   "check": "T5-prior-intact",
+   "status": "PASS",
+   "detail": "covered by T2 tree comparison (no prior-* file in changed set)"
+  },
+  {
+   "check": "L1-linear-not-reachable-now",
+   "status": "PASS",
+   "detail": "linear_not_reachable entries=411; of those CFG-reachable now=411"
+  },
+  {
+   "check": "D1-diffs",
+   "status": "PASS",
+   "detail": "diffs=['020013d2-_evidence.json.diff', '020013d2-claim.json.diff', '020013d2-notes.md.diff', '020013d2-result.json.diff']"
+  }
+ ],
+ "judgments": {
+  "DEF-D2-1_direct_form": "ACCEPTABLE, no additional fix-up: census_taken_count 3 preserved in same object; scope pinned by taken_sites_match_census=false, claim text (both scopes side by side) and notes.md:12. Advisory: field name carries no scope and changed meaning across package versions; future gates must read the scope label, not the bare field name.",
+  "linear_only_unchanged": "ACCEPTABLE, no additional fix-up: field is defined against the census reachable graph (notes.md:28), coherent pair with reachable_instructions 83/55 (83+243=326, 55+385=440); removing now-CFG-reachable addresses would falsify the census record. Same pattern in d2 linear_not_reachable (411/411 now CFG-reachable). Observation only: bare field name in result.json can mislead a reader who skips notes.md:28; candidate for a future schema rename (e.g. linear_only_vs_census).",
+  "literal_0x2d52630": "Confirmed R1 judgment: documented verbatim-copy exception, no fix-up. Absent from all 12 new files; exactly 1 occurrence in d2 prior-batch-22 verbatim copy, untouched."
+ },
+ "tree": {
+  "files_changed": 12,
+  "expected_changed_only": true,
+  "prior_intact": true,
+  "before_snapshot_authentic": true,
+  "stored_diffs_reproduce_current": true,
+  "verdict_fields_unchanged": true
+ }
+}

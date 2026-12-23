@@ -1,0 +1,253 @@
+{
+ "base": {
+  "elf_first_load_delta": "0x0",
+  "elf_text_delta": "0x4000",
+  "index_counts": {
+   "blocked_external": 20,
+   "done": 743,
+   "pending": 175,
+   "ready": 11,
+   "rejected": 1,
+   "total": 950
+  },
+  "index_revision": 2425,
+  "metadata_methods_jsonl_lines": 120743,
+  "metadata_methods_jsonl_sha_prefix": "7d6a73ce",
+  "so_bytes": 74680624,
+  "so_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "t026_revision": [
+   2289,
+   2425
+  ],
+  "t026_sha256": "54c246614c2f88decf664bb34f393e0156e50cef9354013ed004881f32a609a3"
+ },
+ "checks_note": "394 independent checks: 5 global + 389 per-child. The workers' own gates are NOT counted here: group A worker gate reported 251 PASS / 0 FAIL / 7 N/A (work/group-a/gate_results.json) — it compared taken/calls against the census scope, which is why it missed the defects below. The group B '480 checks, 0 falhas' figure quoted in the handoff was not found in any delivered batch-28 file and is not relied upon; this review's own group B count is 199 checks (cb 38 + cd 37 + d2 50 + dc 37 + df 37), 2 FAIL, both in 020013d2.",
+ "checks_total": {
+  "fail": 10,
+  "pass": 384,
+  "total": 394
+ },
+ "children": {
+  "020013b0": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 37,
+    "total": 37
+   },
+   "defects": [],
+   "downgraded": false,
+   "proposed_verdict": "accept"
+  },
+  "020013b1": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 37,
+    "total": 37
+   },
+   "defects": [],
+   "downgraded": false,
+   "proposed_verdict": "accept"
+  },
+  "020013b9": {
+   "adjudicated_verdict": "accept-partial",
+   "checks": {
+    "fail": 4,
+    "pass": 36,
+    "total": 40
+   },
+   "defects": [
+    {
+     "evidence": "Window 0x21f87f8-0x21f8d10, 326 instructions, all CFG-reachable. Site 0x21f8d0c is `bl #0x1b88980`, the last instruction of the window, reached by 7 cbz sites inside the resolved jump-table state bodies (0x21f89b4, 0x21f8bd4, 0x21f8c30, 0x21f8c58, 0x21f8c7c, 0x21f8ca0, 0x21f8cc0) — the shared null-guard failure target. The workers listed 0x21f8d0c as a linear-only address (notes.md line 28) but excluded it from calls[]: recorded 56 calls (19 census + 37 span) vs 57 reachable. Target 0x1b88980 is a runtime helper, not in the local metadata table. Note: the prior (batch-21) span count of 38 included this BL (its 17-target list contains 0x1b88980); the batch-28 divergence 'prior 38 -> remeasured 37' is correct only for the span as bounded (0x21f892c-0x21f8cf3) — the 38th prior BL was re-scoped out of calls[], not corrected away.",
+     "fix_up": [
+      "result.json disassembly.calls: append {\"site\": \"0x21f8d0c\", \"kind\": \"BL\", \"target\": \"0x1b88980\", \"file_offset\": \"0x1b84980\", \"file_offset_source\": \"derived_elf_delta_not_metadata_pinned\", \"metadata_target\": null, \"in_span\": false, \"in_census_reachable\": false}",
+      "result.json disassembly.calls_summary: total 56 -> 57, derived_delta 56 -> 57; add tail-call accounting (e.g. \"tail_block\": 1)",
+      "claim.json claim: '56 calls with file_offset' -> '57 calls with file_offset'",
+      "notes.md line 42: 'Calls: 56 total ... 19 from the census reachable set, 37 from the jump-table span' -> 'Calls: 57 total ... 19 from the census reachable set, 37 from the jump-table span, 1 from the shared tail block at 0x21f8d0c'",
+      "result.json divergences[0]: amend the note to record that the prior's 38th BL is the reachable tail BL at 0x21f8d0c (target 0x1b88980), re-scoped out of the span by the 0x21f8cf3 bound, and that it is now restored in calls[]"
+     ],
+     "id": "DEF-B9-1",
+     "severity": "moderado",
+     "title": "calls[] omits one reachable BL in the shared tail block"
+    },
+    {
+     "evidence": "Recorded taken_sites = 2, edge_counts = {fallthrough 81, taken 2, BR 1, RET 1}. CFG-reachable recount from the fresh disassembly (entry + resolved BR targets 0x21f892c/0x21f8bcc/0x21f8bfc/0x21f8c24): fallthrough 320, taken 27, BR 1, RET 1 (349 edges over 326 instructions). 25 reachable branch sites in the state bodies are missing, including the 7 cbz sites targeting 0x21f8d0c. The edge_verification text claims 'Taken was recounted strictly from the disassembly', which is false for the full reachable disassembly. RET is correctly named separately (0x21f8d08) and never counted as taken.",
+     "fix_up": [
+      "result.json disassembly.taken_sites: replace with the 27 CFG-reachable sites (re-derived from the fresh disassembly by this review's CFG walk): 0x21f8814, 0x21f890c, 0x21f8944, 0x21f8958, 0x21f8960, 0x21f89b4, 0x21f89d4, 0x21f89ec, 0x21f89f4, 0x21f8a8c, 0x21f8aa0, 0x21f8aa8, 0x21f8b18, 0x21f8b30, 0x21f8b38, 0x21f8bc8, 0x21f8bd4, 0x21f8bf8, 0x21f8c20, 0x21f8c30, 0x21f8c3c, 0x21f8c58, 0x21f8c7c, 0x21f8c84, 0x21f8ca0, 0x21f8cc0, 0x21f8cf0",
+      "result.json disassembly.edge_counts: {fallthrough 320, taken 27, BR 1, RET 1}",
+      "result.json disassembly.edge_verification: narrow the claim to the recount scope actually used, or state the recount is over the CFG-reachable set (entry + resolved jump-table targets)"
+     ],
+     "id": "DEF-B9-2",
+     "severity": "moderado",
+     "title": "taken_sites / edge_counts cover only the census prologue, not the reachable set"
+    }
+   ],
+   "downgraded": true,
+   "failed_checks": [
+    "M4 taken sites == CFG-reachable branch sites",
+    "M6 edge counts over reachable set",
+    "M7 call site count (CFG-reachable BL/BLR)",
+    "M9 no reachable call site omitted"
+   ],
+   "proposed_verdict": "accept"
+  },
+  "020013bc": {
+   "adjudicated_verdict": "accept-partial",
+   "checks": {
+    "fail": 4,
+    "pass": 33,
+    "total": 37
+   },
+   "defects": [
+    {
+     "evidence": "Window 0x21f90d0-0x21f97b0, 440 instructions, all CFG-reachable. Tail block at 0x21f9778 is reached by 0x21f9628 `b.lt #0x21f9778` from inside the resolved jump-table state bodies; it loops back with 0x21f97a8 `b #0x21f9768` (epilogue). Its 3 BLs are missing from calls[]: recorded 70 (10 census + 60 span) vs 73 reachable. The workers listed 0x21f9778-0x21f97ac as linear-only (notes.md line 28) but excluded them. Omitted sites, all verified in the local metadata table: 0x21f9780 -> 0x21ef108 = PWC.QA.Autoplay.QAAutoPlayLevel.RunGeneralCoroutine (token 0x06006f05, file_offset 0x21eb108); 0x21f9794 -> 0x3ccbf8c = UnityEngine.MonoBehaviour.StartCoroutine (token 0x0600075c, file_offset 0x3cc7f8c) — a driver/scheduler call directly relevant to scheduler unknown U3 (what it starts is still not established, so U3 stays open); 0x21f97ac -> 0x1b88980 (runtime helper, not in the table, file_offset 0x1b84980). The 3 targets are all new distinct targets (recorded distinct = 24, reachable = 27). The omission is inherited from the prior's span bound (0x21f9194-0x21f9768, 60 BLs, same in batch-21), not introduced by batch-28 — but batch-28 still ships the incomplete calls[].",
+     "fix_up": [
+      "result.json disassembly.calls: append {\"site\": \"0x21f9780\", \"kind\": \"BL\", \"target\": \"0x21ef108\", \"file_offset\": \"0x21eb108\", \"file_offset_source\": \"metadata_pinned_verbatim\", \"metadata_target\": \"Assembly-CSharp.dll!PWC.QA.Autoplay.QAAutoPlayLevel.RunGeneralCoroutine token 0x06006f05\", \"in_span\": false, \"in_census_reachable\": false}",
+      "result.json disassembly.calls: append {\"site\": \"0x21f9794\", \"kind\": \"BL\", \"target\": \"0x3ccbf8c\", \"file_offset\": \"0x3cc7f8c\", \"file_offset_source\": \"metadata_pinned_verbatim\", \"metadata_target\": \"UnityEngine.CoreModule.dll!UnityEngine.MonoBehaviour.StartCoroutine token 0x0600075c\", \"in_span\": false, \"in_census_reachable\": false}",
+      "result.json disassembly.calls: append {\"site\": \"0x21f97ac\", \"kind\": \"BL\", \"target\": \"0x1b88980\", \"file_offset\": \"0x1b84980\", \"file_offset_source\": \"derived_elf_delta_not_metadata_pinned\", \"metadata_target\": null, \"in_span\": false, \"in_census_reachable\": false}",
+      "result.json disassembly.calls_summary: total 70 -> 73, metadata_pinned 0 -> 2, derived_delta 70 -> 71; add tail-block accounting (3 sites, 3 distinct targets)",
+      "claim.json claim: '70 calls with file_offset' -> '73 calls with file_offset'",
+      "notes.md line 42: 'Calls: 70 total ... 10 from the census reachable set, 60 from the jump-table span' -> 'Calls: 73 total ... 10 from the census reachable set, 60 from the jump-table span, 3 from the tail block at 0x21f9778-0x21f97ac (incl. RunGeneralCoroutine and MonoBehaviour.StartCoroutine)'",
+      "notes.md / result.json unknowns U3: record that the tail block calls MonoBehaviour.StartCoroutine (0x21f9794) — the scheduler unknown stays open (what is started is not established), but the call site is now evidence, not an omission"
+     ],
+     "id": "DEF-BC-1",
+     "severity": "moderado",
+     "title": "calls[] omits three reachable BLs in the tail block, two of them nameable"
+    },
+    {
+     "evidence": "Recorded taken_sites = 3, edge_counts = {fallthrough 52, taken 3, BR 1, RET 1}. CFG-reachable recount (entry + 19 resolved BR targets): fallthrough 416, taken 59, BR 1, RET 1 (477 edges over 440 instructions). 56 reachable branch sites in the state bodies and tail block are missing, including 0x21f9628 (b.lt #0x21f9778), 0x21f9784 (cbz x21, #0x21f97ac) and 0x21f97a8 (b #0x21f9768). Same overclaiming edge_verification wording as 020013b9. RET correctly named separately (0x21f9774).",
+     "fix_up": [
+      "result.json disassembly.taken_sites: replace with the 59 CFG-reachable sites (re-derived from the fresh disassembly by this review's CFG walk): 0x21f90e8, 0x21f9174, 0x21f919c, 0x21f91a4, 0x21f91e4, 0x21f920c, 0x21f9218, 0x21f9220, 0x21f9244, 0x21f9254, 0x21f9294, 0x21f92bc, 0x21f92c8, 0x21f92ec, 0x21f92fc, 0x21f9308, 0x21f932c, 0x21f9338, 0x21f935c, 0x21f9368, 0x21f939c, 0x21f93a8, 0x21f93e0, 0x21f93ec, 0x21f9400, 0x21f9428, 0x21f9434, 0x21f9464, 0x21f9470, 0x21f9490, 0x21f9498, 0x21f94b0, 0x21f94c8, 0x21f94d0, 0x21f94d8, 0x21f94e8, 0x21f9500, 0x21f9538, 0x21f953c, 0x21f9560, 0x21f959c, 0x21f95c8, 0x21f960c, 0x21f9618, 0x21f9628, 0x21f962c, 0x21f9634, 0x21f9640, 0x21f9654, 0x21f966c, 0x21f9690, 0x21f96d4, 0x21f96e0, 0x21f96f0, 0x21f972c, 0x21f9734, 0x21f9738, 0x21f9784, 0x21f97a8",
+      "result.json disassembly.edge_counts: {fallthrough 416, taken 59, BR 1, RET 1}",
+      "result.json disassembly.edge_verification: state the recount scope as the CFG-reachable set (entry + resolved jump-table targets)"
+     ],
+     "id": "DEF-BC-2",
+     "severity": "moderado",
+     "title": "taken_sites / edge_counts cover only the census prologue, not the reachable set"
+    }
+   ],
+   "downgraded": true,
+   "failed_checks": [
+    "M4 taken sites == CFG-reachable branch sites",
+    "M6 edge counts over reachable set",
+    "M7 call site count (CFG-reachable BL/BLR)",
+    "M9 no reachable call site omitted"
+   ],
+   "proposed_verdict": "accept"
+  },
+  "020013ca": {
+   "adjudicated_verdict": "accept-partial",
+   "checks": {
+    "fail": 0,
+    "pass": 39,
+    "total": 39
+   },
+   "defects": [],
+   "downgraded": false,
+   "note": "Scope decision on the add/remove subscription of TryOverrideGetPointerPositionForDragAction is pending with the user (notes.md lines 77-78, review_batch-22.json section 6.4 open scope flag). Correctly NOT promoted: proposed and adjudicated verdicts stay accept-partial. Prior-batch-22-fresh22/020013ca/ (independent-review refetch) is documented in notes.md line 52 and recorded in result.json prior_work.review_refetch_files; its census.bin/census.json are byte-identical to the carried prior files (SHA ab1fe151... / f24e774f...).",
+   "proposed_verdict": "accept-partial"
+  },
+  "020013cb": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 38,
+    "total": 38
+   },
+   "defects": [],
+   "downgraded": false,
+   "note": "Float .rodata 0.3 independently re-read: bytes 9a99993e at file offset 0xb30110 (first LOAD segment, delta 0x0), float32 LE 0.3. Dispatch re-measured and verified instruction by instruction.",
+   "proposed_verdict": "accept"
+  },
+  "020013cd": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 37,
+    "total": 37
+   },
+   "defects": [],
+   "downgraded": false,
+   "note": ".cs line correction verified: machine class 267-305 (prior 267-306; line 306 is blank, closing brace at 305).",
+   "proposed_verdict": "accept"
+  },
+  "020013d2": {
+   "adjudicated_verdict": "accept-partial",
+   "checks": {
+    "fail": 2,
+    "pass": 48,
+    "total": 50
+   },
+   "defects": [
+    {
+     "evidence": "Recorded taken_strict_count = 3, taken_strict_sites = [0x21fce58, 0x21fcf80, 0x21fd4f4]. The same record disassembles the full 513-instruction window and lists 89 call sites, but the 'strict' taken count omits 50 reachable branch sites in the jump-table state bodies (CFG-reachable recount: fallthrough 499, taken 53, BR 1, RET 1 over 513 instructions). The 3 recorded sites are all genuinely reachable (no false positives), and the claim itself scopes the 3 to the census set ('the census reachable set (102 instructions, 3 taken, 1 RET, 23 calls)'), so this is a mislabeled/incomplete recount, not a fabricated number. calls[] is complete (89/89 reachable, all file_offsets re-derived). The exclusion-review finding is unaffected: check (a) now FAILS outright, verified independently — 13 newly named targets / 20 sites in the local table, including PWC.CameraMovementClampper.TweenToXPosition at target 0x206d4bc (token 0x0600567e, 3 params, file_offset 0x20694bc); jump table 9/9 verified from the .so bytes (adrp word 0xd0ff4ac9 at 0x21fcf88 -> page 0xb56000, table 0xb56630, 9 u16 entries, targets 0x21fcfa0 + entry*4, all real instruction starts).",
+     "fix_up": [
+      "result.json remeasurement_batch28.taken_strict_count: 3 -> 53",
+      "result.json remeasurement_batch28.taken_strict_sites: replace with the 53 CFG-reachable sites (re-derived from the fresh disassembly by this review's CFG walk): 0x21fce58, 0x21fcf80, 0x21fcfc0, 0x21fcfcc, 0x21fcfd8, 0x21fcfe0, 0x21fd060, 0x21fd0a0, 0x21fd0b8, 0x21fd0bc, 0x21fd0c4, 0x21fd0d0, 0x21fd0f4, 0x21fd10c, 0x21fd118, 0x21fd150, 0x21fd178, 0x21fd180, 0x21fd190, 0x21fd1a8, 0x21fd1fc, 0x21fd208, 0x21fd224, 0x21fd244, 0x21fd250, 0x21fd2a0, 0x21fd2b0, 0x21fd2d4, 0x21fd314, 0x21fd32c, 0x21fd33c, 0x21fd374, 0x21fd380, 0x21fd384, 0x21fd390, 0x21fd3b4, 0x21fd3f8, 0x21fd408, 0x21fd470, 0x21fd488, 0x21fd4a8, 0x21fd4b8, 0x21fd4d8, 0x21fd4ec, 0x21fd4f4, 0x21fd508, 0x21fd544, 0x21fd550, 0x21fd564, 0x21fd580, 0x21fd594, 0x21fd5a0, 0x21fd5b0",
+      "Alternatively, rename the existing 3-site field to census_taken_* (it already has census_taken_count) and add reachable_taken_count/reachable_taken_sites = 53 / the 53 sites, so the two scopes are never confused again",
+      "claim.json: the sentence 'the census reachable set (102 instructions, 3 taken, 1 RET, 23 calls)' is correct as written for the census scope; add the reachable-scope taken count (53) alongside it"
+     ],
+     "id": "DEF-D2-1",
+     "severity": "moderado",
+     "title": "taken_strict recount covers only the census prologue, not the full disassembled window"
+    }
+   ],
+   "downgraded": true,
+   "failed_checks": [
+    "M4 taken sites == CFG-reachable branch sites",
+    "M6 taken_strict/ret counts over reachable set"
+   ],
+   "proposed_verdict": "accept"
+  },
+  "020013dc": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 37,
+    "total": 37
+   },
+   "defects": [],
+   "downgraded": false,
+   "note": ".cs line correction verified: machine struct 6-17 (prior 6-16). 4 unreachable stub addresses (0x21ff1d4-0x21ff1e0, duplicate `b #0x21ff1e4` landing pads) correctly excluded from taken/call counts — reachable taken = 12 matches recorded.",
+   "proposed_verdict": "accept"
+  },
+  "020013df": {
+   "adjudicated_verdict": "accept",
+   "checks": {
+    "fail": 0,
+    "pass": 37,
+    "total": 37
+   },
+   "defects": [],
+   "downgraded": false,
+   "note": ".cs line correction verified: machine struct 6-18 (prior 6-17). 12 unreachable stub addresses correctly excluded from taken/call counts — reachable taken = 15 matches recorded.",
+   "proposed_verdict": "accept"
+  }
+ },
+ "cross_cutting": {
+  "blocking_sets": "All 10 children: blocking_unknowns[] identical in claim.json, result.json and notes.md; scheduler_unknown identical and inside the blocking set; no silent narrowing (blocking + excluded == all prior ids, every exclusion justified). 020013ca keeps U1-U7 blocking with U8 excluded and stays accept-partial per the pending user scope decision.",
+  "cs_citations": "All cited .cs lines re-checked against inputs/cs/*.cs: class/struct first lines declare the machine, last lines close with '}', MoveNext lines are declarations, attribute lines are Iterator/AsyncStateMachine, declaring-method lines are declarations — none blank, none [DebuggerHidden]. d2's 9 line corrections, cd's 267-306 -> 267-305, dc's 6-16 -> 6-17, df's 6-17 -> 6-18 all verified against the unchanged .cs files.",
+  "dispatch": "Async/state dispatch re-measured instruction by instruction for all 10 children and matches the recorded sequences (group A dispatch blocks; group B dispatch_remeasured seq/b_hi/b_ne).",
+  "file_offsets": "Every calls[] entry in all 10 children re-derived: BL file_offset == ELF-derived file offset of the capstone target (RX delta 0x4000, first-LOAD delta 0x0 for the 0xb56xxx tables); BLR file_offset null; metadata-pinned entries verified name/token/image/file_offset against the local metadata_methods.jsonl (120,743 lines, SHA 7d6a73ce...). No missing file_offset anywhere.",
+  "priors_verbatim": "All carried prior files byte-identical (SHA-256 + size) to the recorded values and to the batch-20-24/batch-21|22 origins. Prior verdicts all recorded as partial. The live-queue discrepancy (prior work exists despite attempts=[] / review=null) is recorded, not corrected, in every child.",
+  "rejected_literals": "No rejected literal in any new batch-28 file. The only occurrence of 0x2d52630 is the documented verbatim-copy exception in 020013d2 (see ruling above).",
+  "ret_vs_taken": "RET is named separately and never counted as taken in all 10 children (1 RET per window; ret sites disjoint from taken sites)."
+ },
+ "date": "2026-12-23",
+ "evidence_files": [
+  "review/review_checks.py (independent checker: ELF parse, capstone re-measurement, CFG walk, consistency + prior-SHA + metadata cross-checks)",
+  "review/cfg_walk.py (CFG reachability walk used to scope taken/call counts)",
+  "review/checks_raw.json (per-check PASS/FAIL raw output, 394 checks)",
+  "review/review-r1.json (this adjudication, structured; identical copy at review/review.json)",
+  "review/review-r1.md (consolidated narrative)"
+ ],
+ "method": "Independent re-derivation from files on disk only (inputs/libil2cpp.so, inputs/cs/*.cs, live_T026.json, selection.json, local metadata_methods.jsonl). Fresh capstone 5.0.7 linear disassembly of each MoveNext window; CFG reachability walk from the window entry following fallthrough + branch targets + resolved BR jump-table targets (BL/BLR fall through, ret terminal). Taken counts are counted over the CFG-reachable set with RET named separately, never counted as taken. Calls are checked site-by-site against the fresh disassembly with file_offset re-derived from the ELF program headers. Blocking sets compared across claim.json / result.json / notes.md. Prior files compared byte-by-byte (SHA-256) against batch-20-24/batch-21|22 origins. No writes to GitHub; no proposal assembled.",
+ "reviewer": "independent-review-1-batch-28 (REVISOR INDEPENDENTE 1, lote 28, T026)",
+ "scope_note": "Reviewer 1 scope is the 10 children listed (groups A and B). Groups C and D (020013e3-020013f4) are out of scope for this review. No GitHub writes; no proposal assembled; no repo clone; nothing read or executed inside ~/workspace/avtrwolrdcraft.",
+ "rejected_literal_ruling": {
+  "evidence": "The literal occurs exactly once in the whole child directory, inside prior-batch-22/020013d2/result.json (the verbatim batch-22 carry), in the prior's own record documenting its corrected misread: 'table vaddr 0x2d52630 was a misread of capstone's adrp output (capstone prints the absolute target page). Manual decode of the adrp instruction bytes (raw 0xd0ff4ac9 at 0x21fcf88) gives target page 0xb56000; table vaddr 0xb56630'. It appears in NO new batch-28 file (result.json, claim.json, notes.md, _evidence.json all clean — check R1 PASS). The batch-28 remeasurement uses the corrected table 0xb56630, independently re-verified here from the .so bytes (D2/D3/D4 PASS). The verbatim copy must keep the record intact; deleting the literal from the prior file would falsify the carried record.",
+  "literal": "0x2d52630",
+  "ruling": "ACEITAVEL como excecao documentada de copia verbatim — nenhum fix-up exigido"
+ }
+}

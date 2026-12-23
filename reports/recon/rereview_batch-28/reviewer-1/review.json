@@ -1,0 +1,122 @@
+{
+ "batch": "t026-batch-28",
+ "reviewer": "re-reviewer of reviewer-1 fix-ups",
+ "date": "2026-12-23",
+ "base": {
+  "index_rev": 2425,
+  "t026_rev": "2289-2425",
+  "t026_sha": "54c246614c2f",
+  "so_sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728",
+  "so_bytes": 74680624
+ },
+ "method": "independent re-derivation from SHA-verified .so (capstone 5.0.7, mechanical jump-table decode from dispatch instructions, CFG walk from window entry); nothing accepted from executor report or review-1 without re-measuring",
+ "no_github_writes": true,
+ "no_child_done": true,
+ "verdicts": {
+  "020013b9": {
+   "verdict_r1": "accept-partial",
+   "verdict_final": "accept",
+   "elevated": true,
+   "checks_total": 75,
+   "checks_pass": 75,
+   "checks_fail": 0,
+   "measured": {
+    "instructions": 326,
+    "reachable": 326,
+    "taken": 27,
+    "edge_counts": {
+     "fallthrough": 320,
+     "taken": 27,
+     "BR": 1,
+     "RET": 1
+    },
+    "calls": 57,
+    "tail_bl": "0x21f8d0c -> 0x1b88980",
+    "ret": "0x21f8d08"
+   },
+   "remaining_defects": [],
+   "remaining_limits": [
+    "U1-U7 blocking unknowns (prior contract)",
+    "0 metadata-pinned targets (all derived-delta)"
+   ]
+  },
+  "020013bc": {
+   "verdict_r1": "accept-partial",
+   "verdict_final": "accept",
+   "elevated": true,
+   "checks_total": 86,
+   "checks_pass": 86,
+   "checks_fail": 0,
+   "measured": {
+    "instructions": 440,
+    "reachable": 440,
+    "taken": 59,
+    "edge_counts": {
+     "fallthrough": 416,
+     "taken": 59,
+     "BR": 1,
+     "RET": 1
+    },
+    "calls": 73,
+    "distinct_targets": 27,
+    "tail_bls": [
+     "0x21f9780 -> 0x21ef108 RunGeneralCoroutine token 0x06006f05",
+     "0x21f9794 -> 0x3ccbf8c MonoBehaviour.StartCoroutine token 0x0600075c",
+     "0x21f97ac -> 0x1b88980"
+    ],
+    "ret": "0x21f9774"
+   },
+   "remaining_defects": [],
+   "remaining_limits": [
+    "U1-U8 blocking unknowns (prior contract)",
+    "U3 stays open (what is started is not established)"
+   ]
+  },
+  "020013d2": {
+   "verdict_r1": "accept-partial",
+   "verdict_final": "accept",
+   "elevated": true,
+   "checks_total": 55,
+   "checks_pass": 55,
+   "checks_fail": 0,
+   "measured": {
+    "instructions": 513,
+    "reachable": 513,
+    "taken_strict": 53,
+    "census_taken": 3,
+    "calls": 89,
+    "ret": "0x21fd628"
+   },
+   "remaining_defects": [],
+   "remaining_limits": [
+    "U1-U8 blocking unknowns (prior contract)",
+    "16 unresolved distinct targets (68 sites) + virtual BLR dispatch"
+   ]
+  }
+ },
+ "global_checks": {
+  "total": 7,
+  "pass": 7,
+  "fail": 0
+ },
+ "total_checks": {
+  "total": 223,
+  "pass": 223,
+  "fail": 0
+ },
+ "fixups_complete": true,
+ "additional_fixup_required": null,
+ "judgments": {
+  "DEF-D2-1_direct_form": "ACCEPTABLE, no additional fix-up: census_taken_count 3 preserved in same object; scope pinned by taken_sites_match_census=false, claim text (both scopes side by side) and notes.md:12. Advisory: field name carries no scope and changed meaning across package versions; future gates must read the scope label, not the bare field name.",
+  "linear_only_unchanged": "ACCEPTABLE, no additional fix-up: field is defined against the census reachable graph (notes.md:28), coherent pair with reachable_instructions 83/55 (83+243=326, 55+385=440); removing now-CFG-reachable addresses would falsify the census record. Same pattern in d2 linear_not_reachable (411/411 now CFG-reachable). Observation only: bare field name in result.json can mislead a reader who skips notes.md:28; candidate for a future schema rename (e.g. linear_only_vs_census).",
+  "literal_0x2d52630": "Confirmed R1 judgment: documented verbatim-copy exception, no fix-up. Absent from all 12 new files; exactly 1 occurrence in d2 prior-batch-22 verbatim copy, untouched."
+ },
+ "tree": {
+  "files_changed": 12,
+  "expected_changed_only": true,
+  "prior_intact": true,
+  "before_snapshot_authentic": true,
+  "stored_diffs_reproduce_current": true,
+  "verdict_fields_unchanged": true
+ }
+}

@@ -1,41 +1,77 @@
-# T026/STATE_MACHINE/020013b0 — revisão da exclusão (t026-batch-27-exclusion)
+# Notes — T026/STATE_MACHINE/020013b0
 
-- Máquina: `<DragVisibleLevelItemsToRandomDragActionConsumers>d__23` de `PWC.QA.Autoplay.QAAutoPlayLevel` (enumerator_metadata_interface, token 0x020013b0).
-- Exclusão registrada: Existing explicit QA/automation/lobby exclusion; retain inventory and review dependencies.
-- MoveNext em 0x21f6798; janela medida ['0x21f6798', '0x21f74c0'] (3368 bytes, SHA-256 conferido no .so: True).
-- Chamadas por classe: {'named_game': 10, 'named_non_game': 15, 'named_qa': 3, 'native_runtime': 79, 'unbound_indirect': 4, 'unnamed_outside_game_range_indirect_or_unbounded': 27}.
+- Machine: `<DragVisibleLevelItemsToRandomDragActionConsumers>d__23` — Reconcile lifecycle PWC.QA.Autoplay.QAAutoPlayLevel::<DragVisibleLevelItemsToRandomDragActionConsumers>d__23
+- Owner: `PWC.QA.Autoplay.QAAutoPlayLevel` (type_definition_index 5038, type_token 0x020013b0)
+- Queue: state `pending`, disposition `excluded_reimplementation_scope_only`, kind `enumerator_metadata_interface`; dependencies T022, T023, T024, T025.
+- Base of this package: main index rev 2425 (main HEAD `eee8f52f507b`), fragment T026 rev 2289–2425 (SHA `54c246614c2f`, counts 353/0/97/0/0/450). No drift since the PR #299 merge.
+- Proposed verdict in this package: **accept** (the independent review adjudicates; nothing here proposes done).
 
-## Critérios P1–P6
+## DiffableCs evidence
 
-- P1_named_callees_classified: passa — {"named_non_game": 15, "named_qa": 3, "named_game_qa_to_game": 9}
-- P2_unnamed_targets_non_game: passa — {"managed_outside_game_range": 27, "native_runtime": 79, "plt_import": 0, "inside_game_range": 0}
-- P3_no_unbound_indirect_call: não passa — {"blr_in_window": 4, "callee_with_indirect_call_or_unbounded": ["0x24f0b84", "0x24f17fc", "0x2502fd0", "0x250e30c", "0x251279c", "0x2517c40", "0x251fc6c", "0x2520358", "0x2521fdc", "0x28f8fa8", "0x28f9b94", "0x28f9d50", "0x28fb570", "0x28fb5e8", "0x2b311e0", "0x2b31888", "0x2b5a3bc", "0x2b5b5a0", "0x2cf044c", "0x2cf071c", "0x2cf1f90", "0x2eae6ec"]}
-- P4_trigger_confined_to_qa: passa — {"owner_method": "PWC.QA.Autoplay.QAAutoPlayLevel.DragVisibleLevelItemsToRandomDragActionConsumers", "owner_vaddrs": ["0x21ef884"], "direct_callers": ["PWC.QA.Autoplay.QAAutoPlayLevel+<DragVisibleLevelItemsToRandomDragActionConsumers_Multiple>d__22.MoveNext"]}
-- P5_window_inventory: passa — {"window": ["0x21f6798", "0x21f74c0"], "bytes": 3368, "sha256_matches_so": true, "sha256_matches_raw": true, "capped": false, "method": "varredura linear de toda a janela", "call_sites_swept": 138, "call_sites_in_flow_census": 138, "indirect_branches_br": []}
-- P6_no_fabricated_lifecycle: passa — "nenhum estado, yield ou conclusão é afirmado"
-- directionality_no_game_to_qa_subscription: passa — []
+- File: `out/cpp2il/DiffableCs/Assembly-CSharp/PWC/QA/Autoplay/QAAutoPlayLevel.cs` — 56562 bytes, blob `55340d7858da`, verified against main (blob SHA recomputed from the downloaded bytes and matched against the GitHub API contents record; SHA-256 `e065409612cc`). Fresh SHA-256 matches the prior prior owner.cs file owner.cs (SHA-256 e065409612cc).
+- Machine class: lines 1147-1188. Implements `IEnumerator<Object>, IEnumerator, IDisposable`.
+- Fields:
+  - `private int <>1__state; //Field offset: 0x10`
+  - `private object <>2__current; //Field offset: 0x18`
+  - `public Dictionary<MonoBehaviour, HashSet`1<ILevelConsumer>> usedConsumersForLevelItems; //Field offset: 0x20`
+  - `public QAAutoPlayLevel <>4__this; //Field offset: 0x28`
+  - `private <>c__DisplayClass23_0 <>8__1; //Field offset: 0x30`
+  - `public int maxLevelItems; //Field offset: 0x38`
+  - `private List<LevelItem> <levelItems>5__2; //Field offset: 0x40`
+  - `private int <counter>5__3; //Field offset: 0x48`
+  - `private Dictionary<LevelItem, ILevelConsumer> <itemsOnConsumerTries>5__4; //Field offset: 0x50`
+- Iterator link: `[IteratorStateMachine(typeof(<DragVisibleLevelItemsToRandomDragActionConsumers>d__23))]` at line 1738; declaring method (line 1739): `private IEnumerator DragVisibleLevelItemsToRandomDragActionConsumers(int maxLevelItems = 5, Dictionary<MonoBehaviour, HashSet`1<ILevelConsumer>> usedConsumersForLevelItems = null) { }`.
+- MoveNext: line 1174 — `private override bool MoveNext() { }` (empty stub in DiffableCs output).
+- `StartCoroutine` mentions in the owner file: 0; `StopCoroutine` mentions: 0 — nothing shows how, or whether, the machine is driven.
 
-## Chamadas da máquina para código do jogo (QA → jogo)
+## Disassembly re-measurement (fresh, this run)
 
-- `CShapes.CShape.UpdateTransformDataIfNeeded`
-- `PWC.GameShapeBase.GetWorldPosition`
-- `PWC.Level.LevelCharacterInteractionHandler+Area.GetWorldPosition`
-- `PWC.Level.LevelCharacterInteractionHandler+Area.UpdateBoneData`
-- `PWC.Level.LevelCharacterInteractionHandler.GetAreaByType`
-- `PWC.Level.LevelConsumerExtensionMethods.IsAlive`
-- `PWC.Level.LevelItemOrientationHandler.SetOrientation`
-- `PWC.Level.LevelUndroppableArea.SortedUndroppableAreas`
-- `PWC.Level.LevelUtils.IsTouchingPointVisibleToUser`
+- Tool: capstone 5.0.7 (python, pip-installed system tool — not repo code). Input: `il2cpp_in/libil2cpp.so`, 74680624 bytes, SHA-256 `b63661fa60c2`, verified against the live queue input_refs.
+- ELF deltas parsed from the program headers of the SHA-verified .so (p_vaddr - p_offset): executable LOAD delta 0x4000; first LOAD delta 0x0.
+- Window 0x21f6798–0x21f74c0, 3368 bytes, SHA-256 `46c8b21af5ed`: bytes extracted from the fresh .so at file offset vaddr - 0x4000 match the census inspection SHA-256 exactly; the carried prior census.bin is byte-identical to the fresh window.
+- Linear disassembly: 842 instructions; census reachable set: 842 instructions. Linear-only addresses (decoded but outside the census reachable graph): none.
+- Edge counts, strict recount from the fresh disassembly: RET 1, fallthrough 831, taken 96. Every census instruction_edge was re-checked against capstone (site is a real instruction; fallthrough target is site+4; taken target is the capstone branch target; RET sites are ret). RET is named separately and never counted as taken; RET sites: 0x21f72dc.
+- State dispatch (re-measured from the fresh disassembly):
+  - `0x21f69f0 ldr w8, [x19, #0x10]`
+  - `0x21f69f4 ldr x27, [x19, #0x28]`
+  - `0x21f69f8 cmp w8, #1`
+  - `0x21f69fc b.eq #0x21f6c4c`
+  - `0x21f6a00 cbnz w8, #0x21f72b4`
+  - Reading: state 0 falls through to the fresh-entry body; state==1 resumes at 0x21f6c4c; any other state branches to 0x21f72b4 (return-false epilogue).
+- Calls: 138 total (134 BL, 4 BLR); 28 with a metadata-pinned file_offset, 106 with a derived-delta file_offset; 138 from the census reachable set, 0 from the jump-table span.
+- file_offset: Re-derived from this child's own census metadata_targets: 28 targets agree on delta 0x4000 (vaddr - file_offset); MoveNext file_offset = vaddr - 0x4000. The delta was cross-checked against the ELF executable-segment delta parsed from the program headers of the SHA-verified libil2cpp.so.
+- MoveNext: vaddr 0x21f6798, file_offset 0x21f2798.
+- metadata_targets: 28 checked against the local `metadata_methods.jsonl` (SHA `7d6a73ceae5f`, 120,743 lines); all match verbatim (image, declaring_type, name, token, method_definition_index, parameter_count, vaddr, file_offset).
 
-## Desconhecidos
+## Prior work (batch-21)
 
-- U2: chamadas indiretas (BLR) sem alvo resolvido
-- U6: funções gerenciadas sem nome, fora do código do jogo, que fazem chamada indireta no próprio corpo (internos do chamado, tolerados pelo padrão como U4 dos lotes 20-24); o alvo final dessas chamadas não foi seguido
-- U9: alvos gerenciados sem nome fora da faixa do Assembly-CSharp são classificados como não-jogo pela faixa de endereço; instâncias de genéricos definidos no jogo poderiam, em tese, estar fora dessa faixa e não foram descartadas
-- U5: a janela medida vai até o próximo método da metadata; corpo completo e caminhos de exceção não provados (complete_body_proven=false)
+- Base: main HEAD `5b583264`, queue rev 2210, 2026-12-12.
+- Worker: batch-21-verdict-worker. Independent review: independent-review-batch-21 (batch-20-24/review/review_batch-21.json, 2026-12-12); verdict **partial**.
+- Review wording (verbatim from batch-20-24/review/review_batch-21.json): Partial: 4 unbound indirect calls plus an unclassified unnamed set. Agrees with the adjudication (partial). Stays pending.
+- Worker verdict reason (verbatim from prior-batch-2x/020013b0/result.json): The measured MoveNext window (842 instructions, 3368 bytes) calls game-namespace code the reimplementation needs: 9 distinct game methods at 10 sites, including a mutating game call (PWC.Level.LevelItemOrientationHandler.SetOrientation at 0x21f6fd0) and shape/world queries (CShapes.CShape.UpdateTransformDataIfNeeded, PWC.GameShapeBase.GetWorldPosition, Area.GetWorldPosition, LevelCharacterInteractionHandler.GetAreaByType, LevelConsumerExtensionMethods.IsAlive, LevelUndroppableArea.SortedUndroppableAreas, LevelUtils.IsTouchingPointVisibleToUser x2). The machine also holds game-type fields (Dictionary<MonoBehaviour, HashSet<ILevelConsumer>>, List<LevelItem>, Dictionary<LevelItem, ILevelConsumer>, a <>c__DisplayClass23_0 closure) and performs 4 BLR indirect calls with statically unknown targets (vtable slot 0x138), plus 106 unnamed BL sites (28 distinct targets) that cannot be classified without metadata_methods.jsonl. Central checks (a) and (c) do not close, so hidden_dependency_proof is NOT PROVEN. No lifecycle contract is fabricated; the child stays pending, documented.
+- Prior census: batch-20-24/batch-21/020013b0/census.json; 842 reachable instructions, 138 call sites, 28 metadata_targets.
+- Full prior package carried verbatim in `prior-batch-2x/020013b0/` (files and SHA-256 in `result.json`, section `prior_work.files`).
+- The prior contract is a partial disassembly contract; it does not certify the lifecycle and does not propose done. The child stays pending.
 
-## Recomendação
+## Prior-work discrepancy (recorded, not corrected)
 
-**partial** (bloqueiam: P3_no_unbound_indirect_call). registro documentado da exclusão, não verificação dela; nenhum contrato de ciclo de vida; aceite do pai T026 não afirmado.
+- The live queue record for this child still shows `attempts=[]` and `review=null`, although the prior package in `batch-20-24/batch-21/020013b0` exists and was independently reviewed (independent-review-batch-21). The work of batch-20/21/22 was never imported into the queue — the same discrepancy as lote 27. This package copies the prior verbatim and cites it; it does not modify the queue.
 
-A tarefa segue `pending` na fila e aguarda revisão independente.
+## Blocking unknowns
+
+The blocking set is the prior contract's unknown ids, minus the exclusion below. The scheduler unknown (U4) is listed as a blocker, not a detail, per the lote-26 scheduler-as-blocker rule: the unlock depends on knowing who creates and drives this machine.
+
+- **U1** — Dependency unknowns T022, T023, T024, T025 — the final lifecycle certification of this machine depends on them, and this delimited work does NOT wait for their completion.
+- **U2** — Identities of the 28 unnamed BL targets and the 4 BLR targets — which methods they are and whether any is game code.
+- **U3** — All lifecycle behavior beyond the measured window: entry, states, yields, completion, error, cancel, Dispose, Current, Reset, and any memory/callback/dependency effects. No transition table is claimed.
+- **U4** — Entry/factory/ctor — how the machine is created, what initial state it starts in, and whether any scheduler or caller ever drives it. The start function alone would not certify the coroutine even if it were measured.
+- **U5** — Whether any of the game methods this machine calls (especially the mutating SetOrientation) is itself required-scope game logic whose only driver is this QA machine, and what each of those methods does (their own contracts live outside this child).
+- **U6** — Field value semantics at runtime — which level items/consumers are collected, how the tries dictionary evolves, what the closure captures, and what the drag decisions depend on.
+
+Excluded from `blocking_unknowns[]` (not blockers of this child):
+
+- U7: global-coverage scope statement, not a blocker of this child — it states that this record covers exactly one machine and makes no claim about the other T026 children, events or closure candidates. The same exclusion was sustained by the batch-27 independent review for the equivalent id. The id stays documented in `prior_unknowns` and in `not_established`; only the blocking flag is withheld.
+
+## Status in this package
+
+- Claim status: **pending_candidate (U1, U2, U3, U4, U5, U6)**. The child stays pending in the queue.
