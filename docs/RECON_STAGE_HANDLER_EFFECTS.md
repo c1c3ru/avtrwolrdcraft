@@ -35,7 +35,7 @@ qualquer mutação local falha o produtor — verificado por sete testes focados
 ```text
 if (this._tweenId >= 1):            // campo offset 0x58, confirmado no stub extraído
     LeanTween.cancel(this.gameObject, this._tweenId, false)
-this._tweenId = 0                   // escrita incondicional no retorno
+    this._tweenId = 0               // escrita no caminho >= 1, após o cancel
 ```
 
 `Component.get_gameObject()` e `LeanTween.cancel` são revalidados por nome contra o

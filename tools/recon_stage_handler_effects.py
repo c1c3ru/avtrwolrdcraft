@@ -158,7 +158,7 @@ def analyze_background_planet_sound(elf, meta, resolve, insns, start, stop):
         "effects": [
             "reads instance field _tweenId (offset 0x58)",
             "when >= 1: calls Component.get_gameObject() then LeanTween.cancel(gameObject, tweenId, false)",
-            "unconditionally writes 0 to _tweenId (offset 0x58) at method exit",
+            "writes 0 to _tweenId (offset 0x58) on the >=1 path, after the cancel",
         ],
         "calls": [
             {"site": hex(0x2069490), "target": hex(get_game_object["target"]), "resolved": go_sym},
