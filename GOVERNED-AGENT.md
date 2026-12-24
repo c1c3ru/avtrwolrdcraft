@@ -86,13 +86,14 @@ caminho; git pre-commit opcional: ficheiros staged).
 **O que o agente deve fazer quando bloqueado:** não contornar. Ou corrige o
 código-fonte para satisfazer o teste, ou pede ao Cícero uma decisão com a
 justificação, ou regista o override com motivo real. Apagar um ficheiro de
-teste por shell (`rm`) não passa por este hook — é apanhado pela CI (§6).
+teste por shell não passa por este hook; a heurística de integridade prevista
+na §6 ainda não foi implementada no AvatarWorld.
 
 **Limites conhecidos:**
 
 - Só protege edições feitas através de ferramentas de edição do agente. Edições
   por shell, por outro agente sem hooks, ou diretamente no GitHub web não são
-  bloqueadas localmente — a CI é o backstop.
+  bloqueadas localmente; a CI host verifica a execução das suítes, não todas as edições.
 - O hook não julga a qualidade do motivo; julga a existência dele. A revisão
   independente e o Cícero julgam o conteúdo.
 
@@ -103,7 +104,7 @@ teste por shell (`rm`) não passa por este hook — é apanhado pela CI (§6).
 faz parte do método: "antes de encerrar o turno, correr
 `.agent/hooks/end-of-turn-tests.sh`").
 
-**O que faz:**
+**Padrão genérico (não a implementação AvatarWorld; veja a adaptação no fim):**
 
 1. Deteta a stack e o comando de testes (`detect-stack.sh`).
 2. Se não há testes no repo → avisa, regista e permite (`0`). Um repo sem
@@ -134,8 +135,8 @@ faz parte do método: "antes de encerrar o turno, correr
 
 ## 6. Workflow de CI — `.github/workflows/governed-agent.yml`
 
-Corre em `pull_request` e em `push` (exceto `main` direta, que já é protegida
-pela regra de não-merge sem autorização). Três jobs:
+O modelo genérico prevê três jobs (a adaptação AvatarWorld implementa
+apenas o gate host em `pull_request` e `push` para main; veja a seção final):
 
 1. **`tests`** — deteta a stack (lógica inline, espelho de `detect-stack.sh`;
    manter sincronizada) e corre a suíte + lint/analyze quando disponível
@@ -200,3 +201,33 @@ Atualizar o padrão num repo: voltar a correr o instalador (ele preserva
    CI de integridade; a suíte nasce com o próximo trabalho (SDD).
 5. Repos **inativos** ficam fora (ver `INVENTORY.md`). O repo institucional
    `deppimaracanau/deppi_novo` está **fora** — o GitHub App não tem escrita lá.
+
+### AvatarWorld: gate host obrigatório
+
+Neste repositório misto, `.agent/hooks/host-tests.sh` executa a suíte Python
+da fila e compila de novo o harness C# (.NET 8); ambos devem passar. O gate
+`bash .agent/hooks/end-of-turn-tests.sh` é o mesmo comando no Stop e na CI.
+Falha, timeout, runner ausente, suíte vazia ou saída de harness inválida não
+significam aprovação. O Stop retorna 2 para bloquear; para Codex, o comando
+continua manual (adaptador nativo não implantado). Testes Python e C# estão
+nos padrões de proteção. A heurística de edição não cobre edições arbitrárias
+por shell; não equivale a proteção de branch. A CI proposta executa controles
+positivos/negativos em fixtures descartáveis sem enfraquecer os testes reais.
+Unity EditMode/PlayMode, APK e Android permanecem fora do aceite host.
+
+Os controles de governança (`python3 -m unittest discover -s tools -p test_governed_agent.py`)
+são executados separadamente na CI, não dentro de host-tests.sh: os testes
+invocam o próprio Stop em fixtures e incluir estes no runner criaria recursão.
+O job heurístico `test-integrity` e a proteção de branch não foram implantados
+nesta entrega; não há garantia contra edições no shell. O adaptador Codex
+nativo não faz parte desta entrega. A semântica de saída 2 está documentada
+em https://code.claude.com/docs/en/hooks#stop-decision-control; a integração
+Claude Code real ainda precisa de execução nesse agente.
+
+Evidência local (24/12/2026, main base 58d6a0a): controles RED iniciais
+(5 falhas e 1 erro em 8), GREEN (8/8), mais três controles negativos
+de runner ausente, resumo vazio e timeout (11/11 final).
+Gate real em checkout seletivo: Python 67/67; .NET SDK 8.0.414,
+build 0 avisos/0 erros, harness 55 aprovados/0 falhas.
+Sem SDK, o gate também foi executado e retornou 2. Não houve
+execução de GitHub Actions ou Claude Code nem Unity/Android nesta rodada.

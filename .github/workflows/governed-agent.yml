@@ -1,0 +1,36 @@
+name: Governed agent (host)
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.agent/
+            /tools/test_governed_agent.py
+            /tools/test_recon_queue.py
+            /tools/recon_queue.py
+            /tools/csharp_harness/
+            /reports/recon/tasks/
+            /client/AvatarWorldClient/Assets/Scripts/Core/
+            /client/AvatarWorldClient/Assets/Tests/EditMode/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Positive and negative controls
+        run: python3 -m unittest discover -s tools -p test_governed_agent.py
+      - name: Required host tests
+        run: bash .agent/hooks/end-of-turn-tests.sh
