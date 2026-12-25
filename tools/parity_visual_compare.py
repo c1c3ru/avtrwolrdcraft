@@ -9,6 +9,8 @@ import itertools
 import json
 import os
 import re
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -196,6 +198,30 @@ def compare(manifest, directory, *, require_provenance=False):
     }
 
 
+def publish_report(path, payload):
+    """Expose only a complete report, without replacing any existing name."""
+    staged = None
+    try:
+        # The staging file is on the destination filesystem. Flush it before
+        # the no-replacement hard link, including late buffered write errors.
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".parity-report-", suffix=".tmp",
+                                         delete=False) as output:
+            staged = Path(output.name)
+            output.write(payload)
+            output.flush()
+            os.fsync(output.fileno())
+        os.link(staged, path)
+    finally:
+        if staged is not None:
+            try:
+                staged.unlink(missing_ok=True)
+            except OSError as exc:
+                # A cleanup failure must not mask the original error, or
+                # turn a successfully published complete report into failure.
+                print(f"warning: could not remove report staging file {staged}: {exc}", file=sys.stderr)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
@@ -209,8 +235,7 @@ def main(argv=None):
                          require_provenance=args.require_provenance)
         report["manifest_sha256"] = hashlib.sha256(raw_manifest).hexdigest()
         payload = json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
-        with args.out.open("x", encoding="utf-8") as output:
-            output.write(payload)
+        publish_report(args.out, payload)
     except FileExistsError:
         parser.exit(2, f"visual comparison not produced: output already exists: {args.out}\n")
     except (KeyError, OSError, ValueError, TypeError, AttributeError) as exc:
