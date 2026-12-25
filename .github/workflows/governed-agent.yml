@@ -20,6 +20,8 @@ jobs:
             /tools/test_governed_agent.py
             /tools/test_recon_queue.py
             /tools/recon_queue.py
+            /tools/verify_unity_catalog_evidence.py
+            /tools/test_verify_unity_catalog_evidence.py
             /tools/csharp_harness/
             /reports/recon/tasks/
             /client/AvatarWorldClient/Assets/Scripts/Core/
@@ -32,5 +34,7 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Positive and negative controls
         run: python3 -m unittest discover -s tools -p test_governed_agent.py
+      - name: Check catalog XML evidence gate (synthetic)
+        run: python3 -m unittest discover -s tools -p test_verify_unity_catalog_evidence.py
       - name: Required host tests
         run: bash .agent/hooks/end-of-turn-tests.sh
