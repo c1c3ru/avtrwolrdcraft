@@ -12,7 +12,18 @@ import xml.etree.ElementTree as ET
 
 ASSEMBLIES = {"EditMode": "AvatarWorld.Core.Tests", "PlayMode": "AvatarWorld.PlayModeTests"}
 CATALOG = "AvatarWorld.Core.Tests.CatalogSearchTests"
-MIN_CATALOG_CASES = 7
+# Required cases from Assets/Tests/EditMode/CatalogSearchTests.cs at this
+# revision. A count alone can accept an old or substituted set of tests.
+REQUIRED_CATALOG_CASES = frozenset(f"{CATALOG}.{name}" for name in (
+    "NormalizeLowersCaseRemovesAccentsAndTreatsUnderscoreAsSpace",
+    "MatchesNeedsEveryTermInAnyOrderIgnoringAccents",
+    "ViewFiltersByQueryAndCategoryAndResetsThePage",
+    "SearchAlsoMatchesTheCategoryAndTheId",
+    "MoveWrapsAroundAndSetPageClamps",
+    "TopCategoriesOrdersByCountThenName",
+    "RealAvatarCatalogIsSearchableByCategoryAndTerm",
+))
+MIN_CATALOG_CASES = len(REQUIRED_CATALOG_CASES)
 MAX_XML_BYTES = 32 * 1024 * 1024
 RESULTS = {"Passed": "passed", "Failed": "failed", "Skipped": "skipped", "Inconclusive": "inconclusive"}
 
@@ -58,6 +69,9 @@ def parse(raw, mode):
             case.get("result") != "Passed" for case in catalog
         ):
             raise ValueError(f"need at least {MIN_CATALOG_CASES} distinct passing CatalogSearchTests and no skipped ones")
+        missing = REQUIRED_CATALOG_CASES - names
+        if missing:
+            raise ValueError("missing required CatalogSearchTests: " + ", ".join(sorted(missing)))
         summary["catalog_tests_passed"] = len(catalog)
     return summary
 

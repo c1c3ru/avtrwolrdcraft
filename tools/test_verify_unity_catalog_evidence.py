@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -9,6 +10,19 @@ import xml.etree.ElementTree as ET
 import verify_unity_catalog_evidence as gate
 
 
+# Explicit names from the seven [Test] methods in the checkout (not from the
+# validator). Keep synthetic XML independent of the production allowlist.
+CATALOG_CASES = (
+    "NormalizeLowersCaseRemovesAccentsAndTreatsUnderscoreAsSpace",
+    "MatchesNeedsEveryTermInAnyOrderIgnoringAccents",
+    "ViewFiltersByQueryAndCategoryAndResetsThePage",
+    "SearchAlsoMatchesTheCategoryAndTheId",
+    "MoveWrapsAroundAndSetPageClamps",
+    "TopCategoriesOrdersByCountThenName",
+    "RealAvatarCatalogIsSearchableByCategoryAndTerm",
+)
+
+
 def xml(mode, statuses, catalog=True):
     counts = {key: statuses.count(value) for key, value in
               {"passed": "Passed", "failed": "Failed", "skipped": "Skipped", "inconclusive": "Inconclusive"}.items()}
@@ -17,7 +31,8 @@ def xml(mode, statuses, catalog=True):
     asm = ET.SubElement(run, "test-suite", type="Assembly", name=gate.ASSEMBLIES[mode] + ".dll")
     prefix = gate.CATALOG if mode == "EditMode" and catalog else "Sample.Other"
     for i, status in enumerate(statuses):
-        ET.SubElement(asm, "test-case", fullname=f"{prefix}.Case{i}", result=status)
+        name = CATALOG_CASES[i] if prefix == gate.CATALOG and i < len(CATALOG_CASES) else f"Case{i}"
+        ET.SubElement(asm, "test-case", fullname=f"{prefix}.{name}", result=status)
     return ET.tostring(run)
 
 
@@ -33,6 +48,23 @@ class VerifyUnityCatalogEvidence(unittest.TestCase):
                      xml("EditMode", ["Passed"] * 7 + ["Skipped"])):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, "CatalogSearchTests"):
                 gate.parse(body, "EditMode")
+
+    def test_same_count_with_substituted_catalog_case_is_rejected(self):
+        report = xml("EditMode", ["Passed"] * 7)
+        for name in CATALOG_CASES:
+            with self.subTest(missing=name), self.assertRaisesRegex(ValueError, "CatalogSearchTests"):
+                gate.parse(report.replace(name.encode(), b"UnrelatedOldTest"), "EditMode")
+
+    def test_all_required_cases_survive_additional_passing_cases(self):
+        summary = gate.parse(xml("EditMode", ["Passed"] * 8), "EditMode")
+        self.assertEqual(summary["catalog_tests_passed"], 8)
+
+    def test_required_catalog_names_agree_with_current_source(self):
+        source = (Path(__file__).resolve().parents[1] /
+                  "client/AvatarWorldClient/Assets/Tests/EditMode/CatalogSearchTests.cs")
+        methods = re.findall(r"\[Test\]\s+public void (\w+)\(", source.read_text(encoding="utf-8"))
+        self.assertCountEqual(methods, CATALOG_CASES)
+        self.assertEqual({f"{gate.CATALOG}.{name}" for name in methods}, gate.REQUIRED_CATALOG_CASES)
 
     def test_wrong_mode_or_no_executed_tests_are_rejected(self):
         for body in (xml("EditMode", ["Passed"]), xml("PlayMode", []), xml("PlayMode", ["Skipped"])):
