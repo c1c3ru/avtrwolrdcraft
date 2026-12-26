@@ -33,3 +33,22 @@ pessoal. Testar gravação dupla, corrupção controlada, reentrada e reset.
 **Reflexion:** manter um backup não basta. Se a rotina de restauração
 substituir o backup pela versão corrompida, a próxima falha devolve
 progresso inicial. A restauração não rotaciona o backup.
+
+## #227: proteger transações antes de persistir
+
+A loja offline deve preservar saldo, fidelidade, contagem de resgates e
+ledger quando a geração do ID de transação falha. Obter o ID antes da
+mutação corrige os caminhos de compra e ganho de moedas. Compras que
+excederiam `int.MaxValue` de fidelidade ou resgates retornam
+`NotAvailable`; ganho de moedas que excederia o saldo máximo lança
+`OverflowException` antes da mudança. Alcançar exatamente o limite
+continua permitido. Não há alteração de preços, resgates, moeda real,
+formato do save ou regra de passe.
+
+Seis testes novos de lógica pura em `LocalStoreAtomicityTests` entram no
+harness host. No baseline: 56 passaram, 5 falharam; após a correção: 61
+passaram, 0 falharam, build sem avisos/erros (.NET 10 em alvo local
+net10.0; projeto versionado continua net8.0). O CI executa o projeto
+net8.0. Isso valida exceções esperadas e limites aritméticos, não
+concorrência, falhas de alocação, durabilidade do arquivo, serialização
+Unity ou execução em Android. Não utilizar save pessoal.
