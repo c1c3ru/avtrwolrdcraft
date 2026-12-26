@@ -53,9 +53,12 @@ em EditMode. Salva contagens, inclusive casos pulados noutras suítes, e
 hashes. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
 mesmo checkout. Arquivos antigos, JUnit genérico e logs sem XML não valem.
 
-O validador do APK confere identidade e integridade e registra hashes; não
-confirma instalação, licença do conteúdo, nem que os recursos foram usados
-pelo runtime. Preserve os XMLs, logs, manifesto e versão efetiva de Unity/SDK
+O validador do APK confere identidade e integridade e registra hashes.
+Recusa nomes ZIP duplicados, bibliotecas em outras ABIs e IL2CPP sem
+cabeçalho ELF64 little endian, ET_DYN e máquina AArch64. A inspeção do
+cabeçalho não valida o ELF completo nem a assinatura (conferida pelo
+`apksigner` acima). Não confirma instalação, licença do conteúdo, nem
+que os recursos foram usados pelo runtime. Preserve os XMLs, logs, manifesto e versão efetiva de Unity/SDK
 junto ao SHA do commit para permitir repetir o processo. O teste automatizado
 do validador usa apenas dados sintéticos, sem executar Unity.
 
