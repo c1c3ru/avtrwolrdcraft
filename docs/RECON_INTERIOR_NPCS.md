@@ -108,3 +108,35 @@ interior_npcs.json` foi regenerado em 2026-12-01 (`ca0de9d46`, depois de
 `625416765`, confirmado ancestral) - ou seja, esta chave entrou no catálogo
 **depois** da última vez que o NPCs foi gerado, não é cena órfã nem
 duplicada.
+
+
+## Reconciliação corrigida pelo catálogo e por cena (#203)
+
+O relatório anterior (389 registros, 382 cobertos, 7 sem entrada) excluía
+incorretamente `office_build_t1s3_1` por usar a presença de `_npcs.json`
+como universo de cenas. O catálogo C# declara 58 chaves; 57 têm manifesto
+de NPCs e a fonte está disponível para as 58. A chave 61 (`level59`) tem
+seis registros de avatar (100391, 100392, 100394, 100395, 100396, 100397)
+sem manifesto. Nenhuma aparência foi inferida nem criada.
+
+A auditoria agora usa `InteriorCatalog.cs` (mesmo parser da #218) e verifica
+a identidade conjunta (chave da cena, ID). Um ID presente em outra cena não
+supre a falta local. No snapshot atual não há falso positivo adicional por
+ID global; a mudança de denominador é inteiramente dos seis registros da
+cena sem manifesto. Os registros, não IDs distintos, são a unidade da
+métrica (há um registro repetido da mesma identidade na fonte histórica).
+
+Resultado: **382/395 registros com entrada de look; 13 sem entrada** (6
+`missingNpcManifest`, 2 pets já identificados, 1 scriptSpawn, 4 desconhecidos).
+O campo antigo que chamava a cena de órfã foi substituído por três listas
+distintas: `source_keys_outside_catalog`, `catalog_keys_without_npc_manifest`
+e `catalog_keys_without_source_data`. A primeira e a terceira estão vazias;
+a segunda contém apenas `office_build_t1s3_1`.
+
+Os sete casos históricos permanecem, inclusive o gato 900017 do aeroporto
+sem identificação conclusiva. A contagem é presença de entrada em manifesto,
+não prova de renderização, posição, acessório, animação ou disponibilidade no
+Android. A regeneração das aparências ainda exige os TextAssets autorizados.
+A suíte com os manifestos versionados passou de sete para nove testes;
+controles novos exercitam ID repetido entre cenas e catálogo sem manifesto
+ou fonte. Não houve modificação dos dados de look.
