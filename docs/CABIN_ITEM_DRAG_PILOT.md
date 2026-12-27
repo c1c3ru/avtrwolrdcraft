@@ -65,3 +65,34 @@ adivinha se a extração mudar"`); pra qualquer outra chave devolve `{}` —
 então hoje nenhum dos outros 43 interiores tem item resolvido pelo piloto,
 só classificado. Estender o piloto pra eles é trabalho futuro, não decidido
 aqui.
+
+## Farmácia: falso positivo do filtro noturno (#199)
+
+As duas vias históricas concordam para `pharmacy_t1s2` / `level26`:
+`Night_Cream_L17` é o GameObject 520, LevelItem habilitado, com um
+SpriteRenderer próprio 2135 habilitado, alfa 1 e hierarquia ativa.
+O sprite 122036 consta como `resources_122036_Night_Cream_L17.png` na
+via 1; a via 2 registra a causa estrutural `own_sprite_visible`.
+A referência histórica anterior ao reparo está em
+`out/recon/missing_items_cause.json` e
+`out/recon/missing_items_cause_unitypy.json`.
+
+O exportador `tools/export_world_map.py` descartava o renderer apenas pela
+ocorrência de `night` no nome. A exceção se restringe à identidade completa
+(cena, GameObject, renderer, nome, arquivo serializado, path ID do sprite e
+nome do PNG), incluindo a origem `resources.assets` indicada pelo nome
+gerado. Todos os demais filtros e variantes noturnas continuam inalterados.
+Não generalizar a exceção se a extração de outra revisão mudar a identidade.
+
+Cinco testes sintéticos executam o ponto de entrada real do exportador
+com um leitor UnityPy substituído por objetos de teste: inclusão, alteração
+de qualquer campo da identidade, variantes noturnas, renderer desativado ou
+hierarquia inativa e renderer diurno. RED: 1/5 falhou no baseline; controle
+adicional do ID do renderer também falhou antes do guard completo.
+GREEN: 5/5 + 13 testes unitários históricos de classificação.
+
+O arquivo de cena original, os PNGs, os relatórios D4 e a configuração
+Unity **não foram regenerados**. A exceção não comprova drag, handler
+contextual nem paridade; a classificação histórica continua preservada.
+Para aceitar: reexportar level26 com os arquivos autorizados, confirmar
+renderer 2135 e a nova lista do cliente, reavaliar D4 e validar no aparelho.

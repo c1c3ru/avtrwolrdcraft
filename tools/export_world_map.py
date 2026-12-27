@@ -203,7 +203,11 @@ def main(argv=None):
         if go_name.get(gid, '').startswith(('Fashion_Drop', 'Iris')):
             skipped['event marker / screen iris overlay'] += 1
             continue
-        if 'night' in entry['file'].lower() or 'night' in go_name.get(gid, '').lower():
+        # #199: the historical D4 audit identifies this exact visible pharmacy
+        # LevelItem, not a time-of-day variant. Do not exempt any other renderer.
+        pharmacy_cream = (level, gid, pid, go_name.get(gid, ''), sprite_file, sp['m_PathID'], entry['file']) == (
+            'level26', 520, 2135, 'Night_Cream_L17', 'resources.assets', 122036, 'resources_122036_Night_Cream_L17.png')
+        if not pharmacy_cream and ('night' in entry['file'].lower() or 'night' in go_name.get(gid, '').lower()):
             skipped['night variant (name heuristic)'] += 1
             continue
         c = d['m_Color']
