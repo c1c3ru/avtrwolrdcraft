@@ -45,6 +45,7 @@ class Build(unittest.TestCase):
         self.assertEqual(report["totals"]["ambiguous_visible_children"], 1)  # fake_b's D
         self.assertEqual(report["by_interior"]["fake_a"]["shared_renderer_clutter_groups"], 1)
         self.assertEqual(report["by_interior"]["fake_b"]["safe_unique_renderer"], 1)
+        self.assertEqual(report["totals"]["shared_with_non_candidate"], 0)
 
 
 class RealMissingItemsCauseData(unittest.TestCase):
@@ -57,7 +58,13 @@ class RealMissingItemsCauseData(unittest.TestCase):
         self.assertEqual(len(report["by_interior"]), 44)
         t = report["totals"]
         self.assertEqual(t["remaining_total"], 676)
-        self.assertEqual(t["safe_unique_renderer"], 432)
+        self.assertEqual(t["safe_unique_renderer"], 427)
+        self.assertEqual(t["shared_with_non_candidate"], 5)
+        self.assertEqual(report["by_interior"]["school_t1s2"]["shared_with_non_candidate"], 3)
+        self.assertEqual(report["by_interior"]["supermarket_z1b4"]["shared_with_non_candidate"], 2)
+        self.assertEqual(t["remaining_total"], t["safe_unique_renderer"] +
+                         t["shared_renderer_clutter_items"] + t["ambiguous_visible_children"] +
+                         t["shared_with_non_candidate"])
         self.assertEqual(t["shared_renderer_clutter_items"], 63)
         self.assertEqual(t["shared_renderer_clutter_groups"], 19)
         self.assertEqual(t["ambiguous_visible_children"], 181)

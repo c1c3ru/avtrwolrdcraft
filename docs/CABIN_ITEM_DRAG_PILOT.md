@@ -44,21 +44,51 @@ handlers; isso não faz parte deste piloto.
 `tools/classify_cabin_missing_items.py` (acima) generalizou pra
 `tools/classify_missing_items_across_interiors.py`, rodando a mesma
 classificação (renderer único e exclusivo / grupo de renderer compartilhado
-= clutter / contagem de filho visível != 1 = ambíguo) pros **44 interiores**
+= clutter / contagem de filho visível != 1 = ambíguo / compartilhado com
+um item fora do grupo de candidatos) pros **44 interiores**
 de `out/recon/missing_items_cause.json`, não só a cabin. Resultado real
 (`out/recon/missing_items_classification_all_interiors.json`):
 
 - **676** itens ainda faltam no D4 inteiro (678 da linha de base, menos os 2
   já resolvidos pelo piloto, ambos da cabin).
-- **432** têm renderer único e exclusivo — mesma prova dos 2 já pilotados,
-  candidatos diretos a uma futura extensão do piloto por interior.
+- **427** têm renderer filho único e exclusivo **no recorte histórico**.
+  São candidatos a investigação, não comprovação de drag nem de exclusividade
+  em relação ao universo de objetos já funcionais.
 - **63** itens em **19 grupos** de clutter de renderer compartilhado,
-  espalhados por só **5** dos 44 interiores — a decisão de política pedida
-  na #217 cobre esses 5, não todos os 44.
+  espalhados por **5** dos 44 interiores — são grupos simples no recorte,
+  mas a política da #217 precisa também distinguir compartilhamento complexo.
 - **181** com contagem de filho visível diferente de 1 (a maioria: os 15
   `spine_only_not_marked` e o 1 `own_sprite_dropped_by_night_filter` da
   linha de base, que não têm `child_srs` visível nenhum — precisam de
   análise própria, fora do escopo deste classificador).
+- **5** com um filho visível cujo índice também aparece em item com múltiplos
+  filhos; não são exclusivos nem clutter simples.
+
+### Correção de exclusividade (#199/#217, 28/12/2026)
+
+A versão anterior (main `326528eb1015e698bdaa19f353e9a077c11c1205`)
+agrupava índices somente entre itens não resolvidos com exatamente um filho
+visível. Os cinco abaixo eram falsos exclusivos; o grupo agora considera os
+filhos visíveis de **todos** os itens do relatório, inclusive resolvidos.
+
+| Cena | goId candidato | client_index | goId não candidato |
+|---|---:|---:|---:|
+| school_t1s2 | 473 | 170 | 808 |
+| school_t1s2 | 589 | 171 | 808 |
+| school_t1s2 | 795 | 174 | 808 |
+| supermarket_z1b4 | 564 | 162 | 1210 |
+| supermarket_z1b4 | 569 | 161 | 1210 |
+
+O campo aditivo `shared_with_non_candidate` contém a lista por item no
+classificador de cabin e a contagem no resumo por interior/total; cada
+entrada detalhada informa `other_go_ids`. Os itens não candidatos continuam
+na sua categoria original (sem contagem duplicada). A soma passa de
+432 + 63 + 181 para 427 + 63 + 181 + 5 = 676. As contagens da cabin e
+os 19 grupos simples não mudaram. O relatório de causas permanece byte a
+byte intacto; a classificação corrigida usa o mesmo snapshot, não uma
+nova extração. Não escolhe política de pilha/representante e não muda
+renderers em Unity. A política da #217 e o aceite em Unity/Android continuam
+pendentes.
 
 `interior_item_pilot.resolve()` só conhece "cabin" por design (`"não
 adivinha se a extração mudar"`); pra qualquer outra chave devolve `{}` —

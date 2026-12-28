@@ -38,6 +38,37 @@ class Classify(unittest.TestCase):
         self.assertEqual(result["safe_unique_renderer"], [])
         self.assertEqual([e["goId"] for e in result["shared_renderer_clutter"]["5"]], [1, 2])
 
+    def test_single_child_overlapping_multi_child_is_not_exclusive(self):
+        a = {"goId": 1, "name": "Umbrella", "name_group": "unique",
+             "child_srs": [{"in_world": True, "client_index": 7, "sprite_file": "a.png"}]}
+        b = {"goId": 2, "name": "Stand", "name_group": "unique",
+             "child_srs": [{"in_world": True, "client_index": 7, "sprite_file": "a.png"},
+                           {"in_world": True, "client_index": 8, "sprite_file": "b.png"}]}
+        result = ccmi.classify([a, b], resolved_ids=set())
+        self.assertEqual(result["safe_unique_renderer"], [])
+        self.assertEqual(result["shared_renderer_clutter"], {})
+        self.assertEqual([(e["goId"], e["other_go_ids"]) for e in
+                          result["shared_with_non_candidate"]], [(1, [2])])
+        self.assertEqual([e["goId"] for e in result["ambiguous_visible_children"]], [2])
+
+    def test_single_child_overlapping_resolved_item_is_not_exclusive(self):
+        items = [{"goId": i, "name": str(i), "name_group": "unique",
+                  "child_srs": [{"in_world": True, "client_index": 5, "sprite_file": "a.png"}]}
+                 for i in (1, 2, 3)]
+        result = ccmi.classify(items, resolved_ids={3})
+        self.assertEqual(result["safe_unique_renderer"], [])
+        self.assertEqual(result["shared_renderer_clutter"], {})
+        self.assertEqual([(e["goId"], e["other_go_ids"]) for e in
+                          result["shared_with_non_candidate"]], [(1, [3]), (2, [3])])
+
+    def test_nonvisible_child_does_not_block_exclusivity(self):
+        items = [{"goId": i, "name": str(i), "name_group": "unique",
+                  "child_srs": [{"in_world": i == 1, "client_index": 5, "sprite_file": "a.png"}]}
+                 for i in (1, 2)]
+        result = ccmi.classify(items, resolved_ids=set())
+        self.assertEqual([e["goId"] for e in result["safe_unique_renderer"]], [1])
+        self.assertEqual(result["shared_with_non_candidate"], [])
+
     def test_item_without_exactly_one_visible_child_is_ambiguous(self):
         items = [
             {"goId": 1, "name": "Bucket", "name_group": "unique",
@@ -57,7 +88,7 @@ class Classify(unittest.TestCase):
                    "child_srs": [{"in_world": True, "client_index": 250, "sprite_file": "x.png"}]}]
         result = ccmi.classify(items, resolved_ids={914})
         self.assertEqual(result, {"safe_unique_renderer": [], "shared_renderer_clutter": {},
-                                   "ambiguous_visible_children": []})
+                                   "ambiguous_visible_children": [], "shared_with_non_candidate": []})
 
 
 class RealCabinData(unittest.TestCase):
@@ -75,6 +106,7 @@ class RealCabinData(unittest.TestCase):
         result = ccmi.classify(cabin_items, resolved_ids)
 
         self.assertEqual(result["ambiguous_visible_children"], [])
+        self.assertEqual(result["shared_with_non_candidate"], [])
         self.assertEqual(len(result["safe_unique_renderer"]), 15)
         self.assertEqual(len(result["shared_renderer_clutter"]), 9)
         clutter_items = sum(len(v) for v in result["shared_renderer_clutter"].values())
@@ -105,6 +137,7 @@ class RealCabinData(unittest.TestCase):
         self.assertEqual(saved["safe_unique_renderer"], fresh["safe_unique_renderer"])
         self.assertEqual(saved["shared_renderer_clutter"], fresh["shared_renderer_clutter"])
         self.assertEqual(saved["ambiguous_visible_children"], fresh["ambiguous_visible_children"])
+        self.assertEqual(saved["shared_with_non_candidate"], fresh["shared_with_non_candidate"])
 
 
 if __name__ == "__main__":
