@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 command -v python3 >/dev/null || { echo 'NÃO VERIFICADO: python3 ausente' >&2; exit 1; }
+[ -x tools/dotnet/dotnet ] && PATH="$PWD/tools/dotnet:$PATH"
 command -v dotnet >/dev/null || { echo 'NÃO VERIFICADO: .NET SDK ausente' >&2; exit 1; }
 test -f tools/csharp_harness/Harness.csproj || { echo 'NÃO VERIFICADO: harness ausente' >&2; exit 1; }
 python3 - <<'PY'
