@@ -11,6 +11,9 @@
 - **Catálogos no aparelho** (M2101K7BI, Android 13, APK reduzido): abas, categoria, busca, paginação,
   detalhes e retorno OK, sem erro no log. Defeito: o botão "Catálogos" cobre a linha SOUND em
   Configurações. Não testados: modo avião, busca com acento, troca de idioma.
+  **Corrigido em seguida:** o clone do `WorldResetButton` era posto 167 unidades abaixo dele, sobre o SFX;
+  agora fica logo abaixo da moldura. Teste novo `CatalogButtonLayoutTests` (vermelho, depois verde; override
+  registrado do `block-test-edit.sh`). EditMode 512/512, PlayMode 33/33. **Falta conferir no aparelho.**
 - **Build `.sbs` completo não saiu** (15 GB de RAM + 12 GB de swap, disco quase cheio): 1 morte por
   systemd-oomd, 2 por OOM do kernel e, com `-nographics`, 1 por disco cheio partindo de 25 GB livres.
   Saiu o APK sem `Resources/{Scenes,Interiors,Sound}` (340 MB); serve para menus, avatares e catálogos,
