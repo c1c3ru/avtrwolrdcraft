@@ -1,0 +1,66 @@
+name: Phone contacts (host)
+on:
+  pull_request:
+    paths:
+      - 'tools/export_phone_contacts.py'
+      - 'tools/test_export_phone_contacts.py'
+      - 'tools/audit_interior_catalog_completeness.py'
+      - 'tools/phone_contacts_harness/**'
+      - 'tools/csharp_harness/NUnitShim.cs'
+      - 'out/recon/interior_npcs.json'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/OfflinePhoneSession.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Runtime/InteriorRuntime.cs'
+      - 'client/AvatarWorldClient/Assets/Resources/Interiors/phone_contacts.json'
+      - 'client/AvatarWorldClient/Assets/Tests/EditMode/ScenePhoneContactsTests.cs'
+      - '.github/workflows/phone-contacts.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/export_phone_contacts.py'
+      - 'tools/test_export_phone_contacts.py'
+      - 'tools/audit_interior_catalog_completeness.py'
+      - 'tools/phone_contacts_harness/**'
+      - 'tools/csharp_harness/NUnitShim.cs'
+      - 'out/recon/interior_npcs.json'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/OfflinePhoneSession.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Runtime/InteriorRuntime.cs'
+      - 'client/AvatarWorldClient/Assets/Resources/Interiors/phone_contacts.json'
+      - 'client/AvatarWorldClient/Assets/Tests/EditMode/ScenePhoneContactsTests.cs'
+      - '.github/workflows/phone-contacts.yml'
+permissions:
+  contents: read
+jobs:
+  contacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/export_phone_contacts.py
+            /tools/test_export_phone_contacts.py
+            /tools/audit_interior_catalog_completeness.py
+            /tools/phone_contacts_harness/
+            /tools/csharp_harness/NUnitShim.cs
+            /out/recon/interior_npcs.json
+            /client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/World/OfflinePhoneSession.cs
+            /client/AvatarWorldClient/Assets/Resources/Interiors/phone_contacts.json
+            /client/AvatarWorldClient/Assets/Tests/EditMode/ScenePhoneContactsTests.cs
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify generated contacts and session
+        shell: bash
+        run: |
+          PYTHONPATH=tools python3 -B -m unittest test_export_phone_contacts 2>&1 | tee /tmp/phone-export-tests.log
+          grep -Eq '^Ran ([4-9]|[1-9][0-9]+) tests? in ' /tmp/phone-export-tests.log
+          dotnet build tools/phone_contacts_harness/PhoneContacts.csproj --no-incremental --nologo -v q
+          dotnet tools/phone_contacts_harness/bin/Debug/net8.0/PhoneContacts.dll | tee /tmp/phone-session-tests.log
+          grep -Eq '^([3-9]|[1-9][0-9]+) passed, 0 failed$' /tmp/phone-session-tests.log

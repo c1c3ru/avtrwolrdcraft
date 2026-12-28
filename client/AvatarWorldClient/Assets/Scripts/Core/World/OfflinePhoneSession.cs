@@ -5,6 +5,33 @@ namespace AvatarWorld.Core.World
 {
     public enum OfflinePhonePage { Closed, Launcher, Contacts }
 
+    // Array-shaped DTO for the generated Unity Resources catalog.
+    [Serializable]
+    public sealed class ScenePhoneContacts
+    {
+        public string key;
+        public int[] ids;
+    }
+
+    [Serializable]
+    public sealed class ScenePhoneContactsFile
+    {
+        public ScenePhoneContacts[] scenes;
+
+        public IEnumerable<int> IdsForScene(string key)
+        {
+            if (string.IsNullOrEmpty(key) || scenes == null) return Array.Empty<int>();
+            ScenePhoneContacts match = null;
+            foreach (var scene in scenes)
+            {
+                if (scene == null || scene.key != key) continue;
+                if (match != null) return Array.Empty<int>(); // ambiguous scene key
+                match = scene;
+            }
+            return match?.ids ?? Array.Empty<int>();
+        }
+    }
+
     /// <summary>One read-only phone session per interior; no save, account, or network access.</summary>
     public sealed class OfflinePhoneSession
     {
