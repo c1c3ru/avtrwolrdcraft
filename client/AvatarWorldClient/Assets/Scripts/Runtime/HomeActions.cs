@@ -174,13 +174,13 @@ namespace AvatarWorld.Runtime
             boundButtons.Add(button);
             catalogButtonRect = (RectTransform)clone.transform;
             var source = (RectTransform)template.transform;
-            catalogButtonRect.anchorMin = source.anchorMin; catalogButtonRect.anchorMax = source.anchorMax;
+            // Logo abaixo da moldura (Window): dentro dela nao ha vao livre entre os controles originais.
+            var window = (RectTransform)template.transform.parent.Find("Window");
+            if (window == null) { Destroy(clone); return; }
+            catalogButtonRect.anchorMin = catalogButtonRect.anchorMax = window.anchorMin;
             catalogButtonRect.pivot = source.pivot; catalogButtonRect.sizeDelta = source.sizeDelta;
-            catalogButtonRect.anchoredPosition = source.anchoredPosition + new Vector2(0f, -(source.rect.height + 24f));
-            Debug.Log("[Catalogos] WorldResetButton anchors " + source.anchorMin + "-" + source.anchorMax + " pos " + source.anchoredPosition + " size " + source.sizeDelta + " rect " + source.rect);
-            foreach (var sibling in template.transform.parent.GetComponentsInChildren<RectTransform>(true))
-                if (sibling.parent == template.transform.parent)
-                    Debug.Log("[Catalogos] irmao " + sibling.name.Trim() + " pos " + sibling.anchoredPosition + " size " + sibling.sizeDelta);
+            float windowBottom = window.anchoredPosition.y - window.rect.height * window.pivot.y;
+            catalogButtonRect.anchoredPosition = new Vector2(source.localPosition.x, windowBottom - source.sizeDelta.y * 0.5f);
             var graphic = clone.transform.Find("Graphic");
             if (graphic != null)
             {
