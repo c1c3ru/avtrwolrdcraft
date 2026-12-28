@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using System.Reflection;
 
@@ -14,6 +15,11 @@ namespace NUnit.Framework
         static void Fail(string message) { throw new AssertionException(message); }
         public static void IsTrue(bool condition) { if (!condition) Fail("expected true"); }
         public static void IsFalse(bool condition) { if (condition) Fail("expected false"); }
+        public static void IsFalse(bool condition, string message) { if (condition) Fail($"expected false: {message}"); }
+        public static void IsEmpty(IEnumerable values)
+        { if (values == null || values.Cast<object>().Any()) Fail("expected an empty sequence"); }
+        public static void AreNotEqual(object expected, object actual)
+        { if (Equals(expected, actual)) Fail($"expected values to differ but both were {actual}"); }
         public static void IsNull(object value) { if (value != null) Fail($"expected null but was {value}"); }
         public static void AreEqual(float expected, float actual) { if (expected != actual) Fail($"expected {expected} but was {actual}"); }
         public static void AreEqual(float expected, float actual, float delta)
@@ -22,6 +28,15 @@ namespace NUnit.Framework
         public static void AreEqual(object expected, object actual) { if (!Equals(expected, actual)) Fail($"expected {expected} but was {actual}"); }
         public static void Less(int arg1, int arg2) { if (!(arg1 < arg2)) Fail($"expected {arg1} < {arg2}"); }
         public static void Greater(int arg1, int arg2) { if (!(arg1 > arg2)) Fail($"expected {arg1} > {arg2}"); }
+    }
+    /// <summary>Ordered equality for the homogeneous sequences used by the host tests.</summary>
+    public static class CollectionAssert
+    {
+        public static void AreEqual(IEnumerable expected, IEnumerable actual)
+        {
+            if (expected == null || actual == null || !expected.Cast<object>().SequenceEqual(actual.Cast<object>()))
+                throw new AssertionException("expected equal sequences in the same order");
+        }
     }
 }
 

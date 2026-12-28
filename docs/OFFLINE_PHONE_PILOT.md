@@ -92,3 +92,26 @@ troca de cena e modo avião. Nenhum novo APK foi gerado aqui.
 4. Em um interior ocioso, compare o estado salvo antes e depois de interagir
    apenas com o celular. Teste país/idioma, proporção da tela e funcionamento
    sem dados móveis. Publique evidência com revisão, aparelho e passos.
+
+## Cobertura contínua da lógica do celular (#191)
+
+Os seis testes EditMode existentes de `OfflinePhoneSessionTests` não estavam
+incluídos no harness C# obrigatório do host. Agora são compilados sem alteração
+junto com `OfflinePhoneSession.cs` e a localização real. Exercitam isolamento
+por cena, IDs únicos, paginação, estado vazio, navegação, bloqueio de apps não
+suportados e presença dos rótulos. A verificação de rótulos admite o fallback
+existente de localização e não certifica a qualidade de cada tradução.
+
+O shim mínimo ganhou somente as quatro APIs necessárias, com controles que
+rejeitam booleano incorreto, coleção não vazia/nula, igualdade indevida e
+sequências com ordem ou tamanho divergente. A igualdade do shim é por objeto
+e sequência ordenada homogênea, não uma implementação completa do NUnit.
+Nenhum teste Unity existente foi alterado.
+
+Baseline: 55 testes C#; ao incluir a suíte, compilação reprovou pelas quatro
+APIs ausentes; após implementá-las: 65/65 (seis testes de celular mais quatro
+controles do shim), build sem avisos/erros. Validação local com SDK .NET 10
+em alvo temporário net10.0; o projeto versionado permanece net8.0 para a CI.
+Fila Python 67/67 e governança 11/11. A execução host não confirma gestos,
+isolamento do save em runtime, renderização, áudio, layout ou Android.
+Nenhum novo app foi liberado; a validação em modo avião continua pendente.
