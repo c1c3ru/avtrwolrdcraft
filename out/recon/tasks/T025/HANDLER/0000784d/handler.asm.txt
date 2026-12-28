@@ -165,13 +165,7 @@ Disassembly of section il2cpp:
  2285820: aa1503e0     	mov	x0, x21
  2285824: 97e40c55     	bl	0x1b88978
  2285828: 97da3d66     	bl	0x1914dc0
- 228582c: d10203ff     	sub	sp, sp, #0x80
- 2285830: fd0023ea     	str	d10, [sp, #0x40]
- 2285834: 6d0523e9     	stp	d9, d8, [sp, #0x50]
- 2285838: a90657fe     	stp	x30, x21, [sp, #0x60]
- 228583c: a9074ff4     	stp	x20, x19, [sp, #0x70]
- 2285840: 900113d4     	adrp	x20, 0x44fd000
 
-disassembly_command: llvm-objdump -d --start-address=0x22855a4 --stop-address=0x2285844 out/recon/il2cpp/libil2cpp.so
+disassembly_command: llvm-objdump -d --start-address=0x22855a4 --stop-address=0x228582c out/recon/il2cpp/libil2cpp.so
 llvm_path: /home/c1c3ru/Unity/Hub/Editor/6000.6.6f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objdump
-note: the last 7 instructions (0x228582c-0x2285840) carry a DIFFERENT prologue shape (frame #0x80, FP register saves d8/d9/d10) than this method's own prologue (frame #0x70, no FP saves) and the same class-init-flag adrp (0x44fd000) as this method's own top -- see unknowns: next_method_boundary_overlap.
+note (fix-up 24/12): window truncated to the 648-byte extent (0x22855a4..0x228582c). The 6 instructions formerly shown at 0x228582c-0x2285840 belong to the next MethodDef OnBeforeDestroyMakerItem (token 0x06007850, metadata_methods.jsonl) and were removed from this file; the last instruction of this method is the bl 0x1914dc0 at 0x2285828.

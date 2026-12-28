@@ -7,12 +7,14 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import struct
 from zipfile import BadZipFile, ZipFile
 
 
 PACKAGE = "com.c1c3ru.avatarworldoffline.sbs"
 LABEL = "Avatar World (teste)"
 MIN_SDK = 26
+IL2CPP = "lib/arm64-v8a/libil2cpp.so"
 
 
 def verify(badging, entries):
@@ -24,11 +26,34 @@ def verify(badging, entries):
         (f"sdkVersion:'{MIN_SDK}'" in badging.splitlines(), "minSdk"),
         (not any(line.startswith("application-debuggable") for line in badging.splitlines()), "non-debuggable"),
         ("AndroidManifest.xml" in entries, "AndroidManifest.xml"),
-        ("lib/arm64-v8a/libil2cpp.so" in entries, "ARM64 IL2CPP"),
+        (IL2CPP in entries, "ARM64 IL2CPP"),
     )
     failed = [name for ok, name in checks if not ok]
     if failed:
         raise ValueError("APK incompatível com a entrega .sbs: " + ", ".join(failed))
+
+
+def verify_archive(archive):
+    """Check unique ZIP paths, ARM64-only layout and the IL2CPP ELF header."""
+    names = archive.namelist()
+    entries = set(names)
+    if len(names) != len(entries):
+        raise ValueError("APK com entradas ZIP duplicadas")
+    if archive.testzip() is not None:
+        raise ValueError("APK com entradas ZIP corrompidas")
+    abis = {match[1] for name in entries
+            if (match := re.fullmatch(r"lib/([^/]+)/[^/]+\.so", name))}
+    if abis - {"arm64-v8a"}:
+        raise ValueError("APK com ABI não prevista: " + ", ".join(sorted(abis - {"arm64-v8a"})))
+    if IL2CPP in entries:
+        with archive.open(IL2CPP) as stream:
+            header = stream.read(64)
+        # ELF64, little endian, current version, shared object, EM_AARCH64.
+        if (len(header) != 64 or header[:7] != b"\x7fELF\x02\x01\x01"
+                or struct.unpack_from("<HHI", header, 16) != (3, 183, 1)
+                or struct.unpack_from("<H", header, 52)[0] != 64):
+            raise ValueError("IL2CPP sem cabeçalho ELF ARM64 válido")
+    return entries
 
 
 def sha256(path):
@@ -51,9 +76,7 @@ def main():
     try:
         asset_manifest_hash = sha256(args.asset_manifest)
         with ZipFile(args.apk) as archive:
-            if archive.testzip() is not None:
-                raise ValueError("APK com entradas ZIP corrompidas")
-            entries = set(archive.namelist())
+            entries = verify_archive(archive)
         badging = subprocess.run(
             [args.aapt, "dump", "badging", str(args.apk.resolve())],
             capture_output=True, text=True, check=True, timeout=60,
@@ -69,7 +92,7 @@ def main():
             "min_sdk": MIN_SDK,
             "debuggable": False,
             "arm64_il2cpp": True,
-            "scope": "manifest_and_zip_only",
+            "scope": "manifest_zip_and_il2cpp_elf_header_only",
         }, ensure_ascii=False, indent=2))
     except (BadZipFile, OSError, subprocess.SubprocessError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")

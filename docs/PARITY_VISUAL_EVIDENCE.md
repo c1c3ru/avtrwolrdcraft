@@ -52,6 +52,23 @@ terminar com código zero. O CLI retorna código 2 se `--out` já existir,
 inclusive se for um link simbólico. Isso evita sobrescrever o PNG, o manifesto,
 o APK ou uma medição anterior por engano. Para repetir a medição, use um novo
 nome de saída. Os testes do CLI cobrem essas colisões com arquivos sintéticos.
+O JSON é escrito e sincronizado em um temporário no diretório de destino;
+somente depois recebe o nome final por uma ligação física sem sobrescrita.
+Uma falha de escrita, incluindo limite de tamanho ou falta de espaço,
+não deixa relatório parcial com nome final. Se outra execução criar o
+destino antes da publicação, a primeira saída permanece intacta. Use um
+sistema de arquivos que suporte hardlinks (por exemplo, ext4 ou NTFS);
+sem esse suporte, o comando falha explicitamente, sem cópia alternativa.
+As permissões do relatório são as do temporário (normalmente 0600 em
+POSIX); compartilhe a evidência apenas com o público autorizado.
+Uma interrupção abrupta ou falha na limpeza pode deixar um temporário
+`.parity-report-*.tmp`; não arquive esse arquivo como evidência. Não há
+garantia de persistência do nome após perda de energia. O teste sintético
+no Linux usa limite real de tamanho de arquivo em um subprocesso e
+verifica que uma nova tentativa produz JSON completo. O workflow
+`Visual parity evidence (synthetic)` executa regressões do comparador
+e da publicação em Linux/Python 3.12 com NumPy e Pillow fixados; não
+baixa capturas privadas nem valida o Android.
 O modo estrito rejeita manifestos legados; o v2 sempre
 verifica os hashes dos PNGs e do APK local do cliente, mesmo sem a flag. Registra
 sessões, perfil, digest do binário e revisão no relatório. O APK original não

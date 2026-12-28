@@ -15,20 +15,20 @@
     "extent": {
       "bytes": 648,
       "start": "0x22855a4",
-      "end_exclusive": "0x2285844",
+      "end_exclusive": "0x228582c",
       "extent_source": "out/recon/method-extents.jsonl (bytes=648, proven=true); fully re-disassembled this pass with real llvm-objdump (handler.asm.txt), not inferred",
-      "boundary_caveat": "The last ~24 bytes of this 648-byte window (0x228582c..0x2285840) carry a different prologue shape (frame #0x80, callee-saved FP regs d8/d9/d10) than this method's own prologue (frame #0x70, no FP saves), yet reuse the identical class-init-flag adrp (0x44fd000) seen at this method's own top. This is not resolved: either it is the genuine start of the next distinct metadata method (and the 648-byte bound slightly overshoots), or it is an outlined cold-path tail still belonging to this method. See unknowns/next_method_boundary_overlap."
+      "boundary_caveat": "RESOLVED (fix-up 24/12, re-derivado da metadata): existe um MethodDef exato em 0x228582c = PWC.Level.LevelKillArea.OnBeforeDestroyMakerItem (token 0x06007850, parameter_count 1); os 24 bytes 0x228582c..0x2285840 sao o prologo desse proximo metodo, FORA da janela de 648 bytes. O extent de 648 bytes (0x22855a4..0x228582c) nao estoura; a ultima instrucao dentro da janela e o bl 0x1914dc0 em 0x2285828."
     }
   },
   "disassembly_command": [
     "/home/c1c3ru/Unity/Hub/Editor/6000.6.6f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-objdump",
-    "-d", "--start-address=0x22855a4", "--stop-address=0x2285844",
+    "-d", "--start-address=0x22855a4", "--stop-address=0x228582c",
     "out/recon/il2cpp/libil2cpp.so"
   ],
   "assembly_path": "out/recon/tasks/T025/HANDLER/0000784d/handler.asm.txt",
   "pseudocode": [
-    "// lazy static-init guards for 8 distinct cached class pointers (bl 0x1b886e8, generic class-init helper); the 7 at the top share one per-class flag byte at 0x44fd0a89, the 8th (GOT 0x41b5350, see below) has its own flag at 0x44fa056b",
-    "if (PWC.Multiplayer.MPManager.IsMultiplayerGame) return; // early exit; static field at MPManager's static-fields offset 0x0, class identity cross-confirmed by matching GOT slot 0x41b5350 against task T025/METHOD/e579655ba8e57adf, which independently pins the same slot to MPManager.<IsMultiplayerGame>k__BackingField",
+    "// lazy static-init guards for 8 distinct cached class pointers (bl 0x1b886e8, generic class-init helper); the 7 at the top share one per-class flag byte at 0x44fda89, the 8th (GOT 0x41b5350, class identity not independently verified -- see below) has its own flag at 0x44fa56b",
+    "if (static byte at offset 0x0 of the static-fields block reached via GOT 0x41b5350 is non-zero) return; // early exit; the class/field identity claimed by the attempt (PWC.Multiplayer.MPManager.<IsMultiplayerGame>k__BackingField) is NOT independently verified in the evidence set -- the cited pin (T025/METHOD/e579655ba8e57adf) is not among the delivered evidence and no local copy of that file exists (see static_field_identity_cross_check)",
     "// secondary lazy-init check on a second class (GOT 0x41b79f0), inferred by control-flow position to likely be LevelMakerItemsCategoriesData (the class whose static method is called immediately after)",
     "var categoriesData = LevelMakerItemsCategoriesData.GetData(1);",
     "try {",
@@ -45,10 +45,10 @@
     "// a second nested catch protects the Dispose() call itself inside the finally, prioritizing the ORIGINAL exception over one raised by Dispose()"
   ],
   "effects": [
-    "Early-exits with no further effect when PWC.Multiplayer.MPManager.IsMultiplayerGame is true (class identity cross-confirmed against an independently pinned GOT slot in a different task; field offset/name taken from that task's own source-declaration citation, not re-derived from metadata here).",
+    "Early-exits with no further effect when the static byte at offset 0x0 of the static-fields block reached via GOT 0x41b5350 is non-zero (guard verified in the bytes: adrp 0x41b5000 + ldr #0x350 at 0x2285638/0x228564c). The class/field identity claimed by the attempt (PWC.Multiplayer.MPManager.IsMultiplayerGame) is NOT independently verified in the evidence set; the cited pin is not among the delivered evidence.",
     "Otherwise, calls LevelMakerItemsCategoriesData.GetData(1) once, then iterates this._itemsToDestroy (a List<LevelItem> at instance field offset 0x118).",
     "For each non-null item: reads item.GetPDPrefabGuid(), checks LevelMakerItemsCategoriesData.IsMenuContainsPrefab(categoriesData, thatGuid), and calls LevelUtils.DestroyLevelItem(item, shouldDestroy) where shouldDestroy is the logical negation of the IsMenuContainsPrefab result -- i.e. items whose prefab is NOT present in the maker-menu category data get destroyed with a 'should remove visuals/forcibly' flag set, others get the gentler path.",
-    "After the loop (normal exit or exception), disposes the struct enumerator (finally block) and, on normal completion, clears this._itemsToDestroy (inlined List<T>.Clear, including releasing backing-array references via a native Array.Clear trampoline when the list was non-empty).",
+    "After the loop (normal exit or exception), disposes the struct enumerator (finally block) and, on normal completion, clears this._itemsToDestroy (inlined List<T>.Clear, including releasing backing-array references via System.Array.Clear, token 0x06000ceb, when the list was non-empty).",
     "Any exception raised inside the foreach body is caught only long enough to run the finally (Dispose) and is then unconditionally rethrown via a native rethrow helper (0x1b88978) -- it is never swallowed.",
     "A second nested exception-handling layer specifically protects the Dispose() call inside the finally, so an exception raised by Dispose() does not mask an already-pending original exception from the try body (the original exception is rethrown preferentially when both exist)."
   ],
@@ -60,34 +60,37 @@
     {"site": "0x22855fc", "target": "0x1b886e8", "identity": "same helper, different cached class pointer (GOT 0x41bb000+0x1e8)", "resolved": false},
     {"site": "0x2285608", "target": "0x1b886e8", "identity": "same helper, different cached class pointer (GOT 0x41b5000+0x5e0)", "resolved": false},
     {"site": "0x2285614", "target": "0x1b886e8", "identity": "same helper, different cached class pointer (GOT 0x41ac000+0xbb8)", "resolved": false},
-    {"site": "0x228563c", "target": "0x1b886e8", "identity": "same helper, for the MPManager class pointer (GOT 0x41b5000+0x350, cross-confirmed below)", "resolved": false},
+    {"site": "0x228563c", "target": "0x1b886e8", "identity": "same helper, for the class pointer at GOT 0x41b5000+0x350 (class identity not independently verified)", "resolved": false},
     {"site": "0x2285674", "target": "0x1b8885c", "identity": "native-only; secondary lazy-init check helper, same address/pattern seen in task 000085cf", "resolved": false},
     {"site": "0x2285680", "target": "0x236c690", "identity": "PWC.Level.Maker.LevelMakerItemsCategoriesData.GetData, token 0x060089bc, static, called with arg=1", "resolved": true},
     {"site": "0x22856a4", "target": "0x2cf12b4", "identity": "native-only; by control-flow shape (produces a 24-byte struct from a List<LevelItem> receiver, consumed as an enumerator) consistent with a generic List<T>.GetEnumerator() invoke stub, not resolved to a symbol", "resolved": false},
     {"site": "0x22856d0", "target": "0x29c0b20", "identity": "native-only; by control-flow shape (boolean result gates the loop body, consumes/produces the enumerator struct by ref) consistent with a generic Enumerator.MoveNext() invoke stub, not resolved to a symbol", "resolved": false},
+    {"site": "0x22856e8", "target": "0x1b8885c", "identity": "native-only; secondary lazy-init check helper, same pattern as site 0x2285674 (int flag at offset 0xe0 of a cached class pointer, bl 0x1b8885c when clear)", "resolved": false},
     {"site": "0x22856f8", "target": "0x3ccb8d8", "identity": "UnityEngine.Object.op_Equality, token 0x060007c6", "resolved": true},
     {"site": "0x228570c", "target": "0x22fa6b0", "identity": "PWC.Level.LevelItem.GetPDPrefabGuid, token 0x06008279", "resolved": true},
     {"site": "0x2285720", "target": "0x236c904", "identity": "PWC.Level.Maker.LevelMakerItemsCategoriesData.IsMenuContainsPrefab, token 0x060089be", "resolved": true},
     {"site": "0x2285734", "target": "0x232b9ac", "identity": "PWC.Level.LevelUtils.DestroyLevelItem, token 0x060085ae", "resolved": true},
     {"site": "0x228574c", "target": "0x29c0b1c", "identity": "native-only; by control-flow shape (takes the enumerator struct by ref, called from the normal loop-exit path and both catch/finally landing pads) consistent with a generic IDisposable.Dispose() invoke stub for the enumerator struct, not resolved to a symbol", "resolved": false},
-    {"site": "0x2285778", "target": "0x3379f00", "identity": "native-only; by control-flow shape (array ptr, start=0, count, methodinfo=null, immediately following an inlined List<T>._size/_version reset) consistent with an Array.Clear trampoline as part of inlined List<T>.Clear(), not resolved to a symbol", "resolved": false},
+    {"site": "0x2285778", "target": "0x3379f00", "identity": "System.Array.Clear, token 0x06000ceb, mscorlib.dll, parameter_count 3 -- resolved by exact vaddr match in metadata_methods.jsonl (fix-up 24/12); called with (array, start=0, count, MethodInfo=null) as part of inlined List<T>.Clear()", "resolved": true},
     {"site": "0x2285790", "target": "0x1b88980", "identity": "native-only; non-returning fault helper, same address seen in task 000085cf (reached only via a null-check branch)", "resolved": false},
     {"site": "0x2285794", "target": "0x1b88980", "identity": "same fault helper, different null-check site", "resolved": false},
     {"site": "0x2285798", "target": "0x1b88980", "identity": "same fault helper, different null-check site", "resolved": false},
     {"site": "0x22857c8", "target": "0x3f939e0", "identity": "__cxa_begin_catch@plt (named directly by llvm-objdump's symbol table)", "resolved": true},
     {"site": "0x22857d0", "target": "0x3f939f0", "identity": "__cxa_end_catch@plt (named directly by llvm-objdump's symbol table)", "resolved": true},
+    {"site": "0x22857e4", "target": "0x29c0b1c", "identity": "native-only; same Dispose-shaped stub (0x29c0b1c) as site 0x228574c, called from the catch landing pad (finally re-run after __cxa_end_catch)", "resolved": false},
     {"site": "0x22857f0", "target": "0x1b88978", "identity": "native-only; distinct from 0x1b88980, used only on captured-managed-exception rethrow paths -- inferred role: rethrow-captured-exception helper, not resolved to a symbol", "resolved": false},
+    {"site": "0x2285810", "target": "0x29c0b1c", "identity": "native-only; same Dispose-shaped stub (0x29c0b1c) as site 0x228574c, called from the nested Dispose landing pad (B13_dispose)", "resolved": false},
     {"site": "0x228581c", "target": "0x1c4d150", "identity": "native-only; near the __emutls_get_address symbol in the binary's own symbol table but not that symbol itself; reached only on the nested exception-during-Dispose path when no original exception was pending -- role not resolved", "resolved": false},
     {"site": "0x2285824", "target": "0x1b88978", "identity": "same rethrow-captured-exception helper as above, prioritizing the original exception over one from Dispose()", "resolved": false},
-    {"site": "0x2285828", "target": "0x1914dc0", "identity": "native-only; near the \".text\" symbol in the binary's own symbol table; reached unconditionally after the final rethrow call, role not resolved -- see boundary_caveat, this may not even belong to this method's reachable control flow", "resolved": false}
+    {"site": "0x2285828", "target": "0x1914dc0", "identity": "native-only; near the \".text\" symbol in the binary's own symbol table; reached unconditionally after the final rethrow call -- last instruction of this method's 648-byte window (0x2285828); the next MethodDef starts at 0x228582c", "resolved": false}
   ],
   "static_field_identity_cross_check": [
     {
       "got_vaddr": "0x41b5350",
-      "owner": "PWC.Multiplayer.MPManager",
-      "field": "<IsMultiplayerGame>k__BackingField",
-      "field_offset": "0x0",
-      "corroboration": "same GOT slot (0x41b5350) independently pinned in out/recon/tasks/T025/METHOD/e579655ba8e57adf/method-contract.json's bindings.mp_manager block, including the adrp/ldr site pair (0x2072d20/0x2072d24) in that other method -- this task did not re-derive the metadata usage from scratch, it matched the already-pinned slot address."
+      "owner": "NOT independently verified in the evidence set",
+      "field": "NOT independently verified in the evidence set",
+      "field_offset": "0x0 (byte read at static-fields offset 0x0, verified in the bytes)",
+      "corroboration": "WITHDRAWN (fix-up 24/12): the claimed independent pin in out/recon/tasks/T025/METHOD/e579655ba8e57adf/method-contract.json is not among the delivered evidence, and no local copy of that file exists (workspace-wide search found only this task's own attempt note mentioning 0x41b5350). The slot ADDRESS itself is verified from the bytes (adrp 0x41b5000 + ldr #0x350 at 0x2285638 and 0x228564c); only the class/field identity (MPManager.IsMultiplayerGame) is unconfirmed."
     }
   ],
   "field_context_from_cpp2il": [
@@ -96,16 +99,16 @@
   "evidence": [
     {"path": "out/recon/il2cpp/libil2cpp.so", "sha256": "b63661fa60c23ebef1c2da4bb5288ad787eb3da36b22d4bdf285401f1643d728", "claim": "native image identity and raw method bytes; fresh llvm-objdump run this pass"},
     {"path": "out/recon/il2cpp/global-metadata.dat", "sha256": "1ea14cf5829d5c31e5e967b1608b5701020ab0d24bd4ab69d9f1e2b243467bc6", "claim": "managed MethodDef metadata identity"},
-    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "resolution of 7 of the ~26 call targets to named MethodDefs in this pass"},
+    {"path": "out/recon/il2cpp/metadata_methods.jsonl", "sha256": "7d6a73ceae5f67589766b8bb7878caed08eb56d1619b1cd55302135482b20eeb", "claim": "resolution of 8 of 30 call sites to named targets in this pass: 6 MethodDefs by exact vaddr match (GetData, op_Equality, GetPDPrefabGuid, IsMenuContainsPrefab, DestroyLevelItem, System.Array.Clear) + __cxa_begin_catch@plt / __cxa_end_catch@plt named by the binary's own symbol table"},
     {"path": "out/recon/method-extents.jsonl", "sha256": "6d336b3c67b4e3fda688018eb88854b99fd88cc7d08cd6cdca2cefa8af64c717", "claim": "independently reported bounded extent (648 bytes, proven=true), matching the re-disassembled window exactly in length"},
-    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelKillArea.cs", "sha256": null, "claim": "_itemsToDestroy field name/offset/type and class declaration (generated output); sha256 not computed in this pass"},
-    {"path": "out/recon/tasks/T025/METHOD/e579655ba8e57adf/method-contract.json", "sha256": null, "claim": "cross-validates GOT vaddr 0x41b5350 as PWC.Multiplayer.MPManager's cached class pointer and the IsMultiplayerGame backing field at offset 0x0 (same slot, independently pinned there with its own adrp/ldr site evidence)"}
+    {"path": "out/cpp2il/DiffableCs/Assembly-CSharp/PWC/Level/LevelKillArea.cs", "sha256": null, "claim": "_itemsToDestroy field name/offset/type and class declaration (generated output); sha256 not computed in this pass"}
   ],
   "limits": [
     "Many native-only call targets in this method (generic GetEnumerator/MoveNext/Dispose invoke stubs, exception rethrow/resume helpers) are not resolved to named runtime functions; their roles are inferred only from control-flow position and register-usage shape, not from a symbol match. This is explicitly weaker evidence than a resolved MethodDef.",
     "The secondary lazy-init check's class identity (GOT 0x41b79f0, dereferenced before the GetData(1) call) is inferred to be LevelMakerItemsCategoriesData by proximity/position, not independently confirmed against metadata in this pass.",
-    "The final ~24 bytes of the 648-byte bound (0x228582c-0x2285840) look like the start of a DIFFERENT method's prologue (different frame size, FP register saves) rather than a continuation of this method's own control flow; this task does not resolve whether the 648-byte extent is exactly correct or slightly overshoots -- see unknowns/next_method_boundary_overlap.",
+    "Boundary RESOLVED (fix-up 24/12): the 24 bytes 0x228582c-0x2285840 are the prologue of the next MethodDef OnBeforeDestroyMakerItem (token 0x06007850), outside the 648-byte window; the extent does not overshoot.",
     "The callees LevelMakerItemsCategoriesData.GetData/IsMenuContainsPrefab, LevelItem.GetPDPrefabGuid and LevelUtils.DestroyLevelItem were resolved by name only; their own bodies were not disassembled in this pass.",
-    "No runtime observation was collected; no Hopper/Ghidra (REA) involvement in this pass -- entirely llvm-objdump plus manual AArch64 decode and metadata lookups."
+    "No runtime observation was collected; no Hopper/Ghidra (REA) involvement in this pass -- entirely llvm-objdump plus manual AArch64 decode and metadata lookups.",
+    "The MPManager/IsMultiplayerGame class identity for GOT 0x41b5350 is NOT independently verified in the evidence set (see static_field_identity_cross_check); only the guard semantics (early exit when the byte at static-fields offset 0x0 is non-zero) are verified in the bytes."
   ]
 }

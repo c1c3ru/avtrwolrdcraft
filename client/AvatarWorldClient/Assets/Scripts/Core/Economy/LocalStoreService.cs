@@ -40,11 +40,16 @@ namespace AvatarWorld.Core.Economy
             if (_state.PazuCurrency < price)
                 return Fail(ClaimError.InsufficientFunds, item);
 
+            // Não permita que saldo ou contagem válidos sejam convertidos em negativos.
+            if ((long)_state.LoyaltyPoints + item.LoyaltyPointsReward > int.MaxValue || claims == int.MaxValue)
+                return Fail(ClaimError.NotAvailable, item);
+
+            // Obter a identidade antes de modificar o estado evita débito sem registro
+            // se a geração do ID falhar.
+            string tx = _newTransactionId();
             _state.PazuCurrency -= price;
             _state.LoyaltyPoints += item.LoyaltyPointsReward;
             _state.IncrementClaim(item.ItemGuid);
-
-            string tx = _newTransactionId();
             _state.Ledger.Add(new TransactionRecord
             {
                 TransactionId = tx,
@@ -72,10 +77,12 @@ namespace AvatarWorld.Core.Economy
         public void Earn(int pazuCurrency, string reason)
         {
             if (pazuCurrency <= 0) throw new ArgumentOutOfRangeException(nameof(pazuCurrency));
-            _state.PazuCurrency += pazuCurrency;
+            int balance = checked(_state.PazuCurrency + pazuCurrency);
+            string tx = _newTransactionId();
+            _state.PazuCurrency = balance;
             _state.Ledger.Add(new TransactionRecord
             {
-                TransactionId = _newTransactionId(),
+                TransactionId = tx,
                 PazuCurrencyDelta = pazuCurrency,
                 Reason = reason ?? "earn",
             });
