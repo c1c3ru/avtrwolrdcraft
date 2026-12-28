@@ -1,0 +1,61 @@
+name: Drop editor coverage (host)
+on:
+  pull_request:
+    paths:
+      - 'tools/drop_editor_audit/**'
+      - 'out/recon/drop_editor_coverage.json'
+      - 'client/AvatarWorldClient/Assets/Resources/ClothesDrops/drops.json'
+      - 'client/AvatarWorldClient/Assets/Resources/AvatarSpine/clothing-manifest.json'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarCatalog*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarKind*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarPaletteData.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs'
+      - '.github/workflows/drop-editor-coverage.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/drop_editor_audit/**'
+      - 'out/recon/drop_editor_coverage.json'
+      - 'client/AvatarWorldClient/Assets/Resources/ClothesDrops/drops.json'
+      - 'client/AvatarWorldClient/Assets/Resources/AvatarSpine/clothing-manifest.json'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarCatalog*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarKind*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarPaletteData.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs'
+      - '.github/workflows/drop-editor-coverage.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/drop_editor_audit/
+            /out/recon/drop_editor_coverage.json
+            /client/AvatarWorldClient/Assets/Resources/ClothesDrops/drops.json
+            /client/AvatarWorldClient/Assets/Resources/AvatarSpine/clothing-manifest.json
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarCatalog.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarCatalogData.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarKindCatalogData.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarKind.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/AvatarPaletteData.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build, controls and verify committed report
+        shell: bash
+        run: |
+          dotnet build tools/drop_editor_audit/Audit.csproj --no-incremental --nologo -v q
+          tool=tools/drop_editor_audit/bin/Debug/net8.0/Audit.dll
+          dotnet "$tool" --self-test | tee /tmp/drop-audit-checks.log
+          grep -Fx '7 checks passed, 0 failed' /tmp/drop-audit-checks.log
+          dotnet "$tool" \
+            client/AvatarWorldClient/Assets/Resources/ClothesDrops/drops.json \
+            client/AvatarWorldClient/Assets/Resources/AvatarSpine/clothing-manifest.json \
+            > /tmp/drop-editor-coverage.json
+          diff -u out/recon/drop_editor_coverage.json /tmp/drop-editor-coverage.json
