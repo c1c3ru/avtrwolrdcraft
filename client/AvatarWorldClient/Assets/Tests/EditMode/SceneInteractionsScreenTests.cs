@@ -1,15 +1,27 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using AvatarWorld.Core.Avatar;
 using AvatarWorld.Runtime;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace AvatarWorld.Core.Tests
 {
     public class SceneInteractionsScreenTests
     {
         static CACatalog _catalog;
+        GameObject _screenObject;
+
+        [TearDown]
+        public void CleanupScreen()
+        {
+            if (_screenObject != null) Object.DestroyImmediate(_screenObject);
+        }
+
+        static Button CloseButton(GameObject screen) => screen.GetComponentsInChildren<Button>()
+            .Single(button => button.GetComponentInChildren<Text>().text == "Fechar");
 
         static List<(SceneCAInstanceInfo info, CAHandlerEntry handler)> CabinInteractions()
         {
@@ -24,21 +36,24 @@ namespace AvatarWorld.Core.Tests
         }
 
         [Test]
-        public void BuildsOneLinePerResolvedInteractionPlusCloseButton()
+        public void BuildsInteractionPanelAndCloseButton()
         {
-            var go = new GameObject("Screen");
+            var go = _screenObject = new GameObject("Screen");
             var screen = go.AddComponent<SceneInteractionsScreen>();
             screen.Begin(CabinInteractions(), null);
 
-            var panel = go.transform.Find("SceneInteractionsCanvas/Panel");
+            var panel = go.transform.Find("SceneInteractionsCanvas/Scrim/Panel");
             Assert.IsNotNull(panel);
-            Assert.IsNotNull(panel.Find("CloseButton"));
+            Assert.IsNotNull(CloseButton(go));
+            var labels = go.GetComponentsInChildren<Text>().Select(text => text.text).ToArray();
+            CollectionAssert.Contains(labels, "Hats / Put_On_Hat (2×)");
+            CollectionAssert.Contains(labels, "Hats / Throw_On_Hat (2×)");
         }
 
         [Test]
         public void EmptyInteractionsStillBuildsWithoutThrowing()
         {
-            var go = new GameObject("Screen");
+            var go = _screenObject = new GameObject("Screen");
             var screen = go.AddComponent<SceneInteractionsScreen>();
             Assert.DoesNotThrow(() => screen.Begin(new List<(SceneCAInstanceInfo, CAHandlerEntry)>(), null));
         }
@@ -46,12 +61,12 @@ namespace AvatarWorld.Core.Tests
         [Test]
         public void CloseButtonInvokesCallbackAndDestroysItself()
         {
-            var go = new GameObject("Screen");
+            var go = _screenObject = new GameObject("Screen");
             var screen = go.AddComponent<SceneInteractionsScreen>();
             bool closed = false;
             screen.Begin(CabinInteractions(), () => closed = true);
 
-            var button = go.transform.Find("SceneInteractionsCanvas/Panel/CloseButton").GetComponent<UnityEngine.UI.Button>();
+            var button = CloseButton(go);
             button.onClick.Invoke();
 
             Assert.IsTrue(closed);
