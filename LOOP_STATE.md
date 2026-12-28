@@ -1,5 +1,23 @@
 # LOOP_STATE — Avatar World RE (uso pessoal, repo PÚBLICO)
 
+## Editor de avatar sem opções, save com `null` e build `.sbs` nesta máquina (2026-12-28)
+- **Editor de avatar não listava nada** (visto no aparelho): `SelectCategory` procurava
+  `Indicator_<categoria>` direto em `_panel`, mas eles ficam em `CategoryViewport/Content`;
+  `NullReferenceException` antes de `RebuildGrid`. Correção: referências guardadas em `_indicators`.
+  Teste novo `AvatarEditorPlayTests` (vermelho com a mesma exceção, depois verde). O arquivo de teste
+  foi criado com override registrado do `block-test-edit.sh` (teste novo, nenhum existente alterado).
+  EditMode 511/511, PlayMode 33/33. **Falta conferir no aparelho** e comparar com o vídeo do original.
+- **Save:** `"Claims": null`/`"Ledger": null` era aceito como lista vazia (PR #323, mesclado).
+- **Catálogos no aparelho** (M2101K7BI, Android 13, APK reduzido): abas, categoria, busca, paginação,
+  detalhes e retorno OK, sem erro no log. Defeito: o botão "Catálogos" cobre a linha SOUND em
+  Configurações. Não testados: modo avião, busca com acento, troca de idioma.
+- **Build `.sbs` completo não saiu** (15 GB de RAM + 12 GB de swap, disco quase cheio): 1 morte por
+  systemd-oomd, 2 por OOM do kernel e, com `-nographics`, 1 por disco cheio partindo de 25 GB livres.
+  Saiu o APK sem `Resources/{Scenes,Interiors,Sound}` (340 MB); serve para menus, avatares e catálogos,
+  não para ambientes, e **não** vale como aceite da #229.
+- **APK sem `AvatarSpine`/`Spine` quebra os avatares** (viram desenhos de reserva): não usar para teste.
+- **Quiz** relatado como errado pelo usuário: ainda não investigado (falta o vídeo de referência).
+
 ## #103 item 2: contrato do `GameSoundPlayer` (volume, loop, distância, mute) pelos BYTES (2026-12-11)
 Pedido do usuário: concluir uma issue. Escolhido o item 2 da #103 (intocado; os outros itens abertos
 das issues pedem Unity/aparelho). Capstone só nos 15 métodos de `PWC.GameSoundPlayer` +

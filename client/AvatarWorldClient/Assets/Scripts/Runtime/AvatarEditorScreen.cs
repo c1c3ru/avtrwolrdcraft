@@ -89,6 +89,7 @@ namespace AvatarWorld.Runtime
         readonly HashSet<string> _thumbFailed = new HashSet<string>();
         int _thumbCount;
         readonly Dictionary<string, Image> _categoryButtons = new Dictionary<string, Image>();
+        readonly Dictionary<string, GameObject> _indicators = new Dictionary<string, GameObject>();
         readonly Dictionary<string, Image> _cells = new Dictionary<string, Image>();
         readonly Dictionary<string, Image> _cellIcons = new Dictionary<string, Image>();
         readonly Dictionary<int, Image> _colorRings = new Dictionary<int, Image>();
@@ -227,6 +228,7 @@ namespace AvatarWorld.Runtime
                 string key = entry.key;
                 var backdrop = NewImage("Indicator_" + key, catContent, Art("AvatarMaker/indicator"), Color.white);
                 Place(backdrop.rectTransform, new Vector2(0, 1), new Vector2(64f, y), new Vector2(105f, 107f));
+                _indicators[key] = backdrop.gameObject;
                 var icon = Button(catContent, "Category_" + key, Art("AvatarMaker/cat_" + entry.art), new Vector2(0, 1), new Vector2(64f, y), new Vector2(105f, 107f),
                     () => { UiSound.PlayClick(); SelectCategory(key); });
                 icon.preserveAspect = true;
@@ -313,7 +315,7 @@ namespace AvatarWorld.Runtime
             {
                 bool selected = entry.key == MenuKeyOf(category);
                 _categoryButtons[entry.key].sprite = Art("AvatarMaker/cat_" + entry.art + (selected ? "_sel" : ""));
-                _panel.Find("Indicator_" + entry.key).gameObject.SetActive(selected);
+                _indicators[entry.key].SetActive(selected);
             }
             RebuildGrid();
         }
