@@ -86,7 +86,7 @@ namespace AvatarWorld.Runtime
             var caText = Resources.Load<TextAsset>("Interiors/" + key + "/" + key + "_ca");
             _caFile = caText != null ? JsonUtility.FromJson<SceneCAInstancesFile>(caText.text) : null;
             BuildAvatar();
-            BuildBackButton();
+            BuildBackButton(key);
             PlaySceneMusic(key);
         }
 
@@ -275,7 +275,7 @@ namespace AvatarWorld.Runtime
             return a;
         }
 
-        void BuildBackButton()
+        void BuildBackButton(string key)
         {
             UiSceneBuilder.EnsureEventSystem();
             var root = new GameObject("InteriorOverlay", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
@@ -302,9 +302,21 @@ namespace AvatarWorld.Runtime
             back.GetComponent<Button>().targetGraphic = image;
             back.GetComponent<Button>().onClick.AddListener(() => { UiSound.PlayClick(); _onBack?.Invoke(); });
             if (_avatar != null) root.AddComponent<AvatarSpeechOverlay>().Begin((RectTransform)root.transform, _camera, _avatar);
-            var contactIds = new List<int>();
-            foreach (var npc in _npcs)
-                if (npc != null) contactIds.Add(npc.id);
+            IEnumerable<int> contactIds = Array.Empty<int>();
+            var contactsText = Resources.Load<TextAsset>("Interiors/phone_contacts");
+            if (contactsText != null)
+            {
+                try
+                {
+                    contactIds = JsonUtility.FromJson<ScenePhoneContactsFile>(contactsText.text)?.IdsForScene(key)
+                        ?? Array.Empty<int>();
+                }
+                catch (ArgumentException)
+                {
+                    Debug.LogWarning("InteriorRuntime: catálogo de contatos inválido");
+                }
+            }
+            else Debug.LogWarning("InteriorRuntime: catálogo de contatos ausente");
             _phone = root.AddComponent<OfflinePhoneOverlay>();
             _phone.Begin((RectTransform)root.transform, contactIds);
 

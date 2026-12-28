@@ -1,9 +1,10 @@
 # Celular offline (#100)
 
 O componente compartilhado aparece no canto inferior esquerdo dos interiores.
-`Celular → Apps offline → Contatos` lista somente os IDs de avatares do
-manifesto `<cena>_npcs.json` daquela instância. Os IDs preservam a ordem de
-origem, sem duplicatas; não são nomes ou contatos reais. Há paginação de sete
+`Celular → Apps offline → Contatos` lista os IDs de avatares com
+`onPhone=true` na fonte de cada cena, por meio do catálogo gerado
+`Resources/Interiors/phone_contacts.json`. Os IDs preservam a ordem de
+origem, sem duplicatas por cena; não são nomes ou contatos reais. Há paginação de sete
 itens, tela vazia e rótulos em PT/EN/ES/ID. Voltar fecha Contatos e retorna à
 lista de apps; Fechar retorna ao interior. O painel intercepta toques do mundo e
 fecha ao desativar a instância, sem gravar save, ler conta, acessar rede
@@ -47,6 +48,34 @@ separava:
   nuvem está fora do escopo deste projeto offline.
 - Isso não investiga Camera/BWYW (fora do escopo desta varredura; seguem
   "desconhecido", exigindo teste no aparelho antes de qualquer liberação).
+
+## Contatos independentes da aparência (#191, #203)
+
+A implementação anterior passava os IDs de `_npcs.json` (manifestos de aparência)
+ao celular. Isso omitia os avatares da cena `office_build_t1s3_1`, pois
+seu manifesto de aparência ainda não existe, embora a fonte tenha seis
+IDs válidos com `onPhone=true`. A evidência para o flag está em
+[RECON_INTERIOR_NPCS.md](RECON_INTERIOR_NPCS.md): o mapa de avatares
+padrão é a fonte de contatos, não a captura de looks.
+
+`python3 tools/export_phone_contacts.py` gera o catálogo exclusivamente
+de `out/recon/interior_npcs.json` e das chaves do `InteriorCatalog.cs`.
+58 cenas, 395 registros com flag verdadeiro, 394 pares únicos (cena, ID);
+uma duplicata local removida, ordem preservada. A cabana mantém 2 IDs,
+padaria 8; o escritório `office_build_t1s3_1` tem agora seis candidatos
+de contato, e `office_build_t1s3` continua vazio. Ausência de fonte,
+flag não booleano ou ID inválido impede regeneração; a chave de cena
+é a identidade de seleção. Em runtime, erro de leitura, catálogo ausente ou chave ambígua não usa
+looks de outra cena: lista vazia. IDs inválidos na lista são ignorados
+pela sessão.
+
+Quatro testes Python verificam geração e dados versionados, três testes
+C# executam a seleção e o celular real engine-free, incluindo o escritório.
+Não há acesso a contatos do Android, rede, save, novos nomes ou novas
+aparências. O host local usou SDK .NET 10 em alvo temporário; a CI roda
+net8.0. A desserialização Unity, os gestos e a interface precisam de
+EditMode/PlayMode e Android: compare cabana, padaria, ambos escritórios,
+troca de cena e modo avião. Nenhum novo APK foi gerado aqui.
 
 ## Validação de aceite em Unity/Android
 
