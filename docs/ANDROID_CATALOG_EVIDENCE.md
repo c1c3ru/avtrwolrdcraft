@@ -48,8 +48,11 @@ python3 tools/verify_android_sbs.py "$apk" \
 ```
 
 A inspeção dos XMLs exige resultados para as duas assembleias do projeto,
-sem falha/inconclusivo, incluindo os sete casos atuais de `CatalogSearchTests`
-em EditMode. Salva contagens, inclusive casos pulados noutras suítes, e
+sem falha/inconclusivo, incluindo **os sete nomes completos dos casos atuais** de
+`CatalogSearchTests` em EditMode: outro conjunto com a mesma contagem
+não basta. Casos adicionais podem passar, mas nenhum dos testes de
+catálogo pode ser pulado, duplicado ou falhar. O CI host verifica a lista
+contra o código C# da revisão, usando XML sintético; não executa Unity. Salva contagens, inclusive casos pulados noutras suítes, e
 hashes. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
 mesmo checkout. Arquivos antigos, JUnit genérico e logs sem XML não valem.
 
