@@ -8,8 +8,8 @@ Reusa `classify()`/`visible_children()` de tools/classify_cabin_missing_items.py
 testes próprios) - a única mudança é rodar pra cada chave do catálogo, não só "cabin". Pra
 qualquer chave que não seja "cabin", `interior_item_pilot.resolve()` devolve `{}` por design ("não
 adivinha se a extração mudar") - então hoje só a cabin tem itens já resolvidos pelo piloto; as
-outras 43 ficam 100% em safe/clutter/ambíguo, candidatas a uma futura extensão do piloto (#217
-decide a política de clutter antes disso).
+outras 43 ficam classificadas em safe/clutter/ambíguo/compartilhado com não candidato.
+A #217 decide a política de clutter antes de qualquer extensão do piloto.
 
 uso: python3 tools/classify_missing_items_across_interiors.py
 """
@@ -29,7 +29,8 @@ from interior_item_pilot import resolve
 def build(cause: dict) -> dict:
     by_interior = {}
     totals = {"remaining_total": 0, "safe_unique_renderer": 0, "shared_renderer_clutter_items": 0,
-              "shared_renderer_clutter_groups": 0, "ambiguous_visible_children": 0}
+              "shared_renderer_clutter_groups": 0, "ambiguous_visible_children": 0,
+              "shared_with_non_candidate": 0}
     for key, items in cause["items"].items():
         renderers = json.loads((INTERIORS / key / f"{key}.json").read_text())["renderers"]
         resolved_ids = set(resolve(key, renderers))
@@ -44,12 +45,14 @@ def build(cause: dict) -> dict:
             "shared_renderer_clutter_groups": len(result["shared_renderer_clutter"]),
             "shared_renderer_clutter_items": clutter_items,
             "ambiguous_visible_children": len(result["ambiguous_visible_children"]),
+            "shared_with_non_candidate": len(result["shared_with_non_candidate"]),
         }
         totals["remaining_total"] += len(remaining)
         totals["safe_unique_renderer"] += len(result["safe_unique_renderer"])
         totals["shared_renderer_clutter_items"] += clutter_items
         totals["shared_renderer_clutter_groups"] += len(result["shared_renderer_clutter"])
         totals["ambiguous_visible_children"] += len(result["ambiguous_visible_children"])
+        totals["shared_with_non_candidate"] += len(result["shared_with_non_candidate"])
 
     return {"totals": totals, "by_interior": by_interior}
 
@@ -64,7 +67,8 @@ def main(argv=None) -> int:
           f"{t['safe_unique_renderer']} com renderer único e exclusivo, "
           f"{t['shared_renderer_clutter_items']} em {t['shared_renderer_clutter_groups']} grupos de "
           f"clutter com renderer compartilhado (em {interiors_with_clutter} interiores), "
-          f"{t['ambiguous_visible_children']} com contagem de filho visível != 1")
+          f"{t['ambiguous_visible_children']} com contagem de filho visível != 1, "
+          f"{t['shared_with_non_candidate']} compartilhando renderer com itens não candidatos")
     (ROOT / "out/recon/missing_items_classification_all_interiors.json").write_text(
         json.dumps(report, indent=1, ensure_ascii=False) + "\n"
     )

@@ -13,9 +13,10 @@ o mesmo `client_index` (o índice do renderer já exportado em `cabin.json`, o m
 Quando o índice se repete entre vários goIds, são vários itens lógicos do original desenhados com UM
 SÓ sprite no cliente - clutter de verdade (confirma por evidência, não palpite, a suspeita já
 registrada em `classify_missing_items.py` pros nomes com sufixo " (N)": "promover todos os
-descendentes como itens independentes confundiria identidade e comportamento"). Quando não repete, o
-sprite é tão exclusivo quanto o dos dois já resolvidos - mesma prova, candidato a uma futura extensão
-do piloto, que continua precisando do "Aceite de runtime" próprio antes de ser aplicada.
+descendentes como itens independentes confundiria identidade e comportamento"). Quando não repete entre TODOS os itens do relatório, incluindo os resolvidos e os que têm
+vários filhos visíveis, o sprite é candidato a uma futura extensão do piloto. Um índice
+compartilhado com um item fora do grupo de candidato único deve ficar separado de clutter
+simples. A exclusividade é limitada ao recorte histórico de filhos; exige aceite de runtime.
 
 uso: python3 tools/classify_cabin_missing_items.py
 """
@@ -37,6 +38,13 @@ def visible_children(item: dict) -> list[dict]:
 
 
 def classify(cabin_items: list[dict], resolved_ids: set[int]) -> dict:
+    # Build ownership from ALL historical visible child references, including
+    # resolved and multi-child items. Excluding them first can promote a
+    # shared renderer as an exclusive drag candidate.
+    owners_by_index: dict[int, set[int]] = collections.defaultdict(set)
+    for item in cabin_items:
+        for child in visible_children(item):
+            owners_by_index[child["client_index"]].add(item["goId"])
     remaining = [item for item in cabin_items if item["goId"] not in resolved_ids]
     ambiguous_children: list[dict] = []
     by_index: dict[int, list[dict]] = collections.defaultdict(list)
@@ -50,13 +58,22 @@ def classify(cabin_items: list[dict], resolved_ids: set[int]) -> dict:
         entry["sprite"] = visible[0]["sprite_file"]
         by_index[visible[0]["client_index"]].append(entry)
 
-    safe_unique_renderer = sorted((group[0] for group in by_index.values() if len(group) == 1),
-                                   key=lambda e: e["goId"])
-    shared_renderer_clutter = {str(index): group for index, group in by_index.items() if len(group) > 1}
+    safe_unique_renderer = []
+    shared_renderer_clutter = {}
+    shared_with_non_candidate = []
+    for index, group in by_index.items():
+        other_ids = sorted(owners_by_index[index] - {entry["goId"] for entry in group})
+        if other_ids:
+            shared_with_non_candidate.extend({**entry, "other_go_ids": other_ids} for entry in group)
+        elif len(group) == 1:
+            safe_unique_renderer.append(group[0])
+        else:
+            shared_renderer_clutter[str(index)] = group
     return {
-        "safe_unique_renderer": safe_unique_renderer,
+        "safe_unique_renderer": sorted(safe_unique_renderer, key=lambda e: e["goId"]),
         "shared_renderer_clutter": dict(sorted(shared_renderer_clutter.items(), key=lambda kv: int(kv[0]))),
         "ambiguous_visible_children": ambiguous_children,
+        "shared_with_non_candidate": sorted(shared_with_non_candidate, key=lambda e: e["goId"]),
     }
 
 
@@ -73,7 +90,8 @@ def main(argv=None) -> int:
           f"{len(result['safe_unique_renderer'])} com renderer único e exclusivo (mesma prova do piloto), "
           f"{clutter_items} em {len(result['shared_renderer_clutter'])} grupos de clutter com renderer "
           f"compartilhado, {len(result['ambiguous_visible_children'])} com contagem de filho visível "
-          f"diferente de 1 (precisa de outra análise)")
+          f"diferente de 1 (precisa de outra análise), "
+          f"{len(result['shared_with_non_candidate'])} compartilhando renderer com itens não candidatos")
 
     (ROOT / "out/recon/cabin_missing_items_classification.json").write_text(
         json.dumps({"resolved_by_pilot": sorted(resolved_ids), "remaining_total": remaining_total, **result},

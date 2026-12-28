@@ -1,0 +1,83 @@
+name: Interior renderer classification (host)
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/classify_cabin_missing_items.py
+            /tools/classify_missing_items_across_interiors.py
+            /tools/interior_item_pilot.py
+            /tools/test_classify_cabin_missing_items.py
+            /tools/test_classify_missing_items_across_interiors.py
+            /out/recon/missing_items_cause.json
+            /out/recon/cabin_missing_items_classification.json
+            /out/recon/missing_items_classification_all_interiors.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/airport_street_t1z4/airport_street_t1z4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/airport_t1s6/airport_t1s6.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/airportmetro_t1s6/airportmetro_t1s6.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/bakery_build_t1s3/bakery_build_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/ballet/ballet.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/bank_t1s4/bank_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/barbershop_t1s2/barbershop_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/basketball_t1s2/basketball_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/branding_kawaii_build_t1s3/branding_kawaii_build_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/branding_skater_t1s3/branding_skater_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/cabin/cabin.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/campsite_z2b1/campsite_z2b1.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/countryclubstreet_l187/countryclubstreet_l187.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/courthouse_t1s4/courthouse_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/daycare_t1z2/daycare_t1z2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/family_house_t1s1/family_house_t1s1.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/fancyrestaurant_t1z3/fancyrestaurant_t1z3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/fashion_shop_t1s4/fashion_shop_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/fire_station_t1s4/fire_station_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/furniture_store_build_t1s5/furniture_store_build_t1s5.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/hats_shop_t1s4/hats_shop_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/hiphop_build_t1s3/hiphop_build_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/hospital_t1s4/hospital_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/hotdog_shop_t1s4/hotdog_shop_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/ice_cream_t1s4/ice_cream_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/kawaii_shop_t1s4/kawaii_shop_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/lake_z2b2/lake_z2b2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/mall_t1s4/mall_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/municipalstreet_t1s4/municipalstreet_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/office_build_t1s3_1/office_build_t1s3_1.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/pet_store_t1s3/pet_store_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/pharmacy_t1s2/pharmacy_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/pizza_shop_t1s4/pizza_shop_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/police_station_t1s4/police_station_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/post_office_t1s4/post_office_t1s4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/res_street_t1s1/res_street_t1s1.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/school_street_t1s2/school_street_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/school_t1s2/school_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/sports_clothes_t1s2/sports_clothes_t1s2.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/supermarket_z1b4/supermarket_z1b4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/talentshow_z2b4/talentshow_z2b4.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/toddler_baby_skater_t1z3/toddler_baby_skater_t1z3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/toddlerbaby_t1s3/toddlerbaby_t1s3.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/yoga_build_t1s3/yoga_build_t1s3.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Test classification, historical reports and overlap controls
+        shell: bash
+        working-directory: tools
+        run: |
+          set -euo pipefail
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          python -m unittest -v test_classify_cabin_missing_items test_classify_missing_items_across_interiors 2>&1 | tee "$log"
+          count=$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' "$log")
+          test "$count" -ge 14
