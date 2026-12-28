@@ -18,6 +18,35 @@
   mas elimina o candidato de recuperação e não o restaura automaticamente.
 - Formato JSON, migração de aparência, regras de preços e resgates não mudam.
 
+## Integridade de resgates e transações (#227)
+
+Um JSON legível não garante que o estado econômico seja utilizável.
+Antes, listas nulas, contagens negativas ou duplicadas e registros sem
+identidade passavam pelo `Decode` desde que os saldos fossem positivos.
+Isso podia provocar exceção em acesso ao histórico ou ignorar limites de
+resgate. Agora a mesma validação protege leitura e escrita: saldos não
+negativos, listas Claims/Ledger presentes, cada resgate com ItemGuid não
+vazio, contagem não negativa e ID único, cada transação não nula com
+TransactionId não vazio. Não recalcula saldos/ledger nem altera dados válidos.
+Não valida replay, unicidade de ID de transação, ou semântica de deltas.
+
+Se o primário falha nessa validação, usa a política existente de recuperar
+a versão anterior inteira, preservando `.corrupt` e `.previous`. Uma
+tentativa de gravar estado inválido é recusada antes de tocar arquivos.
+Saves legados sem os campos de coleções continuam usando inicializadores
+(contrato de [JsonUtility.FromJson no Unity 6](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/JsonUtility.FromJson.html)).
+A semântica de JSON explícito nulo no Unity real ainda requer EditMode.
+
+Cinco testes novos em `SaveEconomyIntegrityTests` cobrem recuperação de
+resgates/ledger inválidos, recusa de gravação, legado e roundtrip. RED:
+2 passaram e 3 falharam; GREEN: 5/5, arquivos temporários descartáveis,
+SDK .NET 10 com alvo local temporário; os 16 testes anteriores de
+`SaveStoreTests` também passaram em harness temporário separado com
+adaptador de serialização e expectativas de aviso. A CI usa net8.0 e um adaptador
+System.Text.Json. O adaptador não implementa reset-overwrite nem prova
+serialização Unity, durabilidade de disco, concorrência ou execução no
+Android. Validar com save descartável, nunca o save pessoal.
+
 ## Evidência e limites
 
 Cinco cenários novos em `SaveStoreTests`: recuperação da transação inteira,

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using AvatarWorld.Core.Avatar;
 using AvatarWorld.Core.Economy;
@@ -60,7 +61,7 @@ namespace AvatarWorld.Runtime
                 problem = e.GetType().Name;
                 return null;
             }
-            if (state == null || state.PazuCurrency < 0 || state.LoyaltyPoints < 0)
+            if (!HasValidEconomy(state))
             {
                 problem = "estado invalido";
                 return null;
@@ -74,6 +75,22 @@ namespace AvatarWorld.Runtime
             state.SanitizeCarSelection();
             problem = null;
             return state;
+        }
+
+        // A corrupt count can bypass a one-time/limited claim. Do not merge or
+        // silently discard records: use whole-state recovery instead.
+        static bool HasValidEconomy(PlayerState state)
+        {
+            if (state == null || state.PazuCurrency < 0 || state.LoyaltyPoints < 0 ||
+                state.Claims == null || state.Ledger == null) return false;
+
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var claim in state.Claims)
+                if (claim == null || string.IsNullOrEmpty(claim.ItemGuid) || claim.Count < 0 ||
+                    !seen.Add(claim.ItemGuid)) return false;
+            foreach (var transaction in state.Ledger)
+                if (transaction == null || string.IsNullOrEmpty(transaction.TransactionId)) return false;
+            return true;
         }
 
         /// <summary>
@@ -105,6 +122,7 @@ namespace AvatarWorld.Runtime
         public void Save(PlayerState state)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
+            if (!HasValidEconomy(state)) throw new ArgumentException("estado econômico inválido", nameof(state));
             WriteAtomic(JsonUtility.ToJson(state, true), PreviousPath);
         }
 
