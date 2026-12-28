@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.RegularExpressions;
 using AvatarWorld.Core.Avatar;
 using AvatarWorld.Core.Economy;
 using UnityEngine;
@@ -61,7 +62,7 @@ namespace AvatarWorld.Runtime
                 problem = e.GetType().Name;
                 return null;
             }
-            if (!HasValidEconomy(state))
+            if (NullCollection.IsMatch(json) || !HasValidEconomy(state))
             {
                 problem = "estado invalido";
                 return null;
@@ -76,6 +77,10 @@ namespace AvatarWorld.Runtime
             problem = null;
             return state;
         }
+
+        // JsonUtility converte "Claims": null em lista vazia, o que zeraria os limites de resgate.
+        // Campo ausente continua valido (save antigo). Aspas dentro de strings vem escapadas e nao casam.
+        static readonly Regex NullCollection = new Regex("\"(Claims|Ledger)\"\\s*:\\s*null");
 
         // A corrupt count can bypass a one-time/limited claim. Do not merge or
         // silently discard records: use whole-state recovery instead.
