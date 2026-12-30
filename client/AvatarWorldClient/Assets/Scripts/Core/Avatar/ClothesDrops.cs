@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using AvatarWorld.Core.Economy;
 
 namespace AvatarWorld.Core.Avatar
 {
@@ -78,6 +79,43 @@ namespace AvatarWorld.Core.Avatar
         {
             var current = Current(store, today);
             return current != null && current.date != seenDate;
+        }
+
+        /// <summary>Categoria do editor do tipo informado que contém a peça, ou null.</summary>
+        public static string CategoryOf(AvatarKind kind, string itemId)
+        {
+            foreach (var pair in AvatarCatalog.OptionsByCategory)
+                if (AvatarCatalog.IsValidOption(kind, pair.Key, itemId)) return pair.Key;
+            return null;
+        }
+
+        /// <summary>Aplica uma peça por categoria e confirma a aparência somente quando a gravação termina.</summary>
+        public static int WearAndSave(PlayerState state, ClothesDrop drop, Action<PlayerState> save)
+        {
+            if (state == null) throw new ArgumentNullException(nameof(state));
+            if (save == null) throw new ArgumentNullException(nameof(save));
+            if (drop?.items == null || drop.items.Length == 0) return 0;
+
+            var original = state.Appearance;
+            var candidate = original.Clone();
+            var used = new HashSet<string>();
+            int worn = 0;
+            foreach (var id in drop.items)
+            {
+                var category = CategoryOf(candidate.Kind, id);
+                if (category == null || used.Contains(category)) continue;
+                if (candidate.TrySelect(category, id)) { used.Add(category); worn++; }
+            }
+            if (worn == 0) return 0;
+
+            state.Appearance = candidate;
+            try { save(state); }
+            catch
+            {
+                state.Appearance = original;
+                throw;
+            }
+            return worn;
         }
 
         /// <summary>Pecas do drop que existem no editor para o tipo de avatar, na ordem do drop.</summary>
