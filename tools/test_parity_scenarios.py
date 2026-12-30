@@ -1,5 +1,6 @@
 import json, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent))
 import parity_scenarios as ps
@@ -71,6 +72,55 @@ class L1Dados(unittest.TestCase):
         r = ps.grade_items(CONTRACT, client_items)
         self.assertEqual(r["missing"], [])
         self.assertEqual(r["extra"], [])
+
+    def test_shared_renderer_cannot_turn_distinct_items_green(self):
+        c = json.loads(json.dumps(CONTRACT))
+        c["items"][1]["client_renderer_index"] = 100
+        r = ps.grade_items(c, {"items": [100, 102]})
+        self.assertEqual(r["state"], "red")
+        self.assertEqual(r["missing"], [], "presence is not proof of either individual item")
+        self.assertEqual(r["extra"], [])
+        self.assertEqual(r["shared_renderer_groups"], [{"client_renderer_index": 100, "ids": [10, 11]}])
+
+    def test_missing_shared_renderer_preserves_every_logical_id(self):
+        c = json.loads(json.dumps(CONTRACT))
+        c["items"][1]["client_renderer_index"] = 100
+        r = ps.grade_items(c, {"items": [102, 999]})
+        self.assertEqual(r["state"], "red")
+        self.assertEqual(r["missing"], [10, 11])
+        self.assertEqual(r["extra"], [999])
+        self.assertEqual(r["shared_renderer_groups"], [{"client_renderer_index": 100, "ids": [10, 11]}])
+
+    def test_unknown_items_do_not_create_a_shared_renderer_group(self):
+        c = json.loads(json.dumps(CONTRACT))
+        c["items"][1].update(client_renderer_index=100, status="unknown")
+        r = ps.grade_items(c, {"items": [100, 102]})
+        self.assertEqual(r["state"], "green")
+        self.assertEqual(r["shared_renderer_groups"], [])
+        self.assertEqual(r["contract_total"], 2)
+
+    def test_checkpoint_records_shared_renderer_without_inventing_missing_items(self):
+        c = json.loads(json.dumps(CONTRACT))
+        c["items"][1]["client_renderer_index"] = 100
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            contract_path = root / "reports/parity/scenarios/x.json"
+            item_path = root / "client/AvatarWorldClient/Assets/Resources/Interiors/x/x_items.json"
+            contract_path.parent.mkdir(parents=True)
+            item_path.parent.mkdir(parents=True)
+            contract_path.write_text(json.dumps(c))
+            item_path.write_text(json.dumps({"items": [100, 102]}))
+            state_path = root / "reports/parity/scenario_state.json"
+            with patch.object(ps, "ROOT", root):
+                self.assertEqual(ps.run("x", persist=False)["D4"]["state"], "red")
+                self.assertFalse(state_path.exists())
+                ps.run("x")
+            d4 = json.loads(state_path.read_text())["x"]["D4"]
+            self.assertEqual(d4["state"], "red")
+            self.assertIn("missing=[]", d4["last_note"])
+            self.assertIn("shared_renderer_groups=", d4["last_note"])
+            self.assertIn("100", d4["last_note"])
+            self.assertIn("[10, 11]", d4["last_note"])
 
     def test_dimension_without_client_data_is_unknown(self):
         r = ps.grade_dimension("D2", CONTRACT)
