@@ -1,0 +1,51 @@
+name: Contextual animation catalog (host)
+on:
+  pull_request:
+    paths:
+      - 'tools/ca_catalog_harness/**'
+      - 'tools/csharp_harness/NUnitShim.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs'
+      - 'client/AvatarWorldClient/Assets/Resources/ContextualAnimations/ca-catalog.json'
+      - 'client/AvatarWorldClient/Assets/Resources/Interiors/**/*_ca.json'
+      - '.github/workflows/ca-catalog.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/ca_catalog_harness/**'
+      - 'tools/csharp_harness/NUnitShim.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
+      - 'client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs'
+      - 'client/AvatarWorldClient/Assets/Resources/ContextualAnimations/ca-catalog.json'
+      - 'client/AvatarWorldClient/Assets/Resources/Interiors/**/*_ca.json'
+      - '.github/workflows/ca-catalog.yml'
+permissions:
+  contents: read
+jobs:
+  contextual-catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/ca_catalog_harness/
+            /tools/csharp_harness/NUnitShim.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs
+            /client/AvatarWorldClient/Assets/Scripts/Core/Localization/Loc.cs
+            /client/AvatarWorldClient/Assets/Resources/ContextualAnimations/ca-catalog.json
+            /client/AvatarWorldClient/Assets/Resources/Interiors/*/*_ca.json
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check contextual catalog and all interior manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build tools/ca_catalog_harness/CACorpus.csproj --no-incremental --nologo -v q
+          dotnet tools/ca_catalog_harness/bin/Debug/net8.0/CACorpus.dll | tee /tmp/ca-catalog.log
+          grep -Eq '^([4-9]|[1-9][0-9]+) passed, 0 failed$' /tmp/ca-catalog.log
