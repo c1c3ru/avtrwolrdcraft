@@ -21,6 +21,10 @@ jobs:
             /tools/interior_item_pilot.py
             /tools/test_classify_cabin_missing_items.py
             /tools/test_classify_missing_items_across_interiors.py
+            /tools/parity_scenarios.py
+            /tools/scenario_contract.py
+            /tools/test_parity_scenarios.py
+            /tools/test_scenario_contract.py
             /out/recon/missing_items_cause.json
             /out/recon/cabin_missing_items_classification.json
             /out/recon/missing_items_classification_all_interiors.json
@@ -81,3 +85,13 @@ jobs:
           python -m unittest -v test_classify_cabin_missing_items test_classify_missing_items_across_interiors 2>&1 | tee "$log"
           count=$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' "$log")
           test "$count" -ge 14
+      - name: Test D4 comparison and scenario contract
+        shell: bash
+        working-directory: tools
+        run: |
+          set -euo pipefail
+          log=$(mktemp)
+          trap 'rm -f "$log"' EXIT
+          python -m unittest -v test_parity_scenarios test_scenario_contract 2>&1 | tee "$log"
+          count=$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' "$log")
+          test "$count" -ge 29

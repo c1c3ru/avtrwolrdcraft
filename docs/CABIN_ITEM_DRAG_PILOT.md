@@ -126,3 +126,36 @@ Unity **não foram regenerados**. A exceção não comprova drag, handler
 contextual nem paridade; a classificação histórica continua preservada.
 Para aceitar: reexportar level26 com os arquivos autorizados, confirmar
 renderer 2135 e a nova lista do cliente, reavaliar D4 e validar no aparelho.
+
+## D4: impedir verde por renderer compartilhado (#199/#217, 30/12/2026)
+
+O comparador de L1 em `tools/parity_scenarios.py` mapeava cada índice de
+renderer para um único `id` original. Se dois IDs distintos fossem
+resolvidos para o mesmo índice, o último sobrescrevia o primeiro: a
+presença do índice no cliente podia dar verde indevido e sua ausência
+listava só um dos IDs.
+
+Agora o comparador agrupa os IDs por índice e emite o campo aditivo
+`shared_renderer_groups` (índice e IDs ordenados). D4 fica vermelho
+enquanto houver compartilhamento entre IDs distintos, mesmo que
+`missing` e `extra` estejam vazios. A presença do renderer não prova
+ausência individual nem identidade independente; a ausência dele
+lista todos os IDs atingidos em `missing`. Entradas `unknown` continuam
+fora da comparação. O checkpoint grava os grupos na nota da dimensão;
+`--no-write` não altera o checkpoint.
+
+No snapshot base `731805ade59b6a2eb3315d582826a418ce168e44`, os 58
+contratos e 58 manifestos de itens (2.837 entradas testáveis) ainda
+não têm IDs distintos resolvidos para o mesmo índice: os resultados
+existentes permanecem 44 vermelhos, 9 desconhecidos e 5 verdes em L1,
+sem alterar listas de ausentes/extras. Os grupos históricos não
+resolvidos da #217 continuam pendentes. A regra protege futuras
+promoções e não seleciona política de representante/pilha ou altera
+o código do jogo.
+
+TDD em contrato sintético: baseline 12/12; novos quatro testes deram
+3 falhas e 1 erro de campo ausente, depois 16/16. Suíte de paridade
+33/33 e contrato 13/13; o workflow de classificação executa também
+as 29 verificações focadas de L1/esquema. Nenhum relatório histórico
+ou incidente de Unity/Android foi alterado; verde L1 não significa
+que o item responde a gestos no aparelho.
