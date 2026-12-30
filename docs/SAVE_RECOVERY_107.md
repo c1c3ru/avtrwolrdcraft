@@ -81,3 +81,28 @@ net10.0; projeto versionado continua net8.0). O CI executa o projeto
 net8.0. Isso valida exceções esperadas e limites aritméticos, não
 concorrência, falhas de alocação, durabilidade do arquivo, serialização
 Unity ou execução em Android. Não utilizar save pessoal.
+
+## #227: vestir um drop sem deixar alteração não salva
+
+Antes, `HomeActions.WearDrop` mudava a aparência diretamente antes de
+`SaveStore.Save`. Se a escrita falhasse, a Home mostrava o erro, mas o
+avatar permanecia alterado em memória e uma gravação posterior podia
+confirmar silenciosamente a operação recusada.
+
+`ClothesDrops.WearAndSave` prepara a aparência numa cópia, mantém a regra
+existente (primeira peça compatível por categoria) e usa a mesma seleção
+para a lista de drops e para vestir. Uma gravação bem-sucedida mantém a
+nova aparência; uma exceção restaura a referência original e propaga o
+erro para o tratamento já existente da Home. Nenhuma peça compatível:
+não há gravação. O `PlayerState`, os outros slots e a economia não mudam.
+
+Três testes novos de `DropWearPersistenceTests` executam o `SaveStore`
+real com adaptador host de serialização. Um diretório no caminho do
+arquivo temporário força falha real de I/O: a aparência e os dois JSONs
+permanecem iguais; uma gravação posterior não confirma a roupa recusada.
+Também cobrem o sucesso com dois candidatos da mesma categoria e o
+drop sem peça compatível. Após extrair a lógica antiga sem mudar seu
+comportamento, 7/8 passaram; com rollback, 8/8. .NET 10 local em alvo
+temporário, CI com .NET 8; harness geral 71/71, fila 67/67, governança
+11/11 e XML 9/9. A UI, a semântica de JsonUtility no Unity e a
+persistência no Android continuam pendentes; use um save descartável.

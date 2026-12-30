@@ -378,26 +378,16 @@ namespace AvatarWorld.Runtime
         }
 
         // Categoria do editor (para o tipo do avatar ativo) que contem a peca, ou null.
-        string CategoryOf(string itemId)
-        {
-            var kind = state.Appearance.Kind;
-            foreach (var pair in AvatarCatalog.OptionsByCategory)
-                if (AvatarCatalog.IsValidOption(kind, pair.Key, itemId)) return pair.Key;
-            return null;
-        }
+        string CategoryOf(string itemId) => ClothesDrops.CategoryOf(state.Appearance.Kind, itemId);
 
         void WearDrop(ClothesDrop drop)
         {
-            var used = new HashSet<string>();
-            int worn = 0;
-            foreach (var id in drop.items)
+            TryStorage(() =>
             {
-                var category = CategoryOf(id);
-                if (category == null || used.Contains(category)) continue;
-                if (state.Appearance.TrySelect(category, id)) { used.Add(category); worn++; }
-            }
-            if (worn == 0) { Show(Loc.Get("drops.title"), Loc.Get("drops.noneavail")); return; }
-            TryStorage(() => { saves.Save(state); Show(Loc.Get("drops.title"), Loc.Format("drops.worn", worn)); });
+                int worn = ClothesDrops.WearAndSave(state, drop, saves.Save);
+                if (worn == 0) { Show(Loc.Get("drops.title"), Loc.Get("drops.noneavail")); return; }
+                Show(Loc.Get("drops.title"), Loc.Format("drops.worn", worn));
+            });
         }
 
         void ToggleHoliday()
