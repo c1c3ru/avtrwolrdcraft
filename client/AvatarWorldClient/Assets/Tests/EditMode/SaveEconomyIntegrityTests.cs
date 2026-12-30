@@ -105,6 +105,110 @@ namespace AvatarWorld.Core.Tests
             });
         }
 
+        static void ExpectStorageFailure(Action action)
+        {
+            bool failed = false;
+            try { action(); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            { failed = true; }
+            Assert.IsTrue(failed);
+        }
+
+        [Test]
+        public void FailedResetStagingPreservesBothCommittedVersions()
+        {
+            WithFile(path =>
+            {
+                var store = new SaveStore(path);
+                store.Save(ValidState(70));
+                store.Save(ValidState(60));
+                var primary = File.ReadAllText(path);
+                var previous = File.ReadAllText(path + ".previous");
+                Directory.CreateDirectory(path + ".tmp");
+                ExpectStorageFailure(() => store.ResetToNewAndSave(10));
+                Assert.IsTrue(File.Exists(path));
+                Assert.IsTrue(File.Exists(path + ".previous"));
+                Assert.AreEqual(primary, File.ReadAllText(path));
+                Assert.AreEqual(previous, File.ReadAllText(path + ".previous"));
+                Assert.AreEqual(60, store.LoadOrCreate(0).PazuCurrency);
+            });
+        }
+
+        [Test]
+        public void FailedResetPublicationRestoresPreviousWithoutDeletingPrimary()
+        {
+            WithFile(path =>
+            {
+                var store = new SaveStore(path);
+                store.Save(ValidState(70));
+                store.Save(ValidState(60));
+                var primary = File.ReadAllText(path);
+                var previous = File.ReadAllText(path + ".previous");
+                Directory.CreateDirectory(path + ".before-reset");
+                ExpectStorageFailure(() => store.ResetToNewAndSave(10));
+                Assert.AreEqual(primary, File.ReadAllText(path));
+                Assert.AreEqual(previous, File.ReadAllText(path + ".previous"));
+                Assert.AreEqual(0, Directory.GetFiles(Path.GetDirectoryName(path), "*.reset-*").Length);
+            });
+        }
+
+        [Test]
+        public void FailedResetWithoutPrimaryPreservesOrphanPrevious()
+        {
+            WithFile(path =>
+            {
+                var store = new SaveStore(path);
+                var backup = new SaveStore(path + ".previous");
+                backup.Save(ValidState(70));
+                var previous = File.ReadAllText(path + ".previous");
+                Directory.CreateDirectory(path);
+                ExpectStorageFailure(() => store.ResetToNewAndSave(10));
+                Assert.IsTrue(File.Exists(path + ".previous"));
+                Assert.AreEqual(previous, File.ReadAllText(path + ".previous"));
+                Assert.IsFalse(File.Exists(path + ".tmp"));
+            });
+        }
+
+        [Test]
+        public void SuccessfulResetKeepsManualBackupButNeverRestoresOldProgress()
+        {
+            WithFile(path =>
+            {
+                var store = new SaveStore(path);
+                store.Save(ValidState(70));
+                store.Save(ValidState(60));
+                var prior = File.ReadAllText(path);
+                File.WriteAllText(path + ".before-reset", "older backup");
+                store.ResetToNewAndSave(10);
+                Assert.AreEqual(prior, File.ReadAllText(path + ".before-reset"));
+                Assert.IsFalse(File.Exists(path + ".previous"));
+                Assert.IsFalse(File.Exists(path + ".tmp"));
+                Assert.AreEqual(0, Directory.GetFiles(Path.GetDirectoryName(path), "*.reset-*").Length);
+                var state = store.LoadOrCreate(0);
+                Assert.AreEqual(10, state.PazuCurrency);
+                Assert.AreEqual(0, state.Claims.Count);
+                Assert.AreEqual(0, state.Ledger.Count);
+                File.WriteAllText(path, "broken");
+                Assert.AreEqual(10, store.LoadOrCreate(10).PazuCurrency);
+                Assert.AreEqual(prior, File.ReadAllText(path + ".before-reset"));
+            });
+        }
+
+        [Test]
+        public void SuccessfulResetWithOrphanPreviousStartsASeparateProgress()
+        {
+            WithFile(path =>
+            {
+                var store = new SaveStore(path);
+                new SaveStore(path + ".previous").Save(ValidState(70));
+                store.ResetToNewAndSave(10);
+                Assert.AreEqual(10, store.LoadOrCreate(0).PazuCurrency);
+                Assert.IsFalse(File.Exists(path + ".previous"));
+                Assert.IsFalse(File.Exists(path + ".before-reset"));
+                Assert.AreEqual(0, Directory.GetFiles(Path.GetDirectoryName(path), "*.reset-*").Length);
+            });
+        }
+
         [Test]
         public void ValidClaimAndLedgerSurviveRoundTrip()
         {

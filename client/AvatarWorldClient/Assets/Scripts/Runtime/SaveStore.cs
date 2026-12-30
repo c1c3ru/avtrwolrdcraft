@@ -110,6 +110,58 @@ namespace AvatarWorld.Runtime
             File.Delete(_path);
         }
 
+        /// <summary>Publica o save novo antes de reiniciar o estado em memória e não recupera progresso anterior após o reset.</summary>
+        public void ResetToNewAndSave(int startingPazuCurrency)
+        {
+            string json = JsonUtility.ToJson(PlayerState.CreateNew(startingPazuCurrency), true);
+            string dir = Path.GetDirectoryName(_path);
+            if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+            string tmp = _path + ".tmp";
+            File.WriteAllText(tmp, json); // Falha aqui não altera nenhum save confirmado.
+
+            string retiredPrevious = null;
+            try
+            {
+                // Retire o backup antigo da recuperação automática, sem apagá-lo até confirmar a troca.
+                if (Directory.Exists(PreviousPath)) throw new IOException("backup anterior não é um arquivo");
+                if (File.Exists(PreviousPath))
+                {
+                    string retired = PreviousPath + ".reset-" + Guid.NewGuid().ToString("N");
+                    File.Move(PreviousPath, retired);
+                    retiredPrevious = retired;
+                }
+
+                if (File.Exists(_path)) File.Replace(tmp, _path, _path + ".before-reset");
+                else File.Move(tmp, _path);
+            }
+            catch (Exception resetError)
+            {
+                if (retiredPrevious != null)
+                {
+                    try { File.Move(retiredPrevious, PreviousPath); }
+                    catch (Exception restoreError) when (restoreError is IOException || restoreError is UnauthorizedAccessException)
+                    {
+                        throw new IOException("Reset falhou; backup anterior preservado em " + retiredPrevious,
+                            new AggregateException(resetError, restoreError));
+                    }
+                }
+                throw;
+            }
+            finally { DeleteResetArtifact(tmp); }
+
+            // A troca já foi confirmada; erro de limpeza não deve anunciar um reset falso.
+            if (retiredPrevious != null) DeleteResetArtifact(retiredPrevious);
+        }
+
+        static void DeleteResetArtifact(string path)
+        {
+            try { File.Delete(path); }
+            catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Reset: não foi possível remover temporário " + path);
+            }
+        }
+
         /// <summary>
         /// Volta o estado em memoria a um jogo novo mantendo a mesma instancia (Home, loja, editor e mundo guardam a referencia).
         /// Campos [NonSerialized] nao fazem parte do save e ficam como estao.
