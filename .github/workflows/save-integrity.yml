@@ -45,6 +45,7 @@ jobs:
       - name: Build and verify isolated save recovery
         shell: bash
         run: |
+          set -euo pipefail
           dotnet build tools/save_integrity_harness/SaveIntegrity.csproj --no-incremental --nologo -v q
           dotnet tools/save_integrity_harness/bin/Debug/net8.0/SaveIntegrity.dll | tee /tmp/save-integrity.log
-          grep -Eq '^([5-9]|[1-9][0-9]+) passed, 0 failed$' /tmp/save-integrity.log
+          grep -Eq '^[1-9][0-9]+ passed, 0 failed$' /tmp/save-integrity.log

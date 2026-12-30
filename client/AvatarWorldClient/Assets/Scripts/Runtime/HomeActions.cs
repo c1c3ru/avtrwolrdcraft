@@ -424,9 +424,8 @@ namespace AvatarWorld.Runtime
         {
             TryStorage(() =>
             {
-                saves.ResetToNew();
+                saves.ResetToNewAndSave(HomeBootstrap.StartingPazuCurrency);
                 SaveStore.ResetInPlace(state, HomeBootstrap.StartingPazuCurrency);
-                saves.Save(state);
                 Show(Loc.Get("reset.title"), Loc.Get("reset.done"));
             });
         }
