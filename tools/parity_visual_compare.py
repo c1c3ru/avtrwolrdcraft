@@ -84,6 +84,8 @@ def verify_provenance(manifest, originals, client, directory):
             digest.update(chunk)
     if digest.hexdigest() != client_info["apk_sha256"]:
         raise ValueError("client APK digest mismatch")
+    if client_info["apk_sha256"] == captures[0]["apk_sha256"]:
+        raise ValueError("client APK digest must differ from original")
     client_info["apk"] = apk
 
 

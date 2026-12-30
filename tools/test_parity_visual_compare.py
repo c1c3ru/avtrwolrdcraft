@@ -78,6 +78,21 @@ class VisualComparisonCliTests(unittest.TestCase):
         self.assertEqual(report["client"]["source_commit"], "b" * 40)
         self.assertEqual(report["originals"][1]["session_id"], "session-1")
 
+    def test_rejects_original_apk_reused_as_client_even_with_distinct_captures(self):
+        self.manifest.pop("regions")
+        self.enable_provenance()
+        # The client file exists and its digest is correct, but the operator
+        # declares exactly the same APK for both original calibration runs.
+        # Different case, labels and session IDs cannot make it a client build.
+        for capture in self.manifest["originals"]:
+            capture["apk_sha256"] = self.manifest["client"]["apk_sha256"].upper()
+        for options, output in (((), "implicit.json"), (("--require-provenance",), "strict.json")):
+            with self.subTest(options=options):
+                result = self.run_cli(*options, output=output)
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn("client APK digest must differ from original", result.stderr)
+                self.assertFalse((self.root / output).exists())
+
     def test_rejects_hardlink_between_original_captures(self):
         self.manifest.pop("regions")
         (self.root / "repeat.png").unlink()
