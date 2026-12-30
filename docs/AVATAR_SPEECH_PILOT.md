@@ -24,3 +24,29 @@ A suíte Python verifica o espelho de 274 IDs, agrupamentos, idiomas e metadados
 Na tela inicial de **Falas**, **Buscar falas** filtra apenas os textos visíveis no idioma ativo (inclui a tradução de fallback, se usada). A busca não faz chamadas de rede, ignora maiúsculas e acentos, preserva a ordem do catálogo e permite emitir uma frase diretamente dos resultados. Consulta em branco não mostra resultados; ao sair ou reabrir a busca, a consulta não é preservada. Recentes, favoritos e frases dinâmicas de itens/cenas ainda não fazem parte deste incremento. A escolha de filtro não comprova paridade com o original.
 
 No Unity, `AvatarSpeechCatalogTests` também cobre busca localizada, fallback e ausência de resultados. No aparelho, verificar **Falas → Buscar falas**, teclado, consulta `ola` em PT, seleção de resultado, voltar e reabrir sem consulta anterior, e paginação para termos com muitos resultados.
+
+## Regressão automática do corpus (#101, 29/12/2026)
+
+O workflow `Speech catalog (host)` executa os oito testes Python existentes
+de parsing/exportação, inclusive a comparação integral do TextAsset com o
+catálogo recuperado, e três testes C# novos em `tools/speech_catalog_harness`.
+O harness compila `AvatarSpeechCatalog.cs` e `Loc.cs` reais, sem Unity,
+lendo o recurso versionado via System.Text.Json (não é prova do JsonUtility).
+
+- 274 IDs distintos em 10 grupos; comparação dos campos de texto para PT,
+  EN, ES e ID (1.096 combinações).
+- Cada texto do corpus encontra a própria frase; caixa alta e espaços
+  periféricos preservam todos os resultados e sua ordem. Nenhum resultado
+  é inventado quando a consulta está vazia ou não encontra texto.
+- Rótulos de cada grupo/categoria presentes nos quatro idiomas; controles
+  sintéticos para acentos, fallback, grupos/entradas nulos e consulta vazia.
+
+```bash
+PYTHONPATH=tools python3 -B -m unittest test_parse_avatar_speech test_export_avatar_speech_unity
+dotnet build tools/speech_catalog_harness/SpeechCatalog.csproj --no-incremental --nologo -v q
+dotnet tools/speech_catalog_harness/bin/Debug/net8.0/SpeechCatalog.dll
+```
+
+Não foram alterados catálogos, código Unity nem testes EditMode existentes.
+Não implica aceite de renderização, toque, teclado, balão, animação,
+avatar alvo, troca de cena ou Android. A issue #101 continua aberta.

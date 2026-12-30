@@ -47,15 +47,23 @@ def grade_items(contract: dict, client_items: dict | None) -> dict:
     cliente) — ver tools/export_scenario_contract.py."""
     entries = [e for e in contract.get("items", []) if e.get("status") != "unknown"]
     if not entries or client_items is None:
-        return {"state": "unknown", "missing": [], "extra": [], "contract_total": len(entries), "client_total": 0}
+        return {"state": "unknown", "missing": [], "extra": [], "shared_renderer_groups": [],
+                "contract_total": len(entries), "client_total": 0}
     unresolved = sorted(e["id"] for e in entries if e.get("client_renderer_index") is None)
-    resolved_idx = {e["client_renderer_index"]: e["id"] for e in entries if e.get("client_renderer_index") is not None}
+    # A single renderer is not evidence of independent logical items (#217).
+    resolved_idx = {}
+    for entry in entries:
+        index = entry.get("client_renderer_index")
+        if index is not None:
+            resolved_idx.setdefault(index, set()).add(entry["id"])
+    shared = [{"client_renderer_index": index, "ids": sorted(ids)}
+              for index, ids in sorted(resolved_idx.items()) if len(ids) > 1]
     client_idx = set(client_items.get("items", []))
-    missing = sorted(resolved_idx[i] for i in resolved_idx.keys() - client_idx) + unresolved
+    missing = sorted(item_id for i in resolved_idx.keys() - client_idx for item_id in resolved_idx[i]) + unresolved
     extra = sorted(client_idx - resolved_idx.keys())
     return {
-        "state": "green" if not missing and not extra else "red",
-        "missing": missing, "extra": extra,
+        "state": "green" if not missing and not extra and not shared else "red",
+        "missing": missing, "extra": extra, "shared_renderer_groups": shared,
         "contract_total": len(entries), "client_total": len(client_idx),
     }
 
@@ -169,6 +177,8 @@ def run(key: str, *, persist: bool = True) -> dict:
         data = _read_state(state_path)
         for dim, r in results.items():
             note = f"missing={r.get('missing')} extra={r.get('extra')}" if r["state"] != "unknown" else "sem comparador L1"
+            if r.get("shared_renderer_groups"):
+                note += f" shared_renderer_groups={r['shared_renderer_groups']}"
             _observe(data, key, dim, r["state"], note)
         _write_state(state_path, data)
     return results

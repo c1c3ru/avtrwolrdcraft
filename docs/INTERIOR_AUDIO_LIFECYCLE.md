@@ -31,3 +31,21 @@ formato de preferências ou nos assets.
   manifestação ou contrato confirmado. Validar volume/distância e mistura
   por fonte separadamente; o contrato estático de `GameSoundPlayer` não
   prova equivalência do canal global do cliente.
+
+## Regressão obrigatória do ciclo de vida no host (#189)
+
+O harness obrigatório compilava `SceneMusic.cs` e os seis testes de
+`SceneSpeakerStateTests`, mas não os seis de `SceneMusicSessionTests`.
+A sessão é justamente a responsável por preservar o canal global, restaurar
+a faixa anterior e não interferir no áudio escolhido por outra cena.
+Os seis testes existentes entram agora no mesmo harness, sem alterar
+produção, testes originais ou mídias.
+
+Controle negativo em cópia descartável: retirar a comparação da revisão
+do canal em `Restore` não foi detectado pelo harness anterior (71/71).
+Com os testes incluídos, a mesma mutação falhou em
+`DestroyingAnOlderInteriorCannotClobberMusicFromAnotherScene` (76/77).
+Com a fonte original intacta, 77/77 e build sem avisos ou erros.
+Execução local com SDK .NET 10 em alvo temporário; CI mantém .NET 8.
+Não é aceite de áudio: reprodução, mute, mistura, gestos e transição real
+de cena permanecem pendentes no Unity/Android.
