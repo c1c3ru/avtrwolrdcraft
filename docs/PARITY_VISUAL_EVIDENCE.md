@@ -38,7 +38,7 @@ v1 para medições históricas; para novas evidências, acrescente
 | `session_id` | Cada captura | ID da execução, registrado durante a coleta. Use um ID diferente em cada execução do roteiro, inclusive para o cliente. |
 | `display_profile` | Cada captura | Mesmo perfil em todas: por exemplo, orientação, escala de interface e configurações de renderização. Use `device` para identificar o mesmo aparelho, não só o modelo, sem expor serial. |
 | `image_sha256` | Cada captura | SHA-256 do PNG original arquivado; calcule com `sha256sum`. |
-| `apk_sha256` | Cada captura | SHA-256 do APK utilizado. Os originais devem declarar o mesmo hash. |
+| `apk_sha256` | Cada captura | SHA-256 do APK utilizado. Os originais devem declarar o mesmo hash, diferente do APK do cliente. |
 | `apk` | Só no cliente | Caminho do APK arquivado, relativo ao manifesto. Mantenha o binário em armazenamento autorizado, não no Git. |
 | `source_commit` | Só no cliente | SHA Git completo (40 caracteres) do código usado para compilar o APK. |
 
@@ -73,6 +73,14 @@ O modo estrito rejeita manifestos legados; o v2 sempre
 verifica os hashes dos PNGs e do APK local do cliente, mesmo sem a flag. Registra
 sessões, perfil, digest do binário e revisão no relatório. O APK original não
 é lido: seu hash e os demais metadados de coleta são declarações do operador.
+Se o digest verificado do APK cliente coincidir com o digest declarado do
+original, o v2 rejeita a medição (código 2, sem relatório), ainda que os
+PNGs, nomes de build e sessões sejam diferentes. O teste sintético
+reproduz esse erro com e sem `--require-provenance`; a divergência de
+hash é necessária, mas não comprova que o APK correto foi instalado.
+Baseline: 17 testes visuais aprovados; novo controle falhou nos dois
+subcasos antes da correção e passou depois (18/18 visuais, 30/30 com
+a suíte de cenários; Python 3.12, NumPy 2.3.5, Pillow 13.0.0).
 Os checks não provam que as sessões ocorreram, que o APK foi instalado ou que veio
 do commit declarado. Arquive o comprovante de build/instalação e o roteiro junto
 com as evidências. PNGs idênticos podem resultar de sessões distintas e não são
