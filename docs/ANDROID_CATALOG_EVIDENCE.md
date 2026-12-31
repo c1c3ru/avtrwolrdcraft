@@ -57,6 +57,12 @@ hashes. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
 mesmo checkout. Arquivos antigos, JUnit genérico e logs sem XML não valem.
 
 O validador do APK confere identidade e integridade e registra hashes.
+Desde a correção #229, calcula os hashes de APK e manifesto antes e depois
+da inspeção e rejeita alterações observadas, inclusive troca de mesmo tamanho.
+A evidência usa os hashes iniciais somente quando ambos permanecem iguais.
+Isso detecta alterações persistentes durante a inspeção, não é snapshot
+atômico nem comprova a identidade do arquivo na chamada separada de
+`apksigner`. Use o checkout e o diretório de evidências dedicados.
 Recusa nomes ZIP duplicados, bibliotecas em outras ABIs e IL2CPP sem
 cabeçalho ELF64 little endian, ET_DYN e máquina AArch64. A inspeção do
 cabeçalho não valida o ELF completo nem a assinatura (conferida pelo
