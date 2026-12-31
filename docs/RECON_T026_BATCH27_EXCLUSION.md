@@ -2,8 +2,19 @@
 
 Ferramenta: `tools/recon_t026_exclusion_review.py` (`--check` falha se as
 saídas versionadas mudarem). Testes: `tools/test_recon_t026_exclusion_review.py`.
-Saídas: `out/recon/tasks/T026/STATE_MACHINE/<token>/result.json` e `notes.md`
-de cada máquina, e o resumo `reports/recon/t026_batch27_exclusion_review.json`.
+Saídas: `out/recon/tasks/T026/STATE_MACHINE/<token>/exclusion_review_batch27.json`
+e `exclusion_review_batch27.md` de cada máquina, com o resumo
+`reports/recon/t026_batch27_exclusion_review.json`.
+
+Os nomes são exclusivos desta revisão, para não substituir `result.json` e
+`notes.md` de outros lotes. Os 90 arquivos restaurados sob os novos nomes
+são os mesmos blobs do commit `f1139149940ac8684a897451ad9223eb9409ab75`;
+na main `21ded50`, os 90 caminhos genéricos já tinham conteúdo diferente.
+O resumo não mudou. A verificação host compara os documentos com o resumo
+e com a serialização atual (normaliza apenas a ordem das chaves JSON nas
+linhas de critérios do Markdown) sem executar a análise do binário. Para reproduzir
+`--check` integral, ainda são necessários o par de entradas fixado e o census.
+Nenhum parecer, aceitação ou estado da fila é atualizado por esta migração.
 
 ## O que mudou desde os lotes 20–24
 

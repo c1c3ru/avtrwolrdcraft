@@ -6,9 +6,9 @@ For each pending `T026/STATE_MACHINE/*` child with disposition
 directionality standard fixed in reports/recon/adjudication_verdict_standard.md
 (P1-P6) to the measured bytes, and writes, inside the child's own folder:
 
-- result.json: every call site of the measured MoveNext window classified,
+- exclusion_review_batch27.json: every call site of the measured MoveNext window classified,
   the P1-P6 checks, explicit unknowns and a recommendation;
-- notes.md: the same in prose.
+- exclusion_review_batch27.md: the same in prose.
 
 Call sites come from a linear sweep of the whole measured MoveNext window (the
 flow census stops at jump-table BRs and misses state bodies). Unnamed callees
@@ -420,8 +420,8 @@ def main(argv=None):
     files = {}
     for r in results:
         folder = args.root / "out/recon/tasks" / r["task"]
-        files[folder / "result.json"] = json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
-        files[folder / "notes.md"] = notes(r)
+        files[folder / "exclusion_review_batch27.json"] = json.dumps(r, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+        files[folder / "exclusion_review_batch27.md"] = notes(r)
     files[args.root / SUMMARY] = json.dumps(summary, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if args.check:
         stale = [str(p) for p, t in files.items() if not p.is_file() or p.read_text(encoding="utf-8") != t]
