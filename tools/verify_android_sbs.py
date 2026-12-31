@@ -75,6 +75,8 @@ def main():
         parser.error("--source-commit deve ser um SHA Git completo")
     try:
         asset_manifest_hash = sha256(args.asset_manifest)
+        apk_bytes = args.apk.stat().st_size
+        apk_hash = sha256(args.apk)
         with ZipFile(args.apk) as archive:
             entries = verify_archive(archive)
         badging = subprocess.run(
@@ -82,11 +84,16 @@ def main():
             capture_output=True, text=True, check=True, timeout=60,
         )
         verify(badging.stdout, entries)
+        # Never emit identity for a different file from the one checked above.
+        if sha256(args.apk) != apk_hash or args.apk.stat().st_size != apk_bytes:
+            raise ValueError("APK alterado durante a inspeção")
+        if sha256(args.asset_manifest) != asset_manifest_hash:
+            raise ValueError("manifesto de assets alterado durante a inspeção")
         print(json.dumps({
             "source_commit": args.source_commit,
             "asset_manifest_sha256": asset_manifest_hash,
-            "apk_sha256": sha256(args.apk),
-            "apk_bytes": args.apk.stat().st_size,
+            "apk_sha256": apk_hash,
+            "apk_bytes": apk_bytes,
             "package": PACKAGE,
             "label": LABEL,
             "min_sdk": MIN_SDK,
