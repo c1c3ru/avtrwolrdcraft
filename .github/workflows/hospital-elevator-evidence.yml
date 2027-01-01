@@ -1,0 +1,60 @@
+name: Hospital elevator evidence (host)
+on:
+  pull_request:
+    paths:
+      - 'tools/audit_hospital_elevator_pair.py'
+      - 'tools/test_audit_hospital_elevator_pair.py'
+      - 'reports/parity/hospital-elevator-static.json'
+      - 'reports/parity/scene-inventory-crosswalk.json'
+      - 'out/mb/PWC.Level.LevelElevator*.jsonl.gz'
+      - 'out/mb/PWC.Level.LevelCrossLevelDropArea.jsonl.gz'
+      - 'out/mb/PWC.World.Buildings.WorldBuilding*.jsonl.gz'
+      - 'out/recon/tasks/T042/scene-contracts/level139/objects.jsonl'
+      - 'out/recon/tasks/T042/scene-contracts/level140/objects.jsonl'
+      - '.github/workflows/hospital-elevator-evidence.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/audit_hospital_elevator_pair.py'
+      - 'tools/test_audit_hospital_elevator_pair.py'
+      - 'reports/parity/hospital-elevator-static.json'
+      - 'reports/parity/scene-inventory-crosswalk.json'
+      - 'out/mb/PWC.Level.LevelElevator*.jsonl.gz'
+      - 'out/mb/PWC.Level.LevelCrossLevelDropArea.jsonl.gz'
+      - 'out/mb/PWC.World.Buildings.WorldBuilding*.jsonl.gz'
+      - 'out/recon/tasks/T042/scene-contracts/level139/objects.jsonl'
+      - 'out/recon/tasks/T042/scene-contracts/level140/objects.jsonl'
+      - '.github/workflows/hospital-elevator-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/audit_hospital_elevator_pair.py
+            /tools/test_audit_hospital_elevator_pair.py
+            /reports/parity/hospital-elevator-static.json
+            /reports/parity/scene-inventory-crosswalk.json
+            /out/mb/PWC.Level.LevelElevator.jsonl.gz
+            /out/mb/PWC.Level.LevelElevatorButton.jsonl.gz
+            /out/mb/PWC.Level.LevelCrossLevelDropArea.jsonl.gz
+            /out/mb/PWC.World.Buildings.WorldBuilding.jsonl.gz
+            /out/mb/PWC.World.Buildings.WorldBuildingLevel.jsonl.gz
+            /out/recon/tasks/T042/scene-contracts/level139/objects.jsonl
+            /out/recon/tasks/T042/scene-contracts/level140/objects.jsonl
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify static evidence and negative controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/audit_hospital_elevator_pair.py --check
+          python3 -B -m unittest discover -s tools -p test_audit_hospital_elevator_pair.py 2>&1 | tee /tmp/hospital-elevator-tests.log
+          grep -Eq '^Ran ([6-9]|[1-9][0-9]+) tests? in ' /tmp/hospital-elevator-tests.log
