@@ -159,3 +159,31 @@ TDD em contrato sintético: baseline 12/12; novos quatro testes deram
 as 29 verificações focadas de L1/esquema. Nenhum relatório histórico
 ou incidente de Unity/Android foi alterado; verde L1 não significa
 que o item responde a gestos no aparelho.
+
+### Auditoria de divergências D4 alinhada ao comparador (01/01/2027)
+
+O PR #330 corrigiu o produtor de D4, mas a função
+`contract_missing_ids` de `tools/check_d4_missing_consistency.py`
+ainda copiava a lógica antiga (um ID por índice).
+Em um contrato sintético com IDs 12 e 13 ligados ao mesmo renderer 5
+ausente do manifesto, o comparador listava ambos; a auditoria perdia o
+ID 12 e acusava uma divergência inexistente. Também podia deixar de
+detectar uma nota D4 que omitisse esse ID.
+
+A auditoria agora reutiliza `grade_items` e compara somente o conjunto
+`missing`, preservando todos os IDs afetados. Renderer compartilhado
+presente continua sendo motivo distinto de D4 vermelho, não uma
+ausência individual. O filtro `unknown` e o recorte de cenários
+vermelhos com ambos os arquivos disponíveis não mudaram.
+
+RED: 2 falhas em 11 testes; GREEN: 11/11, incluindo o contrato sintético,
+a nota produzida pelo comparador e a nota incompleta. As 54 verificações
+de classificação, paridade, esquema e auditoria passaram. O workflow
+de classificação passa a executar também as 11 verificações da auditoria.
+
+Leitura sem gravação do snapshot
+`21ded50d73490158ae1442e6ac7703b703f5fab1`: 44/44 cenários D4
+vermelhos com contrato e manifesto, zero divergências de IDs ausentes.
+Nenhum relatório histórico, contrato, manifesto, checkpoint ou código
+Unity foi modificado. A correção é da auditoria (L1); não resolve os
+itens faltantes, a política #217 nem o aceite por gesto no aparelho.

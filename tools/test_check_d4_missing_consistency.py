@@ -26,6 +26,17 @@ class ContractMissingIds(unittest.TestCase):
         contract = {"items": [{"id": 624, "client_renderer_index": 405}]}
         self.assertEqual(cdmc.contract_missing_ids(contract, set()), {624})
 
+    def test_all_ids_sharing_an_unwired_renderer_are_missing(self):
+        contract = {"items": [
+            {"id": 12, "client_renderer_index": 5},
+            {"id": 13, "client_renderer_index": 5},
+            {"id": 14, "client_renderer_index": None},
+            {"id": 15, "client_renderer_index": 5, "status": "unknown"},
+            {"id": 16, "client_renderer_index": 6},
+        ]}
+        self.assertEqual(cdmc.contract_missing_ids(contract, {6}), {12, 13, 14})
+        self.assertEqual(cdmc.contract_missing_ids(contract, {5, 6}), {14})
+
     def test_resolved_and_wired_is_not_missing(self):
         contract = {"items": [{"id": 1, "client_renderer_index": 5}]}
         self.assertEqual(cdmc.contract_missing_ids(contract, {5}), set())
@@ -54,6 +65,26 @@ class FindDivergences(unittest.TestCase):
                                   client_items=[])
             state = {"bakery": {"D4": {"state": "red", "last_note": "missing=[624] extra=[]"}}}
             self.assertEqual(cdmc.find_divergences(state, scenarios_dir, interiors_dir), {})
+
+    def test_shared_renderer_absence_agrees_with_actual_d4_grade(self):
+        import tempfile
+        from parity_scenarios import grade_items
+        with tempfile.TemporaryDirectory() as tmp:
+            scenarios_dir = Path(tmp) / "scenarios"
+            interiors_dir = Path(tmp) / "interiors"
+            scenarios_dir.mkdir()
+            interiors_dir.mkdir()
+            items = [{"id": 12, "client_renderer_index": 5},
+                     {"id": 13, "client_renderer_index": 5}]
+            self._write_scenario(scenarios_dir, interiors_dir, "shop", items, [])
+            grade = grade_items({"items": items}, {"items": []})
+            self.assertEqual(grade["missing"], [12, 13])
+            state = {"shop": {"D4": {"state": grade["state"],
+                                    "last_note": f"missing={grade['missing']} extra=[]"}}}
+            self.assertEqual(cdmc.find_divergences(state, scenarios_dir, interiors_dir), {})
+            state["shop"]["D4"]["last_note"] = "missing=[13] extra=[]"
+            self.assertEqual(cdmc.find_divergences(state, scenarios_dir, interiors_dir),
+                             {"shop": {"state_only": [], "contract_only": [12]}})
 
     def test_missing_client_items_file_skips_scenario(self):
         import tempfile
