@@ -106,3 +106,20 @@ comportamento, 7/8 passaram; com rollback, 8/8. .NET 10 local em alvo
 temporário, CI com .NET 8; harness geral 71/71, fila 67/67, governança
 11/11 e XML 9/9. A UI, a semântica de JsonUtility no Unity e a
 persistência no Android continuam pendentes; use um save descartável.
+
+### #227 — identidade do histórico antes de débito/crédito
+
+O serviço offline já reservava o ID antes de alterar o estado, mas não validava o
+retorno da fábrica. ID nulo/vazio podia gerar um estado que o SaveStore recusaria;
+ID duplicado criava registros indistinguíveis. Um ledger nulo também causava
+exceção somente após a mutação. O serviço agora lança InvalidOperationException
+antes de tocar saldo, pontos ou resgates se o ledger estiver ausente, o ID for
+nulo/vazio/espaços ou já existir (comparação ordinal). Não tenta consertar o
+histórico antigo nem altera formato/decoder do save; não é deduplicação retroativa,
+idempotência de requisição ou garantia de concorrência.
+
+Regressões adicionadas a LocalStoreAtomicityTests (sem alterar testes existentes):
+6 falhas reproduzidas no host anterior; 83/83 C# após correção; gate da fila
+67/67 e harness de integridade de save 13/13, ambos aprovados. Os casos usam
+estados sintéticos e fábrica injetada. A execução no Unity, falhas de energia,
+concorrência, interações de loja e persistência em Android continuam pendentes.

@@ -46,7 +46,7 @@ namespace AvatarWorld.Core.Economy
 
             // Obter a identidade antes de modificar o estado evita débito sem registro
             // se a geração do ID falhar.
-            string tx = _newTransactionId();
+            string tx = NewValidTransactionId();
             _state.PazuCurrency -= price;
             _state.LoyaltyPoints += item.LoyaltyPointsReward;
             _state.IncrementClaim(item.ItemGuid);
@@ -78,7 +78,7 @@ namespace AvatarWorld.Core.Economy
         {
             if (pazuCurrency <= 0) throw new ArgumentOutOfRangeException(nameof(pazuCurrency));
             int balance = checked(_state.PazuCurrency + pazuCurrency);
-            string tx = _newTransactionId();
+            string tx = NewValidTransactionId();
             _state.PazuCurrency = balance;
             _state.Ledger.Add(new TransactionRecord
             {
@@ -86,6 +86,24 @@ namespace AvatarWorld.Core.Economy
                 PazuCurrencyDelta = pazuCurrency,
                 Reason = reason ?? "earn",
             });
+        }
+
+        // O save precisa de um histórico disponível e de uma identidade válida.
+        // Recuse antes de qualquer alteração de saldo, pontos ou resgates.
+        string NewValidTransactionId()
+        {
+            if (_state.Ledger == null)
+                throw new InvalidOperationException("transaction ledger unavailable");
+
+            string id = _newTransactionId();
+            if (string.IsNullOrWhiteSpace(id))
+                throw new InvalidOperationException("transaction ID unavailable");
+
+            foreach (var record in _state.Ledger)
+                if (record != null && string.Equals(record.TransactionId, id, StringComparison.Ordinal))
+                    throw new InvalidOperationException("duplicate transaction ID");
+
+            return id;
         }
 
         ClaimResult Fail(ClaimError error, StoreItem item, bool hasReachedMaxClaims = false) => new ClaimResult

@@ -46,6 +46,90 @@ namespace AvatarWorld.Core.Tests
         }
 
         [Test]
+        public void Claim_BlankId_PreservesWholeState()
+        {
+            foreach (string id in new[] { null, "", "  " })
+            {
+                var state = PlayerState.CreateNew(100);
+                var svc = new LocalStoreService(state, () => id);
+                ExpectFailure<InvalidOperationException>(() => svc.Claim(Item()));
+                Assert.AreEqual(100, state.PazuCurrency);
+                Assert.AreEqual(0, state.LoyaltyPoints);
+                Assert.AreEqual(0, state.GetClaimCount(Item().ItemGuid));
+                Assert.AreEqual(0, state.Ledger.Count);
+            }
+        }
+
+        [Test]
+        public void Earn_BlankId_PreservesWholeState()
+        {
+            foreach (string id in new[] { null, "", "  " })
+            {
+                var state = PlayerState.CreateNew(100);
+                var svc = new LocalStoreService(state, () => id);
+                ExpectFailure<InvalidOperationException>(() => svc.Earn(10, "test"));
+                Assert.AreEqual(100, state.PazuCurrency);
+                Assert.AreEqual(0, state.Ledger.Count);
+            }
+        }
+
+        [Test]
+        public void Claim_DuplicateId_PreservesPriorTransactionAndBalances()
+        {
+            var state = PlayerState.CreateNew(100);
+            var svc = new LocalStoreService(state, () => "same-id");
+            svc.Earn(10, "first");
+            var prior = state.Ledger[0];
+            ExpectFailure<InvalidOperationException>(() => svc.Claim(Item()));
+            Assert.AreEqual(110, state.PazuCurrency);
+            Assert.AreEqual(0, state.LoyaltyPoints);
+            Assert.AreEqual(0, state.GetClaimCount(Item().ItemGuid));
+            Assert.AreEqual(1, state.Ledger.Count);
+            Assert.AreEqual(prior, state.Ledger[0]);
+            Assert.AreEqual(10, prior.PazuCurrencyDelta);
+        }
+
+        [Test]
+        public void Earn_DuplicateId_PreservesPriorClaim()
+        {
+            var state = PlayerState.CreateNew(100);
+            var svc = new LocalStoreService(state, () => "same-id");
+            Assert.IsTrue(svc.Claim(Item()).Success);
+            var prior = state.Ledger[0];
+            ExpectFailure<InvalidOperationException>(() => svc.Earn(10, "test"));
+            Assert.AreEqual(90, state.PazuCurrency);
+            Assert.AreEqual(3, state.LoyaltyPoints);
+            Assert.AreEqual(1, state.GetClaimCount(Item().ItemGuid));
+            Assert.AreEqual(1, state.Ledger.Count);
+            Assert.AreEqual(prior, state.Ledger[0]);
+            Assert.AreEqual(-10, prior.PazuCurrencyDelta);
+        }
+
+        [Test]
+        public void Claim_MissingLedger_PreservesBalancesAndClaims()
+        {
+            var state = PlayerState.CreateNew(100);
+            state.Ledger = null;
+            var svc = new LocalStoreService(state, () => "new-id");
+            ExpectFailure<InvalidOperationException>(() => svc.Claim(Item()));
+            Assert.AreEqual(100, state.PazuCurrency);
+            Assert.AreEqual(0, state.LoyaltyPoints);
+            Assert.AreEqual(0, state.GetClaimCount(Item().ItemGuid));
+            Assert.IsTrue(state.Ledger == null);
+        }
+
+        [Test]
+        public void Earn_MissingLedger_PreservesBalance()
+        {
+            var state = PlayerState.CreateNew(100);
+            state.Ledger = null;
+            var svc = new LocalStoreService(state, () => "new-id");
+            ExpectFailure<InvalidOperationException>(() => svc.Earn(10, "test"));
+            Assert.AreEqual(100, state.PazuCurrency);
+            Assert.IsTrue(state.Ledger == null);
+        }
+
+        [Test]
         public void Claim_LoyaltyOverflow_IsRefusedWithoutDebitOrRecord()
         {
             var state = PlayerState.CreateNew(100);
