@@ -82,6 +82,52 @@ class VerifyUnityCatalogEvidence(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 gate.parse(body, "PlayMode")
 
+    def test_mixed_mode_reports_are_not_separate_evidence(self):
+        run = ET.fromstring(xml("EditMode", ["Passed"] * 7))
+        run.append(ET.fromstring(xml("PlayMode", ["Passed"])).find("test-suite"))
+        run.set("total", "8")
+        run.set("passed", "8")
+        report = ET.tostring(run)
+        # Merely changing formatting gives different hashes without independent runs.
+        for mode, raw in (("EditMode", report), ("PlayMode", report + b"\n")):
+            with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, "opposite"):
+                gate.parse(raw, mode)
+
+    def test_nested_foreign_assembly_cannot_supply_catalog_cases(self):
+        run = ET.fromstring(xml("EditMode", ["Passed"] * 7))
+        asm = run.find("test-suite")
+        foreign = ET.SubElement(asm, "test-suite", type="Assembly", name="Other.Tests.dll")
+        for case in list(asm.findall("test-case")):
+            asm.remove(case)
+            foreign.append(case)
+        with self.assertRaisesRegex(ValueError, "nested"):
+            gate.parse(ET.tostring(run), "EditMode")
+
+    def test_target_nested_in_foreign_assembly_is_rejected(self):
+        run = ET.fromstring(xml("PlayMode", ["Passed"]))
+        target = run.find("test-suite")
+        run.remove(target)
+        foreign = ET.SubElement(run, "test-suite", type="Assembly", name="Other.Tests.dll")
+        foreign.append(target)
+        with self.assertRaisesRegex(ValueError, "nested"):
+            gate.parse(ET.tostring(run), "PlayMode")
+
+    def test_duplicate_target_assembly_is_rejected(self):
+        run = ET.fromstring(xml("PlayMode", ["Passed"]))
+        run.append(ET.fromstring(xml("PlayMode", ["Passed"])).find("test-suite"))
+        run.set("total", "2")
+        run.set("passed", "2")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            gate.parse(ET.tostring(run), "PlayMode")
+
+    def test_separate_unrelated_assembly_keeps_existing_skip_policy(self):
+        run = ET.fromstring(xml("PlayMode", ["Passed"]))
+        other = ET.SubElement(run, "test-suite", type="Assembly", name="Other.Tests.dll")
+        ET.SubElement(other, "test-case", fullname="Other.Tests.Case", result="Skipped")
+        run.set("total", "2")
+        run.set("skipped", "1")
+        self.assertEqual(gate.parse(ET.tostring(run), "PlayMode")["skipped"], 1)
+
     def test_cli_hashes_both_reports_and_refuses_missing_file(self):
         with tempfile.TemporaryDirectory() as tmp:
             edit, play = (Path(tmp) / filename for filename in ("edit.xml", "play.xml"))

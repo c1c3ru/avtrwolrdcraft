@@ -53,7 +53,14 @@ sem falha/inconclusivo, incluindo **os sete nomes completos dos casos atuais** d
 não basta. Casos adicionais podem passar, mas nenhum dos testes de
 catálogo pode ser pulado, duplicado ou falhar. O CI host verifica a lista
 contra o código C# da revisão, usando XML sintético; não executa Unity. Salva contagens, inclusive casos pulados noutras suítes, e
-hashes. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
+hashes. Cada relatório deve conter exatamente uma assembleia correspondente
+ao modo, sem a assembleia do modo oposto e sem assembleias aninhadas. Isso impede reutilizar um único XML misto com
+hash diferente por mera formatação, duplicar a assembleia ou atribuir casos
+de uma assembleia interna à assembleia esperada. Assembleias auxiliares
+separadas continuam permitidas, respeitando as contagens e a política de skips.
+A regressão sintética reproduziu cinco aceitações indevidas (dois modos,
+assembleia duplicada e dois sentidos de aninhamento); os testes anteriores permanecem
+inalterados. Não autentica quem gerou os XMLs: mantenha o comando, SHA e logs do
 mesmo checkout. Arquivos antigos, JUnit genérico e logs sem XML não valem.
 
 O validador do APK confere identidade e integridade e registra hashes.
