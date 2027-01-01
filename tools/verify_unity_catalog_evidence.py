@@ -50,10 +50,21 @@ def parse(raw, mode):
         raise ValueError("no tests passed, or failed/inconclusive tests were reported")
 
     matching = []
+    matched_assemblies = 0
+    opposite = {name for key, name in ASSEMBLIES.items() if key != mode}
     for suite in run.iter("test-suite"):
-        name = PurePosixPath(suite.get("name", "").replace("\\", "/")).name.removesuffix(".dll")
-        if suite.get("type") != "Assembly" or name != ASSEMBLIES[mode]:
+        if suite.get("type") != "Assembly":
             continue
+        if any(child is not suite and child.get("type") == "Assembly" for child in suite.iter("test-suite")):
+            raise ValueError("nested assembly inside another assembly")
+        name = PurePosixPath(suite.get("name", "").replace("\\", "/")).name.removesuffix(".dll")
+        if name in opposite:
+            raise ValueError(f"XML contains the opposite project assembly for {mode}")
+        if name != ASSEMBLIES[mode]:
+            continue
+        matched_assemblies += 1
+        if matched_assemblies > 1:
+            raise ValueError(f"duplicate project assembly for {mode}")
         modes = {p.get("value") for p in suite.findall("properties/property") if p.get("name") == "platform"}
         if modes.intersection(ASSEMBLIES) - {mode}:
             raise ValueError(f"XML records the wrong test platform for {mode}")
