@@ -23,6 +23,8 @@ jobs:
             /tools/test_classify_missing_items_across_interiors.py
             /tools/parity_scenarios.py
             /tools/scenario_contract.py
+            /tools/check_d4_missing_consistency.py
+            /tools/test_check_d4_missing_consistency.py
             /tools/test_parity_scenarios.py
             /tools/test_scenario_contract.py
             /out/recon/missing_items_cause.json
@@ -92,6 +94,6 @@ jobs:
           set -euo pipefail
           log=$(mktemp)
           trap 'rm -f "$log"' EXIT
-          python -m unittest -v test_parity_scenarios test_scenario_contract 2>&1 | tee "$log"
+          python -m unittest -v test_parity_scenarios test_scenario_contract test_check_d4_missing_consistency 2>&1 | tee "$log"
           count=$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' "$log")
-          test "$count" -ge 29
+          test "$count" -ge 40

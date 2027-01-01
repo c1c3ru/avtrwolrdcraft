@@ -28,6 +28,8 @@ import re
 import sys
 from pathlib import Path
 
+from parity_scenarios import grade_items
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -37,16 +39,12 @@ def state_missing_ids(last_note: str) -> set[int]:
 
 
 def contract_missing_ids(contract: dict, client_renderer_indices: set[int]) -> set[int]:
-    """Replica tools/parity_scenarios.py::grade_items: um item conta como missing se não tem
-    client_renderer_index (sprite nem existe no renderer do cliente) OU se o índice resolvido não
-    está na lista separada de renderers ligados como LevelItem arrastável
-    (<chave>_items.json["items"])."""
-    entries = [e for e in contract["items"] if e.get("status") != "unknown"]
-    unresolved = {e["id"] for e in entries if e.get("client_renderer_index") is None}
-    resolved_idx = {e["client_renderer_index"]: e["id"] for e in entries
-                    if e.get("client_renderer_index") is not None}
-    not_wired = {resolved_idx[i] for i in resolved_idx.keys() - client_renderer_indices}
-    return unresolved | not_wired
+    """Reusa o comparador D4 para preservar todos os IDs de um renderer ausente.
+
+    Compartilhamento de renderer presente é outra condição de D4 vermelho:
+    não deve ser confundido com a lista de IDs ausentes.
+    """
+    return set(grade_items(contract, {"items": sorted(client_renderer_indices)})["missing"])
 
 
 def find_divergences(state: dict, scenarios_dir: Path, interiors_dir: Path) -> dict[str, dict]:
