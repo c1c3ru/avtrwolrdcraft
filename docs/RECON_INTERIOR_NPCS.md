@@ -140,3 +140,48 @@ Android. A regeneração das aparências ainda exige os TextAssets autorizados.
 A suíte com os manifestos versionados passou de sete para nove testes;
 controles novos exercitam ID repetido entre cenas e catálogo sem manifesto
 ou fonte. Não houve modificação dos dados de look.
+
+### Auditoria de coordenadas por registro (#203, 01/01/2027)
+
+A cobertura por (cena, ID) não testa multiplicidade ou coordenadas.
+`tools/audit_npc_positions.py` compara os registros da fonte
+`out/recon/interior_npcs.json` e dos manifestos versionados por
+multiconjunto (cena, ID, x, y), sem arredondamento adicional ou deduplicação.
+O relatório apresenta registros exclusivos de cada lado, inclusive
+ausência de manifesto, IDs repetidos e registros na origem (0, 0).
+
+Snapshot base `21ded50d73490158ae1442e6ac7703b703f5fab1`:
+
+| Evidência | Registros |
+|---|---:|
+| Fonte (58 cenas) | 395 |
+| Cliente (57 manifestos) | 382 |
+| Correspondência exata de cena, ID e coordenada | 382 |
+| Só na fonte | 13 |
+| Só no cliente | 0 |
+| Coordenada (0, 0) na fonte / cliente | 48 / 44 |
+
+Na pizzaria `pizza_shop_t1s4`, ID 100085 aparece duas vezes, em
+(-19.11, -4.72) e (0, 0), em ambos os arquivos. Contá-lo uma vez
+perderia um registro. Os quatro registros na origem ausentes no cliente
+são 100394–100397 no escritório sem manifesto; eles integram as 13
+lacunas já registradas no relatório de cobertura, não uma nova extração.
+`InteriorRuntime.SpawnNpcs` instancia uma captura por entrada válida,
+com posição `(x, y, 0)`; não foi executado. Como explica T032
+([contrato](RECON_T032_PROGRESS.md)), o SceneAvatarMap **não** é
+inventário de NPCs efetivamente presentes. Portanto, não é possível
+inferir se as posições nulas são placeholders ou se o NPC repetido
+deve aparecer duas vezes; não deduplicar nem inventar posições.
+
+Reprodução sem gravação de dados:
+
+```sh
+python3 -B tools/audit_npc_positions.py
+PYTHONPATH=tools python3 -B -m unittest test_classify_npc_look_coverage test_audit_npc_positions
+```
+
+RED: quatro falhas contra o esqueleto da nova análise; GREEN: quatro
+novas verificações e nove anteriores (13/13). O CI de NPCs passa a
+executar ambas as suítes. Nenhum manifesto, visual ou código de spawn
+foi modificado. O aceite Unity/Android (NPC 100004, kids, posição real,
+animação inicial, memória e persistência) permanece pendente.

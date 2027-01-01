@@ -2,6 +2,8 @@ name: NPC look coverage (host)
 on:
   pull_request:
     paths:
+      - 'tools/audit_npc_positions.py'
+      - 'tools/test_audit_npc_positions.py'
       - 'tools/classify_npc_look_coverage.py'
       - 'tools/test_classify_npc_look_coverage.py'
       - 'tools/audit_interior_catalog_completeness.py'
@@ -13,6 +15,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'tools/audit_npc_positions.py'
+      - 'tools/test_audit_npc_positions.py'
       - 'tools/classify_npc_look_coverage.py'
       - 'tools/test_classify_npc_look_coverage.py'
       - 'tools/audit_interior_catalog_completeness.py'
@@ -32,6 +36,8 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /tools/audit_npc_positions.py
+            /tools/test_audit_npc_positions.py
             /tools/classify_npc_look_coverage.py
             /tools/test_classify_npc_look_coverage.py
             /tools/audit_interior_catalog_completeness.py
@@ -45,5 +51,7 @@ jobs:
       - name: Verify reconciliation and committed report
         shell: bash
         run: |
-          PYTHONPATH=tools python3 -B -m unittest test_classify_npc_look_coverage 2>&1 | tee /tmp/npc-look-tests.log
-          grep -Eq '^Ran (9|[1-9][0-9]+) tests? in ' /tmp/npc-look-tests.log
+          set -euo pipefail
+          PYTHONPATH=tools python3 -B -m unittest test_classify_npc_look_coverage test_audit_npc_positions 2>&1 | tee /tmp/npc-look-tests.log
+          count=$(sed -nE 's/^Ran ([0-9]+) tests? in .*/\1/p' /tmp/npc-look-tests.log)
+          test "$count" -ge 13
