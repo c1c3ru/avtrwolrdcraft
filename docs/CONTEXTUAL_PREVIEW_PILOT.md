@@ -148,3 +148,36 @@ fim de ciclo, interrupção), `delay`, `isDisableOtherAnimations`, o mix zerado
 antes de `IsManagerPostInit` e o handler travado (o cliente não tem). Fica para
 depois, no Unity: rodar `CharacterSpineDragPlayTests` e testar no aparelho uma
 CA com pré-animação, uma em loop e uma com idle alternativo.
+
+## Inventário de clipes por esqueleto (#197, 02/01/2027)
+
+O harness de catálogo agora usa `CAHandlerEntry.AnimationName` e confronta
+os nomes normais com o inventário estático do esqueleto correspondente:
+adulto em `out/recon/tasks/T035/spine-animation-rows.csv` (arquivo
+`Avatar_Spine.skel_108595.txt`), e os cinco esqueletos conhecidos
+Baby/Cat/Dog/Toddler/Horse em `out/recon/species_spine/animations.json`.
+Não combina inventários de famílias para obter um falso match.
+
+No snapshot `21ded50d73490158ae1442e6ac7703b703f5fab1`, dos 3150
+configs, 3097 têm tipo atualmente suportado pela política do cliente e
+o nome normal está presente no inventário do próprio esqueleto. Os 53 de
+outros tipos permanecem fora dessa verificação; não equivale a afirmar que
+seus esqueletos não existem (o inventário de espécies contém outros tipos).
+Há uma pré-animação e 21 idles alternativos no catálogo inteiro. A pré
+é do tipo 11 (coelho) e um idle do tipo 15 (vaca); ficam fora da
+política atual. Nos demais 20 idles, comparando os nomes brutos, somente `IcecreamToddler` (tipo 13, config 2)
+tem `Crying_Loop` ausente; o inventário contém
+`CA/Ice_Cream/Crying_Loop`, como já documentado na etapa 3.
+A exceção fica explícita, sem inferir a correção de outros nomes.
+
+Isso acrescenta evidência de existência estática de nomes, não de
+carregamento, duração, execução, transições, interação com objeto ou
+posição no Unity/Android. O comportamento de prévia permanece inalterado;
+não resolve os handlers sem pasta nem promove tipos não suportados.
+
+Controles negativos em cópia descartável dos arquivos de saída: retirar
+`CA/Hats/Put_On_Hat` do inventário adulto faz falhar o teste de nomes
+normais; adicionar o nome bruto `Crying_Loop` ao inventário Toddler
+faz falhar o teste da exceção documentada. Cada mutação: 5/6; com os
+arquivos intactos: 6/6. Não houve mudanças em testes anteriores nem em
+inventários versionados.

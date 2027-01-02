@@ -15,12 +15,20 @@ versionados, sem arquivos de mídia, APK ou Unity.
   do adulto; nenhum `sourcedFolders` ou `inferredFolders` é promovido.
 
 O workflow usa um checkout esparso dos JSONs e das fontes C# e não aceita
-menos de quatro testes. Os números são o contrato da revisão atual: se
+menos de seis testes. Os números são o contrato da revisão atual: se
 novas cenas ou handlers legítimos entrarem, atualizar o contrato com a
 respectiva evidência.
 
 `System.Text.Json` com `IncludeFields` é apenas um adaptador de leitura no
-host; não prova desserialização de Unity, existência ou execução dos clipes,
+host; não prova desserialização de Unity, carregamento ou execução dos clipes,
 renderização, toque, transições no esqueleto, interação com objetos, efeitos
 no save ou equivalência com o original. O aceite Unity/Android de #197 e
 #219 permanece pendente.
+
+Além dos quatro controles de corpus, dois testes comparam o nome normal
+gerado pelo C# aos inventários versionados do esqueleto correspondente
+(3097 configs dos seis tipos suportados). A exceção de nome bruto
+`IcecreamToddler/Crying_Loop` é testada separadamente, sem executar
+o fallback de runtime. Os 53 configs de outros tipos ficam fora desse
+recorte. Inventários são evidência estática, não prova de carregamento
+ou de execução. O CI exige pelo menos seis testes.
