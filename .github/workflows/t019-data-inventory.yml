@@ -1,0 +1,76 @@
+name: T019 data inventory (host)
+on:
+  pull_request:
+    paths:
+      - 'tools/reconcile_data_inventory.py'
+      - 'tools/compare_speech_and_framework_languages.py'
+      - 'tools/test_compare_speech_and_framework_languages.py'
+      - 'tools/test_reconcile_data_inventory.py'
+      - 'tools/test_t019_evidence_consistency.py'
+      - 'reports/recon/baseline.json'
+      - 'reports/recon/remote_config_contract.json'
+      - 'reports/recon/world_maker_data_contract.json'
+      - 'reports/recon/persistent_data_schema.json'
+      - 'reports/recon/json_converter_contract.json'
+      - 'reports/recon/t019_data_inventory.json'
+      - 'out/recon/localization/core_text_en.json'
+      - 'out/recon/localization/country_supported_languages.json'
+      - 'out/recon/localization/speech_vs_framework_languages.json'
+      - 'out/recon/avatar_speech/character.json'
+      - '.github/workflows/t019-data-inventory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/reconcile_data_inventory.py'
+      - 'tools/compare_speech_and_framework_languages.py'
+      - 'tools/test_compare_speech_and_framework_languages.py'
+      - 'tools/test_reconcile_data_inventory.py'
+      - 'tools/test_t019_evidence_consistency.py'
+      - 'reports/recon/baseline.json'
+      - 'reports/recon/remote_config_contract.json'
+      - 'reports/recon/world_maker_data_contract.json'
+      - 'reports/recon/persistent_data_schema.json'
+      - 'reports/recon/json_converter_contract.json'
+      - 'reports/recon/t019_data_inventory.json'
+      - 'out/recon/localization/core_text_en.json'
+      - 'out/recon/localization/country_supported_languages.json'
+      - 'out/recon/localization/speech_vs_framework_languages.json'
+      - 'out/recon/avatar_speech/character.json'
+      - '.github/workflows/t019-data-inventory.yml'
+
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/reconcile_data_inventory.py
+            /tools/compare_speech_and_framework_languages.py
+            /tools/test_compare_speech_and_framework_languages.py
+            /tools/test_reconcile_data_inventory.py
+            /tools/test_t019_evidence_consistency.py
+            /reports/recon/baseline.json
+            /reports/recon/remote_config_contract.json
+            /reports/recon/world_maker_data_contract.json
+            /reports/recon/persistent_data_schema.json
+            /reports/recon/json_converter_contract.json
+            /reports/recon/t019_data_inventory.json
+            /out/recon/localization/core_text_en.json
+            /out/recon/localization/country_supported_languages.json
+            /out/recon/localization/speech_vs_framework_languages.json
+            /out/recon/avatar_speech/character.json
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify source denominators and report
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B tools/reconcile_data_inventory.py --check
+          PYTHONPATH=tools python3 -B -m unittest test_reconcile_data_inventory test_t019_evidence_consistency test_compare_speech_and_framework_languages 2>&1 | tee /tmp/t019-tests.log
+          grep -Eq '^Ran (1[7-9]|[2-9][0-9]|[1-9][0-9][0-9]+) tests? in ' /tmp/t019-tests.log

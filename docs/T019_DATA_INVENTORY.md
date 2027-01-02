@@ -19,3 +19,24 @@ python3 -m unittest discover -s tools -p 'test_reconcile_data_inventory.py'
 ```
 
 Reflexion: usar a versão da baseline como default seria uma junção sem evidência. A abordagem escolhida preserva as duas identidades separadas e testa esse limite. O restante da #97 continua aberto, especialmente inventário APK/bundles, controles, mídia e verificação dos formatos em runtime. Não houve validação Unity ou Android.
+
+## Gate de consistência dos denominadores (02/01/2027)
+
+O índice aceitava totais de campos e prefixos incorretos desde que o número de
+tipos fosse correto. Também aceitava uma partição de idiomas formalmente válida,
+mas incompatível com os dados de fala e países. Agora todos os denominadores
+declarados pelos quatro produtores são recalculados a partir dos registros
+versionados (incluindo os payloads PD, interfaces, enums e prefixos). A
+comparação de idiomas é refeita com o produtor existente; o hash da fonte das
+falas integra a proveniência do índice. Os números publicados não mudaram.
+
+O workflow `T019 data inventory (host)` exige reprodução do JSON e as
+cinco verificações anteriores mais sete regressões e cinco testes do produtor de comparação. Antes do ajuste, as sete
+regressões falharam; depois, passaram. Não houve nova extração, alteração dos
+dados de origem, de cenas ou de runtime. Os critérios restantes da #97 continuam
+abertos, incluindo a proveniência APK e verificação dos formatos efetivos de save.
+
+```sh
+python3 -B tools/reconcile_data_inventory.py --check
+PYTHONPATH=tools python3 -B -m unittest test_reconcile_data_inventory test_t019_evidence_consistency test_compare_speech_and_framework_languages
+```
