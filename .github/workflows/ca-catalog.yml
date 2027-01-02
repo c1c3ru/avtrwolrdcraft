@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'tools/ca_catalog_harness/**'
+      - 'out/recon/tasks/T035/spine-animation-rows.csv'
+      - 'out/recon/species_spine/animations.json'
       - 'tools/csharp_harness/NUnitShim.cs'
       - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs'
       - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - 'tools/ca_catalog_harness/**'
+      - 'out/recon/tasks/T035/spine-animation-rows.csv'
+      - 'out/recon/species_spine/animations.json'
       - 'tools/csharp_harness/NUnitShim.cs'
       - 'client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs'
       - 'client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs'
@@ -33,6 +37,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/ca_catalog_harness/
+            /out/recon/tasks/T035/spine-animation-rows.csv
+            /out/recon/species_spine/animations.json
             /tools/csharp_harness/NUnitShim.cs
             /client/AvatarWorldClient/Assets/Scripts/Core/Avatar/*.cs
             /client/AvatarWorldClient/Assets/Scripts/Core/World/InteriorCatalog.cs
@@ -48,4 +54,4 @@ jobs:
           set -euo pipefail
           dotnet build tools/ca_catalog_harness/CACorpus.csproj --no-incremental --nologo -v q
           dotnet tools/ca_catalog_harness/bin/Debug/net8.0/CACorpus.dll | tee /tmp/ca-catalog.log
-          grep -Eq '^([4-9]|[1-9][0-9]+) passed, 0 failed$' /tmp/ca-catalog.log
+          grep -Eq '^([6-9]|[1-9][0-9]+) passed, 0 failed$' /tmp/ca-catalog.log
