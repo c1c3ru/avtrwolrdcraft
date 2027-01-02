@@ -115,3 +115,28 @@ em alvo temporário net10.0; o projeto versionado permanece net8.0 para a CI.
 Fila Python 67/67 e governança 11/11. A execução host não confirma gestos,
 isolamento do save em runtime, renderização, áudio, layout ou Android.
 Nenhum novo app foi liberado; a validação em modo avião continua pendente.
+
+### Limite do ID e integração fonte → sessão (#191, 02/01/2027)
+
+O exportador Python aceitava inteiros positivos arbitrariamente grandes,
+mas `ScenePhoneContacts.ids` é um `int[]` C#. Um ID acima de
+2.147.483.647 podia passar na exportação e gerar um catálogo que o
+adaptador JSON .NET não consegue desserializar. A validação limita cada
+ID a 1–2.147.483.647, inclusive quando `onPhone=false`, preservando a
+regra anterior de validar todos os registros antes de filtrar. O valor
+máximo continua válido; não há truncamento nem substituição. RED: três
+subcasos acima do limite falharam; GREEN: 5/5 testes Python.
+
+O harness dedicado agora lê a fonte e o catálogo gerado versionados,
+desserializa o DTO C# real via System.Text.Json, e percorre todas as
+páginas e retorno/reabertura das sessões. Na base
+`21ded50d73490158ae1442e6ac7703b703f5fab1`, 58 cenas e 394 contatos
+foram conferidos por sequência e página. O teste adicional de limite
+confirma aceitação de Int32.MaxValue e rejeição de overflow no adaptador.
+Em uma cópia descartável, remover o oitavo contato da padaria causou
+4/5 (falha da comparação de corpus); arquivos intactos: 5/5. O workflow
+agora exige pelo menos cinco testes Python e cinco C#, com pipefail.
+
+Escopo estático/host; não comprova JsonUtility, layout, modo avião,
+toque, isolamento em Unity ou novos apps. Fonte real, catálogo
+versionado, UI e estado salvo não foram alterados.

@@ -7,6 +7,8 @@ from audit_interior_catalog_completeness import CATALOG, parse_catalog
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "out/recon/interior_npcs.json"
 OUTPUT = ROOT / "client/AvatarWorldClient/Assets/Resources/Interiors/phone_contacts.json"
+# ScenePhoneContacts.ids is int[] in C#; reject non-representable IDs before export.
+MAX_CONTACT_ID = 2**31 - 1
 
 
 def build(source, catalog_keys):
@@ -18,7 +20,7 @@ def build(source, catalog_keys):
         ids, seen = [], set()
         for avatar in source[key]["avatars"]:
             id_, on_phone = avatar.get("id"), avatar.get("onPhone")
-            if type(id_) is not int or id_ <= 0 or type(on_phone) is not bool:
+            if type(id_) is not int or not 1 <= id_ <= MAX_CONTACT_ID or type(on_phone) is not bool:
                 raise ValueError(f"Invalid ID/onPhone in {key}")
             if on_phone and id_ not in seen:
                 seen.add(id_)

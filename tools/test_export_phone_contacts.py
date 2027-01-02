@@ -23,6 +23,15 @@ class ContactsExportTests(unittest.TestCase):
             with self.subTest(avatar=avatar), self.assertRaises(ValueError):
                 build({"a": {"avatars": [avatar]}}, {"a"})
 
+    def test_id_must_fit_the_csharp_int32_dto(self):
+        def source(id_, on_phone=True):
+            return {"a": {"avatars": [{"id": id_, "onPhone": on_phone}]}}
+        for id_, on_phone in [(2**31, True), (2**31, False), (10**30, True)]:
+            with self.subTest(id=id_, on_phone=on_phone), self.assertRaises(ValueError):
+                build(source(id_, on_phone), {"a"})
+        self.assertEqual(build(source(2**31 - 1), {"a"}),
+                         {"scenes": [{"key": "a", "ids": [2**31 - 1]}]})
+
     def test_real_catalog_and_resource_match(self):
         keys = {key for key, _, _ in parse_catalog(CATALOG.read_text())}
         actual = build(json.loads(SOURCE.read_text()), keys)
